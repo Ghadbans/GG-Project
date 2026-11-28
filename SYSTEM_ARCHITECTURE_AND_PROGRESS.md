@@ -6518,3 +6518,5 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Tracked recent clicks inside existing `.MuiModal-root` / `.MuiDialog-root` confirmation modals so clicking **Yes** in an existing `openBack` modal bypasses a second `GlobalUnsavedGuard` prompt.
 4. **Version Synchronization & Multi-Platform Release (`v3.7.27`)**:
    - Synchronized `3.7.27` (`versionCode 30727`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Verified `node --check server/services/invoicePdfGenerator.js`, `pre-build-check.js` (256 files, 0 errors), `security-check.js --auto-start` (21/21 passed), and `regression-check.js --auto-start` (12/12 passed).
+   - Built Web Portal (`dist_web/`), Electron Desktop (`dist/Global Gate Setup 3.7.27.exe` + `latest.yml`), and Capacitor Android APK (`GlobalGate-v3.7.27.apk`, 17.67 MB), synced to `server/public/downloads/` via `scripts/sync-releases.js`, and pushed to `origin main` (`4e3da62c`).
