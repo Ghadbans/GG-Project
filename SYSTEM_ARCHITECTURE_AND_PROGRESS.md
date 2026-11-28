@@ -6505,3 +6505,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Tracks non-search `input`/`change` edits, resets on route change or `<form>` submit, and intercepts sidebar/tab/back navigation with **Save Changes / Discard & Leave / Cancel**.
 3. **Version Synchronization & Multi-Platform Release (`v3.7.26`)**:
    - Synchronized `3.7.26` (`versionCode 30726`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+
+
+### Rule 122: Invoice Edit Import Fix, WhatsApp PDF `DISCOUNT` Column & Single-Prompt Guard (`v3.7.27`)
+
+#### Changes Implemented
+1. **Invoice Edit `useRef` Fix (`src/js/AdminView1/PageView/InvoiceView/InvoiceFormUpdate.js`)**:
+   - Added missing `useRef` and `useUnsavedChangesGuard` imports at lines 1–3, resolving `ReferenceError: useRef is not defined`.
+2. **WhatsApp Invoice PDF `DISCOUNT` & Totals (`server/services/invoicePdfGenerator.js`)**:
+   - Updated `generateInvoicePdfBuffer()` to render the 7-column table (`# | ITEM | DESCRIPTION | QTY | RATE | DISCOUNT | TOTAL`) with `%${discount}` per row and accurate `SUB TOTAL (TAX EXCLUDED)`, `TVA (16%)`, `SHIPPING`, `ADJUSTMENT`, `TOTAL`, `AMOUNT PAID`, and `BALANCE DUE`.
+3. **Single Confirmation Dialog (`src/js/component/GlobalUnsavedGuard.js`)**:
+   - Tracked recent clicks inside existing `.MuiModal-root` / `.MuiDialog-root` confirmation modals so clicking **Yes** in an existing `openBack` modal bypasses a second `GlobalUnsavedGuard` prompt.
+4. **Version Synchronization & Multi-Platform Release (`v3.7.27`)**:
+   - Synchronized `3.7.27` (`versionCode 30727`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.

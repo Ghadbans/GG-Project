@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
+import { useUnsavedChangesGuard } from '../../../hooks/useUnsavedChangesGuard';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
 import SidebarDash1 from '../../../component/SidebarDash1';

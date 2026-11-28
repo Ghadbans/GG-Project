@@ -49,8 +49,27 @@ export default function GlobalUnsavedGuard() {
   const pendingNavRef = useRef(null);
   const restoreNavRef = useRef(null);
   const bypassRef = useRef(false);
+  const lastModalClickAtRef = useRef(0);
 
   const onFormRoute = isEditOrFormRoute(location.pathname);
+
+  // Track clicks inside existing page confirmation modals (e.g. openBack "Yes") to prevent double dialogs
+  useEffect(() => {
+    const handlePointerDown = (ev) => {
+      const target = ev?.target;
+      if (target && typeof target.closest === 'function') {
+        if (target.closest('.MuiModal-root, .MuiDialog-root, [role="dialog"]')) {
+          lastModalClickAtRef.current = Date.now();
+        }
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown, true);
+    document.addEventListener('click', handlePointerDown, true);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown, true);
+      document.removeEventListener('click', handlePointerDown, true);
+    };
+  }, []);
 
   // Reset dirty flag on route change
   useEffect(() => {
@@ -128,9 +147,12 @@ export default function GlobalUnsavedGuard() {
     };
     restoreNavRef.current = restore;
 
+    const shouldAutoBypass = () =>
+      bypassRef.current || (Date.now() - lastModalClickAtRef.current < 800);
+
     if (origPush) {
       navigator.push = (...args) => {
-        if (bypassRef.current) {
+        if (shouldAutoBypass()) {
           restore();
           return origPush(...args);
         }
@@ -141,7 +163,7 @@ export default function GlobalUnsavedGuard() {
     }
     if (origReplace) {
       navigator.replace = (...args) => {
-        if (bypassRef.current) {
+        if (shouldAutoBypass()) {
           restore();
           return origReplace(...args);
         }
@@ -152,7 +174,7 @@ export default function GlobalUnsavedGuard() {
     }
     if (origGo) {
       navigator.go = (...args) => {
-        if (bypassRef.current) {
+        if (shouldAutoBypass()) {
           restore();
           return origGo(...args);
         }

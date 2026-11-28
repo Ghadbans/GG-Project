@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.26';
+const APP_VERSION = '3.7.27';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Universal Unsaved Changes Guard (All Modules): Fixed HashRouter sidebar navigation interception so clicking any module or Go Back while editing prompts Save Changes / Discard & Leave / Cancel across all form/update screens.',
-  'Mobile App Auto-Update Prompt: Fixed Android APK version detection on foreground resume, network recovery, and cold-start retry.',
-  'Signed & Stamped Invoice Print: Added Print confirmation popup (Signed & Stamped checkbox) below TOTAL IN WORDS, gated by Grant Access.'
+  'Invoice Edit Fix: Fixed ReferenceError: useRef is not defined in InvoiceFormUpdate.',
+  'WhatsApp Invoice PDF Discount & Totals: Added DISCOUNT (%) column and accurate SUB TOTAL (TAX EXCLUDED) / TVA / AMOUNT PAID breakdown matching Print-to-PDF 1:1.',
+  'Single Unsaved-Changes Confirmation: Eliminated double confirmation modal when confirming existing Back/Stop-Editing dialogs.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

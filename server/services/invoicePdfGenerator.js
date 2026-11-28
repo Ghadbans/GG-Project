@@ -98,7 +98,12 @@ function generateInvoicePdfBuffer(invoice) {
       const defect = (invoice.invoiceDefect || invoice.defect || '').toUpperCase();
       const action = (invoice.actionTaken || invoice.action || '').toUpperCase();
 
-      const totalInvoice = Number(invoice.totalInvoice ?? invoice.total ?? 0);
+      const subTotal = Number(invoice.subTotal ?? invoice.totalInvoice ?? invoice.total ?? 0);
+      const tax = Number(invoice.tax ?? 0);
+      const hasTva = Boolean(invoice.CheckTvA || tax > 0);
+      const shipping = Number(invoice.shipping ?? 0);
+      const adjustmentNumber = Number(invoice.adjustmentNumber ?? 0);
+      const totalInvoice = Number(invoice.totalInvoice ?? (subTotal + tax + shipping + adjustmentNumber));
       const paid = Number(invoice.paid ?? invoice.amountPaid ?? invoice.total ?? 0);
       const balanceDue = Number(invoice.balanceDue !== undefined ? invoice.balanceDue : (totalInvoice - paid));
       const totalWords = invoice.totalW || numberToWords(totalInvoice);
@@ -173,10 +178,11 @@ function generateInvoicePdfBuffer(invoice) {
       doc.rect(32, thY, 533, 18).fillAndStroke('#e8f7fe', '#b9e6fe');
       doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold');
       doc.text('#', 36, thY + 5, { width: 22, align: 'center' });
-      doc.text('ITEM', 62, thY + 5, { width: 175 });
-      doc.text('DESCRIPTION', 240, thY + 5, { width: 155 });
-      doc.text('QTY', 398, thY + 5, { width: 45, align: 'center' });
-      doc.text('RATE', 445, thY + 5, { width: 55, align: 'right' });
+      doc.text('ITEM', 60, thY + 5, { width: 150 });
+      doc.text('DESCRIPTION', 213, thY + 5, { width: 135 });
+      doc.text('QTY', 351, thY + 5, { width: 42, align: 'center' });
+      doc.text('RATE', 396, thY + 5, { width: 50, align: 'right' });
+      doc.text('DISCOUNT', 450, thY + 5, { width: 50, align: 'center' });
       doc.text('TOTAL', 503, thY + 5, { width: 58, align: 'right' });
 
       currentY = thY + 18;
@@ -229,14 +235,16 @@ function generateInvoicePdfBuffer(invoice) {
         const qty = Number(item.itemQty ?? item.itemQuantity ?? item.quantity ?? 1);
         const unit = item.unit ? ` ${String(item.unit).toUpperCase()}` : (item.itemName?.unit ? ` ${String(item.itemName.unit).toUpperCase()}` : '');
         const rate = Number(item.itemRate ?? item.itemSellingPrice ?? item.rate ?? item.price ?? 0);
-        const lineTotal = Number(item.itemAmount ?? item.itemTotal ?? (qty * rate));
+        const discount = Number(item.itemDiscount ?? item.discount ?? 0);
+        const lineTotal = Number(item.itemAmount ?? item.itemTotal ?? (qty * rate * (1 - discount / 100)));
 
         doc.fillColor('#334155').fontSize(7.5).font('Helvetica');
         doc.text(String(idx + 1), 36, currentY + 5, { width: 22, align: 'center' });
-        doc.text(displayName.toUpperCase(), 62, currentY + 5, { width: 175, ellipsis: true });
-        doc.text(displayDesc.toUpperCase(), 240, currentY + 5, { width: 155, ellipsis: true });
-        doc.text(`${qty}${unit}`, 398, currentY + 5, { width: 45, align: 'center' });
-        doc.text(formatCurrency(rate), 445, currentY + 5, { width: 55, align: 'right' });
+        doc.text(displayName.toUpperCase(), 60, currentY + 5, { width: 150, ellipsis: true });
+        doc.text(displayDesc.toUpperCase(), 213, currentY + 5, { width: 135, ellipsis: true });
+        doc.text(`${qty}${unit}`, 351, currentY + 5, { width: 42, align: 'center' });
+        doc.text(formatCurrency(rate), 396, currentY + 5, { width: 50, align: 'right' });
+        doc.text(`%${discount}`, 450, currentY + 5, { width: 50, align: 'center' });
         doc.font('Helvetica-Bold').text(formatCurrency(lineTotal), 503, currentY + 5, { width: 58, align: 'right' });
 
         currentY += 18;
@@ -257,13 +265,37 @@ function generateInvoicePdfBuffer(invoice) {
       let sY = sumY;
 
       doc.fillColor('#475569').fontSize(8).font('Helvetica');
-      doc.text('SUB TOTAL (TAX INCLUSIVE)', sBoxX, sY, { width: sLabelW, align: 'right' });
-      doc.text(formatCurrency(totalInvoice), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+      doc.text('SUB TOTAL (TAX EXCLUDED)', sBoxX, sY, { width: sLabelW, align: 'right' });
+      doc.text(formatCurrency(subTotal), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
       sY += 14;
+
+      if (hasTva && tax > 0) {
+        doc.text('TVA (16%)', sBoxX, sY, { width: sLabelW, align: 'right' });
+        doc.text(formatCurrency(tax), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        sY += 14;
+      }
+
+      if (shipping > 0) {
+        doc.text('SHIPPING', sBoxX, sY, { width: sLabelW, align: 'right' });
+        doc.text(formatCurrency(shipping), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        sY += 14;
+      }
+
+      if (adjustmentNumber !== 0) {
+        doc.text((invoice.adjustment || 'ADJUSTMENT').toUpperCase(), sBoxX, sY, { width: sLabelW, align: 'right' });
+        doc.text(formatCurrency(adjustmentNumber), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        sY += 14;
+      }
 
       doc.text('TOTAL', sBoxX, sY, { width: sLabelW, align: 'right' });
       doc.font('Helvetica-Bold').text(formatCurrency(totalInvoice), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
       sY += 14;
+
+      if (paid > 0) {
+        doc.font('Helvetica').text('AMOUNT PAID', sBoxX, sY, { width: sLabelW, align: 'right' });
+        doc.text(formatCurrency(paid), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        sY += 14;
+      }
 
       // Divider line
       doc.rect(sBoxX + 20, sY, 190, 0.8).fill('#cbd5e1');
