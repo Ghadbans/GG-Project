@@ -6548,3 +6548,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Verified `node --check server/routes/customerRoutes.js`, `pre-build-check.js` (256 files, 0 errors), `security-check.js --auto-start` (21/21 passed), and `regression-check.js --auto-start` (12/12 passed).
    - Built Web Portal (`dist_web/`), Electron Desktop (`dist/Global Gate Setup 3.7.29.exe` + `latest.yml`), and Capacitor Android APK (`GlobalGate-v3.7.29.apk`, 17.76 MB), synced to `server/public/downloads/` via `scripts/sync-releases.js`, and pushed to `origin main` (`5b1c16c6` + `86f7d2cd`).
    - Railway `GG-Project` (`71d2d70b`) confirmed `Active` with `CloudWhatsApp` connected on `+243827722222`.
+
+
+### Rule 125: Customer Credit Floating-Point Dust Rounding & `parseInt(oldCredit)` Fix (`v3.7.30`)
+
+#### Changes Implemented
+1. **Credit Rounding & Dust Snapping (`InvoiceViewAdminAll.js`, `PaymentInformationForm.js`, `PaymentView.js`)**:
+   - Rounded `calcCredit` to 2 decimal places (`Math.round(calcCredit * 100) / 100`) and snapped values `< 0.01` to `0`, eliminating IEEE-754 dust such as `1.1368683772161603e-12`.
+   - Aligned `InvoiceViewAdminAll.js` and `PaymentView.js` with `PaymentInformationForm.js` (skipping `Voided` payments, excluding `excessAction === 'Return'`, and subtracting `Refund` on `Customer Credit`).
+   - Replaced `parseInt(oldCredit) > 0` in `InvoiceViewAdminAll.js` (where `parseInt(1.1368e-12)` evaluated to `1 > 0`) with `Number(oldCredit) >= 0.01`.
+2. **Version Synchronization & Multi-Platform Release (`v3.7.30`)**:
+   - Synchronized `3.7.30` (`versionCode 30730`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.

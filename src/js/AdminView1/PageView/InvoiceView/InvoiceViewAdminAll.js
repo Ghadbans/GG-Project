@@ -276,13 +276,19 @@ function InvoiceViewAdminAll() {
           const paymentsList = resPay.data?.data || [];
           let calcCredit = 0;
           paymentsList.forEach(row => {
-            if (row.modes === 'Credit' || (row.modes === 'Cash' && row.remaining > 0) || (row.modes === 'Bank Transfer' && row.remaining > 0)) {
+            if (row.status === 'Voided') return;
+            if (row.transactionType === 'Refund') {
+              if (row.reason === 'Customer Credit') {
+                calcCredit -= parseFloat(row.amount || row.PaymentReceivedUSD || 0);
+              }
+            } else if (row.modes === 'Credit' || (row.modes === 'Cash' && row.remaining > 0 && row.excessAction !== 'Return') || (row.modes === 'Bank Transfer' && row.remaining > 0 && row.excessAction !== 'Return')) {
               calcCredit += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
             } else if (row.modes === 'Credit-Account') {
               calcCredit -= parseFloat(row.amount || 0);
             }
           });
-          setOldCredit(Math.max(0, calcCredit));
+          const roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
+          setOldCredit(roundedCredit < 0.01 ? 0 : roundedCredit);
         } catch (error) {
           console.error('Error fetching customer credit:', error);
         }
@@ -1515,7 +1521,7 @@ function InvoiceViewAdminAll() {
                                                 row.status === 'Partially-Paid' || row.status === "Sent" ?
                                                   <div>
                                                     {
-                                                      parseInt(oldCredit) > 0 ? (
+                                                      Number(oldCredit) >= 0.01 ? (
                                                         <p style={{ color: '#D62828' }}>Customer has credit, Do you want to use it ? <span style={{ cursor: 'pointer', color: '#003049' }} onClick={handleOpenPayment}> Click here</span></p>
                                                       ) : ''
                                                     }

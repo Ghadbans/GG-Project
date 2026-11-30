@@ -1248,13 +1248,19 @@ function InvoiceViewAdminAll() {
             var paymentsList = ((_resPay$data = resPay.data) === null || _resPay$data === void 0 ? void 0 : _resPay$data.data) || [];
             var calcCredit = 0;
             paymentsList.forEach(row => {
-              if (row.modes === 'Credit' || row.modes === 'Cash' && row.remaining > 0 || row.modes === 'Bank Transfer' && row.remaining > 0) {
+              if (row.status === 'Voided') return;
+              if (row.transactionType === 'Refund') {
+                if (row.reason === 'Customer Credit') {
+                  calcCredit -= parseFloat(row.amount || row.PaymentReceivedUSD || 0);
+                }
+              } else if (row.modes === 'Credit' || row.modes === 'Cash' && row.remaining > 0 && row.excessAction !== 'Return' || row.modes === 'Bank Transfer' && row.remaining > 0 && row.excessAction !== 'Return') {
                 calcCredit += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
               } else if (row.modes === 'Credit-Account') {
                 calcCredit -= parseFloat(row.amount || 0);
               }
             });
-            setOldCredit(Math.max(0, calcCredit));
+            var roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
+            setOldCredit(roundedCredit < 0.01 ? 0 : roundedCredit);
           } catch (error) {
             console.error('Error fetching customer credit:', error);
           }
@@ -2732,7 +2738,7 @@ function InvoiceViewAdminAll() {
       style: {
         lineHeight: '5px'
       }
-    }, row.status === 'Partially-Paid' || row.status === "Sent" ? /*#__PURE__*/react.createElement("div", null, parseInt(oldCredit) > 0 ? /*#__PURE__*/react.createElement("p", {
+    }, row.status === 'Partially-Paid' || row.status === "Sent" ? /*#__PURE__*/react.createElement("div", null, Number(oldCredit) >= 0.01 ? /*#__PURE__*/react.createElement("p", {
       style: {
         color: '#D62828'
       }

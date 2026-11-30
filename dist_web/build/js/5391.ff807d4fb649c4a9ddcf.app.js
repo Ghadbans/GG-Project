@@ -1769,7 +1769,8 @@ function PaymentView() {
                   calcCredit -= parseFloat(row.amount || 0);
                 }
               });
-              setOldCredit(Math.max(0, calcCredit));
+              var roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
+              setOldCredit(roundedCredit < 0.01 ? 0 : roundedCredit);
             } catch (error) {
               console.error('Error fetching data:', error);
             }

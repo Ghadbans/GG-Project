@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.29';
+const APP_VERSION = '3.7.30';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Daily Expenses Net Cash in Hand: Overpayments kept as Customer Credit now count in Daily Payment Received Total (Net Cash in Hand) and Summary Remaining while keeping Invoice-Applied Gross Total accurate.',
-  'International Customer Phone Numbers: Customer forms accept E.164 international phone numbers (8–15 digits).',
-  'Customer Modal Layout Fix: Fixed Select Name for Billing overlapping Email in Quotation Add Customer modal.'
+  'Customer Credit Floating-Point Fix: Rounded credit balance to 2 decimal places (snapping < $0.01 dust to $0) and replaced parseInt(oldCredit) > 0 so $0.00 credit no longer triggers "Customer has credit".',
+  'Daily Expenses Net Cash in Hand: Overpayments kept as Customer Credit count in Daily Payment Received Total (Net Cash in Hand) and Summary Remaining.',
+  'International Customer Phone Numbers: Customer forms and backend accept E.164 international phone numbers (8–15 digits).'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

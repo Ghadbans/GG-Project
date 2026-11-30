@@ -701,7 +701,8 @@ function PaymentInformationForm() {
                 }
               }
             });
-            var validCredit = Math.max(0, calcCredit);
+            var roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
+            var validCredit = roundedCredit < 0.01 ? 0 : roundedCredit;
             setOldCredit(validCredit);
           } catch (error) {
             console.error('Error fetching customer credit:', error);
