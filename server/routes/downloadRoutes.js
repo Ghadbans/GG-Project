@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.28';
+const APP_VERSION = '3.7.29';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'International Customer Phone Numbers: Customer forms now accept E.164 international phone numbers (8–15 digits, auto-stripping 00 prefix) instead of requiring exactly 12 digits.',
-  'Customer Modal Layout Fix: Fixed Select Name for Billing overlapping Email in Quotation Add Customer modal.',
-  'Invoice Edit & WhatsApp PDF Discount: Fixed Invoice edit crash and added DISCOUNT column + tax breakdown to WhatsApp Invoice PDF.'
+  'Daily Expenses Net Cash in Hand: Overpayments kept as Customer Credit now count in Daily Payment Received Total (Net Cash in Hand) and Summary Remaining while keeping Invoice-Applied Gross Total accurate.',
+  'International Customer Phone Numbers: Customer forms accept E.164 international phone numbers (8–15 digits).',
+  'Customer Modal Layout Fix: Fixed Select Name for Billing overlapping Email in Quotation Add Customer modal.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

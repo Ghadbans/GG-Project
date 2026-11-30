@@ -6531,3 +6531,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Updated `Select Name for Billing` `<FormControl>` from `sx={{ minWidth: "97%" }}` to `fullWidth sx={{ width: '100%' }}` so long names never overflow into `Email *`.
 3. **Version Synchronization & Multi-Platform Release (`v3.7.28`)**:
    - Synchronized `3.7.28` (`versionCode 30728`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+
+
+### Rule 124: Daily Expenses Net Cash in Hand & Summary Reconciliation for Overpayment-to-Credit (`DailyExpenseAdminView.js` — Ver 3.7.29)
+
+#### Changes Implemented
+1. **Net Cash in Hand Inclusion of Overpayment Credit (`src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js`)**:
+   - Updated `getPaymentRowValues(row)` so that when a non-`Customer Credit`, non-`Credit-Account`, non-`Return` payment has `remaining > 0` (e.g. `$2,000` cash received for a `$1,362.25` invoice, leaving `$637.75` as customer credit), `netUSD = grossUSD + extraCreditCashUSD - retUSD` (`$2,000.00`), while `grossUSD` (`Payment Received Gross Total`) remains `$1,362.25` and `Customer Credit` deposits (`Rule 103`) remain free of double-counting.
+   - Updated `totalPaymentUSD1` and `totalPaymentFC1` to sum `netUSD` / `netFC` across `filterTotalPayment`, reconciling `Daily Payment Received Total (Net Cash in Hand)`, `Summary -> Total Payment Received`, and `Summary -> Remaining` with physical cash on hand.
+   - `Credit-Account` (`Credit Applied`) payments continue to contribute `$0` to Net Cash in Hand since the cash was already counted on the day it was originally received.
+2. **Version Synchronization & Multi-Platform Release (`v3.7.29`)**:
+   - Synchronized `3.7.29` (`versionCode 30729`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.

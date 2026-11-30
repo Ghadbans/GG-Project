@@ -616,6 +616,7 @@ function DailyExpenseAdminView() {
     let grossUSD = payUSD;
     let grossFC = payFC;
     let credit = 0;
+    let extraCreditCashUSD = 0;
 
     if (row.excessAction === 'Return') {
       if (row.modes === 'Cash' && amt > 0) {
@@ -639,11 +640,16 @@ function DailyExpenseAdminView() {
           grossUSD = amt;
         }
         credit = rem;
+        // Overpayment kept as credit (e.g. $2000 cash received for $1362.25 invoice -> $637.75 credit)
+        // is physical cash in hand today even though invoice-applied gross is $1362.25.
+        if (rem > 0) {
+          extraCreditCashUSD = rem;
+        }
       }
     }
 
     const netFC = grossFC - retFC;
-    const netUSD = grossUSD - retUSD;
+    const netUSD = grossUSD + extraCreditCashUSD - retUSD;
 
     return {
       grossFC,
@@ -664,8 +670,8 @@ function DailyExpenseAdminView() {
   const totalReturnPaymentFC = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnFC, 0) : 0
   const totalReturnPaymentUSD = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnUSD, 0) : 0
 
-  const totalPaymentFC1 = totalGrossPaymentFC - totalReturnPaymentFC
-  const totalPaymentUSD1 = totalGrossPaymentUSD - totalReturnPaymentUSD
+  const totalPaymentFC1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netFC, 0) : 0
+  const totalPaymentUSD1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netUSD, 0) : 0
   const totalPaymentUSDTotal = totalPaymentUSD1
 
   const totalGrossPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalFc) || 0), 0) : 0

@@ -1231,6 +1231,7 @@ function DailyExpenseAdminView() {
     var grossUSD = payUSD;
     var grossFC = payFC;
     var credit = 0;
+    var extraCreditCashUSD = 0;
     if (row.excessAction === 'Return') {
       if (row.modes === 'Cash' && amt > 0) {
         grossUSD = Math.max(payUSD + retUSD, amt);
@@ -1253,10 +1254,15 @@ function DailyExpenseAdminView() {
           grossUSD = amt;
         }
         credit = rem;
+        // Overpayment kept as credit (e.g. $2000 cash received for $1362.25 invoice -> $637.75 credit)
+        // is physical cash in hand today even though invoice-applied gross is $1362.25.
+        if (rem > 0) {
+          extraCreditCashUSD = rem;
+        }
       }
     }
     var netFC = grossFC - retFC;
-    var netUSD = grossUSD - retUSD;
+    var netUSD = grossUSD + extraCreditCashUSD - retUSD;
     return {
       grossFC,
       grossUSD,
@@ -1273,8 +1279,8 @@ function DailyExpenseAdminView() {
   var totalGrossPaymentUSD = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).grossUSD, 0) : 0;
   var totalReturnPaymentFC = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnFC, 0) : 0;
   var totalReturnPaymentUSD = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnUSD, 0) : 0;
-  var totalPaymentFC1 = totalGrossPaymentFC - totalReturnPaymentFC;
-  var totalPaymentUSD1 = totalGrossPaymentUSD - totalReturnPaymentUSD;
+  var totalPaymentFC1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netFC, 0) : 0;
+  var totalPaymentUSD1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netUSD, 0) : 0;
   var totalPaymentUSDTotal = totalPaymentUSD1;
   var totalGrossPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalFc) || 0), 0) : 0;
   var totalGrossPosUSD = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalUsd) || 0), 0) : 0;
