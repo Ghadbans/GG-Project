@@ -6573,4 +6573,8 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 3. **`PAYMENT SUMMARY` PDF Client Address Header Layout**:
    - Removed the restrictive `width: '40%'` on `<address>` inside `<th colSpan={3}>` in the `PAYMENT SUMMARY` header so `TO`, the customer name, and the billing address render cleanly without narrow multi-line wrapping.
 4. **Version Synchronization (`v3.7.31`)**:
-   - Updated `3.7.31` (`versionCode 30731`) across `package.json`, `server/package.json`, and `android/app/build.gradle`.
+   - Synchronized `3.7.31` (`versionCode 30731`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+5. **Builds, Verification & Deployment (`v3.7.31`)**:
+   - Verified `pre-build-check.js` (256 source files, 0 errors) and `npm run build` (`webpack.prod.js`, `webpack.web.prod.js`, `copy-web.js` → `dist_web/`).
+   - Built Electron desktop installer (`npm run dist` → `dist/Global Gate Setup 3.7.31.exe`, 98.04 MB + `latest.yml`) and synced to `server/public/downloads/` (`Global Gate Setup 3.7.31.exe`, `Global Gate Setup.exe`, `GlobalGateSetup.exe`, `latest.yml`, `version.json`) via `scripts/sync-releases.js` for Electron auto-update.
+   - Pushed to `origin main` (`0930430c`, `fe1a9c6d`, `b05e92cb`).
