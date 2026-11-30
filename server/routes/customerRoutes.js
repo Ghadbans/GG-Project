@@ -95,27 +95,35 @@ Route.route("/customer", cors(corsOptionsDelegate)).get(
   }
 );
 
+function normalizeInternationalPhone(raw) {
+  let cleaned = raw ? String(raw).replace(/[^0-9]/g, '') : '';
+  if (cleaned.startsWith('00') && cleaned.length > 10) {
+    cleaned = cleaned.slice(2);
+  }
+  return cleaned;
+}
+
 Route.route("/create-customer").post(async (req, res, next) => {
   try {
-    let cleanPhone1 = req.body.customerCompanyPhone ? String(req.body.customerCompanyPhone).replace(/[^0-9]/g, '') : '';
-    let cleanPhone2 = req.body.customerPhone ? String(req.body.customerPhone).replace(/[^0-9]/g, '') : '';
+    let cleanPhone1 = normalizeInternationalPhone(req.body.customerCompanyPhone);
+    let cleanPhone2 = normalizeInternationalPhone(req.body.customerPhone);
 
     if (!cleanPhone1 && cleanPhone2) {
       cleanPhone1 = cleanPhone2;
       cleanPhone2 = '';
     }
 
-    if (!cleanPhone1 || cleanPhone1.length !== 12) {
+    if (!cleanPhone1 || cleanPhone1.length < 8 || cleanPhone1.length > 15) {
       return res.status(400).json({
         status: 400,
-        message: "At least one valid 12-digit phone number is required (e.g. 243XXXXXXXXX for WhatsApp)."
+        message: "At least one valid phone number (8–15 digits with country code, e.g. 243XXXXXXXXX or 32478205830) is required."
       });
     }
 
-    if (cleanPhone2 && cleanPhone2.length !== 12) {
+    if (cleanPhone2 && (cleanPhone2.length < 8 || cleanPhone2.length > 15)) {
       return res.status(400).json({
         status: 400,
-        message: "Phone Number 2 must contain exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp)."
+        message: "Phone Number 2 must contain 8–15 digits with country code (e.g. 243XXXXXXXXX or 32478205830)."
       });
     }
 
@@ -157,17 +165,17 @@ Route.route("/update-customer/:id").put(async (req, res, next) => {
 
     // Sanitize and validate phones if present
     if (req.body.customerCompanyPhone !== undefined) {
-      const clean1 = String(req.body.customerCompanyPhone || '').replace(/[^0-9]/g, '');
-      if (clean1 && clean1.length !== 12) {
-        return res.status(400).json({ status: 400, message: "Phone Number 1 must contain exactly 12 digits (e.g. 243XXXXXXXXX)." });
+      const clean1 = normalizeInternationalPhone(req.body.customerCompanyPhone);
+      if (clean1 && (clean1.length < 8 || clean1.length > 15)) {
+        return res.status(400).json({ status: 400, message: "Phone Number 1 must contain 8–15 digits with country code." });
       }
       req.body.customerCompanyPhone = clean1;
     }
 
     if (req.body.customerPhone !== undefined) {
-      const clean2 = String(req.body.customerPhone || '').replace(/[^0-9]/g, '');
-      if (clean2 && clean2.length !== 12) {
-        return res.status(400).json({ status: 400, message: "Phone Number 2 must contain exactly 12 digits (e.g. 243XXXXXXXXX)." });
+      const clean2 = normalizeInternationalPhone(req.body.customerPhone);
+      if (clean2 && (clean2.length < 8 || clean2.length > 15)) {
+        return res.status(400).json({ status: 400, message: "Phone Number 2 must contain 8–15 digits with country code." });
       }
       req.body.customerPhone = clean2;
     }

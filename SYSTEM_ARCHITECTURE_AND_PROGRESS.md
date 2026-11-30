@@ -6542,3 +6542,5 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - `Credit-Account` (`Credit Applied`) payments continue to contribute `$0` to Net Cash in Hand since the cash was already counted on the day it was originally received.
 2. **Version Synchronization & Multi-Platform Release (`v3.7.29`)**:
    - Synchronized `3.7.29` (`versionCode 30729`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+3. **Backend International Customer Phone Validation (`server/routes/customerRoutes.js`)**:
+   - Replaced the strict `length !== 12` check in `POST /create-customer` and `PUT /update-customer/:id` with `normalizeInternationalPhone()` accepting **8–15 digits** (auto-stripping leading `00` when length > 10), matching the frontend E.164 validation for all country codes (`+32`, `+33`, `+1`, `+243`, etc.).
