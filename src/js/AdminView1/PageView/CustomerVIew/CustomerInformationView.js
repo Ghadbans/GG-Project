@@ -448,6 +448,13 @@ function CustomerInformationView() {
   });
   credit1 = Math.max(0, credit1);
   const credit2 = credit1.toFixed(2);
+  const totalAmountReceived = payment?.reduce((sum, row) => {
+    if (row.status === 'Voided' || row.transactionType === 'Refund' || row.modes === 'Credit-Account') {
+      return sum;
+    }
+    return sum + parseFloat(row.amount || 0);
+  }, 0) || 0;
+  const totalAmountReceivedFormatted = totalAmountReceived.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   const [isCredit, setIsCredit] = useState('')
 
@@ -527,7 +534,12 @@ function CustomerInformationView() {
       setInvoiceTotal(InvoiceTotal1)
       const PaymentTotal1 = AllStatement.length > 0 ? AllStatement.filter((row) => row.type === 'Payment' || row.type === 'Refund' || row.type === 'POS').reduce((sum, row) => sum + parseFloat(row.payment || 0), 0) : 0
       setPaymentTotal(PaymentTotal1)
-      const totalBalance1 = InvoiceTotal1 - PaymentTotal1 - parseFloat(credit2)
+      const openInvoiceBalanceTotal = AllStatement.length > 0
+        ? AllStatement
+            .filter((row) => (row.type === 'Invoice' || row.type === 'POS') && (row.status === 'Sent' || row.status === 'Partially-Paid'))
+            .reduce((sum, row) => sum + parseFloat(row.balance !== undefined ? row.balance : (row.amount - (row.payment || 0))), 0)
+        : 0
+      const totalBalance1 = openInvoiceBalanceTotal - parseFloat(credit2 || 0)
       setTotalBalance(totalBalance1)
     } else if (selectOptions === 'All Outstanding') {
       setOpeningBalanceTotal(0)
@@ -1532,17 +1544,17 @@ function CustomerInformationView() {
                                                   <table className="secondTable" style={{ width: '100%', fontSize: '70%', marginBottom: '5px', border: '1px solid #DDD', maxHeight: '400px', overflow: 'auto', pageBreakInside: 'auto'  }} >
   <thead>
     <tr>
-      <th colSpan={3} style={{ border: 'none', backgroundColor: 'white', verticalAlign: 'top', textAlign: 'left', paddingTop: '10px' }}>
-        <address style={{ position: 'relative', lineHeight: 1.35, width: '40%' }}>
+      <th colSpan={3} style={{ border: 'none', backgroundColor: 'white', verticalAlign: 'top', textAlign: 'left', paddingTop: '10px', paddingLeft: '10px' }}>
+        <address style={{ position: 'relative', lineHeight: 1.35, width: '100%', margin: 0 }}>
                                                       <p style={{ margin: 0, padding: 0 }}>
                                                         <span style={{ fontWeight: 'bold', fontSize: '11px' }}>TO</span>
                                                         <br />
                                                         <span style={{ fontWeight: 'bold', fontSize: '15px' }}>
-{i.Customer.toUpperCase()}
+{(i.Customer || '').toUpperCase()}
 </span>
                                                         <br />
                                                         <span style={{ fontSize: '11px', fontStyle: 'italic', fontWeight: 'normal' }}>
-{i.billingAddress.toUpperCase()}, {i.billingCity.toUpperCase()}
+{(i.billingAddress || '').toUpperCase()}{i.billingAddress && i.billingCity ? ', ' : ''}{(i.billingCity || '').toUpperCase()}
 </span>
                                                       </p>
                                                     </address>
@@ -1629,6 +1641,11 @@ function CustomerInformationView() {
                                                         <td>Total Credit</td>
                                                         <td>${i.credit !== undefined ? i.credit : 0}</td>
                                                       </tr>
+                                                      <tr>
+                                                        <td colSpan={4}></td>
+                                                        <td>Total Received</td>
+                                                        <td>${totalAmountReceivedFormatted}</td>
+                                                      </tr>
                                                     </tbody>
                                                   </table>
                                                 </div>
@@ -1653,10 +1670,13 @@ function CustomerInformationView() {
                                     </Box>
                                     <Card>
                                       <CardContent>
-                                        <Card sx={{ position: 'relative', float: 'right', width: '170px', height: '55px', backgroundColor: '#202a5a', color: 'white', marginBottom: '10px', textAlign: 'center', width: '300px' }}>
-                                          <CardContent sx={{ display: 'flex', gap: '40px' }}>
+                                        <Card sx={{ position: 'relative', float: 'right', minWidth: '340px', backgroundColor: '#202a5a', color: 'white', marginBottom: '10px' }}>
+                                          <CardContent sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px', py: '12px !important' }}>
                                             <Cached sx={{ cursor: 'pointer' }} onClick={handleUpdateCredit} />
-                                            <Typography>Credit: ${credit2 !== undefined ? credit2 : (i.credit !== undefined ? i.credit : 0)}</Typography>
+                                            <Box sx={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+                                              <Typography>Amount Received: ${totalAmountReceivedFormatted}</Typography>
+                                              <Typography>Credit: ${credit2 !== undefined ? credit2 : (i.credit !== undefined ? i.credit : 0)}</Typography>
+                                            </Box>
                                           </CardContent>
                                         </Card>
                                         <table className="secondTable" style={{ width: '100%', fontSize: '80%', marginBottom: '5px', border: '1px solid #DDD'  }} >

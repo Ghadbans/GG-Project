@@ -1362,6 +1362,16 @@ function CustomerInformationView() {
   });
   credit1 = Math.max(0, credit1);
   var credit2 = credit1.toFixed(2);
+  var totalAmountReceived = (payment === null || payment === void 0 ? void 0 : payment.reduce((sum, row) => {
+    if (row.status === 'Voided' || row.transactionType === 'Refund' || row.modes === 'Credit-Account') {
+      return sum;
+    }
+    return sum + parseFloat(row.amount || 0);
+  }, 0)) || 0;
+  var totalAmountReceivedFormatted = totalAmountReceived.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
   var _useState39 = (0,react.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
     isCredit = _useState40[0],
@@ -1466,7 +1476,8 @@ function CustomerInformationView() {
       setInvoiceTotal(_InvoiceTotal);
       var _PaymentTotal = AllStatement.length > 0 ? AllStatement.filter(row => row.type === 'Payment' || row.type === 'Refund' || row.type === 'POS').reduce((sum, row) => sum + parseFloat(row.payment || 0), 0) : 0;
       setPaymentTotal(_PaymentTotal);
-      var _totalBalance = _InvoiceTotal - _PaymentTotal - parseFloat(credit2);
+      var openInvoiceBalanceTotal = AllStatement.length > 0 ? AllStatement.filter(row => (row.type === 'Invoice' || row.type === 'POS') && (row.status === 'Sent' || row.status === 'Partially-Paid')).reduce((sum, row) => sum + parseFloat(row.balance !== undefined ? row.balance : row.amount - (row.payment || 0)), 0) : 0;
+      var _totalBalance = openInvoiceBalanceTotal - parseFloat(credit2 || 0);
       setTotalBalance(_totalBalance);
     } else if (selectOptions === 'All Outstanding') {
       setOpeningBalanceTotal(0);
@@ -2579,13 +2590,15 @@ function CustomerInformationView() {
         backgroundColor: 'white',
         verticalAlign: 'top',
         textAlign: 'left',
-        paddingTop: '10px'
+        paddingTop: '10px',
+        paddingLeft: '10px'
       }
     }, /*#__PURE__*/react.createElement("address", {
       style: {
         position: 'relative',
         lineHeight: 1.35,
-        width: '40%'
+        width: '100%',
+        margin: 0
       }
     }, /*#__PURE__*/react.createElement("p", {
       style: {
@@ -2602,13 +2615,13 @@ function CustomerInformationView() {
         fontWeight: 'bold',
         fontSize: '15px'
       }
-    }, i.Customer.toUpperCase()), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("span", {
+    }, (i.Customer || '').toUpperCase()), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("span", {
       style: {
         fontSize: '11px',
         fontStyle: 'italic',
         fontWeight: 'normal'
       }
-    }, i.billingAddress.toUpperCase(), ", ", i.billingCity.toUpperCase())))), /*#__PURE__*/react.createElement("th", {
+    }, (i.billingAddress || '').toUpperCase(), i.billingAddress && i.billingCity ? ', ' : '', (i.billingCity || '').toUpperCase())))), /*#__PURE__*/react.createElement("th", {
       colSpan: 3,
       style: {
         border: 'none',
@@ -2770,7 +2783,9 @@ function CustomerInformationView() {
       }, (parseFloat(row.remaining) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
     })), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
       colSpan: 4
-    }), /*#__PURE__*/react.createElement("td", null, "Total Credit"), /*#__PURE__*/react.createElement("td", null, "$", i.credit !== undefined ? i.credit : 0))))))))), /*#__PURE__*/react.createElement("tfoot", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("div", {
+    }), /*#__PURE__*/react.createElement("td", null, "Total Credit"), /*#__PURE__*/react.createElement("td", null, "$", i.credit !== undefined ? i.credit : 0)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 4
+    }), /*#__PURE__*/react.createElement("td", null, "Total Received"), /*#__PURE__*/react.createElement("td", null, "$", totalAmountReceivedFormatted))))))))), /*#__PURE__*/react.createElement("tfoot", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("div", {
       style: {
         position: 'relative',
         marginTop: '20px'
@@ -2785,25 +2800,31 @@ function CustomerInformationView() {
       sx: {
         position: 'relative',
         float: 'right',
-        width: '170px',
-        height: '55px',
+        minWidth: '340px',
         backgroundColor: '#202a5a',
         color: 'white',
-        marginBottom: '10px',
-        textAlign: 'center',
-        width: '300px'
+        marginBottom: '10px'
       }
     }, /*#__PURE__*/react.createElement(CardContent/* default */.A, {
       sx: {
         display: 'flex',
-        gap: '40px'
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: '24px',
+        py: '12px !important'
       }
     }, /*#__PURE__*/react.createElement(Cached, {
       sx: {
         cursor: 'pointer'
       },
       onClick: handleUpdateCredit
-    }), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Credit: $", credit2 !== undefined ? credit2 : i.credit !== undefined ? i.credit : 0))), /*#__PURE__*/react.createElement("table", {
+    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '24px'
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Amount Received: $", totalAmountReceivedFormatted), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Credit: $", credit2 !== undefined ? credit2 : i.credit !== undefined ? i.credit : 0)))), /*#__PURE__*/react.createElement("table", {
       className: "secondTable",
       style: {
         width: '100%',

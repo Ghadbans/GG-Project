@@ -6559,3 +6559,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Replaced `parseInt(oldCredit) > 0` in `InvoiceViewAdminAll.js` (where `parseInt(1.1368e-12)` evaluated to `1 > 0`) with `Number(oldCredit) >= 0.01`.
 2. **Version Synchronization & Multi-Platform Release (`v3.7.30`)**:
    - Synchronized `3.7.30` (`versionCode 30730`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+
+
+### Rule 126: Customer View Statement Balance Due Reconciliation & Payment Summary Totals/Layout (`CustomerInformationView.js` — Ver 3.7.31)
+
+#### Changes Implemented
+1. **`ALL TRANSACTION` Statement Balance Due Reconciliation (`src/js/AdminView1/PageView/CustomerVIew/CustomerInformationView.js`)**:
+   - Updated the `selectOptions === 'All'` branch so `totalBalance` is computed from open `Invoice` and `POS` rows (`status === 'Sent' || status === 'Partially-Paid'`) minus unapplied customer credit (`credit2`), ensuring `ALL TRANSACTION` and `ALL OUTSTANDING INVOICE` report the exact same `BALANCE DUE` even when legacy/invoice-level payments differ from the `Payment` collection sum.
+2. **Customer `PAYMENT` Tab & `PAYMENT SUMMARY` PDF `Amount Received` Total**:
+   - Added `totalAmountReceived` / `totalAmountReceivedFormatted` summing all active `payment` rows (excluding `Voided`, `Refund`, and `Credit-Account` internal credit applications).
+   - Updated the top dark-navy `#202a5a` card in the `PAYMENT` tab to display `Amount Received: $<total>` alongside `Credit: $<credit>`.
+   - Added a `Total Received` row directly under `Total Credit` in the `PAYMENT SUMMARY` PDF printout table.
+3. **`PAYMENT SUMMARY` PDF Client Address Header Layout**:
+   - Removed the restrictive `width: '40%'` on `<address>` inside `<th colSpan={3}>` in the `PAYMENT SUMMARY` header so `TO`, the customer name, and the billing address render cleanly without narrow multi-line wrapping.
+4. **Version Synchronization (`v3.7.31`)**:
+   - Updated `3.7.31` (`versionCode 30731`) across `package.json`, `server/package.json`, and `android/app/build.gradle`.
