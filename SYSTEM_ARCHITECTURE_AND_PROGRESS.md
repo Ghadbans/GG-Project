@@ -6544,3 +6544,7 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.29` (`versionCode 30729`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
 3. **Backend International Customer Phone Validation (`server/routes/customerRoutes.js`)**:
    - Replaced the strict `length !== 12` check in `POST /create-customer` and `PUT /update-customer/:id` with `normalizeInternationalPhone()` accepting **8–15 digits** (auto-stripping leading `00` when length > 10), matching the frontend E.164 validation for all country codes (`+32`, `+33`, `+1`, `+243`, etc.).
+4. **Verification & Deployment**:
+   - Verified `node --check server/routes/customerRoutes.js`, `pre-build-check.js` (256 files, 0 errors), `security-check.js --auto-start` (21/21 passed), and `regression-check.js --auto-start` (12/12 passed).
+   - Built Web Portal (`dist_web/`), Electron Desktop (`dist/Global Gate Setup 3.7.29.exe` + `latest.yml`), and Capacitor Android APK (`GlobalGate-v3.7.29.apk`, 17.76 MB), synced to `server/public/downloads/` via `scripts/sync-releases.js`, and pushed to `origin main` (`5b1c16c6` + `86f7d2cd`).
+   - Railway `GG-Project` (`71d2d70b`) confirmed `Active` with `CloudWhatsApp` connected on `+243827722222`.
