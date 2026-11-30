@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { normalizeAndValidatePhone } from '../../../utils/formatUtils';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
 import '../Chartview.css';
@@ -130,21 +131,18 @@ const CustomerFormView2 = ({ onCreateOption, onClose }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const clean1 = (customerCompanyPhone || '').toString().replace(/[^0-9]/g, '');
-    const clean2 = (customerPhone || '').toString().replace(/[^0-9]/g, '');
-
-    if (!clean1) {
-      toast.error("Phone Number 1 is required and must contain exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp).");
+    const res1 = normalizeAndValidatePhone(customerCompanyPhone, 'Phone Number 1', true);
+    if (!res1.ok) {
+      toast.error(res1.error);
       return;
     }
-    if (clean1.length !== 12) {
-      toast.error(`Phone Number 1 must be exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp). You entered ${clean1.length} digits.`);
+    const res2 = normalizeAndValidatePhone(customerPhone, 'Phone Number 2', false);
+    if (!res2.ok) {
+      toast.error(res2.error);
       return;
     }
-    if (clean2 && clean2.length !== 12) {
-      toast.error(`Phone Number 2 must be exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp). You entered ${clean2.length} digits.`);
-      return;
-    }
+    const clean1 = res1.value;
+    const clean2 = res2.value;
 
     const data = {
       customerType, designation, customerFirstName, customerLastName,
@@ -249,7 +247,7 @@ const CustomerFormView2 = ({ onCreateOption, onClose }) => {
             />
           </Grid>
           <Grid item xs={4}>
-            <FormControl sx={{ minWidth: "97%" }}>
+            <FormControl fullWidth sx={{ width: '100%' }}>
               <InputLabel id="Customer">Select Name for Billing</InputLabel>
               <Select
                 required

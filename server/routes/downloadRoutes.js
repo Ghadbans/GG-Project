@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.27';
+const APP_VERSION = '3.7.28';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Invoice Edit Fix: Fixed ReferenceError: useRef is not defined in InvoiceFormUpdate.',
-  'WhatsApp Invoice PDF Discount & Totals: Added DISCOUNT (%) column and accurate SUB TOTAL (TAX EXCLUDED) / TVA / AMOUNT PAID breakdown matching Print-to-PDF 1:1.',
-  'Single Unsaved-Changes Confirmation: Eliminated double confirmation modal when confirming existing Back/Stop-Editing dialogs.'
+  'International Customer Phone Numbers: Customer forms now accept E.164 international phone numbers (8–15 digits, auto-stripping 00 prefix) instead of requiring exactly 12 digits.',
+  'Customer Modal Layout Fix: Fixed Select Name for Billing overlapping Email in Quotation Add Customer modal.',
+  'Invoice Edit & WhatsApp PDF Discount: Fixed Invoice edit crash and added DISCOUNT column + tax breakdown to WhatsApp Invoice PDF.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

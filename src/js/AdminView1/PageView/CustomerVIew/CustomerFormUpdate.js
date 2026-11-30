@@ -1,6 +1,7 @@
 import SmartTextInput from '../../../component/SmartTextInput';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { normalizeAndValidatePhone } from '../../../utils/formatUtils';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -203,22 +204,17 @@ function CustomerFormUpdate() {
 
 
   const validateCustomerPhones = (phone1, phone2) => {
-    const clean1 = (phone1 || '').toString().replace(/[^0-9]/g, '');
-    const clean2 = (phone2 || '').toString().replace(/[^0-9]/g, '');
-
-    if (!clean1) {
-      toast.error("Phone Number 1 is required and must contain exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp).");
+    const res1 = normalizeAndValidatePhone(phone1, 'Phone Number 1', true);
+    if (!res1.ok) {
+      toast.error(res1.error);
       return false;
     }
-    if (clean1.length !== 12) {
-      toast.error(`Phone Number 1 must be exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp). You entered ${clean1.length} digits.`);
+    const res2 = normalizeAndValidatePhone(phone2, 'Phone Number 2', false);
+    if (!res2.ok) {
+      toast.error(res2.error);
       return false;
     }
-    if (clean2 && clean2.length !== 12) {
-      toast.error(`Phone Number 2 must be exactly 12 digits (e.g. 243XXXXXXXXX for WhatsApp). You entered ${clean2.length} digits.`);
-      return false;
-    }
-    return { clean1, clean2 };
+    return { clean1: res1.value, clean2: res2.value };
   };
 
   const handleOpenUpdate = (e) => {

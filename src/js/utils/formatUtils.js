@@ -239,6 +239,28 @@ export const renderStatusBadge = (status, customLabel) => {
   );
 };
 
+export const normalizeAndValidatePhone = (raw, label = 'Phone Number', required = false) => {
+  let cleaned = (raw || '').toString().replace(/[^0-9]/g, '');
+  if (cleaned.startsWith('00') && cleaned.length > 10) {
+    cleaned = cleaned.slice(2);
+  }
+  if (required && !cleaned) {
+    return {
+      ok: false,
+      value: '',
+      error: `${label} is required (include country code, e.g. 243XXXXXXXXX or 32478205830).`
+    };
+  }
+  if (cleaned && (cleaned.length < 8 || cleaned.length > 15)) {
+    return {
+      ok: false,
+      value: cleaned,
+      error: `${label} must be 8 to 15 digits with country code (e.g. 243XXXXXXXXX or 32478205830). You entered ${cleaned.length} digits.`
+    };
+  }
+  return { ok: true, value: cleaned, error: null };
+};
+
 export default {
   safeNumber,
   formatUSD,
@@ -252,6 +274,7 @@ export default {
   getPurchaseReasonDisplay,
   safeString,
   getStatusBadgeStyle,
-  renderStatusBadge
+  renderStatusBadge,
+  normalizeAndValidatePhone
 };
 

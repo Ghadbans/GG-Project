@@ -6520,3 +6520,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.27` (`versionCode 30727`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
    - Verified `node --check server/services/invoicePdfGenerator.js`, `pre-build-check.js` (256 files, 0 errors), `security-check.js --auto-start` (21/21 passed), and `regression-check.js --auto-start` (12/12 passed).
    - Built Web Portal (`dist_web/`), Electron Desktop (`dist/Global Gate Setup 3.7.27.exe` + `latest.yml`), and Capacitor Android APK (`GlobalGate-v3.7.27.apk`, 17.67 MB), synced to `server/public/downloads/` via `scripts/sync-releases.js`, and pushed to `origin main` (`4e3da62c`).
+
+
+### Rule 123: International E.164 Customer Phone Validation & Modal Billing Select Layout Fix (`v3.7.28`)
+
+#### Changes Implemented
+1. **International E.164 Phone Validation (`src/js/utils/formatUtils.js`, `CustomerForm.js`, `CustomerFormUpdate.js`, `CustomerFormView2.js`)**:
+   - Added `normalizeAndValidatePhone(raw, label, required)` to strip non-digits and leading `00` international prefix (when length > 10), accepting standard E.164 phone numbers between **8 and 15 digits** (supporting DRC 12-digit `243...` as well as international numbers like Belgium `+32478205830` / `0032478205830`, France, UK, US, UAE, etc.).
+2. **Billing Select Overlap Fix (`src/js/AdminView1/PageView/CustomerVIew/CustomerFormView2.js`)**:
+   - Updated `Select Name for Billing` `<FormControl>` from `sx={{ minWidth: "97%" }}` to `fullWidth sx={{ width: '100%' }}` so long names never overflow into `Email *`.
+3. **Version Synchronization & Multi-Platform Release (`v3.7.28`)**:
+   - Synchronized `3.7.28` (`versionCode 30728`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
