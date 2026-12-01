@@ -4,7 +4,7 @@
   "webDir": "dist_web",
   "bundledWebRuntime": false,
   "server": {
-    "cleartext": true,
+    "cleartext": false,
     "androidScheme": "https"
   },
   "plugins": {

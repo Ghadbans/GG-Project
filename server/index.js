@@ -181,13 +181,14 @@ io.use((socket, next) => {
     (socket.handshake?.headers?.authorization || '').replace(/^Bearer\s+/i, '').trim() ||
     socket.handshake?.query?.token;
   if (!token) {
-    return next();
+    return next(new Error('Authentication error: Token required'));
   }
   try {
     const secret = getJwtSecret();
-    if (secret) {
-      socket.user = jwt.verify(token, secret);
+    if (!secret) {
+      return next(new Error('Server authentication configuration error'));
     }
+    socket.user = jwt.verify(token, secret);
     return next();
   } catch (err) {
     return next(new Error('Authentication error: Invalid or expired token'));
@@ -288,7 +289,7 @@ app.use('/endpoint/inspection-reports', inspectionReportRoutes);
 const zaynBridgeRoutes = require('./routes/zaynBridgeRoutes');
 app.use('/api/zayn-bridge', zaynBridgeRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.31', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.32', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");

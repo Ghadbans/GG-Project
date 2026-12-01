@@ -1,11 +1,11 @@
 const express = require("express");
 const Route = express.Router();
 
+const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
+
 function branchFilter(req) {
-  const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+  return getAuthorizedBranchFilter(req, req.query?.branchId);
 }
-const { authenticate } = require("../Middleware/auth");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -570,6 +570,19 @@ Route.route("/create-invoice").post(async (req, res, next) => {
 
   if (!isValidCustomer(req.body.customerName)) {
     return res.status(400).json({ message: "Customer Name is required." });
+  }
+  const numCheckFields = ['subTotal', 'totalInvoice', 'balanceDue', 'total', 'shipping'];
+  for (const field of numCheckFields) {
+    if (req.body[field] !== undefined && req.body[field] !== null && req.body[field] !== '' && Number(req.body[field]) < 0) {
+      return res.status(400).json({ message: `Invalid negative value for ${field}` });
+    }
+  }
+  if (Array.isArray(req.body.items)) {
+    for (const item of req.body.items) {
+      if ((item.itemQty !== undefined && Number(item.itemQty) < 0) || (item.itemRate !== undefined && Number(item.itemRate) < 0)) {
+        return res.status(400).json({ message: 'Invoice item quantity and rate must be non-negative' });
+      }
+    }
   }
   //await invoiceSchema
   const  {

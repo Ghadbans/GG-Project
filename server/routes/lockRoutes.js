@@ -107,11 +107,15 @@ Route.route("/release").post(cors(corsOptionsDelegate), async (req, res) => {
 
     try {
         if (force === true) {
-            // Force release: Admin or user clears any lock on this document regardless of who holds it
+            const { isAdminOrCEO } = require('../Middleware/auth');
+            if (!isAdminOrCEO(req.user)) {
+                return res.status(403).json({ error: 'Forbidden: Admin or CEO required to force release locks' });
+            }
             await lockSchema.deleteMany({ documentId, collectionName });
             return res.status(200).json({ msg: "Lock force released" });
         }
-        await lockSchema.deleteMany({ documentId, collectionName, lockedBy });
+        const owner = (req.user && req.user.employeeName) || lockedBy;
+        await lockSchema.deleteMany({ documentId, collectionName, lockedBy: owner });
         res.status(200).json({ msg: "Lock released" });
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -120,6 +124,10 @@ Route.route("/release").post(cors(corsOptionsDelegate), async (req, res) => {
 
 // Force-release any lock on a document
 Route.route("/force-release").post(cors(corsOptionsDelegate), async (req, res) => {
+    const { isAdminOrCEO } = require('../Middleware/auth');
+    if (!isAdminOrCEO(req.user)) {
+        return res.status(403).json({ error: 'Forbidden: Admin or CEO required to force release locks' });
+    }
     const { documentId, collectionName } = req.body;
     try {
         await lockSchema.deleteMany({ documentId, collectionName });

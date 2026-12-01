@@ -1,6 +1,7 @@
 const express = require("express");
 const Route = express.Router();
-const { authenticate } = require("../Middleware/auth");
+const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO } = require("../Middleware/auth");
+const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 const cors = require("cors");
 const multer = require("multer");
@@ -76,7 +77,7 @@ var corsOptionsDelegate = function (req, callback) {
 
 // --- DELETE BRANCH ---
 
-Route.route('/delete-branch').post(async (req, res, next) => {
+Route.route('/delete-branch').post(requireCEO, async (req, res, next) => {
   try {
     const { branchIdToDelete, transferBranchId } = req.body;
     
@@ -1792,21 +1793,22 @@ Route.route("/remove-paymentRate").delete(async (req, res) => {
 
 Route.route("/grantAccess", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
-    await grantAccessSchema
-      .find()
-      .then((result) => {
-        res.json({
-          data: result,
-          message: "Data successfully fetched!",
-          status: 200,
-        });
-      })
-      .catch((err) => {
-        return next(err);
+    try {
+      const query = isAdminOrCEO(req.user)
+        ? {}
+        : { $or: [{ userID: String(req.user?._id || '') }, { employeeName: req.user?.employeeName }] };
+      const result = await grantAccessSchema.find(query);
+      res.json({
+        data: result,
+        message: "Data successfully fetched!",
+        status: 200,
       });
+    } catch (err) {
+      return next(err);
+    }
   }
 );
-Route.route("/get-last-saved-grantAccess").get(async(req,res, next)=>{
+Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res, next)=>{
   try {
     const rawBranchId = req.query.branchId;
     const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
@@ -1818,7 +1820,7 @@ Route.route("/get-last-saved-grantAccess").get(async(req,res, next)=>{
   }
 })
 // Create grantAccess
-Route.route("/create-grantAccess").post(async (req, res, next) => {
+Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
   const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId } = req.body;
   await grantAccessSchema
     .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId })
@@ -1837,9 +1839,9 @@ Route.route("/create-grantAccess").post(async (req, res, next) => {
 
 // Get single grantAccess
 
-Route.route("/get-grantAccess/:id").get(async (req, res, next) => {
+Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next) => {
   await grantAccessSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -1854,7 +1856,7 @@ Route.route("/get-grantAccess/:id").get(async (req, res, next) => {
 
 // Update single grantAccess
 
-Route.route("/update-grantAccess/:id").put(async (req, res, next) => {
+Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
   const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId } = req.body;
   await grantAccessSchema
     .findByIdAndUpdate(
@@ -1877,7 +1879,7 @@ Route.route("/update-grantAccess/:id").put(async (req, res, next) => {
 
 // Delete single grantAccess
 
-Route.route("/delete-grantAccess/:id").delete(async (req, res) => {
+Route.route("/delete-grantAccess/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
   await grantAccessSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1893,7 +1895,7 @@ Route.route("/delete-grantAccess/:id").delete(async (req, res) => {
 
 // Delete all grantAccess
 
-Route.route("/remove-grantAccess").delete(async (req, res) => {
+Route.route("/remove-grantAccess").delete(requireCEOOrAdmin, async (req, res, next) => {
   await grantAccessSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2214,8 +2216,18 @@ Route.route("/delete-hidden/:id").delete(async (req, res) => {
 });
 
 
+const ALLOWED_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif']);
 const storage = multer.memoryStorage();
-const upload = multer({storage})
+const upload = multer({
+  storage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (ALLOWED_IMAGE_MIMES.has(String(file.mimetype || '').toLowerCase())) {
+      return cb(null, true);
+    }
+    return cb(new Error('Unsupported image format'));
+  }
+});
 
 // Post Images
 
@@ -2657,29 +2669,51 @@ Route.route("/payment-Information").get(async (req, res) => {
 
 
 // ─── SECURE BACKUP EXPORT ENDPOINT ─────────────────────────────────────────
-// Called by the daily laptop backup script. Returns all DB collections as JSON.
-const BACKUP_SECRET = 'GG_BACKUP_2026_SECURE';
 const mongoose_backup = require('mongoose');
+const EXCLUDED_BACKUP_COLLECTIONS = new Set(['whatsappcloudsessions', 'system.indexes']);
 
 Route.get('/backup-export', async (req, res) => {
   try {
-    const { secret, col } = req.query;
-    if (secret !== BACKUP_SECRET) {
+    const envSecret = process.env.BACKUP_SECRET;
+    const providedSecret = typeof req.query.secret === 'string' ? req.query.secret : '';
+    let hasValidSecret = false;
+    if (envSecret && providedSecret) {
+      const a = Buffer.from(providedSecret, 'utf8');
+      const b = Buffer.from(envSecret, 'utf8');
+      hasValidSecret = a.length === b.length && crypto.timingSafeEqual(a, b);
+    }
+
+    let hasBackupPermission = isMasterOrCEO(req.user);
+    if (!hasBackupPermission && req.user) {
+      const ga = await grantAccessSchema.findOne({
+        $or: [{ userID: String(req.user._id) }, { employeeName: req.user.employeeName }]
+      }).lean();
+      hasBackupPermission = Boolean(ga && ga.backupVisibility === true);
+    }
+
+    if (!hasBackupPermission && !hasValidSecret) {
       return res.status(403).json({ error: 'Forbidden' });
     }
+
     const db = mongoose_backup.connection.db;
-    
+    const collectionsRaw = await db.listCollections().toArray();
+    const allowedCollections = collectionsRaw
+      .map(c => c.name)
+      .filter(name => !EXCLUDED_BACKUP_COLLECTIONS.has(name));
+
+    const { col } = req.query;
     if (col) {
-      const data = await db.collection(col).find({}).toArray();
+      if (!allowedCollections.includes(col)) {
+        return res.status(403).json({ error: 'Collection not permitted for export' });
+      }
+      const projection = col === 'employeeusers' ? { password: 0, verificationCode: 0 } : {};
+      const data = await db.collection(col).find({}, { projection }).toArray();
       return res.status(200).json({ data });
     }
-    
-    const collectionsRaw = await db.listCollections().toArray();
-    const collections = collectionsRaw.map(c => c.name);
-    
+
     res.status(200).json({
       exportedAt: new Date().toISOString(),
-      collections
+      collections: allowedCollections
     });
   } catch (err) {
     res.status(500).json({ error: err.message });

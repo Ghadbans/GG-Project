@@ -60,7 +60,7 @@ router.get('/template', async (req, res) => {
 });
 
 // 2. Save / Update WhatsApp Invoice Message Template
-router.post('/template', async (req, res) => {
+router.post('/template', verifyWhatsAppAccess, async (req, res) => {
   try {
     const { templateMessage, updatedBy } = req.body;
     if (!templateMessage || !templateMessage.trim()) {
@@ -84,7 +84,7 @@ router.post('/template', async (req, res) => {
 });
 
 // 2.5 Get Sent Invoices History (3-Month Rolling Retention via MongoDB TTL)
-router.get('/history', async (req, res) => {
+router.get('/history', verifyWhatsAppAccess, async (req, res) => {
   try {
     const history = await InvoiceWhatsAppHistory.find().sort({ sentAt: -1 }).limit(500).lean();
     return res.json({ success: true, history: history || [] });
@@ -95,7 +95,7 @@ router.get('/history', async (req, res) => {
 });
 
 // 2.6 Record Sent Invoices History
-router.post('/record-history', async (req, res) => {
+router.post('/record-history', verifyWhatsAppAccess, async (req, res) => {
   try {
     const { records = [], sentBy = 'GG' } = req.body;
     if (!Array.isArray(records) || records.length === 0) {
@@ -121,7 +121,7 @@ router.post('/record-history', async (req, res) => {
 });
 
 // 2.7 Delete Invoices History Item
-router.delete('/history/:id', async (req, res) => {
+router.delete('/history/:id', verifyWhatsAppAccess, async (req, res) => {
   try {
     const { id } = req.params;
     await InvoiceWhatsAppHistory.findByIdAndDelete(id);
@@ -142,7 +142,7 @@ router.get('/cloud-status', (req, res) => {
 });
 
 // 2.9 Disconnect Cloud WhatsApp Session
-router.post('/cloud-disconnect', async (req, res) => {
+router.post('/cloud-disconnect', verifyWhatsAppAccess, async (req, res) => {
   try {
     const result = await cloudWhatsAppService.disconnectCloudWhatsApp();
     return res.json(result);
@@ -152,7 +152,7 @@ router.post('/cloud-disconnect', async (req, res) => {
 });
 
 // 2.10 Reconnect / Reinitialize Cloud WhatsApp
-router.post('/cloud-reconnect', async (req, res) => {
+router.post('/cloud-reconnect', verifyWhatsAppAccess, async (req, res) => {
   try {
     await cloudWhatsAppService.initCloudWhatsApp();
     const status = cloudWhatsAppService.getCloudWhatsAppStatus();

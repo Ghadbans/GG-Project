@@ -68,7 +68,7 @@ function getClientIp(req) {
   const cf = req.headers['cf-connecting-ip'];
   const originSecret = process.env.ORIGIN_VERIFY_SECRET;
   const hasOriginVerify = originSecret && safeEqual(req.headers['x-origin-verify'], originSecret);
-  if (cf && (isCloudflareIp(peer) || req.headers['x-railway-edge'] || hasOriginVerify)) {
+  if (cf && (isCloudflareIp(peer) || hasOriginVerify)) {
     return String(cf).trim();
   }
   return peer;
@@ -115,7 +115,6 @@ const STATIC_ORIGINS = [
   'capacitor://localhost',
   'ionic://localhost',
   // Electron desktop (file:// or custom protocol)
-  'null',
   'file://',
   'app://.'
 ];

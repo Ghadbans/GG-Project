@@ -152,61 +152,60 @@ export default function DocumentAttachmentsModal({
     }
   };
 
-  const getAttachmentFileUrl = (attId, download = false) => {
-    const authToken = typeof localStorage !== 'undefined' ? (localStorage.getItem('token') || '') : '';
-    const params = [];
-    if (download) params.push('download=true');
-    if (authToken) params.push(`token=${encodeURIComponent(authToken)}`);
-    return `${ENDPOINT_URL}/attachment-file/${attId}${params.length ? `?${params.join('&')}` : ''}`;
+  const fetchAttachmentBlobUrl = async (attId, download = false) => {
+    const url = `${ENDPOINT_URL}/attachment-file/${attId}${download ? '?download=true' : ''}`;
+    const res = await axios.get(url, { responseType: 'blob' });
+    return URL.createObjectURL(res.data);
   };
 
   // Direct print handler for item
-  const handleDirectPrint = (att) => {
-    const fileUrl = getAttachmentFileUrl(att._id, false);
-    const contentType = (att.contentType || '').toLowerCase();
-    const isPdf = contentType.includes('pdf') || (att.fileName || '').toLowerCase().endsWith('.pdf');
+  const handleDirectPrint = async (att) => {
+    try {
+      const fileUrl = await fetchAttachmentBlobUrl(att._id, false);
+      const contentType = (att.contentType || '').toLowerCase();
+      const isPdf = contentType.includes('pdf') || (att.fileName || '').toLowerCase().endsWith('.pdf');
 
-    if (isPdf) {
-      const printWindow = window.open(fileUrl, '_blank');
-      if (printWindow) {
-        printWindow.addEventListener('load', () => {
-          printWindow.focus();
-          printWindow.print();
-        });
+      if (isPdf) {
+        const printWindow = window.open(fileUrl, '_blank');
+        if (printWindow) {
+          printWindow.addEventListener('load', () => {
+            printWindow.focus();
+            printWindow.print();
+          });
+        }
+      } else {
+        const printWindow = window.open('', '_blank');
+        if (printWindow) {
+          const doc = printWindow.document;
+          doc.title = att.fileName || 'Attachment';
+          const style = doc.createElement('style');
+          style.textContent = '@page { size: auto; margin: 10mm; } body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; } img { max-width: 100%; max-height: 100vh; object-fit: contain; }';
+          doc.head.appendChild(style);
+          const img = doc.createElement('img');
+          img.src = fileUrl;
+          img.onload = () => { printWindow.print(); printWindow.close(); URL.revokeObjectURL(fileUrl); };
+          doc.body.appendChild(img);
+        }
       }
-    } else {
-      const printWindow = window.open('', '_blank');
-      if (printWindow) {
-        printWindow.document.write(`
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <title>${att.fileName}</title>
-              <style>
-                @page { size: auto; margin: 10mm; }
-                body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-                img { max-width: 100%; max-height: 100vh; object-fit: contain; }
-              </style>
-            </head>
-            <body>
-              <img src="${fileUrl}" onload="window.print(); window.close();" />
-            </body>
-          </html>
-        `);
-        printWindow.document.close();
-      }
+    } catch (e) {
+      toast.error('Failed to print attachment');
     }
   };
 
   // Direct download handler
-  const handleDownload = (att) => {
-    const downloadUrl = getAttachmentFileUrl(att._id, true);
-    const link = document.createElement('a');
-    link.href = downloadUrl;
-    link.download = att.fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownload = async (att) => {
+    try {
+      const downloadUrl = await fetchAttachmentBlobUrl(att._id, true);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = att.fileName || 'Attachment';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
+    } catch (e) {
+      toast.error('Failed to download attachment');
+    }
   };
 
   // Delete handler
@@ -360,14 +359,7 @@ export default function DocumentAttachmentsModal({
                             }}
                           >
                             {isImage ? (
-                              <img
-                                src={getAttachmentFileUrl(att._id, false)}
-                                alt={att.fileName}
-                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                }}
-                              />
+                              <ImageIcon sx={{ color: '#0284c7', fontSize: 22 }} />
                             ) : isPdf ? (
                               <PictureAsPdfIcon sx={{ color: '#dc2626', fontSize: 24 }} />
                             ) : (

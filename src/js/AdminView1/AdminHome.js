@@ -236,7 +236,7 @@ function AdminHome() {
     setBackupProgress({ done: 0, total: 0, phase: 'Connecting...' });
     const encoder = new TextEncoder();
     try {
-      const BASE = `${ENDPOINT_URL}/backup-export?secret=GG_BACKUP_2026_SECURE`;
+      const BASE = `${ENDPOINT_URL}/backup-export`;
 
       // Step 1: Get collection list (fast — no data)
       const listRes = await axios.get(BASE, { timeout: 30000 });
@@ -252,7 +252,7 @@ function AdminHome() {
         while (nextIdx < collections.length) {
           const i = nextIdx++;
           const colName = collections[i];
-          const r = await axios.get(`${BASE}&col=${encodeURIComponent(colName)}`, { timeout: 180000 });
+          const r = await axios.get(`${BASE}?col=${encodeURIComponent(colName)}`, { timeout: 180000 });
           doneCount++;
           setBackupProgress(p => ({ ...p, done: doneCount }));
           results[i] = { colName, docs: r.data.data || [] };

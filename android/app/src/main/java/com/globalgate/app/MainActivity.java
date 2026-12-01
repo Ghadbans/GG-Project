@@ -107,8 +107,17 @@ public class MainActivity extends BridgeActivity {
                             int redirects = 0;
                             while (redirects < 5) {
                                 URL url = new URL(currentUrl);
+                                String scheme = url.getProtocol() != null ? url.getProtocol().toLowerCase() : "";
+                                String host = url.getHost() != null ? url.getHost().toLowerCase() : "";
+                                boolean allowedHost = host.equals("api.globalgate.sarl")
+                                    || host.equals("github.com")
+                                    || host.endsWith(".githubusercontent.com");
+                                if (!"https".equals(scheme) || !allowedHost) {
+                                    emitUpdateEvent("error", 0, "Blocked untrusted update URL");
+                                    return;
+                                }
                                 conn = (HttpURLConnection) url.openConnection();
-                                conn.setInstanceFollowRedirects(true);
+                                conn.setInstanceFollowRedirects(false);
                                 conn.setConnectTimeout(15000);
                                 conn.setReadTimeout(60000);
                                 conn.connect();
@@ -117,7 +126,7 @@ public class MainActivity extends BridgeActivity {
                                     String nextUrl = conn.getHeaderField("Location");
                                     conn.disconnect();
                                     if (nextUrl == null || nextUrl.isEmpty()) break;
-                                    currentUrl = nextUrl;
+                                    currentUrl = new URL(url, nextUrl).toString();
                                     redirects++;
                                     continue;
                                 }
@@ -132,8 +141,14 @@ public class MainActivity extends BridgeActivity {
 
                             int totalLength = conn.getContentLength();
                             File cacheDir = getExternalCacheDir() != null ? getExternalCacheDir() : getCacheDir();
-                            String safeName = (fileName != null && !fileName.isEmpty()) ? fileName : "GlobalGate-update.apk";
+                            String rawName = (fileName != null && !fileName.isEmpty()) ? new File(fileName).getName() : "GlobalGate-update.apk";
+                            String safeName = rawName.replaceAll("[^A-Za-z0-9._-]", "_");
+                            if (!safeName.endsWith(".apk")) safeName = safeName + ".apk";
                             File apkFile = new File(cacheDir, safeName);
+                            if (!apkFile.getCanonicalPath().startsWith(cacheDir.getCanonicalPath() + File.separator)) {
+                                emitUpdateEvent("error", 0, "Invalid update file path");
+                                return;
+                            }
                             if (apkFile.exists()) {
                                 apkFile.delete();
                             }

@@ -291,7 +291,11 @@ Route.route("/Supplier-Information").get(async (req, res) => {
         query.$or = [{ supplierName: regex }, { storeName: regex }, { supplierCompany: regex }, { supplierEmail: regex }, { supplierPhone: regex }];
       }
       if (filterField && filterValue) {
-        query[filterField] = new RegExp(filterValue, 'i');
+        const allowedFields = new Set(['supplierName', 'storeName', 'supplierCompany', 'supplierEmail', 'supplierPhone']);
+        if (allowedFields.has(filterField)) {
+          const safeFilterVal = String(filterValue).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          query[filterField] = new RegExp(safeFilterVal, 'i');
+        }
       }
       const itemI = await SupplierSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
       const totalItem = await SupplierSchema.countDocuments(query);

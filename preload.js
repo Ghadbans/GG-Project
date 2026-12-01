@@ -23,8 +23,6 @@ const electronAPI = {
 
 try {
   contextBridge.exposeInMainWorld('electron', electronAPI);
-} catch (_) {
-  if (typeof window !== 'undefined') {
-    window.electron = electronAPI;
-  }
+} catch (err) {
+  console.error('[Preload] Failed to expose electron bridge via contextBridge:', err);
 }

@@ -145,7 +145,7 @@ function setupWebContentsSpellcheck(targetWin) {
 function createWindow() {
   win = new BrowserWindow({
     webPreferences: {
-      devTools: true,
+      devTools: !app.isPackaged,
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
@@ -206,7 +206,7 @@ function createWindow() {
       submenu: [
         { role: 'reload' },
         { role: 'forceReload' },
-        { role: 'toggleDevTools' },
+        ...(!app.isPackaged ? [{ role: 'toggleDevTools' }] : []),
         { type: 'separator' },
         { role: 'resetZoom' },
         { role: 'zoomIn' },
@@ -350,7 +350,7 @@ function forwardToCloudMarketing(payload) {
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(postData),
-        'x-user-name': payload?.userName || 'GG',
+        'x-user-name': payload?.userName || '',
         'x-user-id': payload?.userId || ''
       },
       timeout: 120000

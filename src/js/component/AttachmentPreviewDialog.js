@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import axios from 'axios';
 import {
   Dialog,
   DialogTitle,
@@ -25,13 +26,33 @@ import { ENDPOINT_URL } from '../apiConfig';
 export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
   const [zoom, setZoom] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [blobUrl, setBlobUrl] = useState('');
   const iframeRef = useRef(null);
 
   useEffect(() => {
-    if (open) {
+    let active = true;
+    let objectUrl = '';
+    if (open && attachment?._id) {
       setZoom(1);
       setLoading(true);
+      setBlobUrl('');
+      axios
+        .get(`${ENDPOINT_URL}/attachment-file/${attachment._id}`, { responseType: 'blob' })
+        .then((res) => {
+          if (!active) return;
+          objectUrl = URL.createObjectURL(res.data);
+          setBlobUrl(objectUrl);
+        })
+        .catch(() => {
+          if (active) setLoading(false);
+        });
+    } else {
+      setBlobUrl('');
     }
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
   }, [open, attachment]);
 
   if (!attachment) return null;
@@ -40,9 +61,7 @@ export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
   const contentType = (attachment.contentType || '').toLowerCase();
   const isPdf = contentType.includes('pdf') || fileName.toLowerCase().endsWith('.pdf');
   const isImage = contentType.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(fileName);
-  const authToken = typeof localStorage !== 'undefined' ? (localStorage.getItem('token') || '') : '';
-  const tokenQuery = authToken ? `token=${encodeURIComponent(authToken)}` : '';
-  const fileUrl = `${ENDPOINT_URL}/attachment-file/${attachment._id}${tokenQuery ? `?${tokenQuery}` : ''}`;
+  const fileUrl = blobUrl;
 
   const handleZoomIn = () => setZoom(prev => Math.min(prev + 0.25, 3));
   const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.25, 0.5));
@@ -66,40 +85,38 @@ export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
           printWindow.print();
         });
       }
-    } else if (isImage) {
+    } else if (isImage && fileUrl) {
       const printWindow = window.open('', '_blank');
       if (printWindow) {
-        printWindow.document.write(`
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <title>${fileName}</title>
-              <style>
-                @page { size: auto; margin: 10mm; }
-                body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #fff; }
-                img { max-width: 100%; max-height: 100vh; object-fit: contain; }
-              </style>
-            </head>
-            <body>
-              <img src="${fileUrl}" onload="window.print(); window.close();" />
-            </body>
-          </html>
-        `);
-        printWindow.document.close();
+        const doc = printWindow.document;
+        doc.title = fileName;
+        const style = doc.createElement('style');
+        style.textContent = '@page { size: auto; margin: 10mm; } body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #fff; } img { max-width: 100%; max-height: 100vh; object-fit: contain; }';
+        doc.head.appendChild(style);
+        const img = doc.createElement('img');
+        img.src = fileUrl;
+        img.onload = () => { printWindow.print(); printWindow.close(); };
+        doc.body.appendChild(img);
       }
-    } else {
+    } else if (fileUrl) {
       window.open(fileUrl, '_blank');
     }
   };
 
-  const handleDownload = () => {
-    const downloadUrl = `${ENDPOINT_URL}/attachment-file/${attachment._id}?download=true${tokenQuery ? `&${tokenQuery}` : ''}`;
-    const link = document.createElement('a');
-    link.href = downloadUrl;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownload = async () => {
+    try {
+      const res = await axios.get(`${ENDPOINT_URL}/attachment-file/${attachment._id}?download=true`, { responseType: 'blob' });
+      const downloadUrl = URL.createObjectURL(res.data);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
+    } catch (e) {
+      console.error('Download failed:', e);
+    }
   };
 
   return (

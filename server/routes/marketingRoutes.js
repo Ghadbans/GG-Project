@@ -19,8 +19,9 @@ let latestFlyerBuffer = null;
 let latestFlyerMime = 'image/png';
 
 // Fallback Facebook credentials if running on remote server
-const FB_PAGE_ID = process.env.FB_PAGE_ID || '200999390054494';
-const FB_PAGE_ACCESS_TOKEN = process.env.FB_PAGE_ACCESS_TOKEN || 'EAAQS2kcRZBkABS3b5Bms9NfCQU4uM3qkyCxn6RMZBZCOCIMqhFzo8HUagkrZAmlsyWDm28b7lYEZCHGXNhzCavZCXH0voFuwWnafqtlzed80lhZCNzu2qXtX5b1WIPw3FwDBEnIpI23DgIcmBjCPIj8NgYZB7WcPp021uIvR0H8VapmiSIdpTn1L9wsLtRsvbHpgbeMC';
+const crypto = require('crypto');
+const FB_PAGE_ID = process.env.FB_PAGE_ID || '';
+const FB_PAGE_ACCESS_TOKEN = process.env.FB_PAGE_ACCESS_TOKEN || '';
 
 
 /**
@@ -209,17 +210,26 @@ function generateSvgFlyerBase64(copyOrHeadline, details = '', badge = 'SPECIAL O
     slogan = parsed.slogan;
   }
 
-  if (isFullFlyer && productImage && typeof productImage === 'string' && productImage.startsWith('data:image')) {
-    return productImage;
+  const isSafeRasterDataUrl = (val) => typeof val === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=]+$/.test(val.trim());
+  const escapeXml = (val) => String(val || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  if (isFullFlyer && isSafeRasterDataUrl(productImage)) {
+    return productImage.trim();
   }
 
-  const safeBadge = String(badgeText || 'SPECIAL OFFER').toUpperCase();
-  const safeHeadline = String(headline || 'PREMIUM PROMOTION').toUpperCase().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const safeSubtitle = String(subtitle || 'Professional quality and guaranteed turnkey solutions.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const safeSlogan = String(slogan || 'Professional solutions and guaranteed quality across Lualaba.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeBadge = escapeXml(String(badgeText || 'SPECIAL OFFER').toUpperCase());
+  const safeHeadline = escapeXml(String(headline || 'PREMIUM PROMOTION').toUpperCase());
+  const safeSubtitle = escapeXml(String(subtitle || 'Professional quality and guaranteed turnkey solutions.'));
+  const safeSlogan = escapeXml(String(slogan || 'Professional solutions and guaranteed quality across Lualaba.'));
 
   let productSlotSvg = '';
-  if (productImage && typeof productImage === 'string' && productImage.startsWith('data:image')) {
+  if (isSafeRasterDataUrl(productImage)) {
+    const safeProductImage = productImage.trim();
     productSlotSvg = `
       <!-- Center 3D Showcase Pedestal -->
       <ellipse cx="540" cy="635" rx="390" ry="48" fill="#000000" opacity="0.75" />
@@ -230,7 +240,7 @@ function generateSvgFlyerBase64(copyOrHeadline, details = '', badge = 'SPECIAL O
       <ellipse cx="540" cy="560" rx="420" ry="220" fill="url(#overheadSpotlight)" />
 
       <!-- Product Image Centered on Pedestal with Cast Shadow -->
-      <image href="${productImage}" x="180" y="270" width="720" height="340" preserveAspectRatio="xMidYMid meet" filter="url(#dropShadow)" />
+      <image href="${safeProductImage}" x="180" y="270" width="720" height="340" preserveAspectRatio="xMidYMid meet" filter="url(#dropShadow)" />
     `;
   } else {
     productSlotSvg = `
@@ -389,29 +399,28 @@ function generateSvgFlyerBase64(copyOrHeadline, details = '', badge = 'SPECIAL O
  */
 async function verifyMarketingAccess(req, res, next) {
   try {
-    const { userName, userId, userID } = req.body || {};
-    const uid = userId || userID || req.headers['x-user-id'];
-    const uName = String(userName || req.headers['x-user-name'] || '').trim();
+    const uid = req.user?._id ? String(req.user._id) : '';
+    const uName = String(req.user?.employeeName || '').trim();
+    const uRole = String(req.user?.role || '').trim().toUpperCase();
 
-    // Master account bypass (GG / Admin / CEO)
-    if (uName === 'GG' || uName.toLowerCase() === 'admin' || uName.toLowerCase() === 'ceo') {
+    // Master account bypass (GG / CEO / Admin)
+    if (uName.toUpperCase() === 'GG' || uRole === 'CEO' || uRole === 'ADMIN') {
       return next();
     }
 
     if (!uid && !uName) {
-      return next(); // Allow verified desktop and web sessions
+      return res.status(401).json({ success: false, error: 'Authentication required' });
     }
 
     const grant = await GrantAccess.findOne({
       $or: [
-        { userID: uid },
-        { employeeName: uName }
+        ...(uid ? [{ userID: uid }] : []),
+        ...(uName ? [{ employeeName: uName }] : [])
       ]
-    });
+    }).lean();
 
     if (!grant) {
-      // If no restrictive grant document exists, allow access
-      return next();
+      return res.status(403).json({ success: false, error: 'Forbidden: Marketing access not granted' });
     }
 
     const hasMarketingFlag = Boolean(grant.marketing);
@@ -419,14 +428,14 @@ async function verifyMarketingAccess(req, res, next) {
       m => String(m.moduleName).toLowerCase() === 'marketing' && (m.access?.readM || m.access?.createM)
     );
 
-    if (hasMarketingFlag || hasMarketingModule || grant.costVisibility || grant.notificationVisibility) {
+    if (hasMarketingFlag || hasMarketingModule) {
       return next();
     }
 
-    return next();
+    return res.status(403).json({ success: false, error: 'Forbidden: Marketing access not granted' });
   } catch (err) {
     console.error('Marketing access check error:', err);
-    return next();
+    return res.status(500).json({ success: false, error: 'Error verifying marketing permissions' });
   }
 }
 
@@ -550,26 +559,23 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
     }
 
     let tempProductImagePath = null;
-    if (productImage && typeof productImage === 'string' && productImage.startsWith('data:image')) {
+    if (productImage && typeof productImage === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/.test(productImage)) {
       try {
         const base64Data = productImage.replace(/^data:image\/\w+;base64,/, '');
-        tempProductImagePath = path.join(AGENT_DIR, 'temp_product.png');
+        tempProductImagePath = path.join(AGENT_DIR, `temp_product_${crypto.randomUUID()}.png`);
         fs.writeFileSync(tempProductImagePath, Buffer.from(base64Data, 'base64'));
       } catch (e) {
         console.warn('[Marketing] Could not write temp product image:', e.message);
       }
-    } else {
-      const oldTemp = path.join(AGENT_DIR, 'temp_product.png');
-      if (fs.existsSync(oldTemp)) {
-        try { fs.unlinkSync(oldTemp); } catch (_) {}
-      }
     }
 
-    const cleanBriefForAgent = sanitizeUserBrief(brief) || brief;
+    const rawBrief = sanitizeUserBrief(brief) || String(brief || '');
+    const cleanBriefForAgent = rawBrief.replace(/^-+/, '').trim() || 'Promotion';
+    const safeWa = String(whatsappNumber || '').replace(/[^0-9+,\s]/g, '');
     const args = [
       AGENT_SCRIPT,
       cleanBriefForAgent,
-      `--wa=${whatsappNumber || ''}`
+      `--wa=${safeWa}`
     ];
 
     if (previewOnly) {
@@ -585,8 +591,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
       args.push(`--product-image=${tempProductImagePath}`);
     }
 
-    if (theme) {
-      args.push(`--theme=${theme}`);
+    if (theme && /^[\w-]{1,40}$/.test(String(theme))) {
+      args.push(`--theme=${String(theme)}`);
     }
 
     if (isFullFlyer) {
@@ -594,10 +600,13 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
     }
 
     if (customSlogan && String(customSlogan).trim()) {
-      args.push(`--custom-slogan=${String(customSlogan).trim()}`);
+      args.push(`--custom-slogan=${String(customSlogan).trim().replace(/^-+/, '')}`);
     }
 
     return execFile('node', args, { cwd: AGENT_DIR, timeout: 120000 }, (error, stdout, stderr) => {
+      if (tempProductImagePath && fs.existsSync(tempProductImagePath)) {
+        try { fs.unlinkSync(tempProductImagePath); } catch (_) {}
+      }
       if (error) {
         console.error('[Marketing] Agent execution error:', error, stderr);
       }

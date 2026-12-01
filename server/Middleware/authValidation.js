@@ -72,23 +72,13 @@ const resetPasswordSchema = Joi.object({
     'string.empty': 'Current password is required',
     'any.required': 'Current password is required'
   }),
-  newPassword: Joi.string().min(4).max(128).required().messages({
-    'string.min': 'New password must be at least 4 characters long',
+  newPassword: Joi.string().min(6).max(128).required().messages({
+    'string.min': 'New password must be at least 6 characters long',
     'string.empty': 'New password is required',
     'any.required': 'New password is required'
   }),
-  employeeEmail: Joi.string().email().trim().required().messages({
-    'string.email': 'Valid email is required',
-    'any.required': 'Email is required'
-  }),
-  employeeName: Joi.string().trim().required().messages({
-    'string.empty': 'Employee Name is required',
-    'any.required': 'Employee Name is required'
-  }),
-  role: Joi.string().trim().required().messages({
-    'string.empty': 'Role is required',
-    'any.required': 'Role is required'
-  })
+  employeeEmail: Joi.string().email().trim().optional().allow('', null),
+  employeeName: Joi.string().trim().optional().allow('', null)
 });
 
 const logoutSchema = Joi.object({

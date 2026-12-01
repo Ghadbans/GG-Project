@@ -5,7 +5,7 @@ const crypto =require("crypto");
 const nodemailer=require("nodemailer");
 const User = require("../model/employeeUserSchema");
 const notificationSchema = require("../model/notificationSchema");
-const { getJwtSecret } = require("../Middleware/auth");
+const { getJwtSecret, invalidateUserAuthCache, isMasterOrCEO } = require("../Middleware/auth");
 const { setgroups } = require('process');
 
 
@@ -15,6 +15,13 @@ const register = async (req, res, next) => {
     
     if (!employeeName || !password || !role) {
       return res.status(400).json({ message: 'Name, password, and role are required' });
+    }
+    const allowedRoles = ['User', 'Admin', 'CEO', 'Staff', 'Manager', 'Technician'];
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({ message: 'Invalid role specified' });
+    }
+    if (String(role).trim().toUpperCase() === 'CEO' && !isMasterOrCEO(req.user)) {
+      return res.status(403).json({ message: 'Forbidden: Only CEO can create a CEO account' });
     }
 
     const existingUser = await User.findOne({ employeeName });
@@ -111,12 +118,13 @@ const register = async (req, res, next) => {
         return res.status(404).json({ message: 'User not found' });
       }
       // Generate reset code and set expiration
-      const resetToken = crypto.randomBytes(20).toString('hex');
-      const generatecode=()=> {
-        return Math.random().toString(36).substring(7);
+      const gmailUser = process.env.GMAIL_USER;
+      const gmailPass = process.env.GMAIL_APP_PASSWORD;
+      if (!gmailUser || !gmailPass) {
+        return res.status(503).json({ message: 'Password reset email service is not configured' });
       }
-      const verificationCode = generatecode();
-      const codeExpiration = new Date(Date.now() + 3600000);
+      const verificationCode = String(crypto.randomInt(100000, 999999));
+      const codeExpiration = Date.now() + 3600000;
       user.verificationCode = verificationCode;
       user.codeExpiration = codeExpiration; // code expiration in 1 hour
       await user.save();
@@ -124,12 +132,12 @@ const register = async (req, res, next) => {
       const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: process.env.GMAIL_USER || 'emmanuelcibembe3@gmail.com',
-          pass: process.env.GMAIL_APP_PASSWORD || 'pols znwz iqqf tlit'
+          user: gmailUser,
+          pass: gmailPass
         }
       });
       const mailOptions = {
-        from: 'emmanuelcibembe3@gmail.com',
+        from: gmailUser,
         to: user.employeeEmail,
         subject: 'Password Reset',
         html: `<p>You requested a password reset from global gate app. here is 
@@ -143,32 +151,22 @@ const register = async (req, res, next) => {
   }; 
   const resetPassword = async (req, res, next) => {
     try {
-      const {oldPassword, newPassword, employeeEmail, employeeName, role} = req.body;
-      const cleanEmail = (employeeEmail || '').trim();
-      const cleanName = (employeeName || '').trim();
-      const safeEmail = cleanEmail.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const safeName = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-      let user = await User.findOne({
-        $or: [
-          { employeeEmail: { $regex: new RegExp('^' + safeEmail + '$', 'i') } },
-          { employeeName: { $regex: new RegExp('^' + safeName + '$', 'i') } }
-        ]
-      });
-      if (!user && cleanEmail) {
-        user = await User.findOne({ employeeEmail: cleanEmail });
+      const { oldPassword, newPassword } = req.body;
+      const userId = req.user && req.user._id;
+      if (!userId) {
+        return res.status(401).json({ message: 'Authentication required' });
       }
+      const user = await User.findById(userId);
       if (user) {
-        const passwordMatch = await bcrypt.compare(oldPassword, user.password)
+        const passwordMatch = await bcrypt.compare(oldPassword, user.password);
         if (passwordMatch) {
-         const hashedPassword = await bcrypt.hash(newPassword, 10);
-        user.password = hashedPassword;
-        user.employeeName = employeeName;
-        user.role = role;
-        await user.save();
-        res.status(200).json({ message: 'Password Changed successfully' });  
+          const hashedPassword = await bcrypt.hash(newPassword, 10);
+          user.password = hashedPassword;
+          await user.save();
+          invalidateUserAuthCache(user._id);
+          res.status(200).json({ message: 'Password Changed successfully' });
         } else {
-          res.status(401).json({ message: 'Invalid Password' });    
+          res.status(401).json({ message: 'Invalid Password' });
         }
       } else {
         res.status(404).json({ message: 'User not found' });
@@ -180,13 +178,13 @@ const register = async (req, res, next) => {
 
   const logout = async (req, res, next) => {
     try {
-      const { employeeName, role, branchId, userId } = req.body;
-      const name = (employeeName || '').trim() || 'User';
-      const userRole = (role || '').trim() || 'Staff';
-      const bId = branchId || 'HQ';
+      const name = (req.user?.employeeName || '').trim() || 'User';
+      const userRole = (req.user?.role || '').trim() || 'Staff';
+      const userId = req.user?._id ? String(req.user._id) : '';
+      const bId = req.user?.branchId || req.body?.branchId || 'HQ';
 
       const logoutNotification = new notificationSchema({
-        idInfo: userId ? String(userId) : '',
+        idInfo: userId,
         person: `${name} Logged Out`,
         reason: `User ${name} (${userRole}) logged out of the system`,
         dateNotification: new Date(),

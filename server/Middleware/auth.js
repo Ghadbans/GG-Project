@@ -86,4 +86,63 @@ const authenticate = async (req, res, next) => {
   }
 };
 
-module.exports = { authenticate, getJwtSecret, invalidateUserAuthCache };
+function isMasterOrCEO(user) {
+  if (!user) return false;
+  const role = String(user.role || '').trim().toUpperCase();
+  const name = String(user.employeeName || '').trim().toUpperCase();
+  return role === 'CEO' || name === 'GG';
+}
+
+function isAdminOrCEO(user) {
+  if (!user) return false;
+  const role = String(user.role || '').trim().toUpperCase();
+  return isMasterOrCEO(user) || role === 'ADMIN';
+}
+
+function requireCEO(req, res, next) {
+  if (!isMasterOrCEO(req.user)) {
+    return res.status(403).json({ message: 'Forbidden: CEO authorization required' });
+  }
+  return next();
+}
+
+function requireCEOOrAdmin(req, res, next) {
+  if (!isAdminOrCEO(req.user)) {
+    return res.status(403).json({ message: 'Forbidden: Admin or CEO authorization required' });
+  }
+  return next();
+}
+
+function getAuthorizedBranchFilter(req, requestedBranchId) {
+  const reqBranch = (requestedBranchId || '').trim();
+  if (isMasterOrCEO(req.user)) {
+    return reqBranch && reqBranch !== 'ALL' ? { branchId: reqBranch } : {};
+  }
+  const allowedBranches = Array.isArray(req.user?.branches) && req.user.branches.length > 0
+    ? req.user.branches.map((b) => String(b).trim()).filter(Boolean)
+    : (req.user?.branchId ? [String(req.user.branchId).trim()] : []);
+
+  if (allowedBranches.length === 0 || allowedBranches.includes('ALL')) {
+    return reqBranch && reqBranch !== 'ALL' ? { branchId: reqBranch } : {};
+  }
+  if (reqBranch && reqBranch !== 'ALL') {
+    if (allowedBranches.includes(reqBranch)) {
+      return { branchId: reqBranch };
+    }
+    return { branchId: allowedBranches[0] };
+  }
+  return allowedBranches.length === 1
+    ? { branchId: allowedBranches[0] }
+    : { branchId: { $in: allowedBranches } };
+}
+
+module.exports = {
+  authenticate,
+  getJwtSecret,
+  invalidateUserAuthCache,
+  isMasterOrCEO,
+  isAdminOrCEO,
+  requireCEO,
+  requireCEOOrAdmin,
+  getAuthorizedBranchFilter
+};

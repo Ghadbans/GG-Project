@@ -199,11 +199,17 @@ export default function FleetFormUpdate() {
   const handlePrintSlip = () => {
     const printContent = document.getElementById('printable-maintenance-slip');
     if (!printContent) return;
+    const safeServiceName = String(selectedSlipOrder?.serviceName || 'Order')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
     const printWindow = window.open('', '', 'width=900,height=700');
     printWindow.document.write(`
       <html>
         <head>
-          <title>Maintenance Slip - ${selectedSlipOrder?.serviceName || 'Order'}</title>
+          <title>Maintenance Slip - ${safeServiceName}</title>
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 25px; color: #1e293b; }
             table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }

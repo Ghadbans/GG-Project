@@ -1,10 +1,30 @@
 const express = require("express");
 const Route = express.Router();
 const multer = require("multer");
+const { getAuthorizedBranchFilter } = require("../Middleware/auth");
+
+const SAFE_INLINE_MIMES = new Set([
+  'image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif', 'application/pdf'
+]);
+const ALLOWED_UPLOAD_MIMES = new Set([
+  ...SAFE_INLINE_MIMES,
+  'text/plain', 'text/csv', 'application/msword', 'application/vnd.ms-excel',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/octet-stream'
+]);
+
 const storage = multer.memoryStorage();
 const upload = multer({
   storage,
-  limits: { fileSize: 15 * 1024 * 1024 } // 15MB maximum per file
+  limits: { fileSize: 15 * 1024 * 1024 }, // 15MB maximum per file
+  fileFilter: (req, file, cb) => {
+    const mime = String(file.mimetype || '').toLowerCase();
+    if (!ALLOWED_UPLOAD_MIMES.has(mime)) {
+      return cb(new Error('Unsupported or unsafe attachment file type'));
+    }
+    return cb(null, true);
+  }
 });
 
 const attachmentSchema = require("../model/attachmentSchema");
@@ -66,8 +86,9 @@ Route.post("/upload-attachment", upload.any(), async (req, res, next) => {
 Route.get("/attachments/:documentId", async (req, res, next) => {
   try {
     const documentId = req.params.documentId;
+    const branchScope = getAuthorizedBranchFilter(req, req.query?.branchId);
     const attachments = await attachmentSchema
-      .find({ documentId: String(documentId).trim() })
+      .find({ documentId: String(documentId).trim(), ...branchScope })
       .select("-data")
       .sort({ createdAt: -1 })
       .lean();
@@ -86,15 +107,18 @@ Route.get("/attachments/:documentId", async (req, res, next) => {
 // 3. Stream File for Inline Preview or Direct Download
 Route.get("/attachment-file/:id", async (req, res, next) => {
   try {
-    const attachment = await attachmentSchema.findById(req.params.id);
+    const branchScope = getAuthorizedBranchFilter(req, req.query?.branchId);
+    const attachment = await attachmentSchema.findOne({ _id: req.params.id, ...branchScope });
     if (!attachment || !attachment.data) {
       return res.status(404).send("Attachment not found");
     }
 
-    const isDownload = req.query.download === "true";
+    const mime = String(attachment.contentType || "application/octet-stream").toLowerCase();
+    const isDownload = req.query.download === "true" || !SAFE_INLINE_MIMES.has(mime);
     const disposition = isDownload ? "attachment" : "inline";
 
-    res.set("Content-Type", attachment.contentType || "application/octet-stream");
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Content-Type", isDownload && !SAFE_INLINE_MIMES.has(mime) ? "application/octet-stream" : mime);
     res.set("Content-Length", attachment.fileSize || attachment.data.length);
     res.set(
       "Content-Disposition",

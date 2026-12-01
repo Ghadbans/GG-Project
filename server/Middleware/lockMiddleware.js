@@ -1,8 +1,7 @@
 const lockSchema = require('../model/lockSchema');
 
 const verifyLock = async (req, res, next) => {
-    // We expect the frontend to send the lock owner's ID in a custom header
-    const lockedBy = req.headers['x-lock-user'];
+    const lockedBy = (req.user && req.user.employeeName) || req.headers['x-lock-user'];
     const documentId = req.params.id; // For update routes, the ID is usually in req.params.id
     
     // Determine collection name from the originalUrl. E.g. /endpoint/update-invoice/123 -> invoice
@@ -25,7 +24,7 @@ const verifyLock = async (req, res, next) => {
     // Allow balance/payment/status updates without requiring an interactive edit lock
     const bodyKeys = Object.keys(req.body || {});
     const isBalanceOnlyUpdate = bodyKeys.length > 0 && bodyKeys.every(k => ['total', 'balanceDue', 'status', 'credit', 'synced', 'tax'].includes(k));
-    if (isBalanceOnlyUpdate || req.headers['x-system-bypass'] === 'true') {
+    if (isBalanceOnlyUpdate) {
         return next();
     }
 

@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
     }
 
     if (search && search.trim()) {
-      const term = search.trim();
+      const term = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       query.$or = [
         { reportCode: { $regex: term, $options: 'i' } },
         { subject: { $regex: term, $options: 'i' } },

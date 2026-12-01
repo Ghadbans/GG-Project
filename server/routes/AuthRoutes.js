@@ -1,6 +1,6 @@
 const express = require('express');
 const { register, login, logout, requestPasswordReset, resetPassword } = require('../Controller/auth');
-const { authenticate } = require('../Middleware/auth');
+const { authenticate, requireCEOOrAdmin } = require('../Middleware/auth');
 const { loginLimiter, passwordResetLimiter } = require('../Middleware/rateLimiter');
 const {
   validateLogin,
@@ -12,10 +12,10 @@ const {
 
 const Router = express.Router();
 
-Router.post('/register', authenticate, validateRegister, register);
+Router.post('/register', authenticate, requireCEOOrAdmin, validateRegister, register);
 Router.post('/login', loginLimiter, validateLogin, login);
-Router.post('/logout', validateLogout, logout);
+Router.post('/logout', authenticate, validateLogout, logout);
 Router.post('/requestpasswordreset', passwordResetLimiter, validateRequestPasswordReset, requestPasswordReset);
-Router.post('/passwordreset', passwordResetLimiter, validateResetPassword, resetPassword);
+Router.post('/passwordreset', authenticate, passwordResetLimiter, validateResetPassword, resetPassword);
 
 module.exports = Router;

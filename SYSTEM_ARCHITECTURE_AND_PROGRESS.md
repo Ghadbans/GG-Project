@@ -6578,3 +6578,32 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Verified `pre-build-check.js` (256 source files, 0 errors) and `npm run build` (`webpack.prod.js`, `webpack.web.prod.js`, `copy-web.js` → `dist_web/`).
    - Built Electron desktop installer (`npm run dist` → `dist/Global Gate Setup 3.7.31.exe`, 98.04 MB + `latest.yml`) and synced to `server/public/downloads/` (`Global Gate Setup 3.7.31.exe`, `Global Gate Setup.exe`, `GlobalGateSetup.exe`, `latest.yml`, `version.json`) via `scripts/sync-releases.js` for Electron auto-update.
    - Pushed to `origin main` (`0930430c`, `fe1a9c6d`, `b05e92cb`).
+
+
+### Rule 127: Full-Stack Security Audit & Hardening (`v3.7.32`)
+
+#### Changes Implemented
+1. **Authentication, Password Reset & RBAC (`server/Controller/auth.js`, `server/Middleware/auth.js`, `server/Middleware/authValidation.js`, `server/routes/AuthRoutes.js`, `server/routes/employeeRoutes.js`, `server/routes/Routes.js`)**:
+   - Fixed `POST /auth/passwordreset` to require `authenticate`, derive target user from `req.user._id`, remove `role`/`employeeName` mutation, and call `invalidateUserAuthCache(user._id)`.
+   - Restricted `POST /auth/register` to `CEO`/`Admin` (`requireCEOOrAdmin`) with explicit role allowlist; authenticated `POST /auth/logout` from `req.user`.
+   - Removed hardcoded Gmail App Password fallback in `requestPasswordReset` (using `crypto.randomInt(100000, 999999)` and requiring `GMAIL_USER`/`GMAIL_APP_PASSWORD`).
+   - Protected `/endpoint/employeeuser*` with `requireCEOOrAdmin`, excluded `-password -verificationCode`, hashed passwords on create/update, and replaced `$set: req.body` with allowlisted fields.
+   - Scoped `GET /endpoint/grantAccess` to caller's own record for non-admin/CEO users; restricted `create-grantAccess`, `update-grantAccess/:id`, `delete-grantAccess/:id`, and `POST /endpoint/delete-branch` to `CEO`/`Admin`.
+   - Removed hardcoded `GG_BACKUP_2026_SECURE` from `Routes.js` and `AdminHome.js`; protected `/endpoint/backup-export` with `CEO`/`GrantAccess.backupVisibility` (or `process.env.BACKUP_SECRET` via `timingSafeEqual`) and collection allowlist.
+2. **Marketing, WhatsApp, Locks, Branch Scoping, Uploads & Financials (`marketingRoutes.js`, `invoiceWhatsAppRoutes.js`, `lockMiddleware.js`, `lockRoutes.js`, `attachmentRoutes.js`, `customerRoutes.js`, `invoiceRoutes.js`, `itemRoutes.js`, `supplierRoutes.js`, `inspectionReportRoutes.js`)**:
+   - Removed hardcoded `FB_PAGE_ACCESS_TOKEN` fallback; fixed fail-open `verifyMarketingAccess` to fail closed (`403`) using `req.user`; XML-escaped SVG flyer fields and restricted `productImage` to raster data URIs; sanitized `execFile` args and used `crypto.randomUUID()` temp files.
+   - Protected `/template`, `/history*`, `/cloud-disconnect`, and `/cloud-reconnect` in `invoiceWhatsAppRoutes.js` with `verifyWhatsAppAccess`.
+   - Removed `x-system-bypass: true` header bypass in `verifyLock` and restricted `/api/locks/force-release` to `CEO`/`Admin`.
+   - Enforced server-side `getAuthorizedBranchFilter` across `customerRoutes.js`, `invoiceRoutes.js`, `itemRoutes.js`, `employeeRoutes.js`, and `attachmentRoutes.js`, plus `fromBranchId` authorization on `/transfer-item`.
+   - Added multer `fileSize` + MIME allowlists on `attachmentRoutes.js`, `Routes.js` (`/upload-image`), and `itemRoutes.js` (`/upload-image-item/:id`), and forced `Content-Disposition: attachment` + `nosniff` on `/attachment-file/:id` for non-raster/PDF files.
+   - Added non-negative validation on `create-invoice` totals/items and escaped `RegExp` + allowlisted `filterField` on paginated search endpoints.
+3. **Socket.IO, Rate-Limit IP & CORS (`server/index.js`, `server/Middleware/security.js`)**:
+   - Rejected unauthenticated Socket.IO handshakes in `io.use`; removed spoofable `x-railway-edge` check from `getClientIp()` and `'null'` from CORS `STATIC_ORIGINS`.
+4. **Web SPA, Electron Desktop & Capacitor Android (`AttachmentPreviewDialog.js`, `DocumentAttachmentsModal.js`, `FleetFormUpdate.js`, `src/js/index.js`, `RequireAuth.js`, `main.js`, `preload.js`, `MainActivity.java`, `AndroidManifest.xml`, `capacitor.config.json`)**:
+   - Replaced `document.write()` HTML interpolation with safe DOM creation (`createElement`/`textContent`) and HTML escaping; replaced `?token=` attachment URLs with authenticated Axios `blob` + `URL.createObjectURL()`.
+   - Removed `localStorage.getItem('Name') === 'GG'` GrantAccess mutation in `src/js/index.js` and failed closed on missing JWT `exp` in `RequireAuth.js`.
+   - Removed `preload.js` catch fallback, gated Electron `devTools` on `!app.isPackaged`, and removed the `'GG'` default `x-user-name` fallback in `main.js`.
+   - Locked `MainActivity.java` `AndroidAppUpdater.downloadAndInstallApk` to `https://api.globalgate.sarl` / GitHub Releases over HTTPS (no unvalidated redirects), sanitized `fileName` inside `cacheDir`, and set `allowBackup="false"` and `usesCleartextTraffic="false"` (`cleartext: false`).
+5. **Version Synchronization & Verification (`v3.7.32`)**:
+   - Synchronized `3.7.32` (`versionCode 30732`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (256 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).

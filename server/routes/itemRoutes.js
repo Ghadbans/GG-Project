@@ -1,15 +1,25 @@
 const express = require("express");
 const Route = express.Router();
 
+const { authenticate, getAuthorizedBranchFilter, isMasterOrCEO } = require("../Middleware/auth");
+
 function branchFilter(req) {
-  const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+  return getAuthorizedBranchFilter(req, req.query?.branchId);
 }
-const { authenticate } = require("../Middleware/auth");
 const cors = require("cors");
 const multer = require("multer");
+const ALLOWED_ITEM_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif']);
 const storage = multer.memoryStorage();
-const upload = multer({storage});
+const upload = multer({
+  storage,
+  limits: { fileSize: 15 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (ALLOWED_ITEM_IMAGE_MIMES.has(String(file.mimetype || '').toLowerCase())) {
+      return cb(null, true);
+    }
+    return cb(new Error('Unsupported item image format'));
+  }
+});
 
 let customerSchema = require("../model/Model");
 let dailyExpenseSchema = require("../model/dailyExpenseSchema");
@@ -1415,10 +1425,21 @@ Route.route("/transfer-item").post(cors(corsOptionsDelegate), async (req, res, n
       return res.status(400).json({ error: "Source and destination branches cannot be the same." });
     }
 
+    if (!isMasterOrCEO(req.user)) {
+      const userBranch = String(req.user?.branchId || '').trim();
+      const userBranches = Array.isArray(req.user?.branches) ? req.user.branches.map(b => String(b).trim()) : [];
+      if (userBranch && userBranch !== 'ALL' && fromBranchId !== userBranch && !userBranches.includes(fromBranchId)) {
+        return res.status(403).json({ error: "Forbidden: cannot transfer stock from an unauthorized branch." });
+      }
+    }
+
     // 1. Find source item
     const sourceItem = await itemSchema.findById(itemId);
     if (!sourceItem) {
       return res.status(404).json({ error: "Source item not found." });
+    }
+    if (String(sourceItem.branchId || 'HQ') !== String(fromBranchId)) {
+      return res.status(400).json({ error: "Source item does not belong to the specified fromBranchId." });
     }
 
     if (parseFloat(sourceItem.itemQuantity || 0) < transferQty) {

@@ -17,7 +17,7 @@ function isStoredTokenValid() {
     if (decoded && typeof decoded.exp === "number") {
       return decoded.exp * 1000 > Date.now();
     }
-    return true;
+    return false;
   } catch (e) {
     return false;
   }

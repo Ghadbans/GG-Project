@@ -52,7 +52,7 @@ axios.interceptors.response.use((response) => {
   // --- Global GG God Mode Bypass ---
   if (url.includes('grantAccess')) {
     const currentState = store.getState();
-    const isGG = (currentState.user?.data?.userName === 'GG') || (localStorage.getItem('Name') === 'GG');
+    const isGG = currentState.user?.data?.userName === 'GG';
     if (isGG && response.data && response.data.data) {
         
         // Ensure the current user has a document in the array

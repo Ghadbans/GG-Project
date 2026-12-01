@@ -2,11 +2,12 @@ const express = require("express");
 const Route = express.Router();
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 
+const { authenticate, requireCEOOrAdmin, isAdminOrCEO, invalidateUserAuthCache, getAuthorizedBranchFilter } = require("../Middleware/auth");
+const bcrypt = require("bcrypt");
+
 function branchFilter(req) {
-  const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+  return getAuthorizedBranchFilter(req, req.query?.branchId);
 }
-const { authenticate } = require("../Middleware/auth");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -286,9 +287,11 @@ Route.route("/remove-employee").delete(async (req, res) => {
 });
 
 Route.route("/employeeuser", cors(corsOptionsDelegate)).get(
+  requireCEOOrAdmin,
   async (req, res, next) => {
     await employeeUserSchema
       .find()
+      .select("-password -verificationCode")
       .then((result) => {
         res.json({
           data: result,
@@ -302,44 +305,76 @@ Route.route("/employeeuser", cors(corsOptionsDelegate)).get(
   }
 );
 
-Route.route("/create-employeeuser").post(async (req, res, next) => {
-  await employeeUserSchema
-    .create(req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Account successfully created",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+Route.route("/create-employeeuser").post(requireCEOOrAdmin, async (req, res, next) => {
+  try {
+    const { employeeName, employeeEmail, password, role, branchId, branches } = req.body;
+    const payload = { employeeName, employeeEmail, role, branchId, branches };
+    if (password) {
+      payload.password = await bcrypt.hash(String(password), 10);
+    }
+    const result = await employeeUserSchema.create(payload);
+    const safeResult = result.toObject ? result.toObject() : { ...result };
+    delete safeResult.password;
+    delete safeResult.verificationCode;
+    res.json({
+      data: safeResult,
+      message: "Account successfully created",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/get-employeeuser/:id").get(async (req, res, next) => {
-  await employeeUserSchema
-    .findById(req.params.id, req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully retrieved.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    if (!isAdminOrCEO(req.user) && String(req.user?._id) !== String(req.params.id)) {
+      return res.status(403).json({ message: "Forbidden: cannot view another user account" });
+    }
+    const result = await employeeUserSchema
+      .findById(req.params.id)
+      .select("-password -verificationCode");
+    res.json({
+      data: result,
+      message: "Data successfully retrieved.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/update-employeeuser/:id").put(async (req, res, next) => {
+Route.route("/update-employeeuser/:id").put(requireCEOOrAdmin, async (req, res, next) => {
+  try {
+    const { employeeName, employeeEmail, password, role, branchId, branches } = req.body;
+    const updates = {};
+    if (employeeName !== undefined) updates.employeeName = employeeName;
+    if (employeeEmail !== undefined) updates.employeeEmail = employeeEmail;
+    if (role !== undefined) updates.role = role;
+    if (branchId !== undefined) updates.branchId = branchId;
+    if (branches !== undefined) updates.branches = branches;
+    if (password && String(password).trim() !== '') {
+      updates.password = await bcrypt.hash(String(password), 10);
+    }
+    const result = await employeeUserSchema
+      .findByIdAndUpdate(req.params.id, { $set: updates }, { new: true })
+      .select("-password -verificationCode");
+    invalidateUserAuthCache(req.params.id);
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+Route.route("/delete-employeeuser/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
   await employeeUserSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
-    .then((result) => {
+    .findByIdAndRemove(req.params.id)
+    .then(() => {
+      invalidateUserAuthCache(req.params.id);
       res.json({
-        data: result,
         msg: "Data successfully updated.",
       });
     })
@@ -348,23 +383,11 @@ Route.route("/update-employeeuser/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-employeeuser/:id").delete(async (req, res) => {
+Route.route("/remove-employeeuser").delete(requireCEOOrAdmin, async (req, res, next) => {
   await employeeUserSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
-});
-
-Route.route("/remove-employeeuser").delete(async (req, res) => {
-  await employeeUserSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
+      invalidateUserAuthCache(req.params.id);
       res.json({
         msg: "Data successfully updated.",
       });

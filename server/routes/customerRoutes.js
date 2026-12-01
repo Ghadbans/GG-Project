@@ -1,11 +1,11 @@
 const express = require("express");
 const Route = express.Router();
 
+const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
+
 function branchFilter(req) {
-  const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+  return getAuthorizedBranchFilter(req, req.query?.branchId);
 }
-const { authenticate } = require("../Middleware/auth");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -270,7 +270,11 @@ Route.route("/customer-Information").get(async (req, res) => {
       ];
     }
     if (filterField && filterValue) {
-      query[filterField] = new RegExp(filterValue, 'i');
+      const allowedFields = new Set(['Customer', 'customerFullName', 'customerEmail', 'customerPhone', 'customerCompanyPhone', 'billingAddress', 'billingCity', 'credit']);
+      if (allowedFields.has(filterField)) {
+        const safeFilterVal = String(filterValue).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        query[filterField] = new RegExp(safeFilterVal, 'i');
+      }
     }
 
     const itemI = await customerSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
