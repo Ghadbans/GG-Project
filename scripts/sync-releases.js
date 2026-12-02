@@ -15,8 +15,28 @@ const versionCode = (parts[0] || 0) * 10000 + (parts[1] || 0) * 100 + (parts[2] 
 
 const distDir = path.join(root, 'dist');
 const downloadsDir = path.join(root, 'server', 'public', 'downloads');
+const archiveDir = path.join(root, '..', 'Release_Archive');
 if (!fs.existsSync(downloadsDir)) {
   fs.mkdirSync(downloadsDir, { recursive: true });
+}
+
+// Archive older versioned installers out of server/public/downloads/ so Railway stays lean (~330MB)
+const keepNames = new Set([
+  `Global Gate Setup ${version}.exe`,
+  `Global Gate Setup ${version}.exe.blockmap`,
+  'Global Gate Setup.exe',
+  'GlobalGateSetup.exe',
+  `GlobalGate-v${version}.apk`,
+  'GlobalGate.apk',
+  'latest.yml',
+  'version.json',
+]);
+for (const entry of fs.readdirSync(downloadsDir)) {
+  if (!keepNames.has(entry) && /\.(exe|blockmap|apk)$/i.test(entry)) {
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.renameSync(path.join(downloadsDir, entry), path.join(archiveDir, entry));
+    console.log(`[sync-releases] Archived old release ${entry} -> ${archiveDir}`);
+  }
 }
 
 const copyIfExists = (src, dest) => {
@@ -62,7 +82,7 @@ fs.writeFileSync(
 console.log(`[sync-releases] Wrote version.json (${version}, code ${versionCode})`);
 
 // Keep .dockerignore pinned strictly to the active release binaries so Railway never exceeds disk quota
-const dockerignorePath = path.join(rootDir, '.dockerignore');
+const dockerignorePath = path.join(root, '.dockerignore');
 if (fs.existsSync(dockerignorePath)) {
   let di = fs.readFileSync(dockerignorePath, 'utf8');
   di = di

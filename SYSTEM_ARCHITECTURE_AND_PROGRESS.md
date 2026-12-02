@@ -6669,3 +6669,6 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Fixed `.dockerignore` wildcards (`!server/public/downloads/Global Gate Setup*.exe`, `!server/public/downloads/GlobalGate-v*.apk`, etc.) that were un-ignoring 8.8 GB of historical installers and causing Railway BuildKit `no space left on device` failures.
    - Pinned `.dockerignore` strictly to the active `3.7.35` release binaries (`.exe`, `.exe.blockmap`, `.apk`, `latest.yml`, `version.json`) and excluded client-only build/backup directories (`dist_web`, `build`, `www`, `test-dist`, `extracted-right-version`, `BACKUP SYSTEM 26JUNE26`), shrinking Railway's unpacked context from 8.8 GB to ~230 MB.
    - Updated `scripts/sync-releases.js` to automatically update the `.dockerignore` version pins on every future release.
+6. **Downloads Cleanup & Auto-Archiving (`server/public/downloads/`, `scripts/sync-releases.js`)**:
+   - With user approval, removed all pre-`3.7.32` historical `.exe`/`.apk` installers from `server/public/downloads/`, archived `3.7.32–3.7.34` to `D:\GG\GG-Managment2026\Release_Archive\`, and kept only active `v3.7.35` binaries in Git (reducing `server/` from 8.87 GB to ~331 MB).
+   - Updated `scripts/sync-releases.js` to automatically archive previous versioned binaries into `../Release_Archive` on every future release.
