@@ -6644,3 +6644,9 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Restored `devTools: true` and `{ role: 'toggleDevTools' }` (`Ctrl+Shift+I`) in `main.js` per user request.
 4. **Version Synchronization & Verification (`v3.7.34`)**:
    - Synchronized `3.7.34` (`versionCode 30734`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+5. **Release Notes (`WHAT'S NEW`) & Differential `.blockmap` Sync (`server/routes/downloadRoutes.js`, `scripts/sync-releases.js`)**:
+   - Updated `RELEASE_NOTES` in `server/routes/downloadRoutes.js` to reflect `v3.7.31–v3.7.34` changes (Remotion Studio Flyers & Reels, Smart Company Copywriting, Full-Stack Security Hardening, Customer Statement & Payment Summary).
+   - Updated `scripts/sync-releases.js` to copy `Global Gate Setup <version>.exe.blockmap` into `server/public/downloads/` for differential Electron auto-updates without 404 warnings.
+6. **Builds, Verification & Deployment (`v3.7.34`)**:
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.34.exe`, `98.50 MB`, `.blockmap`, `latest.yml`, `version.json`), and Android APK (`GlobalGate-v3.7.34.apk`, `18 MB`), synced to `server/public/downloads/`, and pushed to `origin main` (`1409f3d0`, `7c95a476`, `7efc258b`).
