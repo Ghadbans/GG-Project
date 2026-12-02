@@ -170,7 +170,11 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
     ];
   }
 
-  if (headline.length > 40) headline = headline.substring(0, 38) + '...';
+  if (headline.length > 78) {
+    const trimmed = headline.substring(0, 78);
+    const lastSpace = trimmed.lastIndexOf(' ');
+    headline = lastSpace > 40 ? trimmed.substring(0, lastSpace) : trimmed;
+  }
   headline = headline.toUpperCase();
 
   const finalSlogan = customSlogan ? customSlogan.trim() : defaultSlogan;
@@ -194,6 +198,65 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
     badges,
     caption
   };
+}
+
+/**
+ * Optional Gemini AI Creative Copywriter (falls back cleanly to parseMarketingContent)
+ */
+async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'universal') {
+  const fallback = parseMarketingContent(rawBrief, customSlogan);
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || typeof fetch !== 'function') {
+    return fallback;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const prompt = [
+      'You are an executive B2B marketing copywriter for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo (engineering, solar energy, construction, industrial supply, security/CCTV).',
+      `Brief: "${rawBrief}"`,
+      `Visual Theme: "${theme}"`,
+      customSlogan ? `Required Slogan: "${customSlogan}"` : '',
+      'Return ONLY valid JSON with keys:',
+      '- badge: 2-3 words uppercase (e.g. "SOLAR POWER", "TURNKEY SOLUTIONS", "LIMITED OFFER")',
+      '- headline: punchy 4-9 words uppercase, NO ellipsis (...), under 72 chars',
+      '- subtitle: 1 crisp sentence (12-20 words) highlighting business value',
+      '- slogan: 1 memorable tagline (8-14 words)',
+      '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" }',
+      '- caption: engaging WhatsApp & Facebook post with emojis, bullet highlights, Kolwezi/Lualaba location, +243 827 722 222 contact, and hashtags.'
+    ].filter(Boolean).join('\n');
+
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.7, responseMimeType: 'application/json' },
+        }),
+      }
+    );
+    clearTimeout(timer);
+    if (!resp.ok) return fallback;
+    const json = await resp.json();
+    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!text) return fallback;
+    const ai = JSON.parse(text);
+    return {
+      cleanBrief: fallback.cleanBrief,
+      badge: String(ai.badge || fallback.badge).toUpperCase().slice(0, 26),
+      headline: String(ai.headline || fallback.headline).toUpperCase().slice(0, 78),
+      subtitle: String(ai.subtitle || fallback.subtitle),
+      slogan: customSlogan ? customSlogan.trim() : String(ai.slogan || fallback.slogan),
+      badges: Array.isArray(ai.badges) && ai.badges.length === 4 ? ai.badges : fallback.badges,
+      caption: String(ai.caption || fallback.caption),
+    };
+  } catch (_err) {
+    return fallback;
+  }
 }
 
 /**
@@ -701,7 +764,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
   // Strategy 3: Cloud / Remote environment (24/7 Cloud WhatsApp Master on Railway)
   console.log('[Marketing] Running via Cloud Platform engine. Generating agency-grade flyer...');
   try {
-    const copyData = parseMarketingContent(brief, customSlogan);
+    const copyData = await generateAICopywriting(brief, customSlogan, theme);
     const flyerBase64 = generateSvgFlyerBase64(copyData, '', copyData.badge, productImage, theme, isFullFlyer, customSlogan);
     const caption = copyData.caption;
 

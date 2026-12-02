@@ -942,21 +942,37 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
     }
 
     let bundle, selectComposition, renderMedia;
-    let entryPoint = path.join(__dirname, 'src', 'remotion', 'index.js');
+    const fs = require('fs');
+    const os = require('os');
+    const devWorkspace = 'D:\\GG\\GG-Managment2026\\ancient-kepler Pro';
+    const candidateRoots = [
+      !__dirname.includes('.asar') ? __dirname : null,
+      !process.cwd().includes('.asar') ? process.cwd() : null,
+      fs.existsSync(devWorkspace) ? devWorkspace : null,
+    ].filter(Boolean);
+
+    let entryPoint = '';
+    for (const rootDir of candidateRoots) {
+      const candidate = path.join(rootDir, 'src', 'remotion', 'index.js');
+      if (!candidate.includes('.asar') && fs.existsSync(candidate)) {
+        entryPoint = candidate;
+        break;
+      }
+    }
+
+    if (!entryPoint) {
+      return {
+        success: false,
+        error: 'Local Remotion studio source folder was not found on this PC. Use Download Studio PNG instead.',
+      };
+    }
+
+    const projectRoot = path.dirname(path.dirname(path.dirname(entryPoint)));
     try {
-      const searchPaths = [
-        __dirname,
-        process.cwd(),
-        'D:\\GG\\GG-Managment2026\\ancient-kepler Pro',
-      ];
-      const bundlerPath = require.resolve('@remotion/bundler', { paths: searchPaths });
-      const rendererPath = require.resolve('@remotion/renderer', { paths: searchPaths });
+      const bundlerPath = require.resolve('@remotion/bundler', { paths: [projectRoot, ...candidateRoots] });
+      const rendererPath = require.resolve('@remotion/renderer', { paths: [projectRoot, ...candidateRoots] });
       ({ bundle } = require(bundlerPath));
       ({ selectComposition, renderMedia } = require(rendererPath));
-      if (!require('fs').existsSync(entryPoint)) {
-        const wsEntry = path.join('D:\\GG\\GG-Managment2026\\ancient-kepler Pro', 'src', 'remotion', 'index.js');
-        if (require('fs').existsSync(wsEntry)) entryPoint = wsEntry;
-      }
     } catch (modErr) {
       return {
         success: false,
@@ -964,8 +980,16 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       };
     }
 
+    if (process.cwd().includes('.asar')) {
+      process.chdir(projectRoot);
+    }
+
     if (!cachedRemotionServeUrl) {
-      cachedRemotionServeUrl = await bundle({ entryPoint });
+      const bundleOutDir = path.join(os.tmpdir(), 'gg-remotion-bundle');
+      cachedRemotionServeUrl = await bundle({
+        entryPoint,
+        outDir: bundleOutDir,
+      });
     }
 
     const compositionId = aspect === 'reel' ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';

@@ -93,7 +93,15 @@ export const StudioFlyerView = ({
         { icon: '💬', title: 'Direct Order', sub: 'WhatsApp Ready' },
       ];
 
-  const headlineFontSize = headline.length > 42 ? (isReel ? 54 : 44) : headline.length > 26 ? (isReel ? 62 : 52) : (isReel ? 70 : 60);
+  const cleanHeadlineLen = String(headline || '').length;
+  const headlineFontSize =
+    cleanHeadlineLen > 60
+      ? (isReel ? 42 : 34)
+      : cleanHeadlineLen > 42
+        ? (isReel ? 48 : 38)
+        : cleanHeadlineLen > 26
+          ? (isReel ? 56 : 46)
+          : (isReel ? 66 : 56);
 
   return (
     <AbsoluteFill
@@ -276,24 +284,131 @@ export const StudioFlyerView = ({
             }}
           />
         ) : (
-          <div style={{ textAlign: 'center', padding: '24px 36px' }}>
+          <div
+            style={{
+              position: 'relative',
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: isReel ? '28px 24px' : '16px 24px',
+            }}
+          >
+            {/* Concentric ambient studio rings */}
             <div
               style={{
-                display: 'inline-block',
-                padding: '12px 28px',
-                borderRadius: 16,
+                position: 'absolute',
+                width: isReel ? 460 : 310,
+                height: isReel ? 460 : 310,
+                borderRadius: '50%',
+                border: `1px dashed ${palette.accentBorder}`,
+                opacity: 0.45,
+                pointerEvents: 'none',
+              }}
+            />
+            <div
+              style={{
+                position: 'absolute',
+                width: isReel ? 330 : 220,
+                height: isReel ? 330 : 220,
+                borderRadius: '50%',
+                background: `radial-gradient(circle, ${palette.accentSoft} 0%, transparent 72%)`,
+                pointerEvents: 'none',
+              }}
+            />
+
+            {/* Studio Crest */}
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                padding: '8px 20px',
+                borderRadius: 999,
                 background: palette.accentSoft,
                 border: `1.5px solid ${palette.accentBorder}`,
                 color: palette.accent,
-                fontSize: 28,
-                fontWeight: 900,
-                letterSpacing: '2px',
+                fontSize: isReel ? 16 : 13,
+                fontWeight: 800,
+                letterSpacing: '2.2px',
+                textTransform: 'uppercase',
               }}
             >
-              CERTIFIED QUALITY
+              GLOBAL GATE STUDIO · KOLWEZI
             </div>
-            <div style={{ marginTop: 14, fontSize: 18, color: palette.textMuted, fontWeight: 600, letterSpacing: '1px' }}>
-              ENGINEERED FOR PERFORMANCE · GLOBAL GATE STANDARDS
+
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                marginTop: 12,
+                fontSize: isReel ? 34 : 26,
+                fontWeight: 900,
+                letterSpacing: '0.5px',
+                color: '#ffffff',
+                textAlign: 'center',
+              }}
+            >
+              TURNKEY ENGINEERING & SUPPLY
+            </div>
+
+            {/* 4 Core Division Showcase Cards */}
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                marginTop: isReel ? 28 : 16,
+                width: '94%',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                gap: isReel ? 16 : 10,
+              }}
+            >
+              {[
+                { icon: '☀️', label: 'SOLAR & POWER', detail: 'Inverters · Lithium · Backup' },
+                { icon: '🏗️', label: 'CONSTRUCTION', detail: 'Civil Works · Blocks · Steel' },
+                { icon: '🛡️', label: 'SECURITY & CCTV', detail: 'Access Control · Alarms' },
+                { icon: '⚙️', label: 'INDUSTRIAL B2B', detail: 'Tools · Fleet · Procurement' },
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    background: 'rgba(255,255,255,0.06)',
+                    border: '1px solid rgba(255,255,255,0.14)',
+                    borderRadius: 14,
+                    padding: isReel ? '18px 18px' : '11px 14px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ fontSize: isReel ? 30 : 22, lineHeight: 1 }}>{item.icon}</div>
+                  <div>
+                    <div style={{ fontSize: isReel ? 16 : 13, fontWeight: 800, color: palette.accent, letterSpacing: '0.6px' }}>
+                      {item.label}
+                    </div>
+                    <div style={{ fontSize: isReel ? 14 : 11.5, color: palette.textMuted, marginTop: 2 }}>
+                      {item.detail}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                marginTop: isReel ? 24 : 12,
+                fontSize: isReel ? 15 : 12,
+                color: palette.textMuted,
+                fontWeight: 700,
+                letterSpacing: '1.6px',
+                textTransform: 'uppercase',
+              }}
+            >
+              CERTIFIED STANDARDS · RAPID DELIVERY · FULL WARRANTY
             </div>
           </div>
         )}

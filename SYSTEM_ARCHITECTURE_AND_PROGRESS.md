@@ -6650,3 +6650,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 6. **Builds, Verification & Deployment (`v3.7.34`)**:
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.34.exe`, `98.50 MB`, `.blockmap`, `latest.yml`, `version.json`), and Android APK (`GlobalGate-v3.7.34.apk`, `18 MB`), synced to `server/public/downloads/`, and pushed to `origin main` (`1409f3d0`, `7c95a476`, `7efc258b`).
+
+
+### Rule 130 (v3.7.35 - Remotion MP4 `app.asar` Fix, No-Photo Studio Showcase, Headline Fit & Optional Gemini AI Copywriter):
+1. **Remotion MP4 Export `app.asar` Fix (`main.js`)**:
+   - Fixed `export-marketing-mp4` in `main.js` so it never passes a virtual `.asar` path to `@remotion/bundler` (`ENOENT: chdir ... -> ...\resources\app.asar`). Explicitly filters out `.asar` roots when resolving `src/remotion/index.js`, calls `process.chdir(projectRoot)` if `process.cwd()` is inside `.asar`, and passes `outDir: path.join(os.tmpdir(), 'gg-remotion-bundle')` to `bundle()`.
+2. **Headline Truncation Removal & Dynamic Auto-Sizing (`server/routes/marketingRoutes.js`, `src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js`)**:
+   - Removed the 40-character `...` truncation in `parseMarketingContent()` (allowing clean word-boundary wrapping up to 78 characters).
+   - Added 4-tier responsive `headlineFontSize` scaling (`34px–56px` for Square, `42px–66px` for Vertical Reel) in `StudioFlyerView` so longer product/company headlines fit cleanly without clipping.
+3. **4-Division Studio Showcase & Optional Gemini AI Copywriter (`MarketingFlyerComposition.js`, `marketingRoutes.js`)**:
+   - Replaced the plain `"CERTIFIED QUALITY"` placeholder when `productImage` is omitted with a 4-division Global Gate Studio Showcase (`Solar & Power`, `Construction`, `Security & CCTV`, `Industrial B2B`) framed by concentric studio rings and an ISO-grade assurance bar.
+   - Added `generateAICopywriting(brief, customSlogan, theme)` in `server/routes/marketingRoutes.js` using `GEMINI_API_KEY` (`gemini-2.0-flash`) with a 6-second timeout and automatic fallback to `parseMarketingContent()`.
+4. **Version Synchronization, Verification & Builds (`v3.7.35`)**:
+   - Synchronized `3.7.35` (`versionCode 30735`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.35.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.35.apk`, `18 MB`), synced to `server/public/downloads/`, and pushed to `origin main`.

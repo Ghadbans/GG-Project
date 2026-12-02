@@ -5594,7 +5594,8 @@ var StudioFlyerView = _ref => {
     title: 'Direct Order',
     sub: 'WhatsApp Ready'
   }];
-  var headlineFontSize = headline.length > 42 ? isReel ? 54 : 44 : headline.length > 26 ? isReel ? 62 : 52 : isReel ? 70 : 60;
+  var cleanHeadlineLen = String(headline || '').length;
+  var headlineFontSize = cleanHeadlineLen > 60 ? isReel ? 42 : 34 : cleanHeadlineLen > 42 ? isReel ? 48 : 38 : cleanHeadlineLen > 26 ? isReel ? 56 : 46 : isReel ? 66 : 56;
   return /*#__PURE__*/react.createElement(esm/* AbsoluteFill */.H1, {
     style: {
       background: palette.bg,
@@ -5752,30 +5753,126 @@ var StudioFlyerView = _ref => {
     }
   }) : /*#__PURE__*/react.createElement("div", {
     style: {
-      textAlign: 'center',
-      padding: '24px 36px'
+      position: 'relative',
+      width: '100%',
+      height: '100%',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: isReel ? '28px 24px' : '16px 24px'
     }
   }, /*#__PURE__*/react.createElement("div", {
     style: {
-      display: 'inline-block',
-      padding: '12px 28px',
-      borderRadius: 16,
+      position: 'absolute',
+      width: isReel ? 460 : 310,
+      height: isReel ? 460 : 310,
+      borderRadius: '50%',
+      border: "1px dashed ".concat(palette.accentBorder),
+      opacity: 0.45,
+      pointerEvents: 'none'
+    }
+  }), /*#__PURE__*/react.createElement("div", {
+    style: {
+      position: 'absolute',
+      width: isReel ? 330 : 220,
+      height: isReel ? 330 : 220,
+      borderRadius: '50%',
+      background: "radial-gradient(circle, ".concat(palette.accentSoft, " 0%, transparent 72%)"),
+      pointerEvents: 'none'
+    }
+  }), /*#__PURE__*/react.createElement("div", {
+    style: {
+      position: 'relative',
+      zIndex: 2,
+      padding: '8px 20px',
+      borderRadius: 999,
       background: palette.accentSoft,
       border: "1.5px solid ".concat(palette.accentBorder),
       color: palette.accent,
-      fontSize: 28,
-      fontWeight: 900,
-      letterSpacing: '2px'
+      fontSize: isReel ? 16 : 13,
+      fontWeight: 800,
+      letterSpacing: '2.2px',
+      textTransform: 'uppercase'
     }
-  }, "CERTIFIED QUALITY"), /*#__PURE__*/react.createElement("div", {
+  }, "GLOBAL GATE STUDIO \xB7 KOLWEZI"), /*#__PURE__*/react.createElement("div", {
     style: {
-      marginTop: 14,
-      fontSize: 18,
-      color: palette.textMuted,
-      fontWeight: 600,
-      letterSpacing: '1px'
+      position: 'relative',
+      zIndex: 2,
+      marginTop: 12,
+      fontSize: isReel ? 34 : 26,
+      fontWeight: 900,
+      letterSpacing: '0.5px',
+      color: '#ffffff',
+      textAlign: 'center'
     }
-  }, "ENGINEERED FOR PERFORMANCE \xB7 GLOBAL GATE STANDARDS"))), /*#__PURE__*/react.createElement("div", {
+  }, "TURNKEY ENGINEERING & SUPPLY"), /*#__PURE__*/react.createElement("div", {
+    style: {
+      position: 'relative',
+      zIndex: 2,
+      marginTop: isReel ? 28 : 16,
+      width: '94%',
+      display: 'grid',
+      gridTemplateColumns: 'repeat(2, 1fr)',
+      gap: isReel ? 16 : 10
+    }
+  }, [{
+    icon: '☀️',
+    label: 'SOLAR & POWER',
+    detail: 'Inverters · Lithium · Backup'
+  }, {
+    icon: '🏗️',
+    label: 'CONSTRUCTION',
+    detail: 'Civil Works · Blocks · Steel'
+  }, {
+    icon: '🛡️',
+    label: 'SECURITY & CCTV',
+    detail: 'Access Control · Alarms'
+  }, {
+    icon: '⚙️',
+    label: 'INDUSTRIAL B2B',
+    detail: 'Tools · Fleet · Procurement'
+  }].map((item, idx) => /*#__PURE__*/react.createElement("div", {
+    key: idx,
+    style: {
+      background: 'rgba(255,255,255,0.06)',
+      border: '1px solid rgba(255,255,255,0.14)',
+      borderRadius: 14,
+      padding: isReel ? '18px 18px' : '11px 14px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: 12
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: isReel ? 30 : 22,
+      lineHeight: 1
+    }
+  }, item.icon), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: isReel ? 16 : 13,
+      fontWeight: 800,
+      color: palette.accent,
+      letterSpacing: '0.6px'
+    }
+  }, item.label), /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: isReel ? 14 : 11.5,
+      color: palette.textMuted,
+      marginTop: 2
+    }
+  }, item.detail))))), /*#__PURE__*/react.createElement("div", {
+    style: {
+      position: 'relative',
+      zIndex: 2,
+      marginTop: isReel ? 24 : 12,
+      fontSize: isReel ? 15 : 12,
+      color: palette.textMuted,
+      fontWeight: 700,
+      letterSpacing: '1.6px',
+      textTransform: 'uppercase'
+    }
+  }, "CERTIFIED STANDARDS \xB7 RAPID DELIVERY \xB7 FULL WARRANTY"))), /*#__PURE__*/react.createElement("div", {
     style: {
       position: 'relative',
       zIndex: 2,
