@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, Notification, nativeImage, shell } = require('electron')
+const { app, BrowserWindow, Menu, ipcMain, Notification, nativeImage, shell, dialog } = require('electron')
 const path = require('path')
 const url = require('url');
 
@@ -925,6 +925,69 @@ ipcMain.handle('updater-open-external', async (_event, targetUrl) => {
   }
   await shell.openExternal(targetUrl);
   return { ok: true };
+});
+
+let cachedRemotionServeUrl = null;
+ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
+  try {
+    const aspect = payload.aspect === 'reel' ? 'reel' : 'square';
+    const defaultName = aspect === 'reel' ? 'GlobalGate-Promo-Reel.mp4' : 'GlobalGate-Promo-Video.mp4';
+    const saveRes = await dialog.showSaveDialog(win, {
+      title: 'Export Remotion Promo Video (MP4)',
+      defaultPath: path.join(app.getPath('downloads'), defaultName),
+      filters: [{ name: 'MP4 Video', extensions: ['mp4'] }],
+    });
+    if (saveRes.canceled || !saveRes.filePath) {
+      return { success: false, canceled: true };
+    }
+
+    let bundle, selectComposition, renderMedia;
+    try {
+      ({ bundle } = require('@remotion/bundler'));
+      ({ selectComposition, renderMedia } = require('@remotion/renderer'));
+    } catch (modErr) {
+      return {
+        success: false,
+        error: 'Local Remotion MP4 renderer is not installed in this packaged environment. Use Download Studio PNG or run from workspace.',
+      };
+    }
+
+    const entryPoint = path.join(__dirname, 'src', 'remotion', 'index.js');
+    if (!cachedRemotionServeUrl) {
+      cachedRemotionServeUrl = await bundle({ entryPoint });
+    }
+
+    const compositionId = aspect === 'reel' ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
+    const inputProps = {
+      badge: payload.badge || 'SPECIAL OFFER',
+      headline: payload.headline || 'GLOBAL GATE OFFER',
+      subtitle: payload.subtitle || '',
+      slogan: payload.slogan || '',
+      badges: Array.isArray(payload.badges) ? payload.badges : [],
+      productImage: payload.productImage || null,
+      theme: payload.theme || 'universal',
+      aspect,
+    };
+
+    const composition = await selectComposition({
+      serveUrl: cachedRemotionServeUrl,
+      id: compositionId,
+      inputProps,
+    });
+
+    await renderMedia({
+      composition,
+      serveUrl: cachedRemotionServeUrl,
+      codec: 'h264',
+      outputLocation: saveRes.filePath,
+      inputProps,
+    });
+
+    return { success: true, filePath: saveRes.filePath };
+  } catch (err) {
+    console.error('[Marketing MP4] Export failed:', err);
+    return { success: false, error: err.message || 'MP4 export failed' };
+  }
 });
 
 

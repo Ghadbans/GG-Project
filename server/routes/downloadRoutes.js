@@ -3,7 +3,7 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.32';
+const APP_VERSION = '3.7.33';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
   'Customer Credit Floating-Point Fix: Rounded credit balance to 2 decimal places (snapping < $0.01 dust to $0) and replaced parseInt(oldCredit) > 0 so $0.00 credit no longer triggers "Customer has credit".',

@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { Player } from '@remotion/player';
+import { toPng } from 'html-to-image';
+import { MarketingFlyerComposition, MarketingFlyerStill } from './MarketingFlyerComposition';
 import '../../view.css';
 import {
   Box,
@@ -118,6 +121,9 @@ function MarketingViewAdmin() {
   const [productImage, setProductImage] = useState(null);
   const [productImageName, setProductImageName] = useState('');
   const [theme, setTheme] = useState('universal'); // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
+  const [flyerAspect, setFlyerAspect] = useState('square'); // 'square' | 'reel'
+  const [exportingMp4, setExportingMp4] = useState(false);
+  const stillContainerRef = useRef(null);
   const [customSlogan, setCustomSlogan] = useState('');
   const [isFullFlyer, setIsFullFlyer] = useState(false);
   const [targetPlatforms, setTargetPlatforms] = useState({
@@ -565,6 +571,18 @@ function MarketingViewAdmin() {
     setErrorMessage('');
 
     let exportFlyerImage = result?.flyerBase64 || productImage || null;
+    if (!isFullFlyer && stillContainerRef.current) {
+      try {
+        exportFlyerImage = await toPng(stillContainerRef.current, {
+          width: 1080,
+          height: flyerAspect === 'reel' ? 1920 : 1080,
+          pixelRatio: 1,
+          cacheBust: true,
+        });
+      } catch (pngErr) {
+        console.warn('[Marketing] Remotion studio PNG capture fallback:', pngErr);
+      }
+    }
     if (exportFlyerImage && typeof exportFlyerImage === 'string' && exportFlyerImage.startsWith('data:image/svg+xml')) {
       try {
         exportFlyerImage = await convertSvgToPngDataUrl(exportFlyerImage);
@@ -1521,24 +1539,186 @@ function MarketingViewAdmin() {
                         </Box>
                       )}
 
-                      {/* Generated Flyer Image */}
-                      {(result.flyerBase64 || (isFullFlyer && productImage)) ? (
+                      {/* Generated Flyer Image / Remotion Studio Preview */}
+                      {(result.flyerBase64 || result.copy || (isFullFlyer && productImage)) ? (
                         <Box sx={{ textAlign: 'center', mt: 1.5 }}>
-                          <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569', mb: 1, textAlign: 'left' }}>
-                            {isFullFlyer ? 'Ready-Made Flyer Graphic (Direct Broadcast)' : 'Generated Studio Flyer (1080x1080)'}
-                          </Typography>
-                          <img
-                            src={result.flyerBase64 || productImage}
-                            alt="Flyer Preview"
-                            style={{
-                              width: '100%',
-                              maxHeight: 380,
-                              objectFit: 'contain',
-                              borderRadius: 8,
-                              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                              border: '1px solid #e2e8f0'
-                            }}
-                          />
+                          {!isFullFlyer && result.copy ? (
+                            <Box>
+                              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
+                                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1e293b' }}>
+                                  🎬 Remotion Studio Preview ({flyerAspect === 'reel' ? '1080×1920 Reel' : '1080×1080 Flyer'})
+                                </Typography>
+                                <Box sx={{ display: 'flex', gap: 0.75 }}>
+                                  <Chip
+                                    label="1080×1080 Post"
+                                    size="small"
+                                    clickable
+                                    color={flyerAspect === 'square' ? 'primary' : 'default'}
+                                    onClick={() => setFlyerAspect('square')}
+                                  />
+                                  <Chip
+                                    label="1080×1920 Reel"
+                                    size="small"
+                                    clickable
+                                    color={flyerAspect === 'reel' ? 'primary' : 'default'}
+                                    onClick={() => setFlyerAspect('reel')}
+                                  />
+                                </Box>
+                              </Box>
+
+                              <Box
+                                sx={{
+                                  width: '100%',
+                                  maxWidth: flyerAspect === 'reel' ? 280 : 400,
+                                  mx: 'auto',
+                                  borderRadius: 2,
+                                  overflow: 'hidden',
+                                  boxShadow: '0 10px 28px rgba(15, 23, 42, 0.25)',
+                                  border: '1px solid #cbd5e1',
+                                }}
+                              >
+                                <Player
+                                  component={MarketingFlyerComposition}
+                                  inputProps={{
+                                    badge: result.copy?.badge || 'SPECIAL OFFER',
+                                    headline: result.copy?.headline || result.headline || 'GLOBAL GATE OFFER',
+                                    subtitle: result.copy?.details || '',
+                                    slogan: result.copy?.slogan || customSlogan || '',
+                                    badges: result.copy?.badges || [],
+                                    productImage: productImage || null,
+                                    theme,
+                                    aspect: flyerAspect,
+                                  }}
+                                  durationInFrames={150}
+                                  compositionWidth={1080}
+                                  compositionHeight={flyerAspect === 'reel' ? 1920 : 1080}
+                                  fps={30}
+                                  controls
+                                  loop
+                                  autoPlay
+                                  style={{ width: '100%' }}
+                                />
+                              </Box>
+
+                              {/* Export Action Buttons (Studio PNG & MP4 Video/Reels) */}
+                              <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 1.25, mt: 2 }}>
+                                <Button
+                                  size="small"
+                                  variant="outlined"
+                                  onClick={async () => {
+                                    if (!stillContainerRef.current) return;
+                                    try {
+                                      const dataUrl = await toPng(stillContainerRef.current, {
+                                        width: 1080,
+                                        height: flyerAspect === 'reel' ? 1920 : 1080,
+                                        pixelRatio: 1,
+                                        cacheBust: true,
+                                      });
+                                      const a = document.createElement('a');
+                                      a.href = dataUrl;
+                                      a.download = `GlobalGate-Flyer-${flyerAspect}.png`;
+                                      document.body.appendChild(a);
+                                      a.click();
+                                      document.body.removeChild(a);
+                                    } catch (e) {
+                                      toast.error('Failed to export Studio PNG');
+                                    }
+                                  }}
+                                  sx={{ textTransform: 'none', fontWeight: 600 }}
+                                >
+                                  📥 Download Studio PNG
+                                </Button>
+
+                                <Button
+                                  size="small"
+                                  variant="contained"
+                                  disabled={exportingMp4}
+                                  onClick={async () => {
+                                    if (!window.electron || typeof window.electron.exportMarketingMp4 !== 'function') {
+                                      toast.info('MP4 Video / Reels rendering is available in the Global Gate Desktop app.');
+                                      return;
+                                    }
+                                    setExportingMp4(true);
+                                    try {
+                                      const res = await window.electron.exportMarketingMp4({
+                                        badge: result.copy?.badge || 'SPECIAL OFFER',
+                                        headline: result.copy?.headline || result.headline || 'GLOBAL GATE OFFER',
+                                        subtitle: result.copy?.details || '',
+                                        slogan: result.copy?.slogan || customSlogan || '',
+                                        badges: result.copy?.badges || [],
+                                        productImage: productImage || null,
+                                        theme,
+                                        aspect: flyerAspect,
+                                      });
+                                      if (res?.success) {
+                                        toast.success(`🎬 MP4 saved to ${res.filePath}`);
+                                      } else if (!res?.canceled) {
+                                        toast.error(res?.error || 'MP4 export failed');
+                                      }
+                                    } catch (e) {
+                                      toast.error(e.message || 'MP4 export failed');
+                                    } finally {
+                                      setExportingMp4(false);
+                                    }
+                                  }}
+                                  sx={{ textTransform: 'none', fontWeight: 600, backgroundColor: '#7c3aed', '&:hover': { backgroundColor: '#6d28d9' } }}
+                                >
+                                  {exportingMp4 ? '⏳ Rendering MP4...' : '🎬 Export MP4 Video / Reel'}
+                                </Button>
+                              </Box>
+
+                              {/* Hidden 1080x1080 / 1080x1920 offscreen node for crisp PNG capture */}
+                              <div
+                                style={{
+                                  position: 'fixed',
+                                  left: '-10000px',
+                                  top: 0,
+                                  width: 1080,
+                                  height: flyerAspect === 'reel' ? 1920 : 1080,
+                                  pointerEvents: 'none',
+                                  overflow: 'hidden',
+                                }}
+                              >
+                                <div
+                                  ref={stillContainerRef}
+                                  style={{
+                                    position: 'relative',
+                                    width: 1080,
+                                    height: flyerAspect === 'reel' ? 1920 : 1080,
+                                  }}
+                                >
+                                  <MarketingFlyerStill
+                                    badge={result.copy?.badge || 'SPECIAL OFFER'}
+                                    headline={result.copy?.headline || result.headline || 'GLOBAL GATE OFFER'}
+                                    subtitle={result.copy?.details || ''}
+                                    slogan={result.copy?.slogan || customSlogan || ''}
+                                    badges={result.copy?.badges || []}
+                                    productImage={productImage || null}
+                                    theme={theme}
+                                    aspect={flyerAspect}
+                                  />
+                                </div>
+                              </div>
+                            </Box>
+                          ) : (
+                            <>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569', mb: 1, textAlign: 'left' }}>
+                                {isFullFlyer ? 'Ready-Made Flyer Graphic (Direct Broadcast)' : 'Generated Studio Flyer (1080x1080)'}
+                              </Typography>
+                              <img
+                                src={result.flyerBase64 || productImage}
+                                alt="Flyer Preview"
+                                style={{
+                                  width: '100%',
+                                  maxHeight: 380,
+                                  objectFit: 'contain',
+                                  borderRadius: 8,
+                                  boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                                  border: '1px solid #e2e8f0'
+                                }}
+                              />
+                            </>
+                          )}
                         </Box>
                       ) : (
                         <Alert severity="info" sx={{ mt: 2 }}>

@@ -6611,3 +6611,21 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Installed Cloudflare's open-source `security-audit` skill (`github.com/cloudflare/security-audit-skill`) globally at `C:\Users\GG\.gemini\config\skills\security-audit\` and completed full 6-phase audit (`C:\Users\GG\security-audit-skill\ancient-kepler-Pro\run-1\REPORT.md`).
    - Built Web Portal (`dist_web/`), Electron Desktop (`Global Gate Setup 3.7.32.exe`, `latest.yml`, `version.json`), and Capacitor Android APK (`GlobalGate-v3.7.32.apk`, 17.77 MB), synced to `server/public/downloads/`, and pushed `a70a0f27` to `origin main`.
    - Configured and rotated Railway production variables (`NODE_ENV=production`, `GMAIL_USER`, `GMAIL_APP_PASSWORD` App Password, `FB_PAGE_ID`, extended `FB_PAGE_ACCESS_TOKEN`, `SECRET_KEY`, `ADMIN_SETUP_KEY`, `ORIGIN_VERIFY_SECRET`, `ZAYN_WEBHOOK_SECRET`, `ZAYN_AGENT_URL`, `MONGO_URL`, `MONGODB_URI`), and verified `GG-Project` (`api.globalgate.sarl`) deployment `ACTIVE` and `Online`.
+
+
+### Rule 128: Remotion Studio Flyer, Reels Preview & MP4 Export for Marketing (`v3.7.33`)
+
+#### Changes Implemented
+1. **Remotion Skill & Dependencies (`package.json`)**:
+   - Installed `remotion-best-practices` skill (`remotion-dev/skills`) globally at `C:\Users\GG\.gemini\config\skills\remotion-best-practices\`.
+   - Added `remotion`, `@remotion/player`, `@remotion/bundler`, `@remotion/renderer`, and `html-to-image` to `package.json`.
+2. **Agency-Grade Remotion Studio Composition (`src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js`, `src/remotion/Root.js`, `src/remotion/index.js`)**:
+   - Built `StudioFlyerView` / `MarketingFlyerComposition` / `MarketingFlyerStill` supporting all 5 themes (`universal`, `villa`, `corporate`, `industrial`, `solar`), both `1080×1080` Square Post/Flyer and `1080×1920` Vertical Reel/Status aspects, glassmorphic product showcase pedestal, architectural grid lighting, dynamic feature badges, Global Gate SARL branding, and spring/interpolate animations.
+   - Registered `GlobalGateSquareFlyer` and `GlobalGateVerticalReel` Remotion compositions in `src/remotion/Root.js`.
+3. **Marketing UI & Electron Local MP4 Renderer (`src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js`, `main.js`, `preload.js`)**:
+   - Embedded interactive `@remotion/player` in `MarketingViewAdmin.js` with `1080×1080 Post` / `1080×1920 Reel` aspect toggle, **Download Studio PNG** (`html-to-image` offscreen 1080p capture), and **Export MP4 Video / Reel** (Electron IPC `export-marketing-mp4`).
+   - Updated `handleApproveAndPublish` to capture the crisp `1080×1080` / `1080×1920` Remotion Studio PNG via `toPng` (when not in Ready-Made Flyer Mode) and dispatch it to Facebook, Instagram, and WhatsApp without adding Chromium/FFmpeg load to Railway.
+   - Added `export-marketing-mp4` IPC handler in `main.js` & `preload.js` using `@remotion/bundler` + `@remotion/renderer` (`h264` MP4 save dialog).
+4. **Version Synchronization & Verification (`v3.7.33`)**:
+   - Synchronized `3.7.33` (`versionCode 30733`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
