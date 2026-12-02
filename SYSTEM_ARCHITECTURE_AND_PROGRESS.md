@@ -6629,3 +6629,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 4. **Version Synchronization & Verification (`v3.7.33`)**:
    - Synchronized `3.7.33` (`versionCode 30733`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
+
+
+### Rule 129: Marketing Company Copywriting, Studio PNG Capture, Local MP4 Resolution & DevTools Restore (`v3.7.34`)
+
+#### Changes Implemented
+1. **Company Overview Copywriting & Brief Sanitization (`server/routes/marketingRoutes.js`)**:
+   - Expanded `sanitizeUserBrief()` to strip conversational filler (`make me a flyer for the my company`, `create/design/generate a promo/poster/video`, etc.) cleanly.
+   - Added `isCompanyOverview` detection in `parseMarketingContent()` so general company flyer requests generate professional Global Gate SARL headline (`TURNKEY ENGINEERING, SOLAR & INDUSTRIAL SOLUTIONS`), subtitle, and 4 service/domain badges instead of echoing raw prompt fragments.
+2. **Studio PNG Capture & Packaged Desktop MP4 Resolution (`src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js`, `main.js`)**:
+   - Added `skipFonts: true` to `toPng()` calls and positioned the offscreen `stillContainerRef` at `left: 0, top: 0, opacity: 0.001, zIndex: -1` for reliable 1080×1080 / 1080×1920 PNG capture.
+   - Updated `export-marketing-mp4` in `main.js` to resolve `@remotion/bundler`, `@remotion/renderer`, and `src/remotion/index.js` from workspace path fallback (`D:\GG\GG-Managment2026\ancient-kepler Pro`) when running from the packaged Electron installer on the developer workstation.
+3. **Electron Developer Console (`main.js`)**:
+   - Restored `devTools: true` and `{ role: 'toggleDevTools' }` (`Ctrl+Shift+I`) in `main.js` per user request.
+4. **Version Synchronization & Verification (`v3.7.34`)**:
+   - Synchronized `3.7.34` (`versionCode 30734`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.

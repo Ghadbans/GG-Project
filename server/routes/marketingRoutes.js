@@ -29,7 +29,7 @@ const FB_PAGE_ACCESS_TOKEN = process.env.FB_PAGE_ACCESS_TOKEN || '';
  */
 function sanitizeUserBrief(raw) {
   let s = String(raw || '').trim();
-  s = s.replace(/make\s+(?:pro\s*fessional|professional|clean|nice|catchy)?\s*(?:flyer|banner|poster|ad|advertisement|design)?/gi, '');
+  s = s.replace(/(?:please\s+)?(?:make|create|design|generate|build|write)\s+(?:me\s+)?(?:a\s+|an\s+)?(?:pro\s*fessional|professional|clean|nice|catchy|good|luxury)?\s*(?:flyer|banner|poster|ad|advertisement|design|promo|video|reel)?\s*(?:for|about|of)?\s*(?:the\s+)?(?:my\s+|our\s+)?/gi, ' ');
   s = s.replace(/don'?t\s+use\s+(?:to|too)\s+much\s+text!?/gi, '');
   s = s.replace(/no\s+too\s+much\s+text!?/gi, '');
   s = s.replace(/urgent!?|fast\s+please!?|asap!?|please!?/gi, '');
@@ -44,27 +44,41 @@ function sanitizeUserBrief(raw) {
  */
 function parseMarketingContent(rawBrief, customSlogan = '') {
   const clean = sanitizeUserBrief(rawBrief);
-  const lower = clean.toLowerCase();
+  const lower = `${String(rawBrief || '').toLowerCase()} ${clean.toLowerCase()}`;
 
-  const isService = /service|maintenance|repar|repair|installat|preventi|electri|depann|diagnos|climat|froid|technic|bobinage/i.test(lower);
-  const isAppliance = /appliance|electromenag|restaurant|cuisine|four|refrigerat|frigo|congelat|kitchen|lave|blender|micro|cuisiniere|hotte/i.test(lower);
-  const isTelecom = /walkie|talkie|radio|motorola|baofeng|vhf|uhf|comms|communicat|talky|walke/i.test(lower);
-  const isSpareParts = /spare|piece|filtre|filter|brake|frein|courroie|belt|moteur|engine|suspension|roulement|bearing|clutch|embrayage|amortisseur/i.test(lower);
-  const isLighting = /light|lumiere|led|lamp|lampe|projecteur|spotlight|eclairage|ampoule|floodlight|disjoncteur/i.test(lower);
-  const isTools = /tool|outil|outillage|perceuse|drill|grinder|meuleuse|cle|wrench|securite|casque|gant|ppe|soudure/i.test(lower);
-  const isConstruction = /concrete|block|brique|ciment|cement|carrilu|chantier|beton|chaux|fer|rebar/i.test(lower);
-  const isSolar = /solar|solaire|inverter|onduleur|battery|batterie|panneau/i.test(lower);
+  const isCompanyOverview = /^(?:company|my company|our company|global\s*gate|globalgate|general\s+services)?$/i.test(clean.trim()) ||
+    /(?:for|about|of)\s+(?:the\s+)?(?:my|our)\s+company|company\s+flyer|global\s*gate\s+flyer/i.test(String(rawBrief || ''));
+  const isService = !isCompanyOverview && /service|maintenance|repar|repair|installat|preventi|electri|depann|diagnos|climat|froid|technic|bobinage/i.test(lower);
+  const isAppliance = !isCompanyOverview && /appliance|electromenag|restaurant|cuisine|four|refrigerat|frigo|congelat|kitchen|lave|blender|micro|cuisiniere|hotte/i.test(lower);
+  const isTelecom = !isCompanyOverview && /walkie|talkie|radio|motorola|baofeng|vhf|uhf|comms|communicat|talky|walke/i.test(lower);
+  const isSpareParts = !isCompanyOverview && /spare|piece|filtre|filter|brake|frein|courroie|belt|moteur|engine|suspension|roulement|bearing|clutch|embrayage|amortisseur/i.test(lower);
+  const isLighting = !isCompanyOverview && /light|lumiere|led|lamp|lampe|projecteur|spotlight|eclairage|ampoule|floodlight|disjoncteur/i.test(lower);
+  const isTools = !isCompanyOverview && /tool|outil|outillage|perceuse|drill|grinder|meuleuse|cle|wrench|securite|casque|gant|ppe|soudure/i.test(lower);
+  const isConstruction = !isCompanyOverview && /concrete|block|brique|ciment|cement|carrilu|chantier|beton|chaux|fer|rebar/i.test(lower);
+  const isSolar = !isCompanyOverview && /solar|solaire|inverter|onduleur|battery|batterie|panneau/i.test(lower);
 
   const discountMatch = clean.match(/(\d+%\s*(?:off|discount|remise))/i);
   const priceMatch = clean.match(/(\$\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*(?:\$|usd|fc))/i);
-  let badge = discountMatch ? discountMatch[1].toUpperCase() : (priceMatch ? 'BEST PRICE' : (isService ? 'CERTIFIED SERVICE' : 'SPECIAL OFFER'));
+  let badge = discountMatch
+    ? discountMatch[1].toUpperCase()
+    : (priceMatch ? 'BEST PRICE' : (isCompanyOverview ? 'GLOBAL GATE SARL' : (isService ? 'CERTIFIED SERVICE' : 'SPECIAL OFFER')));
 
   let headline = '';
   let subtitle = '';
   let badges = [];
   let defaultSlogan = 'Professional solutions and guaranteed quality across Lualaba.';
 
-  if (isService) {
+  if (isCompanyOverview) {
+    headline = 'TURNKEY ENGINEERING, SOLAR & INDUSTRIAL SOLUTIONS';
+    subtitle = 'Construction, Electrical, Solar Power, Security Systems & Maintenance across Kolwezi & Lualaba.';
+    defaultSlogan = 'Your trusted partner for turnkey industrial & commercial excellence.';
+    badges = [
+      { icon: '☀️', title: 'Solar & Power', sub: 'Inverters, batteries & grid' },
+      { icon: '🏗️', title: 'Construction', sub: 'Blocks, concrete & civil works' },
+      { icon: '🛡️', title: 'Security & CCTV', sub: 'Access control & telecom' },
+      { icon: '🔧', title: 'Pro Maintenance', sub: 'Certified field technicians' }
+    ];
+  } else if (isService) {
     headline = clean.split(/[.\n|;]/)[0] || 'TECHNICAL SERVICES & MAINTENANCE';
     subtitle = 'Certified expert technicians and preventive maintenance available on-site.';
     defaultSlogan = 'Certified technicians and rapid intervention for peak reliability.';

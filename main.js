@@ -145,7 +145,7 @@ function setupWebContentsSpellcheck(targetWin) {
 function createWindow() {
   win = new BrowserWindow({
     webPreferences: {
-      devTools: !app.isPackaged,
+      devTools: true,
       nodeIntegration: false,
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
@@ -206,7 +206,7 @@ function createWindow() {
       submenu: [
         { role: 'reload' },
         { role: 'forceReload' },
-        ...(!app.isPackaged ? [{ role: 'toggleDevTools' }] : []),
+        { role: 'toggleDevTools' },
         { type: 'separator' },
         { role: 'resetZoom' },
         { role: 'zoomIn' },
@@ -942,17 +942,28 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
     }
 
     let bundle, selectComposition, renderMedia;
+    let entryPoint = path.join(__dirname, 'src', 'remotion', 'index.js');
     try {
-      ({ bundle } = require('@remotion/bundler'));
-      ({ selectComposition, renderMedia } = require('@remotion/renderer'));
+      const searchPaths = [
+        __dirname,
+        process.cwd(),
+        'D:\\GG\\GG-Managment2026\\ancient-kepler Pro',
+      ];
+      const bundlerPath = require.resolve('@remotion/bundler', { paths: searchPaths });
+      const rendererPath = require.resolve('@remotion/renderer', { paths: searchPaths });
+      ({ bundle } = require(bundlerPath));
+      ({ selectComposition, renderMedia } = require(rendererPath));
+      if (!require('fs').existsSync(entryPoint)) {
+        const wsEntry = path.join('D:\\GG\\GG-Managment2026\\ancient-kepler Pro', 'src', 'remotion', 'index.js');
+        if (require('fs').existsSync(wsEntry)) entryPoint = wsEntry;
+      }
     } catch (modErr) {
       return {
         success: false,
-        error: 'Local Remotion MP4 renderer is not installed in this packaged environment. Use Download Studio PNG or run from workspace.',
+        error: 'Local Remotion MP4 renderer is not installed on this PC. Use Download Studio PNG instead.',
       };
     }
 
-    const entryPoint = path.join(__dirname, 'src', 'remotion', 'index.js');
     if (!cachedRemotionServeUrl) {
       cachedRemotionServeUrl = await bundle({ entryPoint });
     }

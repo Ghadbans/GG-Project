@@ -578,6 +578,7 @@ function MarketingViewAdmin() {
           height: flyerAspect === 'reel' ? 1920 : 1080,
           pixelRatio: 1,
           cacheBust: true,
+          skipFonts: true,
         });
       } catch (pngErr) {
         console.warn('[Marketing] Remotion studio PNG capture fallback:', pngErr);
@@ -1613,6 +1614,7 @@ function MarketingViewAdmin() {
                                         height: flyerAspect === 'reel' ? 1920 : 1080,
                                         pixelRatio: 1,
                                         cacheBust: true,
+                                        skipFonts: true,
                                       });
                                       const a = document.createElement('a');
                                       a.href = dataUrl;
@@ -1671,10 +1673,12 @@ function MarketingViewAdmin() {
                               <div
                                 style={{
                                   position: 'fixed',
-                                  left: '-10000px',
+                                  left: 0,
                                   top: 0,
                                   width: 1080,
                                   height: flyerAspect === 'reel' ? 1920 : 1080,
+                                  opacity: 0.001,
+                                  zIndex: -1,
                                   pointerEvents: 'none',
                                   overflow: 'hidden',
                                 }}

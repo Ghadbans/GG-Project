@@ -6642,7 +6642,8 @@ function MarketingViewAdmin() {
             width: 1080,
             height: flyerAspect === 'reel' ? 1920 : 1080,
             pixelRatio: 1,
-            cacheBust: true
+            cacheBust: true,
+            skipFonts: true
           });
         } catch (pngErr) {
           console.warn('[Marketing] Remotion studio PNG capture fallback:', pngErr);
@@ -8161,7 +8162,8 @@ function MarketingViewAdmin() {
           width: 1080,
           height: flyerAspect === 'reel' ? 1920 : 1080,
           pixelRatio: 1,
-          cacheBust: true
+          cacheBust: true,
+          skipFonts: true
         });
         var a = document.createElement('a');
         a.href = dataUrl;
@@ -8221,10 +8223,12 @@ function MarketingViewAdmin() {
   }, exportingMp4 ? '⏳ Rendering MP4...' : '🎬 Export MP4 Video / Reel')), /*#__PURE__*/react.createElement("div", {
     style: {
       position: 'fixed',
-      left: '-10000px',
+      left: 0,
       top: 0,
       width: 1080,
       height: flyerAspect === 'reel' ? 1920 : 1080,
+      opacity: 0.001,
+      zIndex: -1,
       pointerEvents: 'none',
       overflow: 'hidden'
     }
