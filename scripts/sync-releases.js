@@ -60,3 +60,15 @@ fs.writeFileSync(
   JSON.stringify(versionJson, null, 2)
 );
 console.log(`[sync-releases] Wrote version.json (${version}, code ${versionCode})`);
+
+// Keep .dockerignore pinned strictly to the active release binaries so Railway never exceeds disk quota
+const dockerignorePath = path.join(rootDir, '.dockerignore');
+if (fs.existsSync(dockerignorePath)) {
+  let di = fs.readFileSync(dockerignorePath, 'utf8');
+  di = di
+    .replace(/!server\/public\/downloads\/GlobalGate-v[^\r\n]+\.apk/g, `!server/public/downloads/GlobalGate-v${version}.apk`)
+    .replace(/!server\/public\/downloads\/Global Gate Setup [^\r\n]+\.exe\.blockmap/g, `!server/public/downloads/Global Gate Setup ${version}.exe.blockmap`)
+    .replace(/!server\/public\/downloads\/Global Gate Setup [^\r\n]+\.exe(?=\r?\n)/g, `!server/public/downloads/Global Gate Setup ${version}.exe`);
+  fs.writeFileSync(dockerignorePath, di);
+  console.log(`[sync-releases] Pinned .dockerignore to active release v${version}`);
+}

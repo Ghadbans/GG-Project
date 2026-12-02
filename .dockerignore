@@ -2,6 +2,12 @@ node_modules
 .git
 .github
 dist
+dist_web
+build
+www
+test-dist
+extracted-right-version
+BACKUP SYSTEM 26JUNE26
 android
 ios
 backup_atlas_prod
@@ -10,8 +16,9 @@ server/node_modules
 server/public/downloads/*
 !server/public/downloads/GlobalGate.apk
 !server/public/downloads/GlobalGateSetup.exe
-!server/public/downloads/GlobalGate-v*.apk
-!server/public/downloads/GlobalGate-v*.exe
-!server/public/downloads/Global Gate Setup*.exe
+!server/public/downloads/Global Gate Setup.exe
+!server/public/downloads/GlobalGate-v3.7.35.apk
+!server/public/downloads/Global Gate Setup 3.7.35.exe
+!server/public/downloads/Global Gate Setup 3.7.35.exe.blockmap
 !server/public/downloads/latest.yml
 !server/public/downloads/version.json

@@ -6665,3 +6665,7 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.35` (`versionCode 30735`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.35.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.35.apk`, `18 MB`), synced to `server/public/downloads/`, and pushed to `origin main`.
+5. **Railway Build Disk-Space Fix (`.dockerignore`, `scripts/sync-releases.js`)**:
+   - Fixed `.dockerignore` wildcards (`!server/public/downloads/Global Gate Setup*.exe`, `!server/public/downloads/GlobalGate-v*.apk`, etc.) that were un-ignoring 8.8 GB of historical installers and causing Railway BuildKit `no space left on device` failures.
+   - Pinned `.dockerignore` strictly to the active `3.7.35` release binaries (`.exe`, `.exe.blockmap`, `.apk`, `latest.yml`, `version.json`) and excluded client-only build/backup directories (`dist_web`, `build`, `www`, `test-dist`, `extracted-right-version`, `BACKUP SYSTEM 26JUNE26`), shrinking Railway's unpacked context from 8.8 GB to ~230 MB.
+   - Updated `scripts/sync-releases.js` to automatically update the `.dockerignore` version pins on every future release.
