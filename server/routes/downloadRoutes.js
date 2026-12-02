@@ -6,9 +6,10 @@ const fs = require('fs');
 const APP_VERSION = '3.7.34';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Customer Credit Floating-Point Fix: Rounded credit balance to 2 decimal places (snapping < $0.01 dust to $0) and replaced parseInt(oldCredit) > 0 so $0.00 credit no longer triggers "Customer has credit".',
-  'Daily Expenses Net Cash in Hand: Overpayments kept as Customer Credit count in Daily Payment Received Total (Net Cash in Hand) and Summary Remaining.',
-  'International Customer Phone Numbers: Customer forms and backend accept E.164 international phone numbers (8–15 digits).'
+  'Remotion Studio Flyers & Reels (v3.7.33–v3.7.34): Interactive 1080×1080 Post & 1080×1920 Vertical Reel preview, Studio PNG download, and local MP4 export in Marketing.',
+  'Smart Company Flyer Copywriting: Improved brief parsing so company-wide flyer requests generate professional Global Gate SARL headlines and badges.',
+  'Full-Stack Security Hardening (v3.7.32): Enforced server-side RBAC, multi-branch isolation, Socket.IO auth, safe attachment previews, and Android/Electron protections.',
+  'Customer Statement & Payment Summary (v3.7.31): Reconciled All Transactions Balance Due, added Amount Received / Total Received totals, and fixed PDF client header layout.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

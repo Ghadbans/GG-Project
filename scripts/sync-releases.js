@@ -41,6 +41,10 @@ copyIfExists(
   path.join(downloadsDir, 'GlobalGateSetup.exe')
 );
 copyIfExists(
+  path.join(distDir, `Global Gate Setup ${version}.exe.blockmap`),
+  path.join(downloadsDir, `Global Gate Setup ${version}.exe.blockmap`)
+);
+copyIfExists(
   path.join(distDir, 'latest.yml'),
   path.join(downloadsDir, 'latest.yml')
 );
