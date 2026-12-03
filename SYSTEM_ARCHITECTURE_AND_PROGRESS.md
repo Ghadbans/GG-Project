@@ -6672,3 +6672,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 6. **Downloads Cleanup & Auto-Archiving (`server/public/downloads/`, `scripts/sync-releases.js`)**:
    - With user approval, removed all pre-`3.7.32` historical `.exe`/`.apk` installers from `server/public/downloads/`, archived `3.7.32–3.7.34` to `D:\GG\GG-Managment2026\Release_Archive\`, and kept only active `v3.7.35` binaries in Git (reducing `server/` from 8.87 GB to ~331 MB).
    - Updated `scripts/sync-releases.js` to automatically archive previous versioned binaries into `../Release_Archive` on every future release.
+
+### Rule 131 (v3.7.36 - Product Photo `No video config found` Crash Fix & Studio Audio Soundtrack):
+1. **Product Photo Upload Crash Fix (`src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js`)**:
+   - Fixed `Uncaught Error: No video config found` white-screen crash triggered when uploading a `productImage` in Marketing.
+   - Replaced Remotion's `<Img>` and `<AbsoluteFill>` inside `StudioFlyerView` (which is also rendered outside `<Player />` in `stillContainerRef` for Studio PNG capture) with standard HTML `<img>` and `<div>` so `MarketingFlyerStill` never reads Remotion context outside `<Player />`.
+2. **Remotion Studio Promo Soundtrack (`src/remotion/studio-bgm.wav`, `MarketingFlyerComposition.js`)**:
+   - Generated a 5.2-second 22050 Hz PCM WAV corporate ambient synth + soft chime soundtrack (`src/remotion/studio-bgm.wav`, ~229 KB, inlined via Webpack `asset/inline`) and mounted `<Audio src={studioBgm} volume={0.65} />` inside `MarketingFlyerComposition` so both `<Player />` previews and exported MP4 Videos/Reels include crisp background music.
+3. **Version Synchronization, Verification & Builds (`v3.7.36`)**:
+   - Synchronized `3.7.36` (`versionCode 30736`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.36.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.36.apk`, `18.22 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.35` to `Release_Archive`), and pushed to `origin main`.

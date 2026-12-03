@@ -1,5 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import studioBgm from '../../../../remotion/studio-bgm.wav';
 
 const THEME_PALETTES = {
   universal: {
@@ -104,8 +105,16 @@ export const StudioFlyerView = ({
           : (isReel ? 66 : 56);
 
   return (
-    <AbsoluteFill
+    <div
       style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        width: '100%',
+        height: '100%',
+        boxSizing: 'border-box',
         background: palette.bg,
         fontFamily: "'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif",
         color: palette.textPrimary,
@@ -114,7 +123,6 @@ export const StudioFlyerView = ({
         flexDirection: 'column',
         justifyContent: 'space-between',
         overflow: 'hidden',
-        position: 'relative',
       }}
     >
       {/* Subtle architectural grid & ambient glow */}
@@ -273,8 +281,9 @@ export const StudioFlyerView = ({
           }}
         />
         {productImage ? (
-          <Img
+          <img
             src={productImage}
+            alt="Product Showcase"
             style={{
               maxWidth: '92%',
               maxHeight: isReel ? 640 : 340,
@@ -485,14 +494,19 @@ export const StudioFlyerView = ({
           📲 +243 827 722 222
         </div>
       </div>
-    </AbsoluteFill>
+    </div>
   );
 };
 
 export const MarketingFlyerComposition = (props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return <StudioFlyerView {...props} frame={frame} fps={fps} />;
+  return (
+    <AbsoluteFill>
+      <Audio src={studioBgm} volume={0.65} />
+      <StudioFlyerView {...props} frame={frame} fps={fps} />
+    </AbsoluteFill>
+  );
 };
 
 export const MarketingFlyerStill = (props) => {
