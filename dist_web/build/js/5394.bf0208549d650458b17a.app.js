@@ -1172,43 +1172,68 @@ function EstimateViewAdminAll() {
     _useState30 = _slicedToArray(_useState29, 2),
     printLang = _useState30[0],
     setPrintLang = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState32 = _slicedToArray(_useState31, 2),
+    frTranslations = _useState32[0],
+    setFrTranslations = _useState32[1];
   var L = _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .PRINT_LABELS */ .w8[printLang] || _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .PRINT_LABELS */ .w8.en;
+  var tFr = txt => {
+    if (!txt || printLang !== 'fr') return txt || '';
+    var key = String(txt).trim();
+    return frTranslations[key] || (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateItemTextToFrench */ .CW)(key);
+  };
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_49__.useReactToPrint)({
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'DEVIS-' : 'Q-') + String(estimateNumber).padStart(6, '0') + ' For ' + customerName1,
-    onAfterPrint: () => setPrintLang('en'),
+    onAfterPrint: () => {
+      setPrintLang('en');
+      setFrTranslations({});
+    },
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
-  var handleOpenPrint = function handleOpenPrint() {
-    var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
-    setPrintLang(lang);
-    setAnchorEl(null);
-    setTimeout(() => handlePrint(), 60);
-  };
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState32 = _slicedToArray(_useState31, 2),
-    show1 = _useState32[0],
-    setShow1 = _useState32[1];
+  var handleOpenPrint = /*#__PURE__*/function () {
+    var _ref11 = _asyncToGenerator(function* () {
+      var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
+      setAnchorEl(null);
+      if (lang === 'fr') {
+        var _estimate$find;
+        var activeItems = ((_estimate$find = estimate.find(r => r._id === id)) === null || _estimate$find === void 0 ? void 0 : _estimate$find.items) || [];
+        var map = yield (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .prepareFrenchPrintMap */ .$c)(activeItems, axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, _apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m);
+        setFrTranslations(map);
+      } else {
+        setFrTranslations({});
+      }
+      setPrintLang(lang);
+      setTimeout(() => handlePrint(), 80);
+    });
+    return function handleOpenPrint() {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState34 = _slicedToArray(_useState33, 2),
+    show1 = _useState34[0],
+    setShow1 = _useState34[1];
   var handleShow1 = e => {
     setShow1(e);
     setAnchorEl(null);
   };
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
-    _useState34 = _slicedToArray(_useState33, 2),
-    reason = _useState34[0],
-    setReason = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState36 = _slicedToArray(_useState35, 2),
-    Comments1 = _useState36[0],
-    setComments = _useState36[1];
+    reason = _useState36[0],
+    setReason = _useState36[1];
   var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState38 = _slicedToArray(_useState37, 2),
-    notification = _useState38[0],
-    setNotification = _useState38[1];
+    Comments1 = _useState38[0],
+    setComments = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState40 = _slicedToArray(_useState39, 2),
+    notification = _useState40[0],
+    setNotification = _useState40[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
-      var _ref11 = _asyncToGenerator(function* () {
+      var _ref12 = _asyncToGenerator(function* () {
         try {
           var _resComment$data, _resNotification$data;
           // Fetch comment and notification IN PARALLEL instead of sequentially
@@ -1223,7 +1248,7 @@ function EstimateViewAdminAll() {
         }
       });
       return function fetchComment() {
-        return _ref11.apply(this, arguments);
+        return _ref12.apply(this, arguments);
       };
     }();
     fetchComment();
@@ -1234,18 +1259,18 @@ function EstimateViewAdminAll() {
     reason
   };
   {/** Loading Start */}
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState40 = _slicedToArray(_useState39, 2),
-    loading = _useState40[0],
-    setLoading = _useState40[1];
   var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState42 = _slicedToArray(_useState41, 2),
-    loadingOpenModal = _useState42[0],
-    setLoadingOpenModal = _useState42[1];
+    loading = _useState42[0],
+    setLoading = _useState42[1];
   var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState44 = _slicedToArray(_useState43, 2),
-    ErrorOpenModal = _useState44[0],
-    setErrorOpenModal = _useState44[1];
+    loadingOpenModal = _useState44[0],
+    setLoadingOpenModal = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState46 = _slicedToArray(_useState45, 2),
+    ErrorOpenModal = _useState46[0],
+    setErrorOpenModal = _useState46[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1269,7 +1294,7 @@ function EstimateViewAdminAll() {
   {/** Loading End */}
   var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_48___default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* (e) {
+    var _ref13 = _asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         CommentInfo,
@@ -1290,7 +1315,7 @@ function EstimateViewAdminAll() {
       }
     });
     return function handleSubmitEdit(_x) {
-      return _ref12.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   var handleLogout = () => {
@@ -1298,10 +1323,10 @@ function EstimateViewAdminAll() {
     dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .logOut */ .je)());
     navigate('/');
   };
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState46 = _slicedToArray(_useState45, 2),
-    showRef = _useState46[0],
-    setShowRef = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState48 = _slicedToArray(_useState47, 2),
+    showRef = _useState48[0],
+    setShowRef = _useState48[1];
   var handleShowRef = e => {
     setShowRef(e);
     setAnchorEl(null);
@@ -1385,7 +1410,7 @@ function EstimateViewAdminAll() {
     };
   });
   var exportToExcel = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(function* () {
+    var _ref14 = _asyncToGenerator(function* () {
       var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_63___default().Workbook)();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
@@ -1494,7 +1519,7 @@ function EstimateViewAdminAll() {
       (0,file_saver__WEBPACK_IMPORTED_MODULE_64__.saveAs)(bold, "".concat('Q-' + String(estimateNumber).padStart(6, '0') + ' for ' + customerName1, ".xlsx"));
     });
     return function exportToExcel() {
-      return _ref13.apply(this, arguments);
+      return _ref14.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -1606,7 +1631,7 @@ function EstimateViewAdminAll() {
       width: '100%'
     }
   }, estimate === null || estimate === void 0 || (_estimate$filter = estimate.filter(row => row._id === id)) === null || _estimate$filter === void 0 ? void 0 : _estimate$filter.map(row => {
-    var _row$customerName, _ref14, _data, _row$items, _data2, _data3, _data4, _row$items2, _data5;
+    var _row$customerName, _ref15, _data, _row$items, _data2, _data3, _data4, _row$items2, _data5;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       key: row._id
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("header", {
@@ -1625,7 +1650,7 @@ function EstimateViewAdminAll() {
         fontWeight: 'bold',
         fontSize: '20px'
       }
-    }, ((_row$customerName = row.customerName) === null || _row$customerName === void 0 || (_row$customerName = _row$customerName.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.toUpperCase()) || '', " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref14 = row.estimateName || row.invoiceName) === null || _ref14 === void 0 ? void 0 : _ref14.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'), " ")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    }, ((_row$customerName = row.customerName) === null || _row$customerName === void 0 || (_row$customerName = _row$customerName.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.toUpperCase()) || '', " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref15 = row.estimateName || row.invoiceName) === null || _ref15 === void 0 ? void 0 : _ref15.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'), " ")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       color: row.status === "Draft" ? "gray" : row.status === "Sent" ? "blue" : row.status === "Decline" ? "red" : row.status === "Approved" ? "#339ba5" : row.status === "Invoiced" ? "#6a1b9a" : "black"
     }, row.status)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
@@ -2184,7 +2209,7 @@ function EstimateViewAdminAll() {
           border: '1px solid #DDD'
         },
         colSpan: 6
-      }, Item.newDescription)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      }, tFr(Item.newDescription))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
         style: {
           textAlign: 'center',
           width: '30px'
@@ -2196,19 +2221,19 @@ function EstimateViewAdminAll() {
         }
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
         hidden: Boolean(!Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.itemName).trim().toLowerCase() === 'empty')
-      }, ((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 || (_Item$itemName5 = _Item$itemName5.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.toUpperCase()) || '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      }, tFr(((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 || (_Item$itemName5 = _Item$itemName5.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.toUpperCase()) || ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
         style: {
           textAlign: 'left',
           width: '250px',
           borderLeft: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemDescription.toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, tFr(Item.itemDescription.toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
         style: {
           textAlign: 'right',
           width: '30px',
           borderLeft: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? String(relatedUnit.unit).toUpperCase() : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? tFr(String(relatedUnit.unit).toUpperCase()) : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
         style: {
           textAlign: 'right',
           width: '80px',
@@ -2242,7 +2267,7 @@ function EstimateViewAdminAll() {
           border: '1px solid #DDD'
         },
         colSpan: showDiscount ? 5 : 4
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemDescription)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, tFr(Item.itemDescription))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
         style: {
           textAlign: 'right',
           border: '1px solid #DDD'
@@ -4982,15 +5007,30 @@ function DocumentWhatsAppModal(_ref) {
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $c: () => (/* binding */ prepareFrenchPrintMap),
 /* harmony export */   Am: () => (/* binding */ numberToFrenchWords),
+/* harmony export */   CW: () => (/* binding */ translateItemTextToFrench),
 /* harmony export */   Cm: () => (/* binding */ translateNoteToFrench),
 /* harmony export */   Fq: () => (/* binding */ translateTermsToFrench),
 /* harmony export */   w8: () => (/* binding */ PRINT_LABELS)
 /* harmony export */ });
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /**
  * French / English Print Labels & Number-to-Words Helper
  * Used by Quotation (EstimateViewAdminAll) and Invoice (InvoiceViewAdminAll) print views.
- * Item names and item descriptions are intentionally preserved in English.
+ * Includes full French translation for item names, descriptions, units, notes, and terms.
  */
 
 var PRINT_LABELS = {
@@ -5137,6 +5177,231 @@ function numberToFrenchWords(amount) {
   var wholeWords = intToFrenchWords(whole);
   var centWords = cents === 0 ? 'zéro centime' : "".concat(intToFrenchWords(cents), " centime").concat(cents > 1 ? 's' : '');
   return "".concat(wholeWords, " et ").concat(centWords).toUpperCase();
+}
+var PHRASE_MAP_FR = [['SUPPLY AND INSTALLATION OF', 'FOURNITURE ET INSTALLATION DE'], ['SUPPLY & INSTALLATION OF', 'FOURNITURE ET INSTALLATION DE'], ['SUPPLY AND INSTALLATION', 'FOURNITURE ET INSTALLATION'], ['SUPPLY & INSTALLATION', 'FOURNITURE ET INSTALLATION'], ['SUPPLY AND DELIVERY OF', 'FOURNITURE ET LIVRAISON DE'], ['SUPPLY OF', 'FOURNITURE DE'], ['INSTALLATION OF', 'INSTALLATION DE'], ['MAINTENANCE AND REPAIR OF', 'MAINTENANCE ET RÉPARATION DE'], ['MAINTENANCE & REPAIR', 'MAINTENANCE ET RÉPARATION'], ['MAINTENANCE OF', 'MAINTENANCE DE'], ['PREVENTIVE MAINTENANCE', 'MAINTENANCE PRÉVENTIVE'], ['REPAIR AND MAINTENANCE', 'RÉPARATION ET MAINTENANCE'], ['REPAIR OF', 'RÉPARATION DE'], ['REPLACEMENT OF', 'REMPLACEMENT DE'], ['DISMANTLING AND REINSTALLATION', 'DÉMONTAGE ET RÉINSTALLATION'], ['LABOR FEES', "FRAIS DE MAIN-D'ŒUVRE"], ['LABOUR FEES', "FRAIS DE MAIN-D'ŒUVRE"], ['LABOR COST', "COÛT DE LA MAIN-D'ŒUVRE"], ['TECHNICAL SUPPORT', 'SUPPORT TECHNIQUE'], ['SITE SURVEY', 'VISITE TECHNIQUE'], ['SOLAR INVERTER', 'ONDULEUR SOLAIRE'], ['HYBRID INVERTER', 'ONDULEUR HYBRIDE'], ['SOLAR PANEL', 'PANNEAU SOLAIRE'], ['SOLAR PANELS', 'PANNEAUX SOLAIRES'], ['LITHIUM BATTERY', 'BATTERIE LITHIUM'], ['DEEP CYCLE BATTERY', 'BATTERIE À DÉCHARGE PROFONDE'], ['SOLAR BATTERY', 'BATTERIE SOLAIRE'], ['CHARGE CONTROLLER', 'RÉGULATEUR DE CHARGE'], ['CIRCUIT BREAKER', 'DISJONCTEUR'], ['CHANGEOVER SWITCH', 'INVERSEUR DE SOURCE'], ['AUTOMATIC TRANSFER SWITCH', 'INVERSEUR AUTOMATIQUE (ATS)'], ['DISTRIBUTION BOARD', 'TABLEAU DE DISTRIBUTION'], ['ELECTRICAL PANEL', 'TABLEAU ÉLECTRIQUE'], ['AIR CONDITIONER', 'CLIMATISEUR'], ['SPLIT AIR CONDITIONER', 'CLIMATISEUR SPLIT'], ['WATER PUMP', 'POMPE À EAU'], ['SUBMERSIBLE PUMP', 'POMPE IMMERGÉE'], ['WATER TANK', 'RÉSERVOIR D’EAU'], ['HOLLOW BLOCK', 'PARPAING CREUX'], ['HOLLOW BLOCKS', 'PARPAINGS CREUX'], ['SOLID BLOCK', 'PARPAING PLEIN'], ['CONCRETE BLOCK', 'BLOC DE BÉTON'], ['PAVING BLOCK', 'PAVÉ EN BÉTON'], ['REINFORCEMENT BAR', 'FER À BÉTON'], ['STEEL BAR', 'BARRE D’ACIER'], ['CCTV CAMERA', 'CAMÉRA DE SURVEILLANCE'], ['SECURITY CAMERA', 'CAMÉRA DE SÉCURITÉ'], ['ACCESS CONTROL', "CONTRÔLE D'ACCÈS"], ['FIRE ALARM', 'ALARME INCENDIE'], ['POWER CABLE', "CÂBLE D'ALIMENTATION"], ['NETWORK CABLE', 'CÂBLE RÉSEAU'], ['EXTENSION CORD', 'RALLONGE ÉLECTRIQUE'], ['LED LIGHT', 'ÉCLAIRAGE LED'], ['FLOOD LIGHT', 'PROJECTEUR LED'], ['STREET LIGHT', 'LAMPADAIRE'], ['SOLAR STREET LIGHT', 'LAMPADAIRE SOLAIRE'], ['WATERPROOF', 'ÉTANCHE'], ['HEAVY DUTY', 'HAUTE RÉSISTANCE'], ['SPARE PARTS', 'PIÈCES DE RECHANGE'], ['TRANSPORTATION FEES', 'FRAIS DE TRANSPORT'], ['DELIVERY FEES', 'FRAIS DE LIVRAISON'], ['WITH WARRANTY', 'AVEC GARANTIE'], ['YEAR WARRANTY', 'ANS DE GARANTIE'], ['PER DAY', 'PAR JOUR'], ['PER MONTH', 'PAR MOIS'], ['PER HOUR', 'PAR HEURE']];
+var WORD_MAP_FR = {
+  SUPPLY: 'FOURNITURE',
+  INSTALLATION: 'INSTALLATION',
+  INSTALL: 'INSTALLER',
+  MAINTENANCE: 'MAINTENANCE',
+  REPAIR: 'RÉPARATION',
+  REPLACEMENT: 'REMPLACEMENT',
+  REPLACE: 'REMPLACER',
+  CLEANING: 'NETTOYAGE',
+  TESTING: 'TEST',
+  COMMISSIONING: 'MISE EN SERVICE',
+  CONFIGURATION: 'CONFIGURATION',
+  TRANSPORT: 'TRANSPORT',
+  TRANSPORTATION: 'TRANSPORT',
+  DELIVERY: 'LIVRAISON',
+  LABOR: "MAIN-D'ŒUVRE",
+  LABOUR: "MAIN-D'ŒUVRE",
+  FEES: 'FRAIS',
+  SERVICE: 'SERVICE',
+  SERVICES: 'SERVICES',
+  WORK: 'TRAVAUX',
+  WORKS: 'TRAVAUX',
+  SOLAR: 'SOLAIRE',
+  INVERTER: 'ONDULEUR',
+  BATTERY: 'BATTERIE',
+  BATTERIES: 'BATTERIES',
+  PANEL: 'PANNEAU',
+  PANELS: 'PANNEAUX',
+  CABLE: 'CÂBLE',
+  CABLES: 'CÂBLES',
+  WIRE: 'FIL',
+  WIRES: 'FILS',
+  WIRING: 'CÂBLAGE',
+  BREAKER: 'DISJONCTEUR',
+  SWITCH: 'INTERRUPTEUR',
+  SOCKET: 'PRISE',
+  SOCKETS: 'PRISES',
+  OUTLET: 'PRISE',
+  LIGHT: 'LUMIÈRE',
+  LIGHTS: 'LUMINAIRES',
+  LAMP: 'LAMPE',
+  LAMPS: 'LAMPES',
+  BULB: 'AMPOULE',
+  GENERATOR: 'GROUPE ÉLECTROGÈNE',
+  TRANSFORMER: 'TRANSFORMATEUR',
+  STABILIZER: 'STABILISATEUR',
+  PUMP: 'POMPE',
+  PIPE: 'TUYAU',
+  PIPES: 'TUYAUX',
+  VALVE: 'VANNE',
+  TANK: 'RÉSERVOIR',
+  CEMENT: 'CIMENT',
+  SAND: 'SABLE',
+  GRAVEL: 'GRAVIER',
+  CONCRETE: 'BÉTON',
+  STEEL: 'ACIER',
+  IRON: 'FER',
+  PAINT: 'PEINTURE',
+  PAINTING: 'PEINTURE',
+  WOOD: 'BOIS',
+  GLASS: 'VERRE',
+  DOOR: 'PORTE',
+  DOORS: 'PORTES',
+  WINDOW: 'FENÊTRE',
+  WINDOWS: 'FENÊTRES',
+  ROOF: 'TOITURE',
+  ROOFING: 'TOITURE',
+  WALL: 'MUR',
+  FLOOR: 'SOL',
+  CEILING: 'PLAFOND',
+  BUILDING: 'BÂTIMENT',
+  CONSTRUCTION: 'CONSTRUCTION',
+  RENOVATION: 'RÉNOVATION',
+  CAMERA: 'CAMÉRA',
+  CAMERAS: 'CAMÉRAS',
+  RECORDER: 'ENREGISTREUR',
+  HARD: 'DISQUE',
+  DRIVE: 'DISQUE',
+  PRINTER: 'IMPRIMANTE',
+  COMPUTER: 'ORDINATEUR',
+  LAPTOP: 'ORDINATEUR PORTABLE',
+  SCREEN: 'ÉCRAN',
+  MONITOR: 'MONITEUR',
+  ROUTER: 'ROUTEUR',
+  ANTENNA: 'ANTENNE',
+  POWER: 'ALIMENTATION',
+  ELECTRIC: 'ÉLECTRIQUE',
+  ELECTRICAL: 'ÉLECTRIQUE',
+  WATER: 'EAU',
+  AIR: 'AIR',
+  COOLING: 'REFROIDISSEMENT',
+  HEATING: 'CHAUFFAGE',
+  FILTER: 'FILTRE',
+  FILTERS: 'FILTRES',
+  OIL: 'HUILE',
+  FUEL: 'CARBURANT',
+  TOOL: 'OUTIL',
+  TOOLS: 'OUTILS',
+  EQUIPMENT: 'ÉQUIPEMENT',
+  MATERIAL: 'MATÉRIEL',
+  MATERIALS: 'MATÉRIAUX',
+  ACCESSORIES: 'ACCESSOIRES',
+  ACCESSORY: 'ACCESSOIRE',
+  UNIT: 'UNITÉ',
+  UNITS: 'UNITÉS',
+  PIECE: 'PIÈCE',
+  PIECES: 'PIÈCES',
+  PCS: 'PCS',
+  SET: 'JEU',
+  SETS: 'JEUX',
+  BOX: 'BOÎTE',
+  BOXES: 'BOÎTES',
+  BAG: 'SAC',
+  BAGS: 'SACS',
+  ROLL: 'ROULEAU',
+  ROLLS: 'ROULEAUX',
+  METER: 'MÈTRE',
+  METERS: 'MÈTRES',
+  DAY: 'JOUR',
+  DAYS: 'JOURS',
+  WEEK: 'SEMAINE',
+  WEEKS: 'SEMAINES',
+  MONTH: 'MOIS',
+  MONTHS: 'MOIS',
+  YEAR: 'AN',
+  YEARS: 'ANS',
+  HOUR: 'HEURE',
+  HOURS: 'HEURES',
+  NEW: 'NEUF',
+  OLD: 'ANCIEN',
+  HIGH: 'HAUTE',
+  LOW: 'BASSE',
+  SMALL: 'PETIT',
+  MEDIUM: 'MOYEN',
+  LARGE: 'GRAND',
+  FULL: 'COMPLET',
+  COMPLETE: 'COMPLET',
+  SYSTEM: 'SYSTÈME',
+  SECURITY: 'SÉCURITÉ',
+  INDUSTRIAL: 'INDUSTRIEL',
+  COMMERCIAL: 'COMMERCIAL',
+  RESIDENTIAL: 'RÉSIDENTIEL',
+  AND: 'ET',
+  WITH: 'AVEC',
+  WITHOUT: 'SANS',
+  FOR: 'POUR',
+  FROM: 'DE',
+  TO: 'À',
+  IN: 'DANS',
+  ON: 'SUR',
+  OF: 'DE',
+  THE: 'LE'
+};
+function translateItemTextToFrench(text) {
+  if (!text) return '';
+  var raw = String(text).trim();
+  if (!raw) return '';
+  var result = raw.toUpperCase();
+  for (var _ref3 of PHRASE_MAP_FR) {
+    var _ref2 = _slicedToArray(_ref3, 2);
+    var enPhrase = _ref2[0];
+    var frPhrase = _ref2[1];
+    if (result.includes(enPhrase)) {
+      var escaped = enPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      result = result.replace(new RegExp("\\b".concat(escaped, "\\b"), 'g'), frPhrase);
+    }
+  }
+  result = result.replace(/\b[A-Z]+\b/g, word => WORD_MAP_FR[word] || word);
+  return result;
+}
+
+/**
+ * Collects unique item strings and translates them via backend AI/dictionary endpoint
+ * with instant client-side dictionary fallback (offline-safe).
+ */
+function prepareFrenchPrintMap() {
+  return _prepareFrenchPrintMap.apply(this, arguments);
+}
+function _prepareFrenchPrintMap() {
+  _prepareFrenchPrintMap = _asyncToGenerator(function* () {
+    var rowItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var apiClient = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+    var baseUrl = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+    var uniqueTexts = new Set();
+    for (var it of rowItems || []) {
+      var _it$itemName;
+      var nameStr = typeof (it === null || it === void 0 ? void 0 : it.itemName) === 'string' ? it.itemName : it === null || it === void 0 || (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName;
+      if (nameStr && String(nameStr).trim().toLowerCase() !== 'empty') {
+        uniqueTexts.add(String(nameStr).trim());
+      }
+      if (it !== null && it !== void 0 && it.itemDescription && String(it.itemDescription).trim()) {
+        uniqueTexts.add(String(it.itemDescription).trim());
+      }
+      if (it !== null && it !== void 0 && it.newDescription && String(it.newDescription).trim()) {
+        uniqueTexts.add(String(it.newDescription).trim());
+      }
+    }
+    var list = Array.from(uniqueTexts);
+    var fallbackMap = {};
+    for (var s of list) {
+      fallbackMap[s] = translateItemTextToFrench(s);
+    }
+    if (!list.length || !apiClient || !baseUrl) {
+      return fallbackMap;
+    }
+    try {
+      var _res$data;
+      var apiRoot = String(baseUrl).replace(/\/endpoint\/?$/, '');
+      var res = yield apiClient.post("".concat(apiRoot, "/api/translate/french"), {
+        texts: list
+      }, {
+        timeout: 4500
+      });
+      var serverMap = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.translations;
+      if (serverMap && typeof serverMap === 'object') {
+        return _objectSpread(_objectSpread({}, fallbackMap), serverMap);
+      }
+    } catch (_err) {
+      // Offline or backend unavailable — use instant client-side French dictionary
+    }
+    return fallbackMap;
+  });
+  return _prepareFrenchPrintMap.apply(this, arguments);
 }
 
 /***/ },

@@ -3,13 +3,13 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.36';
+const APP_VERSION = '3.7.37';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'French Print Item & Description Translation (v3.7.37): Print (French) in Quotations and Invoices now translates item names, item descriptions, section descriptions, and units into French via /api/translate/french with instant offline technical dictionary fallback.',
   'Product Photo Crash Fix & Studio Audio (v3.7.36): Fixed "No video config found" crash when uploading a Product Photo in Marketing, and added a built-in corporate ambient soundtrack (studio-bgm.wav) to Remotion previews and MP4 Video/Reel exports.',
   'Remotion MP4 Export & Studio Showcase (v3.7.35): Fixed app.asar bundler path for local MP4 Reel/Video export, removed headline "..." truncation with dynamic auto-sizing, added a 4-division Global Gate Studio Showcase, and added optional Gemini AI copywriting.',
-  'Remotion Studio Flyers & Reels (v3.7.33–v3.7.34): Interactive 1080×1080 Post & 1080×1920 Vertical Reel preview, Studio PNG download, and smart company flyer copywriting.',
-  'Full-Stack Security Hardening (v3.7.32): Enforced server-side RBAC, multi-branch isolation, Socket.IO auth, safe attachment previews, and Android/Electron protections.'
+  'Remotion Studio Flyers & Reels (v3.7.33–v3.7.34): Interactive 1080×1080 Post & 1080×1920 Vertical Reel preview, Studio PNG download, and smart company flyer copywriting.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

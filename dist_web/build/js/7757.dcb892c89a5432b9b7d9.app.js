@@ -1565,80 +1565,118 @@ function InvoiceViewAdminAll() {
     _useState54 = InvoiceViewAdminAll_slicedToArray(_useState53, 2),
     printLang = _useState54[0],
     setPrintLang = _useState54[1];
+  var _useState55 = (0,react.useState)({}),
+    _useState56 = InvoiceViewAdminAll_slicedToArray(_useState55, 2),
+    frTranslations = _useState56[0],
+    setFrTranslations = _useState56[1];
   var L = frenchPrintHelper/* PRINT_LABELS */.w8[printLang] || frenchPrintHelper/* PRINT_LABELS */.w8.en;
+  var tFr = txt => {
+    if (!txt || printLang !== 'fr') return txt || '';
+    var key = String(txt).trim();
+    return frTranslations[key] || (0,frenchPrintHelper/* translateItemTextToFrench */.CW)(key);
+  };
   var componentRef = (0,react.useRef)();
   var handlePrint = (0,lib.useReactToPrint)({
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'FACTURE-' : 'INV-') + String(invoiceNumber).padStart(6, '0') + ' For ' + customerName1,
-    onAfterPrint: () => setPrintLang('en'),
+    onAfterPrint: () => {
+      setPrintLang('en');
+      setFrTranslations({});
+    },
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
-  var _useState55 = (0,react.useState)(false),
-    _useState56 = InvoiceViewAdminAll_slicedToArray(_useState55, 2),
-    printDialogOpen = _useState56[0],
-    setPrintDialogOpen = _useState56[1];
-  var _useState57 = (0,react.useState)('en'),
+  var _useState57 = (0,react.useState)(false),
     _useState58 = InvoiceViewAdminAll_slicedToArray(_useState57, 2),
-    pendingPrintLang = _useState58[0],
-    setPendingPrintLang = _useState58[1];
-  var _useState59 = (0,react.useState)(false),
+    printDialogOpen = _useState58[0],
+    setPrintDialogOpen = _useState58[1];
+  var _useState59 = (0,react.useState)('en'),
     _useState60 = InvoiceViewAdminAll_slicedToArray(_useState59, 2),
-    wantSignStamp = _useState60[0],
-    setWantSignStamp = _useState60[1];
+    pendingPrintLang = _useState60[0],
+    setPendingPrintLang = _useState60[1];
   var _useState61 = (0,react.useState)(false),
     _useState62 = InvoiceViewAdminAll_slicedToArray(_useState61, 2),
-    printSignedStamped = _useState62[0],
-    setPrintSignedStamped = _useState62[1];
-  var handleOpenPrint = function handleOpenPrint() {
-    var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
-    setPrintLang(lang);
-    setAnchorEl(null);
-    if (canSignStampInvoice) {
-      setPendingPrintLang(lang);
-      setWantSignStamp(false);
-      setPrintDialogOpen(true);
-    } else {
-      setPrintSignedStamped(false);
-      setTimeout(() => handlePrint(), 60);
-    }
-  };
-  var handleConfirmPrint = () => {
-    setPrintLang(pendingPrintLang);
-    setPrintSignedStamped(Boolean(wantSignStamp && canSignStampInvoice));
-    setPrintDialogOpen(false);
-    setTimeout(() => handlePrint(), 80);
-  };
-  var _useState63 = (0,react.useState)(1),
+    wantSignStamp = _useState62[0],
+    setWantSignStamp = _useState62[1];
+  var _useState63 = (0,react.useState)(false),
     _useState64 = InvoiceViewAdminAll_slicedToArray(_useState63, 2),
-    show1 = _useState64[0],
-    setShow1 = _useState64[1];
+    printSignedStamped = _useState64[0],
+    setPrintSignedStamped = _useState64[1];
+  var handleOpenPrint = /*#__PURE__*/function () {
+    var _ref20 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
+      setAnchorEl(null);
+      if (canSignStampInvoice) {
+        setPendingPrintLang(lang);
+        setWantSignStamp(false);
+        setPrintDialogOpen(true);
+      } else {
+        if (lang === 'fr') {
+          var _invoice$find;
+          var activeItems = ((_invoice$find = invoice.find(r => r._id === id)) === null || _invoice$find === void 0 ? void 0 : _invoice$find.items) || [];
+          var map = yield (0,frenchPrintHelper/* prepareFrenchPrintMap */.$c)(activeItems, axios/* default */.A, apiConfig/* ENDPOINT_URL */.m);
+          setFrTranslations(map);
+        } else {
+          setFrTranslations({});
+        }
+        setPrintLang(lang);
+        setPrintSignedStamped(false);
+        setTimeout(() => handlePrint(), 80);
+      }
+    });
+    return function handleOpenPrint() {
+      return _ref20.apply(this, arguments);
+    };
+  }();
+  var handleConfirmPrint = /*#__PURE__*/function () {
+    var _ref21 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      setPrintDialogOpen(false);
+      if (pendingPrintLang === 'fr') {
+        var _invoice$find2;
+        var activeItems = ((_invoice$find2 = invoice.find(r => r._id === id)) === null || _invoice$find2 === void 0 ? void 0 : _invoice$find2.items) || [];
+        var map = yield (0,frenchPrintHelper/* prepareFrenchPrintMap */.$c)(activeItems, axios/* default */.A, apiConfig/* ENDPOINT_URL */.m);
+        setFrTranslations(map);
+      } else {
+        setFrTranslations({});
+      }
+      setPrintLang(pendingPrintLang);
+      setPrintSignedStamped(Boolean(wantSignStamp && canSignStampInvoice));
+      setTimeout(() => handlePrint(), 80);
+    });
+    return function handleConfirmPrint() {
+      return _ref21.apply(this, arguments);
+    };
+  }();
+  var _useState65 = (0,react.useState)(1),
+    _useState66 = InvoiceViewAdminAll_slicedToArray(_useState65, 2),
+    show1 = _useState66[0],
+    setShow1 = _useState66[1];
   var handleShow1 = e => {
     setShow1(e);
     setAnchorEl(null);
   };
-  var _useState65 = (0,react.useState)(""),
-    _useState66 = InvoiceViewAdminAll_slicedToArray(_useState65, 2),
-    reason = _useState66[0],
-    setReason = _useState66[1];
-  var _useState67 = (0,react.useState)([]),
+  var _useState67 = (0,react.useState)(""),
     _useState68 = InvoiceViewAdminAll_slicedToArray(_useState67, 2),
-    Comments1 = _useState68[0],
-    setComments = _useState68[1];
+    reason = _useState68[0],
+    setReason = _useState68[1];
   var _useState69 = (0,react.useState)([]),
     _useState70 = InvoiceViewAdminAll_slicedToArray(_useState69, 2),
-    notification = _useState70[0],
-    setNotification = _useState70[1];
+    Comments1 = _useState70[0],
+    setComments = _useState70[1];
   var _useState71 = (0,react.useState)([]),
     _useState72 = InvoiceViewAdminAll_slicedToArray(_useState71, 2),
-    relatedPaymentInfo = _useState72[0],
-    setRelatedPaymentInfo = _useState72[1];
+    notification = _useState72[0],
+    setNotification = _useState72[1];
   var _useState73 = (0,react.useState)([]),
     _useState74 = InvoiceViewAdminAll_slicedToArray(_useState73, 2),
-    totalAmountPaidInvoice = _useState74[0],
-    setTotalAmountPaidInvoice = _useState74[1];
+    relatedPaymentInfo = _useState74[0],
+    setRelatedPaymentInfo = _useState74[1];
+  var _useState75 = (0,react.useState)([]),
+    _useState76 = InvoiceViewAdminAll_slicedToArray(_useState75, 2),
+    totalAmountPaidInvoice = _useState76[0],
+    setTotalAmountPaidInvoice = _useState76[1];
   (0,react.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
-      var _ref20 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      var _ref22 = InvoiceViewAdminAll_asyncToGenerator(function* () {
         try {
           var _res$data12, _resPur$data, _resPayment$data, _resNotification$data;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/comment"));
@@ -1706,7 +1744,7 @@ function InvoiceViewAdminAll() {
         }
       });
       return function fetchComment() {
-        return _ref20.apply(this, arguments);
+        return _ref22.apply(this, arguments);
       };
     }();
     fetchComment();
@@ -1717,7 +1755,7 @@ function InvoiceViewAdminAll() {
     balanceDue: row.totalInvoice - TotalAPaidInfo
   }));
   var handleSubmitUpdateInvoice = /*#__PURE__*/function () {
-    var _ref21 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref23 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       for (var InvoiceToUpdates of InvoiceToUpdate) {
         try {
@@ -1743,7 +1781,7 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitUpdateInvoice(_x2) {
-      return _ref21.apply(this, arguments);
+      return _ref23.apply(this, arguments);
     };
   }();
   var CommentInfo = {
@@ -1752,20 +1790,20 @@ function InvoiceViewAdminAll() {
     reason
   };
   {/** Payment Modal Start */}
-  var _useState75 = (0,react.useState)(() => {
+  var _useState77 = (0,react.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState76 = InvoiceViewAdminAll_slicedToArray(_useState75, 2),
-    paymentDate = _useState76[0],
-    setPaymentDate = _useState76[1];
-  var _useState77 = (0,react.useState)(0),
     _useState78 = InvoiceViewAdminAll_slicedToArray(_useState77, 2),
-    paymentNumber = _useState78[0],
-    setPaymentNumber = _useState78[1];
+    paymentDate = _useState78[0],
+    setPaymentDate = _useState78[1];
+  var _useState79 = (0,react.useState)(0),
+    _useState80 = InvoiceViewAdminAll_slicedToArray(_useState79, 2),
+    paymentNumber = _useState80[0],
+    setPaymentNumber = _useState80[1];
   (0,react.useEffect)(() => {
     var fetchlastNumber = /*#__PURE__*/function () {
-      var _ref22 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      var _ref24 = InvoiceViewAdminAll_asyncToGenerator(function* () {
         try {
           var _res$data13, _res$data14;
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-last-saved-payment"));
@@ -1775,19 +1813,19 @@ function InvoiceViewAdminAll() {
         }
       });
       return function fetchlastNumber() {
-        return _ref22.apply(this, arguments);
+        return _ref24.apply(this, arguments);
       };
     }();
     fetchlastNumber();
   }, []);
-  var _useState79 = (0,react.useState)(''),
-    _useState80 = InvoiceViewAdminAll_slicedToArray(_useState79, 2),
-    description = _useState80[0],
-    setDescription = _useState80[1];
-  var _useState81 = (0,react.useState)([]),
+  var _useState81 = (0,react.useState)(''),
     _useState82 = InvoiceViewAdminAll_slicedToArray(_useState81, 2),
-    referenceNumber = _useState82[0],
-    setReferenceNumber = _useState82[1];
+    description = _useState82[0],
+    setDescription = _useState82[1];
+  var _useState83 = (0,react.useState)([]),
+    _useState84 = InvoiceViewAdminAll_slicedToArray(_useState83, 2),
+    referenceNumber = _useState84[0],
+    setReferenceNumber = _useState84[1];
   var dateComment1 = dayjs_min_default()(Date.now()).format('DD/MM/YYYY');
   var Create = {
     person: user.data.userName + ' CREATED ',
@@ -1829,10 +1867,10 @@ function InvoiceViewAdminAll() {
   var PaymentReceivedUSD = invoiceInfo.length > 0 ? invoiceInfo.reduce((sum, row) => sum + parseFloat(row.amountPaidUSD), 0) : 0;
   var remainingInvoice = balanceDueInfo - PaymentInfo;
   var remaining = Math.max(0, Math.round((parseFloat(oldCredit) - PaymentInfo) * 100) / 100);
-  var _useState83 = (0,react.useState)(false),
-    _useState84 = InvoiceViewAdminAll_slicedToArray(_useState83, 2),
-    openPayment = _useState84[0],
-    setOpenPayment = _useState84[1];
+  var _useState85 = (0,react.useState)(false),
+    _useState86 = InvoiceViewAdminAll_slicedToArray(_useState85, 2),
+    openPayment = _useState86[0],
+    setOpenPayment = _useState86[1];
   var handleOpenPayment = () => {
     setOpenPayment(true);
   };
@@ -1843,22 +1881,22 @@ function InvoiceViewAdminAll() {
   };
   {/** Payment End */}
   {/** Loading Start */}
-  var _useState85 = (0,react.useState)(false),
-    _useState86 = InvoiceViewAdminAll_slicedToArray(_useState85, 2),
-    loading = _useState86[0],
-    setLoading = _useState86[1];
   var _useState87 = (0,react.useState)(false),
     _useState88 = InvoiceViewAdminAll_slicedToArray(_useState87, 2),
-    loadingOpenModal = _useState88[0],
-    setLoadingOpenModal = _useState88[1];
+    loading = _useState88[0],
+    setLoading = _useState88[1];
   var _useState89 = (0,react.useState)(false),
     _useState90 = InvoiceViewAdminAll_slicedToArray(_useState89, 2),
-    loadingOpenPayment = _useState90[0],
-    setLoadingOpenPayment = _useState90[1];
+    loadingOpenModal = _useState90[0],
+    setLoadingOpenModal = _useState90[1];
   var _useState91 = (0,react.useState)(false),
     _useState92 = InvoiceViewAdminAll_slicedToArray(_useState91, 2),
-    ErrorOpenModal = _useState92[0],
-    setErrorOpenModal = _useState92[1];
+    loadingOpenPayment = _useState92[0],
+    setLoadingOpenPayment = _useState92[1];
+  var _useState93 = (0,react.useState)(false),
+    _useState94 = InvoiceViewAdminAll_slicedToArray(_useState93, 2),
+    ErrorOpenModal = _useState94[0],
+    setErrorOpenModal = _useState94[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1892,7 +1930,7 @@ function InvoiceViewAdminAll() {
   {/** Loading End */}
   {/** Payment Submit start */}
   var handleUpdateCredit = /*#__PURE__*/function () {
-    var _ref23 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref25 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var data = {
         credit: remaining
       };
@@ -1903,11 +1941,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleUpdateCredit() {
-      return _ref23.apply(this, arguments);
+      return _ref25.apply(this, arguments);
     };
   }();
   var handleUpdateInvoice = /*#__PURE__*/function () {
-    var _ref24 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref26 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var invoiceUpdate = invoiceInfo.length > 0 ? invoiceInfo.map(row => {
         var correspondingId = oldInvoice.find(row2 => row2._id === row.id);
         var difference = Math.round((correspondingId ? correspondingId.balanceDue - row.total : row.balanceDue) * 100) / 100;
@@ -1929,9 +1967,9 @@ function InvoiceViewAdminAll() {
           }
         };
       }) : null;
-      var updateRequest = invoiceUpdate !== null ? invoiceUpdate.filter(row => row.data.total !== 0).map(_ref25 => {
-        var id = _ref25.id,
-          data = _ref25.data;
+      var updateRequest = invoiceUpdate !== null ? invoiceUpdate.filter(row => row.data.total !== 0).map(_ref27 => {
+        var id = _ref27.id,
+          data = _ref27.data;
         return axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-invoice/").concat(id), data);
       }) : null;
       if (updateRequest !== null) {
@@ -1944,15 +1982,15 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleUpdateInvoice() {
-      return _ref24.apply(this, arguments);
+      return _ref26.apply(this, arguments);
     };
   }();
-  var _useState93 = (0,react.useState)(''),
-    _useState94 = InvoiceViewAdminAll_slicedToArray(_useState93, 2),
-    update = _useState94[0],
-    setUpdate = _useState94[1];
+  var _useState95 = (0,react.useState)(''),
+    _useState96 = InvoiceViewAdminAll_slicedToArray(_useState95, 2),
+    update = _useState96[0],
+    setUpdate = _useState96[1];
   var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref26 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref28 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         status: 'Sent'
@@ -1968,11 +2006,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitUpdateStatus(_x3) {
-      return _ref26.apply(this, arguments);
+      return _ref28.apply(this, arguments);
     };
   }();
   var handleSubmit = /*#__PURE__*/function () {
-    var _ref27 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref29 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       if (PaymentInfo > oldCredit) {
         alert("Cannot apply $".concat(PaymentInfo.toFixed(2), ". Customer only has $").concat(oldCredit.toFixed(2), " in available credit."));
@@ -2013,13 +2051,13 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmit(_x4) {
-      return _ref27.apply(this, arguments);
+      return _ref29.apply(this, arguments);
     };
   }();
   {/** Payment Submit end */}
   var dateComment = dayjs_min_default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
-    var _ref28 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref30 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         CommentInfo,
@@ -2040,13 +2078,13 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitEdit(_x5) {
-      return _ref28.apply(this, arguments);
+      return _ref30.apply(this, arguments);
     };
   }();
-  var _useState95 = (0,react.useState)(1),
-    _useState96 = InvoiceViewAdminAll_slicedToArray(_useState95, 2),
-    showRef = _useState96[0],
-    setShowRef = _useState96[1];
+  var _useState97 = (0,react.useState)(1),
+    _useState98 = InvoiceViewAdminAll_slicedToArray(_useState97, 2),
+    showRef = _useState98[0],
+    setShowRef = _useState98[1];
   var handleShowRef = e => {
     setShowRef(e);
     setAnchorEl(null);
@@ -2081,14 +2119,14 @@ function InvoiceViewAdminAll() {
     "value": Gain
   }];
   var RADIAN = Math.PI / 180;
-  var renderCustomizedLabel = _ref29 => {
-    var cx = _ref29.cx,
-      cy = _ref29.cy,
-      midAngle = _ref29.midAngle,
-      innerRadius = _ref29.innerRadius,
-      outerRadius = _ref29.outerRadius,
-      percent = _ref29.percent,
-      index = _ref29.index;
+  var renderCustomizedLabel = _ref31 => {
+    var cx = _ref31.cx,
+      cy = _ref31.cy,
+      midAngle = _ref31.midAngle,
+      innerRadius = _ref31.innerRadius,
+      outerRadius = _ref31.outerRadius,
+      percent = _ref31.percent,
+      index = _ref31.index;
     var radius = innerRadius + (outerRadius - innerRadius) * 0.5;
     var x = cx + radius * Math.cos(-midAngle * RADIAN);
     var y = cy + radius * Math.sin(-midAngle * RADIAN);
@@ -2217,7 +2255,7 @@ function InvoiceViewAdminAll() {
     };
   });
   var exportToExcel = /*#__PURE__*/function () {
-    var _ref30 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref32 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var workbook = new (exceljs_min_default()).Workbook();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
@@ -2340,7 +2378,7 @@ function InvoiceViewAdminAll() {
       (0,FileSaver_min.saveAs)(bold, "".concat('INV-' + String(invoiceNumber).padStart(6, '0') + ' for ' + customerName1, ".xlsx"));
     });
     return function exportToExcel() {
-      return _ref30.apply(this, arguments);
+      return _ref32.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -2655,15 +2693,15 @@ function InvoiceViewAdminAll() {
     }, "Reference "), purchase ? purchase.map(row => /*#__PURE__*/react.createElement("span", {
       key: row._id
     }, " ", row.purchaseName, ", ", typeof row.projectName === 'object' && row.projectName !== null ? row.projectName.projectName || row.projectName.name || '' : String(row.projectName || ''))) : null, estimate2 ? estimate2.map(row => {
-      var _ref31;
+      var _ref33;
       return /*#__PURE__*/react.createElement("span", {
         key: row._id
-      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref31 = row.estimateName || row.invoiceName) === null || _ref31 === void 0 ? void 0 : _ref31.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
+      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref33 = row.estimateName || row.invoiceName) === null || _ref33 === void 0 ? void 0 : _ref33.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
     }) : null, estimate ? estimate.map(row => {
-      var _ref32;
+      var _ref34;
       return /*#__PURE__*/react.createElement("span", {
         key: row._id
-      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref32 = row.estimateName || row.invoiceName) === null || _ref32 === void 0 ? void 0 : _ref32.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
+      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref34 = row.estimateName || row.invoiceName) === null || _ref34 === void 0 ? void 0 : _ref34.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
     }) : null, service2 ? service2.map(row => /*#__PURE__*/react.createElement("span", {
       key: row._id
     }, row.serviceName)) : null, service ? service.map(row => /*#__PURE__*/react.createElement("span", {
@@ -2762,7 +2800,7 @@ function InvoiceViewAdminAll() {
         marginBottom: '5px'
       }
     }, /*#__PURE__*/react.createElement("tbody", null, estimate ? estimate.map(row => {
-      var _ref33;
+      var _ref35;
       return /*#__PURE__*/react.createElement("tr", {
         key: row._id
       }, /*#__PURE__*/react.createElement("td", {
@@ -2775,7 +2813,7 @@ function InvoiceViewAdminAll() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref33 = row.estimateName || row.invoiceName) === null || _ref33 === void 0 ? void 0 : _ref33.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
+      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref35 = row.estimateName || row.invoiceName) === null || _ref35 === void 0 ? void 0 : _ref35.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -2796,7 +2834,7 @@ function InvoiceViewAdminAll() {
         }
       }, "View")))))));
     }) : null), /*#__PURE__*/react.createElement("tbody", null, estimate2 ? estimate2.map(row => {
-      var _ref34;
+      var _ref36;
       return /*#__PURE__*/react.createElement("tr", {
         key: row._id
       }, /*#__PURE__*/react.createElement("td", {
@@ -2809,7 +2847,7 @@ function InvoiceViewAdminAll() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref34 = row.estimateName || row.invoiceName) === null || _ref34 === void 0 ? void 0 : _ref34.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
+      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref36 = row.estimateName || row.invoiceName) === null || _ref36 === void 0 ? void 0 : _ref36.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -3159,7 +3197,7 @@ function InvoiceViewAdminAll() {
           border: '1px solid #DDD'
         },
         colSpan: 6
-      }, Item.newDescription)) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("td", {
+      }, tFr(Item.newDescription))) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'center',
           width: '30px'
@@ -3171,19 +3209,19 @@ function InvoiceViewAdminAll() {
         }
       }, /*#__PURE__*/react.createElement("span", {
         hidden: Boolean(!Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName).trim().toLowerCase() === 'empty')
-      }, ((_Item$itemName7 = Item.itemName) === null || _Item$itemName7 === void 0 || (_Item$itemName7 = _Item$itemName7.itemName) === null || _Item$itemName7 === void 0 ? void 0 : _Item$itemName7.toUpperCase()) || '')), /*#__PURE__*/react.createElement("td", {
+      }, tFr(((_Item$itemName7 = Item.itemName) === null || _Item$itemName7 === void 0 || (_Item$itemName7 = _Item$itemName7.itemName) === null || _Item$itemName7 === void 0 ? void 0 : _Item$itemName7.toUpperCase()) || ''))), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'left',
           width: '250px',
           borderLeft: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react.createElement("span", null, Item.itemDescription.toUpperCase())), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("span", null, tFr(Item.itemDescription.toUpperCase()))), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'right',
           width: '30px',
           borderLeft: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? String(relatedUnit.unit).toUpperCase() : '')), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? tFr(String(relatedUnit.unit).toUpperCase()) : '')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'right',
           width: '80px',
@@ -3217,13 +3255,13 @@ function InvoiceViewAdminAll() {
           border: '1px solid #DDD'
         },
         colSpan: 2
-      }, /*#__PURE__*/react.createElement("span", null, Item.itemDescription)), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("span", null, tFr(Item.itemDescription))), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'right',
           width: '30px',
           border: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? String(relatedUnit.unit).toUpperCase() : '')), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("span", null, Item.itemQty, " ", relatedUnit !== null && relatedUnit !== void 0 && relatedUnit.unit ? tFr(String(relatedUnit.unit).toUpperCase()) : '')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'right',
           width: '80px',
@@ -6428,15 +6466,30 @@ function DocumentAttachmentsModal(_ref) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $c: () => (/* binding */ prepareFrenchPrintMap),
 /* harmony export */   Am: () => (/* binding */ numberToFrenchWords),
+/* harmony export */   CW: () => (/* binding */ translateItemTextToFrench),
 /* harmony export */   Cm: () => (/* binding */ translateNoteToFrench),
 /* harmony export */   Fq: () => (/* binding */ translateTermsToFrench),
 /* harmony export */   w8: () => (/* binding */ PRINT_LABELS)
 /* harmony export */ });
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 /**
  * French / English Print Labels & Number-to-Words Helper
  * Used by Quotation (EstimateViewAdminAll) and Invoice (InvoiceViewAdminAll) print views.
- * Item names and item descriptions are intentionally preserved in English.
+ * Includes full French translation for item names, descriptions, units, notes, and terms.
  */
 
 var PRINT_LABELS = {
@@ -6583,6 +6636,231 @@ function numberToFrenchWords(amount) {
   var wholeWords = intToFrenchWords(whole);
   var centWords = cents === 0 ? 'zéro centime' : "".concat(intToFrenchWords(cents), " centime").concat(cents > 1 ? 's' : '');
   return "".concat(wholeWords, " et ").concat(centWords).toUpperCase();
+}
+var PHRASE_MAP_FR = [['SUPPLY AND INSTALLATION OF', 'FOURNITURE ET INSTALLATION DE'], ['SUPPLY & INSTALLATION OF', 'FOURNITURE ET INSTALLATION DE'], ['SUPPLY AND INSTALLATION', 'FOURNITURE ET INSTALLATION'], ['SUPPLY & INSTALLATION', 'FOURNITURE ET INSTALLATION'], ['SUPPLY AND DELIVERY OF', 'FOURNITURE ET LIVRAISON DE'], ['SUPPLY OF', 'FOURNITURE DE'], ['INSTALLATION OF', 'INSTALLATION DE'], ['MAINTENANCE AND REPAIR OF', 'MAINTENANCE ET RÉPARATION DE'], ['MAINTENANCE & REPAIR', 'MAINTENANCE ET RÉPARATION'], ['MAINTENANCE OF', 'MAINTENANCE DE'], ['PREVENTIVE MAINTENANCE', 'MAINTENANCE PRÉVENTIVE'], ['REPAIR AND MAINTENANCE', 'RÉPARATION ET MAINTENANCE'], ['REPAIR OF', 'RÉPARATION DE'], ['REPLACEMENT OF', 'REMPLACEMENT DE'], ['DISMANTLING AND REINSTALLATION', 'DÉMONTAGE ET RÉINSTALLATION'], ['LABOR FEES', "FRAIS DE MAIN-D'ŒUVRE"], ['LABOUR FEES', "FRAIS DE MAIN-D'ŒUVRE"], ['LABOR COST', "COÛT DE LA MAIN-D'ŒUVRE"], ['TECHNICAL SUPPORT', 'SUPPORT TECHNIQUE'], ['SITE SURVEY', 'VISITE TECHNIQUE'], ['SOLAR INVERTER', 'ONDULEUR SOLAIRE'], ['HYBRID INVERTER', 'ONDULEUR HYBRIDE'], ['SOLAR PANEL', 'PANNEAU SOLAIRE'], ['SOLAR PANELS', 'PANNEAUX SOLAIRES'], ['LITHIUM BATTERY', 'BATTERIE LITHIUM'], ['DEEP CYCLE BATTERY', 'BATTERIE À DÉCHARGE PROFONDE'], ['SOLAR BATTERY', 'BATTERIE SOLAIRE'], ['CHARGE CONTROLLER', 'RÉGULATEUR DE CHARGE'], ['CIRCUIT BREAKER', 'DISJONCTEUR'], ['CHANGEOVER SWITCH', 'INVERSEUR DE SOURCE'], ['AUTOMATIC TRANSFER SWITCH', 'INVERSEUR AUTOMATIQUE (ATS)'], ['DISTRIBUTION BOARD', 'TABLEAU DE DISTRIBUTION'], ['ELECTRICAL PANEL', 'TABLEAU ÉLECTRIQUE'], ['AIR CONDITIONER', 'CLIMATISEUR'], ['SPLIT AIR CONDITIONER', 'CLIMATISEUR SPLIT'], ['WATER PUMP', 'POMPE À EAU'], ['SUBMERSIBLE PUMP', 'POMPE IMMERGÉE'], ['WATER TANK', 'RÉSERVOIR D’EAU'], ['HOLLOW BLOCK', 'PARPAING CREUX'], ['HOLLOW BLOCKS', 'PARPAINGS CREUX'], ['SOLID BLOCK', 'PARPAING PLEIN'], ['CONCRETE BLOCK', 'BLOC DE BÉTON'], ['PAVING BLOCK', 'PAVÉ EN BÉTON'], ['REINFORCEMENT BAR', 'FER À BÉTON'], ['STEEL BAR', 'BARRE D’ACIER'], ['CCTV CAMERA', 'CAMÉRA DE SURVEILLANCE'], ['SECURITY CAMERA', 'CAMÉRA DE SÉCURITÉ'], ['ACCESS CONTROL', "CONTRÔLE D'ACCÈS"], ['FIRE ALARM', 'ALARME INCENDIE'], ['POWER CABLE', "CÂBLE D'ALIMENTATION"], ['NETWORK CABLE', 'CÂBLE RÉSEAU'], ['EXTENSION CORD', 'RALLONGE ÉLECTRIQUE'], ['LED LIGHT', 'ÉCLAIRAGE LED'], ['FLOOD LIGHT', 'PROJECTEUR LED'], ['STREET LIGHT', 'LAMPADAIRE'], ['SOLAR STREET LIGHT', 'LAMPADAIRE SOLAIRE'], ['WATERPROOF', 'ÉTANCHE'], ['HEAVY DUTY', 'HAUTE RÉSISTANCE'], ['SPARE PARTS', 'PIÈCES DE RECHANGE'], ['TRANSPORTATION FEES', 'FRAIS DE TRANSPORT'], ['DELIVERY FEES', 'FRAIS DE LIVRAISON'], ['WITH WARRANTY', 'AVEC GARANTIE'], ['YEAR WARRANTY', 'ANS DE GARANTIE'], ['PER DAY', 'PAR JOUR'], ['PER MONTH', 'PAR MOIS'], ['PER HOUR', 'PAR HEURE']];
+var WORD_MAP_FR = {
+  SUPPLY: 'FOURNITURE',
+  INSTALLATION: 'INSTALLATION',
+  INSTALL: 'INSTALLER',
+  MAINTENANCE: 'MAINTENANCE',
+  REPAIR: 'RÉPARATION',
+  REPLACEMENT: 'REMPLACEMENT',
+  REPLACE: 'REMPLACER',
+  CLEANING: 'NETTOYAGE',
+  TESTING: 'TEST',
+  COMMISSIONING: 'MISE EN SERVICE',
+  CONFIGURATION: 'CONFIGURATION',
+  TRANSPORT: 'TRANSPORT',
+  TRANSPORTATION: 'TRANSPORT',
+  DELIVERY: 'LIVRAISON',
+  LABOR: "MAIN-D'ŒUVRE",
+  LABOUR: "MAIN-D'ŒUVRE",
+  FEES: 'FRAIS',
+  SERVICE: 'SERVICE',
+  SERVICES: 'SERVICES',
+  WORK: 'TRAVAUX',
+  WORKS: 'TRAVAUX',
+  SOLAR: 'SOLAIRE',
+  INVERTER: 'ONDULEUR',
+  BATTERY: 'BATTERIE',
+  BATTERIES: 'BATTERIES',
+  PANEL: 'PANNEAU',
+  PANELS: 'PANNEAUX',
+  CABLE: 'CÂBLE',
+  CABLES: 'CÂBLES',
+  WIRE: 'FIL',
+  WIRES: 'FILS',
+  WIRING: 'CÂBLAGE',
+  BREAKER: 'DISJONCTEUR',
+  SWITCH: 'INTERRUPTEUR',
+  SOCKET: 'PRISE',
+  SOCKETS: 'PRISES',
+  OUTLET: 'PRISE',
+  LIGHT: 'LUMIÈRE',
+  LIGHTS: 'LUMINAIRES',
+  LAMP: 'LAMPE',
+  LAMPS: 'LAMPES',
+  BULB: 'AMPOULE',
+  GENERATOR: 'GROUPE ÉLECTROGÈNE',
+  TRANSFORMER: 'TRANSFORMATEUR',
+  STABILIZER: 'STABILISATEUR',
+  PUMP: 'POMPE',
+  PIPE: 'TUYAU',
+  PIPES: 'TUYAUX',
+  VALVE: 'VANNE',
+  TANK: 'RÉSERVOIR',
+  CEMENT: 'CIMENT',
+  SAND: 'SABLE',
+  GRAVEL: 'GRAVIER',
+  CONCRETE: 'BÉTON',
+  STEEL: 'ACIER',
+  IRON: 'FER',
+  PAINT: 'PEINTURE',
+  PAINTING: 'PEINTURE',
+  WOOD: 'BOIS',
+  GLASS: 'VERRE',
+  DOOR: 'PORTE',
+  DOORS: 'PORTES',
+  WINDOW: 'FENÊTRE',
+  WINDOWS: 'FENÊTRES',
+  ROOF: 'TOITURE',
+  ROOFING: 'TOITURE',
+  WALL: 'MUR',
+  FLOOR: 'SOL',
+  CEILING: 'PLAFOND',
+  BUILDING: 'BÂTIMENT',
+  CONSTRUCTION: 'CONSTRUCTION',
+  RENOVATION: 'RÉNOVATION',
+  CAMERA: 'CAMÉRA',
+  CAMERAS: 'CAMÉRAS',
+  RECORDER: 'ENREGISTREUR',
+  HARD: 'DISQUE',
+  DRIVE: 'DISQUE',
+  PRINTER: 'IMPRIMANTE',
+  COMPUTER: 'ORDINATEUR',
+  LAPTOP: 'ORDINATEUR PORTABLE',
+  SCREEN: 'ÉCRAN',
+  MONITOR: 'MONITEUR',
+  ROUTER: 'ROUTEUR',
+  ANTENNA: 'ANTENNE',
+  POWER: 'ALIMENTATION',
+  ELECTRIC: 'ÉLECTRIQUE',
+  ELECTRICAL: 'ÉLECTRIQUE',
+  WATER: 'EAU',
+  AIR: 'AIR',
+  COOLING: 'REFROIDISSEMENT',
+  HEATING: 'CHAUFFAGE',
+  FILTER: 'FILTRE',
+  FILTERS: 'FILTRES',
+  OIL: 'HUILE',
+  FUEL: 'CARBURANT',
+  TOOL: 'OUTIL',
+  TOOLS: 'OUTILS',
+  EQUIPMENT: 'ÉQUIPEMENT',
+  MATERIAL: 'MATÉRIEL',
+  MATERIALS: 'MATÉRIAUX',
+  ACCESSORIES: 'ACCESSOIRES',
+  ACCESSORY: 'ACCESSOIRE',
+  UNIT: 'UNITÉ',
+  UNITS: 'UNITÉS',
+  PIECE: 'PIÈCE',
+  PIECES: 'PIÈCES',
+  PCS: 'PCS',
+  SET: 'JEU',
+  SETS: 'JEUX',
+  BOX: 'BOÎTE',
+  BOXES: 'BOÎTES',
+  BAG: 'SAC',
+  BAGS: 'SACS',
+  ROLL: 'ROULEAU',
+  ROLLS: 'ROULEAUX',
+  METER: 'MÈTRE',
+  METERS: 'MÈTRES',
+  DAY: 'JOUR',
+  DAYS: 'JOURS',
+  WEEK: 'SEMAINE',
+  WEEKS: 'SEMAINES',
+  MONTH: 'MOIS',
+  MONTHS: 'MOIS',
+  YEAR: 'AN',
+  YEARS: 'ANS',
+  HOUR: 'HEURE',
+  HOURS: 'HEURES',
+  NEW: 'NEUF',
+  OLD: 'ANCIEN',
+  HIGH: 'HAUTE',
+  LOW: 'BASSE',
+  SMALL: 'PETIT',
+  MEDIUM: 'MOYEN',
+  LARGE: 'GRAND',
+  FULL: 'COMPLET',
+  COMPLETE: 'COMPLET',
+  SYSTEM: 'SYSTÈME',
+  SECURITY: 'SÉCURITÉ',
+  INDUSTRIAL: 'INDUSTRIEL',
+  COMMERCIAL: 'COMMERCIAL',
+  RESIDENTIAL: 'RÉSIDENTIEL',
+  AND: 'ET',
+  WITH: 'AVEC',
+  WITHOUT: 'SANS',
+  FOR: 'POUR',
+  FROM: 'DE',
+  TO: 'À',
+  IN: 'DANS',
+  ON: 'SUR',
+  OF: 'DE',
+  THE: 'LE'
+};
+function translateItemTextToFrench(text) {
+  if (!text) return '';
+  var raw = String(text).trim();
+  if (!raw) return '';
+  var result = raw.toUpperCase();
+  for (var _ref3 of PHRASE_MAP_FR) {
+    var _ref2 = _slicedToArray(_ref3, 2);
+    var enPhrase = _ref2[0];
+    var frPhrase = _ref2[1];
+    if (result.includes(enPhrase)) {
+      var escaped = enPhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      result = result.replace(new RegExp("\\b".concat(escaped, "\\b"), 'g'), frPhrase);
+    }
+  }
+  result = result.replace(/\b[A-Z]+\b/g, word => WORD_MAP_FR[word] || word);
+  return result;
+}
+
+/**
+ * Collects unique item strings and translates them via backend AI/dictionary endpoint
+ * with instant client-side dictionary fallback (offline-safe).
+ */
+function prepareFrenchPrintMap() {
+  return _prepareFrenchPrintMap.apply(this, arguments);
+}
+function _prepareFrenchPrintMap() {
+  _prepareFrenchPrintMap = _asyncToGenerator(function* () {
+    var rowItems = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var apiClient = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+    var baseUrl = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+    var uniqueTexts = new Set();
+    for (var it of rowItems || []) {
+      var _it$itemName;
+      var nameStr = typeof (it === null || it === void 0 ? void 0 : it.itemName) === 'string' ? it.itemName : it === null || it === void 0 || (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName;
+      if (nameStr && String(nameStr).trim().toLowerCase() !== 'empty') {
+        uniqueTexts.add(String(nameStr).trim());
+      }
+      if (it !== null && it !== void 0 && it.itemDescription && String(it.itemDescription).trim()) {
+        uniqueTexts.add(String(it.itemDescription).trim());
+      }
+      if (it !== null && it !== void 0 && it.newDescription && String(it.newDescription).trim()) {
+        uniqueTexts.add(String(it.newDescription).trim());
+      }
+    }
+    var list = Array.from(uniqueTexts);
+    var fallbackMap = {};
+    for (var s of list) {
+      fallbackMap[s] = translateItemTextToFrench(s);
+    }
+    if (!list.length || !apiClient || !baseUrl) {
+      return fallbackMap;
+    }
+    try {
+      var _res$data;
+      var apiRoot = String(baseUrl).replace(/\/endpoint\/?$/, '');
+      var res = yield apiClient.post("".concat(apiRoot, "/api/translate/french"), {
+        texts: list
+      }, {
+        timeout: 4500
+      });
+      var serverMap = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.translations;
+      if (serverMap && typeof serverMap === 'object') {
+        return _objectSpread(_objectSpread({}, fallbackMap), serverMap);
+      }
+    } catch (_err) {
+      // Offline or backend unavailable — use instant client-side French dictionary
+    }
+    return fallbackMap;
+  });
+  return _prepareFrenchPrintMap.apply(this, arguments);
 }
 
 /***/ },

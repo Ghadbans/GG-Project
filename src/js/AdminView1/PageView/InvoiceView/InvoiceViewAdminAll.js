@@ -47,7 +47,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { logOut, selectCurrentUser, setUser } from '../../../features/auth/authSlice';
 import Logout from '../../../component/NetworkLogoutIcon';
 import ReactToPrint, { useReactToPrint } from 'react-to-print';
-import { PRINT_LABELS, translateNoteToFrench, translateTermsToFrench, numberToFrenchWords } from '../../../utils/frenchPrintHelper';
+import { PRINT_LABELS, translateNoteToFrench, translateTermsToFrench, numberToFrenchWords, translateItemTextToFrench, prepareFrenchPrintMap } from '../../../utils/frenchPrintHelper';
 import Loader from '../../../component/Loader';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
@@ -533,13 +533,19 @@ function InvoiceViewAdminAll() {
     setAnchorEl(null);
   };
   const [printLang, setPrintLang] = useState('en');
+  const [frTranslations, setFrTranslations] = useState({});
   const L = PRINT_LABELS[printLang] || PRINT_LABELS.en;
+  const tFr = (txt) => {
+    if (!txt || printLang !== 'fr') return txt || '';
+    const key = String(txt).trim();
+    return frTranslations[key] || translateItemTextToFrench(key);
+  };
   const componentRef = useRef();
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'FACTURE-' : 'INV-') + String(invoiceNumber).padStart(6, '0') + ' For ' + customerName1,
-    onAfterPrint: () => setPrintLang('en'),
+    onAfterPrint: () => { setPrintLang('en'); setFrTranslations({}); },
     pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
   });
 
@@ -548,23 +554,37 @@ function InvoiceViewAdminAll() {
   const [wantSignStamp, setWantSignStamp] = useState(false);
   const [printSignedStamped, setPrintSignedStamped] = useState(false);
 
-  const handleOpenPrint = (lang = 'en') => {
-    setPrintLang(lang);
+  const handleOpenPrint = async (lang = 'en') => {
     setAnchorEl(null);
     if (canSignStampInvoice) {
       setPendingPrintLang(lang);
       setWantSignStamp(false);
       setPrintDialogOpen(true);
     } else {
+      if (lang === 'fr') {
+        const activeItems = invoice.find((r) => r._id === id)?.items || [];
+        const map = await prepareFrenchPrintMap(activeItems, axios, ENDPOINT_URL);
+        setFrTranslations(map);
+      } else {
+        setFrTranslations({});
+      }
+      setPrintLang(lang);
       setPrintSignedStamped(false);
-      setTimeout(() => handlePrint(), 60);
+      setTimeout(() => handlePrint(), 80);
     }
   };
 
-  const handleConfirmPrint = () => {
+  const handleConfirmPrint = async () => {
+    setPrintDialogOpen(false);
+    if (pendingPrintLang === 'fr') {
+      const activeItems = invoice.find((r) => r._id === id)?.items || [];
+      const map = await prepareFrenchPrintMap(activeItems, axios, ENDPOINT_URL);
+      setFrTranslations(map);
+    } else {
+      setFrTranslations({});
+    }
     setPrintLang(pendingPrintLang);
     setPrintSignedStamped(Boolean(wantSignStamp && canSignStampInvoice));
-    setPrintDialogOpen(false);
     setTimeout(() => handlePrint(), 80);
   };
   const [show1, setShow1] = useState(1);
@@ -1777,16 +1797,16 @@ function InvoiceViewAdminAll() {
                                                                         (
                                                                           <>
                                                                             <td style={{ textAlign: 'center' }}><span>{i + 1}</span></td>
-                                                                            <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={6}>{Item.newDescription}</td>
+                                                                            <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={6}>{tFr(Item.newDescription)}</td>
                                                                           </>
                                                                         )
                                                                         :
                                                                         (
                                                                           <>
                                                                             <td style={{ textAlign: 'center', width: '30px' }}><span>{i + 1}</span></td>
-                                                                            <td style={{ width: '200px', borderLeft: '1px solid #DDD' }} ><span hidden={Boolean(!Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty')}>{Item.itemName?.itemName?.toUpperCase() || ''}</span></td>
-                                                                            <td style={{ textAlign: 'left', width: '250px', borderLeft: '1px solid #DDD' }}><span>{Item.itemDescription.toUpperCase()}</span></td>
-                                                                            <td style={{ textAlign: 'right', width: '30px', borderLeft: '1px solid #DDD' }}><span>{Item.itemQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</span></td>
+                                                                            <td style={{ width: '200px', borderLeft: '1px solid #DDD' }} ><span hidden={Boolean(!Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty')}>{tFr(Item.itemName?.itemName?.toUpperCase() || '')}</span></td>
+                                                                            <td style={{ textAlign: 'left', width: '250px', borderLeft: '1px solid #DDD' }}><span>{tFr(Item.itemDescription.toUpperCase())}</span></td>
+                                                                            <td style={{ textAlign: 'right', width: '30px', borderLeft: '1px solid #DDD' }}><span>{Item.itemQty} {relatedUnit?.unit ? tFr(String(relatedUnit.unit).toUpperCase()) : ''}</span></td>
                                                                             <td style={{ textAlign: 'right', width: '80px', borderLeft: '1px solid #DDD' }}><span data-prefix>$</span><span>{Item.itemRate}</span></td>
                                                                             {showDiscount && <td style={{ textAlign: 'right', borderLeft: '1px solid #DDD' }}><span data-prefix>%</span><span>{Item.itemDiscount}</span></td>}
                                                                             <td style={{ textAlign: 'right', width: '100px', borderLeft: '1px solid #DDD' }}><span data-prefix>$</span><span>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
@@ -1796,8 +1816,8 @@ function InvoiceViewAdminAll() {
                                                                   </>
                                                                 ) : <>
                                                                   <td style={{ textAlign: 'center', borderLeft: '1px solid #DDD' }}><span>{i + 1}</span></td>
-                                                                  <td style={{ textAlign: 'left', border: '1px solid #DDD' }} colSpan={2}><span>{Item.itemDescription}</span></td>
-                                                                  <td style={{ textAlign: 'right', width: '30px', border: '1px solid #DDD' }}><span>{Item.itemQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</span></td>
+                                                                  <td style={{ textAlign: 'left', border: '1px solid #DDD' }} colSpan={2}><span>{tFr(Item.itemDescription)}</span></td>
+                                                                  <td style={{ textAlign: 'right', width: '30px', border: '1px solid #DDD' }}><span>{Item.itemQty} {relatedUnit?.unit ? tFr(String(relatedUnit.unit).toUpperCase()) : ''}</span></td>
                                                                   <td style={{ textAlign: 'right', width: '80px', border: '1px solid #DDD' }}><span data-prefix>$</span><span>{Item.itemRate}</span></td>
                                                                   {showDiscount && <td style={{ textAlign: 'right', border: '1px solid #DDD' }}><span data-prefix>%</span><span>{Item.itemDiscount}</span></td>}
                                                                   <td style={{ textAlign: 'right', border: '1px solid #DDD' }}><span data-prefix>$</span><span>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>

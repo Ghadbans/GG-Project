@@ -6683,3 +6683,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.36` (`versionCode 30736`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.36.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.36.apk`, `18.22 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.35` to `Release_Archive`), and pushed to `origin main`.
+
+### Rule 132 (v3.7.37 - French Print Item Names, Descriptions & Units Translation):
+1. **French Technical & Commercial Translator (`src/js/utils/frenchPrintHelper.js`)**:
+   - Added `translateItemTextToFrench(text)` (phrase-level + word-level EN→FR technical dictionary covering solar, electrical, HVAC, construction, block factory, security/CCTV, IT, hardware, services, units, and `"LABOR FEES"` → `"FRAIS DE MAIN-D'ŒUVRE"`, preserving model numbers, SKUs, and dimensions).
+   - Added `prepareFrenchPrintMap(rowItems, apiClient, baseUrl)` to batch-translate unique document item strings via `POST /api/translate/french` with instant offline dictionary fallback.
+2. **Authenticated Translation Endpoint (`server/routes/translateRoutes.js`, `server/index.js`)**:
+   - Created `POST /api/translate/french` (and `/endpoint/translate/french`) protected by `authenticate` JWT middleware, using `GEMINI_API_KEY` (`gemini-2.0-flash`, 4s timeout) when configured and returning graceful fallback otherwise.
+3. **Quotation & Invoice Print Integration (`EstimateViewAdminAll.js`, `InvoiceViewAdminAll.js`)**:
+   - Updated `Print (French)` in both Quotation Information and Invoice Information (including the `Signed & Stamped` dialog flow in `InvoiceViewAdminAll.js`) to translate `Item.itemName`, `Item.itemDescription`, `Item.newDescription`, and `relatedUnit.unit` into French during French prints, resetting `frTranslations` on `onAfterPrint`.
+4. **Version Synchronization, Verification & Builds (`v3.7.37`)**:
+   - Synchronized `3.7.37` (`versionCode 30737`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.37.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.37.apk`, `18.23 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.36` to `Release_Archive`), and pushed to `origin main`.

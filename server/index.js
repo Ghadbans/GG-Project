@@ -275,6 +275,10 @@ const marketingRoutes = require('./routes/marketingRoutes');
 app.use('/api/marketing', marketingRoutes);
 app.use('/endpoint/marketing', marketingRoutes);
 
+const translateRoutes = require('./routes/translateRoutes');
+app.use('/api/translate', translateRoutes);
+app.use('/endpoint/translate', translateRoutes);
+
 const invoiceWhatsAppRoutes = require('./routes/invoiceWhatsAppRoutes');
 app.use('/api/invoice-whatsapp', invoiceWhatsAppRoutes);
 app.use('/endpoint/invoice-whatsapp', invoiceWhatsAppRoutes);
@@ -289,7 +293,7 @@ app.use('/endpoint/inspection-reports', inspectionReportRoutes);
 const zaynBridgeRoutes = require('./routes/zaynBridgeRoutes');
 app.use('/api/zayn-bridge', zaynBridgeRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.36', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.37', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
