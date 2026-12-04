@@ -86,6 +86,7 @@ export default function GlobalUnsavedGuard() {
     const markDirty = (ev) => {
       if (typeof window !== 'undefined' && window.__ggPageGuardMounted) return;
       if (isSearchControl(ev?.target)) return;
+      bypassRef.current = false;
       setIsDirty(true);
     };
 
@@ -97,11 +98,13 @@ export default function GlobalUnsavedGuard() {
     document.addEventListener('input', markDirty, true);
     document.addEventListener('change', markDirty, true);
     document.addEventListener('submit', handleFormSubmit, true);
+    window.addEventListener('gg-form-saved', handleFormSubmit);
 
     return () => {
       document.removeEventListener('input', markDirty, true);
       document.removeEventListener('change', markDirty, true);
       document.removeEventListener('submit', handleFormSubmit, true);
+      window.removeEventListener('gg-form-saved', handleFormSubmit);
     };
   }, [onFormRoute]);
 

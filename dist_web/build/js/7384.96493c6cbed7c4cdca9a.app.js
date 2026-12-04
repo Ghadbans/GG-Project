@@ -309,7 +309,7 @@ function PieCenterLabel(_ref0) {
   }, children);
 }
 function ItemInformationVIew() {
-  var _user$data, _user$data2, _item$filter, _item$2, _item$3;
+  var _user$data2, _user$data3, _item$filter, _item$2, _item$3;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useNavigate */ .Zp)();
@@ -319,13 +319,24 @@ function ItemInformationVIew() {
     _useState2 = _slicedToArray(_useState, 2),
     grantAccess = _useState2[0],
     setGrantAccess = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    costVisibility = _useState4[0],
+    setCostVisibility = _useState4[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         try {
           var _res$data;
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
+          var userGrant = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data;
+            return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim().toLowerCase();
+          });
+          if (userGrant) {
+            setGrantAccess(userGrant.modules || []);
+            setCostVisibility(userGrant.costVisibility === true);
+          }
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -336,66 +347,67 @@ function ItemInformationVIew() {
     }();
     fetchNumber();
   }, [user]);
-  var isOwner = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG' || (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) === 'CEO';
+  var isOwner = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) === 'CEO';
+  var canViewCosts = isOwner || costVisibility;
   var ItemInfoU = grantAccess.filter(row => row.moduleName === "Item" && row.access.editM === true);
   var canEditItem = isOwner || ItemInfoU.length > 0;
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState4 = _slicedToArray(_useState3, 2),
-    itemPurchase = _useState4[0],
-    setItemPurchase = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState6 = _slicedToArray(_useState5, 2),
-    itemOut = _useState6[0],
-    setItemOut = _useState6[1];
+    itemPurchase = _useState6[0],
+    setItemPurchase = _useState6[1];
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState8 = _slicedToArray(_useState7, 2),
-    posOut = _useState8[0],
-    setPosOut = _useState8[1];
+    itemOut = _useState8[0],
+    setItemOut = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState0 = _slicedToArray(_useState9, 2),
-    itemReturn = _useState0[0],
-    setItemReturn = _useState0[1];
+    posOut = _useState0[0],
+    setPosOut = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
-    projectsList = _useState10[0],
-    setProjectsList = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    itemReturn = _useState10[0],
+    setItemReturn = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState12 = _slicedToArray(_useState11, 2),
-    loadingData = _useState12[0],
-    setLoadingData = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    projectsList = _useState12[0],
+    setProjectsList = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
     _useState14 = _slicedToArray(_useState13, 2),
-    month = _useState14[0],
-    setMonth = _useState14[1];
+    loadingData = _useState14[0],
+    setLoadingData = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    selectOptions = _useState16[0],
-    setSelectOptions = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-      var date = new Date();
-      return date;
-    }),
+    month = _useState16[0],
+    setMonth = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState18 = _slicedToArray(_useState17, 2),
-    startDate = _useState18[0],
-    setStartDate = _useState18[1];
+    selectOptions = _useState18[0],
+    setSelectOptions = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var date = new Date();
       return date;
     }),
     _useState20 = _slicedToArray(_useState19, 2),
-    fromDate = _useState20[0],
-    setFromDate = _useState20[1];
+    startDate = _useState20[0],
+    setStartDate = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var date = new Date();
       return date;
     }),
     _useState22 = _slicedToArray(_useState21, 2),
-    endDate = _useState22[0],
-    setEndDate = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    fromDate = _useState22[0],
+    setFromDate = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
     _useState24 = _slicedToArray(_useState23, 2),
-    filteredData = _useState24[0],
-    setFilteredData = _useState24[1];
+    endDate = _useState24[0],
+    setEndDate = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState26 = _slicedToArray(_useState25, 2),
+    filteredData = _useState26[0],
+    setFilteredData = _useState26[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var headers = [];
     var currentDate = new Date(fromDate);
@@ -408,54 +420,54 @@ function ItemInformationVIew() {
   var handleChangeSelected = e => {
     setSelectOptions(e.target.value);
   };
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState26 = _slicedToArray(_useState25, 2),
-    loadingData2 = _useState26[0],
-    setLoadingData2 = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    itemTransfers = _useState28[0],
-    setItemTransfers = _useState28[1];
+    loadingData2 = _useState28[0],
+    setLoadingData2 = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState30 = _slicedToArray(_useState29, 2),
-    availableBranches = _useState30[0],
-    setAvailableBranches = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    itemTransfers = _useState30[0],
+    setItemTransfers = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState32 = _slicedToArray(_useState31, 2),
-    openTransferModal = _useState32[0],
-    setOpenTransferModal = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    availableBranches = _useState32[0],
+    setAvailableBranches = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState34 = _slicedToArray(_useState33, 2),
-    transferToBranch = _useState34[0],
-    setTransferToBranch = _useState34[1];
+    openTransferModal = _useState34[0],
+    setOpenTransferModal = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState36 = _slicedToArray(_useState35, 2),
-    transferQuantity = _useState36[0],
-    setTransferQuantity = _useState36[1];
+    transferToBranch = _useState36[0],
+    setTransferToBranch = _useState36[1];
   var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState38 = _slicedToArray(_useState37, 2),
-    transferReason = _useState38[0],
-    setTransferReason = _useState38[1];
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    transferQuantity = _useState38[0],
+    setTransferQuantity = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
-    transferLoading = _useState40[0],
-    setTransferLoading = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    transferReason = _useState40[0],
+    setTransferReason = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState42 = _slicedToArray(_useState41, 2),
-    searchTransfer = _useState42[0],
-    setSearchTransfer = _useState42[1];
+    transferLoading = _useState42[0],
+    setTransferLoading = _useState42[1];
   var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState44 = _slicedToArray(_useState43, 2),
-    debouncedSearchTransfer = _useState44[0],
-    setDebouncedSearchTransfer = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    searchTransfer = _useState44[0],
+    setSearchTransfer = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState46 = _slicedToArray(_useState45, 2),
-    totalTransferOut = _useState46[0],
-    setTotalTransferOut = _useState46[1];
+    debouncedSearchTransfer = _useState46[0],
+    setDebouncedSearchTransfer = _useState46[1];
   var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState48 = _slicedToArray(_useState47, 2),
-    totalTransferIn = _useState48[0],
-    setTotalTransferIn = _useState48[1];
+    totalTransferOut = _useState48[0],
+    setTotalTransferOut = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState50 = _slicedToArray(_useState49, 2),
+    totalTransferIn = _useState50[0],
+    setTotalTransferIn = _useState50[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var handler = setTimeout(() => setDebouncedSearchTransfer(searchTransfer), 300);
     return () => clearTimeout(handler);
@@ -575,22 +587,22 @@ function ItemInformationVIew() {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     handleFetch();
   }, [id]);
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState50 = _slicedToArray(_useState49, 2),
-    stock = _useState50[0],
-    setStock = _useState50[1];
   var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState52 = _slicedToArray(_useState51, 2),
-    totalPurchase = _useState52[0],
-    settotalPurchase = _useState52[1];
+    stock = _useState52[0],
+    setStock = _useState52[1];
   var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState54 = _slicedToArray(_useState53, 2),
-    totalGeneralOut = _useState54[0],
-    settotalGeneralOut2 = _useState54[1];
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    totalPurchase = _useState54[0],
+    settotalPurchase = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState56 = _slicedToArray(_useState55, 2),
-    completed = _useState56[0],
-    setCompleted = _useState56[1];
+    totalGeneralOut = _useState56[0],
+    settotalGeneralOut2 = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    completed = _useState58[0],
+    setCompleted = _useState58[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (loadingData2) {
       var totalPosOut = posOut === null || posOut === void 0 ? void 0 : posOut.reduce((acc, row) => {
@@ -624,10 +636,10 @@ function ItemInformationVIew() {
   var handleCloseMenu = () => {
     setAnchorEl(null);
   };
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState58 = _slicedToArray(_useState57, 2),
-    show = _useState58[0],
-    setShow = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState60 = _slicedToArray(_useState59, 2),
+    show = _useState60[0],
+    setShow = _useState60[1];
   var handleShow = e => {
     setShow(e);
     setAnchorEl(null);
@@ -650,10 +662,10 @@ function ItemInformationVIew() {
       return _ref11.apply(this, arguments);
     };
   }();
-  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState60 = _slicedToArray(_useState59, 2),
-    item = _useState60[0],
-    SetItems = _useState60[1];
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState62 = _slicedToArray(_useState61, 2),
+    item = _useState62[0],
+    SetItems = _useState62[1];
   var fetchItem = /*#__PURE__*/function () {
     var _ref12 = _asyncToGenerator(function* () {
       try {
@@ -673,18 +685,18 @@ function ItemInformationVIew() {
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchItem();
   }, [id]);
-  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
-    _useState62 = _slicedToArray(_useState61, 2),
-    reason = _useState62[0],
-    setReason = _useState62[1];
-  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState64 = _slicedToArray(_useState63, 2),
-    Comments1 = _useState64[0],
-    setComments = _useState64[1];
+    reason = _useState64[0],
+    setReason = _useState64[1];
   var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState66 = _slicedToArray(_useState65, 2),
-    notification = _useState66[0],
-    setNotification = _useState66[1];
+    Comments1 = _useState66[0],
+    setComments = _useState66[1];
+  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState68 = _slicedToArray(_useState67, 2),
+    notification = _useState68[0],
+    setNotification = _useState68[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref13 = _asyncToGenerator(function* () {
@@ -711,30 +723,30 @@ function ItemInformationVIew() {
     reason
   };
   {/** Loading Start */}
-  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState68 = _slicedToArray(_useState67, 2),
-    loading = _useState68[0],
-    setLoading = _useState68[1];
   var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState70 = _slicedToArray(_useState69, 2),
-    loadingOpenModal = _useState70[0],
-    setLoadingOpenModal = _useState70[1];
+    loading = _useState70[0],
+    setLoading = _useState70[1];
   var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState72 = _slicedToArray(_useState71, 2),
-    ErrorOpenModal = _useState72[0],
-    setErrorOpenModal = _useState72[1];
-  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    loadingOpenModal = _useState72[0],
+    setLoadingOpenModal = _useState72[1];
+  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState74 = _slicedToArray(_useState73, 2),
-    errorMessage = _useState74[0],
-    setErrorMessage = _useState74[1];
-  var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    ErrorOpenModal = _useState74[0],
+    setErrorOpenModal = _useState74[1];
+  var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState76 = _slicedToArray(_useState75, 2),
-    loadingOpenModalPicture = _useState76[0],
-    setLoadingOpenModalPicture = _useState76[1];
+    errorMessage = _useState76[0],
+    setErrorMessage = _useState76[1];
   var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState78 = _slicedToArray(_useState77, 2),
-    loadingOpenModalDelete = _useState78[0],
-    setLoadingOpenModalDelete = _useState78[1];
+    loadingOpenModalPicture = _useState78[0],
+    setLoadingOpenModalPicture = _useState78[1];
+  var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState80 = _slicedToArray(_useState79, 2),
+    loadingOpenModalDelete = _useState80[0],
+    setLoadingOpenModalDelete = _useState80[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -779,18 +791,18 @@ function ItemInformationVIew() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState80 = _slicedToArray(_useState79, 2),
-    ItemName = _useState80[0],
-    setItemName = _useState80[1];
   var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState82 = _slicedToArray(_useState81, 2),
-    imagesURL = _useState82[0],
-    setImagesURL = _useState82[1];
-  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    ItemName = _useState82[0],
+    setItemName = _useState82[1];
+  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState84 = _slicedToArray(_useState83, 2),
-    loadingData1 = _useState84[0],
-    setLoadingData1 = _useState84[1];
+    imagesURL = _useState84[0],
+    setImagesURL = _useState84[1];
+  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState86 = _slicedToArray(_useState85, 2),
+    loadingData1 = _useState86[0],
+    setLoadingData1 = _useState86[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var isMounted = true;
     var fetchEId = /*#__PURE__*/function () {
@@ -823,26 +835,26 @@ function ItemInformationVIew() {
       isMounted = false;
     };
   }, [id]);
-  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState86 = _slicedToArray(_useState85, 2),
-    images = _useState86[0],
-    setImages = _useState86[1];
   var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState88 = _slicedToArray(_useState87, 2),
-    images1 = _useState88[0],
-    setImages1 = _useState88[1];
-  var _useState89 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    images = _useState88[0],
+    setImages = _useState88[1];
+  var _useState89 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState90 = _slicedToArray(_useState89, 2),
-    imagesURL1 = _useState90[0],
-    setImagesURL1 = _useState90[1];
+    images1 = _useState90[0],
+    setImages1 = _useState90[1];
   var _useState91 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState92 = _slicedToArray(_useState91, 2),
-    uploadedImage = _useState92[0],
-    setUploadedImage = _useState92[1];
+    imagesURL1 = _useState92[0],
+    setImagesURL1 = _useState92[1];
   var _useState93 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState94 = _slicedToArray(_useState93, 2),
-    uploadedImageURL = _useState94[0],
-    setUploadedImageURL = _useState94[1];
+    uploadedImage = _useState94[0],
+    setUploadedImage = _useState94[1];
+  var _useState95 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState96 = _slicedToArray(_useState95, 2),
+    uploadedImageURL = _useState96[0],
+    setUploadedImageURL = _useState96[1];
   function handleBase64(e) {
     var reader = new FileReader();
     reader.readAsDataURL(e.target.files[0]);
@@ -939,30 +951,30 @@ function ItemInformationVIew() {
     setValue3(changeValue);
     localStorage.setItem('TabItemView', changeValue);
   };
-  var _useState95 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState96 = _slicedToArray(_useState95, 2),
-    search = _useState96[0],
-    setSearch = _useState96[1];
   var _useState97 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState98 = _slicedToArray(_useState97, 2),
-    debouncedSearch = _useState98[0],
-    setDebouncedSearch = _useState98[1];
+    search = _useState98[0],
+    setSearch = _useState98[1];
   var _useState99 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState100 = _slicedToArray(_useState99, 2),
-    search2 = _useState100[0],
-    setSearch2 = _useState100[1];
+    debouncedSearch = _useState100[0],
+    setDebouncedSearch = _useState100[1];
   var _useState101 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState102 = _slicedToArray(_useState101, 2),
-    debouncedSearch2 = _useState102[0],
-    setDebouncedSearch2 = _useState102[1];
+    search2 = _useState102[0],
+    setSearch2 = _useState102[1];
   var _useState103 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState104 = _slicedToArray(_useState103, 2),
-    search3 = _useState104[0],
-    setSearch3 = _useState104[1];
+    debouncedSearch2 = _useState104[0],
+    setDebouncedSearch2 = _useState104[1];
   var _useState105 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState106 = _slicedToArray(_useState105, 2),
-    debouncedSearch3 = _useState106[0],
-    setDebouncedSearch3 = _useState106[1];
+    search3 = _useState106[0],
+    setSearch3 = _useState106[1];
+  var _useState107 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState108 = _slicedToArray(_useState107, 2),
+    debouncedSearch3 = _useState108[0],
+    setDebouncedSearch3 = _useState108[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var handler = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(handler);
@@ -1045,10 +1057,10 @@ function ItemInformationVIew() {
       itemsQtyArray: row.itemsQtyArray
     });
   });
-  var _useState107 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState108 = _slicedToArray(_useState107, 2),
-    filterItemOut = _useState108[0],
-    setFilterItemOut = _useState108[1];
+  var _useState109 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState110 = _slicedToArray(_useState109, 2),
+    filterItemOut = _useState110[0],
+    setFilterItemOut = _useState110[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (selectOptions === 'Month') {
       setFilterItemOut(newItemOut === null || newItemOut === void 0 ? void 0 : newItemOut.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_40___default()(row.itemOutDate).format('MMMM') === month));
@@ -1130,7 +1142,7 @@ function ItemInformationVIew() {
         return;
       }
       try {
-        var _user$data3, _user$data4, _user$data5, _user$data6;
+        var _user$data4, _user$data5, _user$data6, _user$data7;
         setTransferLoading(true);
         var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/transfer-item"), {
           itemId: id,
@@ -1138,8 +1150,8 @@ function ItemInformationVIew() {
           toBranchId: transferToBranch,
           quantity: qty,
           reason: transferReason,
-          userId: (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id) || (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'User',
-          userName: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.employeeName) || (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || 'User'
+          userId: (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || 'User',
+          userName: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.employeeName) || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || 'User'
         });
         if (res.data && (res.data.status === 200 || res.status === 200)) {
           react_toastify__WEBPACK_IMPORTED_MODULE_53__/* .toast */ .oR.success(res.data.message || "Item transferred successfully!");
@@ -1167,19 +1179,20 @@ function ItemInformationVIew() {
       return _ref18.apply(this, arguments);
     };
   }();
-  var _useState109 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState110 = _slicedToArray(_useState109, 2),
-    openView = _useState110[0],
-    setOpenView = _useState110[1];
-  var _useState111 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+  var _useState111 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState112 = _slicedToArray(_useState111, 2),
-    idView = _useState112[0],
-    setIdView = _useState112[1];
+    openView = _useState112[0],
+    setOpenView = _useState112[1];
   var _useState113 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState114 = _slicedToArray(_useState113, 2),
-    itemPurchaseView = _useState114[0],
-    setItemPurchaseView = _useState114[1];
+    idView = _useState114[0],
+    setIdView = _useState114[1];
+  var _useState115 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState116 = _slicedToArray(_useState115, 2),
+    itemPurchaseView = _useState116[0],
+    setItemPurchaseView = _useState116[1];
   var handleOpenView = id => {
+    if (!canViewCosts) return;
     setOpenView(true);
     setIdView(id);
   };
@@ -1206,18 +1219,18 @@ function ItemInformationVIew() {
     }();
     fetchData2();
   }, [idView]);
-  var _useState115 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState116 = _slicedToArray(_useState115, 2),
-    openView2 = _useState116[0],
-    setOpenView2 = _useState116[1];
-  var _useState117 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+  var _useState117 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState118 = _slicedToArray(_useState117, 2),
-    idView2 = _useState118[0],
-    setIdView2 = _useState118[1];
+    openView2 = _useState118[0],
+    setOpenView2 = _useState118[1];
   var _useState119 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState120 = _slicedToArray(_useState119, 2),
-    itemPurchaseView2 = _useState120[0],
-    setItemPurchaseView2 = _useState120[1];
+    idView2 = _useState120[0],
+    setIdView2 = _useState120[1];
+  var _useState121 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState122 = _slicedToArray(_useState121, 2),
+    itemPurchaseView2 = _useState122[0],
+    setItemPurchaseView2 = _useState122[1];
   var handleOpenView2 = id => {
     setOpenView2(true);
     setIdView2(id);
@@ -1680,10 +1693,9 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "0"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "MTR")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "0"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "MTR")))), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Cost Unit Price")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      hidden: user.data.role !== 'CEO',
       style: {
         color: 'gray'
       }
@@ -1784,7 +1796,7 @@ function ItemInformationVIew() {
         width: '100%'
       }
     }, "Total Purchase: ", totalPurChaseTotal !== undefined ? totalPurChaseTotal : 0))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      hidden: user.data.role !== 'CEO'
+      hidden: !canViewCosts
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_46__/* .PieChart */ .r, _extends({
       series: [{
         data: [{
@@ -1852,7 +1864,7 @@ function ItemInformationVIew() {
         border: '1px solid #DDD',
         backgroundColor: '#e8f7fe'
       }
-    }, "Reason"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, "Reason"), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       style: {
         padding: '10px',
         border: '1px solid #DDD',
@@ -1864,7 +1876,7 @@ function ItemInformationVIew() {
         border: '1px solid #DDD',
         backgroundColor: '#e8f7fe'
       }
-    }, " Qty"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, " Qty"), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       style: {
         padding: '10px',
         border: '1px solid #DDD',
@@ -1901,7 +1913,7 @@ function ItemInformationVIew() {
         width: '250px',
         borderLeft: '1px solid #DDD'
       }
-    }, (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_32__/* .getPurchaseReasonDisplay */ .cc)(row, projectsList)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_32__/* .getPurchaseReasonDisplay */ .cc)(row, projectsList)), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         width: '40px',
@@ -1920,7 +1932,7 @@ function ItemInformationVIew() {
       return ((_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4._id) === id;
     }).map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       key: i
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemQty)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemQty)))), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         width: '40px',

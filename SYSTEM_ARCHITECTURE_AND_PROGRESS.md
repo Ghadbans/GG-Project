@@ -6696,3 +6696,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.37` (`versionCode 30737`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.37.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.37.apk`, `18.23 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.36` to `Release_Archive`), and pushed to `origin main`.
+
+### Rule 133 (v3.7.38 - Unsaved Changes Post-Save Fix & Item `IN-SUMMARY` `View Costs/Rates: Denied` Enforcement):
+1. **False "Unsaved Changes" Popup After Saving (`src/js/index.js`, `src/js/component/GlobalUnsavedGuard.js`)**:
+   - Forms using button `onClick` handlers (e.g. `InspectionReportForm`, mobile forms, etc.) did not fire a native DOM `submit` event, leaving `GlobalUnsavedGuard` dirty after saving.
+   - Added a `2xx` `POST`/`PUT`/`PATCH` detector in `axios.interceptors.response` (`src/js/index.js`) that dispatches `window.dispatchEvent(new CustomEvent('gg-form-saved'))`.
+   - Wired `GlobalUnsavedGuard.js` to listen for `gg-form-saved` (clearing `isDirty` and setting `bypassRef.current = true`, while re-arming `bypassRef.current = false` on subsequent edits).
+2. **`View Costs/Rates: Denied` in `Item Information -> IN-SUMMARY` (`src/js/AdminView1/PageView/ItemView/ItemInformationVIew.js`)**:
+   - Fetched `costVisibility` from `grantAccess` (`const canViewCosts = isOwner || costVisibility;`).
+   - Hid `Cost Unit Price`, the `Average/Total Cost` PieChart `<Card>`, the `Rate` column, and the `Action` (Eye icon opening the `IP` purchase detail modal) column in `IN-SUMMARY` whenever `canViewCosts` is `false`, while preserving `QTY` visibility. Also guarded `handleOpenView` with `if (!canViewCosts) return;`.
+3. **Version Synchronization, Verification & Builds (`v3.7.38`)**:
+   - Synchronized `3.7.38` (`versionCode 30738`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.38.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.38.apk`, `18.23 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.37` to `Release_Archive`), and pushed to `origin main`.

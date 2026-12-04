@@ -112,12 +112,18 @@ function ItemInformationVIew() {
   const user = useSelector(selectCurrentUser);
 
   const [grantAccess, setGrantAccess] = useState([]);
+  const [costVisibility, setCostVisibility] = useState(false);
   useEffect(() => {
     const fetchNumber = async () => {
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        res.data?.data?.filter((row) => row.userID === user.data.id)
-          .map((row) => setGrantAccess(row.modules))
+        const userGrant = res.data?.data?.find(
+          (row) => row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (user.data?.userName || '').trim().toLowerCase()
+        );
+        if (userGrant) {
+          setGrantAccess(userGrant.modules || []);
+          setCostVisibility(userGrant.costVisibility === true);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -125,6 +131,7 @@ function ItemInformationVIew() {
     fetchNumber()
   }, [user])
   const isOwner = user?.data?.userName === 'GG' || user?.data?.role === 'CEO';
+  const canViewCosts = isOwner || costVisibility;
   const ItemInfoU = grantAccess.filter((row) => row.moduleName === "Item" && row.access.editM === true);
   const canEditItem = isOwner || ItemInfoU.length > 0;
 
@@ -758,6 +765,7 @@ function ItemInformationVIew() {
   const [idView, setIdView] = useState(null);
   const [itemPurchaseView, setItemPurchaseView] = useState(null)
   const handleOpenView = (id) => {
+    if (!canViewCosts) return;
     setOpenView(true);
     setIdView(id)
   }
@@ -1111,12 +1119,14 @@ function ItemInformationVIew() {
                                           </tr>
                                         }
                                       </tbody>
-                                      <tbody>
-                                        <tr>
-                                          <th align='left' ><span >Cost Unit Price</span></th>
-                                          <td hidden={user.data.role !== 'CEO'} style={{ color: 'gray' }}><span data-prefix >$</span>{row.itemCostPrice}</td>
-                                        </tr>
-                                      </tbody>
+                                      {canViewCosts && (
+                                        <tbody>
+                                          <tr>
+                                            <th align='left' ><span >Cost Unit Price</span></th>
+                                            <td style={{ color: 'gray' }}><span data-prefix >$</span>{row.itemCostPrice}</td>
+                                          </tr>
+                                        </tbody>
+                                      )}
                                     </table>
 
                                     <table >
@@ -1181,7 +1191,7 @@ function ItemInformationVIew() {
                                       <Typography sx={{ textAlign: 'center', width: '100%' }}>Total Purchase: {totalPurChaseTotal !== undefined ? totalPurChaseTotal : 0}</Typography>
                                     </CardContent>
                                   </Card>
-                                  <Card hidden={user.data.role !== 'CEO'}>
+                                  <Card hidden={!canViewCosts}>
                                     <CardContent>
                                       <PieChart series={[{
                                         data: [
@@ -1225,9 +1235,9 @@ function ItemInformationVIew() {
                                       <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Manufacturer</th>
                                       <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Reference</th>
                                       <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Reason</th>
-                                      <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Rate</th>
+                                      {canViewCosts && <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Rate</th>}
                                       <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}> Qty</th>
-                                      <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}> Action</th>
+                                      {canViewCosts && <th style={{ padding: '10px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}> Action</th>}
                                     </tr>
                                   </thead>
                                   <tbody>
@@ -1239,13 +1249,15 @@ function ItemInformationVIew() {
                                           <td style={{ textAlign: 'left', width: '100px', borderLeft: '1px solid #DDD' }}>{row.manufacturer}</td>
                                           <td style={{ textAlign: 'left', width: '50px', borderLeft: '1px solid #DDD' }}>{row.manufacturerNumber}</td>
                                           <td style={{ textAlign: 'left', width: '250px', borderLeft: '1px solid #DDD' }}>{getPurchaseReasonDisplay(row, projectsList)}</td>
-                                          <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
-                                            {row.items.filter(Item => parseFloat(Item.itemQty) >= 0).map((Item, i) => (
-                                              <p key={i}>
-                                                <span>${Item.itemRate}</span>
-                                              </p>
-                                            ))}
-                                          </td>
+                                          {canViewCosts && (
+                                            <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
+                                              {row.items.filter(Item => parseFloat(Item.itemQty) >= 0).map((Item, i) => (
+                                                <p key={i}>
+                                                  <span>${Item.itemRate}</span>
+                                                </p>
+                                              ))}
+                                            </td>
+                                          )}
                                           <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
                                             {row.items.filter(Item => Item.itemName?._id === id).map((Item, i) => (
                                               <p key={i}>
@@ -1253,15 +1265,17 @@ function ItemInformationVIew() {
                                               </p>
                                             ))}
                                           </td>
-                                          <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
-                                            <ViewTooltip title="View">
-                                              <span>
-                                                <IconButton onClick={() => handleOpenView(row._id)}>
-                                                  <VisibilityIcon style={{ color: '#202a5a' }} />
-                                                </IconButton>
-                                              </span>
-                                            </ViewTooltip>
-                                          </td>
+                                          {canViewCosts && (
+                                            <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
+                                              <ViewTooltip title="View">
+                                                <span>
+                                                  <IconButton onClick={() => handleOpenView(row._id)}>
+                                                    <VisibilityIcon style={{ color: '#202a5a' }} />
+                                                  </IconButton>
+                                                </span>
+                                              </ViewTooltip>
+                                            </td>
+                                          )}
                                         </tr>
                                       ))
                                     }

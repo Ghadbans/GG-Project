@@ -48,6 +48,19 @@ axios.interceptors.request.use((config) => {
 // --- Axios Response Interceptor for Branch Filtering ---
 axios.interceptors.response.use((response) => {
   const url = response.config?.url || '';
+  const method = String(response.config?.method || '').toLowerCase();
+
+  // Notify GlobalUnsavedGuard whenever a form save/update API call succeeds
+  if (
+    ['post', 'put', 'patch'].includes(method) &&
+    !url.includes('/auth') &&
+    !url.includes('/login') &&
+    !url.includes('/translate')
+  ) {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('gg-form-saved'));
+    }
+  }
 
   // --- Global GG God Mode Bypass ---
   if (url.includes('grantAccess')) {
