@@ -19,3 +19,7 @@ BACKUP SYSTEM*/
 *.py
 test_*.js
 backup_atlas_prod/
+
+*.jks
+*.keystore
+android/keystore.properties

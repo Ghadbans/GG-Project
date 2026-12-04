@@ -62,18 +62,27 @@ if (-not (Test-Path "gradlew.bat")) {
     Write-Error "gradlew.bat not found in $androidDir"
 }
 
-# Run clean assembleDebug with no-daemon for reliability
-cmd.exe /c "gradlew.bat --no-daemon clean assembleDebug"
+$useRelease = (Test-Path "$androidDir\keystore.properties") -and (Test-Path "$androidDir\app\globalgate-release.jks")
+$gradleTask = if ($useRelease) { "assembleRelease" } else { "assembleDebug" }
+Write-Host "Building Android APK ($gradleTask)..." -ForegroundColor Cyan
+cmd.exe /c "gradlew.bat --no-daemon clean $gradleTask"
 
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Gradle build failed with exit code $LASTEXITCODE"
 }
 
 Write-Host "=== 3. VERIFYING GENERATED APK ==="
-$apkPaths = @(
-    "$androidDir\app\build\outputs\apk\debug\app-debug.apk",
-    "$androidDir\app\build\outputs\apk\debug\app-universal-debug.apk"
-)
+$apkPaths = if ($useRelease) {
+    @(
+        "$androidDir\app\build\outputs\apk\release\app-release.apk",
+        "$androidDir\app\build\outputs\apk\release\app-universal-release.apk"
+    )
+} else {
+    @(
+        "$androidDir\app\build\outputs\apk\debug\app-debug.apk",
+        "$androidDir\app\build\outputs\apk\debug\app-universal-debug.apk"
+    )
+}
 
 $foundApk = $null
 foreach ($p in $apkPaths) {
