@@ -309,7 +309,7 @@ function PieCenterLabel(_ref0) {
   }, children);
 }
 function ItemInformationVIew() {
-  var _user$data2, _user$data3, _item$filter, _item$2, _item$3;
+  var _user$data3, _user$data4, _user$data5, _item$filter, _item$2, _item$3;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useNavigate */ .Zp)();
@@ -330,8 +330,8 @@ function ItemInformationVIew() {
           var _res$data;
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userGrant = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data;
-            return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim().toLowerCase();
+            var _user$data, _user$data2;
+            return row.userID === (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
           });
           if (userGrant) {
             setGrantAccess(userGrant.modules || []);
@@ -347,7 +347,7 @@ function ItemInformationVIew() {
     }();
     fetchNumber();
   }, [user]);
-  var isOwner = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) === 'CEO';
+  var isOwner = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) === 'CEO';
   var canViewCosts = isOwner || costVisibility;
   var ItemInfoU = grantAccess.filter(row => row.moduleName === "Item" && row.access.editM === true);
   var canEditItem = isOwner || ItemInfoU.length > 0;
@@ -719,7 +719,7 @@ function ItemInformationVIew() {
   }, [id]);
   var CommentInfo = {
     idInfo: id,
-    person: user.data.userName,
+    person: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || 'System',
     reason
   };
   {/** Loading Start */}
@@ -1142,7 +1142,7 @@ function ItemInformationVIew() {
         return;
       }
       try {
-        var _user$data4, _user$data5, _user$data6, _user$data7;
+        var _user$data6, _user$data7, _user$data8, _user$data9;
         setTransferLoading(true);
         var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/transfer-item"), {
           itemId: id,
@@ -1150,8 +1150,8 @@ function ItemInformationVIew() {
           toBranchId: transferToBranch,
           quantity: qty,
           reason: transferReason,
-          userId: (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || 'User',
-          userName: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.employeeName) || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || 'User'
+          userId: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.id) || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || 'User',
+          userName: (user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.employeeName) || (user === null || user === void 0 || (_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) || 'User'
         });
         if (res.data && (res.data.status === 200 || res.status === 200)) {
           react_toastify__WEBPACK_IMPORTED_MODULE_53__/* .toast */ .oR.success(res.data.message || "Item transferred successfully!");
@@ -1277,7 +1277,7 @@ function ItemInformationVIew() {
       top: '120px'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, item === null || item === void 0 || (_item$filter = item.filter(row => row._id === id)) === null || _item$filter === void 0 ? void 0 : _item$filter.map(row => {
-    var _row$itemName, _row$itemName2;
+    var _row$itemName, _row$itemName2, _user$data0;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       key: row._id
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -1296,7 +1296,7 @@ function ItemInformationVIew() {
         fontWeight: 'bold',
         fontSize: '20px'
       }
-    }, row.itemName.toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, String(row.itemName || '').toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         display: 'flex',
         alignItems: 'center',
@@ -1527,7 +1527,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, row.itemName.toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, String(row.itemName || '').toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1555,7 +1555,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, row.itemStore.toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, String(row.itemStore || '').toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1564,7 +1564,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, row.itemCategory.toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, String(row.itemCategory || '').toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1573,7 +1573,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, row.itemBrand.toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, String(row.itemBrand || '').toUpperCase()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1594,7 +1594,7 @@ function ItemInformationVIew() {
     }, "   ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete-Image"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                  ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-      disabled: user.data.role !== 'CEO',
+      disabled: (user === null || user === void 0 || (_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.role) !== 'CEO',
       onClick: handleDeleteImage
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
       style: {
@@ -1675,7 +1675,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, row.itemManufacturer.toUpperCase())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, row.itemDimension ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, String(row.itemManufacturer || '').toUpperCase())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, row.itemDimension ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1710,7 +1710,7 @@ function ItemInformationVIew() {
       style: {
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, row.unit.toUpperCase())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, row.itemWeight ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, String(row.unit || '').toUpperCase())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, row.itemWeight ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -1768,7 +1768,7 @@ function ItemInformationVIew() {
         lineHeight: '20px',
         color: 'gray'
       }
-    }, row.itemDescription.toUpperCase())))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
+    }, String(row.itemDescription || '').toUpperCase())))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
       value: "2",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -2577,40 +2577,43 @@ function ItemInformationVIew() {
       overflow: 'hidden',
       overflowY: 'scroll'
     }
-  }, Comments1.map((row, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    key: i,
-    style: {
-      display: 'flex',
-      gap: '20px',
-      padding: '10px',
-      borderBottom: '1px solid #DDD'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      width: '40px',
-      height: '40px',
-      borderRadius: '50%',
-      backgroundColor: 'gray',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      color: 'white'
-    }
-  }, row.CommentInfo.person.charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      fontWeight: 'bold'
-    }
-  }, row.CommentInfo.person), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray',
-      fontSize: '12px'
-    }
-  }, dayjs__WEBPACK_IMPORTED_MODULE_40___default()(row.dateComment).format('DD MMMM YYYY [at] HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("pre", {
-    style: {
-      fontFamily: 'inherit',
-      whiteSpace: 'pre-wrap'
-    }
-  }, row.CommentInfo.reason)))))))) : '', show === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .Ay, {
+  }, Comments1.map((row, i) => {
+    var _row$CommentInfo;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+      key: i,
+      style: {
+        display: 'flex',
+        gap: '20px',
+        padding: '10px',
+        borderBottom: '1px solid #DDD'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+      style: {
+        width: '40px',
+        height: '40px',
+        borderRadius: '50%',
+        backgroundColor: 'gray',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'white'
+      }
+    }, String(((_row$CommentInfo = row.CommentInfo) === null || _row$CommentInfo === void 0 ? void 0 : _row$CommentInfo.person) || 'U').charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 'bold'
+      }
+    }, row.CommentInfo.person), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+      sx: {
+        color: 'gray',
+        fontSize: '12px'
+      }
+    }, dayjs__WEBPACK_IMPORTED_MODULE_40___default()(row.dateComment).format('DD MMMM YYYY [at] HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("pre", {
+      style: {
+        fontFamily: 'inherit',
+        whiteSpace: 'pre-wrap'
+      }
+    }, row.CommentInfo.reason)));
+  }))))) : '', show === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -2664,7 +2667,7 @@ function ItemInformationVIew() {
       justifyContent: 'center',
       color: 'white'
     }
-  }, row.person.charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, String(row.person || 'U').charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
       fontWeight: 'bold'
     }

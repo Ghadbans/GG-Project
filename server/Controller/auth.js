@@ -85,18 +85,27 @@ const register = async (req, res, next) => {
         }
       );
 
-      // Automatically record Login Notification in database and emit real-time event
+      // Automatically record Login Notification in database and emit real-time event (deduplicated within 15s)
       try {
-        const loginNotification = new notificationSchema({
+        const recentWindow = new Date(Date.now() - 15000);
+        const existingRecent = await notificationSchema.findOne({
           idInfo: String(user._id),
           person: `${user.employeeName} Logged In`,
-          reason: `User ${user.employeeName} (${user.role || 'Staff'}) successfully logged into the system`,
-          dateNotification: new Date(),
-          branchId: req.body.branchId || 'HQ'
-        });
-        await loginNotification.save();
-        if (req.io) {
-          req.io.emit('newNotification', loginNotification);
+          dateNotification: { $gte: recentWindow }
+        }).lean();
+
+        if (!existingRecent) {
+          const loginNotification = new notificationSchema({
+            idInfo: String(user._id),
+            person: `${user.employeeName} Logged In`,
+            reason: `User ${user.employeeName} (${user.role || 'Staff'}) successfully logged into the system`,
+            dateNotification: new Date(),
+            branchId: req.body.branchId || 'HQ'
+          });
+          await loginNotification.save();
+          if (req.io) {
+            req.io.emit('newNotification', loginNotification);
+          }
         }
       } catch (notifErr) {
         console.error("Error saving login notification:", notifErr);

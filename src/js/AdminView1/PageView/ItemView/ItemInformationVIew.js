@@ -118,7 +118,7 @@ function ItemInformationVIew() {
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
         const userGrant = res.data?.data?.find(
-          (row) => row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (user.data?.userName || '').trim().toLowerCase()
+          (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
         );
         if (userGrant) {
           setGrantAccess(userGrant.modules || []);
@@ -383,7 +383,7 @@ function ItemInformationVIew() {
   const CommentInfo =
   {
     idInfo: id,
-    person: user.data.userName,
+    person: user?.data?.userName || 'System',
     reason
   }
 
@@ -829,7 +829,7 @@ function ItemInformationVIew() {
                     <div key={row._id}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div style={{ width: '100%', padding: '10px' }}>
-                          <Typography style={{ fontWeight: 'bold', fontSize: '20px' }}>{row.itemName.toUpperCase()}</Typography>
+                          <Typography style={{ fontWeight: 'bold', fontSize: '20px' }}>{String(row.itemName || '').toUpperCase()}</Typography>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                             <Typography>{row.typeItem}</Typography>
                             {(row.isUsed || row.itemName?.includes('Ⓤ') || row.condition === 'Used') && (
@@ -1016,7 +1016,7 @@ function ItemInformationVIew() {
                                       <tbody>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Name</span></th>
-                                          <td><span style={{ color: 'gray' }}>{row.itemName.toUpperCase()}</span></td>
+                                          <td><span style={{ color: 'gray' }}>{String(row.itemName || '').toUpperCase()}</span></td>
                                         </tr>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Condition</span></th>
@@ -1032,15 +1032,15 @@ function ItemInformationVIew() {
                                         </tr>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Store</span></th>
-                                          <td><span style={{ color: 'gray' }}>{row.itemStore.toUpperCase()}</span></td>
+                                          <td><span style={{ color: 'gray' }}>{String(row.itemStore || '').toUpperCase()}</span></td>
                                         </tr>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Category</span></th>
-                                          <td><span style={{ color: 'gray' }}>{row.itemCategory.toUpperCase()}</span></td>
+                                          <td><span style={{ color: 'gray' }}>{String(row.itemCategory || '').toUpperCase()}</span></td>
                                         </tr>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Brand</span></th>
-                                          <td style={{ color: 'gray' }}><span>{row.itemBrand.toUpperCase()}</span></td>
+                                          <td style={{ color: 'gray' }}><span>{String(row.itemBrand || '').toUpperCase()}</span></td>
                                         </tr>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Item #</span></th>
@@ -1049,7 +1049,7 @@ function ItemInformationVIew() {
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Action</span></th>
                                           <td style={{ color: 'gray' }}>   <DeleteTooltip title="Delete-Image">
-                                            <span>                  <IconButton disabled={user.data.role !== 'CEO'} onClick={handleDeleteImage}>
+                                            <span>                  <IconButton disabled={user?.data?.role !== 'CEO'} onClick={handleDeleteImage}>
                                               <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
                                             </IconButton>
                                             </span>
@@ -1103,7 +1103,7 @@ function ItemInformationVIew() {
                                       <tbody>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Manufacturer</span></th>
-                                          <td><span style={{ color: 'gray' }}>{row.itemManufacturer.toUpperCase()}</span></td>
+                                          <td><span style={{ color: 'gray' }}>{String(row.itemManufacturer || '').toUpperCase()}</span></td>
                                         </tr>
                                       </tbody>
                                       <tbody>
@@ -1133,7 +1133,7 @@ function ItemInformationVIew() {
                                       <tbody>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Unit</span></th>
-                                          <td style={{ color: 'gray' }}><span>{row.unit.toUpperCase()}</span></td>
+                                          <td style={{ color: 'gray' }}><span>{String(row.unit || '').toUpperCase()}</span></td>
                                         </tr>
                                       </tbody>
                                       <tbody>
@@ -1171,7 +1171,7 @@ function ItemInformationVIew() {
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Description</span></th>
                                           <td>
-                                            <pre style={{ display: 'inline-block', fontFamily: 'system-ui', width: '100%', lineHeight: '20px', color: 'gray' }}>{row.itemDescription.toUpperCase()}</pre>
+                                            <pre style={{ display: 'inline-block', fontFamily: 'system-ui', width: '100%', lineHeight: '20px', color: 'gray' }}>{String(row.itemDescription || '').toUpperCase()}</pre>
                                           </td>
                                         </tr>
                                       </tbody>
@@ -1635,7 +1635,7 @@ function ItemInformationVIew() {
                   {Comments1.map((row, i) => (
                     <div key={i} style={{ display: 'flex', gap: '20px', padding: '10px', borderBottom: '1px solid #DDD' }}>
                       <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'gray', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
-                        {row.CommentInfo.person.charAt(0).toUpperCase()}
+                        {String(row.CommentInfo?.person || 'U').charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <Typography sx={{ fontWeight: 'bold' }}>{row.CommentInfo.person}</Typography>
@@ -1666,7 +1666,7 @@ function ItemInformationVIew() {
                   {notification.map((row, i) => (
                     <div key={i} style={{ display: 'flex', gap: '20px', padding: '10px', borderBottom: '1px solid #DDD' }}>
                       <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: '#202a5a', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white' }}>
-                        {row.person.charAt(0).toUpperCase()}
+                        {String(row.person || 'U').charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <Typography sx={{ fontWeight: 'bold' }}>{row.person}</Typography>

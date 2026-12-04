@@ -6735,3 +6735,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.40` (`versionCode 30740`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.40.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.40.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.39` to `Release_Archive`), and pushed to `origin main`.
+
+### Rule 136 (v3.7.41 - Mobile `ItemInformationVIew` Crash Fix & `USER LOGIN` Deduplication):
+1. **Mobile `ITEM -> Item Information` White-Screen Fix (`src/js/AdminView1/PageView/ItemView/ItemInformationVIew.js`)**:
+   - Guarded `user?.data?.id`, `user?.data?.role`, `user?.data?.userName` with optional chaining (`?.`) so hydrating before Redux `user.data` settles never throws `TypeError`.
+   - Replaced unsafe direct `.toUpperCase()` calls on `row.itemName`, `row.itemStore`, `row.itemCategory`, `row.itemBrand`, `row.itemManufacturer`, `row.unit`, `row.itemDescription`, and `row.CommentInfo?.person` / `row.person` with null-safe `String(... || '').toUpperCase()`.
+2. **Duplicate `USER LOGIN` Audit Log Fix (`server/Controller/auth.js`, `src/js/Loginadmin.js`, `src/js/Loginemployee.js`)**:
+   - Added 15-second deduplication in `server/Controller/auth.js` (`login`) using `notificationSchema.findOne({ idInfo: String(user._id), person: ..., dateNotification: { $gte: recentWindow } })` so concurrent automated logins or rapid double-submits no longer record multiple `USER LOGGED IN` rows in the same second.
+   - Added `if (isLoading) return;` guards in `Loginadmin.js` and `Loginemployee.js` `handleSubmit`.
+3. **Version Synchronization, Verification & Builds (`v3.7.41`)**:
+   - Synchronized `3.7.41` (`versionCode 30741`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB), plus all `App.js` lazy route targets verified on disk.
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.41.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.41.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.40` to `Release_Archive`), and pushed to `origin main`.

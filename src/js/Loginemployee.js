@@ -40,6 +40,7 @@ function Loginemployee() {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault()
+		if (isLoading) return;
 		try {
 			setIsLoading(true);
 			const userData = await login({ employeeName, password }).unwrap()

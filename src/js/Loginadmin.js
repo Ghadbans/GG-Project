@@ -84,6 +84,7 @@ function Loginadmin() {
 	};
 	const handleSubmit = async (e) => {
 		e.preventDefault()
+		if (isLoading) return;
 
 		try {
 			setIsLoading(true);
