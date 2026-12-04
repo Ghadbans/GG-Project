@@ -6712,3 +6712,13 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 4. **Android Release Keystore & Signed `assembleRelease` APK (`.gitignore`, `android/app/build.gradle`, `scripts/build-apk.ps1`)**:
    - Generated a 2048-bit RSA release keystore (`android/app/globalgate-release.jks`, alias `globalgate`, 10,000-day validity, `CN=Global Gate SARL, L=Kolwezi, ST=Lualaba, C=CD`) and `android/keystore.properties`, backed up safely to `D:\GG\GG-Managment2026\Release_Archive\`, and excluded `*.jks`, `*.keystore`, and `android/keystore.properties` in `.gitignore`.
    - Configured `signingConfigs.release` in `android/app/build.gradle` and updated `scripts/build-apk.ps1` to run `assembleRelease` when the release keystore is present, producing a signed `15.1 MB` release APK (`GlobalGate-v3.7.38.apk` / `GlobalGate.apk`).
+
+### Rule 134 (v3.7.39 - Grant Access `inspectionReport` & `invoiceSignStamp` Persistence + View Page Summary):
+1. **Backend Grant Access Persistence (`server/routes/Routes.js`)**:
+   - Fixed `POST /create-grantAccess` and `PUT /update-grantAccess/:id` to destructure and persist `inspectionReport: Boolean(inspectionReport)` and `invoiceSignStamp: Boolean(invoiceSignStamp)` in MongoDB instead of dropping them on save.
+2. **Grant Access View Page Summary (`src/js/AdminView1/PageView/SettingsView/RolePermission.js`)**:
+   - Added a read-only **Assigned Branches** and **Special Permissions** summary card directly below the Modules table so admins can inspect all 8 special permissions (`View Costs/Rates`, `Notification`, `Msg`, `Backup`, `Marketing`, `Send WhatsApp`, `Inspection Report`, `Sign & Stamp Invoice`) without opening Edit.
+3. **Version Synchronization, Verification & Builds (`v3.7.39`)**:
+   - Synchronized `3.7.39` (`versionCode 30739`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.39.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.39.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.38` to `Release_Archive`), and pushed to `origin main`.

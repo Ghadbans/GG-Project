@@ -575,6 +575,45 @@ function RolePermission() {
                       </Table>
                     </TableContainer>
 
+                    {filterGrant.map((item) => (
+                      <Box
+                        key={`special-${item._id}`}
+                        sx={{
+                          mt: 2,
+                          p: 2,
+                          border: '1px solid #e2e8f0',
+                          borderRadius: '8px',
+                          backgroundColor: '#f8fafc',
+                        }}
+                      >
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#1e293b' }}>
+                          Assigned Branches: {Array.isArray(item.branches) && item.branches.length > 0 ? item.branches.join(', ') : 'None'}
+                        </Typography>
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#1e293b' }}>
+                          Special Permissions:
+                        </Typography>
+                        <Grid container spacing={1}>
+                          {[
+                            { label: 'View Costs/Rates', val: Boolean(item.costVisibility) },
+                            { label: 'Notification', val: Boolean(item.notificationVisibility) },
+                            { label: 'Msg', val: Boolean(item.messageVisibility) },
+                            { label: 'Backup', val: Boolean(item.backupVisibility) },
+                            { label: 'Marketing', val: Boolean(item.marketing) },
+                            { label: 'Send WhatsApp (Inv / Pay / Quote)', val: Boolean(item.whatsappInvoice) },
+                            { label: 'Inspection Report', val: Boolean(item.inspectionReport) },
+                            { label: 'Sign & Stamp Invoice', val: Boolean(item.invoiceSignStamp) },
+                          ].map((perm) => (
+                            <Grid item xs={12} sm={6} md={3} key={perm.label} sx={{ display: 'flex', alignItems: 'center' }}>
+                              <Checkbox checked={perm.val} readOnly size="small" />
+                              <Typography variant="body2" sx={{ color: perm.val ? '#1e3a8a' : '#64748b', fontWeight: perm.val ? 600 : 400 }}>
+                                {perm.label}: {perm.val ? 'Granted' : 'Denied'}
+                              </Typography>
+                            </Grid>
+                          ))}
+                        </Grid>
+                      </Box>
+                    ))}
+
                   </div>
 
                 </Grid>

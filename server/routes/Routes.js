@@ -1821,9 +1821,9 @@ Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res,
 })
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, branchId } = req.body;
   await grantAccessSchema
-    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId })
+    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -1857,12 +1857,12 @@ Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next
 // Update single grantAccess
 
 Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, branchId } = req.body;
   await grantAccessSchema
     .findByIdAndUpdate(
       req.params.id,
       {
-        $set: { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, branchId },
+        $set: { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), branchId },
       },
       { new: true }
     )

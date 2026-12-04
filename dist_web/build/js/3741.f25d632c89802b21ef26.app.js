@@ -841,7 +841,77 @@ function RolePermission() {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       checked: row.access.deleteM
     })));
-  })))))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }))))), filterGrant.map(item => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    key: "special-".concat(item._id),
+    sx: {
+      mt: 2,
+      p: 2,
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px',
+      backgroundColor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 700,
+      mb: 1,
+      color: '#1e293b'
+    }
+  }, "Assigned Branches: ", Array.isArray(item.branches) && item.branches.length > 0 ? item.branches.join(', ') : 'None'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 700,
+      mb: 1,
+      color: '#1e293b'
+    }
+  }, "Special Permissions:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .Ay, {
+    container: true,
+    spacing: 1
+  }, [{
+    label: 'View Costs/Rates',
+    val: Boolean(item.costVisibility)
+  }, {
+    label: 'Notification',
+    val: Boolean(item.notificationVisibility)
+  }, {
+    label: 'Msg',
+    val: Boolean(item.messageVisibility)
+  }, {
+    label: 'Backup',
+    val: Boolean(item.backupVisibility)
+  }, {
+    label: 'Marketing',
+    val: Boolean(item.marketing)
+  }, {
+    label: 'Send WhatsApp (Inv / Pay / Quote)',
+    val: Boolean(item.whatsappInvoice)
+  }, {
+    label: 'Inspection Report',
+    val: Boolean(item.inspectionReport)
+  }, {
+    label: 'Sign & Stamp Invoice',
+    val: Boolean(item.invoiceSignStamp)
+  }].map(perm => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    md: 3,
+    key: perm.label,
+    sx: {
+      display: 'flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    checked: perm.val,
+    readOnly: true,
+    size: "small"
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    variant: "body2",
+    sx: {
+      color: perm.val ? '#1e3a8a' : '#64748b',
+      fontWeight: perm.val ? 600 : 400
+    }
+  }, perm.label, ": ", perm.val ? 'Granted' : 'Denied'))))))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     open: openReasonDelete,
     onClose: handleCloseReasonDelete,
     "aria-labelledby": "modal-modal-title",
