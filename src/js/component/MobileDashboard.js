@@ -183,6 +183,7 @@ function MobileDashboardContent() {
 
   const [anchorEl, setAnchorEl] = useState(null);
   const [grantAccess, setGrantAccess] = useState([]);
+  const [hasInspectionReport, setHasInspectionReport] = useState(false);
   const fabMenuOpen = Boolean(anchorEl);
 
   useEffect(() => {
@@ -191,9 +192,14 @@ function MobileDashboardContent() {
       if (!user?.data?.id) return;
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        const userAccess = res?.data?.data?.find(row => row.userID === user?.data?.id);
-        if (isMounted && userAccess && Array.isArray(userAccess.modules)) {
-          setGrantAccess(userAccess.modules);
+        const userAccess = res?.data?.data?.find(
+          (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        if (isMounted && userAccess) {
+          if (Array.isArray(userAccess.modules)) {
+            setGrantAccess(userAccess.modules);
+          }
+          setHasInspectionReport(userAccess.inspectionReport === true);
         }
       } catch (err) {
         console.error('Error loading grantAccess in MobileDashboard:', err);
@@ -591,8 +597,17 @@ function MobileDashboardContent() {
         icon: <BadgeIcon sx={{ fontSize: 26, color: '#0284C7' }} />,
         path: '/EmployeeViewAdminAll',
         color: '#E0F2FE'
+      },
+      {
+        module: 'Inspection Report',
+        specialFlag: hasInspectionReport,
+        title: 'Inspection Reports',
+        desc: 'Field site inspections & technical reports',
+        icon: <AssignmentIcon sx={{ fontSize: 26, color: '#0F766E' }} />,
+        path: '/InspectionReportView',
+        color: '#CCFBF1'
       }
-    ].filter(c => canAccessModule(user?.data, grantAccess, c.module, 'read') || (c.altModule && canAccessModule(user?.data, grantAccess, c.altModule, 'read')));
+    ].filter(c => Boolean(c.specialFlag) || canAccessModule(user?.data, grantAccess, c.module, 'read') || (c.altModule && canAccessModule(user?.data, grantAccess, c.altModule, 'read')));
 
     return (
       <Box sx={{ width: '100%', pb: 3, boxSizing: 'border-box' }}>

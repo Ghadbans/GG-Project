@@ -3,13 +3,13 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.39';
+const APP_VERSION = '3.7.40';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Web, Desktop & Mobile Inspection Reports Access Fix (v3.7.40): Enabled More menu in SidebarDash.js and wired userAccess.inspectionReport into MobileDrawer and MobileDashboard so all granted users (including technicians) see Inspection Reports across Web, Desktop .exe, and Mobile APK.',
   'Grant Access Inspection Report & Sign/Stamp Save Fix (v3.7.39): Fixed backend create/update-grantAccess routes to persist inspectionReport and invoiceSignStamp, and added Assigned Branches & Special Permissions summary directly on the Grant Access view page.',
   'Unsaved Changes Guard & Item Cost Permission Fix (v3.7.38): Fixed false "Unsaved Changes" popup after saving in Inspection Report and other button-saved modules (Desktop, Web, Mobile), and enforced View Costs/Rates: Denied in Item Information IN-SUMMARY.',
-  'French Print Item & Description Translation (v3.7.37): Print (French) in Quotations and Invoices now translates item names, item descriptions, section descriptions, and units into French via /api/translate/french with instant offline technical dictionary fallback.',
-  'Product Photo Crash Fix & Studio Audio (v3.7.36): Fixed "No video config found" crash when uploading a Product Photo in Marketing, and added a built-in corporate ambient soundtrack (studio-bgm.wav) to Remotion previews and MP4 Video/Reel exports.'
+  'French Print Item & Description Translation (v3.7.37): Print (French) in Quotations and Invoices now translates item names, item descriptions, section descriptions, and units into French via /api/translate/french with instant offline technical dictionary fallback.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

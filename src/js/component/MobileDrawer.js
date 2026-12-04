@@ -47,15 +47,21 @@ function MobileDrawer({ open, onClose }) {
   const [salesOpen, setSalesOpen] = useState(true);
   const [maintenanceOpen, setMaintenanceOpen] = useState(true);
   const [grantAccess, setGrantAccess] = useState([]);
+  const [hasInspectionReport, setHasInspectionReport] = useState(false);
 
   useEffect(() => {
     const fetchAccess = async () => {
       if (!user?.data?.id) return;
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        const userAccess = res?.data?.data?.find(row => row.userID === user?.data?.id);
-        if (userAccess && Array.isArray(userAccess.modules)) {
-          setGrantAccess(userAccess.modules);
+        const userAccess = res?.data?.data?.find(
+          (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        if (userAccess) {
+          if (Array.isArray(userAccess.modules)) {
+            setGrantAccess(userAccess.modules);
+          }
+          setHasInspectionReport(userAccess.inspectionReport === true);
         }
       } catch (err) {
         console.error('Error loading grantAccess in drawer:', err);
@@ -253,7 +259,7 @@ function MobileDrawer({ open, onClose }) {
           <Divider sx={{ my: 0.5 }} />
 
           {/* Inspection Report */}
-          {(user?.data?.userName === 'GG' || canAccess('Inspection Report')) && (
+          {(user?.data?.userName === 'GG' || user?.data?.role === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && (
             <ListItemButton onClick={() => handleNav('/InspectionReportView')} sx={{ py: 1, px: 2 }}>
               <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                 <AssignmentIcon fontSize="small" />

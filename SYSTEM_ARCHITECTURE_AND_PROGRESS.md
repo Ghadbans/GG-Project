@@ -6722,3 +6722,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.39` (`versionCode 30739`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.39.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.39.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.38` to `Release_Archive`), and pushed to `origin main`.
+
+### Rule 135 (v3.7.40 - Web, Desktop `.exe` & Mobile APK `Inspection Report` Access Visibility):
+1. **Web & Desktop Sidebar (`src/js/component/SidebarDash.js`, `src/js/component/SidebarDashE2.js`)**:
+   - Stored the full `grantAccessDoc` in `SidebarDash.js` (matching `userID === user.data.id` or `employeeName` fallback) and added `hasMoreSpecialAccess = Boolean(grantAccessDoc?.inspectionReport) || Boolean(grantAccessDoc?.marketing)`.
+   - Enabled the **`More`** menu button whenever `hasMoreSpecialAccess` is `true`, so any user (including technicians) granted `Inspection Report: Granted` without Rate/Employee/Fleet/Payroll can open `More` and access `Inspection Report` on Web and Desktop `.exe`.
+   - Added `employeeName` fallback matching in `SidebarDashE2.js`.
+2. **Mobile Drawer & Workspace Dashboard (`src/js/component/MobileDrawer.js`, `src/js/component/MobileDashboard.js`)**:
+   - Extracted `userAccess.inspectionReport === true` into `hasInspectionReport` state in both `MobileDrawer.js` and `MobileDashboard.js` (with `employeeName` fallback).
+   - Wired `hasInspectionReport` into the **Inspection Reports** drawer link (`MobileDrawer.js`) and added the **Inspection Reports** card (`path: '/InspectionReportView'`) to `permittedCards` in `MobileDashboard.js` (`AUTHORIZED WORKSPACE MODULES`), applying universally to all granted users.
+3. **Version Synchronization, Verification & Builds (`v3.7.40`)**:
+   - Synchronized `3.7.40` (`versionCode 30740`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.40.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.40.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.39` to `Release_Archive`), and pushed to `origin main`.

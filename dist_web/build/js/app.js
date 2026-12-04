@@ -94563,7 +94563,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function SidebarDash(_ref) {
-  var _user$data, _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _user$data8, _user$data9, _user$data0, _user$data1, _user$data10, _user$data11, _user$data12;
+  var _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _user$data8, _user$data9, _user$data0, _user$data1, _user$data10, _user$data11, _user$data12, _user$data13;
   var onView2 = _ref.onView2,
     onView3 = _ref.onView3,
     onView4 = _ref.onView4,
@@ -94651,17 +94651,28 @@ function SidebarDash(_ref) {
     _useState6 = _slicedToArray(_useState5, 2),
     grantAccess = _useState6[0],
     setGrantAccess = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState8 = _slicedToArray(_useState7, 2),
-    loadingAccess = _useState8[0],
-    setLoadingAccess = _useState8[1];
+    grantAccessDoc = _useState8[0],
+    setGrantAccessDoc = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState0 = _slicedToArray(_useState9, 2),
+    loadingAccess = _useState0[0],
+    setLoadingAccess = _useState0[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref3 = _asyncToGenerator(function* () {
         try {
           var _res$data;
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
+          var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data;
+            return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim().toLowerCase();
+          });
+          if (userAccess) {
+            setGrantAccessDoc(userAccess);
+            setGrantAccess(userAccess.modules || []);
+          }
         } catch (error) {
           console.error('Error fetching data:', error);
           react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Connection error. Please check your network.');
@@ -94690,6 +94701,7 @@ function SidebarDash(_ref) {
   var POSInfo = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   var StoreInfo = grantAccess.filter(row => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
   var MoreInfo = grantAccess.filter(row => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing") && row.access.readM === true);
+  var hasMoreSpecialAccess = Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing);
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
     sx: {
       color: 'gray'
@@ -94712,7 +94724,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Dashboard__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Dashboard"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) !== 'GG' && customerInfo.length === 0,
+    disabled: loadingAccess || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) !== 'GG' && customerInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94734,7 +94746,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PermIdentity__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Customer"
   })), isNestedSubmenu || parseInt(onView3) === 2 || parseInt(onView3) === 3 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) !== 'GG' && StoreInfo.length === 0,
+    disabled: loadingAccess || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) !== 'GG' && StoreInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94746,7 +94758,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ListAlt__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Store"
   })), isNestedSubmenu || parseInt(onView4) === 2 || parseInt(onView4) === 4 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) !== 'GG' && POSInfo.length === 0,
+    disabled: loadingAccess || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) !== 'GG' && POSInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94758,7 +94770,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "POS"
   })), isNestedSubmenu ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) !== 'GG' && BlockFactoryInfo.length === 0,
+    disabled: loadingAccess || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) !== 'GG' && BlockFactoryInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94770,7 +94782,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Block Factory"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) !== 'GG' && estimationInfo.length === 0,
+    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && estimationInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94792,7 +94804,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_RequestQuote__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Quotation"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && InvoiceInfo.length === 0,
+    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && InvoiceInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94814,7 +94826,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Description__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Invoice"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && PaymentInfo.length === 0,
+    disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && PaymentInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94836,7 +94848,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_MonetizationOn__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Payment"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && DailyEInfo.length === 0,
+    disabled: loadingAccess || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) !== 'GG' && DailyEInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94858,7 +94870,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Daily Expenses"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) !== 'GG' && ProjectInfo.length === 0,
+    disabled: loadingAccess || ((_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.userName) !== 'GG' && ProjectInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94880,7 +94892,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_RoomPreferences__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Project"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.userName) !== 'GG' && PurchaseInfo.length === 0,
+    disabled: loadingAccess || ((_user$data1 = user.data) === null || _user$data1 === void 0 ? void 0 : _user$data1.userName) !== 'GG' && PurchaseInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94902,7 +94914,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Receipt__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Purchases Request"
   })), isNestedSubmenu || parseInt(onView6) === 6 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data1 = user.data) === null || _user$data1 === void 0 ? void 0 : _user$data1.userName) !== 'GG' && MaintenanceInfo.length === 0 && MaintenanceOrderInfo.length === 0,
+    disabled: loadingAccess || ((_user$data10 = user.data) === null || _user$data10 === void 0 ? void 0 : _user$data10.userName) !== 'GG' && MaintenanceInfo.length === 0 && MaintenanceOrderInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94914,7 +94926,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Maintenance"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data10 = user.data) === null || _user$data10 === void 0 ? void 0 : _user$data10.userName) !== 'GG' && ReportsInfo.length === 0,
+    disabled: loadingAccess || ((_user$data11 = user.data) === null || _user$data11 === void 0 ? void 0 : _user$data11.userName) !== 'GG' && ReportsInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -94936,7 +94948,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Moving__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     primary: "Reports"
   })), isNestedSubmenu || parseInt(onView2) === 2 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data11 = user.data) === null || _user$data11 === void 0 ? void 0 : _user$data11.userName) !== 'GG' && ((_user$data12 = user.data) === null || _user$data12 === void 0 ? void 0 : _user$data12.role) !== 'CEO' && MoreInfo.length === 0,
+    disabled: loadingAccess || ((_user$data12 = user.data) === null || _user$data12 === void 0 ? void 0 : _user$data12.userName) !== 'GG' && ((_user$data13 = user.data) === null || _user$data13 === void 0 ? void 0 : _user$data13.role) !== 'CEO' && MoreInfo.length === 0 && !hasMoreSpecialAccess,
     sx: {
       color: 'gray'
     },
@@ -95130,7 +95142,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function SidebarDashE2(_ref) {
-  var _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7;
+  var _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _user$data8;
   var onView = _ref.onView,
     isSubmenu = _ref.isSubmenu;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .useNavigate */ .Zp)();
@@ -95210,7 +95222,10 @@ function SidebarDashE2(_ref) {
           try {
             var _res$data;
             var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_27__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-            var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(row => row.userID === user.data.id);
+            var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(row => {
+              var _user$data2;
+              return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
+            });
             if (userAccess.length > 0) {
               setGrantAccessDoc(userAccess[0]);
               userAccess.map(row => setGrantAccess(row.modules));
@@ -95233,9 +95248,9 @@ function SidebarDashE2(_ref) {
   }
   var MainInfo = grantAccess.filter(row => row.moduleName === "Main" && row.access.readM === true);
   var MarketingInfo = grantAccess.filter(row => row.moduleName === "Marketing" && row.access.readM === true);
-  var hasMarketingAccess = ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing) || MarketingInfo.length > 0;
+  var hasMarketingAccess = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing) || MarketingInfo.length > 0;
   var InspectionReportInfo = grantAccess.filter(row => row.moduleName === "Inspection Report" && row.access.readM === true);
-  var hasInspectionReportAccess = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || InspectionReportInfo.length > 0;
+  var hasInspectionReportAccess = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || InspectionReportInfo.length > 0;
   var RateInfo = grantAccess.filter(row => row.moduleName === "Rate" && row.access.readM === true);
   var EmployeeInfo = grantAccess.filter(row => row.moduleName === "Employee" && row.access.readM === true);
   var FleetInfo = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.readM === true);
@@ -95298,7 +95313,7 @@ function SidebarDashE2(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     primary: "Inspection Report"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) !== 'GG' && RateInfo.length === 0,
+    disabled: loadingAccess || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) !== 'GG' && RateInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -95320,7 +95335,7 @@ function SidebarDashE2(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     primary: "Rate"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) !== 'GG' && FleetInfo.length === 0,
+    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && FleetInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -95342,7 +95357,7 @@ function SidebarDashE2(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_DirectionsCar__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     primary: "Fleet Management"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && EmployeeInfo.length === 0,
+    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && EmployeeInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -95364,7 +95379,7 @@ function SidebarDashE2(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Groups__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     primary: "Employee"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && PRollInfo.length === 0,
+    disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && PRollInfo.length === 0,
     sx: {
       color: 'gray'
     },
@@ -126223,7 +126238,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.39"};
+module.exports = {"rE":"3.7.40"};
 
 /***/ },
 
@@ -130981,6 +130996,10 @@ function MobileDashboardContent() {
     _useState16 = MobileDashboard_slicedToArray(_useState15, 2),
     grantAccess = _useState16[0],
     setGrantAccess = _useState16[1];
+  var _useState17 = (0,react.useState)(false),
+    _useState18 = MobileDashboard_slicedToArray(_useState17, 2),
+    hasInspectionReport = _useState18[0],
+    setHasInspectionReport = _useState18[1];
   var fabMenuOpen = Boolean(anchorEl);
   (0,react.useEffect)(() => {
     var isMounted = true;
@@ -130992,11 +131011,14 @@ function MobileDashboardContent() {
           var _res$data;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
           var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data4;
-            return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id);
+            var _user$data4, _user$data5;
+            return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '').trim().toLowerCase();
           });
-          if (isMounted && userAccess && Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
+          if (isMounted && userAccess) {
+            if (Array.isArray(userAccess.modules)) {
+              setGrantAccess(userAccess.modules);
+            }
+            setHasInspectionReport(userAccess.inspectionReport === true);
           }
         } catch (err) {
           console.error('Error loading grantAccess in MobileDashboard:', err);
@@ -131305,14 +131327,14 @@ function MobileDashboardContent() {
       recentInvoices: recent
     });
   }, [rawData, selectedMonth, viewMode, systemRate]);
-  var _useState17 = (0,react.useState)(false),
-    _useState18 = MobileDashboard_slicedToArray(_useState17, 2),
-    pickerOpen = _useState18[0],
-    setPickerOpen = _useState18[1];
-  var _useState19 = (0,react.useState)(dayjs_min_default()().year()),
+  var _useState19 = (0,react.useState)(false),
     _useState20 = MobileDashboard_slicedToArray(_useState19, 2),
-    pickerYear = _useState20[0],
-    setPickerYear = _useState20[1];
+    pickerOpen = _useState20[0],
+    setPickerOpen = _useState20[1];
+  var _useState21 = (0,react.useState)(dayjs_min_default()().year()),
+    _useState22 = MobileDashboard_slicedToArray(_useState21, 2),
+    pickerYear = _useState22[0],
+    setPickerYear = _useState22[1];
   var monthsList = [{
     label: 'Jan',
     full: 'January',
@@ -131513,7 +131535,20 @@ function MobileDashboardContent() {
       }),
       path: '/EmployeeViewAdminAll',
       color: '#E0F2FE'
-    }].filter(c => (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, c.module, 'read') || c.altModule && (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, c.altModule, 'read'));
+    }, {
+      module: 'Inspection Report',
+      specialFlag: hasInspectionReport,
+      title: 'Inspection Reports',
+      desc: 'Field site inspections & technical reports',
+      icon: /*#__PURE__*/react.createElement(Assignment/* default */.A, {
+        sx: {
+          fontSize: 26,
+          color: '#0F766E'
+        }
+      }),
+      path: '/InspectionReportView',
+      color: '#CCFBF1'
+    }].filter(c => Boolean(c.specialFlag) || (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, c.module, 'read') || c.altModule && (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, c.altModule, 'read'));
     return /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         width: '100%',
@@ -141192,7 +141227,7 @@ function MobileDrawer_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function MobileDrawer(_ref) {
-  var _user$data3, _user$data4, _user$data5;
+  var _user$data4, _user$data5, _user$data6, _user$data7;
   var open = _ref.open,
     onClose = _ref.onClose;
   var navigate = (0,dist/* useNavigate */.Zp)();
@@ -141210,6 +141245,10 @@ function MobileDrawer(_ref) {
     _useState6 = MobileDrawer_slicedToArray(_useState5, 2),
     grantAccess = _useState6[0],
     setGrantAccess = _useState6[1];
+  var _useState7 = (0,react.useState)(false),
+    _useState8 = MobileDrawer_slicedToArray(_useState7, 2),
+    hasInspectionReport = _useState8[0],
+    setHasInspectionReport = _useState8[1];
   (0,react.useEffect)(() => {
     var fetchAccess = /*#__PURE__*/function () {
       var _ref2 = MobileDrawer_asyncToGenerator(function* () {
@@ -141219,11 +141258,14 @@ function MobileDrawer(_ref) {
           var _res$data;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
           var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data2;
-            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id);
+            var _user$data2, _user$data3;
+            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').trim().toLowerCase();
           });
-          if (userAccess && Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
+          if (userAccess) {
+            if (Array.isArray(userAccess.modules)) {
+              setGrantAccess(userAccess.modules);
+            }
+            setHasInspectionReport(userAccess.inspectionReport === true);
           }
         } catch (err) {
           console.error('Error loading grantAccess in drawer:', err);
@@ -141237,8 +141279,8 @@ function MobileDrawer(_ref) {
       fetchAccess();
     }
   }, [open, user]);
-  var userName = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || 'Global Gate User';
-  var userRole = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || 'Staff';
+  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'Global Gate User';
+  var userRole = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || 'Staff';
   var canAccess = moduleName => {
     return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
   };
@@ -141534,7 +141576,7 @@ function MobileDrawer(_ref) {
     sx: {
       my: 0.5
     }
-  }), ((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) === 'GG' || canAccess('Inspection Report')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     onClick: () => handleNav('/InspectionReportView'),
     sx: {
       py: 1,

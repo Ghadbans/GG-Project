@@ -122,13 +122,19 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
   }, [dispatch, user.data, navigate]);
 
   const [grantAccess, setGrantAccess] = useState([]);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
   const [loadingAccess, setLoadingAccess] = useState(true);
   useEffect(() => {
     const fetchNumber = async () => {
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        res.data?.data?.filter((row) => row.userID === user.data.id)
-          .map((row) => setGrantAccess(row.modules))
+        const userAccess = res.data?.data?.find(
+          (row) => row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (user.data?.userName || '').trim().toLowerCase()
+        );
+        if (userAccess) {
+          setGrantAccessDoc(userAccess);
+          setGrantAccess(userAccess.modules || []);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
         toast.error('Connection error. Please check your network.');
@@ -155,6 +161,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
   const POSInfo = grantAccess.filter((row) => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   const StoreInfo = grantAccess.filter((row) => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
   const MoreInfo = grantAccess.filter((row) => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing") && row.access.readM === true);
+  const hasMoreSpecialAccess = Boolean(grantAccessDoc?.inspectionReport) || Boolean(grantAccessDoc?.marketing);
   return (
     <>
       {show1 === 1 ?
@@ -259,7 +266,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
 
           {
             (isNestedSubmenu || parseInt(onView2) === 2) ? null : (
-              <ListItemButton disabled={loadingAccess || (user.data?.userName !== 'GG' && user.data?.role !== 'CEO' && MoreInfo.length === 0)} sx={{ color: 'gray' }} onClick={() => handleShow(2)}>
+              <ListItemButton disabled={loadingAccess || (user.data?.userName !== 'GG' && user.data?.role !== 'CEO' && MoreInfo.length === 0 && !hasMoreSpecialAccess)} sx={{ color: 'gray' }} onClick={() => handleShow(2)}>
                 <ListItemIcon sx={{ color: 'gray' }} >
                   <MoreVertIcon />
                 </ListItemIcon>

@@ -82,7 +82,9 @@ function SidebarDashE2({ onView, isSubmenu }) {
       const fetchNumber = async () => {
         try {
           const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-          const userAccess = res.data?.data?.filter((row) => row.userID === user.data.id);
+          const userAccess = res.data?.data?.filter(
+            (row) => row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (user.data?.userName || '').trim().toLowerCase()
+          );
           if (userAccess.length > 0) {
             setGrantAccessDoc(userAccess[0]);
             userAccess.map((row) => setGrantAccess(row.modules));
