@@ -142,9 +142,15 @@ function setupWebContentsSpellcheck(targetWin) {
   });
 }
 
+let isInstallingUpdate = false;
+
 function attachSafeUnloadHandler(targetWin) {
   if (!targetWin || targetWin.isDestroyed()) return;
   targetWin.webContents.on('will-prevent-unload', (event) => {
+    if (isInstallingUpdate) {
+      event.preventDefault();
+      return;
+    }
     const choice = dialog.showMessageBoxSync(targetWin, {
       type: 'question',
       buttons: ['Leave & Close', 'Stay'],
@@ -932,7 +938,18 @@ ipcMain.handle('updater-download', async () => {
 
 ipcMain.handle('updater-install', async () => {
   if (!autoUpdater) return { ok: false, error: 'autoUpdater unavailable' };
+  isInstallingUpdate = true;
   setImmediate(() => {
+    try {
+      BrowserWindow.getAllWindows().forEach((w) => {
+        if (w && !w.isDestroyed()) {
+          w.removeAllListeners('close');
+          w.destroy();
+        }
+      });
+    } catch (e) {
+      console.warn('[AutoUpdater] Error destroying windows before install:', e.message);
+    }
     autoUpdater.quitAndInstall(true, true);
   });
   return { ok: true };

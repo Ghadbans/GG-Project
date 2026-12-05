@@ -6767,3 +6767,13 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.42` (`versionCode 30742`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.42.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.42.apk`, `15.12 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.41` to `Release_Archive`), and pushed to `origin main`.
+
+
+### Rule 138 (v3.7.43 - Auto-Updater Clean Window Teardown on `Restart & Install`):
+1. **Force-Close All Electron Windows Before NSIS Update (`main.js`)**:
+   - Added `let isInstallingUpdate = false;` so `attachSafeUnloadHandler()` automatically bypasses `will-prevent-unload` confirmation dialogs while an auto-update is installing.
+   - Updated `ipcMain.handle('updater-install', ...)` to set `isInstallingUpdate = true` and call `BrowserWindow.getAllWindows().forEach(w => { w.removeAllListeners('close'); w.destroy(); })` immediately before `autoUpdater.quitAndInstall(true, true)`, preventing `"Global Gate cannot be closed"` / NSIS error `: 2` during auto-updates even when a user has a dirty form or multiple windows open.
+2. **Version Synchronization, Verification & Builds (`v3.7.43`)**:
+   - Synchronized `3.7.43` (`versionCode 30743`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node --check main.js`, `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.43.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.43.apk`, `15.12 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.42` to `Release_Archive`), and pushed to `origin main`.

@@ -3,13 +3,13 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.42';
+const APP_VERSION = '3.7.43';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Auto-Updater Clean Restart Fix (v3.7.43): Fixed "Global Gate cannot be closed" during auto-update Restart & Install by setting isInstallingUpdate=true and force-destroying all open Electron windows before autoUpdater.quitAndInstall so dirty forms/beforeunload never block NSIS installation.',
   'Desktop Lockout, Lag & Close Freeze Fix (v3.7.42): Fixed ERR_INSUFFICIENT_RESOURCES request storm in Maintenance autocomplete and ItemThumbnail (lazy viewport loading + concurrency queue), fixed false "document is currently being edited" lockout on heartbeat 404 with auto-reacquire + 2-minute TTL + proper session lock release, resolved "Go Back" / Unsaved Changes z-index deadlock across all 9 locked edit forms, and added Electron will-prevent-unload confirmation so the .exe window can always close cleanly.',
   'Mobile Item Information Crash Fix & Login Deduplication (v3.7.41): Fixed null-safety crashes in ItemInformationVIew.js (user?.data?.id and .toUpperCase() guards) causing mobile white screens, deduplicated USER LOGIN audit notifications within 15s in auth.js, and guarded Loginadmin/Loginemployee against double-submit.',
-  'Web, Desktop & Mobile Inspection Reports Access Fix (v3.7.40): Enabled More menu in SidebarDash.js and wired userAccess.inspectionReport into MobileDrawer and MobileDashboard so all granted users (including technicians) see Inspection Reports across Web, Desktop .exe, and Mobile APK.',
-  'Grant Access Inspection Report & Sign/Stamp Save Fix (v3.7.39): Fixed backend create/update-grantAccess routes to persist inspectionReport and invoiceSignStamp, and added Assigned Branches & Special Permissions summary directly on the Grant Access view page.'
+  'Web, Desktop & Mobile Inspection Reports Access Fix (v3.7.40): Enabled More menu in SidebarDash.js and wired userAccess.inspectionReport into MobileDrawer and MobileDashboard so all granted users (including technicians) see Inspection Reports across Web, Desktop .exe, and Mobile APK.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
