@@ -1586,7 +1586,8 @@ function ProjectUpdateView() {
     isLocked = _useDocumentLock.isLocked,
     lockConfig = _useDocumentLock.lockConfig,
     lockError = _useDocumentLock.lockError,
-    forceRelease = _useDocumentLock.forceRelease;
+    forceRelease = _useDocumentLock.forceRelease,
+    retryLock = _useDocumentLock.retryLock;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .useNavigate */ .Zp)();
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_46__/* .useDispatch */ .wA)();
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
@@ -1933,8 +1934,22 @@ function ProjectUpdateView() {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
       variant: "contained",
       color: "primary",
-      onClick: () => navigate(-1)
-    }, "Go Back"), isCEO && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+      onClick: () => {
+        window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved'));
+        if (window.history.length > 1) navigate(-1);else navigate('/ProjectViewAdmin');
+      }
+    }, "Go Back"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+      variant: "outlined",
+      onClick: retryLock,
+      sx: {
+        borderColor: '#93c5fd',
+        color: '#93c5fd',
+        '&:hover': {
+          bgcolor: 'rgba(147, 197, 253, 0.1)',
+          borderColor: '#60a5fa'
+        }
+      }
+    }, "Retry"), isCEO && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
       variant: "outlined",
       color: "error",
       onClick: forceRelease,
@@ -3770,10 +3785,33 @@ var useDocumentLock = (documentId, collectionName) => {
           lockedBy
         });
       } catch (error) {
-        if (error.response && (error.response.status === 409 || error.response.status === 404)) {
+        if (error.response && error.response.status === 409) {
+          var _error$response;
           clearInterval(lockTimeouts[documentId]);
+          delete lockTimeouts[documentId];
           setIsLocked(true);
+          setLockError(((_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.error) || 'This document is currently being edited by another user.');
+        } else if (error.response && error.response.status === 404) {
+          // Lock TTL expired on server while no one else holds it — silently re-acquire instead of locking out the editor
+          try {
+            yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_3__/* .ENDPOINT_URL */ .m.replace('/endpoint', ''), "/api/locks/acquire"), {
+              documentId,
+              collectionName,
+              lockedBy
+            });
+            setIsLocked(false);
+            setLockError(null);
+          } catch (reacquireErr) {
+            if (reacquireErr.response && reacquireErr.response.status === 409) {
+              var _reacquireErr$respons;
+              clearInterval(lockTimeouts[documentId]);
+              delete lockTimeouts[documentId];
+              setIsLocked(true);
+              setLockError(((_reacquireErr$respons = reacquireErr.response) === null || _reacquireErr$respons === void 0 || (_reacquireErr$respons = _reacquireErr$respons.data) === null || _reacquireErr$respons === void 0 ? void 0 : _reacquireErr$respons.error) || 'This document is currently being edited by another user.');
+            }
+          }
         }
+        // Transient network errors (!error.response) are ignored so heartbeat retries on next tick
       }
     }), 30000); // 30 seconds
   }, [documentId, collectionName, lockedBy]);
@@ -3850,12 +3888,18 @@ var useDocumentLock = (documentId, collectionName) => {
       return _ref4.apply(this, arguments);
     };
   }();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (isLocked && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved'));
+    }
+  }, [isLocked]);
   return {
     isLocked,
     lockError,
     lockConfig,
     lockedBy,
     forceRelease,
+    retryLock: acquireLock,
     isCEO
   };
 };

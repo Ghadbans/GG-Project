@@ -9,6 +9,8 @@ const corsOptionsDelegate = function (req, callback) {
     callback(null, corsOptions);
 };
 
+const LOCK_TTL_MS = 120000; // 2 minutes (4x the 30s heartbeat interval)
+
 // Acquire a lock
 Route.route("/acquire").post(cors(corsOptionsDelegate), async (req, res) => {
     const { documentId, collectionName, lockedBy } = req.body;
@@ -18,8 +20,8 @@ Route.route("/acquire").post(cors(corsOptionsDelegate), async (req, res) => {
     }
 
     try {
-        // Expiration time: 60 seconds from now
-        const expiresAt = new Date(Date.now() + 60000);
+        // Expiration time: 120 seconds from now
+        const expiresAt = new Date(Date.now() + LOCK_TTL_MS);
 
         // Check if an active lock exists
         const existingLock = await lockSchema.findOne({ documentId, collectionName });
@@ -58,12 +60,16 @@ Route.route("/acquire").post(cors(corsOptionsDelegate), async (req, res) => {
     }
 });
 
-// Heartbeat to extend a lock
+// Heartbeat to extend a lock (auto-reacquires if TTL expired and no one else holds it)
 Route.route("/heartbeat").post(cors(corsOptionsDelegate), async (req, res) => {
     const { documentId, collectionName, lockedBy } = req.body;
 
+    if (!documentId || !collectionName || !lockedBy) {
+        return res.status(400).json({ error: "Missing required fields" });
+    }
+
     try {
-        const expiresAt = new Date(Date.now() + 60000);
+        const expiresAt = new Date(Date.now() + LOCK_TTL_MS);
         
         // Find the exact lock
         let lock = await lockSchema.findOneAndUpdate(
@@ -90,7 +96,18 @@ Route.route("/heartbeat").post(cors(corsOptionsDelegate), async (req, res) => {
                 }
                 return res.status(409).json({ error: `Lock lost. Document is now being edited by ${existingLock.lockedBy}.` });
             } else {
-                return res.status(404).json({ error: "Lock expired or not found." });
+                // No one else holds the lock (e.g., TTL expired during brief lag/sleep) — silently re-acquire
+                try {
+                    const reacquired = await lockSchema.create({ documentId, collectionName, lockedBy, expiresAt });
+                    return res.status(200).json({ msg: "Lock re-acquired on heartbeat", lock: reacquired });
+                } catch (createErr) {
+                    if (createErr.code === 11000) {
+                        const holder = await lockSchema.findOne({ documentId, collectionName });
+                        const holderName = holder?.lockedBy || 'another user';
+                        return res.status(409).json({ error: `This document is currently being edited by ${holderName}.` });
+                    }
+                    throw createErr;
+                }
             }
         }
 
@@ -114,8 +131,16 @@ Route.route("/release").post(cors(corsOptionsDelegate), async (req, res) => {
             await lockSchema.deleteMany({ documentId, collectionName });
             return res.status(200).json({ msg: "Lock force released" });
         }
-        const owner = (req.user && req.user.employeeName) || lockedBy;
-        await lockSchema.deleteMany({ documentId, collectionName, lockedBy: owner });
+        const authUser = req.user && req.user.employeeName ? String(req.user.employeeName).trim() : '';
+        if (authUser) {
+            const escaped = authUser.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const ownerFilter = lockedBy && (lockedBy === authUser || lockedBy.startsWith(`${authUser} (`))
+                ? { lockedBy }
+                : { lockedBy: { $regex: new RegExp(`^${escaped}( \\([^)]+\\))?$`) } };
+            await lockSchema.deleteMany({ documentId, collectionName, ...ownerFilter });
+        } else if (lockedBy) {
+            await lockSchema.deleteMany({ documentId, collectionName, lockedBy });
+        }
         res.status(200).json({ msg: "Lock released" });
     } catch (err) {
         res.status(500).json({ error: err.message });

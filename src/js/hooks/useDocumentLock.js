@@ -36,10 +36,31 @@ export const useDocumentLock = (documentId, collectionName) => {
                     lockedBy
                 });
             } catch (error) {
-                if (error.response && (error.response.status === 409 || error.response.status === 404)) {
+                if (error.response && error.response.status === 409) {
                     clearInterval(lockTimeouts[documentId]);
+                    delete lockTimeouts[documentId];
                     setIsLocked(true);
+                    setLockError(error.response?.data?.error || 'This document is currently being edited by another user.');
+                } else if (error.response && error.response.status === 404) {
+                    // Lock TTL expired on server while no one else holds it — silently re-acquire instead of locking out the editor
+                    try {
+                        await axios.post(`${ENDPOINT_URL.replace('/endpoint', '')}/api/locks/acquire`, {
+                            documentId,
+                            collectionName,
+                            lockedBy
+                        });
+                        setIsLocked(false);
+                        setLockError(null);
+                    } catch (reacquireErr) {
+                        if (reacquireErr.response && reacquireErr.response.status === 409) {
+                            clearInterval(lockTimeouts[documentId]);
+                            delete lockTimeouts[documentId];
+                            setIsLocked(true);
+                            setLockError(reacquireErr.response?.data?.error || 'This document is currently being edited by another user.');
+                        }
+                    }
                 }
+                // Transient network errors (!error.response) are ignored so heartbeat retries on next tick
             }
         }, 30000); // 30 seconds
     }, [documentId, collectionName, lockedBy]);
@@ -117,5 +138,11 @@ export const useDocumentLock = (documentId, collectionName) => {
         }
     };
 
-    return { isLocked, lockError, lockConfig, lockedBy, forceRelease, isCEO };
+    useEffect(() => {
+        if (isLocked && typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved'));
+        }
+    }, [isLocked]);
+
+    return { isLocked, lockError, lockConfig, lockedBy, forceRelease, retryLock: acquireLock, isCEO };
 };

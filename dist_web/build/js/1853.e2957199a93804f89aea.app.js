@@ -6192,14 +6192,14 @@ function SupplierForm2(_ref3) {
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(86701);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(71510);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(37402);
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 ;
 
 
@@ -6207,13 +6207,62 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
-// In-memory module cache to avoid redundant network requests across table rows
+// In-memory module cache + in-flight deduplication + bounded concurrency queue
+// Prevents ERR_INSUFFICIENT_RESOURCES when many rows render simultaneously.
 var itemImageCache = new Map();
-var ItemThumbnail = _ref => {
-  var itemId = _ref.itemId,
-    initialData = _ref.initialData,
-    initialType = _ref.initialType;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+var inFlightRequests = new Map();
+var MAX_CONCURRENT_FETCHES = 6;
+var activeFetches = 0;
+var fetchQueue = [];
+function runNextInQueue() {
+  while (activeFetches < MAX_CONCURRENT_FETCHES && fetchQueue.length > 0) {
+    var task = fetchQueue.shift();
+    activeFetches++;
+    task().finally(() => {
+      activeFetches--;
+      runNextInQueue();
+    });
+  }
+}
+function fetchItemThumbnailDeduplicated(itemId) {
+  var key = String(itemId);
+  if (itemImageCache.has(key)) {
+    return Promise.resolve(itemImageCache.get(key));
+  }
+  if (inFlightRequests.has(key)) {
+    return inFlightRequests.get(key);
+  }
+  var promise = new Promise(resolve => {
+    fetchQueue.push(/*#__PURE__*/_asyncToGenerator(function* () {
+      try {
+        var _res$data;
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_4__/* .ENDPOINT_URL */ .m, "/get-item/").concat(itemId));
+        var item = (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data;
+        var url = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(item === null || item === void 0 ? void 0 : item.data, item === null || item === void 0 ? void 0 : item.contentType);
+        itemImageCache.set(key, url);
+        resolve(url);
+      } catch (err) {
+        itemImageCache.set(key, null);
+        resolve(null);
+      } finally {
+        inFlightRequests.delete(key);
+      }
+    }));
+    runNextInQueue();
+  });
+  inFlightRequests.set(key, promise);
+  return promise;
+}
+var ItemThumbnail = _ref2 => {
+  var itemId = _ref2.itemId,
+    initialData = _ref2.initialData,
+    initialType = _ref2.initialType;
+  var containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => typeof IntersectionObserver === 'undefined'),
+    _useState2 = _slicedToArray(_useState, 2),
+    isVisible = _useState2[0],
+    setIsVisible = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var initialUrl = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(initialData, initialType);
       if (initialUrl) {
         if (itemId) itemImageCache.set(String(itemId), initialUrl);
@@ -6224,53 +6273,60 @@ var ItemThumbnail = _ref => {
       }
       return null;
     }),
-    _useState2 = _slicedToArray(_useState, 2),
-    src = _useState2[0],
-    setSrc = _useState2[1];
+    _useState4 = _slicedToArray(_useState3, 2),
+    src = _useState4[0],
+    setSrc = _useState4[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (isVisible) return undefined;
+    var node = containerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return undefined;
+    }
+    var observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        setIsVisible(true);
+        observer.disconnect();
+      }
+    }, {
+      rootMargin: '150px'
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVisible]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var isMounted = true;
     var initialUrl = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(initialData, initialType);
     if (initialUrl) {
       if (itemId) itemImageCache.set(String(itemId), initialUrl);
       setSrc(initialUrl);
-      return;
+      return undefined;
     }
-    if (!itemId || itemId === "undefined" || itemId === "null") {
+    if (!itemId || itemId === 'undefined' || itemId === 'null') {
       setSrc(null);
-      return;
+      return undefined;
     }
     var key = String(itemId);
     if (itemImageCache.has(key)) {
       setSrc(itemImageCache.get(key));
-      return;
+      return undefined;
     }
-    var fetchImage = /*#__PURE__*/function () {
-      var _ref2 = _asyncToGenerator(function* () {
-        try {
-          var _res$data;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_4__/* .ENDPOINT_URL */ .m, "/get-item/").concat(itemId));
-          if (!isMounted) return;
-          var item = (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data;
-          var url = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(item === null || item === void 0 ? void 0 : item.data, item === null || item === void 0 ? void 0 : item.contentType);
-          itemImageCache.set(key, url);
-          setSrc(url);
-        } catch (err) {
-          if (isMounted) {
-            itemImageCache.set(key, null);
-            setSrc(null);
-          }
-        }
-      });
-      return function fetchImage() {
-        return _ref2.apply(this, arguments);
-      };
-    }();
-    fetchImage();
+    if (!isVisible) return undefined;
+    fetchItemThumbnailDeduplicated(itemId).then(url => {
+      if (isMounted) {
+        setSrc(url);
+      }
+    });
     return () => {
       isMounted = false;
     };
-  }, [itemId, initialData, initialType]);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+  }, [itemId, initialData, initialType, isVisible]);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    ref: containerRef,
+    style: {
+      display: 'inline-flex'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
     variant: "rounded",
     src: src || undefined,
     imgProps: {
@@ -6287,7 +6343,7 @@ var ItemThumbnail = _ref => {
       fontSize: 40,
       color: '#999'
     }
-  }));
+  })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemThumbnail);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [

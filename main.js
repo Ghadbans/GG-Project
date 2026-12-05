@@ -142,6 +142,23 @@ function setupWebContentsSpellcheck(targetWin) {
   });
 }
 
+function attachSafeUnloadHandler(targetWin) {
+  if (!targetWin || targetWin.isDestroyed()) return;
+  targetWin.webContents.on('will-prevent-unload', (event) => {
+    const choice = dialog.showMessageBoxSync(targetWin, {
+      type: 'question',
+      buttons: ['Leave & Close', 'Stay'],
+      title: 'Unsaved Changes',
+      message: 'You have unsaved changes on this page. Are you sure you want to close?',
+      defaultId: 0,
+      cancelId: 1
+    });
+    if (choice === 0) {
+      event.preventDefault();
+    }
+  });
+}
+
 function createWindow() {
   win = new BrowserWindow({
     webPreferences: {
@@ -156,6 +173,7 @@ function createWindow() {
   })
   win.maximize();
   setupWebContentsSpellcheck(win);
+  attachSafeUnloadHandler(win);
   win.webContents.on('did-finish-load', () => {
     if (win && !win.isDestroyed()) {
       win.webContents.focus();
@@ -248,6 +266,7 @@ function createNewWindow() {
   })
   newWin.maximize();
   setupWebContentsSpellcheck(newWin);
+  attachSafeUnloadHandler(newWin);
   newWin.webContents.on('did-finish-load', () => {
     if (newWin && !newWin.isDestroyed()) {
       newWin.webContents.focus();

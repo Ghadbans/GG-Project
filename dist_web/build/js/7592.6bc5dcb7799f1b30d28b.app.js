@@ -1,9 +1,9 @@
-"use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2992,8520],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2153,7592,8520],{
 
 /***/ 42961
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -24,6 +24,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -43,6 +44,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 33541
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -59,9 +61,30 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 72297
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"
+}), 'Edit'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 40250
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -81,6 +104,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 29719
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -100,6 +124,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 87393
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -232,6 +257,7 @@ const CardMedia = /*#__PURE__*/react.forwardRef(function CardMedia(inProps, ref)
 /***/ 69279
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -839,6 +865,7 @@ const Pagination = /*#__PURE__*/react.forwardRef(function Pagination(inProps, re
 /***/ 53215
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -1129,6 +1156,7 @@ const Radio = /*#__PURE__*/react.forwardRef(function Radio(inProps, ref) {
 /***/ 29428
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -1353,6 +1381,7 @@ const RadioGroup = /*#__PURE__*/react.forwardRef(function RadioGroup(props, ref)
 /***/ 14054
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -1372,6 +1401,7 @@ if (false) // removed by dead control flow
 /***/ 17330
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99571);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(37402);
@@ -2055,9 +2085,2366 @@ var CustomerFormView2 = _ref3 => {
 
 /***/ },
 
+/***/ 37592
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  "default": () => (/* binding */ EstimateView_EstimateConvertToMaintenance)
+});
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash1.js
+var SidebarDash1 = __webpack_require__(49377);
+// EXTERNAL MODULE: ./src/js/AdminView1/view.css
+var view = __webpack_require__(68525);
+// EXTERNAL MODULE: ./src/js/AdminView1/PageView/Chartview.css
+var Chartview = __webpack_require__(55746);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Search.js
+var Search = __webpack_require__(64745);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Delete.js
+var Delete = __webpack_require__(67034);
+// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
+var styled = __webpack_require__(11848);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
+var Grid = __webpack_require__(8239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
+var Paper = __webpack_require__(60538);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Autocomplete/Autocomplete.js + 1 modules
+var Autocomplete = __webpack_require__(86531);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
+var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
+var FormControl = __webpack_require__(50779);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
+var InputLabel = __webpack_require__(29571);
+// EXTERNAL MODULE: ./node_modules/@mui/material/OutlinedInput/OutlinedInput.js + 1 modules
+var OutlinedInput = __webpack_require__(8641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
+var InputAdornment = __webpack_require__(25239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
+var Select = __webpack_require__(2071);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
+var Modal = __webpack_require__(35406);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Backdrop/Backdrop.js + 1 modules
+var Backdrop = __webpack_require__(47419);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Drawer/Drawer.js + 1 modules
+var Drawer = __webpack_require__(88248);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Card/Card.js + 1 modules
+var Card = __webpack_require__(14977);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CardMedia/CardMedia.js + 1 modules
+var CardMedia = __webpack_require__(87393);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CardContent/CardContent.js + 1 modules
+var CardContent = __webpack_require__(37636);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Pagination/Pagination.js + 6 modules
+var Pagination = __webpack_require__(69279);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
+var Tooltip = __webpack_require__(56655);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/tooltipClasses.js
+var tooltipClasses = __webpack_require__(58331);
+// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
+var AppBar = __webpack_require__(89828);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
+var Toolbar = __webpack_require__(8532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CssBaseline/CssBaseline.js
+var CssBaseline = __webpack_require__(14519);
+// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
+var List = __webpack_require__(49799);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Container/Container.js + 1 modules
+var Container = __webpack_require__(97834);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Menu.js
+var Menu = __webpack_require__(62274);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
+var ChevronLeft = __webpack_require__(8451);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Add.js
+var Add = __webpack_require__(99682);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/DragIndicatorRounded.js
+var DragIndicatorRounded = __webpack_require__(33541);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/RemoveCircleOutline.js
+var RemoveCircleOutline = __webpack_require__(29719);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Edit.js
+var Edit = __webpack_require__(72297);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Refresh.js
+var Refresh = __webpack_require__(40250);
+// EXTERNAL MODULE: ./node_modules/uuid/dist/esm-browser/v4.js + 3 modules
+var v4 = __webpack_require__(33829);
+;// ./src/js/uuidWrapper.js
+
+var uuidWrapper_v4 = () => {
+  var branch = localStorage.getItem('selectedBranch') || 'HQ';
+  return "".concat(branch, "_").concat((0,v4/* default */.A)());
+};
+var uuidv4 = (/* unused pure expression or super */ null && (uuidWrapper_v4));
+// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
+var dist = __webpack_require__(47767);
+// EXTERNAL MODULE: ./node_modules/react-router-dom/dist/index.js
+var react_router_dom_dist = __webpack_require__(84976);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/internals/demo/DemoContainer.js
+var DemoContainer = __webpack_require__(61087);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/LocalizationProvider/LocalizationProvider.js
+var LocalizationProvider = __webpack_require__(75737);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/AdapterDayjs/AdapterDayjs.js
+var AdapterDayjs = __webpack_require__(601);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/DatePicker/DatePicker.js + 61 modules
+var DatePicker = __webpack_require__(48484);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowBack.js
+var ArrowBack = __webpack_require__(92659);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CheckCircle.js
+var CheckCircle = __webpack_require__(20889);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Cancel.js
+var Cancel = __webpack_require__(82299);
+// EXTERNAL MODULE: ./src/js/component/Loader.js + 1 modules
+var Loader = __webpack_require__(65821);
+// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
+var es = __webpack_require__(13561);
+// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
+var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
+var NetworkLogoutIcon = __webpack_require__(40301);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
+// EXTERNAL MODULE: ./src/js/AdminView1/PageView/CustomerVIew/CustomerFormView2.js
+var CustomerFormView2 = __webpack_require__(17330);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
+var Close = __webpack_require__(39781);
+// EXTERNAL MODULE: ./src/js/AdminView1/PageView/ItemView/ItemFormView2.js
+var ItemFormView2 = __webpack_require__(88520);
+// EXTERNAL MODULE: ./src/js/AdminView1/PageView/ItemView/ItemUpdateView2.js
+var ItemUpdateView2 = __webpack_require__(32153);
+// EXTERNAL MODULE: ./node_modules/number-to-words/numberToWords.min.js
+var numberToWords_min = __webpack_require__(15381);
+// EXTERNAL MODULE: ./node_modules/react-beautiful-dnd/dist/react-beautiful-dnd.esm.js + 25 modules
+var react_beautiful_dnd_esm = __webpack_require__(16069);
+// EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
+var MessageAdminView = __webpack_require__(83818);
+// EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
+var NotificationVIewInfo = __webpack_require__(95236);
+// EXTERNAL MODULE: ./src/js/component/ItemThumbnail.js
+var ItemThumbnail = __webpack_require__(87793);
+;// ./src/js/AdminView1/PageView/EstimateView/EstimateConvertToMaintenance.js
+var _excluded = ["className"],
+  _excluded2 = ["className"],
+  _excluded3 = ["className"],
+  _excluded4 = ["children"],
+  _excluded5 = ["children"];
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var LightTooltip = (0,styled/* default */.Ay)(_ref => {
+  var className = _ref.className,
+    props = _objectWithoutProperties(_ref, _excluded);
+  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref2 => {
+  var theme = _ref2.theme;
+  return {
+    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+      backgroundColor: theme.palette.common.white,
+      color: 'rgba(0, 0, 0, 0.87)',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var BlackTooltip = (0,styled/* default */.Ay)(_ref3 => {
+  var className = _ref3.className,
+    props = _objectWithoutProperties(_ref3, _excluded2);
+  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref4 => {
+  var theme = _ref4.theme;
+  return {
+    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+      backgroundColor: 'black',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var ViewTooltip = (0,styled/* default */.Ay)(_ref5 => {
+  var className = _ref5.className,
+    props = _objectWithoutProperties(_ref5, _excluded3);
+  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref6 => {
+  var theme = _ref6.theme;
+  return {
+    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+      backgroundColor: '#202a5a',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  pt: 2,
+  px: 4,
+  pb: 3
+};
+var style2 = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 800,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  pt: 2,
+  px: 4,
+  pb: 3
+};
+var drawerWidth = 240;
+var EstimateConvertToMaintenance_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, {
+  shouldForwardProp: prop => prop !== 'open'
+})(_ref7 => {
+  var theme = _ref7.theme,
+    open = _ref7.open;
+  return _objectSpread({
+    zIndex: theme.zIndex.drawer + 1,
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.leavingScreen
+    })
+  }, open && {
+    marginLeft: drawerWidth,
+    width: "calc(100% - ".concat(drawerWidth, "px)"),
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.enteringScreen
+    })
+  });
+});
+var EstimateConvertToMaintenance_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
+  shouldForwardProp: prop => prop !== 'open'
+})(_ref8 => {
+  var theme = _ref8.theme,
+    open = _ref8.open;
+  return {
+    '& .MuiDrawer-paper': _objectSpread({
+      position: 'relative',
+      whiteSpace: 'nowrap',
+      width: drawerWidth,
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.enteringScreen
+      }),
+      boxSizing: 'border-box'
+    }, !open && {
+      overflowX: 'hidden',
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.leavingScreen
+      }),
+      width: theme.spacing(7),
+      [theme.breakpoints.up('sm')]: {
+        width: theme.spacing(9)
+      }
+    })
+  };
+});
+function EstimateConvertToMaintenance() {
+  var _user$data3;
+  var _useParams = (0,dist/* useParams */.g)(),
+    id = _useParams.id;
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var dispatch = (0,es/* useDispatch */.wA)();
+  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  (0,react.useEffect)(() => {
+    var storesUserId = localStorage.getItem('user');
+    var fetchUser = /*#__PURE__*/function () {
+      var _ref9 = _asyncToGenerator(function* () {
+        if (storesUserId) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-employeeuser/").concat(storesUserId));
+            var Name = res.data.data.employeeName;
+            var Role = res.data.data.role;
+            dispatch((0,authSlice/* setUser */.gV)({
+              userName: Name,
+              role: Role
+            }));
+          } catch (error) {
+            console.error('Error fetching data:', error);
+          }
+        } else {
+          navigate('/');
+        }
+      });
+      return function fetchUser() {
+        return _ref9.apply(this, arguments);
+      };
+    }();
+    fetchUser();
+  }, [dispatch]);
+  var handleLogout = () => {
+    localStorage.removeItem('user');
+    dispatch((0,authSlice/* logOut */.je)());
+    navigate('/');
+  };
+  var _useState = (0,react.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    grantAccess = _useState2[0],
+    setGrantAccess = _useState2[1];
+  (0,react.useEffect)(() => {
+    var fetchGrant = /*#__PURE__*/function () {
+      var _ref0 = _asyncToGenerator(function* () {
+        try {
+          var _res$data;
+          var storesUserId = localStorage.getItem('user');
+          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
+          var userGrant = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data, _user$data2;
+            return row.userID === ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || storesUserId) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
+          });
+          if (userGrant) {
+            setGrantAccess(userGrant.modules || []);
+          }
+        } catch (error) {
+          console.error('Error fetching grant access:', error);
+        }
+      });
+      return function fetchGrant() {
+        return _ref0.apply(this, arguments);
+      };
+    }();
+    fetchGrant();
+  }, [user]);
+  var isOwner = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG';
+  var canCreateCustomer = isOwner || (grantAccess || []).some(row => row.moduleName === "Customer" && row.access.createM === true);
+  var canCreateItem = isOwner || (grantAccess || []).some(row => row.moduleName === "Item" && row.access.createM === true);
+  var apiUrl = "".concat(apiConfig/* ENDPOINT_URL */.m, "/create-maintenance");
+  var _useState3 = (0,react.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
+    _useState4 = _slicedToArray(_useState3, 2),
+    serviceDate = _useState4[0],
+    setServiceDate = _useState4[1];
+  var _useState5 = (0,react.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
+    _useState6 = _slicedToArray(_useState5, 2),
+    visitDate = _useState6[0],
+    setVisitDate = _useState6[1];
+  var _useState7 = (0,react.useState)(""),
+    _useState8 = _slicedToArray(_useState7, 2),
+    itemDescriptionInfo = _useState8[0],
+    setItemDescriptionInfo = _useState8[1];
+  var _useState9 = (0,react.useState)(""),
+    _useState0 = _slicedToArray(_useState9, 2),
+    brand = _useState0[0],
+    setBrand = _useState0[1];
+  var _useState1 = (0,react.useState)(""),
+    _useState10 = _slicedToArray(_useState1, 2),
+    model = _useState10[0],
+    setModel = _useState10[1];
+  var _useState11 = (0,react.useState)(""),
+    _useState12 = _slicedToArray(_useState11, 2),
+    warranty = _useState12[0],
+    setWarranty = _useState12[1];
+  var _useState13 = (0,react.useState)(""),
+    _useState14 = _slicedToArray(_useState13, 2),
+    action = _useState14[0],
+    setAction = _useState14[1];
+  var _useState15 = (0,react.useState)('Labor Fees'),
+    _useState16 = _slicedToArray(_useState15, 2),
+    adjustment = _useState16[0],
+    setAdjustment = _useState16[1];
+  var _useState17 = (0,react.useState)(0),
+    _useState18 = _slicedToArray(_useState17, 2),
+    adjustmentNumber = _useState18[0],
+    setAdjustmentNumber = _useState18[1];
+  var _useState19 = (0,react.useState)(0),
+    _useState20 = _slicedToArray(_useState19, 2),
+    laborQty = _useState20[0],
+    setLaborQty = _useState20[1];
+  var _useState21 = (0,react.useState)(0),
+    _useState22 = _slicedToArray(_useState21, 2),
+    laborDiscount = _useState22[0],
+    setLaborDiscount = _useState22[1];
+  var totalLaborFees = adjustmentNumber * laborQty;
+  var totalDiscount = isNaN(totalLaborFees * laborDiscount) ? 0 : parseFloat(totalLaborFees * laborDiscount);
+  var laborPercentage = totalDiscount / 100;
+  var totalLaborFeesGenerale = parseFloat(totalLaborFees) - parseFloat(laborPercentage);
+  var _useState23 = (0,react.useState)(""),
+    _useState24 = _slicedToArray(_useState23, 2),
+    defectDescription = _useState24[0],
+    setDefectDescription = _useState24[1];
+  var _useState25 = (0,react.useState)(""),
+    _useState26 = _slicedToArray(_useState25, 2),
+    actionTaken = _useState26[0],
+    setActionTaken = _useState26[1];
+  var _useState27 = (0,react.useState)(""),
+    _useState28 = _slicedToArray(_useState27, 2),
+    note = _useState28[0],
+    setNote = _useState28[1];
+  var _useState29 = (0,react.useState)(""),
+    _useState30 = _slicedToArray(_useState29, 2),
+    serialNo = _useState30[0],
+    setSerialNo = _useState30[1];
+  var _useState31 = (0,react.useState)([]),
+    _useState32 = _slicedToArray(_useState31, 2),
+    items = _useState32[0],
+    SetItems = _useState32[1];
+  var _useState33 = (0,react.useState)(0),
+    _useState34 = _slicedToArray(_useState33, 2),
+    subTotal = _useState34[0],
+    setSubTotal = _useState34[1];
+  var _useState35 = (0,react.useState)(0),
+    _useState36 = _slicedToArray(_useState35, 2),
+    totalInvoice = _useState36[0],
+    setTotalInvoice = _useState36[1];
+  var _useState37 = (0,react.useState)(0),
+    _useState38 = _slicedToArray(_useState37, 2),
+    serviceNumber = _useState38[0],
+    setServiceNumber = _useState38[1];
+  var _useState39 = (0,react.useState)([]),
+    _useState40 = _slicedToArray(_useState39, 2),
+    customer = _useState40[0],
+    setCustomer = _useState40[1];
+  var _useState41 = (0,react.useState)({}),
+    _useState42 = _slicedToArray(_useState41, 2),
+    customerName = _useState42[0],
+    setCustomerName = _useState42[1];
+  var _useState43 = (0,react.useState)(""),
+    _useState44 = _slicedToArray(_useState43, 2),
+    quotationNumber = _useState44[0],
+    setQuotationNumber = _useState44[1];
+  var _useState45 = (0,react.useState)([]),
+    _useState46 = _slicedToArray(_useState45, 2),
+    ItemInformation = _useState46[0],
+    setItemInformation = _useState46[1];
+  var _useState47 = (0,react.useState)(''),
+    _useState48 = _slicedToArray(_useState47, 2),
+    technicianAssign = _useState48[0],
+    setTechnicianAssign = _useState48[1];
+  var serviceName = "M-".concat(String(serviceNumber).padStart(6, '0'));
+  var _React$useState = react.useState(''),
+    _React$useState2 = _slicedToArray(_React$useState, 2),
+    inputValue = _React$useState2[0],
+    setInputValue = _React$useState2[1];
+
+  // Side Shop State
+  var _useState49 = (0,react.useState)(false),
+    _useState50 = _slicedToArray(_useState49, 2),
+    sideShopOpen = _useState50[0],
+    setSideShopOpen = _useState50[1];
+  var _useState51 = (0,react.useState)([]),
+    _useState52 = _slicedToArray(_useState51, 2),
+    shopItems = _useState52[0],
+    setShopItems = _useState52[1];
+  var _useState53 = (0,react.useState)(1),
+    _useState54 = _slicedToArray(_useState53, 2),
+    shopPage = _useState54[0],
+    setShopPage = _useState54[1];
+  var _useState55 = (0,react.useState)(''),
+    _useState56 = _slicedToArray(_useState55, 2),
+    shopSearch = _useState56[0],
+    setShopSearch = _useState56[1];
+  var _useState57 = (0,react.useState)(0),
+    _useState58 = _slicedToArray(_useState57, 2),
+    shopTotalPages = _useState58[0],
+    setShopTotalPages = _useState58[1];
+  var _useState59 = (0,react.useState)(false),
+    _useState60 = _slicedToArray(_useState59, 2),
+    shopLoading = _useState60[0],
+    setShopLoading = _useState60[1];
+  var _useState61 = (0,react.useState)(0),
+    _useState62 = _slicedToArray(_useState61, 2),
+    rate = _useState62[0],
+    setRate = _useState62[1];
+  (0,react.useEffect)(() => {
+    var fetchData = /*#__PURE__*/function () {
+      var _ref1 = _asyncToGenerator(function* () {
+        try {
+          var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-last-saved-maintenance")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/employee")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/item"))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 5),
+            resLast = _yield$Promise$all2[0],
+            resRate = _yield$Promise$all2[1],
+            resCustomer = _yield$Promise$all2[2],
+            resEmployee = _yield$Promise$all2[3],
+            resItem = _yield$Promise$all2[4];
+          if (resLast.data && resLast.data.serviceNumber) {
+            var _resLast$data;
+            setServiceNumber(parseInt(((_resLast$data = resLast.data) === null || _resLast$data === void 0 ? void 0 : _resLast$data.serviceNumber) || 0) + 1);
+          } else {
+            setServiceNumber(1);
+          }
+          if (resRate.data.data && resRate.data.data.length > 0) {
+            var _resRate$data;
+            setRate(((_resRate$data = resRate.data) === null || _resRate$data === void 0 || (_resRate$data = _resRate$data.data) === null || _resRate$data === void 0 || (_resRate$data = _resRate$data[0]) === null || _resRate$data === void 0 ? void 0 : _resRate$data.rate) || 1);
+          }
+          setCustomer((resCustomer.data.data || []).reverse());
+          setEmployee(resEmployee.data.data || []);
+          setItemInformation((resItem.data.data || []).reverse());
+        } catch (error) {
+          console.error('Error fetching initial data:', error);
+        }
+      });
+      return function fetchData() {
+        return _ref1.apply(this, arguments);
+      };
+    }();
+    fetchData();
+  }, []);
+  (0,react.useEffect)(() => {
+    var fetchEstimateData = /*#__PURE__*/function () {
+      var _ref10 = _asyncToGenerator(function* () {
+        if (id) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-estimation/").concat(id));
+            var estimate = res.data.data;
+            setCustomerName(estimate.customerName || {});
+            var eNum = estimate.estimateNumber;
+            if (eNum === undefined && estimate.estimateName) {
+              var match = String(estimate.estimateName).match(/\d+$/);
+              if (match) eNum = parseInt(match[0], 10);
+            }
+            setQuotationNumber(eNum || "");
+            setDefectDescription(estimate.quotationSubject || estimate.estimateSubject || estimate.quotationDefect || estimate.estimateDefect || "");
+            setNote(estimate.noteInfo || "");
+            SetItems(estimate.items || []);
+            setSubTotal(estimate.subTotal || 0);
+            setTechnicianAssign(estimate.technicianAssign || '');
+          } catch (error) {
+            console.error('Error fetching estimate:', error);
+          }
+        }
+      });
+      return function fetchEstimateData() {
+        return _ref10.apply(this, arguments);
+      };
+    }();
+    fetchEstimateData();
+  }, [id]);
+
+  // Fetch Shop Items & Rate
+  var fetchShop = /*#__PURE__*/function () {
+    var _ref11 = _asyncToGenerator(function* () {
+      setShopLoading(true);
+      try {
+        var resRate = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate"));
+        resRate.data.data.map(row => setRate(row.rate));
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/item-shop?page=").concat(shopPage, "&limit=20&search=").concat(encodeURIComponent(shopSearch), "&branchId=").concat(localStorage.getItem('selectedBranch') || 'HQ'));
+        setShopTotalPages(res.data.totalPages);
+        setShopItems(res.data.items.filter(row => row.typeItem === "Goods").reverse());
+        setShopLoading(false);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setShopLoading(false);
+      }
+    });
+    return function fetchShop() {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  (0,react.useEffect)(() => {
+    if (sideShopOpen) {
+      // Only fetch if side shop is open
+      fetchShop();
+    }
+  }, [shopPage, shopSearch, sideShopOpen]);
+  var handleRefreshShop = () => {
+    setShopSearch('');
+    setShopPage(1);
+    fetchShop();
+  };
+  var handleShopPageChange = (e, newPage) => {
+    setShopPage(newPage);
+  };
+  var handleShopSearchChange = e => {
+    setShopSearch(e.target.value);
+    setShopPage(1);
+  };
+  var toggleSideShop = () => {
+    setSideShopOpen(!sideShopOpen);
+  };
+  var handleAddToMaintenance = shopItem => {
+    // Check if item already exists
+    var existingItemIndex = items.findIndex(item => item.itemName._id === shopItem._id);
+    if (existingItemIndex !== -1) {
+      // Item exists, update quantity
+      var updatedItems = [...items];
+      var currentItem = updatedItems[existingItemIndex];
+      var newQty = parseInt(currentItem.itemQty) + 1;
+      updatedItems[existingItemIndex] = _objectSpread(_objectSpread({}, currentItem), {}, {
+        itemQty: newQty,
+        itemAmount: Math.round(newQty * currentItem.itemRate * 100) / 100,
+        totalAmount: Math.round(newQty * currentItem.itemRate * 100) / 100,
+        discount: Math.round(newQty * currentItem.itemRate * currentItem.itemDiscount * 100) / 100,
+        percentage: Math.round(newQty * currentItem.itemRate * currentItem.itemDiscount * 100) / 100 / 100,
+        totalCost: Math.round(newQty * currentItem.itemCost * 100) / 100,
+        totalGenerale: Math.round(currentItem.itemCost * currentItem.itemBuy * 100) / 100 // Assuming itemBuy isn't changing for now
+      });
+      SetItems(updatedItems);
+    } else {
+      // Item does not exist, add new
+      var newItem = {
+        idRow: uuidWrapper_v4(),
+        itemName: {
+          _id: shopItem._id,
+          itemName: shopItem.itemName
+        },
+        itemDescription: shopItem.itemDescription,
+        itemDiscount: 0,
+        itemQty: 1,
+        itemRate: shopItem.itemSellingPrice,
+        itemCost: shopItem.itemCostPrice,
+        itemAmount: Math.round(1 * shopItem.itemSellingPrice * 100) / 100,
+        totalAmount: Math.round(1 * shopItem.itemSellingPrice * 100) / 100,
+        discount: 0,
+        percentage: 0,
+        itemBuy: 1,
+        // Assuming 1 buy qty default
+        itemWeight: shopItem.weight,
+        totalGenerale: Math.round(shopItem.itemCostPrice * 1 * 100) / 100,
+        totalCost: Math.round(1 * shopItem.itemCostPrice * 100) / 100,
+        stock: shopItem.itemQuantity,
+        itemOut: 0,
+        newItemOut: 0
+      };
+      SetItems([...items, newItem]);
+    }
+  };
+  {/** Customer Info start */}
+  var handleChangeCustomer = newValue => {
+    var selectedOptions = customer.find(option => option === newValue);
+    setCustomerName({
+      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
+      customerName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.Customer,
+      address: (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.billingAddress) + ' ' + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.billingCity),
+      phone: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.customerCompanyPhone
+    });
+  };
+  var Create = "".concat(dayjs_min_default()(Date.now()).format('DD/MM/YYYY'), " ").concat(user.data.userName, " Created M-").concat(String(serviceNumber).padStart(6, '0'));
+
+  // Data already fetched in the combined useEffect above.
+  var _useState63 = (0,react.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    openAutocomplete1 = _useState64[0],
+    setOpenAutocomplete1 = _useState64[1];
+  var handleOpenOpenAutocomplete1 = e => {
+    e.stopPropagation();
+    setOpenAutocomplete1(true);
+  };
+  var handleCloseOpenAutocomplete1 = () => {
+    setOpenAutocomplete1(false);
+  };
+  var handleCreateCustomer = newCustomer => {
+    setCustomer([...customer, newCustomer]);
+  };
+  {/** Customer info end */}
+  var _useState65 = (0,react.useState)([]),
+    _useState66 = _slicedToArray(_useState65, 2),
+    employee = _useState66[0],
+    setEmployee = _useState66[1];
+  // Data already fetched in the combined useEffect above.
+
+  var isEmployedTechnician = row => {
+    if (!row) return false;
+    var status = (row.status || row.Status || '').trim().toLowerCase();
+    if (status !== 'employed' && status !== 'active') return false;
+    var dept = (row.department || '').trim().toUpperCase();
+    var role = (row.employeeRole || row.role || row.Grade || '').trim().toUpperCase();
+    return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
+  };
+  var filterEmployee = (employee || []).filter(isEmployedTechnician);
+  var handleChangeEmployee = newValue => {
+    var selectedOptions = employee.find(option => option === newValue);
+    setTechnicianAssign(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName);
+  };
+  {/** Item start */}
+  // Data already fetched in the combined useEffect above.
+  var handleChangeItem = (idRow, newValue) => {
+    var selectedOptions = newValue;
+    SetItems(items => items.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
+      itemName: {
+        _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
+        itemName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemName
+      },
+      data: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.data,
+      contentType: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.contentType,
+      itemCost: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemCostPrice,
+      itemDescription: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemDescription,
+      itemRate: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemSellingPrice,
+      stock: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemQuantity
+    }) : row));
+  };
+  var handleChange = (e, i) => {
+    var _e$target = e.target,
+      name = _e$target.name,
+      value = _e$target.value;
+    var list = [...items];
+    list[i][name] = value;
+    list[i]['totalAmount'] = Math.round(list[i]['itemQty'] * list[i]['itemRate'] * 100) / 100;
+    list[i]['totalCost'] = Math.round(list[i]['itemQty'] * list[i]['itemCost'] * 100) / 100;
+    list[i]['discount'] = list[i]['totalAmount'] * list[i]['itemDiscount'];
+    list[i]['percentage'] = list[i]['discount'] / 100;
+    list[i]['itemAmount'] = Math.round((list[i]['totalAmount'] - list[i]['percentage']) * 100) / 100;
+    list[i]['totalGenerale'] = Math.round(list[i]['itemCost'] * list[i]['itemBuy'] * 100) / 100;
+    SetItems(list);
+  };
+  //addItem
+  var addItem = () => {
+    var newItem = {
+      idRow: uuidWrapper_v4(),
+      itemName: {
+        _id: "",
+        itemName: ""
+      },
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemAmount: 0,
+      itemCost: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    };
+    SetItems([...items, newItem]);
+  };
+  var addItemWhite = () => {
+    SetItems([...items, {
+      newDescription: "",
+      idRow: uuidWrapper_v4(),
+      itemName: {
+        _id: "",
+        itemName: ""
+      },
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemAmount: 0,
+      itemCost: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    }]);
+  };
+  var addItemRow = i => {
+    var newItem = {
+      idRow: uuidWrapper_v4(),
+      itemName: {
+        _id: "",
+        itemName: ""
+      },
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemCost: 0,
+      itemAmount: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    };
+    var update = [...items];
+    update.splice(i + 1, 0, newItem);
+    SetItems(update);
+  };
+  var addItemWhiteRow = i => {
+    var newItem = {
+      newDescription: "",
+      idRow: uuidWrapper_v4(),
+      itemName: {
+        _id: "",
+        itemName: ""
+      },
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemAmount: 0,
+      itemCost: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    };
+    var update = [...items];
+    update.splice(i + 1, 0, newItem);
+    SetItems(update);
+  };
+  var handleDragEnd = result => {
+    if (!result.destination) {
+      return;
+    }
+    var newItems = [...items];
+    var _newItems$splice = newItems.splice(result.source.index, 1),
+      _newItems$splice2 = _slicedToArray(_newItems$splice, 1),
+      removed = _newItems$splice2[0];
+    newItems.splice(result.destination.index, 0, removed);
+    SetItems(newItems);
+  };
+  var deleteItem = idRow => {
+    SetItems(items => items.filter(Item => Item.idRow !== idRow));
+  };
+  var filterItemInformation = ItemInformation.filter(option => !items.find(row => {
+    var _row$itemName;
+    return option._id === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id) && option.typeItem === "Goods";
+  }));
+  {/** Item InFO */}
+  var _useState67 = (0,react.useState)(false),
+    _useState68 = _slicedToArray(_useState67, 2),
+    openAutocomplete2 = _useState68[0],
+    setOpenAutocomplete2 = _useState68[1];
+  var handleOpenOpenAutocomplete2 = e => {
+    e.stopPropagation();
+    setOpenAutocomplete2(true);
+  };
+  var handleCloseOpenAutocomplete2 = () => {
+    setOpenAutocomplete2(false);
+  };
+  var handleCreateItem = newItem => {
+    setItemInformation([...ItemInformation, newItem]);
+  };
+  var handleShowAutocomplete = idRow => {
+    SetItems(items => items.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
+      itemName: {
+        _id: null,
+        itemName: null
+      },
+      data: null,
+      contentType: null,
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemAmount: 0,
+      itemCost: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    }) : row));
+  };
+  var handleShowAutocompleteDescription = idRow => {
+    SetItems(items => items.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
+      itemName: {
+        _id: null,
+        itemName: 'empty'
+      },
+      data: null,
+      contentType: null,
+      itemDescription: "",
+      itemDiscount: 0,
+      itemQty: 0,
+      itemRate: 0,
+      itemAmount: 0,
+      itemCost: 0,
+      totalAmount: 0,
+      discount: 0,
+      percentage: 0,
+      itemBuy: 0,
+      itemWeight: "",
+      totalGenerale: 0,
+      totalCost: 0,
+      stock: 0,
+      itemOut: 0,
+      newItemOut: 0
+    }) : row));
+  };
+  (0,react.useEffect)(() => {
+    var result1 = (items || []).reduce((sum, row) => sum + parseFloat((row === null || row === void 0 ? void 0 : row.itemAmount) || 0), 0);
+    setSubTotal(result1.toFixed(2));
+    var newTotal = Number(result1) + Number(totalLaborFeesGenerale || 0);
+    setTotalInvoice(newTotal);
+  }, [items, totalLaborFeesGenerale]);
+  var _useState69 = (0,react.useState)(false),
+    _useState70 = _slicedToArray(_useState69, 2),
+    openItemUpdate = _useState70[0],
+    setOpenItemUpdate = _useState70[1];
+  var _useState71 = (0,react.useState)(null),
+    _useState72 = _slicedToArray(_useState71, 2),
+    idItem = _useState72[0],
+    setIdItem = _useState72[1];
+  var handleOpenItemUpdate = /*#__PURE__*/function () {
+    var _ref12 = _asyncToGenerator(function* (id) {
+      setOpenItemUpdate(true);
+      setIdItem(id);
+    });
+    return function handleOpenItemUpdate(_x) {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  var handleCloseUpdateItem1 = () => {
+    setOpenItemUpdate(false);
+  };
+  var handleCloseItemUpdate = /*#__PURE__*/function () {
+    var _ref13 = _asyncToGenerator(function* () {
+      setOpenItemUpdate(false);
+      if (idItem) {
+        try {
+          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-item/").concat(idItem));
+          SetItems(items => items.map(row => {
+            var _row$itemName2;
+            return ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id) === res.data.data._id ? _objectSpread(_objectSpread({}, row), {}, {
+              itemName: {
+                _id: res.data.data._id,
+                itemName: res.data.data.itemName
+              },
+              itemDescription: res.data.data.itemDescription,
+              itemCost: res.data.data.itemCostPrice,
+              itemRate: res.data.data.itemSellingPrice,
+              stock: res.data.data.itemQuantity,
+              totalAmount: row.itemQty * res.data.data.itemSellingPrice,
+              discount: row.itemQty * res.data.data.itemSellingPrice * row.itemDiscount,
+              percentage: row.itemQty * res.data.data.itemSellingPrice * row.itemDiscount / 100,
+              itemAmount: row.itemQty * res.data.data.itemSellingPrice - row.itemQty * res.data.data.itemSellingPrice * row.itemDiscount / 100,
+              totalCost: row.itemQty * res.data.data.itemCostPrice,
+              totalGenerale: res.data.data.itemCostPrice * row.itemBuy
+            }) : row;
+          }));
+        } catch (error) {}
+      }
+    });
+    return function handleCloseItemUpdate() {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  {/** Item InFO End */}
+  {/** Item end */}
+  var _useState73 = (0,react.useState)(false),
+    _useState74 = _slicedToArray(_useState73, 2),
+    openBack = _useState74[0],
+    setOpenBack = _useState74[1];
+  var handleOpenBack = e => {
+    e.preventDefault();
+    setOpenBack(true);
+  };
+  var handleCloseBack = () => {
+    setOpenBack(false);
+  };
+  var _useState75 = (0,react.useState)(false),
+    _useState76 = _slicedToArray(_useState75, 2),
+    loading = _useState76[0],
+    setLoading = _useState76[1];
+  var _useState77 = (0,react.useState)(false),
+    _useState78 = _slicedToArray(_useState77, 2),
+    loadingOpenModal = _useState78[0],
+    setLoadingOpenModal = _useState78[1];
+  var _useState79 = (0,react.useState)(false),
+    _useState80 = _slicedToArray(_useState79, 2),
+    loadingOpenNavigateConvertInvoice = _useState80[0],
+    setLoadingOpenNavigateConvertInvoice = _useState80[1];
+  var _useState81 = (0,react.useState)(false),
+    _useState82 = _slicedToArray(_useState81, 2),
+    ErrorOpenModal = _useState82[0],
+    setErrorOpenModal = _useState82[1];
+  var handleOpen = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+    if (adjustmentNumber > 0) {
+      setLoadingOpenNavigateConvertInvoice(true);
+    } else {
+      setLoadingOpenModal(true);
+    }
+  };
+  var handleError = () => {
+    setErrorOpenModal(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleClose = () => {
+    setLoadingOpenModal(false);
+    window.location.reload();
+  };
+  var handleCloseError = () => {
+    setErrorOpenModal(false);
+  };
+  var handleDecision = decision => {
+    //Navigate Based on th Decision
+    if (decision === 'previous') {
+      window.history.back();
+    } else if (decision === 'stay') {
+      handleClose();
+    }
+  };
+  var _useState83 = (0,react.useState)(''),
+    _useState84 = _slicedToArray(_useState83, 2),
+    idRes = _useState84[0],
+    setIdRes = _useState84[1];
+  var handleCreateNotification = /*#__PURE__*/function () {
+    var _ref14 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
+      var data = {
+        idInfo: ReferenceInfo,
+        person: user.data.userName + ' Created ',
+        reason: "".concat(quotationNumber ? "Q-".concat(String(quotationNumber).padStart(6, '0'), " to ") : '', "M-").concat(String(ReferenceInfoNumber).padStart(6, '0'), " For ").concat(customerName === null || customerName === void 0 ? void 0 : customerName.customerName),
+        dateNotification: new Date()
+      };
+      try {
+        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification"), _objectSpread(_objectSpread({}, data), {}, {
+          branchId: localStorage.getItem("selectedBranch") || "HQ"
+        }));
+      } catch (error) {
+        console.log(error);
+      }
+    });
+    return function handleCreateNotification(_x2, _x3) {
+      return _ref14.apply(this, arguments);
+    };
+  }();
+  var handleSubmitUpdateStatus = /*#__PURE__*/function () {
+    var _ref15 = _asyncToGenerator(function* (ReferenceInfo2) {
+      var updateData = {
+        status: 'Converted',
+        ReferenceName: ReferenceInfo2
+      };
+      try {
+        yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-estimation/").concat(id), _objectSpread(_objectSpread({}, updateData), {}, {
+          branchId: localStorage.getItem("selectedBranch") || "HQ"
+        }));
+      } catch (error) {
+        console.error('Error updating estimation status:', error);
+      }
+    });
+    return function handleSubmitUpdateStatus(_x4) {
+      return _ref15.apply(this, arguments);
+    };
+  }();
+  var _useState85 = (0,react.useState)(''),
+    _useState86 = _slicedToArray(_useState85, 2),
+    saving = _useState86[0],
+    setSaving = _useState86[1];
+  var handleSubmit = /*#__PURE__*/function () {
+    var _ref16 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      setSaving('true');
+      var status = '';
+      if (adjustmentNumber > 0) {
+        status = 'Close';
+      } else if (adjustmentNumber === 0) {
+        status = 'Open';
+      }
+      var data = {
+        _id: uuidWrapper_v4(),
+        customerName,
+        serviceNumber,
+        serviceDate,
+        actionTaken,
+        visitDate,
+        itemDescriptionInfo,
+        warranty,
+        defectDescription,
+        technicianAssign,
+        brand,
+        model,
+        serviceName,
+        action,
+        serialNo,
+        status,
+        items,
+        adjustmentNumber,
+        adjustment,
+        totalInvoice,
+        subTotal,
+        note,
+        totalLaborFees,
+        laborPercentage,
+        totalDiscount,
+        laborDiscount,
+        laborQty,
+        totalLaborFeesGenerale,
+        synced: false,
+        ReferenceName: id
+      };
+      try {
+        var res = yield axios/* default */.A.post(apiUrl, data);
+        if (res) {
+          // Open Loading View
+          var ReferenceInfo = res.data.data._id;
+          var ReferenceInfoNumber = res.data.data.serviceNumber;
+          handleCreateNotification(ReferenceInfo, ReferenceInfoNumber);
+          yield handleSubmitUpdateStatus(ReferenceInfo);
+          //await db.maintenanceSchema.add({...res.data.data,_id:res.data.data._id, synced: true })
+          handleOpen();
+          setIdRes(res.data.data._id);
+        }
+      } catch (error) {
+        if (error) {
+          setSaving('');
+          handleError();
+        }
+      }
+    });
+    return function handleSubmit(_x5) {
+      return _ref16.apply(this, arguments);
+    };
+  }();
+  var _React$useState3 = react.useState(true),
+    _React$useState4 = _slicedToArray(_React$useState3, 2),
+    sideBar = _React$useState4[0],
+    setSideBar = _React$useState4[1];
+  var toggleDrawer = () => {
+    setSideBar(!sideBar);
+  };
+  return /*#__PURE__*/react.createElement("div", {
+    className: "Homeemployee"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex'
+    }
+  }, /*#__PURE__*/react.createElement(CssBaseline/* default */.Ay, null), /*#__PURE__*/react.createElement(EstimateConvertToMaintenance_AppBar, {
+    position: "absolute",
+    open: sideBar,
+    sx: {
+      backgroundColor: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+    sx: {
+      pr: '24px' // keep right padding when drawer closed
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    edge: "start",
+    color: "inherit",
+    "aria-label": "open drawer",
+    onClick: toggleDrawer,
+    sx: _objectSpread({
+      marginRight: '36px'
+    }, sideBar && {
+      display: 'none'
+    })
+  }, /*#__PURE__*/react.createElement(Menu/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    component: "h1",
+    variant: "h6",
+    color: "inherit",
+    noWrap: true,
+    sx: {
+      flexGrow: 1
+    }
+  }, "Add new Maintenance"), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleOpenBack
+  }, /*#__PURE__*/react.createElement(ArrowBack/* default */.A, {
+    style: {
+      color: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+    name: user.data.userName,
+    role: user.data.role
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      marginLeft: '10px',
+      marginRight: '10px'
+    }
+  }, user.data.userName), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    color: "inherit",
+    onClick: handleLogout
+  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+    style: {
+      color: 'white'
+    }
+  })))), /*#__PURE__*/react.createElement(EstimateConvertToMaintenance_Drawer, {
+    variant: "permanent",
+    open: sideBar,
+    onMouseEnter: () => setSideBar(true),
+    onMouseLeave: () => setSideBar(false)
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      px: [1]
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: toggleDrawer
+  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, null))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(List/* default */.A, {
+    sx: {
+      height: '700px'
+    }
+  }, /*#__PURE__*/react.createElement(SidebarDash1/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "main",
+    sx: {
+      backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
+      flexGrow: 1,
+      width: '100%',
+      height: '100vh',
+      overflow: 'auto'
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, null), /*#__PURE__*/react.createElement(Container/* default */.A, {
+    maxWidth: "none",
+    sx: {
+      mt: 4
+    }
+  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmit
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'block',
+      position: 'fixed',
+      zIndex: 1,
+      float: 'right',
+      right: '-5px',
+      top: '400px'
+    }
+  }, /*#__PURE__*/react.createElement("section", null, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Add",
+    placement: "top"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: addItem
+  }, /*#__PURE__*/react.createElement(Add/* default */.A, {
+    className: "btn1",
+    style: {
+      fontSize: '40px'
+    }
+  })))), /*#__PURE__*/react.createElement("section", null, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Add",
+    placement: "bottom"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: addItemWhite
+  }, /*#__PURE__*/react.createElement(Add/* default */.A, {
+    className: "btn1",
+    style: {
+      backgroundColor: 'gray',
+      fontSize: '40px'
+    }
+  })))), /*#__PURE__*/react.createElement("section", null, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "ITEM LIST",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: toggleSideShop
+  }, /*#__PURE__*/react.createElement(Search/* default */.A, {
+    className: "btn1",
+    style: {
+      backgroundColor: '#202a5a',
+      fontSize: '40px'
+    }
+  }))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 1,
+    component: Paper/* default */.A
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Job Card Info")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 9
+  }, /*#__PURE__*/react.createElement(Autocomplete/* default */.A, {
+    disableClearable: true,
+    value: customer.length > 0 && customerName !== null && customerName !== void 0 && customerName._id ? customer.find(c => c._id === customerName._id) || null : null,
+    options: customer,
+    getOptionLabel: option => option.Customer || "",
+    onChange: (e, newValue) => {
+      handleChangeCustomer(newValue);
+    },
+    PaperComponent: _ref17 => {
+      var children = _ref17.children,
+        other = _objectWithoutProperties(_ref17, _excluded4);
+      return /*#__PURE__*/react.createElement(Box/* default */.A, _extends({}, other, {
+        sx: {
+          backgroundColor: 'white',
+          left: '0',
+          marginTop: '10px'
+        }
+      }), children, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("button", {
+        onClick: e => handleOpenOpenAutocomplete1(e),
+        disabled: !canCreateCustomer,
+        onMouseDown: e => e.preventDefault(),
+        className: "btnCustomer7",
+        style: {
+          width: '100%'
+        }
+      }, "ADD NEW CUSTOMER")));
+    },
+    renderInput: params => /*#__PURE__*/react.createElement(TextField/* default */.A, _extends({}, params, {
+      label: "Customer Name",
+      required: true
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 3
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, {
+    htmlFor: "serviceNumber"
+  }, "Service Order Number"), /*#__PURE__*/react.createElement(OutlinedInput/* default */.A, {
+    type: "number",
+    id: "serviceNumber",
+    name: "serviceNumber",
+    label: "Service Order Number",
+    value: serviceNumber,
+    onChange: e => setServiceNumber(e.target.value),
+    startAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+      position: "start"
+    }, "M-")
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
+    dateAdapter: AdapterDayjs/* AdapterDayjs */.R
+  }, /*#__PURE__*/react.createElement(DemoContainer/* DemoContainer */.j, {
+    components: ['DatePicker']
+  }, /*#__PURE__*/react.createElement(DatePicker/* DatePicker */.l, {
+    required: true,
+    name: "serviceDate",
+    label: "Service Date",
+    value: dayjs_min_default()(serviceDate),
+    onChange: date => setServiceDate(date),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    },
+    format: "DD/MM/YYYY"
+  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
+    dateAdapter: AdapterDayjs/* AdapterDayjs */.R
+  }, /*#__PURE__*/react.createElement(DemoContainer/* DemoContainer */.j, {
+    components: ['DatePicker']
+  }, /*#__PURE__*/react.createElement(DatePicker/* DatePicker */.l, {
+    required: true,
+    name: "visitDate",
+    label: "Visit Date",
+    value: dayjs_min_default()(visitDate),
+    onChange: date => setVisitDate(date),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    },
+    format: "DD/MM/YYYY"
+  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Appliance Info")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "itemDescription",
+    name: "itemDescription",
+    label: "Item Description",
+    value: itemDescriptionInfo,
+    onChange: e => setItemDescriptionInfo(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "brand",
+    name: "brand",
+    label: "Brand",
+    value: brand,
+    onChange: e => setBrand(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "model",
+    name: "model",
+    label: "Model",
+    value: model,
+    onChange: e => setModel(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "serialNo",
+    name: "serialNo",
+    label: "Serial No",
+    value: serialNo,
+    onChange: e => setSerialNo(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "defectDescription",
+    name: "defectDescription",
+    label: "Defect Description",
+    value: defectDescription,
+    onChange: e => setDefectDescription(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "warranty",
+    name: "warranty",
+    label: "Warranty Status",
+    value: warranty,
+    onChange: e => setWarranty(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Technician Assign")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Autocomplete/* default */.A, {
+    disableClearable: true,
+    options: filterEmployee,
+    getOptionLabel: option => option.employeeName,
+    renderOption: (props, option) => /*#__PURE__*/react.createElement(Box/* default */.A, props, option.employeeName),
+    renderInput: params => /*#__PURE__*/react.createElement(TextField/* default */.A, _extends({}, params, {
+      label: "Technician",
+      required: true
+    })),
+    onChange: (e, newValue) => handleChangeEmployee(newValue ? newValue : ''),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Action Taken"), /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    sx: {
+      width: '100%'
+    }
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, {
+    id: "action"
+  }, "Action"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    required: true,
+    id: "action",
+    value: action,
+    onChange: e => setAction(e.target.value),
+    name: "action",
+    label: "action",
+    defaultValue: "Carry-In"
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "Carry-In"
+  }, "Carry-In"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "In-Home"
+  }, "In-Home")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "actionTaken",
+    name: "actionTaken",
+    label: "Action Taken",
+    multiline: true,
+    rows: 5,
+    value: actionTaken,
+    onChange: e => setActionTaken(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "note",
+    name: "note",
+    label: "Note",
+    multiline: true,
+    rows: 5,
+    value: note,
+    onChange: e => setNote(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("p", {
+    style: {
+      textAlign: 'center'
+    }
+  }, "Finance")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(react_beautiful_dnd_esm/* DragDropContext */.JY, {
+    onDragEnd: handleDragEnd
+  }, /*#__PURE__*/react.createElement("table", {
+    className: "tableInfo10",
+    style: {
+      marginLeft: '-20px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", null, "#"), /*#__PURE__*/react.createElement("th", null, "Item"), /*#__PURE__*/react.createElement("th", null, "Stock-A"), /*#__PURE__*/react.createElement("th", null, "Quantity"), /*#__PURE__*/react.createElement("th", null, "Rate"), /*#__PURE__*/react.createElement("th", null, "Discount"), /*#__PURE__*/react.createElement("th", null, "Amount"), /*#__PURE__*/react.createElement("th", null, "Action"))), /*#__PURE__*/react.createElement(react_beautiful_dnd_esm/* Droppable */.gL, {
+    droppableId: "droppable"
+  }, (provided, snapshot) => /*#__PURE__*/react.createElement("tbody", _extends({
+    id: "droppable"
+  }, provided.droppableProps, {
+    ref: provided.innerRef
+  }), items.map((Item, i) => /*#__PURE__*/react.createElement(react_beautiful_dnd_esm/* Draggable */.sx, {
+    key: Item.idRow,
+    draggableId: "droppable".concat(Item.idRow),
+    index: i
+  }, (provided, snapshot) => {
+    var _Item$itemName, _Item$itemName2, _Item$itemName3, _Item$itemName4, _Item$itemName5, _Item$itemName6, _Item$itemName7;
+    return /*#__PURE__*/react.createElement("tr", _extends({
+      ref: provided.innerRef
+    }, provided.draggableProps), Item.newDescription !== undefined && (!((_Item$itemName = Item.itemName) !== null && _Item$itemName !== void 0 && _Item$itemName._id) || ((_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2.itemName) === 'empty' || !Item.itemName) ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("td", provided.dragHandleProps, /*#__PURE__*/react.createElement(DragIndicatorRounded/* default */.A, null)), /*#__PURE__*/react.createElement("td", {
+      colSpan: 5
+    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      required: true,
+      name: "newDescription",
+      id: "newDescription",
+      value: Item.newDescription,
+      onChange: e => handleChange(e, i),
+      size: "small",
+      sx: {
+        width: '100%',
+        backgroundColor: 'white',
+        fontSize: 12
+      }
+    })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(LightTooltip, {
+      title: "Delete",
+      sx: {}
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => deleteItem(Item.idRow)
+    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      style: {
+        cursor: 'pointer',
+        color: 'red'
+      }
+    })))), /*#__PURE__*/react.createElement("td", null)) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("td", provided.dragHandleProps, /*#__PURE__*/react.createElement(DragIndicatorRounded/* default */.A, null)), /*#__PURE__*/react.createElement("td", {
+      style: {
+        height: '100px'
+      }
+    }, Boolean(((_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3._id) || typeof Item.itemName === 'string' && Item.itemName.trim() !== '' || ((_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.itemName) && String(Item.itemName.itemName).trim() !== '' || Item.itemDescription && String(Item.itemDescription).trim() !== '') ? /*#__PURE__*/react.createElement("div", {
+      style: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '15px'
+      }
+    }, /*#__PURE__*/react.createElement(ItemThumbnail/* default */.A, {
+      itemId: (_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5._id,
+      initialData: Item.data,
+      initialType: Item.contentType
+    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '5px'
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName).trim().toLowerCase() === 'empty' : '',
+      sx: {
+        fontSize: '23px'
+      }
+    }, (_Item$itemName7 = Item.itemName) !== null && _Item$itemName7 !== void 0 && _Item$itemName7.itemName && String(Item.itemName.itemName).trim().toLowerCase() !== 'empty' ? Item.itemName.itemName : typeof Item.itemName === 'string' && Item.itemName.trim().toLowerCase() !== 'empty' ? Item.itemName : ''), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      name: "itemDescription",
+      id: "itemDescription",
+      value: Item.itemDescription,
+      multiline: true,
+      rows: 3,
+      onChange: e => handleChange(e, i),
+      size: "small",
+      sx: {
+        width: '350px',
+        backgroundColor: 'white',
+        fontSize: 12
+      }
+    }))), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(BlackTooltip, {
+      title: "Clear",
+      placement: "top"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => handleShowAutocomplete(Item.idRow),
+      style: {
+        position: 'relative',
+        float: 'right'
+      }
+    }, /*#__PURE__*/react.createElement(RemoveCircleOutline/* default */.A, {
+      style: {
+        color: '#202a5a'
+      }
+    }))), Item.itemName._id && /*#__PURE__*/react.createElement(BlackTooltip, {
+      title: "Edit",
+      placement: "bottom"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => handleOpenItemUpdate(Item.itemName._id),
+      style: {
+        position: 'relative',
+        float: 'right'
+      }
+    }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+      style: {
+        color: '#202a5a'
+      }
+    }))))) : /*#__PURE__*/react.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Autocomplete/* default */.A, {
+      disableClearable: true,
+      options: filterItemInformation,
+      getOptionLabel: option => option.itemName + '/' + option.itemBrand,
+      renderOption: (props, option) => /*#__PURE__*/react.createElement(Box/* default */.A, _extends({}, props, {
+        sx: {
+          backgroundColor: '#f2f2f2'
+        }
+      }), option.itemName + '/' + option.itemBrand),
+      renderInput: params => /*#__PURE__*/react.createElement(TextField/* default */.A, _extends({
+        multiline: true,
+        rows: 4
+      }, params, {
+        required: true
+      })),
+      inputValue: inputValue,
+      onInputChange: (event, newInputValue) => {
+        setInputValue(newInputValue);
+      },
+      filterOptions: (options, _ref18) => {
+        var inputValue = _ref18.inputValue;
+        return options.filter(option => option.itemName.toLowerCase().includes(inputValue.toLowerCase()) || option.itemBrand.toLowerCase().includes(inputValue.toLowerCase()) || option.itemDescription.toLowerCase().includes(inputValue.toLowerCase()));
+      },
+      onChange: (e, newValue) => handleChangeItem(Item.idRow, newValue),
+      size: "small",
+      PaperComponent: _ref19 => {
+        var children = _ref19.children,
+          other = _objectWithoutProperties(_ref19, _excluded5);
+        return /*#__PURE__*/react.createElement(Box/* default */.A, _extends({}, other, {
+          sx: {
+            backgroundColor: 'white',
+            left: '0',
+            marginTop: '10px'
+          }
+        }), children, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("button", {
+          onClick: e => handleOpenOpenAutocomplete2(e),
+          disabled: !canCreateItem,
+          onMouseDown: e => e.preventDefault(),
+          className: "btnCustomer7",
+          style: {
+            width: '100%'
+          }
+        }, "ADD NEW Item")));
+      },
+      sx: {
+        width: '470px',
+        backgroundColor: 'white'
+      }
+    }), /*#__PURE__*/react.createElement(BlackTooltip, {
+      title: "Clear",
+      placement: "top"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => handleShowAutocompleteDescription(Item.idRow),
+      style: {
+        position: 'relative',
+        float: 'right'
+      }
+    }, /*#__PURE__*/react.createElement(RemoveCircleOutline/* default */.A, {
+      style: {
+        color: '#202a5a'
+      }
+    }))))), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      disabled: true,
+      name: "stock",
+      id: "stock",
+      value: Item.stock,
+      onChange: e => handleChange(e, i),
+      size: "small",
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      name: "itemQty",
+      id: "itemQty",
+      onChange: e => handleChange(e, i),
+      size: "small",
+      value: Item.itemQty,
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      name: "itemRate",
+      id: "itemRate",
+      value: Item.itemRate,
+      disabled: !isOwner,
+      onChange: e => handleChange(e, i),
+      size: "small",
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      name: "itemDiscount",
+      id: "itemDiscount",
+      value: Item.itemDiscount,
+      onChange: e => handleChange(e, i),
+      size: "small",
+      type: "number",
+      placeholder: "1 to 5 %",
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react.createElement("td", {
+      id: "amountTotalInvoice"
+    }, Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(LightTooltip, {
+      title: "Delete",
+      sx: {}
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => deleteItem(Item.idRow)
+    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      style: {
+        cursor: 'pointer',
+        color: 'red'
+      }
+    }))), /*#__PURE__*/react.createElement("span", {
+      style: {
+        display: 'flex'
+      }
+    }, /*#__PURE__*/react.createElement(BlackTooltip, {
+      title: "New-Row",
+      placement: "bottom"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => addItemRow(i)
+    }, /*#__PURE__*/react.createElement(Add/* default */.A, {
+      style: {
+        color: '#202a5a'
+      }
+    }))), /*#__PURE__*/react.createElement(BlackTooltip, {
+      title: "Blank-Row",
+      placement: "bottom"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      onClick: () => addItemWhiteRow(i)
+    }, /*#__PURE__*/react.createElement(Add/* default */.A, {
+      style: {
+        color: 'gray'
+      }
+    })))))));
+  })), provided.placeholder)), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", {
+    colSpan: 2
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    name: "adjustment",
+    id: "adjustment",
+    size: "small",
+    value: adjustment,
+    onChange: e => setAdjustment(e.target.value),
+    sx: {
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "laborQty",
+    type: "number",
+    size: "small",
+    placeholder: "labor QTY",
+    name: "laborQty",
+    value: laborQty !== undefined ? laborQty : 0,
+    onChange: e => setLaborQty(e.target.value),
+    sx: {
+      width: '150px',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    id: "adjustmentNumber",
+    size: "small",
+    placeholder: "labor fees",
+    name: "adjustmentNumber",
+    onChange: e => setAdjustmentNumber(e.target.value),
+    sx: {
+      width: '150px',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    name: "laborDiscount",
+    id: "laborDiscount",
+    size: "small",
+    onChange: e => setLaborDiscount(e.target.value),
+    placeholder: "Discount",
+    sx: {
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), /*#__PURE__*/react.createElement("span", null, Number(totalLaborFeesGenerale || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", {
+    colSpan: 3
+  }, "Total Generale"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), /*#__PURE__*/react.createElement("span", null, Number(totalInvoice || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))))))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, saving !== 'true' ? /*#__PURE__*/react.createElement("button", {
+    type: "submit",
+    className: "btnCustomer6",
+    style: {
+      width: '100%'
+    }
+  }, "Save") : /*#__PURE__*/react.createElement("p", {
+    className: "btnCustomer6",
+    style: {
+      width: '100%',
+      textAlign: 'center'
+    }
+  }, "Saving...")))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: openBack,
+    onClose: handleCloseBack,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseBack,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    sx: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Do you want to stop creating service ? "), /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note :"), " ", /*#__PURE__*/react.createElement("span", {
+    className: "txt2"
+  }, " If you stop creating without saving, all your changes will be lost"))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement("button", {
+    type: "submit",
+    onClick: () => navigate('/MaintenanceViewAdmin'),
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Yes")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement("button", {
+    type: "submit",
+    onClick: handleCloseBack,
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "No"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: loadingOpenModal,
+    onClose: handleClose,
+    closeAfterTransition: true,
+    BackdropComponent: Backdrop/* default */.A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("button", {
+    onClick: () => handleDecision('stay'),
+    className: "btnCustomer"
+  }, "Add New"), /*#__PURE__*/react.createElement("button", {
+    onClick: () => handleDecision('previous'),
+    className: "btnCustomer"
+  }, "Go Back"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: loadingOpenNavigateConvertInvoice,
+    closeAfterTransition: true,
+    BackdropComponent: Backdrop/* default */.A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    sx: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Data Saved successfully,Do you want to convert to an invoice ? "), /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note :"), " ", /*#__PURE__*/react.createElement("span", {
+    className: "txt2"
+  }, " You should convert the service order to invoice when it closed"))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement("button", {
+    onClick: () => handleDecision('previous'),
+    className: "btnCustomer"
+  }, "Later")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(react_router_dom_dist/* NavLink */.k2, {
+    to: "/MaintenanceConvertToInvoice/".concat(idRes),
+    className: "LinkName"
+  }, /*#__PURE__*/react.createElement("button", {
+    className: "btnCustomer"
+  }, "Convert To Invoice"))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: ErrorOpenModal,
+    onClose: handleCloseError,
+    closeAfterTransition: true,
+    BackdropComponent: Backdrop/* default */.A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(Cancel/* default */.A, {
+    style: {
+      color: 'red',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react.createElement("h2", {
+    style: {
+      color: 'red'
+    }
+  }, "Saving Failed"), /*#__PURE__*/react.createElement("button", {
+    className: "btnCustomer",
+    onClick: handleCloseError
+  }, "Try Again")))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: openAutocomplete1,
+    onClose: handleCloseOpenAutocomplete1,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style2), {}, {
+      width: 800
+    })
+  }, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseOpenAutocomplete1,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("div", {
+    style: {
+      height: '600px',
+      padding: '20px',
+      overflow: 'hidden',
+      overflowY: 'scroll'
+    }
+  }, /*#__PURE__*/react.createElement(CustomerFormView2/* default */.A, {
+    onCreateOption: handleCreateCustomer,
+    onClose: handleCloseOpenAutocomplete1
+  })))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: openAutocomplete2,
+    onClose: handleCloseOpenAutocomplete2,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style2), {}, {
+      width: 800
+    })
+  }, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseOpenAutocomplete2,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("div", {
+    style: {
+      height: '600px',
+      padding: '20px',
+      overflow: 'hidden',
+      overflowY: 'scroll'
+    }
+  }, /*#__PURE__*/react.createElement(ItemFormView2["default"], {
+    onCreateOption: handleCreateItem,
+    onClose: handleCloseOpenAutocomplete2
+  })))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: openItemUpdate,
+    onClose: handleCloseUpdateItem1,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: _objectSpread(_objectSpread({}, style2), {}, {
+      width: 800
+    })
+  }, /*#__PURE__*/react.createElement(BlackTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseUpdateItem1,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("div", {
+    style: {
+      height: '600px',
+      padding: '20px',
+      overflow: 'hidden',
+      overflowY: 'scroll'
+    }
+  }, /*#__PURE__*/react.createElement(ItemUpdateView2["default"], {
+    onClose: handleCloseItemUpdate,
+    id: idItem
+  })))), /*#__PURE__*/react.createElement(Drawer/* default */.Ay, {
+    anchor: "right",
+    open: sideShopOpen,
+    onClose: toggleSideShop,
+    PaperProps: {
+      sx: {
+        width: '500px',
+        backgroundColor: '#f5f5f5',
+        padding: '20px'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    mb: 2
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    component: "div"
+  }, "Select Item from Shop"), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: toggleSideShop
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    display: "flex",
+    alignItems: "center",
+    mb: 2
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    label: "Search Shop",
+    variant: "outlined",
+    value: shopSearch,
+    onChange: handleShopSearchChange,
+    size: "small"
+  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleRefreshShop,
+    color: "primary",
+    sx: {
+      ml: 1
+    }
+  }, /*#__PURE__*/react.createElement(Refresh/* default */.A, null))), shopLoading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      flexGrow: 1,
+      overflowY: 'auto',
+      maxHeight: 'calc(100vh - 180px)'
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2
+  }, shopItems.map(item => {
+    var _ref20, _item$itemSellingPric;
+    return /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+      item: true,
+      xs: 6,
+      key: item._id
+    }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+      sx: {
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column'
+      }
+    }, /*#__PURE__*/react.createElement(CardMedia/* default */.A, {
+      component: "img",
+      height: "120",
+      image: item.data ? "data:".concat(item.contentType, ";base64,").concat(item.data) : undefined,
+      alt: item.itemName,
+      sx: {
+        objectFit: 'contain',
+        padding: '5px'
+      }
+    }), /*#__PURE__*/react.createElement(CardContent/* default */.A, {
+      sx: {
+        flexGrow: 1,
+        padding: '10px'
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle2",
+      component: "div"
+    }, item.itemName), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "text.secondary"
+    }, "FC ", (_ref20 = item.itemSellingPrice * rate) === null || _ref20 === void 0 ? void 0 : _ref20.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "primary",
+      fontWeight: "bold"
+    }, "$ ", (_item$itemSellingPric = item.itemSellingPrice) === null || _item$itemSellingPric === void 0 ? void 0 : _item$itemSellingPric.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      display: "block",
+      gutterBottom: true
+    }, "Stock: ", item.itemQuantity), /*#__PURE__*/react.createElement(Button/* default */.A, {
+      variant: "contained",
+      size: "small",
+      fullWidth: true,
+      onClick: () => handleAddToMaintenance(item),
+      sx: {
+        marginTop: '5px'
+      }
+    }, "Add"))));
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    display: "flex",
+    justifyContent: "center",
+    mt: 2
+  }, /*#__PURE__*/react.createElement(Pagination/* default */.A, {
+    count: shopTotalPages,
+    page: shopPage,
+    onChange: handleShopPageChange,
+    size: "small",
+    color: "primary"
+  })))));
+}
+/* harmony default export */ const EstimateView_EstimateConvertToMaintenance = (EstimateConvertToMaintenance);
+
+/***/ },
+
 /***/ 88520
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SideMaintenance__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(69610);
@@ -2980,82 +5367,58 @@ var ItemFormView2 = _ref3 => {
 
 /***/ },
 
-/***/ 72992
+/***/ 32153
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _component_SideMaintenance2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(44954);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4640);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
-/* harmony import */ var _mui_icons_material_Search__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(64745);
-/* harmony import */ var _mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(67034);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(69067);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(11641);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(14073);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(71543);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(8239);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(50779);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(69307);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(29428);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(68864);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(53215);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(14073);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(844);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(50779);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(29571);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(2071);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(73896);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(86531);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(68864);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(27558);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(8641);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(25239);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(47419);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(14977);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(87393);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(37636);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(69279);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(35406);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(11848);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(58331);
-/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(89828);
-/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(8532);
-/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(14519);
-/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(88248);
-/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(49799);
-/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(97834);
-/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(62274);
-/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(8451);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(86701);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(99682);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(33541);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(40250);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(29719);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(71510);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(86990);
-/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(33829);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(47767);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(61087);
-/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(48484);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_52___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_52__);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(82299);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(65821);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(40301);
-/* harmony import */ var _CustomerVIew_CustomerFormView2__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(17330);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(39781);
-/* harmony import */ var _ItemView_ItemFormView2__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(88520);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(95236);
-/* harmony import */ var react_beautiful_dnd__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(16069);
-/* harmony import */ var _component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(87793);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(86531);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(29571);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(8641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(25239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(2071);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(73896);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(47419);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(35406);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(11848);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(71510);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(58331);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(47767);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(32005);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(82299);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(40301);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(17809);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(29719);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_37__);
 var _excluded = ["className"],
   _excluded2 = ["className"],
-  _excluded3 = ["className"],
-  _excluded4 = ["data", "contentType"];
+  _excluded3 = ["children"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -3064,11 +5427,6 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
@@ -3094,34 +5452,10 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-var LightTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .Ay)(_ref => {
+var BlackTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -3129,18 +5463,18 @@ var LightTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] 
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.tooltip)]: {
-      backgroundColor: 'red',
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.tooltip)]: {
+      backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
       fontSize: 11
     }
   };
 });
-var BlackTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .Ay)(_ref3 => {
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .Ay)(_ref3 => {
   var className = _ref3.className,
     props = _objectWithoutProperties(_ref3, _excluded2);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -3148,7 +5482,7 @@ var BlackTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] 
 })(_ref4 => {
   var theme = _ref4.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -3156,28 +5490,6 @@ var BlackTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] 
     }
   };
 });
-var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .Ay)(_ref5 => {
-  var className = _ref5.className,
-    props = _objectWithoutProperties(_ref5, _excluded3);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, _extends({}, props, {
-    classes: {
-      popper: className
-    }
-  }));
-})(_ref6 => {
-  var theme = _ref6.theme;
-  return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.tooltip)]: {
-      backgroundColor: '#202a5a',
-      color: 'white',
-      boxShadow: theme.shadows[1],
-      fontSize: 11
-    }
-  };
-});
-
-// ... existing styles ...
-
 var style = {
   position: 'absolute',
   top: '50%',
@@ -3190,722 +5502,292 @@ var style = {
   px: 4,
   pb: 3
 };
-var style2 = (/* unused pure expression or super */ null && ({
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  width: 800,
-  bgcolor: 'background.paper',
-  boxShadow: 24,
-  pt: 2,
-  px: 4,
-  pb: 3
-}));
-var drawerWidth = 240;
-var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, {
-  shouldForwardProp: prop => prop !== 'open'
-})(_ref7 => {
-  var theme = _ref7.theme,
-    open = _ref7.open;
-  return _objectSpread({
-    zIndex: theme.zIndex.drawer + 1,
-    transition: theme.transitions.create(['width', 'margin'], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.leavingScreen
-    })
-  }, open && {
-    marginLeft: drawerWidth,
-    width: "calc(100% - ".concat(drawerWidth, "px)"),
-    transition: theme.transitions.create(['width', 'margin'], {
-      easing: theme.transitions.easing.sharp,
-      duration: theme.transitions.duration.enteringScreen
-    })
-  });
-});
-var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .Ay, {
-  shouldForwardProp: prop => prop !== 'open'
-})(_ref8 => {
-  var theme = _ref8.theme,
-    open = _ref8.open;
-  return {
-    '& .MuiDrawer-paper': _objectSpread({
-      position: 'relative',
-      whiteSpace: 'nowrap',
-      width: drawerWidth,
-      transition: theme.transitions.create('width', {
-        easing: theme.transitions.easing.sharp,
-        duration: theme.transitions.duration.enteringScreen
-      }),
-      boxSizing: 'border-box'
-    }, !open && {
-      overflowX: 'hidden',
-      transition: theme.transitions.create('width', {
-        easing: theme.transitions.easing.sharp,
-        duration: theme.transitions.duration.leavingScreen
-      }),
-      width: theme.spacing(7),
-      [theme.breakpoints.up('sm')]: {
-        width: theme.spacing(9)
-      }
-    })
-  };
-});
-function PurchaseForm() {
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_47__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_57__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_57__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .selectCurrentUser */ .xu);
+function ItemUpdateView2(_ref5) {
+  var _user$data, _user$data2;
+  var id = _ref5.id,
+    onClose = _ref5.onClose;
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_29__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_29__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_30__/* .selectCurrentUser */ .xu);
+  var userRole = ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role) || '').trim().toUpperCase();
+  var isOwner = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG';
+  var isCEO = isOwner || userRole === 'CEO';
+  var isAdmin = userRole === 'ADMIN';
+  var canEditPrice = isOwner || isCEO || isAdmin;
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
-      var _ref9 = _asyncToGenerator(function* () {
+      var _ref6 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_30__/* .setUser */ .gV)({
               userName: Name,
               role: Role
             }));
           } catch (error) {
             console.error('Error fetching data:', error);
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .logOut */ .je)());
           }
         } else {
           navigate('/');
         }
       });
       return function fetchUser() {
-        return _ref9.apply(this, arguments);
+        return _ref6.apply(this, arguments);
       };
     }();
     fetchUser();
   }, [dispatch]);
-  var handleLogout = () => {
-    localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .logOut */ .je)());
-    navigate('/');
-  };
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-      var date = new Date();
-      return dayjs__WEBPACK_IMPORTED_MODULE_52___default()(date);
-    }),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
-    itemOutDate = _useState2[0],
-    setItemOutDate = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    unitInfo = _useState2[0],
+    setUnitInfo = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState4 = _slicedToArray(_useState3, 2),
-    reason = _useState4[0],
-    setReason = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    unit1 = _useState4[0],
+    setUnit1 = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState6 = _slicedToArray(_useState5, 2),
-    description = _useState6[0],
-    setDescription = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    itemUnit = _useState6[0],
+    setItemUnit = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState8 = _slicedToArray(_useState7, 2),
-    items = _useState8[0],
-    SetItems = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    typeItem = _useState8[0],
+    setTypeItem = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState0 = _slicedToArray(_useState9, 2),
-    itemsQtyArray = _useState0[0],
-    SetItemsQtyArray = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    itemName = _useState0[0],
+    setItemName = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState10 = _slicedToArray(_useState1, 2),
-    selectedItem = _useState10[0],
-    SetSelectedItem = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    itemStore = _useState10[0],
+    setItemStore = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState12 = _slicedToArray(_useState11, 2),
-    projects = _useState12[0],
-    setProject = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    unit = _useState12[0],
+    setUnit = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState14 = _slicedToArray(_useState13, 2),
-    maintenance = _useState14[0],
-    setMaintenance = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    unit2 = _useState14[0],
+    setUnit2 = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState16 = _slicedToArray(_useState15, 2),
-    invoice = _useState16[0],
-    setInvoice = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    itemDimension = _useState16[0],
+    setItemDimension = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState18 = _slicedToArray(_useState17, 2),
-    serviceNumber = _useState18[0],
-    setServiceNumber = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    itemWeight = _useState18[0],
+    setItemWeight = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState20 = _slicedToArray(_useState19, 2),
-    projectName = _useState20[0],
-    setProjectName = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    itemBox = _useState20[0],
+    setItemBox = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState22 = _slicedToArray(_useState21, 2),
-    invoiceName = _useState22[0],
-    setInvoiceName = _useState22[1];
-  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(''),
-    _React$useState2 = _slicedToArray(_React$useState, 2),
-    inputValue2 = _React$useState2[0],
-    setInputValue2 = _React$useState2[1];
-  var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_0__.useState(''),
-    _React$useState4 = _slicedToArray(_React$useState3, 2),
-    inputValueProject = _React$useState4[0],
-    setInputValueProject = _React$useState4[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    itemCategory = _useState22[0],
+    setItemCategory = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState24 = _slicedToArray(_useState23, 2),
-    outNumber = _useState24[0],
-    setOutNumber = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    itemCategory1 = _useState24[0],
+    setItemCategory1 = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState26 = _slicedToArray(_useState25, 2),
-    ItemInformation = _useState26[0],
-    setItemInformation = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    itemNumber = _useState26[0],
+    setItemNumber = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState28 = _slicedToArray(_useState27, 2),
-    reference = _useState28[0],
-    setReference = _useState28[1];
-  var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_0__.useState(''),
-    _React$useState6 = _slicedToArray(_React$useState5, 2),
-    inputValue = _React$useState6[0],
-    setInputValue = _React$useState6[1];
+    itemNumber1 = _useState28[0],
+    setItemNumber1 = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState30 = _slicedToArray(_useState29, 2),
-    manufacturer = _useState30[0],
-    setManufacturer = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    itemBrand = _useState30[0],
+    setItemBrand = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState32 = _slicedToArray(_useState31, 2),
-    rate = _useState32[0],
-    setRate = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    itemManufacturer = _useState32[0],
+    setItemManufacturer = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState34 = _slicedToArray(_useState33, 2),
-    CheckTvA = _useState34[0],
-    setCheckTvA = _useState34[1];
+    itemCostPrice = _useState34[0],
+    setItemCostPrice = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState36 = _slicedToArray(_useState35, 2),
-    tax = _useState36[0],
-    setTax = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    itemSellingPrice = _useState36[0],
+    setItemSellingPrice = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState38 = _slicedToArray(_useState37, 2),
-    manufacturerNumber = _useState38[0],
-    setManufacturerNumber = _useState38[1];
-  var Create = {
-    person: user.data.userName,
-    dateComment: dayjs__WEBPACK_IMPORTED_MODULE_52___default()(itemOutDate).format('DD/MM/YYYY')
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchNumber = /*#__PURE__*/function () {
-      var _ref0 = _asyncToGenerator(function* () {
-        try {
-          var _resItemOut$data, _resItemOut$data2;
-          var resItemOut = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/get-last-saved-purchaseOrder"));
-          setOutNumber(parseInt(((_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 || (_resItemOut$data = _resItemOut$data.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.outNumber) || ((_resItemOut$data2 = resItemOut.data) === null || _resItemOut$data2 === void 0 ? void 0 : _resItemOut$data2.outNumber) || 0) + 1);
-        } catch (error) {
-          setOutNumber(1);
-        }
-      });
-      return function fetchNumber() {
-        return _ref0.apply(this, arguments);
-      };
-    }();
-    fetchNumber();
-  }, []);
+    itemDescription = _useState38[0],
+    setItemDescription = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState40 = _slicedToArray(_useState39, 2),
+    qtyBuy = _useState40[0],
+    setQtyBuy = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState42 = _slicedToArray(_useState41, 2),
+    itemQuantity = _useState42[0],
+    setItemQuantity = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState44 = _slicedToArray(_useState43, 2),
+    stockOnHand = _useState44[0],
+    setStockOnHand = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState46 = _slicedToArray(_useState45, 2),
+    newCode = _useState46[0],
+    setNewCode = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState48 = _slicedToArray(_useState47, 2),
+    newCode1 = _useState48[0],
+    setNewCode1 = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState50 = _slicedToArray(_useState49, 2),
+    reason = _useState50[0],
+    setReason = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState52 = _slicedToArray(_useState51, 2),
+    itemCode = _useState52[0],
+    setItemCode = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState54 = _slicedToArray(_useState53, 2),
+    indexId = _useState54[0],
+    setIndexID = _useState54[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var handleFetch = /*#__PURE__*/function () {
-      var _ref1 = _asyncToGenerator(function* () {
+      var _ref7 = _asyncToGenerator(function* () {
         try {
-          var _resProject$data, _resMaintenance$data, _resInvoice$data;
-          var resItem = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/item"));
-          setItemInformation(resItem.data.data.reverse());
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/rate"));
-          res.data.data.map(row => setRate(row.rate));
-          var resPurchase = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/purchase?summary=true"));
-          var resProject = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/projects"));
-          setProject((_resProject$data = resProject.data) === null || _resProject$data === void 0 || (_resProject$data = _resProject$data.data) === null || _resProject$data === void 0 ? void 0 : _resProject$data.filter(row => {
-            var _resPurchase$data;
-            return (_resPurchase$data = resPurchase.data) === null || _resPurchase$data === void 0 || (_resPurchase$data = _resPurchase$data.data) === null || _resPurchase$data === void 0 ? void 0 : _resPurchase$data.find(Item => Item.projectName._id === row._id);
-          }).reverse());
-          var resMaintenance = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true"));
-          setMaintenance((_resMaintenance$data = resMaintenance.data) === null || _resMaintenance$data === void 0 || (_resMaintenance$data = _resMaintenance$data.data) === null || _resMaintenance$data === void 0 ? void 0 : _resMaintenance$data.filter(row => row.items.some(Item => Item.itemQty > Item.itemOut)));
-          var resInvoice = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/invoice?summary=true"));
-          var newData = (_resInvoice$data = resInvoice.data) === null || _resInvoice$data === void 0 || (_resInvoice$data = _resInvoice$data.data) === null || _resInvoice$data === void 0 ? void 0 : _resInvoice$data.filter(row => row.items.some(Item => Item.itemQty > Item.itemOut) && !resPurchase.data.data.some(Item => Item._id === row.ReferenceName2) && !resMaintenance.data.data.some(Item2 => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName));
-          setInvoice(newData);
+          var resItemUnit = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/itemUnit"));
+          setUnitInfo(resItemUnit.data.data);
+          var resCode = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/itemCode"));
+          setItemCode(resCode.data.data);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
       });
       return function handleFetch() {
-        return _ref1.apply(this, arguments);
+        return _ref7.apply(this, arguments);
       };
     }();
     handleFetch();
   }, []);
-
-  // Shop States
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState40 = _slicedToArray(_useState39, 2),
-    shopOpen = _useState40[0],
-    setShopOpen = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState42 = _slicedToArray(_useState41, 2),
-    shopItems = _useState42[0],
-    setShopItems = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState44 = _slicedToArray(_useState43, 2),
-    shopSearch = _useState44[0],
-    setShopSearch = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState46 = _slicedToArray(_useState45, 2),
-    shopPage = _useState46[0],
-    setShopPage = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState48 = _slicedToArray(_useState47, 2),
-    shopTotalPages = _useState48[0],
-    setShopTotalPages = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState50 = _slicedToArray(_useState49, 2),
-    shopLoading = _useState50[0],
-    setShopLoading = _useState50[1];
-
-  // Fetch Shop Items
-  var fetchShop = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* () {
-      setShopLoading(true);
-      try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/item-shop?page=").concat(shopPage, "&limit=20&search=").concat(encodeURIComponent(shopSearch)));
-        setShopTotalPages(res.data.totalPages);
-        setShopItems(res.data.items.filter(row => row.typeItem === "Goods").reverse());
-        setShopLoading(false);
-      } catch (error) {
-        console.error('Error fetching data:', error);
-        setShopLoading(false);
-      }
-    });
-    return function fetchShop() {
-      return _ref10.apply(this, arguments);
-    };
-  }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (shopOpen) {
-      fetchShop();
-    }
-  }, [shopPage, shopSearch, shopOpen]);
-  var handleRefreshShop = () => {
-    setShopSearch('');
-    setShopPage(1);
-    fetchShop();
-  };
-  var toggleShop = () => {
-    setShopOpen(!shopOpen);
-  };
-  var handleAddToPurchase = shopItem => {
-    // Check if item already exists in itemsQtyArray
-    var existingItemIndex = itemsQtyArray.findIndex(item => item.itemName._id === shopItem._id);
-    if (existingItemIndex !== -1) {
-      // Item exists, update quantity or just notify? In PO usually we add a new row or update. 
-      // Replicating Estimate logic: update quantity.
-      var updatedItems = [...itemsQtyArray];
-      var currentItem = updatedItems[existingItemIndex];
-      var newQtyBuy = parseInt(currentItem.qtyBuy) + 1;
-      updatedItems[existingItemIndex] = _objectSpread(_objectSpread({}, currentItem), {}, {
-        qtyBuy: newQtyBuy,
-        totalAmountUSD: Math.round(newQtyBuy * currentItem.itemRate * 100) / 100,
-        fcConvertToUsdTotal: Math.round((parseFloat(currentItem.totalAmountFC) / currentItem.Taux + newQtyBuy * currentItem.itemRate) * 100) / 100
+    var fetchAll = /*#__PURE__*/function () {
+      var _ref8 = _asyncToGenerator(function* () {
+        try {
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/get-item/").concat(id));
+          setTypeItem(res.data.data.typeItem);
+          setItemName(res.data.data.itemName);
+          setItemStore(res.data.data.itemStore);
+          setUnit(res.data.data.unit);
+          setUnit2(res.data.data.unit);
+          setItemDimension(res.data.data.itemDimension);
+          setItemWeight(res.data.data.itemWeight);
+          setItemBox(res.data.data.itemBox);
+          setItemCategory(res.data.data.itemCategory);
+          setItemCategory1(res.data.data.itemCategory);
+          setItemNumber(res.data.data.itemUpc.itemNumber);
+          setItemNumber1(res.data.data.itemUpc.itemNumber);
+          setNewCode(res.data.data.itemUpc.newCode);
+          setNewCode1(res.data.data.itemUpc.newCode);
+          setItemBrand(res.data.data.itemBrand);
+          setItemManufacturer(res.data.data.itemManufacturer);
+          setItemCostPrice(res.data.data.itemCostPrice);
+          setItemSellingPrice(res.data.data.itemSellingPrice);
+          setItemDescription(res.data.data.itemDescription);
+          setItemQuantity(res.data.data.itemQuantity);
+          setStockOnHand(res.data.data.stockOnHand);
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
       });
-      SetItemsQtyArray(updatedItems);
-    } else {
-      // Item does not exist, add new
-      var newItem = {
-        idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A)(),
-        itemName: {
-          _id: shopItem._id,
-          itemName: shopItem.itemName
-        },
-        itemDescription: shopItem.itemDescription,
-        itemQty: 0,
-        itemRate: shopItem.itemCostPrice,
-        Taux: rate,
-        qtyBuy: 1,
-        totalAmountUSD: shopItem.itemCostPrice,
-        fcConvertToUsd: 0,
-        fcConvertToUsdTotal: shopItem.itemCostPrice,
-        totalAmount: 0,
-        totalAmountFC: 0,
-        stock: shopItem.itemQuantity
+      return function fetchAll() {
+        return _ref8.apply(this, arguments);
       };
-      SetItemsQtyArray([...itemsQtyArray, newItem]);
-    }
+    }();
+    fetchAll();
+  }, [id]);
+  var CommentInfo = {
+    idInfo: id,
+    person: user.data.userName + ' Modified',
+    reason
   };
-  var handleShopPageChange = (e, newPage) => {
-    setShopPage(newPage);
+  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_37___default()(Date.now());
+  var total = Number(itemQuantity) + Number(qtyBuy);
+  var total1 = Number(stockOnHand) + Number(qtyBuy);
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState56 = _slicedToArray(_useState55, 2),
+    open1 = _useState56[0],
+    setOpen1 = _useState56[1];
+  var handleOpenUpdate = e => {
+    e.preventDefault();
+    setOpen1(true);
   };
-  var handleShopSearchChange = e => {
-    setShopSearch(e.target.value);
-    setShopPage(1);
+  var handleCloseUpdate = () => {
+    setOpen1(false);
   };
-  var handleChangeReason = e => {
-    setReason(e.target.value);
-    setInvoiceName(null);
-    setProjectName(null);
-    setServiceNumber(null);
-    setReference(null);
-    SetItemsQtyArray([]);
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    openAutocomplete2 = _useState58[0],
+    setOpenAutocomplete2 = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState60 = _slicedToArray(_useState59, 2),
+    modalOpenLoading = _useState60[0],
+    setModalOpenLoading = _useState60[1];
+  var handleOpenOpenAutocomplete2 = e => {
+    e.stopPropagation();
+    setOpenAutocomplete2(true);
   };
-  var handleChangeService = newValue => {
-    var _selectedOptions$cust;
-    var selectedOptions = maintenance.find(option => option === newValue);
-    var clientName = (selectedOptions === null || selectedOptions === void 0 || (_selectedOptions$cust = selectedOptions.customerName) === null || _selectedOptions$cust === void 0 ? void 0 : _selectedOptions$cust.customerName) || (typeof (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.customerName) === 'string' ? selectedOptions.customerName : '') || '';
-    var servName = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.serviceName) || ((selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.serviceNumber) !== undefined ? "M-".concat(String(selectedOptions.serviceNumber).padStart(6, '0')) : '');
-    setServiceNumber({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      serviceNumber: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.serviceNumber
-    });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: servName && clientName ? "".concat(servName, " / ").concat(clientName) : servName || clientName || ''
-    });
+  var handleCloseOpenAutocomplete2 = () => {
+    setOpenAutocomplete2(false);
+    setModalOpenLoading(false);
   };
-  var handleChangeProject = newValue => {
-    var selectedOptions = projects.find(option => option === newValue);
-    var pNum = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.projectNumber) !== undefined ? "P-".concat(String(selectedOptions.projectNumber).padStart(6, '0')) : '';
-    var pName = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.projectName) || '';
-    var formattedProj = pNum && pName ? "".concat(pNum, " / ").concat(pName) : pName || pNum || '';
-    setProjectName({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      projectName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.projectName
-    });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: formattedProj
-    });
-  };
-  var handleChangeInvoice = newValue => {
-    var _selectedOptions$cust2;
-    var selectedOptions = invoice.find(option => option === newValue);
-    var clientName = (selectedOptions === null || selectedOptions === void 0 || (_selectedOptions$cust2 = selectedOptions.customerName) === null || _selectedOptions$cust2 === void 0 ? void 0 : _selectedOptions$cust2.customerName) || (typeof (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.customerName) === 'string' ? selectedOptions.customerName : '') || '';
-    var invNum = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceNumber) !== undefined ? 'INV-' + String(selectedOptions.invoiceNumber).padStart(6, '0') : (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceName) || '';
-    var formattedName = invNum && clientName ? "".concat(invNum, " / ").concat(clientName) : invNum || clientName || '';
-    setInvoiceName({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      invoiceNumber: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceNumber
-    });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: formattedName
-    });
-  };
-  {/**Purchase Filter start */}
-  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchId = /*#__PURE__*/function () {
-      var _ref11 = _asyncToGenerator(function* () {
-        if (projectName !== null) {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    itemCode.filter(row => row.itemCategory === itemCategory).map(row => setNewCode(row.itemCode));
+  }, [itemCategory]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchNumber = /*#__PURE__*/function () {
+      var _ref9 = _asyncToGenerator(function* () {
+        if (newCode !== newCode1) {
           try {
-            var _res$data;
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/purchase?summary=true"));
-            (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => projectName ? row.projectName._id === projectName._id : '').map(row => SetItems(row.items.map(row1 => _objectSpread(_objectSpread({}, row1), {}, {
-              qtyNeed: row1.itemQty - row1.itemOut
-            }))));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/get-last-saved-item/").concat(newCode));
+            setItemNumber(res.data.itemUpc.itemNumber + 1);
           } catch (error) {
             console.error('Error fetching data:', error);
-          }
-        } else if (serviceNumber !== null) {
-          try {
-            var _res$data2;
-            var _res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true"));
-            (_res$data2 = _res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 || _res$data2.filter(row => serviceNumber ? row._id === serviceNumber._id : '').map(row => SetItems(row.items.map(row1 => _objectSpread(_objectSpread({}, row1), {}, {
-              qtyNeed: row1.itemQty - row1.itemOut
-            }))));
-          } catch (error) {}
-        } else if (invoiceName !== null) {
-          try {
-            var _res2$data;
-            var _res2 = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/invoice?summary=true"));
-            (_res2$data = _res2.data) === null || _res2$data === void 0 || (_res2$data = _res2$data.data) === null || _res2$data === void 0 || _res2$data.filter(row => invoiceName ? row._id === invoiceName._id : '').map(row => SetItems(row.items.map(row1 => _objectSpread(_objectSpread({}, row1), {}, {
-              qtyNeed: row1.itemQty - row1.itemOut
-            }))));
-          } catch (error) {
-            console.log(error);
+            setItemNumber(1);
           }
         }
       });
-      return function fetchId() {
-        return _ref11.apply(this, arguments);
+      return function fetchNumber() {
+        return _ref9.apply(this, arguments);
       };
     }();
-    fetchId();
-  }, [projectName, serviceNumber, invoiceName]);
-  {/**Maintenance Filter end */}
-  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var result = items.map(row => {
-      var relatedItem = ItemInformation.find(Item => {
-        var _row$itemName;
-        return Item._id === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id);
-      });
-      if (relatedItem) {
-        return {
-          idRow: row.idRow,
-          itemName: row.itemName,
-          itemDescription: row.itemDescription,
-          itemQty: row.qtyNeed,
-          newDescription: row.newDescription,
-          itemRate: relatedItem.itemCostPrice,
-          Taux: rate,
-          qtyBuy: 0,
-          totalAmountUSD: 0,
-          fcConvertToUsd: 0,
-          fcConvertToUsdTotal: 0,
-          totalAmount: 0,
-          totalAmountFC: 0,
-          stock: relatedItem.itemQuantity
-        };
-      }
-    });
-    SetItemsQtyArray(result.filter(row => row !== undefined));
-  }, [items, ItemInformation]);
-  var handleClear = () => {
-    setReference(null);
-    SetItemsQtyArray([]);
-  };
-  {/** Item Change Start */}
-  var handleChange = (e, i) => {
-    var _e$target = e.target,
-      name = _e$target.name,
-      value = _e$target.value;
-    var target = e.target;
-    var start = target && typeof target.selectionStart === 'number' ? target.selectionStart : null;
-    var end = target && typeof target.selectionEnd === 'number' ? target.selectionEnd : null;
-    if (start !== null && target && typeof target.setSelectionRange === 'function') {
-      if (typeof window !== 'undefined' && window.requestAnimationFrame) {
-        window.requestAnimationFrame(() => {
-          try {
-            target.setSelectionRange(start, end);
-          } catch (err) {}
-        });
-      }
-      setTimeout(() => {
-        try {
-          target.setSelectionRange(start, end);
-        } catch (err) {}
-      }, 0);
-    }
-    var list = [...itemsQtyArray];
-    list[i][name] = typeof value === 'string' && name !== 'password' && name !== 'email' ? value.toUpperCase() : value;
-    list[i]['totalAmountUSD'] = Math.round(list[i]['qtyBuy'] * list[i]['itemRate'] * 100) / 100;
-    list[i]['fcConvertToUsd'] = Math.round(list[i]['totalAmountFC'] / list[i]['Taux'] * 100) / 100;
-    list[i]['fcConvertToUsdTotal'] = Math.round((parseFloat(list[i]['fcConvertToUsd']) + parseFloat(list[i]['totalAmount'])) * 100) / 100;
-    SetItemsQtyArray(list);
-  };
-  var handleShowAutocomplete = idRow => {
-    SetItemsQtyArray(itemsQtyArray => itemsQtyArray.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
-      itemName: {
-        _id: null,
-        itemName: null
-      },
-      data: null,
-      contentType: null,
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    }) : row));
-  };
-  var handleShowAutocompleteDescription = idRow => {
-    SetItemsQtyArray(itemsQtyArray => itemsQtyArray.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
-      itemName: {
-        _id: null,
-        itemName: 'empty'
-      },
-      data: null,
-      contentType: null,
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    }) : row));
-  };
-  var addItem = () => {
-    SetItemsQtyArray([...itemsQtyArray, {
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A)(),
-      itemName: {
-        _id: "",
-        itemName: ""
-      },
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      Taux: rate,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    }]);
-  };
-  var addItemRow = i => {
-    var newItem = {
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A)(),
-      itemName: {
-        _id: "",
-        itemName: ""
-      },
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      Taux: rate,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    };
-    var update = [...itemsQtyArray];
-    update.splice(i + 1, 0, newItem);
-    SetItemsQtyArray(update);
-  };
-  var addItemWhiteRow = i => {
-    var newItem = {
-      newDescription: "",
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A)(),
-      itemName: {
-        _id: "",
-        itemName: ""
-      },
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      Taux: rate,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    };
-    var update = [...itemsQtyArray];
-    update.splice(i + 1, 0, newItem);
-    SetItemsQtyArray(update);
-  };
-  var addItemWhite = () => {
-    SetItemsQtyArray([...itemsQtyArray, {
-      newDescription: "",
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A)(),
-      itemName: {
-        _id: "",
-        itemName: ""
-      },
-      itemDescription: "",
-      itemQty: 0,
-      itemRate: 0,
-      Taux: rate,
-      qtyBuy: 0,
-      totalAmountUSD: 0,
-      fcConvertToUsd: 0,
-      fcConvertToUsdTotal: 0,
-      totalAmount: 0,
-      totalAmountFC: 0,
-      stock: 0
-    }]);
-  };
-  var handleChangeItem = (idRow, newValue) => {
-    var selectedOptions = newValue;
-    SetItemsQtyArray(itemsQtyArray => itemsQtyArray.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
-      itemName: {
-        _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-        itemName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemName
-      },
-      data: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.data,
-      contentType: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.contentType,
-      itemRate: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemCostPrice,
-      itemDescription: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemDescription,
-      stock: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemQuantity
-    }) : row));
-  };
-  var handleDragEnd = result => {
-    if (!result.destination) {
-      return;
-    }
-    var newItems = [...itemsQtyArray];
-    var _newItems$splice = newItems.splice(result.source.index, 1),
-      _newItems$splice2 = _slicedToArray(_newItems$splice, 1),
-      removed = _newItems$splice2[0];
-    newItems.splice(result.destination.index, 0, removed);
-    SetItemsQtyArray(newItems);
-  };
-  var handleCheckBox = ids => {
-    SetSelectedItem(prev => prev.includes(ids) ? prev.filter(idI => idI !== ids) : [...prev, ids]);
-  };
-  var handleCheckBoxAll = () => {
-    if (selectedItem.length === itemsQtyArray.length) {
-      SetSelectedItem([]);
-    } else {
-      SetSelectedItem(itemsQtyArray.map(ite => ite.idRow));
-    }
-  };
-  var deleteItem = idRow => {
-    SetItemsQtyArray(itemsQtyArray => itemsQtyArray.filter(Item => Item.idRow !== idRow));
-  };
-  var deleteMany = () => {
-    var updatedItem = itemsQtyArray.filter(ite => !selectedItem.includes(ite.idRow));
-    SetItemsQtyArray(updatedItem);
-    SetSelectedItem([]);
-  };
-  var filterItemInformation = ItemInformation.filter(option => !itemsQtyArray.find(row => {
-    var _row$itemName2;
-    return option._id === ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id) && option.typeItem === "Goods";
-  }));
-  var totalUSD = itemsQtyArray.length > 0 ? itemsQtyArray.reduce((sum, row) => sum + parseFloat(row.fcConvertToUsdTotal), 0) : 0;
-  var total = itemsQtyArray.length > 0 ? itemsQtyArray.reduce((sum, row) => sum + parseFloat(row.totalAmount), 0) : 0;
-  var totalFC = itemsQtyArray.length > 0 ? itemsQtyArray.reduce((sum, row) => sum + parseFloat(row.totalAmountFC), 0) : 0;
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    setTax(CheckTvA ? totalUSD * 0.16 : 0);
-  }, [totalUSD, CheckTvA]);
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState52 = _slicedToArray(_useState51, 2),
-    openBack = _useState52[0],
-    setOpenBack = _useState52[1];
-  var handleOpenBack = e => {
-    e.preventDefault();
-    setOpenBack(true);
-  };
-  var handleCloseBack = () => {
-    setOpenBack(false);
-  };
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState54 = _slicedToArray(_useState53, 2),
-    loading = _useState54[0],
-    setLoading = _useState54[1];
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState56 = _slicedToArray(_useState55, 2),
-    loadingOpenModal = _useState56[0],
-    setLoadingOpenModal = _useState56[1];
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState58 = _slicedToArray(_useState57, 2),
-    loadingOpenModalUpdate = _useState58[0],
-    setLoadingOpenModalUpdate = _useState58[1];
-  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState60 = _slicedToArray(_useState59, 2),
-    ErrorOpenModal = _useState60[0],
-    setErrorOpenModal = _useState60[1];
-  var handleOpen = () => {
-    setLoadingOpenModal(true);
+    fetchNumber();
+  }, [newCode]);
+  {/** Loading Start */}
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState62 = _slicedToArray(_useState61, 2),
+    loading = _useState62[0],
+    setLoading = _useState62[1];
+  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    loadingOpenModal = _useState64[0],
+    setLoadingOpenModal = _useState64[1];
+  var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState66 = _slicedToArray(_useState65, 2),
+    ErrorOpenModal = _useState66[0],
+    setErrorOpenModal = _useState66[1];
+  var handleOpenModal = () => {
+    setModalOpenLoading(true);
+    setOpenAutocomplete2(false);
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
     }, 500);
   };
-  var handleOpenUpdate = () => {
-    setLoadingOpenModalUpdate(true);
+  var handleOpen = () => {
+    setLoadingOpenModal(true);
     setLoading(true);
+    setOpen1(false);
     setTimeout(() => {
       setLoading(false);
     }, 500);
@@ -3913,1181 +5795,730 @@ function PurchaseForm() {
   var handleError = () => {
     setErrorOpenModal(true);
     setLoading(true);
+    setOpen1(false);
     setTimeout(() => {
       setLoading(false);
     }, 500);
   };
   var handleClose = () => {
     setLoadingOpenModal(false);
-    window.location.reload();
-    // Reset Form
-    setItemOutDate(dayjs__WEBPACK_IMPORTED_MODULE_52___default()(new Date()));
-    setReason("");
-    setDescription("");
-    SetItems([]);
-    SetItemsQtyArray([]);
-    SetSelectedItem([]);
-    setReference(null);
-    setOutNumber(prev => prev + 1);
-    setManufacturer("");
-    setManufacturerNumber(0);
-    setCheckTvA(false);
-    setTax(0);
-    setSaving('');
-  };
-  var handleCloseUpdate = () => {
-    setLoadingOpenModalUpdate(false);
+    navigate(-1);
   };
   var handleCloseError = () => {
     setErrorOpenModal(false);
+    setOpen1(false);
   };
-  var handleDecision = decision => {
-    //Navigate Based on th Decision
-    if (decision === 'previous') {
-      window.history.back();
-    } else if (decision === 'stay') {
-      handleClose();
-    }
-  };
-  var reasonInfo = reference !== null ? reference.referenceName : description;
-  var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
-      var data = {
-        idInfo: ReferenceInfo,
-        person: user.data.userName + ' Created ',
-        reason: "PO-".concat(String(ReferenceInfoNumber).padStart(6, '0'), " For ").concat(reasonInfo),
-        dateNotification: new Date()
-      };
-      try {
-        yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
-      } catch (error) {
-        console.log(error);
-      }
-    });
-    return function handleCreateNotification(_x, _x2) {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState62 = _slicedToArray(_useState61, 2),
-    saving = _useState62[0],
-    setSaving = _useState62[1];
-  var handleSubmit = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(function* (e) {
+  {/** Loading End */}
+  var handleSubmitCategory = /*#__PURE__*/function () {
+    var _ref0 = _asyncToGenerator(function* (e) {
       e.preventDefault();
-      setSaving('true');
-      var itemsWithoutData = itemsQtyArray.map(_ref14 => {
-        var data = _ref14.data,
-          contentType = _ref14.contentType,
-          rest = _objectWithoutProperties(_ref14, _excluded4);
-        return _objectSpread(_objectSpread({}, rest), {}, {
-          itemDescription: (rest.itemDescription || '').toUpperCase()
-        }, rest.newDescription && String(rest.newDescription).trim() !== '' ? {
-          newDescription: String(rest.newDescription).trim().toUpperCase()
-        } : {});
-      });
       var data = {
-        outNumber,
-        status: 'Open',
-        itemOutDate,
-        manufacturer,
-        manufacturerNumber,
-        Converted: false,
-        reason,
-        description,
-        itemsQtyArray: itemsWithoutData,
-        CheckTvA,
-        tax,
-        reference,
-        Create,
-        totalUSD,
-        total,
-        totalFC
+        itemUnit
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_44__/* .ENDPOINT_URL */ .m, "/create-purchaseOrder"), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/create-itemUnit"), data);
         if (res) {
-          // Open Loading View
-          var ReferenceInfo = res.data.data._id;
-          var ReferenceInfoNumber = res.data.data.outNumber;
-          handleCreateNotification(ReferenceInfo, ReferenceInfoNumber);
-          handleOpen();
-        } else {
-          alert('An Error as Occur');
+          handleOpenModal();
+          setUnitInfo([...unitInfo, res.data.data]);
         }
       } catch (error) {
         if (error) {
-          setSaving('');
+          alert('An error as Occur');
+        }
+      }
+    });
+    return function handleSubmitCategory(_x) {
+      return _ref0.apply(this, arguments);
+    };
+  }();
+  var handleClear = e => {
+    e.preventDefault();
+    setItemNumber(itemNumber1);
+    setNewCode(newCode1);
+    setItemCategory(itemCategory1);
+  };
+  var handleClearUnits = e => {
+    e.preventDefault();
+    setUnit('');
+  };
+  var handleGiveUnits = e => {
+    e.preventDefault();
+    setUnit(unit2);
+  };
+  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState68 = _slicedToArray(_useState67, 2),
+    hideBack = _useState68[0],
+    setHideBack = _useState68[1];
+  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState70 = _slicedToArray(_useState69, 2),
+    numberInfo = _useState70[0],
+    setNumberInfo = _useState70[1];
+  var handleCreateComment = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(function* (ReferenceInfoCode, ReferenceInfoNumber) {
+      var data = {
+        idInfo: id,
+        person: user.data.userName + ' Modify Item ' + ReferenceInfoCode + '-' + ReferenceInfoNumber,
+        reason,
+        dateNotification: new Date()
+      };
+      try {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/create-notification/"), data);
+        if (res) {
+          setReason("");
+        }
+      } catch (error) {
+        if (error) {
           handleError();
         }
       }
     });
-    return function handleSubmit(_x3) {
-      return _ref13.apply(this, arguments);
+    return function handleCreateComment(_x2, _x3) {
+      return _ref1.apply(this, arguments);
     };
   }();
-  var _React$useState7 = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
-    _React$useState8 = _slicedToArray(_React$useState7, 2),
-    sideBar = _React$useState8[0],
-    setSideBar = _React$useState8[1];
-  var toggleDrawer = () => {
-    setSideBar(!sideBar);
-  };
-  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState64 = _slicedToArray(_useState63, 2),
-    search2 = _useState64[0],
-    setSearch2 = _useState64[1];
-  var handleSearch2 = e => {
-    var value = e.target.value;
-    setSearch2(value);
-  };
-  var newArray2 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => search2 !== '' ? itemsQtyArray.filter(Item => Item.itemName && Item.itemName.itemName.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())) : itemsQtyArray, [itemsQtyArray, search2]);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    className: "Homeemployee"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
-    position: "absolute",
-    open: sideBar,
-    sx: {
-      backgroundColor: '#30368a'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
-    sx: {
-      pr: '24px' // keep right padding when drawer closed
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    edge: "start",
-    color: "inherit",
-    "aria-label": "open drawer",
-    onClick: toggleDrawer,
-    sx: _objectSpread({
-      marginRight: '36px'
-    }, sideBar && {
-      display: 'none'
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    component: "h1",
-    variant: "h6",
-    color: "inherit",
-    noWrap: true,
-    sx: {
-      flexGrow: 1
-    }
-  }, "Make new Purchase Order"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleOpenBack
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+  var handleSubmitEdit = /*#__PURE__*/function () {
+    var _ref10 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var data = {
+        typeItem,
+        itemName,
+        itemStore,
+        unit: unit1.itemUnit,
+        itemDimension,
+        itemWeight,
+        itemBox,
+        itemManufacturer,
+        itemCategory,
+        itemUpc: {
+          itemNumber,
+          newCode
+        },
+        itemBrand,
+        itemCostPrice,
+        itemQuantity: total,
+        itemSellingPrice,
+        itemDescription,
+        stockOnHand: total1,
+        updateS: false
+      };
+      try {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/update-item/").concat(id), data);
+        if (res) {
+          var ReferenceInfoCode = res.data.data.itemUpc.newCode;
+          var ReferenceInfoNumber = res.data.data.itemUpc.itemNumber;
+          handleCreateComment(ReferenceInfoCode, ReferenceInfoNumber);
+          handleOpen();
+        }
+      } catch (error) {
+        if (error) {
+          handleError();
+        }
+      }
+    });
+    return function handleSubmitEdit(_x4) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+    onSubmit: handleOpenUpdate
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      color: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
-    name: user.data.userName,
-    role: user.data.role
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      marginLeft: '10px',
-      marginRight: '10px'
-    }
-  }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    color: "inherit",
-    onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
-    style: {
-      color: 'white'
-    }
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(Drawer, {
-    variant: "permanent",
-    open: sideBar,
-    onMouseEnter: () => setSideBar(true),
-    onMouseLeave: () => setSideBar(false)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
-    sx: {
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'flex-end',
-      px: [1]
+      justifyContent: 'space-between'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: toggleDrawer
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
-    sx: {
-      height: '700px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SideMaintenance2__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    component: "main",
-    sx: {
-      backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
-      flexGrow: 1,
-      width: '100%',
-      height: '100vh',
-      overflow: 'auto'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
-    maxWidth: "none",
-    sx: {
-      mt: 4
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleSubmit
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     container: true,
     style: {
       alignItems: 'center',
-      padding: '15px'
+      padding: '20px'
     },
     spacing: 2,
-    component: _mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    component: _mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_49__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_50__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_48__/* .DemoContainer */ .j, {
-    components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_51__/* .DatePicker */ .l, {
-    required: true,
-    name: "itemOutDate",
-    label: "Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_52___default()(itemOutDate),
-    onChange: date => setItemOutDate(date),
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    },
-    format: "DD/MM/YYYY"
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Type"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    row: true,
+    name: "typeItem",
+    value: typeItem,
+    onChange: e => setTypeItem(e.target.value)
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    value: "Goods",
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null),
+    label: "Goods"
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    value: "Services",
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null),
+    label: "Services"
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, typeItem)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
-    xs: 6
+    xs: 4
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    id: "manufacturer",
-    name: "manufacturer",
-    label: "Manufacturer",
-    value: manufacturer !== undefined ? manufacturer : '',
-    onChange: e => {
-      var target = e.target;
-      var start = target && typeof target.selectionStart === 'number' ? target.selectionStart : null;
-      var end = target && typeof target.selectionEnd === 'number' ? target.selectionEnd : null;
-      setManufacturer(target.value.toUpperCase());
-      if (start !== null && target && typeof target.setSelectionRange === 'function') {
-        if (typeof window !== 'undefined' && window.requestAnimationFrame) {
-          window.requestAnimationFrame(() => {
-            try {
-              target.setSelectionRange(start, end);
-            } catch (err) {}
-          });
-        }
-        setTimeout(() => {
-          try {
-            target.setSelectionRange(start, end);
-          } catch (err) {}
-        }, 0);
-      }
-    },
+    id: "itemName",
+    name: "itemName",
+    value: itemName,
+    label: "Item Name",
+    onChange: e => setItemName(e.target.value),
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
-    xs: 6
+    xs: 4
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    id: "manufacturerNumber",
-    name: "manufacturerNumber",
-    label: "Reference ",
-    value: manufacturerNumber !== undefined ? manufacturerNumber : '',
-    onChange: e => setManufacturerNumber(e.target.value),
+    id: "itemBrand",
+    name: "itemBrand",
+    value: itemBrand,
+    label: "Brand",
+    onChange: e => setItemBrand(e.target.value),
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
-    xs: 12
+    xs: 4
+  }, unit !== '' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px'
+    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    id: "description",
-    name: "description",
-    value: description,
-    label: "Description",
-    multiline: true,
-    rows: 2,
-    onChange: e => setDescription(e.target.value),
+    label: "Unit",
+    value: unit,
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Clear",
+    placement: "bottom"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    onClick: handleClearUnits
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    id: "unit",
+    options: unitInfo,
+    getOptionLabel: Option => Option.itemUnit.toUpperCase(),
+    onChange: (e, newValue) => setUnit1(newValue),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    },
+    PaperComponent: _ref11 => {
+      var children = _ref11.children,
+        other = _objectWithoutProperties(_ref11, _excluded3);
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, _extends({}, other, {
+        sx: {
+          backgroundColor: 'white',
+          left: '0',
+          marginTop: '10px'
+        }
+      }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+        onClick: e => handleOpenOpenAutocomplete2(e),
+        disabled: user.data.role === 'User',
+        onMouseDown: e => e.preventDefault(),
+        className: "btnCustomer7",
+        style: {
+          width: '100%'
+        }
+      }, "ADD NEW Unit")));
+    },
+    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, _extends({}, params, {
+      label: "Unit",
+      required: true
+    }))
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Clear",
+    placement: "bottom"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    onClick: handleGiveUnits
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    htmlFor: "itemDimension"
+  }, "Dimension"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    id: "itemDimension",
+    name: "itemDimension",
+    value: itemDimension,
+    type: "number",
+    label: "Dimension",
+    onChange: e => setItemDimension(e.target.value),
+    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      position: "start"
+    }, "M")
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    htmlFor: "itemWeight"
+  }, "Weight"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    id: "itemWeight",
+    name: "itemWeight",
+    value: itemWeight,
+    type: "number",
+    label: "Weight",
+    onChange: e => setItemWeight(e.target.value),
+    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      position: "start"
+    }, "Kg")
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4,
+    style: {
+      display: 'flex'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       width: '100%'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
-    id: "reason"
-  }, "Reason"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    required: true,
-    id: "reason",
-    value: reason,
-    onChange: e => handleChangeReason(e),
-    name: "reason",
-    label: "Reason"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    value: "Project"
-  }, "Project"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    value: "Maintenance"
-  }, "Maintenance"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    value: "Invoice"
-  }, "Direct-Invoice"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    value: "Other"
-  }, "Other")))), reason !== 'Project' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    multiline: true,
-    label: "Project Name",
-    rows: 2,
-    value: reference.referenceName,
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
+    id: "unit"
+  }, "Category"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    disabled: user.data.role !== 'CEO',
+    id: "itemCategory",
+    value: itemCategory,
+    onChange: e => setItemCategory(e.target.value),
+    name: "itemCategory",
+    label: "Category"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "HA"
+  }, "HA (HA)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "ELECTRICITY"
+  }, "ELECTRICITY (EL)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "SOLAR SYSTEM"
+  }, "SOLAR SYSTEM (SS)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "IT"
+  }, "IT (IT)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "PLUMBING"
+  }, "PLUMBING (PL)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "ELECTRONIC"
+  }, "ELECTRONIC (ELN)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "FENCE ELECTRIC"
+  }, "FENCE ELECTRIC (FE)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "ACCESSORY"
+  }, "ACCESSORY (ACC)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "WELDING"
+  }, "WELDING (WLN)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "GENERATOR"
+  }, "GENERATOR (GA)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "TOOLS"
+  }, "TOOLS (TL)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "CONSTRUCTION"
+  }, "CONSTRUCTION (CTN)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    value: "OTHERS"
+  }, "OTHERS (OT)"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
     title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    placement: "bottom"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    options: projects,
-    getOptionLabel: option => (option === null || option === void 0 ? void 0 : option.projectName) || '',
-    renderOption: (props, option) => {
-      var _option$customerName;
-      var cust = (option === null || option === void 0 || (_option$customerName = option.customerName) === null || _option$customerName === void 0 ? void 0 : _option$customerName.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '';
-      var proj = (option === null || option === void 0 ? void 0 : option.projectName) || '';
-      var desc = (option === null || option === void 0 ? void 0 : option.description) || '';
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, props, " ", cust, " | ", proj, " | ", desc);
-    },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, _extends({}, params, {
-      label: "Project Name"
-    })),
-    onChange: (e, newValue) => handleChangeProject(newValue ? newValue : 0),
-    inputValue: inputValueProject,
-    onInputChange: (event, newInputValue) => {
-      setInputValueProject(newInputValue);
-    },
-    filterOptions: (options, _ref15) => {
-      var inputValue = _ref15.inputValue;
-      var q = (inputValue || '').toLowerCase();
-      return options.filter(option => {
-        var _option$customerName2;
-        var cust = ((option === null || option === void 0 || (_option$customerName2 = option.customerName) === null || _option$customerName2 === void 0 ? void 0 : _option$customerName2.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '').toLowerCase();
-        var proj = ((option === null || option === void 0 ? void 0 : option.projectName) || '').toLowerCase();
-        var desc = ((option === null || option === void 0 ? void 0 : option.description) || '').toLowerCase();
-        return cust.includes(q) || proj.includes(q) || desc.includes(q);
-      });
-    },
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), reason !== 'Maintenance' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    htmlFor: "itemNumber"
+  }, "Item Number"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    required: true,
+    disabled: true,
+    type: "number",
+    id: "itemNumber",
+    value: String(itemNumber).padStart(6, '0'),
+    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      position: "start"
+    }, newCode, "-"),
+    label: "Item Number"
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    id: "itemStore",
+    name: "itemStore",
+    value: itemStore,
+    label: "Store Name",
+    onChange: e => setItemStore(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    id: "itemManufacturer",
+    name: "itemManufacturer",
+    value: itemManufacturer,
+    label: "Manufacturer",
+    onChange: e => setItemManufacturer(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    multiline: true,
-    label: "Project Name",
-    rows: 2,
-    value: reference.referenceName,
+  }, canEditPrice ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    options: maintenance,
-    getOptionLabel: option => (option === null || option === void 0 ? void 0 : option.serviceName) || '',
-    renderOption: (props, option) => {
-      var _option$customerName3;
-      var cust = (option === null || option === void 0 || (_option$customerName3 = option.customerName) === null || _option$customerName3 === void 0 ? void 0 : _option$customerName3.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '';
-      var serv = (option === null || option === void 0 ? void 0 : option.serviceName) || '';
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, props, " ", cust, " | ", serv);
-    },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, _extends({}, params, {
-      label: "Maintenance Number"
-    })),
-    onChange: (e, newValue) => handleChangeService(newValue ? newValue : ''),
-    inputValue: inputValue2,
-    onInputChange: (event, newInputValue) => {
-      setInputValue2(newInputValue);
-    },
-    filterOptions: (options, _ref16) => {
-      var inputValue = _ref16.inputValue;
-      var q = (inputValue || '').toLowerCase();
-      return options.filter(option => {
-        var _option$customerName4;
-        var cust = ((option === null || option === void 0 || (_option$customerName4 = option.customerName) === null || _option$customerName4 === void 0 ? void 0 : _option$customerName4.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '').toLowerCase();
-        var serv = ((option === null || option === void 0 ? void 0 : option.serviceName) || '').toLowerCase();
-        return cust.includes(q) || serv.includes(q);
-      });
-    },
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })), reason !== 'Invoice' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    htmlFor: "itemCostPrice"
+  }, "Cost Unit Price"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    id: "itemCostPrice",
+    name: "itemCostPrice",
+    type: "number",
+    value: itemCostPrice,
+    label: "Cost Unit Price",
+    onChange: e => setItemCostPrice(e.target.value),
+    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      position: "start"
+    }, "$")
+  })) : null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    multiline: true,
-    label: "Invoice",
-    rows: 2,
-    value: reference.referenceName,
+  }, canEditPrice ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    options: invoice,
-    getOptionLabel: option => {
-      var _option$customerName5;
-      var cust = (option === null || option === void 0 || (_option$customerName5 = option.customerName) === null || _option$customerName5 === void 0 ? void 0 : _option$customerName5.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '';
-      var invNum = (option === null || option === void 0 ? void 0 : option.invoiceNumber) !== undefined ? String(option.invoiceNumber).padStart(6, '0') : '';
-      return cust ? "".concat(cust, "/INV-").concat(invNum) : "INV-".concat(invNum);
-    },
-    renderOption: (props, option) => {
-      var _option$customerName6;
-      var cust = (option === null || option === void 0 || (_option$customerName6 = option.customerName) === null || _option$customerName6 === void 0 ? void 0 : _option$customerName6.customerName) || (typeof (option === null || option === void 0 ? void 0 : option.customerName) === 'string' ? option.customerName : '') || '';
-      var invNum = (option === null || option === void 0 ? void 0 : option.invoiceNumber) !== undefined ? String(option.invoiceNumber).padStart(6, '0') : '';
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, props, cust ? "".concat(cust, "/INV-").concat(invNum) : "INV-".concat(invNum));
-    },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, _extends({}, params, {
-      label: "Invoice"
-    })),
-    onChange: (e, newValue) => handleChangeInvoice(newValue ? newValue : ''),
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    htmlFor: "itemSellingPrice"
+  }, "Selling Unit Price"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    id: "itemSellingPrice",
+    name: "itemSellingPrice",
+    type: "number",
+    value: itemSellingPrice,
+    label: "Selling Unit Price",
+    onChange: e => setItemSellingPrice(e.target.value),
+    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      position: "start"
+    }, "$")
+  })) : null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    id: "description",
-    name: "description",
-    value: description,
-    label: "Description",
+    id: "itemDescription",
+    name: "itemDescription",
     multiline: true,
-    rows: 2,
-    onChange: e => setDescription(e.target.value),
+    value: itemDescription,
+    rows: 4,
+    label: "Item Description",
+    onChange: e => setItemDescription(e.target.value),
     sx: {
-      width: '100%',
+      width: '50%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, selectedItem.length > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: deleteMany,
-    className: "btnCustomer2"
-  }, "Delete multiple"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
-    style: {
-      position: 'relative',
-      float: 'right',
-      padding: '10px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    label: "Search",
-    id: "search2",
-    value: search2,
-    variant: "standard",
-    onChange: handleSearch2
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      display: 'block',
-      position: 'fixed',
-      zIndex: 1,
-      float: 'right',
-      right: '-5px',
-      top: '400px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Add",
-    placement: "top"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: addItem
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    className: "btn1",
-    style: {
-      fontSize: '40px'
-    }
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Add",
-    placement: "bottom"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: addItemWhite
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    className: "btn1",
-    style: {
-      backgroundColor: 'gray',
-      fontSize: '40px'
-    }
-  })))), reason === 'Other' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "ITEM LIST",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: toggleShop
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Search__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    className: "btn1",
-    style: {
-      backgroundColor: '#202a5a',
-      fontSize: '40px'
-    }
-  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_beautiful_dnd__WEBPACK_IMPORTED_MODULE_65__/* .DragDropContext */ .JY, {
-    onDragEnd: handleDragEnd
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
-    className: "tableInfo10",
-    style: {
-      marginLeft: '-30px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    align: "center"
-  }, "itemName"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    align: "center"
-  }, "Qty"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    align: "center"
-  }, "Buy"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Rate$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Amount Paid"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Total Paid"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    style: {
       display: 'flex',
-      gap: '3px'
+      alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Action"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-      checked: selectedItem.length === itemsQtyArray.length && itemsQtyArray.length !== 0,
-      onChange: handleCheckBoxAll
-    })
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_beautiful_dnd__WEBPACK_IMPORTED_MODULE_65__/* .Droppable */ .gL, {
-    droppableId: "droppable"
-  }, (provided, snapshot) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", _extends({
-    id: "droppable"
-  }, provided.droppableProps, {
-    ref: provided.innerRef
-  }), newArray2.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_beautiful_dnd__WEBPACK_IMPORTED_MODULE_65__/* .Draggable */ .sx, {
-    key: Item.idRow,
-    draggableId: "droppable".concat(Item.idRow),
-    index: i
-  }, (provided, snapshot) => {
-    var _Item$itemName, _Item$itemName2, _Item$itemName3, _Item$itemName4, _Item$itemName5;
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", _extends({
-      ref: provided.innerRef
-    }, provided.draggableProps), Boolean(Item.newDescription && String(Item.newDescription).trim() !== "" && (!Item.itemName || (typeof Item.itemName === "string" ? Item.itemName.trim() === "" : !Item.itemName._id && !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", provided.dragHandleProps, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      colSpan: 6
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      required: true,
-      name: "newDescription",
-      id: "newDescription",
-      value: Item.newDescription,
-      onChange: e => handleChange(e, i),
-      size: "small",
-      sx: {
-        width: '100%',
-        backgroundColor: 'white',
-        fontSize: 12
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(LightTooltip, {
-      title: "Delete",
-      sx: {}
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-      onClick: () => deleteItem(Item.idRow)
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-      style: {
-        cursor: 'pointer',
-        color: 'red'
-      }
-    }))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", provided.dragHandleProps, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        height: '100px'
-      }
-    }, Boolean(((_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName._id) || typeof Item.itemName === 'string' && Item.itemName.trim() !== '' || ((_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2.itemName) && String(Item.itemName.itemName).trim() !== '' || Item.itemDescription && String(Item.itemDescription).trim() !== '') ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-      style: {
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: '15px'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .A, {
-      itemId: (_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3._id,
-      initialData: Item.data,
-      initialType: Item.contentType
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-      hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.itemName).trim().toLowerCase() === 'empty' : '',
-      sx: {
-        fontSize: '23px'
-      }
-    }, (_Item$itemName5 = Item.itemName) !== null && _Item$itemName5 !== void 0 && _Item$itemName5.itemName && String(Item.itemName.itemName).trim().toLowerCase() !== 'empty' ? Item.itemName.itemName.toUpperCase() : typeof Item.itemName === 'string' && Item.itemName.trim().toLowerCase() !== 'empty' ? Item.itemName.toUpperCase() : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      name: "itemDescription",
-      id: "itemDescription",
-      value: Item.itemDescription,
-      multiline: true,
-      rows: 3,
-      onChange: e => handleChange(e, i),
-      size: "small",
-      sx: {
-        width: '250px',
-        backgroundColor: 'white',
-        fontSize: 12
-      }
-    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-      title: "Clear",
-      placement: "top"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-      onClick: () => handleShowAutocomplete(Item.idRow),
-      style: {
-        position: 'relative',
-        float: 'right'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
-      style: {
-        color: '#202a5a'
-      }
-    }))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-      style: {
-        display: 'flex',
-        alignItems: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-      disableClearable: true,
-      options: filterItemInformation,
-      getOptionLabel: option => option.itemName + '/' + option.itemBrand,
-      renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, _extends({}, props, {
-        sx: {
-          backgroundColor: '#f2f2f2'
-        }
-      }), option.itemName + '/' + option.itemBrand),
-      renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, _extends({
-        multiline: true,
-        rows: 4
-      }, params, {
-        required: true
-      })),
-      inputValue: inputValue,
-      onInputChange: (event, newInputValue) => {
-        setInputValue(newInputValue);
-      },
-      filterOptions: (options, _ref17) => {
-        var inputValue = _ref17.inputValue;
-        return options.filter(option => option.itemName.toLowerCase().includes(inputValue.toLowerCase()) || option.itemBrand.toLowerCase().includes(inputValue.toLowerCase()) || option.itemDescription.toLowerCase().includes(inputValue.toLowerCase()));
-      },
-      onChange: (e, newValue) => handleChangeItem(Item.idRow, newValue),
-      size: "small",
-      sx: {
-        width: '250px',
-        backgroundColor: 'white'
-      }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-      title: "Clear",
-      placement: "top"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-      onClick: () => handleShowAutocompleteDescription(Item.idRow),
-      style: {
-        position: 'relative',
-        float: 'right'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
-      style: {
-        color: '#202a5a'
-      }
-    }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      name: "itemQty",
-      id: "itemQty",
-      onChange: e => handleChange(e, i),
-      helperText: 'Stock: ' + Item.stock,
-      size: "small",
-      value: Item.itemQty,
-      sx: {
-        width: '100px',
-        backgroundColor: 'white',
-        marginTop: '22px'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      name: "qtyBuy",
-      id: "qtyBuy",
-      onChange: e => handleChange(e, i),
-      value: Item.qtyBuy,
-      size: "small",
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      required: true,
-      name: "itemRate",
-      id: "itemRate",
-      value: Item.itemRate,
-      onChange: e => handleChange(e, i),
-      size: "small",
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-      style: {
-        display: 'flex',
-        gap: '10px',
-        alignItems: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      required: true,
-      name: "totalAmountFC",
-      id: "totalAmountFC",
-      value: Item.totalAmountFC,
-      label: "FC",
-      onChange: e => handleChange(e, i),
-      size: "small",
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      required: true,
-      name: "Taux",
-      id: "Taux",
-      value: Item.Taux,
-      onChange: e => handleChange(e, i),
-      size: "small",
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-      required: true,
-      name: "totalAmount",
-      id: "totalAmount",
-      value: Item.totalAmount,
-      label: "$",
-      size: "small",
-      onChange: e => handleChange(e, i),
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Total Cost USD: ", (parseFloat(Item.totalAmountUSD) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      id: "amountTotalInvoice"
-    }, (parseFloat(Item.fcConvertToUsdTotal) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(LightTooltip, {
-      title: "Delete"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-      onClick: () => deleteItem(Item.idRow)
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-      style: {
-        cursor: 'pointer',
-        color: 'red'
-      }
-    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-        checked: selectedItem.includes(Item.idRow),
-        onChange: () => handleCheckBox(Item.idRow)
-      })
-    }))));
-  })), provided.placeholder)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-    colSpan: 3
-  }, "Total"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-    colSpan: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
-    id: "totalFC",
-    size: "small",
-    label: "Amount Fc",
-    value: totalFC,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    id: "qtyBuy",
+    name: "qtyBuy",
+    type: "number",
+    label: "Quantity Buy",
+    onChange: e => setQtyBuy(e.target.value),
     sx: {
-      width: '150px',
+      width: '100%',
       backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '20px'
     },
-    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-      position: "start"
-    }, "FC")
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-    colSpan: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    disabled: true,
+    id: "itemQuantity",
+    name: "itemQuantity",
+    value: itemQuantity,
+    label: "Quantity",
+    onChange: e => setItemQuantity(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     id: "total",
-    size: "small",
-    label: "Amount $",
+    name: "total",
     value: total,
+    label: "Total Quantity In Store",
     sx: {
-      width: '120px',
+      width: '100%',
       backgroundColor: 'white'
-    },
-    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-      position: "start"
-    }, "$")
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
-    id: "totalUSD",
-    size: "small",
-    label: "Total USD",
-    value: totalUSD,
-    sx: {
-      width: '120px',
-      backgroundColor: 'white'
-    },
-    startAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-      position: "start"
-    }, "$")
-  }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-      marginTop: '10px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-      checked: CheckTvA,
-      onChange: e => setCheckTvA(e.target.checked)
-    }),
-    label: "TVA (16%)"
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer6",
     style: {
       width: '100%'
     }
-  }, "Save") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-    className: "btnCustomer6",
-    style: {
-      width: '100%',
-      textAlign: 'center'
-    }
-  }, "Saving...")))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
-    open: openBack,
-    onClose: handleCloseBack,
+  }, "Save")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    open: open1,
+    onClose: handleCloseUpdate,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    onClick: handleCloseUpdate,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Reason Of Updating"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+    onSubmit: handleSubmitEdit
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    required: true,
+    id: "reason",
+    name: "reason",
+    multiline: true,
+    rows: 4,
+    value: reason,
+    onChange: e => setReason(e.target.value),
+    label: "Comments",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    type: "submit",
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Save")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    open: loadingOpenModal,
+    onClose: onClose,
+    closeAfterTransition: true,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: onClose,
+    className: "btnCustomer"
+  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    open: ErrorOpenModal,
+    onClose: handleCloseError,
+    closeAfterTransition: true,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
+    style: {
+      color: 'red',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Failed to Saved"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer",
+    onClick: handleCloseError
+  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    open: openAutocomplete2,
+    onClose: handleCloseOpenAutocomplete2,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
     title: "Close",
     placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleCloseBack,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    onClick: handleCloseOpenAutocomplete2,
     style: {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Create Unit"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+    onSubmit: handleSubmitCategory
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     container: true,
-    sx: {
+    style: {
       alignItems: 'center',
       padding: '15px'
     },
     spacing: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
     item: true,
-    xs: 12,
-    sx: {
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Do you want to stop making item out ? "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note :"), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2"
-  }, " If you stop making item out without saving, all your changes will be lost"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    type: "submit",
-    onClick: () => navigate(-1),
-    className: "btnCustomer",
-    style: {
-      width: '100%'
-    }
-  }, "Yes")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    type: "submit",
-    onClick: handleCloseBack,
-    className: "btnCustomer",
-    style: {
-      width: '100%'
-    }
-  }, "No"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
-    open: loadingOpenModal,
-    onClose: handleClose,
-    closeAfterTransition: true,
-    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: () => handleDecision('stay'),
-    className: "btnCustomer"
-  }, "Add New"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: () => handleDecision('previous'),
-    className: "btnCustomer"
-  }, "Go Back"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
-    open: ErrorOpenModal,
-    onClose: handleCloseError,
-    closeAfterTransition: true,
-    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
-    style: {
-      color: 'red',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", {
-    style: {
-      color: 'red'
-    }
-  }, "Saving Failed"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer",
-    onClick: handleCloseError
-  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
-    open: loadingOpenModalUpdate,
-    onClose: handleCloseUpdate,
-    closeAfterTransition: true,
-    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: handleCloseUpdate,
-    className: "btnCustomer"
-  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .Ay, {
-    anchor: "right",
-    open: shopOpen,
-    onClose: toggleShop,
-    PaperProps: {
-      sx: {
-        width: '500px',
-        backgroundColor: '#f5f5f5',
-        padding: '20px'
-      }
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    mb: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    variant: "h6",
-    component: "div"
-  }, "Select Item from Shop"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: toggleShop
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    display: "flex",
-    alignItems: "center",
-    mb: 2
+    xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    fullWidth: true,
-    label: "Search Shop",
-    variant: "outlined",
-    value: shopSearch,
-    onChange: handleShopSearchChange,
-    size: "small"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleRefreshShop,
-    color: "primary",
+    id: "itemUnit",
+    name: "itemUnit",
+    value: itemUnit,
+    label: "Unit",
+    onChange: e => setItemUnit(e.target.value),
     sx: {
-      ml: 1
+      width: '100%',
+      backgroundColor: 'white'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null))), shopLoading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    sx: {
-      flexGrow: 1,
-      overflowY: 'auto',
-      maxHeight: 'calc(100vh - 180px)'
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer6",
+    style: {
+      width: '100%'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    container: true,
-    spacing: 2
-  }, shopItems.map(item => {
-    var _ref18, _item$itemSellingPric;
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-      item: true,
-      xs: 6,
-      key: item._id
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
-      sx: {
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
-      component: "img",
-      height: "120",
-      image: item.data && item.contentType ? "data:".concat(item.contentType, ";base64,").concat(item.data) : undefined,
-      alt: item.itemName,
-      sx: {
-        objectFit: 'contain',
-        padding: '5px'
-      }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-      sx: {
-        flexGrow: 1,
-        padding: '10px'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-      variant: "subtitle2",
-      component: "div"
-    }, item.itemName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-      variant: "body2",
-      color: "text.secondary"
-    }, "FC ", (_ref18 = item.itemSellingPrice * rate) === null || _ref18 === void 0 ? void 0 : _ref18.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-      variant: "body2",
-      color: "primary",
-      fontWeight: "bold"
-    }, "$ ", (_item$itemSellingPric = item.itemSellingPrice) === null || _item$itemSellingPric === void 0 ? void 0 : _item$itemSellingPric.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-      variant: "caption",
-      display: "block",
-      gutterBottom: true
-    }, "Stock: ", item.itemQuantity), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
-      variant: "contained",
-      size: "small",
-      fullWidth: true,
-      onClick: () => handleAddToPurchase(item),
-      sx: {
-        marginTop: '5px'
-      }
-    }, "Add"))));
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    display: "flex",
-    justifyContent: "center",
-    mt: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
-    count: shopTotalPages,
-    page: shopPage,
-    onChange: handleShopPageChange,
-    size: "small",
-    color: "primary"
-  })))));
+  }, "Save")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    open: modalOpenLoading,
+    onClose: handleCloseOpenAutocomplete2,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data successfully Saved"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseOpenAutocomplete2,
+    className: "btnCustomer"
+  }, "Close")))))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PurchaseForm);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemUpdateView2);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -5098,20 +6529,21 @@ function PurchaseForm() {
 /***/ 87793
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(81385);
 /* harmony import */ var _mui_icons_material_ShoppingCartOutlined__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(42961);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(86701);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(71510);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(37402);
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 ;
 
 
@@ -5119,13 +6551,62 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
-// In-memory module cache to avoid redundant network requests across table rows
+// In-memory module cache + in-flight deduplication + bounded concurrency queue
+// Prevents ERR_INSUFFICIENT_RESOURCES when many rows render simultaneously.
 var itemImageCache = new Map();
-var ItemThumbnail = _ref => {
-  var itemId = _ref.itemId,
-    initialData = _ref.initialData,
-    initialType = _ref.initialType;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+var inFlightRequests = new Map();
+var MAX_CONCURRENT_FETCHES = 6;
+var activeFetches = 0;
+var fetchQueue = [];
+function runNextInQueue() {
+  while (activeFetches < MAX_CONCURRENT_FETCHES && fetchQueue.length > 0) {
+    var task = fetchQueue.shift();
+    activeFetches++;
+    task().finally(() => {
+      activeFetches--;
+      runNextInQueue();
+    });
+  }
+}
+function fetchItemThumbnailDeduplicated(itemId) {
+  var key = String(itemId);
+  if (itemImageCache.has(key)) {
+    return Promise.resolve(itemImageCache.get(key));
+  }
+  if (inFlightRequests.has(key)) {
+    return inFlightRequests.get(key);
+  }
+  var promise = new Promise(resolve => {
+    fetchQueue.push(/*#__PURE__*/_asyncToGenerator(function* () {
+      try {
+        var _res$data;
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_4__/* .ENDPOINT_URL */ .m, "/get-item/").concat(itemId));
+        var item = (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data;
+        var url = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(item === null || item === void 0 ? void 0 : item.data, item === null || item === void 0 ? void 0 : item.contentType);
+        itemImageCache.set(key, url);
+        resolve(url);
+      } catch (err) {
+        itemImageCache.set(key, null);
+        resolve(null);
+      } finally {
+        inFlightRequests.delete(key);
+      }
+    }));
+    runNextInQueue();
+  });
+  inFlightRequests.set(key, promise);
+  return promise;
+}
+var ItemThumbnail = _ref2 => {
+  var itemId = _ref2.itemId,
+    initialData = _ref2.initialData,
+    initialType = _ref2.initialType;
+  var containerRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => typeof IntersectionObserver === 'undefined'),
+    _useState2 = _slicedToArray(_useState, 2),
+    isVisible = _useState2[0],
+    setIsVisible = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var initialUrl = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(initialData, initialType);
       if (initialUrl) {
         if (itemId) itemImageCache.set(String(itemId), initialUrl);
@@ -5136,53 +6617,60 @@ var ItemThumbnail = _ref => {
       }
       return null;
     }),
-    _useState2 = _slicedToArray(_useState, 2),
-    src = _useState2[0],
-    setSrc = _useState2[1];
+    _useState4 = _slicedToArray(_useState3, 2),
+    src = _useState4[0],
+    setSrc = _useState4[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (isVisible) return undefined;
+    var node = containerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return undefined;
+    }
+    var observer = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        setIsVisible(true);
+        observer.disconnect();
+      }
+    }, {
+      rootMargin: '150px'
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isVisible]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var isMounted = true;
     var initialUrl = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(initialData, initialType);
     if (initialUrl) {
       if (itemId) itemImageCache.set(String(itemId), initialUrl);
       setSrc(initialUrl);
-      return;
+      return undefined;
     }
-    if (!itemId || itemId === "undefined" || itemId === "null") {
+    if (!itemId || itemId === 'undefined' || itemId === 'null') {
       setSrc(null);
-      return;
+      return undefined;
     }
     var key = String(itemId);
     if (itemImageCache.has(key)) {
       setSrc(itemImageCache.get(key));
-      return;
+      return undefined;
     }
-    var fetchImage = /*#__PURE__*/function () {
-      var _ref2 = _asyncToGenerator(function* () {
-        try {
-          var _res$data;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_4__/* .ENDPOINT_URL */ .m, "/get-item/").concat(itemId));
-          if (!isMounted) return;
-          var item = (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data;
-          var url = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_5__/* .normalizeImageDataUrl */ .sA)(item === null || item === void 0 ? void 0 : item.data, item === null || item === void 0 ? void 0 : item.contentType);
-          itemImageCache.set(key, url);
-          setSrc(url);
-        } catch (err) {
-          if (isMounted) {
-            itemImageCache.set(key, null);
-            setSrc(null);
-          }
-        }
-      });
-      return function fetchImage() {
-        return _ref2.apply(this, arguments);
-      };
-    }();
-    fetchImage();
+    if (!isVisible) return undefined;
+    fetchItemThumbnailDeduplicated(itemId).then(url => {
+      if (isMounted) {
+        setSrc(url);
+      }
+    });
     return () => {
       isMounted = false;
     };
-  }, [itemId, initialData, initialType]);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+  }, [itemId, initialData, initialType, isVisible]);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    ref: containerRef,
+    style: {
+      display: 'inline-flex'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
     variant: "rounded",
     src: src || undefined,
     imgProps: {
@@ -5199,7 +6687,7 @@ var ItemThumbnail = _ref => {
       fontSize: 40,
       color: '#999'
     }
-  }));
+  })));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemThumbnail);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
@@ -5209,88 +6697,18 @@ var ItemThumbnail = _ref => {
 
 /***/ },
 
-/***/ 44954
+/***/ 49377
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _css_SidebarNew_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(15419);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(47767);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(45395);
-/* harmony import */ var _mui_icons_material_Store__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(10420);
-/* harmony import */ var _mui_icons_material_ListAlt__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(60450);
-/* harmony import */ var _mui_icons_material_PostAdd__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(312);
-/* harmony import */ var _mui_icons_material_ContentPasteGo__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(20807);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(37211);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(57873);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(82241);
+/* harmony import */ var _SidebarDash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4640);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-function SideMaintenance2() {
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ListAlt__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    primary: "Item"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ContentPasteGo__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    primary: "Item Out"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PostAdd__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    primary: "Item Return"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Store__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    primary: "Item Purchase"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    primary: "Purchase Order"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .Outlet */ .sv, null));
+function SidebarDash1(props) {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SidebarDash__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, props);
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SideMaintenance2);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SidebarDash1);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -5301,6 +6719,7 @@ function SideMaintenance2() {
 /***/ 37402
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   R0: () => (/* binding */ normalizeAndValidatePhone),
 /* harmony export */   UM: () => (/* binding */ renderStatusBadge),
@@ -5597,9 +7016,25 @@ var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
 
 /***/ },
 
+/***/ 15381
+(module, exports) {
+
+/*!
+ * Number-To-Words util
+ * @version v1.2.4
+ * @link https://github.com/marlun78/number-to-words
+ * @author Martin Eneqvist (https://github.com/marlun78)
+ * @contributors Aleksey Pilyugin (https://github.com/pilyugin),Jeremiah Hall (https://github.com/jeremiahrhall),Adriano Melo (https://github.com/adrianomelo),dmrzn (https://github.com/dmrzn)
+ * @license MIT
+ */
+!function(){"use strict";var e="object"==typeof self&&self.self===self&&self||"object"==typeof globalThis&&globalThis.global===globalThis&&globalThis||this,t=9007199254740991;function f(e){return!("number"!=typeof e||e!=e||e===1/0||e===-1/0)}function l(e){return"number"==typeof e&&Math.abs(e)<=t}var n=/(hundred|thousand|(m|b|tr|quadr)illion)$/,r=/teen$/,o=/y$/,i=/(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/,s={zero:"zeroth",one:"first",two:"second",three:"third",four:"fourth",five:"fifth",six:"sixth",seven:"seventh",eight:"eighth",nine:"ninth",ten:"tenth",eleven:"eleventh",twelve:"twelfth"};function h(e){return n.test(e)||r.test(e)?e+"th":o.test(e)?e.replace(o,"ieth"):i.test(e)?e.replace(i,a):e}function a(e,t){return s[t]}var u=10,d=100,p=1e3,v=1e6,b=1e9,y=1e12,c=1e15,g=9007199254740992,m=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],w=["zero","ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];function x(e,t){var n,r=parseInt(e,10);if(!f(r))throw new TypeError("Not a finite number: "+e+" ("+typeof e+")");if(!l(r))throw new RangeError("Input is not a safe number, it’s either too large or too small.");return n=function e(t){var n,r,o=arguments[1];if(0===t)return o?o.join(" ").replace(/,$/,""):"zero";o||(o=[]);t<0&&(o.push("minus"),t=Math.abs(t));t<20?(n=0,r=m[t]):t<d?(n=t%u,r=w[Math.floor(t/u)],n&&(r+="-"+m[n],n=0)):t<p?(n=t%d,r=e(Math.floor(t/d))+" hundred"):t<v?(n=t%p,r=e(Math.floor(t/p))+" thousand,"):t<b?(n=t%v,r=e(Math.floor(t/v))+" million,"):t<y?(n=t%b,r=e(Math.floor(t/b))+" billion,"):t<c?(n=t%y,r=e(Math.floor(t/y))+" trillion,"):t<=g&&(n=t%c,r=e(Math.floor(t/c))+" quadrillion,");o.push(r);return e(n,o)}(r),t?h(n):n}var M={toOrdinal:function(e){var t=parseInt(e,10);if(!f(t))throw new TypeError("Not a finite number: "+e+" ("+typeof e+")");if(!l(t))throw new RangeError("Input is not a safe number, it’s either too large or too small.");var n=String(t),r=Math.abs(t%100),o=11<=r&&r<=13,i=n.charAt(n.length-1);return n+(o?"th":"1"===i?"st":"2"===i?"nd":"3"===i?"rd":"th")},toWords:x,toWordsOrdinal:function(e){return h(x(e))}}; true?( true&&module.exports&&(exports=module.exports=M),exports.numberToWords=M):0}();
+
+/***/ },
+
 /***/ 16069
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -15664,6 +17099,7 @@ ConnectedDroppable.defaultProps = defaultProps;
 /***/ 69775
 (__unused_webpack_module, exports) {
 
+"use strict";
 var __webpack_unused_export__;
 /** @license React v17.0.2
  * react-is.production.min.js
@@ -15686,6 +17122,7 @@ __webpack_unused_export__=y;
 /***/ 61899
 (module, __unused_webpack_exports, __webpack_require__) {
 
+"use strict";
 
 
 if (true) {
@@ -15699,6 +17136,7 @@ if (true) {
 /***/ 33829
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -15800,6 +17238,7 @@ function v4(options, buf, offset) {
 /***/ 11561
 (__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   A: () => (/* binding */ invariant)
 /* harmony export */ });

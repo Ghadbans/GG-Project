@@ -155,7 +155,7 @@ const style2 = {
 
 function MaintenanceUpdateView() {
   const { id } = useParams();
-  const { isLocked, lockConfig, lockError, forceRelease } = useDocumentLock(id, 'maintenance');
+  const { isLocked, lockConfig, lockError, forceRelease, retryLock } = useDocumentLock(id, 'maintenance');
   const isMobile = useIsMobile();
 
   const navigate = useNavigate();
@@ -977,7 +977,8 @@ function MaintenanceUpdateView() {
             : 'Please wait until they are finished editing this document.'}
         </p>
         <div style={{ display: 'flex', gap: '15px' }}>
-          <Button variant="contained" color="primary" onClick={() => navigate(-1)}>Go Back</Button>
+          <Button variant="contained" color="primary" onClick={() => { window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved')); if (window.history.length > 1) navigate(-1); else navigate('/MaintenanceViewAdmin'); }}>Go Back</Button>
+          <Button variant="outlined" onClick={retryLock} sx={{ borderColor: '#93c5fd', color: '#93c5fd', '&:hover': { bgcolor: 'rgba(147, 197, 253, 0.1)', borderColor: '#60a5fa' } }}>Retry</Button>
           {isCEO && (
             <Button variant="outlined" color="error" onClick={forceRelease} sx={{ borderColor: '#ef4444', color: '#ef4444', '&:hover': { bgcolor: 'rgba(239, 68, 68, 0.1)', borderColor: '#dc2626' } }}>Force Unlock / Take Over</Button>
           )}
@@ -2184,12 +2185,11 @@ function MaintenanceUpdateView() {
                                                           options={filterItemInformation}
                                                           getOptionLabel={(option) => option.itemName + (option.itemBrand ? `/${option.itemBrand}` : '')}
                                                           renderOption={(props, option) => (
-                                                            <Box component="li" {...props} sx={{ backgroundColor: '#f2f2f2', display: 'flex', alignItems: 'center', gap: 1.5, py: 1 }}>
-                                                              <ItemThumbnail itemId={option._id} initialData={option.data} initialType={option.contentType} />
-                                                              <Box>
-                                                                <Typography variant="body2" sx={{ fontWeight: 600, color: '#202a5a' }}>{option.itemName}</Typography>
+                                                            <Box component="li" {...props} sx={{ backgroundColor: '#f2f2f2', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', py: 0.75, px: 1.5 }}>
+                                                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#202a5a' }}>{option.itemName}</Typography>
+                                                              {(option.itemBrand || option.itemDescription) && (
                                                                 <Typography variant="caption" color="text.secondary">{option.itemBrand} {option.itemDescription ? `— ${option.itemDescription}` : ''}</Typography>
-                                                              </Box>
+                                                              )}
                                                             </Box>
                                                           )}
                                                           renderInput={(params) =>
@@ -2201,12 +2201,13 @@ function MaintenanceUpdateView() {
                                                             setInputValue(newInputValue);
                                                           }}
                                                           filterOptions={(options, { inputValue }) => {
+                                                            const q = (inputValue || '').toLowerCase();
                                                             return options.filter(
                                                               (option) =>
-                                                                option.itemName.toLowerCase().includes(inputValue.toLowerCase()) ||
-                                                                (option.itemBrand || '').toLowerCase().includes(inputValue.toLowerCase()) ||
-                                                                (option.itemDescription || '').toLowerCase().includes(inputValue.toLowerCase())
-                                                            )
+                                                                (option.itemName || '').toLowerCase().includes(q) ||
+                                                                (option.itemBrand || '').toLowerCase().includes(q) ||
+                                                                (option.itemDescription || '').toLowerCase().includes(q)
+                                                            ).slice(0, 100);
                                                           }}
                                                           onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                           size="small"

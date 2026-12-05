@@ -147,7 +147,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 function ItemPurchaseUpdateForm() {
   const { id } = useParams();
-  const { isLocked, lockConfig, lockError, forceRelease } = useDocumentLock(id, 'itemPurchase');
+  const { isLocked, lockConfig, lockError, forceRelease, retryLock } = useDocumentLock(id, 'itemPurchase');
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -1601,7 +1601,8 @@ function ItemPurchaseUpdateForm() {
             : 'Please wait until they are finished editing this document.'}
         </p>
         <div style={{ display: 'flex', gap: '15px' }}>
-          <Button variant="contained" color="primary" onClick={() => navigate(-1)}>Go Back</Button>
+          <Button variant="contained" color="primary" onClick={() => { window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved')); if (window.history.length > 1) navigate(-1); else navigate('/ItemPurchaseViewAdmin'); }}>Go Back</Button>
+          <Button variant="outlined" onClick={retryLock} sx={{ borderColor: '#93c5fd', color: '#93c5fd', '&:hover': { bgcolor: 'rgba(147, 197, 253, 0.1)', borderColor: '#60a5fa' } }}>Retry</Button>
           {isCEO && (
             <Button variant="outlined" color="error" onClick={forceRelease} sx={{ borderColor: '#ef4444', color: '#ef4444', '&:hover': { bgcolor: 'rgba(239, 68, 68, 0.1)', borderColor: '#dc2626' } }}>Force Unlock / Take Over</Button>
           )}

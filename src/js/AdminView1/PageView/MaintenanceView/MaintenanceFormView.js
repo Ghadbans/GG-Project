@@ -1874,12 +1874,11 @@ function MaintenanceFormView() {
                                                         options={filterItemInformation}
                                                         getOptionLabel={(option) => option.itemName + (option.itemBrand ? `/${option.itemBrand}` : '')}
                                                         renderOption={(props, option) => (
-                                                          <Box component="li" {...props} sx={{ backgroundColor: '#f2f2f2', display: 'flex', alignItems: 'center', gap: 1.5, py: 1 }}>
-                                                            <ItemThumbnail itemId={option._id} initialData={option.data} initialType={option.contentType} />
-                                                            <Box>
-                                                              <Typography variant="body2" sx={{ fontWeight: 600, color: '#202a5a' }}>{option.itemName}</Typography>
+                                                          <Box component="li" {...props} sx={{ backgroundColor: '#f2f2f2', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', py: 0.75, px: 1.5 }}>
+                                                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#202a5a' }}>{option.itemName}</Typography>
+                                                            {(option.itemBrand || option.itemDescription) && (
                                                               <Typography variant="caption" color="text.secondary">{option.itemBrand} {option.itemDescription ? `— ${option.itemDescription}` : ''}</Typography>
-                                                            </Box>
+                                                            )}
                                                           </Box>
                                                         )}
                                                         renderInput={(params) =>
@@ -1891,12 +1890,13 @@ function MaintenanceFormView() {
                                                           setInputValue(newInputValue);
                                                         }}
                                                         filterOptions={(options, { inputValue }) => {
+                                                          const q = (inputValue || '').toLowerCase();
                                                           return options.filter(
                                                             (option) =>
-                                                              option.itemName.toLowerCase().includes(inputValue.toLowerCase()) ||
-                                                              (option.itemBrand || '').toLowerCase().includes(inputValue.toLowerCase()) ||
-                                                              (option.itemDescription || '').toLowerCase().includes(inputValue.toLowerCase())
-                                                          )
+                                                              (option.itemName || '').toLowerCase().includes(q) ||
+                                                              (option.itemBrand || '').toLowerCase().includes(q) ||
+                                                              (option.itemDescription || '').toLowerCase().includes(q)
+                                                          ).slice(0, 100);
                                                         }}
                                                         onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                         size="small"

@@ -95,16 +95,29 @@ export default function GlobalUnsavedGuard() {
       setIsDirty(false);
     };
 
+    const handleForceBypass = () => {
+      bypassRef.current = true;
+      pendingNavRef.current = null;
+      setIsDirty(false);
+      setDialogOpen(false);
+      if (restoreNavRef.current) {
+        restoreNavRef.current();
+        restoreNavRef.current = null;
+      }
+    };
+
     document.addEventListener('input', markDirty, true);
     document.addEventListener('change', markDirty, true);
     document.addEventListener('submit', handleFormSubmit, true);
     window.addEventListener('gg-form-saved', handleFormSubmit);
+    window.addEventListener('gg-force-bypass-unsaved', handleForceBypass);
 
     return () => {
       document.removeEventListener('input', markDirty, true);
       document.removeEventListener('change', markDirty, true);
       document.removeEventListener('submit', handleFormSubmit, true);
       window.removeEventListener('gg-form-saved', handleFormSubmit);
+      window.removeEventListener('gg-force-bypass-unsaved', handleForceBypass);
     };
   }, [onFormRoute]);
 
@@ -242,6 +255,7 @@ export default function GlobalUnsavedGuard() {
       onClose={handleCancel}
       maxWidth="xs"
       fullWidth
+      sx={{ zIndex: 10050 }}
       PaperProps={{ sx: { borderRadius: 2.5, p: 0.5 } }}
     >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pb: 1 }}>

@@ -6747,3 +6747,23 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.41` (`versionCode 30741`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB), plus all `App.js` lazy route targets verified on disk.
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.41.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.41.apk`, `15.1 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.40` to `Release_Archive`), and pushed to `origin main`.
+
+
+### Rule 137 (v3.7.42 - Desktop Lockout, `ERR_INSUFFICIENT_RESOURCES` Lag & Electron Close Freeze Fix):
+1. **Eliminated `GET /endpoint/get-item/:id` Request Storm (`MaintenanceUpdateView.js`, `MaintenanceFormView.js`, `ItemThumbnail.js`)**:
+   - Removed `<ItemThumbnail itemId={option._id} ... />` from MUI `<Autocomplete renderOption>` in `MaintenanceUpdateView.js` and `MaintenanceFormView.js`, and capped `filterOptions` to `.slice(0, 100)` with null-safe string matching, preventing thousands of simultaneous item-image fetches when opening/typing in the item dropdown.
+   - Hardened `src/js/component/ItemThumbnail.js` with `IntersectionObserver` viewport lazy-loading, module-level in-flight request deduplication (`inFlightRequests`), and a max-6 concurrent fetch queue so no page can saturate Chromium's socket pool (`net::ERR_INSUFFICIENT_RESOURCES`).
+2. **Document Lock Heartbeat Auto-Reacquire, 2-Minute TTL & Proper Release/Verify (`server/routes/lockRoutes.js`, `server/Middleware/lockMiddleware.js`, `src/js/hooks/useDocumentLock.js`)**:
+   - Increased document lock TTL from `60s` to `120s` (4x the 30s heartbeat interval) in `lockRoutes.js`.
+   - Updated `POST /api/locks/heartbeat` to silently re-acquire the lock if its TTL expired and no other user holds it, instead of returning `404` and locking the active editor out of their own document.
+   - Fixed `POST /api/locks/release` and `verifyLock` (`lockMiddleware.js`) to match session-tagged `lockedBy` strings (`"Name (XXXX)"`) against the authenticated `req.user.employeeName`, ensuring locks release cleanly on unmount while preserving RBAC/lock security.
+   - Updated `useDocumentLock.js` to re-acquire on `404`, only lock on genuine `409` conflicts (displaying the real holder's error message), ignore transient network dropouts, expose `retryLock`, and dispatch `gg-force-bypass-unsaved` when locked.
+3. **"Go Back" / Unsaved Changes Z-Index Deadlock Fix (`GlobalUnsavedGuard.js`, `useUnsavedChangesGuard.js`, all 9 locked update forms)**:
+   - Wired `GlobalUnsavedGuard.js` and `useUnsavedChangesGuard.js` to listen for `gg-force-bypass-unsaved` and raised their `<Dialog>` `zIndex` to `10050` so it can never be trapped behind a `zIndex: 9999` overlay.
+   - Updated the `isLocked` overlay across all 9 locked update forms (`InvoiceFormUpdate`, `EstimateInvoiceFormUpdate`, `ItemPurchaseUpdateForm`, `MaintenanceUpdateView`, `ItemOutViewUpdate`, `PurchaseFormUpdate`, `PurchaseUpdateOrder`, `MaintenanceOrderUpdate`, `ProjectUpdateView`) to dispatch `gg-force-bypass-unsaved`, use safe back navigation with module-list fallback, and provide a **Retry** button.
+4. **Electron `.exe` Window Close Unblocking (`main.js`)**:
+   - Added `attachSafeUnloadHandler()` (`webContents.on('will-prevent-unload', ...)`) in both `createWindow()` and `createNewWindow()` displaying a native Electron confirmation dialog (`Leave & Close` / `Stay`), ensuring `beforeunload` never silently blocks the `X` close button or `File -> Quit`.
+5. **Version Synchronization, Verification & Builds (`v3.7.42`)**:
+   - Synchronized `3.7.42` (`versionCode 30742`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (257 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.42.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.42.apk`, `15.12 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.41` to `Release_Archive`), and pushed to `origin main`.

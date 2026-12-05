@@ -110,6 +110,8 @@ export function useUnsavedChangesGuard({ isDirty, onSave, entityLabel = 'changes
 
   const bypassGuard = useCallback(() => {
     bypassRef.current = true;
+    setDialogOpen(false);
+    pendingNavRef.current = null;
     if (typeof window !== 'undefined') {
       window.__ggUnsavedGuardActive = false;
     }
@@ -118,6 +120,12 @@ export function useUnsavedChangesGuard({ isDirty, onSave, entityLabel = 'changes
       restoreNavRef.current = null;
     }
   }, []);
+
+  useEffect(() => {
+    const handleForceBypass = () => bypassGuard();
+    window.addEventListener('gg-force-bypass-unsaved', handleForceBypass);
+    return () => window.removeEventListener('gg-force-bypass-unsaved', handleForceBypass);
+  }, [bypassGuard]);
 
   const handleCancel = useCallback(() => {
     pendingNavRef.current = null;
@@ -148,6 +156,7 @@ export function useUnsavedChangesGuard({ isDirty, onSave, entityLabel = 'changes
       onClose={handleCancel}
       maxWidth="xs"
       fullWidth
+      sx={{ zIndex: 10050 }}
       PaperProps={{ sx: { borderRadius: 2.5, p: 0.5 } }}
     >
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pb: 1 }}>

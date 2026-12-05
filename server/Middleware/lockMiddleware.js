@@ -1,7 +1,9 @@
 const lockSchema = require('../model/lockSchema');
 
 const verifyLock = async (req, res, next) => {
-    const lockedBy = (req.user && req.user.employeeName) || req.headers['x-lock-user'];
+    const authUser = req.user && req.user.employeeName ? String(req.user.employeeName).trim() : '';
+    const headerLockedBy = req.headers['x-lock-user'];
+    const lockedBy = authUser || headerLockedBy;
     const documentId = req.params.id; // For update routes, the ID is usually in req.params.id
     
     // Determine collection name from the originalUrl. E.g. /endpoint/update-invoice/123 -> invoice
@@ -41,7 +43,12 @@ const verifyLock = async (req, res, next) => {
             return res.status(409).json({ error: "Your session expired. This document is no longer locked by you." });
         }
 
-        if (lock.lockedBy !== lockedBy) {
+        const isOwnerMatch =
+            lock.lockedBy === lockedBy ||
+            (headerLockedBy && lock.lockedBy === headerLockedBy && (!authUser || lock.lockedBy.startsWith(`${authUser} (`) || lock.lockedBy === authUser)) ||
+            (authUser && (lock.lockedBy === authUser || lock.lockedBy.startsWith(`${authUser} (`)));
+
+        if (!isOwnerMatch) {
             return res.status(409).json({ error: `Your session expired and another user (${lock.lockedBy}) is now editing this document.` });
         }
 
