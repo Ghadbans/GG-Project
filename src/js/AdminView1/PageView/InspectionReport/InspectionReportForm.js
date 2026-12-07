@@ -25,6 +25,11 @@ import SaveIcon from '@mui/icons-material/Save';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import dayjs from 'dayjs';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import {
+  compressImageFile,
+  compressDataUrlIfLarge,
+  resolveInspectionPhotoUrl
+} from '../../../utils/inspectionPhotoUtils';
 
 function InspectionReportForm() {
   const navigate = useNavigate();
@@ -149,27 +154,36 @@ function InspectionReportForm() {
     setActionItems((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // Photo Upload Handler (Converts to Base64)
-  const handlePhotoUpload = (e, section) => {
-    const files = Array.from(e.target.files);
-    if (!files || files.length === 0) return;
-
-    files.forEach((file) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const newPhoto = {
-          url: reader.result,
-          caption: file.name.replace(/\.[^/.]+$/, '').toUpperCase()
-        };
-        if (section === 1) {
-          setPhotosSection1((prev) => [...prev, newPhoto]);
-        } else {
-          setPhotosSection2((prev) => [...prev, newPhoto]);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
+  // Photo Upload Handler (Resizes via HTML5 Canvas to max 1400px & compresses to JPEG 0.78)
+  const handlePhotoUpload = async (e, section) => {
+    const files = Array.from(e.target.files || []);
     e.target.value = '';
+    if (files.length === 0) return;
+
+    const processedPhotos = [];
+    for (const file of files) {
+      try {
+        const compressedUrl = await compressImageFile(file, {
+          maxDimension: 1400,
+          quality: 0.78
+        });
+        processedPhotos.push({
+          url: compressedUrl,
+          caption: file.name.replace(/\.[^/.]+$/, '').toUpperCase()
+        });
+      } catch (err) {
+        console.error('Error compressing inspection photo:', err);
+        setErrorMessage(`Could not process image "${file.name}". Please try another photo.`);
+      }
+    }
+
+    if (processedPhotos.length > 0) {
+      if (section === 1) {
+        setPhotosSection1((prev) => [...prev, ...processedPhotos]);
+      } else {
+        setPhotosSection2((prev) => [...prev, ...processedPhotos]);
+      }
+    }
   };
 
   const handleUpdatePhotoCaption = (index, caption, section) => {
@@ -211,28 +225,47 @@ function InspectionReportForm() {
     setErrorMessage('');
     setSuccessMessage('');
 
-    const payload = {
-      reportTitle,
-      subject,
-      date,
-      location,
-      preparedBy,
-      customerId,
-      customerName,
-      customerAddress,
-      customerPhone,
-      branchId,
-      status,
-      findingsIntro,
-      findings,
-      photosSection1,
-      solutionIntro,
-      actionItems,
-      photosSection2,
-      nextSteps
-    };
-
     try {
+      // Compress any oversized legacy Base64 photos before transmitting to API
+      const optimizedPhotosSection1 = await Promise.all(
+        (photosSection1 || []).map(async (photo) => ({
+          ...photo,
+          url: await compressDataUrlIfLarge(photo?.url, { maxDimension: 1400, quality: 0.78 })
+        }))
+      );
+      const optimizedPhotosSection2 = await Promise.all(
+        (photosSection2 || []).map(async (photo) => ({
+          ...photo,
+          url: await compressDataUrlIfLarge(photo?.url, { maxDimension: 1400, quality: 0.78 })
+        }))
+      );
+
+      const cleanCustomerId =
+        customerId && String(customerId).trim() && String(customerId).trim() !== 'null' && String(customerId).trim() !== 'undefined'
+          ? String(customerId).trim()
+          : null;
+
+      const payload = {
+        reportTitle,
+        subject,
+        date,
+        location,
+        preparedBy,
+        customerId: cleanCustomerId,
+        customerName,
+        customerAddress,
+        customerPhone,
+        branchId,
+        status,
+        findingsIntro,
+        findings,
+        photosSection1: optimizedPhotosSection1,
+        solutionIntro,
+        actionItems,
+        photosSection2: optimizedPhotosSection2,
+        nextSteps
+      };
+
       let savedId = id;
       if (isEditing) {
         const res = await axios.put(`${ENDPOINT_URL}/inspection-reports/${id}`, payload);
@@ -585,7 +618,7 @@ function InspectionReportForm() {
                 <Paper sx={{ p: 1.5, border: '1px solid #e2e8f0', borderRadius: 1.5 }}>
                   <Box
                     component="img"
-                    src={photo.url}
+                    src={resolveInspectionPhotoUrl(photo.url)}
                     alt={photo.caption}
                     sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 1, mb: 1 }}
                   />
@@ -718,7 +751,7 @@ function InspectionReportForm() {
                 <Paper sx={{ p: 1.5, border: '1px solid #e2e8f0', borderRadius: 1.5 }}>
                   <Box
                     component="img"
-                    src={photo.url}
+                    src={resolveInspectionPhotoUrl(photo.url)}
                     alt={photo.caption}
                     sx={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 1, mb: 1 }}
                   />

@@ -74,7 +74,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_22___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_22__);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(71510);
+/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(61667);
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -84,6 +90,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -311,27 +318,40 @@ function InspectionReportForm() {
     setActionItems(prev => prev.filter((_, i) => i !== index));
   };
 
-  // Photo Upload Handler (Converts to Base64)
-  var handlePhotoUpload = (e, section) => {
-    var files = Array.from(e.target.files);
-    if (!files || files.length === 0) return;
-    files.forEach(file => {
-      var reader = new FileReader();
-      reader.onloadend = () => {
-        var newPhoto = {
-          url: reader.result,
-          caption: file.name.replace(/\.[^/.]+$/, '').toUpperCase()
-        };
-        if (section === 1) {
-          setPhotosSection1(prev => [...prev, newPhoto]);
-        } else {
-          setPhotosSection2(prev => [...prev, newPhoto]);
+  // Photo Upload Handler (Resizes via HTML5 Canvas to max 1400px & compresses to JPEG 0.78)
+  var handlePhotoUpload = /*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(function* (e, section) {
+      var files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (files.length === 0) return;
+      var processedPhotos = [];
+      for (var file of files) {
+        try {
+          var compressedUrl = yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__/* .compressImageFile */ .QZ)(file, {
+            maxDimension: 1400,
+            quality: 0.78
+          });
+          processedPhotos.push({
+            url: compressedUrl,
+            caption: file.name.replace(/\.[^/.]+$/, '').toUpperCase()
+          });
+        } catch (err) {
+          console.error('Error compressing inspection photo:', err);
+          setErrorMessage("Could not process image \"".concat(file.name, "\". Please try another photo."));
         }
-      };
-      reader.readAsDataURL(file);
+      }
+      if (processedPhotos.length > 0) {
+        if (section === 1) {
+          setPhotosSection1(prev => [...prev, ...processedPhotos]);
+        } else {
+          setPhotosSection2(prev => [...prev, ...processedPhotos]);
+        }
+      }
     });
-    e.target.value = '';
-  };
+    return function handlePhotoUpload(_x, _x2) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
   var handleUpdatePhotoCaption = (index, caption, section) => {
     if (section === 1) {
       setPhotosSection1(prev => {
@@ -357,7 +377,7 @@ function InspectionReportForm() {
 
   // Save / Submit Form
   var handleSubmit = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(function* () {
+    var _ref4 = _asyncToGenerator(function* () {
       var andView = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
       if (!subject.trim()) {
         setErrorMessage('Report Subject is required.');
@@ -370,27 +390,55 @@ function InspectionReportForm() {
       setSaving(true);
       setErrorMessage('');
       setSuccessMessage('');
-      var payload = {
-        reportTitle,
-        subject,
-        date,
-        location,
-        preparedBy,
-        customerId,
-        customerName,
-        customerAddress,
-        customerPhone,
-        branchId,
-        status,
-        findingsIntro,
-        findings,
-        photosSection1,
-        solutionIntro,
-        actionItems,
-        photosSection2,
-        nextSteps
-      };
       try {
+        // Compress any oversized legacy Base64 photos before transmitting to API
+        var optimizedPhotosSection1 = yield Promise.all((photosSection1 || []).map(/*#__PURE__*/function () {
+          var _ref5 = _asyncToGenerator(function* (photo) {
+            return _objectSpread(_objectSpread({}, photo), {}, {
+              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
+                maxDimension: 1400,
+                quality: 0.78
+              })
+            });
+          });
+          return function (_x3) {
+            return _ref5.apply(this, arguments);
+          };
+        }()));
+        var optimizedPhotosSection2 = yield Promise.all((photosSection2 || []).map(/*#__PURE__*/function () {
+          var _ref6 = _asyncToGenerator(function* (photo) {
+            return _objectSpread(_objectSpread({}, photo), {}, {
+              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
+                maxDimension: 1400,
+                quality: 0.78
+              })
+            });
+          });
+          return function (_x4) {
+            return _ref6.apply(this, arguments);
+          };
+        }()));
+        var cleanCustomerId = customerId && String(customerId).trim() && String(customerId).trim() !== 'null' && String(customerId).trim() !== 'undefined' ? String(customerId).trim() : null;
+        var payload = {
+          reportTitle,
+          subject,
+          date,
+          location,
+          preparedBy,
+          customerId: cleanCustomerId,
+          customerName,
+          customerAddress,
+          customerPhone,
+          branchId,
+          status,
+          findingsIntro,
+          findings,
+          photosSection1: optimizedPhotosSection1,
+          solutionIntro,
+          actionItems,
+          photosSection2: optimizedPhotosSection2,
+          nextSteps
+        };
         var savedId = id;
         if (isEditing) {
           var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_23__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(id), payload);
@@ -414,7 +462,7 @@ function InspectionReportForm() {
       }
     });
     return function handleSubmit() {
-      return _ref3.apply(this, arguments);
+      return _ref4.apply(this, arguments);
     };
   }();
   if (loading) {
@@ -858,7 +906,7 @@ function InspectionReportForm() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     component: "img",
-    src: photo.url,
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption,
     sx: {
       width: '100%',
@@ -1051,7 +1099,7 @@ function InspectionReportForm() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     component: "img",
-    src: photo.url,
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_24__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption,
     sx: {
       width: '100%',
@@ -1153,6 +1201,142 @@ function InspectionReportForm() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 61667
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   QZ: () => (/* binding */ compressImageFile),
+/* harmony export */   cD: () => (/* binding */ compressDataUrlIfLarge),
+/* harmony export */   sF: () => (/* binding */ resolveInspectionPhotoUrl)
+/* harmony export */ });
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(71510);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+var DEFAULT_MAX_DIMENSION = 1400;
+var DEFAULT_QUALITY = 0.78;
+var DEFAULT_RECOMPRESS_THRESHOLD = 350000; // ~260KB binary (~350KB base64 string)
+
+/**
+ * Load an image from a Data URL or Object URL into an HTMLImageElement.
+ */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    var img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = err => reject(err || new Error('Failed to decode image'));
+    img.src = src;
+  });
+}
+
+/**
+ * Resize an HTMLImageElement onto an HTML5 Canvas (max width/height = maxDimension,
+ * preserving aspect ratio, never upscaling) and export as JPEG Data URL.
+ */
+function renderCompressedJpeg(img) {
+  var maxDimension = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : DEFAULT_MAX_DIMENSION;
+  var quality = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_QUALITY;
+  var naturalWidth = img.naturalWidth || img.width || 1;
+  var naturalHeight = img.naturalHeight || img.height || 1;
+  var targetWidth = naturalWidth;
+  var targetHeight = naturalHeight;
+  if (naturalWidth > maxDimension || naturalHeight > maxDimension) {
+    if (naturalWidth >= naturalHeight) {
+      targetWidth = maxDimension;
+      targetHeight = Math.max(1, Math.round(naturalHeight * maxDimension / naturalWidth));
+    } else {
+      targetHeight = maxDimension;
+      targetWidth = Math.max(1, Math.round(naturalWidth * maxDimension / naturalHeight));
+    }
+  }
+  var canvas = document.createElement('canvas');
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  var ctx = canvas.getContext('2d');
+  // Fill white background so transparent PNGs/WebPs do not turn black in JPEG
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, targetWidth, targetHeight);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+  return canvas.toDataURL('image/jpeg', quality);
+}
+
+/**
+ * Read a File/Blob and compress it to JPEG (max 1400px, quality 0.78).
+ * Keeps each photo around ~120KB-220KB instead of multi-MB raw camera files.
+ */
+function compressImageFile(_x) {
+  return _compressImageFile.apply(this, arguments);
+}
+
+/**
+ * If an existing photo URL is an oversized raw Base64 data:image/... string
+ * (e.g. from a legacy report), re-compress it via Canvas before submitting.
+ * Leaves relative /uploads/... URLs and http(s):// URLs untouched.
+ */
+function _compressImageFile() {
+  _compressImageFile = _asyncToGenerator(function* (file) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var maxDimension = options.maxDimension || DEFAULT_MAX_DIMENSION;
+    var quality = options.quality || DEFAULT_QUALITY;
+    var objectUrl = URL.createObjectURL(file);
+    try {
+      var img = yield loadImage(objectUrl);
+      return renderCompressedJpeg(img, maxDimension, quality);
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  });
+  return _compressImageFile.apply(this, arguments);
+}
+function compressDataUrlIfLarge(_x2) {
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+
+/**
+ * Resolve any Inspection Report photo URL for <img> rendering across
+ * Web (portal.globalgate.sarl), Electron (file://), and Capacitor Android.
+ * Supports:
+ *   - Relative server URLs: /uploads/inspection-reports/<file>.jpg -> https://api.globalgate.sarl/uploads/inspection-reports/<file>.jpg
+ *   - Existing Base64 Data URLs: data:image/... -> returned as-is
+ *   - Absolute http(s):// or blob: URLs -> returned as-is
+ */
+function _compressDataUrlIfLarge() {
+  _compressDataUrlIfLarge = _asyncToGenerator(function* (url) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    if (typeof url !== 'string' || !url.startsWith('data:image/')) {
+      return url;
+    }
+    var maxLength = options.maxLength || DEFAULT_RECOMPRESS_THRESHOLD;
+    if (url.length <= maxLength) {
+      return url;
+    }
+    try {
+      var img = yield loadImage(url);
+      var compressed = renderCompressedJpeg(img, options.maxDimension || DEFAULT_MAX_DIMENSION, options.quality || DEFAULT_QUALITY);
+      return compressed.length < url.length ? compressed : url;
+    } catch (err) {
+      console.warn('[InspectionPhoto] Re-compression fallback to original data URL:', (err === null || err === void 0 ? void 0 : err.message) || err);
+      return url;
+    }
+  });
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+function resolveInspectionPhotoUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  var trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:') || /^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_0__/* .API_BASE_URL */ .J || '').replace(/\/+$/, '');
+  var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
+  return "".concat(base).concat(normalizedPath);
+}
 
 /***/ }
 

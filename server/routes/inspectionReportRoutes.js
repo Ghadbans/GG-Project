@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const InspectionReport = require('../model/inspectionReportSchema');
 const axios = require('axios');
+const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+const { offloadInspectionReportPhotos } = require('../utils/inspectionPhotoStorage');
 
 /**
  * 1. GET /endpoint/inspection-reports
@@ -59,6 +61,9 @@ router.get('/', async (req, res) => {
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
+    }
     const report = await InspectionReport.findById(id).lean();
     if (!report) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
@@ -110,6 +115,17 @@ router.post('/', async (req, res) => {
     const nextNumber = lastReport && typeof lastReport.reportNumber === 'number' ? lastReport.reportNumber + 1 : 1;
     const reportCode = `IR-${String(nextNumber).padStart(4, '0')}`;
 
+    // Offload any Base64 data:image/... blobs to static files + standalone photo store
+    const offloaded = await offloadInspectionReportPhotos(
+      {
+        photosSection1: Array.isArray(photosSection1) ? photosSection1 : [],
+        photosSection2: Array.isArray(photosSection2) ? photosSection2 : []
+      },
+      reportCode
+    );
+
+    const safeCustomerId = toSafeObjectId(customerId);
+
     const newReport = await InspectionReport.create({
       reportNumber: nextNumber,
       reportCode,
@@ -118,17 +134,17 @@ router.post('/', async (req, res) => {
       date: date ? new Date(date) : new Date(),
       location: location.trim(),
       preparedBy: preparedBy || 'Global Gate Technical Team',
-      customerId: customerId || null,
+      customerId: safeCustomerId,
       customerName: customerName || '',
       customerAddress: customerAddress || '',
       customerPhone: customerPhone || '',
       branchId: branchId || 'HQ',
       findingsIntro: findingsIntro || '',
       findings: Array.isArray(findings) ? findings : [],
-      photosSection1: Array.isArray(photosSection1) ? photosSection1 : [],
+      photosSection1: offloaded.photosSection1,
       solutionIntro: solutionIntro || '',
       actionItems: Array.isArray(actionItems) ? actionItems : [],
-      photosSection2: Array.isArray(photosSection2) ? photosSection2 : [],
+      photosSection2: offloaded.photosSection2,
       nextSteps: nextSteps || 'Upon review and approval of this technical recommendation, Global Gate SARL will submit a detailed quotation covering the required materials, custom fabrications, and installation labor.',
       status: status || 'DRAFT',
       createdBy: createdBy || 'GG'
@@ -148,12 +164,23 @@ router.post('/', async (req, res) => {
 router.put('/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    const updates = { ...req.body };
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
+    }
+
+    const updates = await offloadInspectionReportPhotos({ ...req.body }, id);
     delete updates.reportNumber; // Prevent changing reportNumber
     delete updates.reportCode;   // Prevent changing reportCode
+    delete updates._id;          // Prevent mutating immutable _id
 
     if (updates.date) {
       updates.date = new Date(updates.date);
+    }
+    if (updates.customerId !== undefined) {
+      updates.customerId = toSafeObjectId(updates.customerId);
+    }
+    if (updates.linkedQuotationId !== undefined) {
+      updates.linkedQuotationId = toSafeObjectId(updates.linkedQuotationId);
     }
 
     const updated = await InspectionReport.findByIdAndUpdate(
@@ -180,6 +207,9 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
+    }
     const deleted = await InspectionReport.findByIdAndDelete(id);
     if (!deleted) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
@@ -198,9 +228,13 @@ router.delete('/:id', async (req, res) => {
 router.post('/:id/convert-quote', async (req, res) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
+    }
     const { quotationId, quotationNumber } = req.body || {};
     const update = { status: 'CONVERTED TO QUOTE', updatedAt: new Date() };
-    if (quotationId) update.linkedQuotationId = quotationId;
+    const safeQuotationId = toSafeObjectId(quotationId);
+    if (safeQuotationId) update.linkedQuotationId = safeQuotationId;
     if (quotationNumber) update.linkedQuotationNumber = String(quotationNumber).trim();
 
     const report = await InspectionReport.findByIdAndUpdate(
@@ -227,6 +261,9 @@ router.post('/:id/convert-quote', async (req, res) => {
 router.patch('/:id/status', async (req, res) => {
   try {
     const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
+    }
     const { status, quotationNumber, quotationId } = req.body || {};
 
     if (!status) {
@@ -235,7 +272,10 @@ router.patch('/:id/status', async (req, res) => {
 
     const update = { status, updatedAt: new Date() };
     if (quotationNumber !== undefined) update.linkedQuotationNumber = String(quotationNumber).trim();
-    if (quotationId !== undefined) update.linkedQuotationId = quotationId;
+    if (quotationId !== undefined) {
+      const safeQuotationId = toSafeObjectId(quotationId);
+      if (safeQuotationId) update.linkedQuotationId = safeQuotationId;
+    }
 
     const report = await InspectionReport.findByIdAndUpdate(
       id,

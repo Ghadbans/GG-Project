@@ -1,8 +1,8 @@
-version: 3.7.43
+version: 3.7.44
 files:
-  - url: Global Gate Setup 3.7.43.exe
-    sha512: 1hTpTjTHYz2VDnQv9KSq6+SoVFIegnZTk6VXhcY/1OkystSCX2Hz/U9PRXEl/lGAFWr3Dcv6e03s+frYE/DmIQ==
-    size: 104196805
-path: Global Gate Setup 3.7.43.exe
-sha512: 1hTpTjTHYz2VDnQv9KSq6+SoVFIegnZTk6VXhcY/1OkystSCX2Hz/U9PRXEl/lGAFWr3Dcv6e03s+frYE/DmIQ==
-releaseDate: '2026-12-05T18:16:44.735Z'
+  - url: Global Gate Setup 3.7.44.exe
+    sha512: ZWIaQHPnuvEvgSBFeMiVmIssWJUtrp91crDOjcS6DWME0N5SHa/oiGxcWMnWg6kldV7ThF1wd9uVpJphguD7JQ==
+    size: 104209378
+path: Global Gate Setup 3.7.44.exe
+sha512: ZWIaQHPnuvEvgSBFeMiVmIssWJUtrp91crDOjcS6DWME0N5SHa/oiGxcWMnWg6kldV7ThF1wd9uVpJphguD7JQ==
+releaseDate: '2026-12-07T08:13:18.665Z'

@@ -23,3 +23,7 @@ backup_atlas_prod/
 *.jks
 *.keystore
 android/keystore.properties
+server/public/uploads/*
+!server/public/uploads/inspection-reports/
+server/public/uploads/inspection-reports/*
+!server/public/uploads/inspection-reports/.gitkeep

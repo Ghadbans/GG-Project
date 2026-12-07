@@ -66,8 +66,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_15__);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(71510);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_17__);
+/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(61667);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_18__);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -82,6 +83,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -342,7 +344,7 @@ function InspectionReportPrintView() {
       alignItems: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_17___default()),
+    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_18___default()),
     alt: "Global Gate Logo",
     style: {
       maxHeight: '70px',
@@ -604,7 +606,7 @@ function InspectionReportPrintView() {
       justifyContent: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: photo.url,
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption || "Figure ".concat(idx + 1),
     style: {
       width: '100%',
@@ -736,7 +738,7 @@ function InspectionReportPrintView() {
       justifyContent: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: photo.url,
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption || "Figure ".concat(idx + 3),
     style: {
       width: '100%',
@@ -857,6 +859,142 @@ function InspectionReportPrintView() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 61667
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   QZ: () => (/* binding */ compressImageFile),
+/* harmony export */   cD: () => (/* binding */ compressDataUrlIfLarge),
+/* harmony export */   sF: () => (/* binding */ resolveInspectionPhotoUrl)
+/* harmony export */ });
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(71510);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+var DEFAULT_MAX_DIMENSION = 1400;
+var DEFAULT_QUALITY = 0.78;
+var DEFAULT_RECOMPRESS_THRESHOLD = 350000; // ~260KB binary (~350KB base64 string)
+
+/**
+ * Load an image from a Data URL or Object URL into an HTMLImageElement.
+ */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    var img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = err => reject(err || new Error('Failed to decode image'));
+    img.src = src;
+  });
+}
+
+/**
+ * Resize an HTMLImageElement onto an HTML5 Canvas (max width/height = maxDimension,
+ * preserving aspect ratio, never upscaling) and export as JPEG Data URL.
+ */
+function renderCompressedJpeg(img) {
+  var maxDimension = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : DEFAULT_MAX_DIMENSION;
+  var quality = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_QUALITY;
+  var naturalWidth = img.naturalWidth || img.width || 1;
+  var naturalHeight = img.naturalHeight || img.height || 1;
+  var targetWidth = naturalWidth;
+  var targetHeight = naturalHeight;
+  if (naturalWidth > maxDimension || naturalHeight > maxDimension) {
+    if (naturalWidth >= naturalHeight) {
+      targetWidth = maxDimension;
+      targetHeight = Math.max(1, Math.round(naturalHeight * maxDimension / naturalWidth));
+    } else {
+      targetHeight = maxDimension;
+      targetWidth = Math.max(1, Math.round(naturalWidth * maxDimension / naturalHeight));
+    }
+  }
+  var canvas = document.createElement('canvas');
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  var ctx = canvas.getContext('2d');
+  // Fill white background so transparent PNGs/WebPs do not turn black in JPEG
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, targetWidth, targetHeight);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+  return canvas.toDataURL('image/jpeg', quality);
+}
+
+/**
+ * Read a File/Blob and compress it to JPEG (max 1400px, quality 0.78).
+ * Keeps each photo around ~120KB-220KB instead of multi-MB raw camera files.
+ */
+function compressImageFile(_x) {
+  return _compressImageFile.apply(this, arguments);
+}
+
+/**
+ * If an existing photo URL is an oversized raw Base64 data:image/... string
+ * (e.g. from a legacy report), re-compress it via Canvas before submitting.
+ * Leaves relative /uploads/... URLs and http(s):// URLs untouched.
+ */
+function _compressImageFile() {
+  _compressImageFile = _asyncToGenerator(function* (file) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var maxDimension = options.maxDimension || DEFAULT_MAX_DIMENSION;
+    var quality = options.quality || DEFAULT_QUALITY;
+    var objectUrl = URL.createObjectURL(file);
+    try {
+      var img = yield loadImage(objectUrl);
+      return renderCompressedJpeg(img, maxDimension, quality);
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  });
+  return _compressImageFile.apply(this, arguments);
+}
+function compressDataUrlIfLarge(_x2) {
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+
+/**
+ * Resolve any Inspection Report photo URL for <img> rendering across
+ * Web (portal.globalgate.sarl), Electron (file://), and Capacitor Android.
+ * Supports:
+ *   - Relative server URLs: /uploads/inspection-reports/<file>.jpg -> https://api.globalgate.sarl/uploads/inspection-reports/<file>.jpg
+ *   - Existing Base64 Data URLs: data:image/... -> returned as-is
+ *   - Absolute http(s):// or blob: URLs -> returned as-is
+ */
+function _compressDataUrlIfLarge() {
+  _compressDataUrlIfLarge = _asyncToGenerator(function* (url) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    if (typeof url !== 'string' || !url.startsWith('data:image/')) {
+      return url;
+    }
+    var maxLength = options.maxLength || DEFAULT_RECOMPRESS_THRESHOLD;
+    if (url.length <= maxLength) {
+      return url;
+    }
+    try {
+      var img = yield loadImage(url);
+      var compressed = renderCompressedJpeg(img, options.maxDimension || DEFAULT_MAX_DIMENSION, options.quality || DEFAULT_QUALITY);
+      return compressed.length < url.length ? compressed : url;
+    } catch (err) {
+      console.warn('[InspectionPhoto] Re-compression fallback to original data URL:', (err === null || err === void 0 ? void 0 : err.message) || err);
+      return url;
+    }
+  });
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+function resolveInspectionPhotoUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  var trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('data:') || trimmed.startsWith('blob:') || /^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_0__/* .API_BASE_URL */ .J || '').replace(/\/+$/, '');
+  var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
+  return "".concat(base).concat(normalizedPath);
+}
 
 /***/ }
 

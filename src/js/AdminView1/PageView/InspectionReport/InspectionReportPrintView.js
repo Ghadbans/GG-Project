@@ -19,6 +19,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import dayjs from 'dayjs';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
 import defaultLogo from '../../../img/images.png';
 
 function InspectionReportPrintView() {
@@ -320,7 +321,7 @@ function InspectionReportPrintView() {
                 <Box key={idx} sx={{ border: '1px solid #e2e8f0', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f8fafc' }}>
                   <Box sx={{ height: 210, overflow: 'hidden', backgroundColor: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <img
-                      src={photo.url}
+                      src={resolveInspectionPhotoUrl(photo.url)}
                       alt={photo.caption || `Figure ${idx + 1}`}
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
@@ -396,7 +397,7 @@ function InspectionReportPrintView() {
                 <Box key={idx} sx={{ border: '1px solid #e2e8f0', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f8fafc' }}>
                   <Box sx={{ height: 210, overflow: 'hidden', backgroundColor: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <img
-                      src={photo.url}
+                      src={resolveInspectionPhotoUrl(photo.url)}
                       alt={photo.caption || `Figure ${idx + 3}`}
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
