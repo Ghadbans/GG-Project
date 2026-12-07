@@ -1,9 +1,14 @@
 const express = require('express');
 const router = express.Router();
+const mongoose = require('mongoose');
 const InspectionReport = require('../model/inspectionReportSchema');
 const axios = require('axios');
 const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
-const { offloadInspectionReportPhotos } = require('../utils/inspectionPhotoStorage');
+const {
+  offloadInspectionReportPhotos,
+  extractUploadFilenames,
+  deletePhotosByFilenames
+} = require('../utils/inspectionPhotoStorage');
 
 /**
  * 1. GET /endpoint/inspection-reports
@@ -114,6 +119,7 @@ router.post('/', async (req, res) => {
     const lastReport = await InspectionReport.findOne().sort({ reportNumber: -1 }).select('reportNumber').lean();
     const nextNumber = lastReport && typeof lastReport.reportNumber === 'number' ? lastReport.reportNumber + 1 : 1;
     const reportCode = `IR-${String(nextNumber).padStart(4, '0')}`;
+    const newReportId = new mongoose.Types.ObjectId();
 
     // Offload any Base64 data:image/... blobs to static files + standalone photo store
     const offloaded = await offloadInspectionReportPhotos(
@@ -121,12 +127,13 @@ router.post('/', async (req, res) => {
         photosSection1: Array.isArray(photosSection1) ? photosSection1 : [],
         photosSection2: Array.isArray(photosSection2) ? photosSection2 : []
       },
-      reportCode
+      String(newReportId)
     );
 
     const safeCustomerId = toSafeObjectId(customerId);
 
     const newReport = await InspectionReport.create({
+      _id: newReportId,
       reportNumber: nextNumber,
       reportCode,
       reportTitle: reportTitle || 'Technical Inspection & Corrective Action Report',
@@ -168,6 +175,14 @@ router.put('/:id', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
     }
 
+    const existingReport = await InspectionReport.findById(id)
+      .select('photosSection1 photosSection2')
+      .lean();
+    if (!existingReport) {
+      return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    const previousFilenames = extractUploadFilenames(existingReport);
+
     const updates = await offloadInspectionReportPhotos({ ...req.body }, id);
     delete updates.reportNumber; // Prevent changing reportNumber
     delete updates.reportCode;   // Prevent changing reportCode
@@ -193,6 +208,15 @@ router.put('/:id', async (req, res) => {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
     }
 
+    // Cascade cleanup: remove any previously saved photo URLs dropped from photosSection1 / photosSection2
+    if (previousFilenames.size > 0) {
+      const retainedFilenames = extractUploadFilenames(updated);
+      const removedFilenames = Array.from(previousFilenames).filter((fn) => !retainedFilenames.has(fn));
+      if (removedFilenames.length > 0) {
+        await deletePhotosByFilenames(removedFilenames);
+      }
+    }
+
     return res.json({ success: true, data: updated });
   } catch (err) {
     console.error('[InspectionReport] Error updating report:', err);
@@ -210,10 +234,16 @@ router.delete('/:id', async (req, res) => {
     if (!isValidObjectId(id)) {
       return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
     }
-    const deleted = await InspectionReport.findByIdAndDelete(id);
+    const deleted = await InspectionReport.findByIdAndDelete(id).lean();
     if (!deleted) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
     }
+
+    // Cascade cleanup: delete all associated photo records in MongoDB and cached files on disk
+    const referencedFilenames = extractUploadFilenames(deleted);
+    const reportIdsToPurge = [String(deleted._id), deleted.reportCode].filter(Boolean);
+    await deletePhotosByFilenames(referencedFilenames, reportIdsToPurge);
+
     return res.json({ success: true, message: 'Inspection report deleted successfully', id });
   } catch (err) {
     console.error('[InspectionReport] Error deleting report:', err);

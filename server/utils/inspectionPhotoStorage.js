@@ -223,10 +223,122 @@ async function serveInspectionPhoto(req, res) {
   }
 }
 
+/**
+ * Extract all safe `/uploads/inspection-reports/<filename>` filenames referenced
+ * anywhere in an InspectionReport document or payload.
+ */
+function extractUploadFilenames(doc) {
+  const filenames = new Set();
+  if (!doc || typeof doc !== 'object') return filenames;
+
+  const inspectString = (val) => {
+    if (typeof val !== 'string') return;
+    const trimmed = val.trim();
+    const idx = trimmed.indexOf(PUBLIC_URL_PREFIX);
+    if (idx === -1) return;
+    const candidate = trimmed.slice(idx + PUBLIC_URL_PREFIX.length).split(/[?#]/)[0];
+    if (candidate && SAFE_FILENAME_REGEX.test(candidate) && !candidate.includes('..')) {
+      filenames.add(candidate);
+    }
+  };
+
+  const walkList = (list) => {
+    if (!Array.isArray(list)) return;
+    for (const item of list) {
+      if (typeof item === 'string') {
+        inspectString(item);
+      } else if (item && typeof item === 'object') {
+        inspectString(item.url);
+        inspectString(item.src);
+        inspectString(item.image);
+        inspectString(item.data);
+        if (Array.isArray(item.photos)) walkList(item.photos);
+        if (Array.isArray(item.solutionPhotos)) walkList(item.solutionPhotos);
+      }
+    }
+  };
+
+  for (const key of ['photosSection1', 'photosSection2', 'photos', 'solutionPhotos', 'sections']) {
+    if (Array.isArray(doc[key])) {
+      walkList(doc[key]);
+    }
+  }
+
+  return filenames;
+}
+
+/**
+ * Cascade-delete InspectionReport photos from both MongoDB (`Inspection-Report-Photos`)
+ * and the local disk cache (`server/public/uploads/inspection-reports/`).
+ *
+ * @param {Iterable<string>} filenames - Specific filenames to remove
+ * @param {string|string[]|null} reportIds - Optional reportId(s) (e.g. `_id`, `reportCode`) to purge all linked photos
+ */
+async function deletePhotosByFilenames(filenames = [], reportIds = null) {
+  const filenameSet = new Set();
+  for (const fn of filenames || []) {
+    const clean = String(fn || '').trim();
+    if (clean && SAFE_FILENAME_REGEX.test(clean) && !clean.includes('..')) {
+      filenameSet.add(clean);
+    }
+  }
+
+  const reportIdList = (Array.isArray(reportIds) ? reportIds : (reportIds ? [reportIds] : []))
+    .map((v) => String(v || '').trim())
+    .filter(Boolean);
+
+  try {
+    if (mongoose.connection.readyState === 1) {
+      const orClauses = [];
+      if (filenameSet.size > 0) {
+        orClauses.push({ filename: { $in: Array.from(filenameSet) } });
+      }
+      if (reportIdList.length > 0) {
+        orClauses.push({ reportId: { $in: reportIdList } });
+      }
+
+      if (orClauses.length > 0) {
+        const query = orClauses.length === 1 ? orClauses[0] : { $or: orClauses };
+        // Collect any additional filenames linked by reportId so their disk cache files are also unlinked
+        if (reportIdList.length > 0) {
+          const linkedDocs = await InspectionReportPhoto.find({ reportId: { $in: reportIdList } })
+            .select('filename')
+            .lean();
+          for (const doc of linkedDocs) {
+            if (doc?.filename && SAFE_FILENAME_REGEX.test(doc.filename) && !doc.filename.includes('..')) {
+              filenameSet.add(doc.filename);
+            }
+          }
+        }
+        await InspectionReportPhoto.deleteMany(query);
+      }
+    }
+  } catch (dbErr) {
+    console.warn('[InspectionPhotoStorage] MongoDB cascade delete warning:', dbErr.message);
+  }
+
+  const resolvedDir = path.resolve(UPLOAD_DIR);
+  for (const filename of filenameSet) {
+    try {
+      const fullPath = path.resolve(UPLOAD_DIR, filename);
+      if (!fullPath.startsWith(resolvedDir + path.sep)) continue;
+      await fs.promises.unlink(fullPath);
+    } catch (fsErr) {
+      if (fsErr && fsErr.code !== 'ENOENT') {
+        console.warn(`[InspectionPhotoStorage] Disk unlink warning (${filename}):`, fsErr.message);
+      }
+    }
+  }
+
+  return Array.from(filenameSet);
+}
+
 module.exports = {
   UPLOAD_DIR,
   PUBLIC_URL_PREFIX,
   offloadSingleBase64Image,
   offloadInspectionReportPhotos,
+  extractUploadFilenames,
+  deletePhotosByFilenames,
   serveInspectionPhoto
 };
