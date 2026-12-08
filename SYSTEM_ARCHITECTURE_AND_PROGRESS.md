@@ -6809,3 +6809,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.45` (`versionCode 30745`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.45.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.45.apk`, `15.13 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.44` to `Release_Archive`), and pushed to `origin main`.
+
+
+### Rule 141 (Workspace Auto-Loaded Rules, Multi-Repository Routing & Mandatory Post-Upgrade Gate):
+1. **Persistent Workspace Rules (`.agent/rules/mandatory-upgrade-protocol.md` & `GEMINI.md`)**:
+   - Created `.agent/rules/mandatory-upgrade-protocol.md` (`trigger: always_on`) and root `GEMINI.md` so Antigravity automatically loads workspace governance rules on every new conversation across all laptops without requiring manual reminders.
+2. **Multi-Repository Path Routing (Zero Confusion)**:
+   - Documented exact local paths and remotes for both repositories:
+     - **Global Gate ERP (`Ghadbans/GG-Project`)**: `d:\GG\GG-Managment2026\ancient-kepler Pro` (Web Portal, Server API, Electron `.exe`, Android `.apk`).
+     - **Zayn WhatsApp Bot (`Ghadbans/whatsapp-gemini-bot`)**: `C:\Users\GG\whatsapp-gemini-bot` (fallback `%USERPROFILE%\whatsapp-gemini-bot` on other laptops).
+   - Enforced automatic routing: whenever a prompt mentions Zayn, WhatsApp city agents (`Beirut`, `Shanghai`, `Zurich`, `Tokyo`, `Cairo`, `Geneva`), `ZAYN_MEMORY.md`, or `whatsapp-gemini-bot`, Antigravity must automatically switch into `C:\Users\GG\whatsapp-gemini-bot`, pull `origin/main`, and read `ZAYN_MEMORY.md` instead of executing git commands inside `ancient-kepler Pro`.
+3. **Mandatory Session-Start & Post-Upgrade Completion Gate (`GG-Project`)**:
+   - Enforced reading `SYSTEM_ARCHITECTURE_AND_PROGRESS.md` before modifying code, and concluding every code upgrade/fix with: (a) synchronized `v3.7.x` version bump across all version files, (b) 0-failure verification via `scripts/pre-build-check.js`, `scripts/security-check.js --auto-start`, and `scripts/regression-check.js --auto-start`, (c) Web + Electron `.exe` + Android `.apk` build & sync when client/mobile/desktop files change, (d) documenting a new numbered Rule in `SYSTEM_ARCHITECTURE_AND_PROGRESS.md`, and (e) committing and pushing to `origin main`.
