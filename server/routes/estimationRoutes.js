@@ -315,6 +315,8 @@ Route.route("/estimation-Information").get(async (req, res) => {
         query.status = { $regex: /^decline$/i };
       } else if (s === 'approved') {
         query.status = { $regex: /^approved$/i };
+      } else if (s === 'converted') {
+        query.status = { $regex: /^converted$/i };
       } else {
         query.status = new RegExp(`^${status.trim()}$`, 'i');
       }
@@ -460,7 +462,8 @@ Route.route("/estimation-Information").get(async (req, res) => {
       draft: 0,
       sent: 0,
       decline: 0,
-      approved: 0
+      approved: 0,
+      converted: 0
     };
 
     statusAggregation.forEach(item => {
@@ -471,6 +474,7 @@ Route.route("/estimation-Information").get(async (req, res) => {
       else if (key === 'sent') statusCounts.sent += cnt;
       else if (key === 'decline') statusCounts.decline += cnt;
       else if (key === 'approved') statusCounts.approved += cnt;
+      else if (key === 'converted') statusCounts.converted += cnt;
     });
 
     res.status(200).json({

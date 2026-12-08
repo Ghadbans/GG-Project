@@ -27,7 +27,7 @@ import { cachedGet } from '../utils/apiCache';
 import { renderStatusBadge } from '../utils/formatUtils';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
-import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded, Assignment as AssignmentIcon, EditNote as EditNoteIcon, Send as SendIcon, Cancel as CancelIcon } from '@mui/icons-material';
+import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded, Assignment as AssignmentIcon, EditNote as EditNoteIcon, Send as SendIcon, Cancel as CancelIcon, SwapHoriz as SwapHorizIcon } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -205,7 +205,8 @@ function EstimateViewAdmin() {
     draft: 0,
     sent: 0,
     decline: 0,
-    approved: 0
+    approved: 0,
+    converted: 0
   });
 
   const limit = isMobile ? 30 : 100;
@@ -282,7 +283,7 @@ function EstimateViewAdmin() {
   const handleCloseLoading = () => {
     setLoadingOpenModal(false);
     setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue);
+    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
   }
   {/** Loading Update View End */ }
 
@@ -299,7 +300,7 @@ function EstimateViewAdmin() {
   const handleDeleteCloseLoading = () => {
     setModalDeleteOpenLoading(false);
     setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue);
+    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
   }
 
   const handleOpenOffline = () => {
@@ -798,7 +799,7 @@ function EstimateViewAdmin() {
                 gridTemplateColumns: {
                   xs: 'repeat(2, 1fr)',
                   sm: 'repeat(3, 1fr)',
-                  md: 'repeat(5, 1fr)',
+                  md: 'repeat(6, 1fr)',
                 },
                 gap: 1,
                 mb: 0.75,
@@ -811,6 +812,7 @@ function EstimateViewAdmin() {
                 { key: 'Sent', label: 'SENT', count: statusCounts.sent, color: '#1976d2', bgLight: '#e3f2fd', icon: <SendIcon sx={{ fontSize: 15, color: '#1976d2' }} /> },
                 { key: 'Decline', label: 'DECLINE', count: statusCounts.decline, color: '#d32f2f', bgLight: '#ffebee', icon: <CancelIcon sx={{ fontSize: 15, color: '#d32f2f' }} /> },
                 { key: 'Approved', label: 'APPROVED', count: statusCounts.approved, color: '#2e7d32', bgLight: '#e8f5e9', icon: <CheckCircleIcon sx={{ fontSize: 15, color: '#2e7d32' }} /> },
+                { key: 'Converted', label: 'CONVERTED', count: statusCounts.converted, color: '#7C3AED', bgLight: '#f3e8ff', icon: <SwapHorizIcon sx={{ fontSize: 15, color: '#7C3AED' }} /> },
               ].map((card) => {
                 const isSelected = statusFilter.toLowerCase() === card.key.toLowerCase();
                 return (
@@ -818,6 +820,7 @@ function EstimateViewAdmin() {
                     key={card.key}
                     onClick={() => handleStatusClick(card.key)}
                     sx={{
+                      minWidth: 0,
                       backgroundColor: '#ffffff',
                       borderRadius: '8px',
                       p: '6px 10px',
@@ -852,14 +855,16 @@ function EstimateViewAdmin() {
                         }}
                       />
                     )}
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.25 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 0.5, mb: 0.25 }}>
                       <Typography
+                        noWrap
                         sx={{
                           fontSize: '9.5px',
                           fontWeight: 700,
                           letterSpacing: '0.4px',
                           color: isSelected ? card.color : '#64748b',
                           textTransform: 'uppercase',
+                          minWidth: 0,
                         }}
                       >
                         {card.label}
@@ -868,6 +873,7 @@ function EstimateViewAdmin() {
                         sx={{
                           width: 22,
                           height: 22,
+                          flexShrink: 0,
                           borderRadius: '50%',
                           backgroundColor: card.bgLight,
                           display: 'flex',
