@@ -247,7 +247,9 @@ export default function AppUpdateModal() {
     setOpen(false);
   };
 
-  const releaseNotes = Array.isArray(serverInfo?.releaseNotes) ? serverInfo.releaseNotes : [];
+  const releaseNotes = Array.isArray(serverInfo?.releaseNotes)
+    ? serverInfo.releaseNotes.slice(0, 3)
+    : [];
 
   if (!isElectron && !isAndroid) {
     return null;

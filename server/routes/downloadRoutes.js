@@ -3,14 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.46';
+const APP_VERSION = '3.7.47';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Auto-Updater Clean Relaunch & Compact What\'s New (v3.7.47): Fixed Electron Restart & Install so Global Gate automatically relaunches to the login screen after silent NSIS installation (triggering quitAndInstall before window teardown and guarding window-all-closed), and capped What\'s New release notes to the latest 3 updates.',
   'Quotation CONVERTED KPI Status Filter Card (v3.7.46): Added a 6th equal-width purple CONVERTED KPI status filter card next to APPROVED in the Quotation module (Desktop, Web & Mobile), wired live branch-aware converted count aggregation and explicit status filtering in GET /endpoint/estimation-Information, and preserved active status filters across post-edit/delete refreshes.',
-  'Mobile Items Detail White-Screen Crash Fix & Error Boundary (v3.7.45): Fixed ReferenceError (doc is not defined) in MobileDocumentPrintModal triggered when tapping any item in the Capacitor Android mobile app, hardened MobileDetailSheet/MobileCardList/ItemInformationVIew against null/partial fields and relative image URLs, and added recoverable ErrorBoundary wrappers with a Go Back action across mobile item details and app routes.',
-  'Inspection Report Photo Compression & 16MB BSON Limit Fix (v3.7.44): Added client-side HTML5 Canvas JPEG compression (max 1400px, quality 0.78) for Section 1 & Section 2 inspection photos and oversized legacy Base64 entries, plus server-side Base64 offload to /uploads/inspection-reports/<filename>.jpg with durable MongoDB photo backup so large reports save reliably without RangeError [ERR_OUT_OF_RANGE].',
-  'Auto-Updater Clean Restart Fix (v3.7.43): Fixed "Global Gate cannot be closed" during auto-update Restart & Install by setting isInstallingUpdate=true and force-destroying all open Electron windows before autoUpdater.quitAndInstall so dirty forms/beforeunload never block NSIS installation.',
-  'Desktop Lockout, Lag & Close Freeze Fix (v3.7.42): Fixed ERR_INSUFFICIENT_RESOURCES request storm in Maintenance autocomplete and ItemThumbnail (lazy viewport loading + concurrency queue), fixed false "document is currently being edited" lockout on heartbeat 404 with auto-reacquire + 2-minute TTL + proper session lock release, resolved "Go Back" / Unsaved Changes z-index deadlock across all 9 locked edit forms, and added Electron will-prevent-unload confirmation so the .exe window can always close cleanly.'
+  'Mobile Items Detail White-Screen Crash Fix & Error Boundary (v3.7.45): Fixed ReferenceError (doc is not defined) in MobileDocumentPrintModal triggered when tapping any item in the Capacitor Android mobile app, hardened MobileDetailSheet/MobileCardList/ItemInformationVIew against null/partial fields and relative image URLs, and added recoverable ErrorBoundary wrappers with a Go Back action across mobile item details and app routes.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
@@ -116,7 +114,7 @@ router.get('/version', (req, res) => {
     version: APP_VERSION,
     minSupportedVersion: MIN_SUPPORTED_VERSION,
     forceUpdate: false,
-    releaseNotes: RELEASE_NOTES,
+    releaseNotes: RELEASE_NOTES.slice(0, 3),
     appName: 'Global Gate Management System',
     android: {
       available: !!apkPath,

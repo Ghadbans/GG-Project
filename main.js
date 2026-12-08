@@ -348,6 +348,7 @@ app.on('activate', () => {
 })
 
 app.on('window-all-closed', () => {
+  if (isInstallingUpdate) return;
   if (process.platform !== 'darwin') {
     app.quit()
   }
@@ -940,6 +941,12 @@ ipcMain.handle('updater-install', async () => {
   if (!autoUpdater) return { ok: false, error: 'autoUpdater unavailable' };
   isInstallingUpdate = true;
   setImmediate(() => {
+    // 1. Trigger quitAndInstall(true, true) FIRST so electron-updater sets
+    //    quitAndInstallCalled = true and spawns NSIS with isForceRunAfter = true
+    //    (automatically relaunching Global Gate to the login screen after silent install).
+    autoUpdater.quitAndInstall(true, true);
+    // 2. Force-destroy all open windows right away so dirty forms / beforeunload
+    //    never block app.quit() or cause "Global Gate cannot be closed".
     try {
       BrowserWindow.getAllWindows().forEach((w) => {
         if (w && !w.isDestroyed()) {
@@ -950,7 +957,6 @@ ipcMain.handle('updater-install', async () => {
     } catch (e) {
       console.warn('[AutoUpdater] Error destroying windows before install:', e.message);
     }
-    autoUpdater.quitAndInstall(true, true);
   });
   return { ok: true };
 });

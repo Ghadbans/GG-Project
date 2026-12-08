@@ -6835,3 +6835,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.46` (`versionCode 30746`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.46.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.46.apk`, `15.13 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.45` to `Release_Archive`), and pushed to `origin main`.
+
+
+### Rule 143 (v3.7.47 - Auto-Updater Clean Relaunch Fix & 3-Update Cap in "WHAT'S NEW"):
+1. **Electron Auto-Updater Relaunch Fix (`main.js`)**:
+   - Fixed the regression introduced in v3.7.43 where calling `w.destroy()` before `autoUpdater.quitAndInstall(true, true)` fired `window-all-closed` -> `app.quit()` first, causing `electron-updater`'s `autoInstallOnAppQuit` handler to run `install(true, false)` (`isForceRunAfter = false`, closing without relaunching) and ignore the subsequent `quitAndInstall(true, true)`.
+   - Guarded `app.on('window-all-closed', ...)` with `if (isInstallingUpdate) return;` and reordered `ipcMain.handle('updater-install', ...)` to call `autoUpdater.quitAndInstall(true, true)` **first** (setting `quitAndInstallCalled = true` and spawning NSIS with `isForceRunAfter = true`) and immediately destroy all open windows right after in the same tick, preventing both dirty-form `beforeunload` hangs and silent exit without relaunch.
+2. **Strict 3-Update Cap in "WHAT'S NEW" (`server/routes/downloadRoutes.js`, `src/js/component/AppUpdateModal.js`)**:
+   - Trimmed `RELEASE_NOTES` in `downloadRoutes.js` to keep only the latest 3 updates (`v3.7.47`, `v3.7.46`, `v3.7.45`) and returned `RELEASE_NOTES.slice(0, 3)` in `GET /download/version`.
+   - Added `.slice(0, 3)` in `AppUpdateModal.js` so the update dialog never renders more than 3 entries. Always maintain at most 3 entries in `RELEASE_NOTES` on future upgrades.
+3. **Version Synchronization, Verification & Builds (`v3.7.47`)**:
+   - Synchronized `3.7.47` (`versionCode 30747`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Verified `node --check main.js`, `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.47.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.47.apk`, `15.13 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.46` to `Release_Archive`), and pushed to `origin main`.

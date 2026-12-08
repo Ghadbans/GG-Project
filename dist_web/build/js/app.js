@@ -126427,7 +126427,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.46"};
+module.exports = {"rE":"3.7.47"};
 
 /***/ },
 
@@ -142896,7 +142896,7 @@ function AppUpdateModal() {
     snoozedVersionRef.current = (serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.version) || null;
     setOpen(false);
   };
-  var releaseNotes = Array.isArray(serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.releaseNotes) ? serverInfo.releaseNotes : [];
+  var releaseNotes = Array.isArray(serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.releaseNotes) ? serverInfo.releaseNotes.slice(0, 3) : [];
   if (!isElectron && !isAndroid) {
     return null;
   }
