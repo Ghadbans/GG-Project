@@ -354,6 +354,7 @@ var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] *
   };
 });
 function ItemViewLayout() {
+  var _user$data, _user$data2, _user$data3;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_17__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_17__/* .useNavigate */ .Zp)();
@@ -379,11 +380,12 @@ function ItemViewLayout() {
     var fetchItem = /*#__PURE__*/function () {
       var _ref5 = _asyncToGenerator(function* () {
         try {
+          var _res$data;
           var selectedBranch = localStorage.getItem('selectedBranch') || 'HQ';
           var branchQuery = selectedBranch && selectedBranch !== 'ALL' ? "?branchId=".concat(selectedBranch) : '';
           var res = yield axios__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_21__/* .ENDPOINT_URL */ .m, "/item").concat(branchQuery));
           // Preserve newest to oldest order from backend
-          setItems(res.data.data || []);
+          setItems(Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -453,14 +455,14 @@ function ItemViewLayout() {
       color: 'white'
     }
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
-    name: user.data.userName,
-    role: user.data.role
+    name: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '',
+    role: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || ''
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     sx: {
       marginLeft: '10px',
       marginRight: '10px'
     }
-  }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+  }, (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {

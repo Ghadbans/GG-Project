@@ -92760,6 +92760,195 @@ function RevenueExpensesAll(_ref3) {
 
 /***/ },
 
+/***/ 54168
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+
+class ErrorBoundary extends react__WEBPACK_IMPORTED_MODULE_0__.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      hasError: false,
+      error: null,
+      errorInfo: null
+    };
+    this.handleGoBack = this.handleGoBack.bind(this);
+    this.handleReload = this.handleReload.bind(this);
+  }
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      error
+    };
+  }
+  componentDidCatch(error, errorInfo) {
+    this.setState({
+      error,
+      errorInfo
+    });
+    console.error("Uncaught error:", error, errorInfo);
+  }
+  componentDidUpdate(prevProps) {
+    if (this.state.hasError && this.props.resetKey !== prevProps.resetKey) {
+      this.setState({
+        hasError: false,
+        error: null,
+        errorInfo: null
+      });
+    }
+  }
+  handleGoBack() {
+    this.setState({
+      hasError: false,
+      error: null,
+      errorInfo: null
+    });
+    if (typeof this.props.onReset === 'function') {
+      this.props.onReset();
+      return;
+    }
+    if (typeof window !== 'undefined') {
+      if (window.history && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.hash = '#/AdminHome';
+      }
+    }
+  }
+  handleReload() {
+    this.setState({
+      hasError: false,
+      error: null,
+      errorInfo: null
+    });
+    if (typeof window !== 'undefined') {
+      window.location.reload();
+    }
+  }
+  render() {
+    if (this.state.hasError) {
+      var title = this.props.title || 'Unable to display this view';
+      var message = this.props.message || 'An unexpected rendering error occurred. You can safely go back without losing your session.';
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          padding: '24px 16px',
+          backgroundColor: '#F8FAFC',
+          minHeight: this.props.inline ? '260px' : '100vh',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxSizing: 'border-box',
+          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          maxWidth: '460px',
+          width: '100%',
+          backgroundColor: '#FFFFFF',
+          borderRadius: '14px',
+          border: '1px solid #FECACA',
+          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+          padding: '22px',
+          color: '#1E293B'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          display: 'inline-block',
+          padding: '4px 10px',
+          borderRadius: '999px',
+          backgroundColor: '#FEE2E2',
+          color: '#B91C1C',
+          fontSize: '11px',
+          fontWeight: 700,
+          letterSpacing: '0.04em',
+          textTransform: 'uppercase',
+          marginBottom: '10px'
+        }
+      }, "Display Error Recovered"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", {
+        style: {
+          margin: '0 0 8px 0',
+          fontSize: '18px',
+          fontWeight: 800,
+          color: '#0F172A'
+        }
+      }, title), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+        style: {
+          margin: '0 0 18px 0',
+          fontSize: '13.5px',
+          lineHeight: 1.5,
+          color: '#475569'
+        }
+      }, message), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          display: 'flex',
+          gap: '10px',
+          flexWrap: 'wrap'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+        type: "button",
+        onClick: this.handleGoBack,
+        style: {
+          flex: 1,
+          minWidth: '120px',
+          padding: '10px 16px',
+          borderRadius: '8px',
+          border: 'none',
+          backgroundColor: '#30368a',
+          color: '#FFFFFF',
+          fontSize: '14px',
+          fontWeight: 700,
+          cursor: 'pointer'
+        }
+      }, "Go Back"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+        type: "button",
+        onClick: this.handleReload,
+        style: {
+          flex: 1,
+          minWidth: '120px',
+          padding: '10px 16px',
+          borderRadius: '8px',
+          border: '1px solid #CBD5E1',
+          backgroundColor: '#FFFFFF',
+          color: '#334155',
+          fontSize: '14px',
+          fontWeight: 600,
+          cursor: 'pointer'
+        }
+      }, "Reload App")), this.state.error && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("details", {
+        style: {
+          marginTop: '14px',
+          fontSize: '11.5px',
+          color: '#64748B',
+          whiteSpace: 'pre-wrap'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("summary", {
+        style: {
+          cursor: 'pointer',
+          fontWeight: 600
+        }
+      }, "Technical details"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          marginTop: '6px',
+          padding: '8px',
+          backgroundColor: '#F8FAFC',
+          borderRadius: '6px',
+          overflowX: 'auto'
+        }
+      }, String(this.state.error)))));
+    }
+    return this.props.children;
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ErrorBoundary);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 71510
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -126238,7 +126427,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.44"};
+module.exports = {"rE":"3.7.45"};
 
 /***/ },
 
@@ -126370,7 +126559,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"41855f55e3314ec75bc2","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"6b7a46b223652b5353aa","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","806":"7da966654afd17d729dc","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"88ffc3d8e2a5eb15f8d7","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"6555eab565aeb696e052","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"dc903d97ca881e09a0e1","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"e458b562033416bb0a68","2605":"c16f8e5eb969bddd2f67","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"c17bfbd51800efc97ed4","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"5362b4306366ca9ab405","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"98b077251f3d0bcade4d","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"9d2bba797a4414ead561","3741":"f25d632c89802b21ef26","3808":"19bce0e1ba683ba1fd28","3970":"a4baef99950fa74a0ea0","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"1bf7a1bd4dc0ca524a76","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"3731442914b0cb79ad23","4444":"7334ae58c72b5f1e99b2","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"7d62251ba33ebb176465","5394":"bf0208549d650458b17a","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"1997c8d1deada7345a5e","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"cea452c64f2a0f35b2ab","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"ea60d27d2a4ea64b60ce","7384":"12aceae4b2baa46f170f","7405":"09a6309e006c30f2b62b","7444":"b53c12d6ba889fd7ff49","7445":"931a88e56b2fbb7a3edf","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"dcb892c89a5432b9b7d9","7801":"b5e1f29a690162e23c1b","7897":"42b68b102d3b2180b395","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"30b13cd76f3b1e814546","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"fd6ba8cd2e063ff68053","9419":"0366c6e5e8ebf07a3a4b","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"951ba2bd01b5df716c66","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"f71596ffdb3f6b0401ca","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"41855f55e3314ec75bc2","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"6b7a46b223652b5353aa","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","806":"08a33d93a64b455a7355","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"22c220aeb07536248772","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"c16f8e5eb969bddd2f67","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"c17bfbd51800efc97ed4","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"98b077251f3d0bcade4d","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"9d2bba797a4414ead561","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"a4baef99950fa74a0ea0","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"1bf7a1bd4dc0ca524a76","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"09e70c6ca5d9a3e2be3e","5394":"bf0208549d650458b17a","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"1997c8d1deada7345a5e","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"cea452c64f2a0f35b2ab","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"ea60d27d2a4ea64b60ce","7384":"43163f91033f758306e7","7405":"09a6309e006c30f2b62b","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"dcb892c89a5432b9b7d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"30b13cd76f3b1e814546","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -143179,8 +143368,11 @@ function GlobalUnsavedGuard() {
     }
   }, "Save Changes")));
 }
+// EXTERNAL MODULE: ./src/js/ErrorBoundary.js
+var ErrorBoundary = __webpack_require__(54168);
 ;// ./src/js/App.js
 /* unused harmony import specifier */ var App_React;
+
 
 
 
@@ -143252,7 +143444,9 @@ function AppLayoutWrapper(_ref) {
       }
     }
   }, [isMobile]);
-  return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(component_NativeBackHandler, null), /*#__PURE__*/react.createElement(GlobalUnsavedGuard, null), /*#__PURE__*/react.createElement(AppUpdateModal, null), isMobile ? /*#__PURE__*/react.createElement(component_MobileLayout, null, children) : children);
+  return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(component_NativeBackHandler, null), /*#__PURE__*/react.createElement(GlobalUnsavedGuard, null), /*#__PURE__*/react.createElement(AppUpdateModal, null), /*#__PURE__*/react.createElement(ErrorBoundary/* default */.A, {
+    resetKey: location.pathname
+  }, isMobile ? /*#__PURE__*/react.createElement(component_MobileLayout, null, children) : children));
 }
 
 // --- CORE ADMIN VIEWS ---
@@ -143506,7 +143700,10 @@ function App_App() {
     element: /*#__PURE__*/react.createElement(ItemViewLayout, null)
   }, /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: ":id",
-    element: /*#__PURE__*/react.createElement(ItemInformationVIew, null)
+    element: /*#__PURE__*/react.createElement(ErrorBoundary/* default */.A, {
+      title: "Unable to display item details",
+      inline: true
+    }, /*#__PURE__*/react.createElement(ItemInformationVIew, null))
   })), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "ItemFormClone/:id",
     element: /*#__PURE__*/react.createElement(ItemFormClone, null)

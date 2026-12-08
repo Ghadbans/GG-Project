@@ -18,6 +18,7 @@ import MobileLayout from './component/MobileLayout';
 import NativeBackHandler from './component/NativeBackHandler';
 import AppUpdateModal from './component/AppUpdateModal';
 import GlobalUnsavedGuard from './component/GlobalUnsavedGuard';
+import ErrorBoundary from './ErrorBoundary';
 
 import { isNativeMobile, useIsMobile } from './utils/isMobile';
 
@@ -81,7 +82,9 @@ function AppLayoutWrapper({ children }) {
       <NativeBackHandler />
       <GlobalUnsavedGuard />
       <AppUpdateModal />
-      {isMobile ? <MobileLayout>{children}</MobileLayout> : children}
+      <ErrorBoundary resetKey={location.pathname}>
+        {isMobile ? <MobileLayout>{children}</MobileLayout> : children}
+      </ErrorBoundary>
     </>
   );
 }
@@ -322,7 +325,14 @@ function App() {
             <Route path='ItemForm' element={<ItemForm />}></Route>
             <Route path='ItemFormUpdate/:id' element={<ItemFormUpdate />}></Route>
             <Route path='ItemInfo' element={<ItemViewLayout />}>
-              <Route path=':id' element={<ItemInformationVIew />} />
+              <Route
+                path=':id'
+                element={
+                  <ErrorBoundary title="Unable to display item details" inline>
+                    <ItemInformationVIew />
+                  </ErrorBoundary>
+                }
+              />
             </Route>
             <Route path='ItemFormClone/:id' element={<ItemFormClone />}></Route>
             <Route path='ItemCommentForm/:id' element={<ItemCommentForm />}></Route>

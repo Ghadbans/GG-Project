@@ -3068,6 +3068,8 @@ var permissionUtils = __webpack_require__(13266);
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/utils/formatUtils.js
 var formatUtils = __webpack_require__(37402);
+// EXTERNAL MODULE: ./src/js/ErrorBoundary.js
+var ErrorBoundary = __webpack_require__(54168);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
 var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
@@ -3096,6 +3098,9 @@ var Add = __webpack_require__(16718);
 var Inventory2Outlined = __webpack_require__(53225);
 // EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
 var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 // EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
 var react_toastify_esm = __webpack_require__(99571);
 // EXTERNAL MODULE: ./src/js/utils/modalBackManager.js
@@ -3189,7 +3194,7 @@ function formatMoney(val) {
   });
 }
 function MobileDocumentPrintModal(_ref) {
-  var _record$_id, _record$customerName, _record$customerName2, _record$customerName3, _record$createdAt, _ref8, _record$subTotal, _record$discount, _ref9, _record$shippingFee, _ref0, _ref1, _ref10, _record$totalInvoice, _record$balanceDue, _doc, _doc2, _doc3, _doc4, _doc5;
+  var _record$_id, _record$customerName, _record$customerName2, _record$customerName3, _record$createdAt, _ref8, _record$subTotal, _record$discount, _ref9, _record$shippingFee, _ref0, _ref1, _ref10, _record$totalInvoice, _record$balanceDue;
   var open = _ref.open,
     onClose = _ref.onClose,
     record = _ref.record,
@@ -3198,7 +3203,7 @@ function MobileDocumentPrintModal(_ref) {
   var _useCompanyProfile = (0,useCompanyProfile/* default */.A)(),
     getBranchDetails = _useCompanyProfile.getBranchDetails;
   var printContentRef = (0,react.useRef)(null);
-  if (!record) return null;
+  if (!open || !record) return null;
   var branchId = (record === null || record === void 0 ? void 0 : record.branchId) || localStorage.getItem('selectedBranch') || 'HQ';
   var company = getBranchDetails(branchId) || {
     companyName: 'GLOBAL GATE SARL',
@@ -3234,7 +3239,7 @@ function MobileDocumentPrintModal(_ref) {
   var defectDesc = safeText((record === null || record === void 0 ? void 0 : record.defectDescription) || (record === null || record === void 0 ? void 0 : record.defect) || '');
   var maintenanceSubj = itemDesc && defectDesc ? "".concat(itemDesc, " - ").concat(defectDesc) : itemDesc || defectDesc;
   var subject = safeText((record === null || record === void 0 ? void 0 : record.invoiceSubject) || (record === null || record === void 0 ? void 0 : record.subject) || maintenanceSubj || (record === null || record === void 0 ? void 0 : record.reason) || '');
-  var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record === null || record === void 0 ? void 0 : record.items) || (record === null || record === void 0 ? void 0 : record.itemInfo) || [];
+  var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : [];
   var calcSubTotal = lineItems.reduce((acc, it) => {
     var _ref2, _ref3, _it$itemQty, _ref4, _ref5, _ref6, _it$itemRate, _ref7, _it$itemAmount;
     var qty = Number((_ref2 = (_ref3 = (_it$itemQty = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref3 !== void 0 ? _ref3 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref2 !== void 0 ? _ref2 : 1);
@@ -3852,7 +3857,7 @@ function MobileDocumentPrintModal(_ref) {
     sx: {
       color: '#475569'
     }
-  }, "Sub Total ", !((_doc = doc) !== null && _doc !== void 0 && _doc.CheckTvA || Number(((_doc2 = doc) === null || _doc2 === void 0 ? void 0 : _doc2.tax) || 0) > 0) && /*#__PURE__*/react.createElement("span", {
+  }, "Sub Total ", !(record !== null && record !== void 0 && record.CheckTvA || Number((record === null || record === void 0 ? void 0 : record.tax) || 0) > 0) && /*#__PURE__*/react.createElement("span", {
     style: {
       color: '#94a3b8'
     }
@@ -3900,7 +3905,7 @@ function MobileDocumentPrintModal(_ref) {
       fontWeight: 700,
       color: '#0f172a'
     }
-  }, formatMoney(shipping))), (((_doc3 = doc) === null || _doc3 === void 0 ? void 0 : _doc3.CheckTvA) || Number(((_doc4 = doc) === null || _doc4 === void 0 ? void 0 : _doc4.tax) || 0) > 0) && /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, formatMoney(shipping))), ((record === null || record === void 0 ? void 0 : record.CheckTvA) || Number((record === null || record === void 0 ? void 0 : record.tax) || 0) > 0) && /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -3919,7 +3924,7 @@ function MobileDocumentPrintModal(_ref) {
       fontWeight: 700,
       color: '#0f172a'
     }
-  }, formatMoney(((_doc5 = doc) === null || _doc5 === void 0 ? void 0 : _doc5.tax) || 0))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, formatMoney((record === null || record === void 0 ? void 0 : record.tax) || 0))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -4133,6 +4138,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 function MobileDetailSheet_safeText(val) {
   var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
   if (val === null || val === undefined) return fallback;
@@ -4180,6 +4186,12 @@ function MobileDetailSheet_formatMoney(val) {
     maximumFractionDigits: 2
   });
 }
+function sanitizeRecordId(rawId) {
+  if (rawId === null || rawId === undefined) return '';
+  var str = String(rawId).trim();
+  if (!str || str === 'null' || str === 'undefined') return '';
+  return str;
+}
 function getItemImageSrc(item) {
   if (!item) return null;
   var candidates = [item.data, item.image, item.img, item.picture, item.photo, item.itemImage, item.imageUrl, item.imageURL, item.imagesURL];
@@ -4189,9 +4201,13 @@ function getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       var trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return "".concat(apiConfig/* ENDPOINT_URL */.m).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      }
+      if (trimmed.startsWith('/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed);
       }
     }
   }
@@ -4295,12 +4311,12 @@ function MobileDetailSheet(_ref) {
   var cameraInputRef = (0,react.useRef)(null);
   var fetchAttachments = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* () {
-      var docId = (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id);
-      if (!docId) return;
+      var docId = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
+      if (!docId || type === 'items' || type === 'tech_store') return;
       try {
         var _res$data, _res$data2;
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/attachments/").concat(docId));
-        var list = ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+        var list = Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : [];
         setAttachmentsList(list);
         setAttachmentCount(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.count) || list.length || 0);
       } catch (err) {
@@ -4312,13 +4328,14 @@ function MobileDetailSheet(_ref) {
     };
   }();
   (0,react.useEffect)(() => {
-    if (open && (record !== null && record !== void 0 && record._id || record !== null && record !== void 0 && record.id)) {
+    var docId = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
+    if (open && docId && type !== 'items' && type !== 'tech_store') {
       fetchAttachments();
     } else {
       setAttachmentsList([]);
       setAttachmentCount(0);
     }
-  }, [open, record === null || record === void 0 ? void 0 : record._id, record === null || record === void 0 ? void 0 : record.id]);
+  }, [open, record === null || record === void 0 ? void 0 : record._id, record === null || record === void 0 ? void 0 : record.id, type]);
   var handleDirectCameraCapture = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* (e) {
       var _user$data, _user$data2;
@@ -4342,7 +4359,7 @@ function MobileDetailSheet(_ref) {
       var documentType = typeMapping[type] || 'Invoice';
       var docNumber = '';
       if (type === 'invoices') docNumber = "INV-".concat(String((record === null || record === void 0 ? void 0 : record.invoiceNumber) || '').padStart(6, '0'));else if (type === 'quotations' || type === 'estimates') docNumber = "Q-".concat(String((record === null || record === void 0 ? void 0 : record.estimateNumber) || '').padStart(6, '0'));else if (type === 'maintenance' || type === 'maintenance_orders') docNumber = MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.serviceNumber) || (record === null || record === void 0 ? void 0 : record.orderNumber) || (record === null || record === void 0 ? void 0 : record.maintenanceNumber));else if (type === 'projects') docNumber = "P-".concat(String((record === null || record === void 0 ? void 0 : record.projectNumber) || '').padStart(6, '0'));
-      var finalFileName = file.name && file.name !== 'image.jpg' && file.name !== 'input_file.jpg' ? file.name : "".concat(docNumber || 'Photo', "_").concat(dayjs().format('YYYYMMDD_HHmmss'), ".jpg");
+      var finalFileName = file.name && file.name !== 'image.jpg' && file.name !== 'input_file.jpg' ? file.name : "".concat(docNumber || 'Photo', "_").concat(dayjs_min_default()().format('YYYYMMDD_HHmmss'), ".jpg");
       var formData = new FormData();
       formData.append('files', file, finalFileName);
       formData.append('documentId', docId);
@@ -4585,8 +4602,8 @@ function MobileDetailSheet(_ref) {
   };
   if (!record) return null;
   try {
-    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName2, _record$customerName3, _record$customerName4, _record$customerName5, _ref27, _record$subTotal, _record$discount, _ref28, _record$shippingFee, _record$shippingFee2;
-    var id = (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id);
+    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _record$itemUpc2, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemQuantity2, _ref16, _ref17, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName2, _record$customerName3, _record$customerName4, _record$customerName5, _ref29, _record$subTotal, _record$discount, _ref30, _record$shippingFee, _record$shippingFee2;
+    var id = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
     var isTechStore = type === 'tech_store' || isTechnician;
     var isItem = type === 'items' || isTechStore;
 
@@ -4594,7 +4611,7 @@ function MobileDetailSheet(_ref) {
     var title = 'Record Detail';
     var refNum = '';
     var customerName = MobileDetailSheet_safeText((record === null || record === void 0 || (_record$customerName = record.customerName) === null || _record$customerName === void 0 ? void 0 : _record$customerName.customerName) || (record === null || record === void 0 ? void 0 : record.customerName) || (record === null || record === void 0 ? void 0 : record.customer) || (record === null || record === void 0 ? void 0 : record.Customer) || (record === null || record === void 0 ? void 0 : record.clientName));
-    var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record === null || record === void 0 ? void 0 : record.items) || (record === null || record === void 0 ? void 0 : record.itemInfo) || [];
+    var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : [];
     var calcLineTotal = lineItems.reduce((acc, it) => {
       var _ref5, _ref6, _it$itemQty, _ref7, _ref8, _ref9, _it$itemRate;
       var qty = Number((_ref5 = (_ref6 = (_it$itemQty = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref6 !== void 0 ? _ref6 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref5 !== void 0 ? _ref5 : 1);
@@ -4636,6 +4653,7 @@ function MobileDetailSheet(_ref) {
 
     // Handle Edit Navigation
     var handleEdit = () => {
+      if (!id) return;
       if (isConverted) {
         alert("This maintenance order has been converted to an invoice. You cannot edit it until the converted invoice is deleted.");
         return;
@@ -4827,16 +4845,39 @@ function MobileDetailSheet(_ref) {
         color: '#64748B',
         mt: 0.5
       }
-    }, "Code: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCode) || (record === null || record === void 0 ? void 0 : record.code) || (record === null || record === void 0 || (_record$itemUpc = record.itemUpc) === null || _record$itemUpc === void 0 ? void 0 : _record$itemUpc.newCode) || (record === null || record === void 0 ? void 0 : record.itemUpc), 'N/A')), (record === null || record === void 0 ? void 0 : record.category) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
-      label: MobileDetailSheet_safeText(record.category),
+    }, "Code: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCode) || (record === null || record === void 0 ? void 0 : record.code) || (record !== null && record !== void 0 && (_record$itemUpc = record.itemUpc) !== null && _record$itemUpc !== void 0 && _record$itemUpc.newCode ? "".concat(record.itemUpc.newCode).concat((_record$itemUpc2 = record.itemUpc) !== null && _record$itemUpc2 !== void 0 && _record$itemUpc2.itemNumber ? "-0".concat(record.itemUpc.itemNumber) : '') : record === null || record === void 0 ? void 0 : record.itemUpc), 'N/A')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: 0.8,
+        mt: 1
+      }
+    }, ((record === null || record === void 0 ? void 0 : record.itemCategory) || (record === null || record === void 0 ? void 0 : record.category)) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCategory) || (record === null || record === void 0 ? void 0 : record.category)),
       size: "small",
       sx: {
-        mt: 1,
         backgroundColor: '#f1f5f9',
         fontWeight: 600,
         color: '#475569'
       }
-    })), !isTechStore && /*#__PURE__*/react.createElement(Card/* default */.A, {
+    }), (record === null || record === void 0 ? void 0 : record.itemBrand) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText(record.itemBrand),
+      size: "small",
+      sx: {
+        backgroundColor: '#eef2ff',
+        fontWeight: 600,
+        color: '#30368a'
+      }
+    }), (record === null || record === void 0 ? void 0 : record.itemStore) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText(record.itemStore),
+      size: "small",
+      sx: {
+        backgroundColor: '#f0fdf4',
+        fontWeight: 600,
+        color: '#15803d'
+      }
+    }))), !isTechStore && /*#__PURE__*/react.createElement(Card/* default */.A, {
       sx: {
         borderRadius: 3.5,
         p: 2.5,
@@ -4870,7 +4911,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#10B981'
       }
-    }, Number((_ref12 = (_ref13 = (_record$itemQuantity = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity !== void 0 ? _record$itemQuantity : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref13 !== void 0 ? _ref13 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref12 !== void 0 ? _ref12 : 0))), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    }, Number.isFinite(Number((_ref12 = (_ref13 = (_record$itemQuantity = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity !== void 0 ? _record$itemQuantity : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref13 !== void 0 ? _ref13 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref12 !== void 0 ? _ref12 : 0)) ? Number((_ref14 = (_ref15 = (_record$itemQuantity2 = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity2 !== void 0 ? _record$itemQuantity2 : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref15 !== void 0 ? _ref15 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref14 !== void 0 ? _ref14 : 0) : 0, record !== null && record !== void 0 && record.unit ? " ".concat(MobileDetailSheet_safeText(record.unit)) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       sx: {
         color: '#94A3B8'
@@ -4881,7 +4922,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#30368a'
       }
-    }, MobileDetailSheet_formatMoney(Number((_ref14 = (_ref15 = (_record$itemSellingPr = record === null || record === void 0 ? void 0 : record.itemSellingPrice) !== null && _record$itemSellingPr !== void 0 ? _record$itemSellingPr : record === null || record === void 0 ? void 0 : record.Sell) !== null && _ref15 !== void 0 ? _ref15 : record === null || record === void 0 ? void 0 : record.sellPrice) !== null && _ref14 !== void 0 ? _ref14 : 0)))))), Boolean((record === null || record === void 0 ? void 0 : record.itemDescription) || (record === null || record === void 0 ? void 0 : record.description) || (record === null || record === void 0 ? void 0 : record.specifications)) && /*#__PURE__*/react.createElement(Card/* default */.A, {
+    }, MobileDetailSheet_formatMoney(Number((_ref16 = (_ref17 = (_record$itemSellingPr = record === null || record === void 0 ? void 0 : record.itemSellingPrice) !== null && _record$itemSellingPr !== void 0 ? _record$itemSellingPr : record === null || record === void 0 ? void 0 : record.Sell) !== null && _ref17 !== void 0 ? _ref17 : record === null || record === void 0 ? void 0 : record.sellPrice) !== null && _ref16 !== void 0 ? _ref16 : 0)))))), Boolean((record === null || record === void 0 ? void 0 : record.itemDescription) || (record === null || record === void 0 ? void 0 : record.description) || (record === null || record === void 0 ? void 0 : record.specifications)) && /*#__PURE__*/react.createElement(Card/* default */.A, {
       sx: {
         borderRadius: 3.5,
         p: 2.5,
@@ -5147,14 +5188,14 @@ function MobileDetailSheet(_ref) {
         display: 'block'
       }
     }, "Parts / Items Used (", lineItems.length, ")"), lineItems.map((it, idx) => {
-      var _it$itemName, _ref16, _ref17, _it$itemQty2, _ref18, _ref19, _ref20, _it$itemRate2, _it$itemAmount;
+      var _it$itemName, _ref18, _ref19, _it$itemQty2, _ref20, _ref21, _ref22, _it$itemRate2, _it$itemAmount;
       var rawItemName = typeof (it === null || it === void 0 ? void 0 : it.itemName) === 'object' ? it === null || it === void 0 || (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName : it === null || it === void 0 ? void 0 : it.itemName;
       var rawDesc = (it === null || it === void 0 ? void 0 : it.itemDescription) || (it === null || it === void 0 ? void 0 : it.description) || '';
       var isCustomEmpty = !rawItemName || String(rawItemName).trim().toLowerCase() === 'empty';
       var itName = isCustomEmpty ? rawDesc || "Custom Part #".concat(idx + 1) : rawItemName || rawDesc || "Item #".concat(idx + 1);
       var itSubDesc = !isCustomEmpty && rawDesc && rawDesc !== rawItemName ? rawDesc : '';
-      var qty = Number((_ref16 = (_ref17 = (_it$itemQty2 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref17 !== void 0 ? _ref17 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref16 !== void 0 ? _ref16 : 1);
-      var rate = Number((_ref18 = (_ref19 = (_ref20 = (_it$itemRate2 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref20 !== void 0 ? _ref20 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref19 !== void 0 ? _ref19 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref18 !== void 0 ? _ref18 : 0);
+      var qty = Number((_ref18 = (_ref19 = (_it$itemQty2 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref19 !== void 0 ? _ref19 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref18 !== void 0 ? _ref18 : 1);
+      var rate = Number((_ref20 = (_ref21 = (_ref22 = (_it$itemRate2 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref22 !== void 0 ? _ref22 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref21 !== void 0 ? _ref21 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref20 !== void 0 ? _ref20 : 0);
       var lineAmount = Number((_it$itemAmount = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount !== void 0 ? _it$itemAmount : qty * rate);
       var showPrices = canViewCosts && type === 'maintenance';
       return /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -6081,11 +6122,11 @@ function MobileDetailSheet(_ref) {
         display: 'block'
       }
     }, "Items & Services (", lineItems.length, ")"), lineItems.map((it, idx) => {
-      var _it$itemName2, _it$itemName3, _ref21, _ref22, _it$itemQty3, _ref23, _ref24, _ref25, _it$itemRate3, _ref26, _it$itemAmount2;
+      var _it$itemName2, _it$itemName3, _ref23, _ref24, _it$itemQty3, _ref25, _ref26, _ref27, _it$itemRate3, _ref28, _it$itemAmount2;
       var itName = MobileDetailSheet_safeText((it === null || it === void 0 || (_it$itemName2 = it.itemName) === null || _it$itemName2 === void 0 ? void 0 : _it$itemName2.itemName) || (it === null || it === void 0 || (_it$itemName3 = it.itemName) === null || _it$itemName3 === void 0 ? void 0 : _it$itemName3.name) || (it === null || it === void 0 ? void 0 : it.itemName) || (it === null || it === void 0 ? void 0 : it.description), "Item #".concat(idx + 1));
-      var qty = Number((_ref21 = (_ref22 = (_it$itemQty3 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty3 !== void 0 ? _it$itemQty3 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref22 !== void 0 ? _ref22 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref21 !== void 0 ? _ref21 : 1);
-      var rate = Number((_ref23 = (_ref24 = (_ref25 = (_it$itemRate3 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate3 !== void 0 ? _it$itemRate3 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref25 !== void 0 ? _ref25 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref24 !== void 0 ? _ref24 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref23 !== void 0 ? _ref23 : 0);
-      var itTotal = Number((_ref26 = (_it$itemAmount2 = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount2 !== void 0 ? _it$itemAmount2 : it === null || it === void 0 ? void 0 : it.itemTotal) !== null && _ref26 !== void 0 ? _ref26 : 0);
+      var qty = Number((_ref23 = (_ref24 = (_it$itemQty3 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty3 !== void 0 ? _it$itemQty3 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref24 !== void 0 ? _ref24 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref23 !== void 0 ? _ref23 : 1);
+      var rate = Number((_ref25 = (_ref26 = (_ref27 = (_it$itemRate3 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate3 !== void 0 ? _it$itemRate3 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref27 !== void 0 ? _ref27 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref26 !== void 0 ? _ref26 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref25 !== void 0 ? _ref25 : 0);
+      var itTotal = Number((_ref28 = (_it$itemAmount2 = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount2 !== void 0 ? _it$itemAmount2 : it === null || it === void 0 ? void 0 : it.itemTotal) !== null && _ref28 !== void 0 ? _ref28 : 0);
       if (!itTotal && rate > 0) itTotal = qty * rate;
       if (!itTotal && !rate && lineItems.length === 1 && totalAmount > 0) {
         itTotal = totalAmount;
@@ -6159,7 +6200,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 700,
         color: '#1E293B'
       }
-    }, MobileDetailSheet_formatMoney((_ref27 = (_record$subTotal = record === null || record === void 0 ? void 0 : record.subTotal) !== null && _record$subTotal !== void 0 ? _record$subTotal : record === null || record === void 0 ? void 0 : record.subtotal) !== null && _ref27 !== void 0 ? _ref27 : totalAmount))), Number((_record$discount = record === null || record === void 0 ? void 0 : record.discount) !== null && _record$discount !== void 0 ? _record$discount : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, MobileDetailSheet_formatMoney((_ref29 = (_record$subTotal = record === null || record === void 0 ? void 0 : record.subTotal) !== null && _record$subTotal !== void 0 ? _record$subTotal : record === null || record === void 0 ? void 0 : record.subtotal) !== null && _ref29 !== void 0 ? _ref29 : totalAmount))), Number((_record$discount = record === null || record === void 0 ? void 0 : record.discount) !== null && _record$discount !== void 0 ? _record$discount : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         justifyContent: 'space-between',
@@ -6176,7 +6217,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 700,
         color: '#EF4444'
       }
-    }, "-", MobileDetailSheet_formatMoney(record === null || record === void 0 ? void 0 : record.discount))), Number((_ref28 = (_record$shippingFee = record === null || record === void 0 ? void 0 : record.shippingFee) !== null && _record$shippingFee !== void 0 ? _record$shippingFee : record === null || record === void 0 ? void 0 : record.shipping) !== null && _ref28 !== void 0 ? _ref28 : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, "-", MobileDetailSheet_formatMoney(record === null || record === void 0 ? void 0 : record.discount))), Number((_ref30 = (_record$shippingFee = record === null || record === void 0 ? void 0 : record.shippingFee) !== null && _record$shippingFee !== void 0 ? _record$shippingFee : record === null || record === void 0 ? void 0 : record.shipping) !== null && _ref30 !== void 0 ? _ref30 : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         justifyContent: 'space-between',
@@ -6215,22 +6256,22 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#30368a'
       }
-    }, MobileDetailSheet_formatMoney(totalAmount)))))), /*#__PURE__*/react.createElement(MobileDocumentPrintModal, {
+    }, MobileDetailSheet_formatMoney(totalAmount)))))), isPrintable && printOpen && /*#__PURE__*/react.createElement(MobileDocumentPrintModal, {
       open: printOpen,
       onClose: () => setPrintOpen(false),
       record: record,
       type: type
-    }), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
+    }), openAttachments && id && /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
       open: openAttachments,
       onClose: () => setOpenAttachments(false),
-      documentId: (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id),
+      documentId: id,
       documentType: type === 'maintenance_orders' ? 'MaintenanceOrder' : type === 'maintenance' ? 'Maintenance' : type === 'projects' ? 'Project' : type === 'quotations' || type === 'estimates' ? 'Estimation' : 'Invoice',
       documentNumber: type === 'invoices' ? typeof (record === null || record === void 0 ? void 0 : record.invoiceNumber) === 'number' ? "INV-".concat(String(record.invoiceNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.invoiceNumber, '') : type === 'quotations' || type === 'estimates' ? typeof (record === null || record === void 0 ? void 0 : record.estimateNumber) === 'number' ? "Q-".concat(String(record.estimateNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.estimateNumber, '') : type === 'projects' ? typeof (record === null || record === void 0 ? void 0 : record.projectNumber) === 'number' ? "P-".concat(String(record.projectNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.projectNumber, '') : MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.serviceNumber) || (record === null || record === void 0 ? void 0 : record.orderNumber) || (record === null || record === void 0 ? void 0 : record.maintenanceNumber), ''),
       onAttachmentCountChange: count => {
         setAttachmentCount(count);
         fetchAttachments();
       }
-    }), /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
+    }), Boolean(previewAttachment) && /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
       open: Boolean(previewAttachment),
       onClose: () => setPreviewAttachment(null),
       attachment: previewAttachment
@@ -6251,6 +6292,7 @@ function MobileCardList_arrayLikeToArray(r, a) { (null == a || a > r.length) && 
 function MobileCardList_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function MobileCardList_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -6325,9 +6367,13 @@ function MobileCardList_getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       var trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return "".concat(apiConfig/* ENDPOINT_URL */.m).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      }
+      if (trimmed.startsWith('/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed);
       }
     }
   }
@@ -7060,7 +7106,7 @@ function MobileCardList(_ref) {
           mt: 0.2
         },
         noWrap: true
-      }, isTechStore ? "Code: ".concat(code) : "Code: ".concat(code, " \u2022 Stock: ").concat(qty), item.itemBrand ? " \u2022 ".concat(item.itemBrand) : '', item.itemCategory ? " \u2022 ".concat(item.itemCategory) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      }, isTechStore ? "Code: ".concat(code) : "Code: ".concat(code, " \u2022 Stock: ").concat(Number.isFinite(qty) ? qty : 0), item.itemBrand ? " \u2022 ".concat(MobileCardList_safeText(item.itemBrand)) : '', item.itemCategory ? " \u2022 ".concat(MobileCardList_safeText(item.itemCategory)) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, {
         sx: {
           textAlign: 'right',
           flexShrink: 0
@@ -7685,12 +7731,17 @@ function MobileCardList(_ref) {
     sx: {
       fontSize: 26
     }
-  })), /*#__PURE__*/react.createElement(component_MobileDetailSheet, {
+  })), /*#__PURE__*/react.createElement(ErrorBoundary/* default */.A, {
+    title: "Unable to display item details",
+    message: "This record could not be displayed cleanly. Tap Go Back to return to the list.",
+    resetKey: (selectedRecord === null || selectedRecord === void 0 ? void 0 : selectedRecord._id) || (selectedRecord === null || selectedRecord === void 0 ? void 0 : selectedRecord.id) || 'none',
+    onReset: () => setSelectedRecord(null)
+  }, /*#__PURE__*/react.createElement(component_MobileDetailSheet, {
     open: Boolean(selectedRecord),
     onClose: () => setSelectedRecord(null),
     record: selectedRecord,
     type: type
-  }), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
+  })), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
     open: Boolean(quickAttachmentRecord),
     onClose: () => setQuickAttachmentRecord(null),
     documentId: (quickAttachmentRecord === null || quickAttachmentRecord === void 0 || (_quickAttachmentRecor = quickAttachmentRecord.record) === null || _quickAttachmentRecor === void 0 ? void 0 : _quickAttachmentRecor._id) || (quickAttachmentRecord === null || quickAttachmentRecord === void 0 || (_quickAttachmentRecor2 = quickAttachmentRecord.record) === null || _quickAttachmentRecor2 === void 0 ? void 0 : _quickAttachmentRecor2.id),

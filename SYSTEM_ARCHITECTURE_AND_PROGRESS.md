@@ -6793,3 +6793,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.44` (`versionCode 30744`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.44.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.44.apk`, `15.12 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.43` to `Release_Archive`), and pushed to `origin main`.
+
+
+### Rule 140 (v3.7.45 - Mobile Items Detail White-Screen Crash Fix & Recoverable Error Boundary):
+1. **Root-Cause Fix in `MobileDocumentPrintModal.js` & `MobileDetailSheet.js`**:
+   - Fixed `ReferenceError: doc is not defined` in `src/js/component/MobileDocumentPrintModal.js` (lines 523/544/547 referenced `doc?.CheckTvA` and `doc?.tax` instead of `record?.CheckTvA` and `record?.tax`), which crashed React on render whenever any item or record was tapped in the Capacitor Android mobile app.
+   - Short-circuited `MobileDocumentPrintModal` with `if (!open || !record) return null;`, ensured `lineItems` always resolves to an array, and gated `<MobileDocumentPrintModal />`, `<DocumentAttachmentsModal />`, and `<AttachmentPreviewDialog />` mounting inside `MobileDetailSheet.js` so they only mount when opened.
+   - Imported missing `dayjs` and `API_BASE_URL` in `MobileDetailSheet.js`, resolved relative `/uploads/` and `/images/` item image URLs against `API_BASE_URL` (`https://api.globalgate.sarl`) instead of `ENDPOINT_URL` in both `MobileDetailSheet.js` and `MobileCardList.js`, sanitized `"null"`/`"undefined"` IDs before API calls/navigation, and hardened item fields (`itemCategory`/`category`, `itemBrand`, `itemStore`, `itemUpc`, `itemQuantity`, `unit`, `itemSellingPrice`).
+2. **Defensive Guards in `ItemViewLayout.js` & `ItemInformationVIew.js`**:
+   - Guarded `user?.data?.userName` / `user?.data?.role` in `ItemViewLayout.js`, and added `safeId` (`"null"`/`"undefined"` stripping), `Array.isArray(...)` response guards, `Item?.itemName?._id` optional chaining, and `res.data?.data ? [res.data.data] : []` checks in `ItemInformationVIew.js`.
+3. **Recoverable React Error Boundary (`ErrorBoundary.js`, `App.js`, `MobileCardList.js`)**:
+   - Upgraded `src/js/ErrorBoundary.js` with a clean Global Gate error banner, **Go Back** and **Reload App** recovery buttons, and `resetKey` auto-reset support.
+   - Wrapped the app routes in `src/js/App.js`, `<ItemInformationVIew />` in `App.js`, and `<MobileDetailSheet />` in `src/js/component/MobileCardList.js` with `<ErrorBoundary>` so a render error never produces a blank white screen.
+4. **Version Synchronization, Verification & Builds (`v3.7.45`)**:
+   - Synchronized `3.7.45` (`versionCode 30745`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (updated `RELEASE_NOTES`), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.45.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.45.apk`, `15.13 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.44` to `Release_Archive`), and pushed to `origin main`.

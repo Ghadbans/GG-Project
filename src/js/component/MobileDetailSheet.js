@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
+import dayjs from 'dayjs';
 import { toast } from 'react-toastify';
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../features/auth/authSlice';
 import { cachedGet } from '../utils/apiCache';
 import { canAccessModule } from '../utils/permissionUtils';
-import { ENDPOINT_URL } from '../apiConfig';
+import { API_BASE_URL, ENDPOINT_URL } from '../apiConfig';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
 import { registerModalDismiss } from '../utils/modalBackManager';
 import {
@@ -92,6 +93,13 @@ function formatMoney(val) {
   return '$ ' + Number(val).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+function sanitizeRecordId(rawId) {
+  if (rawId === null || rawId === undefined) return '';
+  const str = String(rawId).trim();
+  if (!str || str === 'null' || str === 'undefined') return '';
+  return str;
+}
+
 function getItemImageSrc(item) {
   if (!item) return null;
   const candidates = [
@@ -111,9 +119,13 @@ function getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       const trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return `${ENDPOINT_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return `${API_BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+      }
+      if (trimmed.startsWith('/')) {
+        return `${API_BASE_URL}${trimmed}`;
       }
     }
   }
@@ -198,11 +210,11 @@ function MobileDetailSheet({ open, onClose, record, type }) {
   const cameraInputRef = useRef(null);
 
   const fetchAttachments = async () => {
-    const docId = record?._id || record?.id;
-    if (!docId) return;
+    const docId = sanitizeRecordId(record?._id || record?.id);
+    if (!docId || type === 'items' || type === 'tech_store') return;
     try {
       const res = await axios.get(`${ENDPOINT_URL}/attachments/${docId}`);
-      const list = res.data?.data || [];
+      const list = Array.isArray(res.data?.data) ? res.data.data : [];
       setAttachmentsList(list);
       setAttachmentCount(res.data?.count || list.length || 0);
     } catch (err) {
@@ -211,13 +223,14 @@ function MobileDetailSheet({ open, onClose, record, type }) {
   };
 
   useEffect(() => {
-    if (open && (record?._id || record?.id)) {
+    const docId = sanitizeRecordId(record?._id || record?.id);
+    if (open && docId && type !== 'items' && type !== 'tech_store') {
       fetchAttachments();
     } else {
       setAttachmentsList([]);
       setAttachmentCount(0);
     }
-  }, [open, record?._id, record?.id]);
+  }, [open, record?._id, record?.id, type]);
 
   const handleDirectCameraCapture = async (e) => {
     const files = e.target.files;
@@ -460,7 +473,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
   if (!record) return null;
 
   try {
-    const id = record?._id || record?.id;
+    const id = sanitizeRecordId(record?._id || record?.id);
     const isTechStore = type === 'tech_store' || isTechnician;
     const isItem = type === 'items' || isTechStore;
 
@@ -471,7 +484,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
 
     const lineItems = Array.isArray(record?.items) && record.items.length > 0
       ? record.items
-      : (Array.isArray(record?.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record?.items || record?.itemInfo || []));
+      : (Array.isArray(record?.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : []);
     const calcLineTotal = lineItems.reduce((acc, it) => {
       const qty = Number(it?.itemQty ?? it?.itemQuantity ?? it?.quantity ?? 1);
       const rate = Number(it?.itemRate ?? it?.itemSellingPrice ?? it?.rate ?? it?.price ?? 0);
@@ -519,6 +532,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
 
     // Handle Edit Navigation
     const handleEdit = () => {
+      if (!id) return;
       if (isConverted) {
         alert("This maintenance order has been converted to an invoice. You cannot edit it until the converted invoice is deleted.");
         return;
@@ -696,15 +710,38 @@ function MobileDetailSheet({ open, onClose, record, type }) {
                   {title}
                 </Typography>
                 <Typography variant="body2" sx={{ color: '#64748B', mt: 0.5 }}>
-                  Code: {safeText(record?.itemCode || record?.code || record?.itemUpc?.newCode || record?.itemUpc, 'N/A')}
+                  Code: {safeText(
+                    record?.itemCode ||
+                    record?.code ||
+                    (record?.itemUpc?.newCode
+                      ? `${record.itemUpc.newCode}${record.itemUpc?.itemNumber ? `-0${record.itemUpc.itemNumber}` : ''}`
+                      : record?.itemUpc),
+                    'N/A'
+                  )}
                 </Typography>
-                {record?.category && (
-                  <Chip
-                    label={safeText(record.category)}
-                    size="small"
-                    sx={{ mt: 1, backgroundColor: '#f1f5f9', fontWeight: 600, color: '#475569' }}
-                  />
-                )}
+                <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 0.8, mt: 1 }}>
+                  {(record?.itemCategory || record?.category) && (
+                    <Chip
+                      label={safeText(record?.itemCategory || record?.category)}
+                      size="small"
+                      sx={{ backgroundColor: '#f1f5f9', fontWeight: 600, color: '#475569' }}
+                    />
+                  )}
+                  {record?.itemBrand && (
+                    <Chip
+                      label={safeText(record.itemBrand)}
+                      size="small"
+                      sx={{ backgroundColor: '#eef2ff', fontWeight: 600, color: '#30368a' }}
+                    />
+                  )}
+                  {record?.itemStore && (
+                    <Chip
+                      label={safeText(record.itemStore)}
+                      size="small"
+                      sx={{ backgroundColor: '#f0fdf4', fontWeight: 600, color: '#15803d' }}
+                    />
+                  )}
+                </Box>
               </Card>
 
               {/* Only show pricing & stock if NOT technician store */}
@@ -717,7 +754,10 @@ function MobileDetailSheet({ open, onClose, record, type }) {
                     <Box>
                       <Typography variant="caption" sx={{ color: '#94A3B8' }}>Available Stock</Typography>
                       <Typography variant="h6" sx={{ fontWeight: 800, color: '#10B981' }}>
-                        {Number(record?.itemQuantity ?? record?.balanceQty ?? record?.quantity ?? 0)}
+                        {Number.isFinite(Number(record?.itemQuantity ?? record?.balanceQty ?? record?.quantity ?? 0))
+                          ? Number(record?.itemQuantity ?? record?.balanceQty ?? record?.quantity ?? 0)
+                          : 0}
+                        {record?.unit ? ` ${safeText(record.unit)}` : ''}
                       </Typography>
                     </Box>
                     <Box>
@@ -1426,42 +1466,48 @@ function MobileDetailSheet({ open, onClose, record, type }) {
         </Drawer>
 
         {/* ── NATIVE-IDENTICAL PRINTOUT & PDF DIALOG ── */}
-        <MobileDocumentPrintModal
-          open={printOpen}
-          onClose={() => setPrintOpen(false)}
-          record={record}
-          type={type}
-        />
+        {isPrintable && printOpen && (
+          <MobileDocumentPrintModal
+            open={printOpen}
+            onClose={() => setPrintOpen(false)}
+            record={record}
+            type={type}
+          />
+        )}
 
         {/* ── ATTACHMENTS & DOCUMENT UPLOAD MODAL ── */}
-        <DocumentAttachmentsModal
-          open={openAttachments}
-          onClose={() => setOpenAttachments(false)}
-          documentId={record?._id || record?.id}
-          documentType={
-            type === 'maintenance_orders' ? 'MaintenanceOrder' :
-            type === 'maintenance' ? 'Maintenance' :
-            type === 'projects' ? 'Project' :
-            type === 'quotations' || type === 'estimates' ? 'Estimation' : 'Invoice'
-          }
-          documentNumber={
-            type === 'invoices' ? (typeof record?.invoiceNumber === 'number' ? `INV-${String(record.invoiceNumber).padStart(6, '0')}` : safeText(record?.invoiceNumber, '')) :
-            type === 'quotations' || type === 'estimates' ? (typeof record?.estimateNumber === 'number' ? `Q-${String(record.estimateNumber).padStart(6, '0')}` : safeText(record?.estimateNumber, '')) :
-            type === 'projects' ? (typeof record?.projectNumber === 'number' ? `P-${String(record.projectNumber).padStart(6, '0')}` : safeText(record?.projectNumber, '')) :
-            safeText(record?.serviceNumber || record?.orderNumber || record?.maintenanceNumber, '')
-          }
-          onAttachmentCountChange={(count) => {
-            setAttachmentCount(count);
-            fetchAttachments();
-          }}
-        />
+        {openAttachments && id && (
+          <DocumentAttachmentsModal
+            open={openAttachments}
+            onClose={() => setOpenAttachments(false)}
+            documentId={id}
+            documentType={
+              type === 'maintenance_orders' ? 'MaintenanceOrder' :
+              type === 'maintenance' ? 'Maintenance' :
+              type === 'projects' ? 'Project' :
+              type === 'quotations' || type === 'estimates' ? 'Estimation' : 'Invoice'
+            }
+            documentNumber={
+              type === 'invoices' ? (typeof record?.invoiceNumber === 'number' ? `INV-${String(record.invoiceNumber).padStart(6, '0')}` : safeText(record?.invoiceNumber, '')) :
+              type === 'quotations' || type === 'estimates' ? (typeof record?.estimateNumber === 'number' ? `Q-${String(record.estimateNumber).padStart(6, '0')}` : safeText(record?.estimateNumber, '')) :
+              type === 'projects' ? (typeof record?.projectNumber === 'number' ? `P-${String(record.projectNumber).padStart(6, '0')}` : safeText(record?.projectNumber, '')) :
+              safeText(record?.serviceNumber || record?.orderNumber || record?.maintenanceNumber, '')
+            }
+            onAttachmentCountChange={(count) => {
+              setAttachmentCount(count);
+              fetchAttachments();
+            }}
+          />
+        )}
 
         {/* ── FULL SCREEN ATTACHMENT PREVIEW DIALOG ── */}
-        <AttachmentPreviewDialog
-          open={Boolean(previewAttachment)}
-          onClose={() => setPreviewAttachment(null)}
-          attachment={previewAttachment}
-        />
+        {Boolean(previewAttachment) && (
+          <AttachmentPreviewDialog
+            open={Boolean(previewAttachment)}
+            onClose={() => setPreviewAttachment(null)}
+            attachment={previewAttachment}
+          />
+        )}
       </>
     );
   } catch (err) {

@@ -4,8 +4,9 @@ import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../features/auth/authSlice';
 import { cachedGet } from '../utils/apiCache';
 import { canAccessModule } from '../utils/permissionUtils';
-import { ENDPOINT_URL } from '../apiConfig';
+import { API_BASE_URL, ENDPOINT_URL } from '../apiConfig';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
+import ErrorBoundary from '../ErrorBoundary';
 import {
   Box,
   Card,
@@ -97,9 +98,13 @@ function getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       const trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return `${ENDPOINT_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return `${API_BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
+      }
+      if (trimmed.startsWith('/')) {
+        return `${API_BASE_URL}${trimmed}`;
       }
     }
   }
@@ -724,9 +729,9 @@ function MobileCardList({
                     {name}
                   </Typography>
                   <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mt: 0.2 }} noWrap>
-                    {isTechStore ? `Code: ${code}` : `Code: ${code} • Stock: ${qty}`}
-                    {item.itemBrand ? ` • ${item.itemBrand}` : ''}
-                    {item.itemCategory ? ` • ${item.itemCategory}` : ''}
+                    {isTechStore ? `Code: ${code}` : `Code: ${code} • Stock: ${Number.isFinite(qty) ? qty : 0}`}
+                    {item.itemBrand ? ` • ${safeText(item.itemBrand)}` : ''}
+                    {item.itemCategory ? ` • ${safeText(item.itemCategory)}` : ''}
                   </Typography>
                 </Box>
 
@@ -1174,12 +1179,19 @@ function MobileCardList({
       )}
 
       {/* ── DEDICATED MOBILE DETAIL SHEET ── */}
-      <MobileDetailSheet
-        open={Boolean(selectedRecord)}
-        onClose={() => setSelectedRecord(null)}
-        record={selectedRecord}
-        type={type}
-      />
+      <ErrorBoundary
+        title="Unable to display item details"
+        message="This record could not be displayed cleanly. Tap Go Back to return to the list."
+        resetKey={selectedRecord?._id || selectedRecord?.id || 'none'}
+        onReset={() => setSelectedRecord(null)}
+      >
+        <MobileDetailSheet
+          open={Boolean(selectedRecord)}
+          onClose={() => setSelectedRecord(null)}
+          record={selectedRecord}
+          type={type}
+        />
+      </ErrorBoundary>
 
       {/* ── QUICK LIST ATTACHMENT MODAL ── */}
       <DocumentAttachmentsModal

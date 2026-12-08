@@ -472,13 +472,18 @@ function ItemInformationVIew() {
     var handler = setTimeout(() => setDebouncedSearchTransfer(searchTransfer), 300);
     return () => clearTimeout(handler);
   }, [searchTransfer]);
+  var safeId = id && String(id).trim() !== 'null' && String(id).trim() !== 'undefined' ? String(id).trim() : '';
   var handleFetch = /*#__PURE__*/function () {
     var _ref10 = _asyncToGenerator(function* () {
+      if (!safeId) {
+        setLoadingData2(true);
+        return;
+      }
       try {
-        var _resTransfers$data, _resCompany$data;
+        var _resItemOut$data, _resItemPurchase$data, _resPosOut$data, _resIReturn$data, _resProj$data, _resTransfers$data, _resCompany$data;
         // Run all fetches in parallel with server-side itemId filter — massively faster
         var selectedBranch = localStorage.getItem('selectedBranch') || 'HQ';
-        var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemOut?itemId=").concat(id)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemPurchase?itemId=").concat(id)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/pos?itemId=").concat(id)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemReturn?itemId=").concat(id)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/projects?summary=true")), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemTransferHistory?itemId=").concat(id, "&branchId=").concat(selectedBranch)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/companyProfile"))]),
+        var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemOut?itemId=").concat(safeId)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemPurchase?itemId=").concat(safeId)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/pos?itemId=").concat(safeId)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemReturn?itemId=").concat(safeId)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/projects?summary=true")), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/itemTransferHistory?itemId=").concat(safeId, "&branchId=").concat(selectedBranch)), axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/companyProfile"))]),
           _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 7),
           resItemOut = _yield$Promise$all2[0],
           resItemPurchase = _yield$Promise$all2[1],
@@ -489,44 +494,54 @@ function ItemInformationVIew() {
           resCompany = _yield$Promise$all2[6];
 
         // itemOut — server filtered documents, but we still need to filter the inner array to hide other items in the same transaction
-        var formatDate1 = resItemOut.data.data.map(row => _objectSpread(_objectSpread({}, row), {}, {
-          itemsQtyArray: row.itemsQtyArray.filter(Item => Item.itemName._id === id && parseFloat(Item.newItemOut) > 0)
+        var rawItemOut = Array.isArray(resItemOut === null || resItemOut === void 0 || (_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.data) ? resItemOut.data.data : [];
+        var formatDate1 = rawItemOut.map(row => _objectSpread(_objectSpread({}, row), {}, {
+          itemsQtyArray: (Array.isArray(row === null || row === void 0 ? void 0 : row.itemsQtyArray) ? row.itemsQtyArray : []).filter(Item => {
+            var _Item$itemName;
+            return ((Item === null || Item === void 0 || (_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName._id) === safeId || (Item === null || Item === void 0 ? void 0 : Item.itemName) === safeId) && parseFloat(Item === null || Item === void 0 ? void 0 : Item.newItemOut) > 0;
+          })
         })).filter(row => row.itemsQtyArray.length > 0);
-        setItemOut(formatDate1.sort((a, b) => b.outNumber - a.outNumber));
+        setItemOut(formatDate1.sort((a, b) => (b.outNumber || 0) - (a.outNumber || 0)));
 
         // itemPurchase
-        var formatDate = resItemPurchase.data.data.map(row => _objectSpread(_objectSpread({}, row), {}, {
-          items: row.items.filter(Item => Item.itemName._id === id)
+        var rawItemPurchase = Array.isArray(resItemPurchase === null || resItemPurchase === void 0 || (_resItemPurchase$data = resItemPurchase.data) === null || _resItemPurchase$data === void 0 ? void 0 : _resItemPurchase$data.data) ? resItemPurchase.data.data : [];
+        var formatDate = rawItemPurchase.map(row => _objectSpread(_objectSpread({}, row), {}, {
+          items: (Array.isArray(row === null || row === void 0 ? void 0 : row.items) ? row.items : []).filter(Item => {
+            var _Item$itemName2;
+            return (Item === null || Item === void 0 || (_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2._id) === safeId || (Item === null || Item === void 0 ? void 0 : Item.itemName) === safeId;
+          })
         })).filter(row => row.items.length > 0);
-        setItemPurchase(formatDate.sort((a, b) => b.itemPurchaseNumber - a.itemPurchaseNumber));
+        setItemPurchase(formatDate.sort((a, b) => (b.itemPurchaseNumber || 0) - (a.itemPurchaseNumber || 0)));
 
         // POS out
-        var formatDate3 = resPosOut.data.data.map(row => _objectSpread(_objectSpread({}, row), {}, {
-          items: row.items.filter(Item => {
-            var _Item$itemName;
-            return (((_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName._id) === id || Item.itemName === id) && parseFloat(Item.itemQty) >= 0;
+        var rawPosOut = Array.isArray(resPosOut === null || resPosOut === void 0 || (_resPosOut$data = resPosOut.data) === null || _resPosOut$data === void 0 ? void 0 : _resPosOut$data.data) ? resPosOut.data.data : [];
+        var formatDate3 = rawPosOut.map(row => _objectSpread(_objectSpread({}, row), {}, {
+          items: (Array.isArray(row === null || row === void 0 ? void 0 : row.items) ? row.items : []).filter(Item => {
+            var _Item$itemName3;
+            return ((Item === null || Item === void 0 || (_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3._id) === safeId || (Item === null || Item === void 0 ? void 0 : Item.itemName) === safeId) && parseFloat(Item === null || Item === void 0 ? void 0 : Item.itemQty) >= 0;
           })
         })).filter(row => row.items.length > 0);
         setPosOut(formatDate3.reverse());
 
         // itemReturn - Include standard returns PLUS Shop POS refunds
-        var standardReturns = resIReturn.data.data.map(row => _objectSpread(_objectSpread({}, row), {}, {
-          itemsQtyArray: (row.itemsQtyArray || []).filter(Item => {
-            var _Item$itemName2;
-            return (((_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2._id) === id || Item.itemName === id) && parseFloat(Item.newItemOut) > 0;
+        var rawReturns = Array.isArray(resIReturn === null || resIReturn === void 0 || (_resIReturn$data = resIReturn.data) === null || _resIReturn$data === void 0 ? void 0 : _resIReturn$data.data) ? resIReturn.data.data : [];
+        var standardReturns = rawReturns.map(row => _objectSpread(_objectSpread({}, row), {}, {
+          itemsQtyArray: (Array.isArray(row === null || row === void 0 ? void 0 : row.itemsQtyArray) ? row.itemsQtyArray : []).filter(Item => {
+            var _Item$itemName4;
+            return ((Item === null || Item === void 0 || (_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4._id) === safeId || (Item === null || Item === void 0 ? void 0 : Item.itemName) === safeId) && parseFloat(Item === null || Item === void 0 ? void 0 : Item.newItemOut) > 0;
           })
         })).filter(row => row.itemsQtyArray.length > 0);
         var posRefundReturns = [];
-        resPosOut.data.data.forEach(pos => {
-          (pos.items || []).forEach(it => {
+        rawPosOut.forEach(pos => {
+          (Array.isArray(pos === null || pos === void 0 ? void 0 : pos.items) ? pos.items : []).forEach(it => {
             var _it$itemName;
-            var itemId = ((_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName._id) || it.itemName;
-            var refQty = parseFloat(it.refundedQty) || 0;
-            if (itemId === id && refQty > 0) {
+            var itemId = (it === null || it === void 0 || (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName._id) || (it === null || it === void 0 ? void 0 : it.itemName);
+            var refQty = parseFloat(it === null || it === void 0 ? void 0 : it.refundedQty) || 0;
+            if (itemId === safeId && refQty > 0) {
               var _pos$customerName;
               posRefundReturns.push({
                 _id: "".concat(pos._id, "_refund_").concat(it._id || it.idRow || '0'),
-                outNumber: 'S-' + String(pos.factureNumber).padStart(6, '0'),
+                outNumber: 'S-' + String(pos.factureNumber || '').padStart(6, '0'),
                 itemOutDate: pos.invoiceDate || pos.time,
                 reason: 'Shop Refund',
                 reference: {
@@ -541,7 +556,7 @@ function ItemInformationVIew() {
           });
         });
         setItemReturn([...standardReturns, ...posRefundReturns]);
-        setProjectsList(resProj.data.data);
+        setProjectsList(Array.isArray(resProj === null || resProj === void 0 || (_resProj$data = resProj.data) === null || _resProj$data === void 0 ? void 0 : _resProj$data.data) ? resProj.data.data : []);
 
         // Transfers
         var transfers = ((_resTransfers$data = resTransfers.data) === null || _resTransfers$data === void 0 ? void 0 : _resTransfers$data.data) || [];
@@ -668,13 +683,20 @@ function ItemInformationVIew() {
     SetItems = _useState62[1];
   var fetchItem = /*#__PURE__*/function () {
     var _ref12 = _asyncToGenerator(function* () {
+      if (!safeId) {
+        SetItems([]);
+        setLoadingData(false);
+        return;
+      }
       try {
+        var _res$data2;
         // Fetch only this single item instead of downloading entire item collection
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-item/").concat(id));
-        SetItems([res.data.data]);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-item/").concat(safeId));
+        SetItems((_res$data2 = res.data) !== null && _res$data2 !== void 0 && _res$data2.data ? [res.data.data] : []);
         setLoadingData(false);
       } catch (error) {
         console.error('Error fetching data:', error);
+        SetItems([]);
         setLoadingData(false);
       }
     });
@@ -684,7 +706,7 @@ function ItemInformationVIew() {
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchItem();
-  }, [id]);
+  }, [safeId]);
   var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState64 = _slicedToArray(_useState63, 2),
     reason = _useState64[0],
@@ -698,15 +720,19 @@ function ItemInformationVIew() {
     notification = _useState68[0],
     setNotification = _useState68[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!safeId) return;
     var fetchComment = /*#__PURE__*/function () {
       var _ref13 = _asyncToGenerator(function* () {
         try {
-          var _res$data2, _resNotification$data;
+          var _res$data3, _resNotification$data;
           var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/comment"));
-          var resp = (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.filter(row => row.CommentInfo.idInfo === id);
+          var resp = (Array.isArray((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) ? res.data.data : []).filter(row => {
+            var _row$CommentInfo;
+            return (row === null || row === void 0 || (_row$CommentInfo = row.CommentInfo) === null || _row$CommentInfo === void 0 ? void 0 : _row$CommentInfo.idInfo) === safeId;
+          });
           setComments(resp.reverse());
           var resNotification = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/notification"));
-          setNotification((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 || (_resNotification$data = _resNotification$data.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.filter(row => row.idInfo === id));
+          setNotification((Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []).filter(row => (row === null || row === void 0 ? void 0 : row.idInfo) === safeId));
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -716,7 +742,7 @@ function ItemInformationVIew() {
       };
     }();
     fetchComment();
-  }, [id]);
+  }, [safeId]);
   var CommentInfo = {
     idInfo: id,
     person: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || 'System',
@@ -809,11 +835,11 @@ function ItemInformationVIew() {
       var _ref14 = _asyncToGenerator(function* () {
         try {
           if (id) {
-            var _res$data3, _res$data4;
+            var _res$data4, _res$data5;
             var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-item/").concat(id));
             if (!isMounted) return;
-            setItemName(((_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.itemName) || '');
-            var _item = (_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.data;
+            setItemName(((_res$data4 = res.data) === null || _res$data4 === void 0 || (_res$data4 = _res$data4.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.itemName) || '');
+            var _item = (_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.data;
             var url = (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_32__/* .normalizeImageDataUrl */ .sA)(_item === null || _item === void 0 ? void 0 : _item.data, _item === null || _item === void 0 ? void 0 : _item.contentType);
             setImagesURL(url);
           }
@@ -1101,8 +1127,8 @@ function ItemInformationVIew() {
   var newArray3 = (debouncedSearch3 !== '' ? itemReturn.filter(row => {
     var _row$reason3, _row$outNumber2;
     return (((_row$reason3 = row.reason) === null || _row$reason3 === void 0 ? void 0 : _row$reason3.toString()) || "").toLowerCase().includes(debouncedSearch3.toLowerCase()) || (((_row$outNumber2 = row.outNumber) === null || _row$outNumber2 === void 0 ? void 0 : _row$outNumber2.toString()) || "").toLowerCase().includes(debouncedSearch3.toLowerCase()) || row.reference && row.reference.referenceName && row.reference.referenceName.toLowerCase().includes(debouncedSearch3.toLowerCase()) || (row.itemsQtyArray || []).some(Item => {
-      var _Item$itemName3;
-      return (((_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3.itemName) || Item.itemName || "").toString().toLowerCase().includes(debouncedSearch3.toLowerCase());
+      var _Item$itemName5;
+      return (((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.itemName) || Item.itemName || "").toString().toLowerCase().includes(debouncedSearch3.toLowerCase());
     }) || (row.itemsQtyArray || []).some(Item => (Item.itemDescription || "").toLowerCase().includes(debouncedSearch3.toLowerCase())) || dayjs__WEBPACK_IMPORTED_MODULE_40___default()(row.itemOutDate).format('DD/MM/YYYY').includes(debouncedSearch3);
   }) : itemReturn).sort((a, b) => parseDate(b.itemReturnDate || b.itemOutDate || b.date) - parseDate(a.itemReturnDate || a.itemOutDate || a.date));
   var totalReturnTotal = newArray3.length > 0 ? newArray3.reduce((acc, row) => {
@@ -1164,8 +1190,8 @@ function ItemInformationVIew() {
           handleFetch();
           fetchItem();
         } else {
-          var _res$data5;
-          react_toastify__WEBPACK_IMPORTED_MODULE_53__/* .toast */ .oR.error(((_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.error) || "Failed to transfer item");
+          var _res$data6;
+          react_toastify__WEBPACK_IMPORTED_MODULE_53__/* .toast */ .oR.error(((_res$data6 = res.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.error) || "Failed to transfer item");
         }
       } catch (error) {
         var _error$response;
@@ -1928,8 +1954,8 @@ function ItemInformationVIew() {
         borderLeft: '1px solid #DDD'
       }
     }, row.items.filter(Item => {
-      var _Item$itemName4;
-      return ((_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4._id) === id;
+      var _Item$itemName6;
+      return ((_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6._id) === id;
     }).map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       key: i
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.itemQty)))), canViewCosts && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
@@ -2578,7 +2604,7 @@ function ItemInformationVIew() {
       overflowY: 'scroll'
     }
   }, Comments1.map((row, i) => {
-    var _row$CommentInfo;
+    var _row$CommentInfo2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       key: i,
       style: {
@@ -2598,7 +2624,7 @@ function ItemInformationVIew() {
         justifyContent: 'center',
         color: 'white'
       }
-    }, String(((_row$CommentInfo = row.CommentInfo) === null || _row$CommentInfo === void 0 ? void 0 : _row$CommentInfo.person) || 'U').charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    }, String(((_row$CommentInfo2 = row.CommentInfo) === null || _row$CommentInfo2 === void 0 ? void 0 : _row$CommentInfo2.person) || 'U').charAt(0).toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
       sx: {
         fontWeight: 'bold'
       }

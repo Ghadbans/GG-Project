@@ -3,13 +3,13 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.44';
+const APP_VERSION = '3.7.45';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Mobile Items Detail White-Screen Crash Fix & Error Boundary (v3.7.45): Fixed ReferenceError (doc is not defined) in MobileDocumentPrintModal triggered when tapping any item in the Capacitor Android mobile app, hardened MobileDetailSheet/MobileCardList/ItemInformationVIew against null/partial fields and relative image URLs, and added recoverable ErrorBoundary wrappers with a Go Back action across mobile item details and app routes.',
   'Inspection Report Photo Compression & 16MB BSON Limit Fix (v3.7.44): Added client-side HTML5 Canvas JPEG compression (max 1400px, quality 0.78) for Section 1 & Section 2 inspection photos and oversized legacy Base64 entries, plus server-side Base64 offload to /uploads/inspection-reports/<filename>.jpg with durable MongoDB photo backup so large reports save reliably without RangeError [ERR_OUT_OF_RANGE].',
   'Auto-Updater Clean Restart Fix (v3.7.43): Fixed "Global Gate cannot be closed" during auto-update Restart & Install by setting isInstallingUpdate=true and force-destroying all open Electron windows before autoUpdater.quitAndInstall so dirty forms/beforeunload never block NSIS installation.',
-  'Desktop Lockout, Lag & Close Freeze Fix (v3.7.42): Fixed ERR_INSUFFICIENT_RESOURCES request storm in Maintenance autocomplete and ItemThumbnail (lazy viewport loading + concurrency queue), fixed false "document is currently being edited" lockout on heartbeat 404 with auto-reacquire + 2-minute TTL + proper session lock release, resolved "Go Back" / Unsaved Changes z-index deadlock across all 9 locked edit forms, and added Electron will-prevent-unload confirmation so the .exe window can always close cleanly.',
-  'Mobile Item Information Crash Fix & Login Deduplication (v3.7.41): Fixed null-safety crashes in ItemInformationVIew.js (user?.data?.id and .toUpperCase() guards) causing mobile white screens, deduplicated USER LOGIN audit notifications within 15s in auth.js, and guarded Loginadmin/Loginemployee against double-submit.'
+  'Desktop Lockout, Lag & Close Freeze Fix (v3.7.42): Fixed ERR_INSUFFICIENT_RESOURCES request storm in Maintenance autocomplete and ItemThumbnail (lazy viewport loading + concurrency queue), fixed false "document is currently being edited" lockout on heartbeat 404 with auto-reacquire + 2-minute TTL + proper session lock release, resolved "Go Back" / Unsaved Changes z-index deadlock across all 9 locked edit forms, and added Electron will-prevent-unload confirmation so the .exe window can always close cleanly.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

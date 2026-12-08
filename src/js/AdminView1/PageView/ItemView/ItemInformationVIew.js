@@ -188,56 +188,74 @@ function ItemInformationVIew() {
     return () => clearTimeout(handler);
   }, [searchTransfer]);
 
+  const safeId = id && String(id).trim() !== 'null' && String(id).trim() !== 'undefined' ? String(id).trim() : '';
+
   const handleFetch = async () => {
+    if (!safeId) {
+      setLoadingData2(true);
+      return;
+    }
     try {
       // Run all fetches in parallel with server-side itemId filter — massively faster
       const selectedBranch = localStorage.getItem('selectedBranch') || 'HQ';
       const [resItemOut, resItemPurchase, resPosOut, resIReturn, resProj, resTransfers, resCompany] = await Promise.all([
-        axios.get(`${ENDPOINT_URL}/itemOut?itemId=${id}`),
-        axios.get(`${ENDPOINT_URL}/itemPurchase?itemId=${id}`),
-        axios.get(`${ENDPOINT_URL}/pos?itemId=${id}`),
-        axios.get(`${ENDPOINT_URL}/itemReturn?itemId=${id}`),
+        axios.get(`${ENDPOINT_URL}/itemOut?itemId=${safeId}`),
+        axios.get(`${ENDPOINT_URL}/itemPurchase?itemId=${safeId}`),
+        axios.get(`${ENDPOINT_URL}/pos?itemId=${safeId}`),
+        axios.get(`${ENDPOINT_URL}/itemReturn?itemId=${safeId}`),
         axios.get(`${ENDPOINT_URL}/projects?summary=true`),
-        axios.get(`${ENDPOINT_URL}/itemTransferHistory?itemId=${id}&branchId=${selectedBranch}`),
+        axios.get(`${ENDPOINT_URL}/itemTransferHistory?itemId=${safeId}&branchId=${selectedBranch}`),
         axios.get(`${ENDPOINT_URL}/companyProfile`)
       ]);
 
       // itemOut — server filtered documents, but we still need to filter the inner array to hide other items in the same transaction
-      const formatDate1 = resItemOut.data.data.map((row) => ({
+      const rawItemOut = Array.isArray(resItemOut?.data?.data) ? resItemOut.data.data : [];
+      const formatDate1 = rawItemOut.map((row) => ({
         ...row,
-        itemsQtyArray: row.itemsQtyArray.filter((Item) => Item.itemName._id === id && parseFloat(Item.newItemOut) > 0)
+        itemsQtyArray: (Array.isArray(row?.itemsQtyArray) ? row.itemsQtyArray : []).filter(
+          (Item) => (Item?.itemName?._id === safeId || Item?.itemName === safeId) && parseFloat(Item?.newItemOut) > 0
+        )
       })).filter(row => row.itemsQtyArray.length > 0);
-      setItemOut(formatDate1.sort((a, b) => b.outNumber - a.outNumber));
+      setItemOut(formatDate1.sort((a, b) => (b.outNumber || 0) - (a.outNumber || 0)));
 
       // itemPurchase
-      const formatDate = resItemPurchase.data.data.map(row => ({
+      const rawItemPurchase = Array.isArray(resItemPurchase?.data?.data) ? resItemPurchase.data.data : [];
+      const formatDate = rawItemPurchase.map(row => ({
         ...row,
-        items: row.items.filter((Item) => Item.itemName._id === id)
+        items: (Array.isArray(row?.items) ? row.items : []).filter(
+          (Item) => (Item?.itemName?._id === safeId || Item?.itemName === safeId)
+        )
       })).filter(row => row.items.length > 0);
-      setItemPurchase(formatDate.sort((a, b) => b.itemPurchaseNumber - a.itemPurchaseNumber));
+      setItemPurchase(formatDate.sort((a, b) => (b.itemPurchaseNumber || 0) - (a.itemPurchaseNumber || 0)));
 
       // POS out
-      const formatDate3 = resPosOut.data.data.map((row) => ({
+      const rawPosOut = Array.isArray(resPosOut?.data?.data) ? resPosOut.data.data : [];
+      const formatDate3 = rawPosOut.map((row) => ({
         ...row,
-        items: row.items.filter((Item) => (Item.itemName?._id === id || Item.itemName === id) && parseFloat(Item.itemQty) >= 0)
+        items: (Array.isArray(row?.items) ? row.items : []).filter(
+          (Item) => (Item?.itemName?._id === safeId || Item?.itemName === safeId) && parseFloat(Item?.itemQty) >= 0
+        )
       })).filter(row => row.items.length > 0);
       setPosOut(formatDate3.reverse());
 
       // itemReturn - Include standard returns PLUS Shop POS refunds
-      const standardReturns = resIReturn.data.data.map((row) => ({
+      const rawReturns = Array.isArray(resIReturn?.data?.data) ? resIReturn.data.data : [];
+      const standardReturns = rawReturns.map((row) => ({
         ...row,
-        itemsQtyArray: (row.itemsQtyArray || []).filter((Item) => (Item.itemName?._id === id || Item.itemName === id) && parseFloat(Item.newItemOut) > 0)
+        itemsQtyArray: (Array.isArray(row?.itemsQtyArray) ? row.itemsQtyArray : []).filter(
+          (Item) => (Item?.itemName?._id === safeId || Item?.itemName === safeId) && parseFloat(Item?.newItemOut) > 0
+        )
       })).filter(row => row.itemsQtyArray.length > 0);
 
       const posRefundReturns = [];
-      resPosOut.data.data.forEach(pos => {
-        (pos.items || []).forEach(it => {
-          const itemId = it.itemName?._id || it.itemName;
-          const refQty = parseFloat(it.refundedQty) || 0;
-          if (itemId === id && refQty > 0) {
+      rawPosOut.forEach(pos => {
+        (Array.isArray(pos?.items) ? pos.items : []).forEach(it => {
+          const itemId = it?.itemName?._id || it?.itemName;
+          const refQty = parseFloat(it?.refundedQty) || 0;
+          if (itemId === safeId && refQty > 0) {
             posRefundReturns.push({
               _id: `${pos._id}_refund_${it._id || it.idRow || '0'}`,
-              outNumber: 'S-' + String(pos.factureNumber).padStart(6, '0'),
+              outNumber: 'S-' + String(pos.factureNumber || '').padStart(6, '0'),
               itemOutDate: pos.invoiceDate || pos.time,
               reason: 'Shop Refund',
               reference: {
@@ -253,7 +271,7 @@ function ItemInformationVIew() {
       });
 
       setItemReturn([...standardReturns, ...posRefundReturns]);
-      setProjectsList(resProj.data.data);
+      setProjectsList(Array.isArray(resProj?.data?.data) ? resProj.data.data : []);
 
       // Transfers
       const transfers = resTransfers.data?.data || [];
@@ -347,38 +365,45 @@ function ItemInformationVIew() {
 
   const [item, SetItems] = useState([]);
   const fetchItem = async () => {
+    if (!safeId) {
+      SetItems([]);
+      setLoadingData(false);
+      return;
+    }
     try {
       // Fetch only this single item instead of downloading entire item collection
-      const res = await axios.get(`${ENDPOINT_URL}/get-item/${id}`);
-      SetItems([res.data.data]);
+      const res = await axios.get(`${ENDPOINT_URL}/get-item/${safeId}`);
+      SetItems(res.data?.data ? [res.data.data] : []);
       setLoadingData(false);
     } catch (error) {
       console.error('Error fetching data:', error);
+      SetItems([]);
       setLoadingData(false);
     }
   };
 
   useEffect(() => {
     fetchItem();
-  }, [id])
+  }, [safeId])
 
   const [reason, setReason] = useState("");
   const [Comments1, setComments] = useState([]);
   const [notification, setNotification] = useState([]);
   useEffect(() => {
+    if (!safeId) return;
     const fetchComment = async () => {
       try {
         const res = await axios.get(`${ENDPOINT_URL}/comment`)
-        const resp = res.data?.data?.filter((row) => row.CommentInfo.idInfo === id)
+        const resp = (Array.isArray(res.data?.data) ? res.data.data : []).filter((row) => row?.CommentInfo?.idInfo === safeId)
         setComments(resp.reverse())
         const resNotification = await axios.get(`${ENDPOINT_URL}/notification`)
-        setNotification(resNotification.data?.data?.filter((row) => row.idInfo === id))
+        setNotification((Array.isArray(resNotification.data?.data) ? resNotification.data.data : []).filter((row) => row?.idInfo === safeId))
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     }
     fetchComment()
-  }, [id])
+  }, [safeId])
 
   const CommentInfo =
   {

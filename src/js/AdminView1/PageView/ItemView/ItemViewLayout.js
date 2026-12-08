@@ -93,7 +93,7 @@ function ItemViewLayout() {
                 const branchQuery = selectedBranch && selectedBranch !== 'ALL' ? `?branchId=${selectedBranch}` : '';
                 const res = await axios.get(`${ENDPOINT_URL}/item${branchQuery}`);
                 // Preserve newest to oldest order from backend
-                setItems(res.data.data || []);
+                setItems(Array.isArray(res.data?.data) ? res.data.data : []);
             } catch (error) {
                 console.error('Error fetching data:', error);
             }
@@ -150,8 +150,8 @@ function ItemViewLayout() {
                         <ArrowBack style={{ color: 'white' }} />
                     </IconButton>
                     <NotificationVIewInfo />
-                    <MessageAdminView name={user.data.userName} role={user.data.role} />
-                    <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
+                    <MessageAdminView name={user?.data?.userName || ''} role={user?.data?.role || ''} />
+                    <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user?.data?.userName || ''}</Typography>
                     <IconButton color="inherit" onClick={handleLogout}>
                         <Logout style={{ color: 'white' }} />
                     </IconButton>

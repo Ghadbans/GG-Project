@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9419],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[483,1019,1861,9773],{
 
 /***/ 40530
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -150,6 +150,48 @@ var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRun
 }, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
   d: "M9 12h6v2H9z"
 }, "1")], 'Inventory2Outlined');
+
+/***/ },
+
+/***/ 9483
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"
+}), 'KeyboardArrowDown');
+
+/***/ },
+
+/***/ 39118
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z"
+}), 'KeyboardArrowUp');
 
 /***/ },
 
@@ -368,754 +410,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
-
-/***/ },
-
-/***/ 17332
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m2 14H7v-2h7zm3-4H7v-2h10zm0-4H7V7h10z"
-}), 'Assignment'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 8047
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12z"
-}), 'Cancel'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 81757
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M3 10h11v2H3zm0-2h11V6H3zm0 8h7v-2H3zm15.01-3.13.71-.71c.39-.39 1.02-.39 1.41 0l.71.71c.39.39.39 1.02 0 1.41l-.71.71zm-.71.71-5.3 5.3V21h2.12l5.3-5.3z"
-}), 'EditNote'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 62430
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"
-}), 'HourglassEmpty'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 7078
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M18.39 14.56C16.71 13.7 14.53 13 12 13s-4.71.7-6.39 1.56C4.61 15.07 4 16.1 4 17.22V20h16v-2.78c0-1.12-.61-2.15-1.61-2.66M18 18H6v-.78c0-.38.2-.72.52-.88C7.71 15.73 9.63 15 12 15c2.37 0 4.29.73 5.48 1.34.32.16.52.5.52.88zm-8.22-6h4.44c1.21 0 2.14-1.06 1.98-2.26l-.32-2.45C15.57 5.39 13.92 4 12 4S8.43 5.39 8.12 7.29L7.8 9.74c-.16 1.2.77 2.26 1.98 2.26m.32-4.41C10.26 6.67 11.06 6 12 6s1.74.67 1.9 1.59l.32 2.41H9.78z"
-}), 'Person2Outlined'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 79030
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M8.65 5.82C9.36 4.72 10.6 4 12 4c2.21 0 4 1.79 4 4 0 1.4-.72 2.64-1.82 3.35zM20 17.17c-.02-1.1-.63-2.11-1.61-2.62-.54-.28-1.13-.54-1.77-.76zm.49 3.32L3.51 3.51a.9959.9959 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41l8.18 8.18c-1.82.23-3.41.8-4.7 1.46C4.6 15.08 4 16.11 4 17.22V20h13.17l1.9 1.9c.39.39 1.02.39 1.41 0 .4-.39.4-1.02.01-1.41"
-}), 'PersonOffRounded'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 52751
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"
-}), 'Send'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 69279
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  A: () => (/* binding */ Pagination_Pagination)
-});
-
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/extends.js
-var esm_extends = __webpack_require__(58168);
-// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
-var objectWithoutPropertiesLoose = __webpack_require__(98587);
-// EXTERNAL MODULE: ./node_modules/react/index.js
-var react = __webpack_require__(96540);
-// EXTERNAL MODULE: ./node_modules/clsx/dist/clsx.mjs
-var clsx = __webpack_require__(34164);
-// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/composeClasses/composeClasses.js
-var composeClasses = __webpack_require__(75659);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.js
-var DefaultPropsProvider = __webpack_require__(25669);
-// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/generateUtilityClasses/generateUtilityClasses.js
-var generateUtilityClasses = __webpack_require__(38413);
-// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/generateUtilityClass/generateUtilityClass.js
-var generateUtilityClass = __webpack_require__(31609);
-;// ./node_modules/@mui/material/Pagination/paginationClasses.js
-
-
-function getPaginationUtilityClass(slot) {
-  return (0,generateUtilityClass/* default */.Ay)('MuiPagination', slot);
-}
-const paginationClasses = (0,generateUtilityClasses/* default */.A)('MuiPagination', ['root', 'ul', 'outlined', 'text']);
-/* harmony default export */ const Pagination_paginationClasses = ((/* unused pure expression or super */ null && (paginationClasses)));
-// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/useControlled/useControlled.js
-var useControlled = __webpack_require__(2501);
-;// ./node_modules/@mui/material/usePagination/usePagination.js
-'use client';
-
-
-
-const _excluded = ["boundaryCount", "componentName", "count", "defaultPage", "disabled", "hideNextButton", "hidePrevButton", "onChange", "page", "showFirstButton", "showLastButton", "siblingCount"];
-
-function usePagination(props = {}) {
-  // keep default values in sync with @default tags in Pagination.propTypes
-  const {
-      boundaryCount = 1,
-      componentName = 'usePagination',
-      count = 1,
-      defaultPage = 1,
-      disabled = false,
-      hideNextButton = false,
-      hidePrevButton = false,
-      onChange: handleChange,
-      page: pageProp,
-      showFirstButton = false,
-      showLastButton = false,
-      siblingCount = 1
-    } = props,
-    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, _excluded);
-  const [page, setPageState] = (0,useControlled/* default */.A)({
-    controlled: pageProp,
-    default: defaultPage,
-    name: componentName,
-    state: 'page'
-  });
-  const handleClick = (event, value) => {
-    if (!pageProp) {
-      setPageState(value);
-    }
-    if (handleChange) {
-      handleChange(event, value);
-    }
-  };
-
-  // https://dev.to/namirsab/comment/2050
-  const range = (start, end) => {
-    const length = end - start + 1;
-    return Array.from({
-      length
-    }, (_, i) => start + i);
-  };
-  const startPages = range(1, Math.min(boundaryCount, count));
-  const endPages = range(Math.max(count - boundaryCount + 1, boundaryCount + 1), count);
-  const siblingsStart = Math.max(Math.min(
-  // Natural start
-  page - siblingCount,
-  // Lower boundary when page is high
-  count - boundaryCount - siblingCount * 2 - 1),
-  // Greater than startPages
-  boundaryCount + 2);
-  const siblingsEnd = Math.min(Math.max(
-  // Natural end
-  page + siblingCount,
-  // Upper boundary when page is low
-  boundaryCount + siblingCount * 2 + 2),
-  // Less than endPages
-  endPages.length > 0 ? endPages[0] - 2 : count - 1);
-
-  // Basic list of items to render
-  // for example itemList = ['first', 'previous', 1, 'ellipsis', 4, 5, 6, 'ellipsis', 10, 'next', 'last']
-  const itemList = [...(showFirstButton ? ['first'] : []), ...(hidePrevButton ? [] : ['previous']), ...startPages,
-  // Start ellipsis
-  // eslint-disable-next-line no-nested-ternary
-  ...(siblingsStart > boundaryCount + 2 ? ['start-ellipsis'] : boundaryCount + 1 < count - boundaryCount ? [boundaryCount + 1] : []),
-  // Sibling pages
-  ...range(siblingsStart, siblingsEnd),
-  // End ellipsis
-  // eslint-disable-next-line no-nested-ternary
-  ...(siblingsEnd < count - boundaryCount - 1 ? ['end-ellipsis'] : count - boundaryCount > boundaryCount ? [count - boundaryCount] : []), ...endPages, ...(hideNextButton ? [] : ['next']), ...(showLastButton ? ['last'] : [])];
-
-  // Map the button type to its page number
-  const buttonPage = type => {
-    switch (type) {
-      case 'first':
-        return 1;
-      case 'previous':
-        return page - 1;
-      case 'next':
-        return page + 1;
-      case 'last':
-        return count;
-      default:
-        return null;
-    }
-  };
-
-  // Convert the basic item list to PaginationItem props objects
-  const items = itemList.map(item => {
-    return typeof item === 'number' ? {
-      onClick: event => {
-        handleClick(event, item);
-      },
-      type: 'page',
-      page: item,
-      selected: item === page,
-      disabled,
-      'aria-current': item === page ? 'true' : undefined
-    } : {
-      onClick: event => {
-        handleClick(event, buttonPage(item));
-      },
-      type: item,
-      page: buttonPage(item),
-      selected: false,
-      disabled: disabled || item.indexOf('ellipsis') === -1 && (item === 'next' || item === 'last' ? page >= count : page <= 1)
-    };
-  });
-  return (0,esm_extends/* default */.A)({
-    items
-  }, other);
-}
-// EXTERNAL MODULE: ./node_modules/@mui/system/colorManipulator.js
-var colorManipulator = __webpack_require__(771);
-// EXTERNAL MODULE: ./node_modules/@mui/system/esm/RtlProvider/index.js
-var RtlProvider = __webpack_require__(73788);
-;// ./node_modules/@mui/material/PaginationItem/paginationItemClasses.js
-
-
-function getPaginationItemUtilityClass(slot) {
-  return (0,generateUtilityClass/* default */.Ay)('MuiPaginationItem', slot);
-}
-const paginationItemClasses = (0,generateUtilityClasses/* default */.A)('MuiPaginationItem', ['root', 'page', 'sizeSmall', 'sizeLarge', 'text', 'textPrimary', 'textSecondary', 'outlined', 'outlinedPrimary', 'outlinedSecondary', 'rounded', 'ellipsis', 'firstLast', 'previousNext', 'focusVisible', 'disabled', 'selected', 'icon', 'colorPrimary', 'colorSecondary']);
-/* harmony default export */ const PaginationItem_paginationItemClasses = (paginationItemClasses);
-// EXTERNAL MODULE: ./node_modules/@mui/material/ButtonBase/ButtonBase.js + 4 modules
-var ButtonBase = __webpack_require__(18850);
-// EXTERNAL MODULE: ./node_modules/@mui/material/utils/capitalize.js
-var capitalize = __webpack_require__(28466);
-// EXTERNAL MODULE: ./node_modules/@mui/material/internal/svg-icons/FirstPage.js
-var FirstPage = __webpack_require__(28775);
-// EXTERNAL MODULE: ./node_modules/@mui/material/internal/svg-icons/LastPage.js
-var LastPage = __webpack_require__(35067);
-// EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
-var createSvgIcon = __webpack_require__(20561);
-// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(74848);
-;// ./node_modules/@mui/material/internal/svg-icons/NavigateBefore.js
-'use client';
-
-
-
-
-/**
- * @ignore - internal component.
- */
-
-/* harmony default export */ const NavigateBefore = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"
-}), 'NavigateBefore'));
-;// ./node_modules/@mui/material/internal/svg-icons/NavigateNext.js
-'use client';
-
-
-
-
-/**
- * @ignore - internal component.
- */
-
-/* harmony default export */ const NavigateNext = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
-}), 'NavigateNext'));
-// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
-var styled = __webpack_require__(11848);
-;// ./node_modules/@mui/material/PaginationItem/PaginationItem.js
-'use client';
-
-
-
-const PaginationItem_excluded = ["className", "color", "component", "components", "disabled", "page", "selected", "shape", "size", "slots", "type", "variant"];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const overridesResolver = (props, styles) => {
-  const {
-    ownerState
-  } = props;
-  return [styles.root, styles[ownerState.variant], styles[`size${(0,capitalize/* default */.A)(ownerState.size)}`], ownerState.variant === 'text' && styles[`text${(0,capitalize/* default */.A)(ownerState.color)}`], ownerState.variant === 'outlined' && styles[`outlined${(0,capitalize/* default */.A)(ownerState.color)}`], ownerState.shape === 'rounded' && styles.rounded, ownerState.type === 'page' && styles.page, (ownerState.type === 'start-ellipsis' || ownerState.type === 'end-ellipsis') && styles.ellipsis, (ownerState.type === 'previous' || ownerState.type === 'next') && styles.previousNext, (ownerState.type === 'first' || ownerState.type === 'last') && styles.firstLast];
-};
-const useUtilityClasses = ownerState => {
-  const {
-    classes,
-    color,
-    disabled,
-    selected,
-    size,
-    shape,
-    type,
-    variant
-  } = ownerState;
-  const slots = {
-    root: ['root', `size${(0,capitalize/* default */.A)(size)}`, variant, shape, color !== 'standard' && `color${(0,capitalize/* default */.A)(color)}`, color !== 'standard' && `${variant}${(0,capitalize/* default */.A)(color)}`, disabled && 'disabled', selected && 'selected', {
-      page: 'page',
-      first: 'firstLast',
-      last: 'firstLast',
-      'start-ellipsis': 'ellipsis',
-      'end-ellipsis': 'ellipsis',
-      previous: 'previousNext',
-      next: 'previousNext'
-    }[type]],
-    icon: ['icon']
-  };
-  return (0,composeClasses/* default */.A)(slots, getPaginationItemUtilityClass, classes);
-};
-const PaginationItemEllipsis = (0,styled/* default */.Ay)('div', {
-  name: 'MuiPaginationItem',
-  slot: 'Root',
-  overridesResolver
-})(({
-  theme,
-  ownerState
-}) => (0,esm_extends/* default */.A)({}, theme.typography.body2, {
-  borderRadius: 32 / 2,
-  textAlign: 'center',
-  boxSizing: 'border-box',
-  minWidth: 32,
-  padding: '0 6px',
-  margin: '0 3px',
-  color: (theme.vars || theme).palette.text.primary,
-  height: 'auto',
-  [`&.${PaginationItem_paginationItemClasses.disabled}`]: {
-    opacity: (theme.vars || theme).palette.action.disabledOpacity
-  }
-}, ownerState.size === 'small' && {
-  minWidth: 26,
-  borderRadius: 26 / 2,
-  margin: '0 1px',
-  padding: '0 4px'
-}, ownerState.size === 'large' && {
-  minWidth: 40,
-  borderRadius: 40 / 2,
-  padding: '0 10px',
-  fontSize: theme.typography.pxToRem(15)
-}));
-const PaginationItemPage = (0,styled/* default */.Ay)(ButtonBase/* default */.A, {
-  name: 'MuiPaginationItem',
-  slot: 'Root',
-  overridesResolver
-})(({
-  theme,
-  ownerState
-}) => (0,esm_extends/* default */.A)({}, theme.typography.body2, {
-  borderRadius: 32 / 2,
-  textAlign: 'center',
-  boxSizing: 'border-box',
-  minWidth: 32,
-  height: 32,
-  padding: '0 6px',
-  margin: '0 3px',
-  color: (theme.vars || theme).palette.text.primary,
-  [`&.${PaginationItem_paginationItemClasses.focusVisible}`]: {
-    backgroundColor: (theme.vars || theme).palette.action.focus
-  },
-  [`&.${PaginationItem_paginationItemClasses.disabled}`]: {
-    opacity: (theme.vars || theme).palette.action.disabledOpacity
-  },
-  transition: theme.transitions.create(['color', 'background-color'], {
-    duration: theme.transitions.duration.short
-  }),
-  '&:hover': {
-    backgroundColor: (theme.vars || theme).palette.action.hover,
-    // Reset on touch devices, it doesn't add specificity
-    '@media (hover: none)': {
-      backgroundColor: 'transparent'
-    }
-  },
-  [`&.${PaginationItem_paginationItemClasses.selected}`]: {
-    backgroundColor: (theme.vars || theme).palette.action.selected,
-    '&:hover': {
-      backgroundColor: theme.vars ? `rgba(${theme.vars.palette.action.selectedChannel} / calc(${theme.vars.palette.action.selectedOpacity} + ${theme.vars.palette.action.hoverOpacity}))` : (0,colorManipulator/* alpha */.X4)(theme.palette.action.selected, theme.palette.action.selectedOpacity + theme.palette.action.hoverOpacity),
-      // Reset on touch devices, it doesn't add specificity
-      '@media (hover: none)': {
-        backgroundColor: (theme.vars || theme).palette.action.selected
-      }
-    },
-    [`&.${PaginationItem_paginationItemClasses.focusVisible}`]: {
-      backgroundColor: theme.vars ? `rgba(${theme.vars.palette.action.selectedChannel} / calc(${theme.vars.palette.action.selectedOpacity} + ${theme.vars.palette.action.focusOpacity}))` : (0,colorManipulator/* alpha */.X4)(theme.palette.action.selected, theme.palette.action.selectedOpacity + theme.palette.action.focusOpacity)
-    },
-    [`&.${PaginationItem_paginationItemClasses.disabled}`]: {
-      opacity: 1,
-      color: (theme.vars || theme).palette.action.disabled,
-      backgroundColor: (theme.vars || theme).palette.action.selected
-    }
-  }
-}, ownerState.size === 'small' && {
-  minWidth: 26,
-  height: 26,
-  borderRadius: 26 / 2,
-  margin: '0 1px',
-  padding: '0 4px'
-}, ownerState.size === 'large' && {
-  minWidth: 40,
-  height: 40,
-  borderRadius: 40 / 2,
-  padding: '0 10px',
-  fontSize: theme.typography.pxToRem(15)
-}, ownerState.shape === 'rounded' && {
-  borderRadius: (theme.vars || theme).shape.borderRadius
-}), ({
-  theme,
-  ownerState
-}) => (0,esm_extends/* default */.A)({}, ownerState.variant === 'text' && {
-  [`&.${PaginationItem_paginationItemClasses.selected}`]: (0,esm_extends/* default */.A)({}, ownerState.color !== 'standard' && {
-    color: (theme.vars || theme).palette[ownerState.color].contrastText,
-    backgroundColor: (theme.vars || theme).palette[ownerState.color].main,
-    '&:hover': {
-      backgroundColor: (theme.vars || theme).palette[ownerState.color].dark,
-      // Reset on touch devices, it doesn't add specificity
-      '@media (hover: none)': {
-        backgroundColor: (theme.vars || theme).palette[ownerState.color].main
-      }
-    },
-    [`&.${PaginationItem_paginationItemClasses.focusVisible}`]: {
-      backgroundColor: (theme.vars || theme).palette[ownerState.color].dark
-    }
-  }, {
-    [`&.${PaginationItem_paginationItemClasses.disabled}`]: {
-      color: (theme.vars || theme).palette.action.disabled
-    }
-  })
-}, ownerState.variant === 'outlined' && {
-  border: theme.vars ? `1px solid rgba(${theme.vars.palette.common.onBackgroundChannel} / 0.23)` : `1px solid ${theme.palette.mode === 'light' ? 'rgba(0, 0, 0, 0.23)' : 'rgba(255, 255, 255, 0.23)'}`,
-  [`&.${PaginationItem_paginationItemClasses.selected}`]: (0,esm_extends/* default */.A)({}, ownerState.color !== 'standard' && {
-    color: (theme.vars || theme).palette[ownerState.color].main,
-    border: `1px solid ${theme.vars ? `rgba(${theme.vars.palette[ownerState.color].mainChannel} / 0.5)` : (0,colorManipulator/* alpha */.X4)(theme.palette[ownerState.color].main, 0.5)}`,
-    backgroundColor: theme.vars ? `rgba(${theme.vars.palette[ownerState.color].mainChannel} / ${theme.vars.palette.action.activatedOpacity})` : (0,colorManipulator/* alpha */.X4)(theme.palette[ownerState.color].main, theme.palette.action.activatedOpacity),
-    '&:hover': {
-      backgroundColor: theme.vars ? `rgba(${theme.vars.palette[ownerState.color].mainChannel} / calc(${theme.vars.palette.action.activatedOpacity} + ${theme.vars.palette.action.focusOpacity}))` : (0,colorManipulator/* alpha */.X4)(theme.palette[ownerState.color].main, theme.palette.action.activatedOpacity + theme.palette.action.focusOpacity),
-      // Reset on touch devices, it doesn't add specificity
-      '@media (hover: none)': {
-        backgroundColor: 'transparent'
-      }
-    },
-    [`&.${PaginationItem_paginationItemClasses.focusVisible}`]: {
-      backgroundColor: theme.vars ? `rgba(${theme.vars.palette[ownerState.color].mainChannel} / calc(${theme.vars.palette.action.activatedOpacity} + ${theme.vars.palette.action.focusOpacity}))` : (0,colorManipulator/* alpha */.X4)(theme.palette[ownerState.color].main, theme.palette.action.activatedOpacity + theme.palette.action.focusOpacity)
-    }
-  }, {
-    [`&.${PaginationItem_paginationItemClasses.disabled}`]: {
-      borderColor: (theme.vars || theme).palette.action.disabledBackground,
-      color: (theme.vars || theme).palette.action.disabled
-    }
-  })
-}));
-const PaginationItemPageIcon = (0,styled/* default */.Ay)('div', {
-  name: 'MuiPaginationItem',
-  slot: 'Icon',
-  overridesResolver: (props, styles) => styles.icon
-})(({
-  theme,
-  ownerState
-}) => (0,esm_extends/* default */.A)({
-  fontSize: theme.typography.pxToRem(20),
-  margin: '0 -8px'
-}, ownerState.size === 'small' && {
-  fontSize: theme.typography.pxToRem(18)
-}, ownerState.size === 'large' && {
-  fontSize: theme.typography.pxToRem(22)
-}));
-const PaginationItem = /*#__PURE__*/react.forwardRef(function PaginationItem(inProps, ref) {
-  const props = (0,DefaultPropsProvider/* useDefaultProps */.b)({
-    props: inProps,
-    name: 'MuiPaginationItem'
-  });
-  const {
-      className,
-      color = 'standard',
-      component,
-      components = {},
-      disabled = false,
-      page,
-      selected = false,
-      shape = 'circular',
-      size = 'medium',
-      slots = {},
-      type = 'page',
-      variant = 'text'
-    } = props,
-    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, PaginationItem_excluded);
-  const ownerState = (0,esm_extends/* default */.A)({}, props, {
-    color,
-    disabled,
-    selected,
-    shape,
-    size,
-    type,
-    variant
-  });
-  const isRtl = (0,RtlProvider/* useRtl */.I)();
-  const classes = useUtilityClasses(ownerState);
-  const normalizedIcons = isRtl ? {
-    previous: slots.next || components.next || NavigateNext,
-    next: slots.previous || components.previous || NavigateBefore,
-    last: slots.first || components.first || FirstPage/* default */.A,
-    first: slots.last || components.last || LastPage/* default */.A
-  } : {
-    previous: slots.previous || components.previous || NavigateBefore,
-    next: slots.next || components.next || NavigateNext,
-    first: slots.first || components.first || FirstPage/* default */.A,
-    last: slots.last || components.last || LastPage/* default */.A
-  };
-  const Icon = normalizedIcons[type];
-  return type === 'start-ellipsis' || type === 'end-ellipsis' ? /*#__PURE__*/(0,jsx_runtime.jsx)(PaginationItemEllipsis, {
-    ref: ref,
-    ownerState: ownerState,
-    className: (0,clsx/* default */.A)(classes.root, className),
-    children: "\u2026"
-  }) : /*#__PURE__*/(0,jsx_runtime.jsxs)(PaginationItemPage, (0,esm_extends/* default */.A)({
-    ref: ref,
-    ownerState: ownerState,
-    component: component,
-    disabled: disabled,
-    className: (0,clsx/* default */.A)(classes.root, className)
-  }, other, {
-    children: [type === 'page' && page, Icon ? /*#__PURE__*/(0,jsx_runtime.jsx)(PaginationItemPageIcon, {
-      as: Icon,
-      ownerState: ownerState,
-      className: classes.icon
-    }) : null]
-  }));
-});
- false ? 0 : void 0;
-/* harmony default export */ const PaginationItem_PaginationItem = (PaginationItem);
-;// ./node_modules/@mui/material/Pagination/Pagination.js
-'use client';
-
-
-
-const Pagination_excluded = ["boundaryCount", "className", "color", "count", "defaultPage", "disabled", "getItemAriaLabel", "hideNextButton", "hidePrevButton", "onChange", "page", "renderItem", "shape", "showFirstButton", "showLastButton", "siblingCount", "size", "variant"];
-
-
-
-
-
-
-
-
-
-
-
-const Pagination_useUtilityClasses = ownerState => {
-  const {
-    classes,
-    variant
-  } = ownerState;
-  const slots = {
-    root: ['root', variant],
-    ul: ['ul']
-  };
-  return (0,composeClasses/* default */.A)(slots, getPaginationUtilityClass, classes);
-};
-const PaginationRoot = (0,styled/* default */.Ay)('nav', {
-  name: 'MuiPagination',
-  slot: 'Root',
-  overridesResolver: (props, styles) => {
-    const {
-      ownerState
-    } = props;
-    return [styles.root, styles[ownerState.variant]];
-  }
-})({});
-const PaginationUl = (0,styled/* default */.Ay)('ul', {
-  name: 'MuiPagination',
-  slot: 'Ul',
-  overridesResolver: (props, styles) => styles.ul
-})({
-  display: 'flex',
-  flexWrap: 'wrap',
-  alignItems: 'center',
-  padding: 0,
-  margin: 0,
-  listStyle: 'none'
-});
-function defaultGetAriaLabel(type, page, selected) {
-  if (type === 'page') {
-    return `${selected ? '' : 'Go to '}page ${page}`;
-  }
-  return `Go to ${type} page`;
-}
-const Pagination = /*#__PURE__*/react.forwardRef(function Pagination(inProps, ref) {
-  const props = (0,DefaultPropsProvider/* useDefaultProps */.b)({
-    props: inProps,
-    name: 'MuiPagination'
-  });
-  const {
-      boundaryCount = 1,
-      className,
-      color = 'standard',
-      count = 1,
-      defaultPage = 1,
-      disabled = false,
-      getItemAriaLabel = defaultGetAriaLabel,
-      hideNextButton = false,
-      hidePrevButton = false,
-      renderItem = item => /*#__PURE__*/(0,jsx_runtime.jsx)(PaginationItem_PaginationItem, (0,esm_extends/* default */.A)({}, item)),
-      shape = 'circular',
-      showFirstButton = false,
-      showLastButton = false,
-      siblingCount = 1,
-      size = 'medium',
-      variant = 'text'
-    } = props,
-    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, Pagination_excluded);
-  const {
-    items
-  } = usePagination((0,esm_extends/* default */.A)({}, props, {
-    componentName: 'Pagination'
-  }));
-  const ownerState = (0,esm_extends/* default */.A)({}, props, {
-    boundaryCount,
-    color,
-    count,
-    defaultPage,
-    disabled,
-    getItemAriaLabel,
-    hideNextButton,
-    hidePrevButton,
-    renderItem,
-    shape,
-    showFirstButton,
-    showLastButton,
-    siblingCount,
-    size,
-    variant
-  });
-  const classes = Pagination_useUtilityClasses(ownerState);
-  return /*#__PURE__*/(0,jsx_runtime.jsx)(PaginationRoot, (0,esm_extends/* default */.A)({
-    "aria-label": "pagination navigation",
-    className: (0,clsx/* default */.A)(classes.root, className),
-    ownerState: ownerState,
-    ref: ref
-  }, other, {
-    children: /*#__PURE__*/(0,jsx_runtime.jsx)(PaginationUl, {
-      className: classes.ul,
-      ownerState: ownerState,
-      children: items.map((item, index) => /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
-        children: renderItem((0,esm_extends/* default */.A)({}, item, {
-          color,
-          'aria-label': getItemAriaLabel(item.type, item.page, item.selected),
-          shape,
-          size,
-          variant
-        }))
-      }, index))
-    })
-  }));
-});
-
-// @default tags synced with default values from usePagination
-
- false ? 0 : void 0;
-/* harmony default export */ const Pagination_Pagination = (Pagination);
 
 /***/ },
 
@@ -1718,225 +1012,1672 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 69419
+/***/ 30483
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-// ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86798);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(844);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(33198);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(64137);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(96627);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(43884);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(14977);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(37636);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(47419);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(35406);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(11848);
+/* harmony import */ var _mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(70691);
+/* harmony import */ var _mui_material_TableCell__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(16023);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(601);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(58331);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(61087);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(71510);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_26__);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(17809);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(65821);
+var _excluded = ["className"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+;
 
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  "default": () => (/* binding */ AdminView1_InvoiceViewAdmin)
+
+
+
+
+
+
+
+
+
+
+
+
+
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_ref => {
+  var className = _ref.className,
+    props = _objectWithoutProperties(_ref, _excluded);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref2 => {
+  var theme = _ref2.theme;
+  return {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
+      backgroundColor: '#202a5a',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var StyledTableCell = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A)(_ref3 => {
+  var theme = _ref3.theme;
+  return {
+    ["&.".concat(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A.body)]: {
+      fontSize: 12
+    }
+  };
+});
+var StyledTableRow = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)(_ref4 => {
+  var theme = _ref4.theme;
+  return {
+    '&:nth-of-type(odd)': {
+      backgroundColor: theme.palette.action.hover
+    },
+    // hide last border
+    '&:last-child td, &:last-child th': {
+      border: 0,
+      width: 5
+    }
+  };
+});
+var style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  pt: 2,
+  px: 4,
+  pb: 3
+};
+var filteredData = (startDate, endDate) => {
+  var headers = [];
+  var currentDate = new Date(startDate);
+  while (currentDate <= endDate) {
+    headers.push(currentDate.toDateString());
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+  return headers;
+};
+function EmployeeAttendanceSheet() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return dayjs__WEBPACK_IMPORTED_MODULE_26___default()(date);
+    }),
+    _useState2 = _slicedToArray(_useState, 2),
+    startDate = _useState2[0],
+    setStartDate = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return dayjs__WEBPACK_IMPORTED_MODULE_26___default()(date);
+    }),
+    _useState4 = _slicedToArray(_useState3, 2),
+    endDate = _useState4[0],
+    setEndDate = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    Attendance = _useState6[0],
+    setAttendance = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState8 = _slicedToArray(_useState7, 2),
+    employee = _useState8[0],
+    setEmployee = _useState8[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var storedQuick = JSON.parse(localStorage.getItem('StartDateInfo'));
+    var storedQuick2 = JSON.parse(localStorage.getItem('EndDateInfo'));
+    if (storedQuick) {
+      setStartDate(new Date(storedQuick));
+    }
+    if (storedQuick2) {
+      setEndDate(new Date(storedQuick2));
+    }
+  }, []);
+  var handleStart = date => {
+    setStartDate(date);
+    localStorage.setItem('StartDateInfo', JSON.stringify(date));
+  };
+  var handleEnd = date => {
+    setEndDate(date);
+    localStorage.setItem('EndDateInfo', JSON.stringify(date));
+  };
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState0 = _slicedToArray(_useState9, 2),
+    loadingData = _useState0[0],
+    setLoadingData = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState10 = _slicedToArray(_useState1, 2),
+    loading = _useState10[0],
+    setLoading = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    loadingOpenModal = _useState12[0],
+    setLoadingOpenModal = _useState12[1];
+  var handleOpenOffline = () => {
+    setLoadingOpenModal(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleCloseModal = () => {
+    window.location.reload();
+  };
+  var fetchData = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(function* () {
+      try {
+        var _res$data;
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/employeeattendance"));
+        setAttendance((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(row => row.observation !== "Stopped"));
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    });
+    return function fetchData() {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    fetchData();
+  }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchEmployeeName = /*#__PURE__*/function () {
+      var _ref6 = _asyncToGenerator(function* () {
+        try {
+          var _resEmployee$data;
+          var resEmployee = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/employee"));
+          setEmployee((_resEmployee$data = resEmployee.data) === null || _resEmployee$data === void 0 || (_resEmployee$data = _resEmployee$data.data) === null || _resEmployee$data === void 0 ? void 0 : _resEmployee$data.filter(row => row.status === 'Employed'));
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
+      });
+      return function fetchEmployeeName() {
+        return _ref6.apply(this, arguments);
+      };
+    }();
+    fetchEmployeeName();
+  }, []);
+  {/*const totalDayWorked = 
+   employee.map((row)=>{
+   const dateOfTheMonth = filteredData.map(dayM=>{
+   const relatedDay = Attendance.find(item => dayjs( new Date(item.timeIn)).format('DD/MM/YYYY') === dayjs(dayM).format('DD/MM/YYYY') && item.id === row._id)
+   if (relatedDay) {
+   return relatedDay
+   }
+   })
+   return ( {
+   id: row._id,
+   dayW: dateOfTheMonth.filter(item=> item !== undefined && (item.observation === 'P' || item.observation === 'H') ).reduce((sum,item)=> item !== undefined?sum + item.daysWN:0,0)
+   })
+   })*/}
+  var dates = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    if (startDate && endDate) {
+      return filteredData(startDate, endDate);
+    }
+    return [];
+  }, [startDate, endDate]);
+  var attendanceStatus = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var statusMap = {};
+    Attendance.forEach(_ref7 => {
+      var id = _ref7.id,
+        timeIn = _ref7.timeIn,
+        observation = _ref7.observation,
+        daysWN = _ref7.daysWN;
+      if (!statusMap[id]) statusMap[id] = {};
+      statusMap[id][dayjs__WEBPACK_IMPORTED_MODULE_26___default()(timeIn).format('DD/MM/YYYY')] = observation;
+    });
+    return statusMap;
+  }, [Attendance]);
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    openView = _useState14[0],
+    setOpenView = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    idView = _useState16[0],
+    setIdView = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    employeeAttendanceInfo = _useState18[0],
+    setEmployeeAttendanceInfo = _useState18[1];
+  var handleShow = id => {
+    setOpenView(true);
+    setIdView(id);
+  };
+  var handleCloseView = () => {
+    setOpenView(false);
+    setIdView(null);
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchData2 = /*#__PURE__*/function () {
+      var _ref8 = _asyncToGenerator(function* () {
+        if (idView !== null) {
+          try {
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/get-employeeattendance/").concat(idView));
+            setEmployeeAttendanceInfo(res.data.data);
+          } catch (error) {
+            console.log(error);
+          }
+        }
+      });
+      return function fetchData2() {
+        return _ref8.apply(this, arguments);
+      };
+    }();
+    fetchData2();
+  }, [idView]);
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    search2 = _useState20[0],
+    setSearch2 = _useState20[1];
+  var handleSearch2 = e => {
+    var value = e.target.value;
+    setSearch2(value);
+  };
+  var newArray = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => search2 !== '' ? employee.filter(row => row.employeeName ? String(row.employeeName).toLowerCase().includes(search2.toLowerCase()) : false) : employee, [employee, search2]);
+  var totalCounts = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var counts = {};
+    newArray.forEach(name => {
+      counts[name._id] = {
+        P: 0,
+        A: 0,
+        S: 0,
+        H: 0
+      };
+      dates.forEach(date => {
+        var _attendanceStatus$nam;
+        var record = (_attendanceStatus$nam = attendanceStatus[name._id]) === null || _attendanceStatus$nam === void 0 ? void 0 : _attendanceStatus$nam[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(date).format('DD/MM/YYYY')];
+        if (record) {
+          counts[[name._id]][record]++;
+        }
+      });
+    });
+    return counts;
+  }, [newArray, dates, attendanceStatus]);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+    label: "Search",
+    id: "search2",
+    value: search2,
+    onChange: handleSearch2
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__/* .DemoContainer */ .j, {
+    components: ['DatePicker', 'DatePicker']
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__/* .DatePicker */ .l, {
+    required: true,
+    name: "startDate",
+    label: "From Date",
+    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate),
+    onChange: date => handleStart(date),
+    format: "DD/MM/YYYY"
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__/* .DemoContainer */ .j, {
+    components: ['DatePicker', 'DatePicker']
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__/* .DatePicker */ .l, {
+    required: true,
+    name: "endDate",
+    label: "To Date",
+    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate),
+    onChange: date => handleEnd(date),
+    format: "DD/MM/YYYY"
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    sx: {
+      maxHeight: '500px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    "aria-label": "collapsible table",
+    stickyHeader: true,
+    sx: {
+      backgroundColor: 'white',
+      marginBottom: '0px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, "ID"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      width: '100px'
+    }
+  }, "Employee"), dates === null || dates === void 0 ? void 0 : dates.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    key: row
+  }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row).format('DD/MM'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      width: '10px'
+    }
+  }, "P"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      width: '10px'
+    }
+  }, "A"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      width: '10px'
+    }
+  }, "H"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      width: '10px'
+    }
+  }, "S"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, newArray.map((row, i) => {
+    var _totalCounts$row$_id, _totalCounts$row$_id2, _totalCounts$row$_id3, _totalCounts$row$_id4;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(StyledTableRow, {
+      key: row._id
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, i + 1), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, row.employeeName), dates.map(dateI => {
+      var _attendanceStatus$row, _attendanceStatus$row2, _attendanceStatus$row3, _attendanceStatus$row4, _attendanceStatus$row5, _attendanceStatus$row6, _attendanceStatus$row7;
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+        key: dateI
+      }, (_attendanceStatus$row = attendanceStatus[row._id]) !== null && _attendanceStatus$row !== void 0 && _attendanceStatus$row[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')] ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+        color: ((_attendanceStatus$row2 = attendanceStatus[row._id]) === null || _attendanceStatus$row2 === void 0 ? void 0 : _attendanceStatus$row2[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) === "#" ? "gray" : ((_attendanceStatus$row3 = attendanceStatus[row._id]) === null || _attendanceStatus$row3 === void 0 ? void 0 : _attendanceStatus$row3[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) === "P" ? "blue" : ((_attendanceStatus$row4 = attendanceStatus[row._id]) === null || _attendanceStatus$row4 === void 0 ? void 0 : _attendanceStatus$row4[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) === "A" ? "red" : ((_attendanceStatus$row5 = attendanceStatus[row._id]) === null || _attendanceStatus$row5 === void 0 ? void 0 : _attendanceStatus$row5[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) === "H" ? "#339ba5" : ((_attendanceStatus$row6 = attendanceStatus[row._id]) === null || _attendanceStatus$row6 === void 0 ? void 0 : _attendanceStatus$row6[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) === "S" ? "#6a1b9a" : "black"
+      }, (_attendanceStatus$row7 = attendanceStatus[row._id]) === null || _attendanceStatus$row7 === void 0 ? void 0 : _attendanceStatus$row7[dayjs__WEBPACK_IMPORTED_MODULE_26___default()(dateI).format('DD/MM/YYYY')]) : 'N/A');
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, ((_totalCounts$row$_id = totalCounts[row._id]) === null || _totalCounts$row$_id === void 0 ? void 0 : _totalCounts$row$_id.P) || 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, ((_totalCounts$row$_id2 = totalCounts[row._id]) === null || _totalCounts$row$_id2 === void 0 ? void 0 : _totalCounts$row$_id2.A) || 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, ((_totalCounts$row$_id3 = totalCounts[row._id]) === null || _totalCounts$row$_id3 === void 0 ? void 0 : _totalCounts$row$_id3.H) || 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, ((_totalCounts$row$_id4 = totalCounts[row._id]) === null || _totalCounts$row$_id4 === void 0 ? void 0 : _totalCounts$row$_id4.S) || 0));
+  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    open: openView,
+    onClose: handleCloseView,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 850
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Attendance Information"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    onClick: handleCloseView,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  })))), employeeAttendanceInfo !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    container: true,
+    sx: {
+      marginBottom: '10px',
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    sx: {
+      height: '275px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    container: true,
+    sx: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, employeeAttendanceInfo.name)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Time In")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(employeeAttendanceInfo.timeIn).format('DD/MM/YYYY HH:mm'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    sx: {
+      position: 'relative',
+      marginLeft: '16%',
+      padding: '20px',
+      border: '1px solid gray',
+      borderRadius: '20px',
+      textAlign: 'center',
+      width: '200px',
+      backgroundColor: '#30368a',
+      color: 'white'
+    }
+  }, Math.floor((new Date(employeeAttendanceInfo.timeOut) - new Date(employeeAttendanceInfo.timeIn)) / (1000 * 60 * 60)), " hrs ", Math.floor((new Date(employeeAttendanceInfo.timeOut) - new Date(employeeAttendanceInfo.timeIn)) % (1000 * 60 * 60) / (1000 * 60)), " min")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Time Out")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(employeeAttendanceInfo.timeOut).format('DD/MM/YYYY HH:mm'))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    sx: {
+      height: '275px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    container: true,
+    sx: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Observation")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    sx: {
+      cursor: 'pointer'
+    },
+    color: employeeAttendanceInfo.observation === "PH" ? "gray" : employeeAttendanceInfo.observation === "H" ? "blue" : employeeAttendanceInfo.observation === "A" ? "red" : employeeAttendanceInfo.observation === "S" ? "#801313" : employeeAttendanceInfo.observation === "P" ? "#4caf50" : employeeAttendanceInfo.observation === "#" ? "gray" : "black"
+  }, employeeAttendanceInfo ? employeeAttendanceInfo.observation : 'NA')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, "Note: ", employeeAttendanceInfo.note))))))) : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    open: loadingOpenModal,
+    onClose: handleCloseModal,
+    closeAfterTransition: true,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseModal,
+    className: "btnCustomer"
+  }, "Close"))))));
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (EmployeeAttendanceSheet);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 51861
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86798);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(52848);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(844);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(33198);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(64137);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(96627);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(43884);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(47419);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(35406);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(11848);
+/* harmony import */ var _mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(70691);
+/* harmony import */ var _mui_material_TableCell__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(16023);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(601);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(58331);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(61087);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(86701);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(46986);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(71510);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_27___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_27__);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(84976);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(17809);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_KeyboardArrowUp__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(39118);
+/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(9483);
+/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(28597);
+/* harmony import */ var _mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(67034);
+var _excluded = ["className"],
+  _excluded2 = ["className"],
+  _excluded3 = ["className"];
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_ref => {
+  var className = _ref.className,
+    props = _objectWithoutProperties(_ref, _excluded);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref2 => {
+  var theme = _ref2.theme;
+  return {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
+      backgroundColor: '#202a5a',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var StyledTableCell = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A)(_ref3 => {
+  var theme = _ref3.theme;
+  return {
+    ["&.".concat(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A.body)]: {
+      fontSize: 12
+    }
+  };
+});
+var StyledTableRow = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)(_ref4 => {
+  var theme = _ref4.theme;
+  return {
+    '&:nth-of-type(odd)': {
+      backgroundColor: theme.palette.action.hover
+    },
+    // hide last border
+    '&:last-child td, &:last-child th': {
+      border: 0,
+      width: 5
+    }
+  };
+});
+var style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  pt: 2,
+  px: 4,
+  pb: 3
+};
+var DeleteTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_ref5 => {
+  var className = _ref5.className,
+    props = _objectWithoutProperties(_ref5, _excluded2);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref6 => {
+  var theme = _ref6.theme;
+  return {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
+      backgroundColor: 'red',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay)(_ref7 => {
+  var className = _ref7.className,
+    props = _objectWithoutProperties(_ref7, _excluded3);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref8 => {
+  var theme = _ref8.theme;
+  return {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
+      backgroundColor: 'gray',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
 });
 
-// EXTERNAL MODULE: ./node_modules/react/index.js
-var react = __webpack_require__(96540);
-// EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
-var react_toastify_esm = __webpack_require__(99571);
-// EXTERNAL MODULE: ./src/js/AdminView1/view.css
-var view = __webpack_require__(68525);
-// EXTERNAL MODULE: ./src/js/AdminView1/PageView/Chartview.css
-var Chartview = __webpack_require__(55746);
-// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
-var SidebarDash = __webpack_require__(4640);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Search.js
-var Search = __webpack_require__(64745);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Visibility.js
-var Visibility = __webpack_require__(5673);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Edit.js
-var Edit = __webpack_require__(28597);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Delete.js
-var Delete = __webpack_require__(67034);
-// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
-var dist = __webpack_require__(47767);
-// EXTERNAL MODULE: ./node_modules/react-router-dom/dist/index.js
-var react_router_dom_dist = __webpack_require__(84976);
-// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
-var styled = __webpack_require__(11848);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
-var Chip = __webpack_require__(82022);
-// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
-var IconButton = __webpack_require__(11641);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
-var Box = __webpack_require__(69067);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
-var Typography = __webpack_require__(14073);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
-var Button = __webpack_require__(86990);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Pagination/Pagination.js + 6 modules
-var Pagination = __webpack_require__(69279);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
-var Modal = __webpack_require__(35406);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
-var Grid = __webpack_require__(8239);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
-var TextField = __webpack_require__(844);
-// EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
-var FormControl = __webpack_require__(50779);
-// EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
-var InputLabel = __webpack_require__(29571);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
-var Select = __webpack_require__(2071);
-// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
-var MenuItem = __webpack_require__(73896);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
-var Dialog = __webpack_require__(77037);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
-var DialogTitle = __webpack_require__(46831);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tabs/Tabs.js + 6 modules
-var Tabs = __webpack_require__(17532);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tab/Tab.js + 1 modules
-var Tab = __webpack_require__(10423);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
-var DialogContent = __webpack_require__(22477);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Alert/Alert.js + 5 modules
-var Alert = __webpack_require__(36632);
-// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
-var InputAdornment = __webpack_require__(25239);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
-var TableContainer = __webpack_require__(33198);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
-var Paper = __webpack_require__(60538);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Table/Table.js + 1 modules
-var Table = __webpack_require__(64137);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TableHead/TableHead.js + 1 modules
-var TableHead = __webpack_require__(96627);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TableRow/TableRow.js + 1 modules
-var TableRow = __webpack_require__(86798);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TableCell/TableCell.js
-var TableCell = __webpack_require__(70691);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Checkbox/Checkbox.js + 4 modules
-var Checkbox = __webpack_require__(27558);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
-var TableBody = __webpack_require__(43884);
-// EXTERNAL MODULE: ./node_modules/@mui/material/LinearProgress/LinearProgress.js + 1 modules
-var LinearProgress = __webpack_require__(87458);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
-var DialogActions = __webpack_require__(58763);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
-var Tooltip = __webpack_require__(56655);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/tooltipClasses.js
-var tooltipClasses = __webpack_require__(58331);
-// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
-var AppBar = __webpack_require__(89828);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
-var Toolbar = __webpack_require__(8532);
-// EXTERNAL MODULE: ./node_modules/@mui/material/CssBaseline/CssBaseline.js
-var CssBaseline = __webpack_require__(14519);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Drawer/Drawer.js + 1 modules
-var Drawer = __webpack_require__(88248);
-// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
-var List = __webpack_require__(49799);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
-var Divider = __webpack_require__(71543);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Container/Container.js + 1 modules
-var Container = __webpack_require__(97834);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Menu.js
-var Menu = __webpack_require__(62274);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
-var ChevronLeft = __webpack_require__(8451);
-// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
-var axios = __webpack_require__(86701);
-// EXTERNAL MODULE: ./src/js/utils/apiCache.js
-var apiCache = __webpack_require__(46986);
-// EXTERNAL MODULE: ./src/js/apiConfig.js
-var apiConfig = __webpack_require__(71510);
-// EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
-var createSvgIcon = __webpack_require__(20561);
-// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(74848);
-;// ./node_modules/@mui/icons-material/esm/WhatsApp.js
-'use client';
+// Memoized Row component extracted to module scope to prevent remounting thrash
+var PlanningRow = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.memo(function PlanningRow(_ref9) {
+  var dateStr = _ref9.dateStr,
+    itemsForDate = _ref9.itemsForDate,
+    onOpenDelete = _ref9.onOpenDelete;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    open = _useState2[0],
+    setOpen = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState4 = _slicedToArray(_useState3, 2),
+    search2 = _useState4[0],
+    setSearch2 = _useState4[1];
+  var handleSearch2 = e => {
+    setSearch2(e.target.value);
+  };
+  var filteredItems = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var q = (search2 || '').trim().toLowerCase();
+    if (!q) return itemsForDate || [];
+    return (itemsForDate || []).filter(r => {
+      var _r$projectName, _r$projectName2;
+      var empName = (r.employeeName || '').toLowerCase();
+      var projName = (typeof r.projectName === 'object' ? ((_r$projectName = r.projectName) === null || _r$projectName === void 0 ? void 0 : _r$projectName.name) || ((_r$projectName2 = r.projectName) === null || _r$projectName2 === void 0 ? void 0 : _r$projectName2.projectName) || '' : r.projectName || '').toLowerCase();
+      var status = (r.status || '').toLowerCase();
+      var task = (r.planingTask || '').toLowerCase();
+      var desc = (r.planingDescription || '').toLowerCase();
+      return empName.includes(q) || projName.includes(q) || status.includes(q) || task.includes(q) || desc.includes(q);
+    });
+  }, [itemsForDate, search2]);
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+    sx: {
+      '& > *': {
+        borderBottom: 'unset'
+      }
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      padding: '1px',
+      width: 50
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+    "aria-label": "expand row",
+    size: "small",
+    onClick: () => setOpen(!open)
+  }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_KeyboardArrowUp__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    sx: {
+      padding: '1px'
+    },
+    component: "th",
+    scope: "row"
+  }, dayjs__WEBPACK_IMPORTED_MODULE_27___default()(dateStr).format('DD-MMMM-YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    style: {
+      paddingBottom: 0,
+      paddingTop: 0
+    },
+    colSpan: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    in: open,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    sx: {
+      margin: 1
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    label: "Search",
+    id: "search2-".concat(dateStr),
+    size: "small",
+    value: search2,
+    onChange: handleSearch2
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      color: 'gray'
+    },
+    size: "small",
+    "aria-label": "purchases"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "Employee"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "ProjectName"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "Task"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "Description"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    style: {
+      border: '1px solid gray'
+    }
+  }, "Action"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, filteredItems.map((row1, i) => {
+    var _row1$projectName, _row1$projectName2;
+    var projectNameDisplay = typeof row1.projectName === 'object' ? ((_row1$projectName = row1.projectName) === null || _row1$projectName === void 0 ? void 0 : _row1$projectName.name) || ((_row1$projectName2 = row1.projectName) === null || _row1$projectName2 === void 0 ? void 0 : _row1$projectName2.projectName) || '' : row1.projectName || '';
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
+      key: row1._id || i
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", i + 1), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", row1.employeeName || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", projectNameDisplay), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", row1.status || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", row1.planingTask || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        border: '1px solid gray'
+      }
+    }, " ", row1.planingDescription || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        border: '1px solid gray'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
+      title: "Edit"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+      to: "/EmployeePlaningFormUpdate/".concat(row1._id),
+      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
+      style: {
+        color: 'gray'
+      }
+    }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
+      title: "Delete"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+      onClick: () => onOpenDelete(row1._id)
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
+      style: {
+        cursor: 'pointer',
+        color: 'red'
+      }
+    }))))));
+  }))))))));
+});
+function EmployeePlaningView(_ref0) {
+  var user = _ref0.user;
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    grantAccess = _useState6[0],
+    setGrantAccess = _useState6[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchNumber = /*#__PURE__*/function () {
+      var _ref1 = _asyncToGenerator(function* () {
+        var _user$data;
+        var curUserId = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || (user === null || user === void 0 ? void 0 : user.id);
+        if (!curUserId) return;
+        try {
+          var _res$data;
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_25__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === curUserId).map(row => setGrantAccess(row.modules));
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
+      });
+      return function fetchNumber() {
+        return _ref1.apply(this, arguments);
+      };
+    }();
+    fetchNumber();
+  }, [user]);
+  var EmployeeInfoD = (grantAccess || []).filter(row => {
+    var _row$access;
+    return row.moduleName === "Employee" && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.deleteM) === true;
+  });
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var stored = localStorage.getItem('StartDateInfo1');
+      if (stored) {
+        try {
+          var parsed = JSON.parse(stored);
+          if (parsed && dayjs__WEBPACK_IMPORTED_MODULE_27___default()(parsed).isValid()) return dayjs__WEBPACK_IMPORTED_MODULE_27___default()(parsed);
+        } catch (e) {}
+      }
+      return dayjs__WEBPACK_IMPORTED_MODULE_27___default()();
+    }),
+    _useState8 = _slicedToArray(_useState7, 2),
+    startDate = _useState8[0],
+    setStartDate = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var stored = localStorage.getItem('EndDateInfo1');
+      if (stored) {
+        try {
+          var parsed = JSON.parse(stored);
+          if (parsed && dayjs__WEBPACK_IMPORTED_MODULE_27___default()(parsed).isValid()) return dayjs__WEBPACK_IMPORTED_MODULE_27___default()(parsed);
+        } catch (e) {}
+      }
+      return dayjs__WEBPACK_IMPORTED_MODULE_27___default()();
+    }),
+    _useState0 = _slicedToArray(_useState9, 2),
+    endDate = _useState0[0],
+    setEndDate = _useState0[1];
+  var handleStart = date => {
+    if (!date) return;
+    var d = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(date);
+    if (!d.isValid()) return;
+    setStartDate(d);
+    localStorage.setItem('StartDateInfo1', JSON.stringify(d.toISOString()));
+  };
+  var handleEnd = date => {
+    if (!date) return;
+    var d = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(date);
+    if (!d.isValid()) return;
+    setEndDate(d);
+    localStorage.setItem('EndDateInfo1', JSON.stringify(d.toISOString()));
+  };
+  var filteredData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var s = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(startDate);
+    var e = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(endDate);
+    if (!s.isValid() || !e.isValid()) {
+      return [dayjs__WEBPACK_IMPORTED_MODULE_27___default()().format('YYYY-MM-DD')];
+    }
+    var start = s.isBefore(e) ? s.startOf('day') : e.startOf('day');
+    var end = s.isBefore(e) ? e.startOf('day') : s.startOf('day');
+    var headers = [];
+    var current = start;
+    var count = 0;
+    var maxDays = 90; // strict guard to prevent infinite loops
+
+    while ((current.isBefore(end) || current.isSame(end, 'day')) && count < maxDays) {
+      headers.push(current.format('YYYY-MM-DD'));
+      current = current.add(1, 'day');
+      count++;
+    }
+    return headers;
+  }, [startDate, endDate]);
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState10 = _slicedToArray(_useState1, 2),
+    planing = _useState10[0],
+    setPlaning = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState12 = _slicedToArray(_useState11, 2),
+    loadingData = _useState12[0],
+    setLoadingData = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    loading = _useState14[0],
+    setLoading = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState16 = _slicedToArray(_useState15, 2),
+    loadingOpenModal = _useState16[0],
+    setLoadingOpenModal = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    ErrorOpenModal = _useState18[0],
+    setErrorOpenModal = _useState18[1];
+  var handleOpenOffline = () => {
+    setLoadingOpenModal(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleError = () => {
+    setErrorOpenModal(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState20 = _slicedToArray(_useState19, 2),
+    reason = _useState20[0],
+    setReason = _useState20[1];
+  var fetchData = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    try {
+      var _resEmp$data, _res$data2;
+      setLoadingData(true);
+      var resEmp = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/employee"));
+      var factoryIds = ((_resEmp$data = resEmp.data) === null || _resEmp$data === void 0 || (_resEmp$data = _resEmp$data.data) === null || _resEmp$data === void 0 ? void 0 : _resEmp$data.filter(emp => {
+        var _emp$department;
+        return ((_emp$department = emp.department) === null || _emp$department === void 0 ? void 0 : _emp$department.toUpperCase()) === 'FACTORY';
+      }).map(emp => emp._id)) || [];
+      var s = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(startDate);
+      var e = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(endDate);
+      var query = '';
+      if (s.isValid() && e.isValid()) {
+        var startIso = (s.isBefore(e) ? s : e).startOf('day').toISOString();
+        var endIso = (s.isBefore(e) ? e : s).endOf('day').toISOString();
+        query = "?startDate=".concat(encodeURIComponent(startIso), "&endDate=").concat(encodeURIComponent(endIso));
+      }
+      var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/planing").concat(query));
+      var nonFactoryPlaning = (((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || []).filter(plan => !factoryIds.includes(plan.employeeID)).reverse();
+      setPlaning(nonFactoryPlaning);
+      setLoadingData(false);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+      setLoadingData(false);
+    }
+  }), [startDate, endDate]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    fetchData();
+  }, [fetchData]);
+
+  // Pre-group records by date string in O(N) to make row lookups O(1)
+  var planingByDate = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var map = {};
+    if (!Array.isArray(planing)) return map;
+    for (var i = 0; i < planing.length; i++) {
+      var plan = planing[i];
+      if (!plan || !plan.planingDate) continue;
+      var dKey = dayjs__WEBPACK_IMPORTED_MODULE_27___default()(plan.planingDate).format('YYYY-MM-DD');
+      if (!map[dKey]) {
+        map[dKey] = [];
+      }
+      map[dKey].push(plan);
+    }
+    return map;
+  }, [planing]);
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    open = _useState22[0],
+    setOpen = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState24 = _slicedToArray(_useState23, 2),
+    DeleteId = _useState24[0],
+    setDeleteId = _useState24[1];
+  var handleOpen = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(id => {
+    setOpen(true);
+    setDeleteId(id);
+  }, []);
+  var handleClose = () => {
+    setLoadingOpenModal(false);
+    setOpen(false);
+  };
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    openReasonDelete = _useState26[0],
+    setOpenReasonDelete = _useState26[1];
+  var handleOpenReasonDelete = e => {
+    e.preventDefault();
+    setOpenReasonDelete(true);
+  };
+  var handleCloseReasonDelete = () => {
+    setOpenReasonDelete(false);
+  };
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    modalDeleteOpenLoading = _useState28[0],
+    setModalDeleteOpenLoading = _useState28[1];
+  var handleDeleteOpenLoading = () => {
+    setModalDeleteOpenLoading(true);
+    setLoading(true);
+    handleClose();
+    handleCloseReasonDelete();
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleDeleteCloseLoading = () => {
+    setModalDeleteOpenLoading(false);
+    fetchData();
+  };
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState30 = _slicedToArray(_useState29, 2),
+    reference = _useState30[0],
+    setReference = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState32 = _slicedToArray(_useState31, 2),
+    relatedNumber = _useState32[0],
+    setRelatedNumber = _useState32[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchId = /*#__PURE__*/function () {
+      var _ref11 = _asyncToGenerator(function* () {
+        if (DeleteId !== null) {
+          try {
+            var _res$data3, _res$data4;
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/get-planing/").concat(DeleteId));
+            setReference(((_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.employeeName) || '');
+            setRelatedNumber((_res$data4 = res.data) !== null && _res$data4 !== void 0 && (_res$data4 = _res$data4.data) !== null && _res$data4 !== void 0 && _res$data4.planingDate ? dayjs__WEBPACK_IMPORTED_MODULE_27___default()(res.data.data.planingDate).format('DD/MM/YYYY') : '');
+          } catch (error) {
+            console.error('Error fetching data:', error);
+          }
+        }
+      });
+      return function fetchId() {
+        return _ref11.apply(this, arguments);
+      };
+    }();
+    fetchId();
+  }, [DeleteId]);
+  var handleCreateNotification = /*#__PURE__*/function () {
+    var _ref12 = _asyncToGenerator(function* () {
+      var _user$data2;
+      var userName = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || (user === null || user === void 0 ? void 0 : user.userName) || 'User';
+      var data = {
+        idInfo: '',
+        person: userName + ' Deleted Planing For ' + (reference || '') + ' Created on ' + (relatedNumber || ''),
+        reason,
+        dateNotification: new Date()
+      };
+      try {
+        yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
+      } catch (error) {
+        console.log(error);
+      }
+    });
+    return function handleCreateNotification() {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  var handleDeleteUpdate = /*#__PURE__*/function () {
+    var _ref13 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      try {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/delete-planing/").concat(DeleteId));
+        if (res) {
+          handleDeleteOpenLoading();
+          handleCreateNotification();
+        }
+      } catch (error) {
+        console.log('An error as occur in delete');
+      }
+    });
+    return function handleDeleteUpdate(_x) {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__/* .DemoContainer */ .j, {
+    components: ['DatePicker', 'DatePicker']
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__/* .DatePicker */ .l, {
+    required: true,
+    name: "startDate",
+    label: "From Date",
+    value: dayjs__WEBPACK_IMPORTED_MODULE_27___default()(startDate),
+    onChange: date => handleStart(date),
+    format: "DD/MM/YYYY"
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_18__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_20__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_23__/* .DemoContainer */ .j, {
+    components: ['DatePicker', 'DatePicker']
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_19__/* .DatePicker */ .l, {
+    required: true,
+    name: "endDate",
+    label: "To Date",
+    value: dayjs__WEBPACK_IMPORTED_MODULE_27___default()(endDate),
+    onChange: date => handleEnd(date),
+    format: "DD/MM/YYYY"
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    sx: {
+      maxHeight: '500px'
+    },
+    component: _mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, "Date"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, filteredData.map(dateStr => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(PlanningRow, {
+    key: dateStr,
+    dateStr: dateStr,
+    itemsForDate: planingByDate[dateStr] || [],
+    onOpenDelete: handleOpen
+  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    open: open,
+    onClose: handleClose,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer2",
+    onClick: handleOpenReasonDelete
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer",
+    onClick: handleClose
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    open: openReasonDelete,
+    onClose: handleCloseReasonDelete,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+    onClick: handleCloseReasonDelete,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Why do you want to delete the planing of: ", reference, "?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+    onSubmit: handleDeleteUpdate
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    required: true,
+    id: "reason1",
+    name: "reason1",
+    multiline: true,
+    rows: 4,
+    value: reason,
+    placeholder: "Reason",
+    onChange: e => setReason(e.target.value),
+    label: "Reason",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    type: "submit",
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Save")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    open: modalDeleteOpenLoading,
+    onClose: handleDeleteCloseLoading,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data successfully deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleDeleteCloseLoading,
+    className: "btnCustomer"
+  }, "Close")))))));
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (EmployeePlaningView);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 51019
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(55746);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(14977);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(37636);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(33198);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(64137);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(96627);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(86798);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(43884);
+/* harmony import */ var _mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(70691);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(61087);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(71510);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_17___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_17__);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(65821);
+/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(17925);
+/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(78398);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
 
 
 
 
-/* harmony default export */ const WhatsApp = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M16.75 13.96c.25.13.41.2.46.3.06.11.04.61-.21 1.18-.2.56-1.24 1.1-1.7 1.12-.46.02-.47.36-2.96-.73-2.49-1.09-3.99-3.75-4.11-3.92-.12-.17-.96-1.38-.92-2.61.05-1.22.69-1.8.95-2.04.24-.26.51-.29.68-.26h.47c.15 0 .36-.06.55.45l.69 1.87c.06.13.1.28.01.44l-.27.41-.39.42c-.12.12-.26.25-.12.5.12.26.62 1.09 1.32 1.78.91.88 1.71 1.17 1.95 1.3.24.14.39.12.54-.04l.81-.94c.19-.25.35-.19.58-.11l1.67.88M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10c-1.97 0-3.8-.57-5.35-1.55L2 22l1.55-4.65A9.969 9.969 0 0 1 2 12 10 10 0 0 1 12 2m0 2a8 8 0 0 0-8 8c0 1.72.54 3.31 1.46 4.61L4.5 19.5l2.89-.96A7.95 7.95 0 0 0 12 20a8 8 0 0 0 8-8 8 8 0 0 0-8-8z"
-}), 'WhatsApp'));
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PersonOffRounded.js
-var PersonOffRounded = __webpack_require__(79030);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Person2Outlined.js
-var Person2Outlined = __webpack_require__(7078);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Assignment.js
-var Assignment = __webpack_require__(17332);
-;// ./node_modules/@mui/icons-material/esm/Payments.js
-"use client";
 
 
 
-/* harmony default export */ const Payments = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2m-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m13-6v11c0 1.1-.9 2-2 2H4v-2h17V7z"
-}), 'Payments'));
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/EditNote.js
-var EditNote = __webpack_require__(81757);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Send.js
-var Send = __webpack_require__(52751);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/HourglassEmpty.js
-var HourglassEmpty = __webpack_require__(62430);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Cancel.js
-var Cancel = __webpack_require__(8047);
-;// ./node_modules/@mui/icons-material/esm/CardGiftcard.js
-"use client";
 
 
 
-/* harmony default export */ const CardGiftcard = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2m-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1M9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1m11 15H4v-2h16zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20z"
-}), 'CardGiftcard'));
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Add.js
-var Add = __webpack_require__(99682);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Close.js
-var Close = __webpack_require__(17809);
-;// ./node_modules/@mui/icons-material/esm/History.js
-"use client";
 
 
 
-/* harmony default export */ const History = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
-}), 'History'));
-;// ./node_modules/@mui/icons-material/esm/Save.js
-"use client";
 
 
 
-/* harmony default export */ const Save = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
-}), 'Save'));
-// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
-var dayjs_min = __webpack_require__(74353);
-var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
-// EXTERNAL MODULE: ./src/js/component/Loader.js + 1 modules
-var Loader = __webpack_require__(65821);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CheckCircle.js
-var CheckCircle = __webpack_require__(20889);
-// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
-var es = __webpack_require__(13561);
-// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
-var authSlice = __webpack_require__(32005);
-// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
-var NetworkLogoutIcon = __webpack_require__(40301);
-// EXTERNAL MODULE: ./src/js/img/no-data.png
-var no_data = __webpack_require__(20453);
-// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/DataGrid/DataGrid.js + 185 modules
-var DataGrid = __webpack_require__(1835);
-// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/components/toolbar/GridToolbar.js + 5 modules
-var GridToolbar = __webpack_require__(53071);
-// EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
-var MessageAdminView = __webpack_require__(83818);
-// EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
-var NotificationVIewInfo = __webpack_require__(95236);
-// EXTERNAL MODULE: ./src/js/utils/isMobile.js
-var utils_isMobile = __webpack_require__(2650);
-// EXTERNAL MODULE: ./src/js/hooks/useModuleSearchState.js
-var useModuleSearchState = __webpack_require__(80099);
-// EXTERNAL MODULE: ./src/js/component/MobileCardList.js + 2 modules
-var MobileCardList = __webpack_require__(353);
-// EXTERNAL MODULE: ./src/js/utils/formatUtils.js
-var formatUtils = __webpack_require__(37402);
-;// ./src/js/AdminView1/InvoiceViewAdmin.js
+function createData(id, employeeName, timeIn, status, transport) {
+  return {
+    id,
+    employeeName,
+    timeIn,
+    status,
+    transport
+  };
+}
+var rows = [createData(1, 'Robert', '7h50 Am', 'Present', '2000fc'), createData(2, 'Robert', '7h50 Am', 'Present', '4000fc')];
+function EmployeeTodayAttendance() {
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
+    _useState2 = _slicedToArray(_useState, 2),
+    startDate = _useState2[0],
+    setStartDate = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState4 = _slicedToArray(_useState3, 2),
+    Attendance = _useState4[0],
+    setAttendance = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    planing = _useState6[0],
+    setPlaning = _useState6[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchData = /*#__PURE__*/function () {
+      var _ref = _asyncToGenerator(function* () {
+        try {
+          var _resEmp$data, _res$data, _resPlaning$data;
+          var resEmp = yield axios__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/employee"));
+          var factoryIds = (_resEmp$data = resEmp.data) === null || _resEmp$data === void 0 || (_resEmp$data = _resEmp$data.data) === null || _resEmp$data === void 0 ? void 0 : _resEmp$data.filter(emp => {
+            var _emp$department;
+            return ((_emp$department = emp.department) === null || _emp$department === void 0 ? void 0 : _emp$department.toUpperCase()) === 'FACTORY';
+          }).map(emp => emp._id);
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/employeeattendance"));
+          var resPlaning = yield axios__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/planing"));
+
+          // Filter out any attendance records or planings belonging to Factory workers
+          var nonFactoryAttendance = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(att => !factoryIds.includes(att.id));
+          var nonFactoryPlaning = (_resPlaning$data = resPlaning.data) === null || _resPlaning$data === void 0 || (_resPlaning$data = _resPlaning$data.data) === null || _resPlaning$data === void 0 ? void 0 : _resPlaning$data.filter(plan => !factoryIds.includes(plan.employeeID));
+          setAttendance(nonFactoryAttendance);
+          setPlaning(nonFactoryPlaning);
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
+      });
+      return function fetchData() {
+        return _ref.apply(this, arguments);
+      };
+    }();
+    fetchData();
+  }, []);
+  var filterAttendance = Attendance.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_17___default()(new Date(row.timeIn)).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_17___default()(startDate).format('DD/MM/YYYY') && dayjs__WEBPACK_IMPORTED_MODULE_17___default()(row.timeOut).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_17___default()(startDate).format('DD/MM/YYYY'));
+  var filterPlaning = planing.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_17___default()(row.planingDate).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_17___default()(startDate).format('DD/MM/YYYY'));
+  var todayP = filterAttendance.filter(row => row.observation === 'P');
+  var todayA = filterAttendance.filter(row => row.observation === 'A');
+  var todayS = filterAttendance.filter(row => row.observation === 'S');
+  var todayH = filterAttendance.filter(row => row.observation === 'H');
+  var todayST = filterAttendance.filter(row => row.observation === 'Stopped');
+  var data = [{
+    "id": 1,
+    label: 'Present',
+    Ob: 'P',
+    value: todayP.length
+  }, {
+    "id": 2,
+    label: 'Absent',
+    Ob: 'A',
+    value: todayA.length
+  }, {
+    "id": 3,
+    label: 'Suspended',
+    Ob: 'S',
+    value: todayS.length
+  }, {
+    "id": 4,
+    label: 'Half Day',
+    Ob: 'H',
+    value: todayH.length
+  }, {
+    "id": 5,
+    label: 'Stopped',
+    Ob: 'Stopped',
+    value: todayST.length
+  }];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState8 = _slicedToArray(_useState7, 2),
+    observation = _useState8[0],
+    setObservation = _useState8[1];
+  var onClickAttendance = (e, b) => {
+    data.filter((row, i) => i === b.dataIndex).map(row => setObservation(row.Ob));
+  };
+  var newArray = observation !== "" ? filterAttendance.filter(row => row.observation === observation) : filterAttendance;
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_11__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_13__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_14__/* .DemoContainer */ .j, {
+    components: ['DatePicker', 'DatePicker']
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_12__/* .DatePicker */ .l, {
+    required: true,
+    name: "startDate",
+    label: "From Date",
+    value: dayjs__WEBPACK_IMPORTED_MODULE_17___default()(startDate),
+    onChange: date => setStartDate(date),
+    format: "DD/MM/YYYY"
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_19__/* .PieChart */ .r, {
+    series: [{
+      arcLabel: item => "".concat(item.label, "(").concat(item.value, ")"),
+      arcLabelMinAngle: 35,
+      highlightScope: {
+        faded: 'global',
+        highlighted: 'item'
+      },
+      faded: {
+        innerRadius: 30,
+        additionalRadius: -30,
+        color: 'gray'
+      },
+      data
+    }],
+    width: 450,
+    height: 250,
+    onItemClick: (e, b) => onClickAttendance(e, b),
+    sx: {
+      ["& .".concat(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_20__/* .pieArcLabelClasses */ .hM.root)]: {
+        fill: 'white',
+        fontWeight: 'bold'
+      }
+    }
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    component: _mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A,
+    sx: {
+      maxHeight: '500px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    style: {
+      backgroundColor: 'white'
+    },
+    "aria-label": "collapsible table",
+    stickyHeader: true
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "ID"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Employee Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Time In"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Time Out"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Observation"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    align: "center"
+  }, "Note"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, newArray === null || newArray === void 0 ? void 0 : newArray.map((row, i) => {
+    var related = filterPlaning.length !== 0 ? filterPlaning.find(row1 => row1.employeeID === row.id) : null;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      key: row.id,
+      sx: {
+        '&:last-child td, &:last-child th': {
+          border: 0
+        }
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      component: "th",
+      scope: "row"
+    }, i + 1), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, row.name), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, dayjs__WEBPACK_IMPORTED_MODULE_17___default()(row.timeIn).format('HH:mm'), " AM"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, dayjs__WEBPACK_IMPORTED_MODULE_17___default()(row.timeOut).format('HH:mm'), " PM"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, row.observation), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, related ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+      style: {
+        color: 'green'
+      }
+    }, "Assigned") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+      style: {
+        color: 'red'
+      }
+    }, "UnAssigned")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_TableCell__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      align: "center"
+    }, row.note));
+  })))));
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (EmployeeTodayAttendance);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 59773
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(68525);
+/* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(34687);
+/* harmony import */ var _PageView_Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
+/* harmony import */ var _mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(5673);
+/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(28597);
+/* harmony import */ var _mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(67034);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(47767);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(58331);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(10423);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(47419);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(844);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(35406);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(11848);
+/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(89828);
+/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(8532);
+/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(14519);
+/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(88248);
+/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(49799);
+/* harmony import */ var _mui_material_Divider__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(71543);
+/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(97834);
+/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(62274);
+/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(8451);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(86701);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(46986);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(71510);
+/* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(37402);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(99682);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(17809);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_35___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_35__);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(20889);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_41___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_41__);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(1835);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(53071);
+/* harmony import */ var _PageView_EmployeeView_EmployeeTodayAttendance__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(51019);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(95236);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(5733);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(38339);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(38354);
+/* harmony import */ var _PageView_EmployeeView_EmployeeAttendanceSheet__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(30483);
+/* harmony import */ var _PageView_EmployeeView_EmployeePlaningView__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(51861);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(2650);
+/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(353);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -1999,10 +2740,12 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
+
+
+var DeleteTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -2010,7 +2753,7 @@ var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'red',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -2018,10 +2761,10 @@ var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
     }
   };
 });
-var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
+var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay)(_ref3 => {
   var className = _ref3.className,
     props = _objectWithoutProperties(_ref3, _excluded2);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -2029,7 +2772,7 @@ var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
 })(_ref4 => {
   var theme = _ref4.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'gray',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -2037,10 +2780,10 @@ var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
     }
   };
 });
-var ViewTooltip = (0,styled/* default */.Ay)(_ref5 => {
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay)(_ref5 => {
   var className = _ref5.className,
     props = _objectWithoutProperties(_ref5, _excluded3);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -2048,7 +2791,7 @@ var ViewTooltip = (0,styled/* default */.Ay)(_ref5 => {
 })(_ref6 => {
   var theme = _ref6.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -2069,7 +2812,7 @@ var style = {
   pb: 3
 };
 var drawerWidth = 240;
-var InvoiceViewAdmin_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, {
+var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref7 => {
   var theme = _ref7.theme,
@@ -2089,7 +2832,7 @@ var InvoiceViewAdmin_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, 
     })
   });
 });
-var InvoiceViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
+var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .Ay, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref8 => {
   var theme = _ref8.theme,
@@ -2117,30 +2860,30 @@ var InvoiceViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay,
     })
   };
 });
-function InvoiceViewAdmin() {
-  var _user$data, _dispatchResult$repor, _dispatchResult$repor2, _dispatchResult$repor3, _dispatchResult$repor4, _dispatchResult$repor5, _dispatchResult$repor6;
-  var navigate = (0,dist/* useNavigate */.Zp)();
-  var isMobile = (0,utils_isMobile/* useIsMobile */.al)();
-  var dispatch = (0,es/* useDispatch */.wA)();
-  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
-  (0,react.useEffect)(() => {
+function TewmViewAdmin() {
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_38__/* .useDispatch */ .wA)();
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_52__/* .useIsMobile */ .al)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_38__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .selectCurrentUser */ .xu);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
-        if (storesUserId && storesUserId !== 'null') {
+        if (storesUserId) {
           try {
-            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,authSlice/* setUser */.gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
             }));
           } catch (error) {
             console.error('Error fetching data:', error);
-            react_toastify_esm/* toast */.oR.error('Failed to fetch user data.');
           }
+        } else {
+          navigate('/');
         }
       });
       return function fetchUser() {
@@ -2149,33 +2892,19 @@ function InvoiceViewAdmin() {
     }();
     fetchUser();
   }, [dispatch]);
-  var handleLogout = () => {
-    localStorage.removeItem('user');
-    dispatch((0,authSlice/* logOut */.je)());
-    navigate('/');
-  };
-  var _useState = (0,react.useState)([]),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
     grantAccess = _useState2[0],
     setGrantAccess = _useState2[1];
-  var _useState3 = (0,react.useState)(null),
-    _useState4 = _slicedToArray(_useState3, 2),
-    grantAccessRecord = _useState4[0],
-    setGrantAccessRecord = _useState4[1];
-  (0,react.useEffect)(() => {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-          var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => row.userID === user.data.id);
-          if (userAccess) {
-            setGrantAccess(userAccess.modules || []);
-            setGrantAccessRecord(userAccess);
-          }
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
         } catch (error) {
           console.error('Error fetching data:', error);
-          react_toastify_esm/* toast */.oR.error('Failed to fetch permissions.');
         }
       });
       return function fetchNumber() {
@@ -2184,791 +2913,66 @@ function InvoiceViewAdmin() {
     }();
     fetchNumber();
   }, [user]);
-  var canSendWhatsAppInvoice = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG' || (grantAccessRecord === null || grantAccessRecord === void 0 ? void 0 : grantAccessRecord.whatsappInvoice) === true;
-
-  // console.log(grantAccess)
-
-  var InvoiceInfoC = grantAccess.filter(row => row.moduleName === "Invoice" && row.access.createM === true);
-  var InvoiceInfoV = grantAccess.filter(row => row.moduleName === "Invoice" && row.access.viewM === true);
-  var InvoiceInfoU = grantAccess.filter(row => row.moduleName === "Invoice" && row.access.editM === true);
-  var InvoiceInfoD = grantAccess.filter(row => row.moduleName === "Invoice" && row.access.deleteM === true);
-  {/** Get Invoice */}
-  var _useState5 = (0,react.useState)([]),
+  var EmployeeInfoC = grantAccess.filter(row => row.moduleName === "Employee" && row.access.createM === true);
+  var EmployeeInfoV = grantAccess.filter(row => row.moduleName === "Employee" && row.access.viewM === true);
+  var EmployeeInfoU = grantAccess.filter(row => row.moduleName === "Employee" && row.access.editM === true);
+  var EmployeeInfoD = grantAccess.filter(row => row.moduleName === "Employee" && row.access.deleteM === true);
+  var handleLogout = () => {
+    localStorage.removeItem('user');
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .logOut */ .je)());
+    navigate('/');
+  };
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState4 = _slicedToArray(_useState3, 2),
+    show = _useState4[0],
+    setShow = _useState4[1];
+  var handleShow = e => {
+    setShow(e);
+  };
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState6 = _slicedToArray(_useState5, 2),
-    invoice = _useState6[0],
-    setInvoice = _useState6[1];
-  var _useState7 = (0,react.useState)([]),
+    employee = _useState6[0],
+    setEmployee = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
     _useState8 = _slicedToArray(_useState7, 2),
-    hiddenRow = _useState8[0],
-    setHiddenRow = _useState8[1];
-  var _useState9 = (0,react.useState)([]),
+    loadingData = _useState8[0],
+    setLoadingData = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState0 = _slicedToArray(_useState9, 2),
-    hidden = _useState0[0],
-    setHidden = _useState0[1];
-  var _useState1 = (0,react.useState)([]),
-    _useState10 = _slicedToArray(_useState1, 2),
-    selectedRows = _useState10[0],
-    setSelectedRows = _useState10[1];
-  var _useState11 = (0,react.useState)(true),
-    _useState12 = _slicedToArray(_useState11, 2),
-    loadingData = _useState12[0],
-    setLoadingData = _useState12[1];
-  var _useState13 = (0,react.useState)(""),
-    _useState14 = _slicedToArray(_useState13, 2),
-    reason = _useState14[0],
-    setReason = _useState14[1];
-  var _useState15 = (0,react.useState)([]),
-    _useState16 = _slicedToArray(_useState15, 2),
-    newPurchase = _useState16[0],
-    setNewPurchase = _useState16[1];
-  var _useModuleSearchState = (0,useModuleSearchState/* useModuleSearchState */.pi)('invoice'),
-    searchTerm = _useModuleSearchState.searchTerm,
-    setSearchTerm = _useModuleSearchState.setSearchTerm,
-    filterField = _useModuleSearchState.filterField,
-    setFilterField = _useModuleSearchState.setFilterField,
-    filterValue = _useModuleSearchState.filterValue,
-    setFilterValue = _useModuleSearchState.setFilterValue,
-    statusFilter = _useModuleSearchState.statusFilter,
-    setStatusFilter = _useModuleSearchState.setStatusFilter,
-    page = _useModuleSearchState.page,
-    setPage = _useModuleSearchState.setPage;
-  var _useState17 = (0,react.useState)({
-      all: 0,
-      draft: 0,
-      sent: 0,
-      pending: 0,
-      decline: 0,
-      freeOfCharge: 0,
-      paid: 0,
-      partiallyPaid: 0
-    }),
-    _useState18 = _slicedToArray(_useState17, 2),
-    statusCounts = _useState18[0],
-    setStatusCounts = _useState18[1];
-  var limit = isMobile ? 30 : 100;
-  var _useState19 = (0,react.useState)(0),
-    _useState20 = _slicedToArray(_useState19, 2),
-    totalPage = _useState20[0],
-    SetTotalPage = _useState20[1];
-  var _useState21 = (0,react.useState)(0),
-    _useState22 = _slicedToArray(_useState21, 2),
-    totalItemCount = _useState22[0],
-    setTotalItemCount = _useState22[1];
-  var _useState23 = (0,react.useState)(searchTerm),
-    _useState24 = _slicedToArray(_useState23, 2),
-    debouncedSearchTerm = _useState24[0],
-    setDebouncedSearchTerm = _useState24[1];
-  (0,react.useEffect)(() => {
-    var handler = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm);
-    }, 250); // 250ms debounce delay
-
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [searchTerm]);
-  var fetchItems = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* (page, searchTerm, filterField, filterValue, statusFilter) {
+    reason = _useState0[0],
+    setReason = _useState0[1];
+  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/employee");
+  var fetchData = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(function* () {
       try {
-        var statusParam = statusFilter && statusFilter !== 'ALL' ? "&status=".concat(encodeURIComponent(statusFilter)) : '';
-        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information?page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent((searchTerm || '').trim()), "&filterField=").concat(encodeURIComponent((filterField || '').trim()), "&filterValue=").concat(encodeURIComponent((filterValue || '').trim())).concat(statusParam));
-        var formatDate = res.data.itemI.map(row => _objectSpread(_objectSpread({}, row), {}, {
-          id: row._id,
-          invoiceNumber: row.invoiceNumber,
-          dateField: row.invoiceDate !== null ? dayjs_min_default()(row.invoiceDate).format('DD/MM/YYYY') : '',
-          dueDateField: dayjs_min_default()(row.invoiceDueDate).format('DD/MM/YYYY')
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/employee"));
+        var formatDate = res.data.data.map(item => _objectSpread(_objectSpread({}, item), {}, {
+          id: item._id,
+          dataField: dayjs__WEBPACK_IMPORTED_MODULE_35___default()(item.joinDate).format('DD/MM/YYYY')
         }));
-        var invoices = formatDate;
-        SetTotalPage(res.data.totalPages); // Ensure totalPage is correctly calculated
-        setTotalItemCount(res.data.totalItem);
-        if (res.data.statusCounts) {
-          setStatusCounts(res.data.statusCounts);
-        }
-        setInvoice(invoices);
+        setEmployee(formatDate.reverse());
         setLoadingData(false);
-
-        // Auto-repair status mismatch for zero-balance invoices
-        var mismatchedInvoices = invoices.filter(inv => (inv.status === 'Partially-Paid' || inv.status === 'Sent' || inv.status === 'Draft' || inv.status === 'Pending') && parseFloat(inv.balanceDue) <= 0 && parseFloat(inv.totalInvoice) > 0);
-        if (mismatchedInvoices.length > 0) {
-          console.log("Repairing status for ".concat(mismatchedInvoices.length, " invoices sequentially..."));
-          _asyncToGenerator(function* () {
-            for (var inv of mismatchedInvoices) {
-              try {
-                yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-invoice/").concat(inv._id), {
-                  status: 'Paid'
-                });
-                // Small delay to prevent rate limiting
-                yield new Promise(resolve => setTimeout(resolve, 100));
-              } catch (err) {
-                console.error("Failed to repair invoice ".concat(inv.invoiceNumber, ":"), err);
-              }
-            }
-          })();
-        }
       } catch (error) {
         console.error('Error fetching data:', error);
-        react_toastify_esm/* toast */.oR.error('Failed to fetch invoices.');
         setLoadingData(false);
       }
     });
-    return function fetchItems(_x, _x2, _x3, _x4, _x5) {
+    return function fetchData() {
       return _ref1.apply(this, arguments);
     };
   }();
-  var FilterInvoiceWith = invoice.filter(row => Array.isArray(row.items) && row.items.every(item => parseFloat(item.itemOut) === parseFloat(item.itemQty)));
-  (0,react.useEffect)(() => {
-    fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
-  }, [page, debouncedSearchTerm, filterField, filterValue, statusFilter]);
-  var handleStatusClick = statusKey => {
-    if (statusFilter.toLowerCase() === statusKey.toLowerCase() && statusKey !== 'ALL') {
-      setStatusFilter('ALL');
-    } else {
-      setStatusFilter(statusKey);
-    }
-    setPage(0);
-  };
-  var handlePageChange = newPage => {
-    setPage(newPage); // Update page state (convert to 0-based index)
-  };
-  var handleRefreshSearch = () => {
-    setSearchTerm('');
-    setDebouncedSearchTerm('');
-    setFilterModel({
-      items: [],
-      quickFilterExcludeHiddenColumns: true,
-      quickFilterValues: []
-    });
-    setPage(0);
-    fetchItems(0, '', filterField, filterValue, statusFilter);
-  };
-
-  // --- WhatsApp Invoice Dispatch Pipeline ---
-  var DEFAULT_WA_MESSAGE = 'Dear Valued Customer, please find attached your official invoice from Global Gate SARL. Thank you for your business!';
-  var _useState25 = (0,react.useState)({}),
-    _useState26 = _slicedToArray(_useState25, 2),
-    customerPhoneMap = _useState26[0],
-    setCustomerPhoneMap = _useState26[1];
-  var _useState27 = (0,react.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    openWhatsAppModal = _useState28[0],
-    setOpenWhatsAppModal = _useState28[1];
-  var _useState29 = (0,react.useState)({
-      status: 'DISCONNECTED',
-      phone: '+243 827 722 222',
-      name: 'Global Gate S.A.R.L',
-      qrCode: null,
-      isReady: false
-    }),
-    _useState30 = _slicedToArray(_useState29, 2),
-    cloudWaStatus = _useState30[0],
-    setCloudWaStatus = _useState30[1];
-  var _useState31 = (0,react.useState)(false),
-    _useState32 = _slicedToArray(_useState31, 2),
-    openQrDialog = _useState32[0],
-    setOpenQrDialog = _useState32[1];
-  var _useState33 = (0,react.useState)(false),
-    _useState34 = _slicedToArray(_useState33, 2),
-    refreshingQr = _useState34[0],
-    setRefreshingQr = _useState34[1];
-  var fetchCloudStatus = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(function* () {
-      try {
-        var _res$data2;
-        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/cloud-status"));
-        if (res !== null && res !== void 0 && (_res$data2 = res.data) !== null && _res$data2 !== void 0 && _res$data2.success) {
-          setCloudWaStatus(res.data);
-        }
-      } catch (err) {
-        console.warn('[InvoiceWhatsApp] Status fetch warning:', err);
-      }
-    });
-    return function fetchCloudStatus() {
-      return _ref11.apply(this, arguments);
-    };
-  }();
-  var handleReconnectCloud = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* () {
-      setRefreshingQr(true);
-      try {
-        var _res$data3;
-        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/cloud-reconnect"));
-        if (res !== null && res !== void 0 && (_res$data3 = res.data) !== null && _res$data3 !== void 0 && _res$data3.success) {
-          setCloudWaStatus(res.data);
-          react_toastify_esm/* toast */.oR.info('Cloud WhatsApp reconnect requested. If QR code appears, scan it with your phone.');
-        }
-      } catch (err) {
-        react_toastify_esm/* toast */.oR.error('Failed to reconnect Cloud WhatsApp: ' + err.message);
-      } finally {
-        setRefreshingQr(false);
-      }
-    });
-    return function handleReconnectCloud() {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  (0,react.useEffect)(() => {
-    var interval = null;
-    if (openWhatsAppModal) {
-      fetchCloudStatus();
-      interval = setInterval(fetchCloudStatus, 5000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [openWhatsAppModal]);
-  var _useState35 = (0,react.useState)([]),
-    _useState36 = _slicedToArray(_useState35, 2),
-    whatsAppInvoicesList = _useState36[0],
-    setWhatsAppInvoicesList = _useState36[1];
-  var _useState37 = (0,react.useState)(new Set()),
-    _useState38 = _slicedToArray(_useState37, 2),
-    selectedWhatsAppInvoiceIds = _useState38[0],
-    setSelectedWhatsAppInvoiceIds = _useState38[1];
-  var _useState39 = (0,react.useState)(DEFAULT_WA_MESSAGE),
-    _useState40 = _slicedToArray(_useState39, 2),
-    whatsAppMessage = _useState40[0],
-    setWhatsAppMessage = _useState40[1];
-  var _useState41 = (0,react.useState)(false),
-    _useState42 = _slicedToArray(_useState41, 2),
-    savingTemplate = _useState42[0],
-    setSavingTemplate = _useState42[1];
-  var _useState43 = (0,react.useState)({}),
-    _useState44 = _slicedToArray(_useState43, 2),
-    phoneOverrides = _useState44[0],
-    setPhoneOverrides = _useState44[1];
-  var _useState45 = (0,react.useState)(false),
-    _useState46 = _slicedToArray(_useState45, 2),
-    dispatchingWhatsApp = _useState46[0],
-    setDispatchingWhatsApp = _useState46[1];
-  var _useState47 = (0,react.useState)(null),
-    _useState48 = _slicedToArray(_useState47, 2),
-    dispatchResult = _useState48[0],
-    setDispatchResult = _useState48[1];
-  var _useState49 = (0,react.useState)(false),
-    _useState50 = _slicedToArray(_useState49, 2),
-    loadingSentInvoices = _useState50[0],
-    setLoadingSentInvoices = _useState50[1];
-  var _useState51 = (0,react.useState)(0),
-    _useState52 = _slicedToArray(_useState51, 2),
-    modalTab = _useState52[0],
-    setModalTab = _useState52[1]; // 0: Send Queue, 1: Sent History
-  var _useState53 = (0,react.useState)(''),
-    _useState54 = _slicedToArray(_useState53, 2),
-    queueSearchTerm = _useState54[0],
-    setQueueSearchTerm = _useState54[1];
-  var _useState55 = (0,react.useState)([]),
-    _useState56 = _slicedToArray(_useState55, 2),
-    historyList = _useState56[0],
-    setHistoryList = _useState56[1];
-  var _useState57 = (0,react.useState)(false),
-    _useState58 = _slicedToArray(_useState57, 2),
-    loadingHistory = _useState58[0],
-    setLoadingHistory = _useState58[1];
-  var _useState59 = (0,react.useState)(''),
-    _useState60 = _slicedToArray(_useState59, 2),
-    historySearchTerm = _useState60[0],
-    setHistorySearchTerm = _useState60[1];
-  var isEligibleInvoiceStatus = st => {
-    var s = String(st || '').toUpperCase().trim();
-    return s === 'SENT' || s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID' || s === 'PARTIALLY_PAID' || s === 'FREE OF CHARGE' || s === 'FREE-OF-CHARGE';
-  };
-  var renderInvoiceStatusChip = status => {
-    var s = String(status || '').toUpperCase().trim();
-    if (s === 'SENT') {
-      return /*#__PURE__*/react.createElement(Chip/* default */.A, {
-        label: "SENT",
-        size: "small",
-        sx: {
-          bgcolor: '#e0f2fe',
-          color: '#0369a1',
-          fontWeight: 700,
-          height: 20,
-          fontSize: '0.7rem'
-        }
-      });
-    }
-    if (s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID' || s === 'PARTIALLY_PAID') {
-      return /*#__PURE__*/react.createElement(Chip/* default */.A, {
-        label: "PARTIALLY-PAID",
-        size: "small",
-        sx: {
-          bgcolor: '#ffedd5',
-          color: '#c2410c',
-          fontWeight: 700,
-          height: 20,
-          fontSize: '0.7rem'
-        }
-      });
-    }
-    if (s === 'FREE OF CHARGE' || s === 'FREE-OF-CHARGE') {
-      return /*#__PURE__*/react.createElement(Chip/* default */.A, {
-        label: "FREE OF CHARGE",
-        size: "small",
-        sx: {
-          bgcolor: '#f3e8ff',
-          color: '#7e22ce',
-          fontWeight: 700,
-          height: 20,
-          fontSize: '0.7rem'
-        }
-      });
-    }
-    return /*#__PURE__*/react.createElement(Chip/* default */.A, {
-      label: s || 'UNKNOWN',
-      size: "small",
-      sx: {
-        bgcolor: '#f1f5f9',
-        color: '#475569',
-        fontWeight: 700,
-        height: 20,
-        fontSize: '0.7rem'
-      }
-    });
-  };
-  var getInvoicePhone = function getInvoicePhone(inv) {
-    var phoneMap = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    if (!inv) return '';
-    var cust = inv.customerName || {};
-    if (typeof cust === 'object' && cust !== null) {
-      var direct = cust.customerCompanyPhone || cust.customerPhone || cust.phone || cust.mobile;
-      if (direct && String(direct).trim()) return String(direct).trim();
-      if (cust._id && phoneMap[cust._id]) return String(phoneMap[cust._id]).trim();
-      var name = cust.Customer || cust.customerName || cust.customerFullName;
-      if (name && phoneMap[String(name).toUpperCase()]) return String(phoneMap[String(name).toUpperCase()]).trim();
-    } else if (typeof cust === 'string' && phoneMap[cust.toUpperCase()]) {
-      return String(phoneMap[cust.toUpperCase()]).trim();
-    }
-    return '';
-  };
-  var fetchSentHistory = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(function* () {
-      try {
-        var _res$data4;
-        setLoadingHistory(true);
-        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/history"));
-        if ((_res$data4 = res.data) !== null && _res$data4 !== void 0 && _res$data4.success && Array.isArray(res.data.history)) {
-          setHistoryList(res.data.history);
-        }
-      } catch (err) {
-        console.warn('Failed to fetch WhatsApp sent history:', err);
-      } finally {
-        setLoadingHistory(false);
-      }
-    });
-    return function fetchSentHistory() {
-      return _ref13.apply(this, arguments);
-    };
-  }();
-  var sentHistoryMap = (0,react.useMemo)(() => {
-    var map = {};
-    (historyList || []).forEach(h => {
-      var num = Number(h.invoiceNumber);
-      if (num && !map[num]) {
-        map[num] = h;
-      }
-    });
-    return map;
-  }, [historyList]);
-  var filteredQueueInvoices = (0,react.useMemo)(() => {
-    if (!queueSearchTerm.trim()) return whatsAppInvoicesList;
-    var q = queueSearchTerm.toLowerCase().trim();
-    return whatsAppInvoicesList.filter(inv => {
-      var invNum = String(inv.invoiceNumber || '').toLowerCase();
-      var invFormatted = "inv-".concat(String(inv.invoiceNumber || '').padStart(6, '0')).toLowerCase();
-      var cust = inv.customerName || {};
-      var clientName = String(typeof cust === 'string' ? cust : cust.Customer || cust.customerName || cust.customerFullName || '').toLowerCase();
-      var rawPhone = phoneOverrides[inv._id || inv.id] !== undefined ? phoneOverrides[inv._id || inv.id] : getInvoicePhone(inv, customerPhoneMap);
-      var phone = String(rawPhone || '').toLowerCase();
-      var st = String(inv.status || '').toLowerCase();
-      return invNum.includes(q) || invFormatted.includes(q) || clientName.includes(q) || phone.includes(q) || st.includes(q);
-    });
-  }, [whatsAppInvoicesList, queueSearchTerm, phoneOverrides, customerPhoneMap]);
-  var handleSelectFiltered = () => {
-    setSelectedWhatsAppInvoiceIds(prev => {
-      var next = new Set(prev);
-      filteredQueueInvoices.forEach(inv => next.add(inv._id || inv.id));
-      return next;
-    });
-  };
-  var handleUncheckFiltered = () => {
-    setSelectedWhatsAppInvoiceIds(prev => {
-      var next = new Set(prev);
-      filteredQueueInvoices.forEach(inv => next.delete(inv._id || inv.id));
-      return next;
-    });
-  };
-  var filteredHistoryList = (0,react.useMemo)(() => {
-    if (!historySearchTerm.trim()) return historyList;
-    var q = historySearchTerm.toLowerCase().trim();
-    return historyList.filter(h => {
-      var invNum = String(h.invoiceNumber || '').toLowerCase();
-      var invFormatted = "inv-".concat(String(h.invoiceNumber || '').padStart(6, '0')).toLowerCase();
-      var client = String(h.customerName || '').toLowerCase();
-      var phone = String(h.phone || '').toLowerCase();
-      var user = String(h.sentBy || '').toLowerCase();
-      return invNum.includes(q) || invFormatted.includes(q) || client.includes(q) || phone.includes(q) || user.includes(q);
-    });
-  }, [historyList, historySearchTerm]);
-  (0,react.useEffect)(() => {
-    var fetchCustomers = /*#__PURE__*/function () {
-      var _ref14 = _asyncToGenerator(function* () {
-        try {
-          var _res$data5;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer"));
-          if ((_res$data5 = res.data) !== null && _res$data5 !== void 0 && _res$data5.data) {
-            var map = {};
-            res.data.data.forEach(c => {
-              var p = (c.customerCompanyPhone || c.customerPhone || c.phone || c.mobile || '').trim();
-              if (p) {
-                if (c._id) map[c._id] = p;
-                if (c.Customer) map[c.Customer.toUpperCase()] = p;
-                if (c.customerName) map[c.customerName.toUpperCase()] = p;
-                if (c.customerFullName) map[c.customerFullName.toUpperCase()] = p;
-              }
-            });
-            setCustomerPhoneMap(map);
-          }
-        } catch (_) {}
-      });
-      return function fetchCustomers() {
-        return _ref14.apply(this, arguments);
-      };
-    }();
-    fetchCustomers();
-  }, []);
-  (0,react.useEffect)(() => {
-    var fetchTemplate = /*#__PURE__*/function () {
-      var _ref15 = _asyncToGenerator(function* () {
-        try {
-          var _res$data6, _res$data7;
-          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/template"));
-          if ((_res$data6 = res.data) !== null && _res$data6 !== void 0 && _res$data6.success && (_res$data7 = res.data) !== null && _res$data7 !== void 0 && _res$data7.templateMessage) {
-            setWhatsAppMessage(res.data.templateMessage);
-          }
-        } catch (_) {}
-      });
-      return function fetchTemplate() {
-        return _ref15.apply(this, arguments);
-      };
-    }();
-    fetchTemplate();
-  }, []);
-  var handleSaveTemplateAsDefault = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(function* () {
-      if (!whatsAppMessage.trim()) {
-        react_toastify_esm/* toast */.oR.warn('Message cannot be empty');
-        return;
-      }
-      setSavingTemplate(true);
-      try {
-        var _user$data2, _res$data8;
-        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/template"), {
-          templateMessage: whatsAppMessage.trim(),
-          updatedBy: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || 'GG'
-        });
-        if ((_res$data8 = res.data) !== null && _res$data8 !== void 0 && _res$data8.success) {
-          react_toastify_esm/* toast */.oR.success('Default WhatsApp message saved successfully!');
-        }
-      } catch (err) {
-        react_toastify_esm/* toast */.oR.error('Failed to save default message: ' + (err.message || ''));
-      } finally {
-        setSavingTemplate(false);
-      }
-    });
-    return function handleSaveTemplateAsDefault() {
-      return _ref16.apply(this, arguments);
-    };
-  }();
-  var handleOpenWhatsAppBatchModal = /*#__PURE__*/function () {
-    var _ref17 = _asyncToGenerator(function* () {
-      if (!canSendWhatsAppInvoice) {
-        react_toastify_esm/* toast */.oR.error('Permission denied. WhatsApp Invoice Dispatch is restricted in Grant Access.');
-        return;
-      }
-      setDispatchResult(null);
-      setLoadingSentInvoices(true);
-      setQueueSearchTerm('');
-      setModalTab(0);
-      setOpenWhatsAppModal(true);
-      fetchSentHistory();
-      try {
-        var _yield$Promise$allSet = yield Promise.allSettled([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information?page=1&limit=200&status=SENT")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information?page=1&limit=200&status=PARTIALLY-PAID")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information?page=1&limit=200&status=FREE OF CHARGE"))]),
-          _yield$Promise$allSet2 = _slicedToArray(_yield$Promise$allSet, 3),
-          resSent = _yield$Promise$allSet2[0],
-          resPartial = _yield$Promise$allSet2[1],
-          resFoc = _yield$Promise$allSet2[2];
-        var pool = [];
-        [resSent, resPartial, resFoc].forEach(r => {
-          var _r$value;
-          if (r.status === 'fulfilled' && Array.isArray((_r$value = r.value) === null || _r$value === void 0 || (_r$value = _r$value.data) === null || _r$value === void 0 ? void 0 : _r$value.itemI)) {
-            pool.push(...r.value.data.itemI);
-          }
-        });
-        var seen = new Set();
-        var combined = pool.filter(r => {
-          var id = r._id || r.id;
-          if (!id || seen.has(id)) return false;
-          seen.add(id);
-          return isEligibleInvoiceStatus(r.status);
-        }).map(r => _objectSpread(_objectSpread({}, r), {}, {
-          id: r._id,
-          dateField: r.invoiceDate ? dayjs_min_default()(r.invoiceDate).format('DD/MM/YYYY') : ''
-        }));
-        if (combined.length === 0) {
-          combined = invoice.filter(inv => isEligibleInvoiceStatus(inv.status));
-        }
-        setWhatsAppInvoicesList(combined);
-        setSelectedWhatsAppInvoiceIds(new Set()); // Default to 0 checked on open
-
-        var initPhones = {};
-        combined.forEach(inv => {
-          var id = inv._id || inv.id;
-          initPhones[id] = getInvoicePhone(inv, customerPhoneMap);
-        });
-        setPhoneOverrides(initPhones);
-      } catch (err) {
-        console.error('Error fetching eligible invoices:', err);
-        var localEligible = invoice.filter(inv => isEligibleInvoiceStatus(inv.status));
-        setWhatsAppInvoicesList(localEligible);
-        setSelectedWhatsAppInvoiceIds(new Set()); // Default to 0 checked on open
-        var _initPhones = {};
-        localEligible.forEach(inv => {
-          var id = inv._id || inv.id;
-          _initPhones[id] = getInvoicePhone(inv, customerPhoneMap);
-        });
-        setPhoneOverrides(_initPhones);
-      } finally {
-        setLoadingSentInvoices(false);
-      }
-    });
-    return function handleOpenWhatsAppBatchModal() {
-      return _ref17.apply(this, arguments);
-    };
-  }();
-  var handleOpenWhatsAppSingleModal = row => {
-    if (!canSendWhatsAppInvoice) {
-      react_toastify_esm/* toast */.oR.error('Permission denied. WhatsApp Invoice Dispatch is restricted in Grant Access.');
-      return;
-    }
-    if (!isEligibleInvoiceStatus(row.status)) {
-      react_toastify_esm/* toast */.oR.warn('Only invoices with status SENT, PARTIALLY-PAID, or FREE OF CHARGE can be sent via WhatsApp.');
-      return;
-    }
-    setDispatchResult(null);
-    setQueueSearchTerm('');
-    setModalTab(0);
-    setWhatsAppInvoicesList([row]);
-    setSelectedWhatsAppInvoiceIds(new Set([row._id || row.id]));
-    var initialPhone = getInvoicePhone(row, customerPhoneMap);
-    setPhoneOverrides({
-      [row._id || row.id]: initialPhone
-    });
-    fetchSentHistory();
-    setOpenWhatsAppModal(true);
-  };
-  var handleToggleWhatsAppInvoice = id => {
-    setSelectedWhatsAppInvoiceIds(prev => {
-      var next = new Set(prev);
-      if (next.has(id)) next.delete(id);else next.add(id);
-      return next;
-    });
-  };
-  var handleToggleSelectAllWhatsApp = () => {
-    if (selectedWhatsAppInvoiceIds.size === whatsAppInvoicesList.length) {
-      setSelectedWhatsAppInvoiceIds(new Set());
-    } else {
-      setSelectedWhatsAppInvoiceIds(new Set(whatsAppInvoicesList.map(inv => inv._id || inv.id)));
-    }
-  };
-  var handleExecuteWhatsAppDispatch = /*#__PURE__*/function () {
-    var _ref18 = _asyncToGenerator(function* () {
-      var selectedInvoices = whatsAppInvoicesList.filter(inv => selectedWhatsAppInvoiceIds.has(inv._id || inv.id)).map(inv => {
-        var totalAmount = Number(inv.totalInvoice || inv.total || 0).toFixed(2);
-        var hasValidBalance = inv.balanceDue !== undefined && inv.balanceDue !== null && !isNaN(parseFloat(inv.balanceDue));
-        var balanceDueAmount = hasValidBalance ? parseFloat(inv.balanceDue).toFixed(2) : totalAmount;
-        return _objectSpread(_objectSpread({}, inv), {}, {
-          balanceDue: balanceDueAmount
-        });
-      });
-      if (selectedInvoices.length === 0) {
-        react_toastify_esm/* toast */.oR.warn('Please select at least one invoice to send.');
-        return;
-      }
-      setDispatchingWhatsApp(true);
-      setDispatchResult(null);
-      var payload = {
-        invoices: selectedInvoices,
-        templateMessage: whatsAppMessage.trim(),
-        phoneOverrides
-      };
-      try {
-        var _ref19, _result$sent, _result, _result2, _ref20, _result$failed, _result3, _result4, _ref21, _result$total, _result5, _result6, _result7, _result8;
-        var result = null;
-
-        // 1. Primary Master: Railway 24/7 Cloud WhatsApp Engine
-        var cloudSuccess = false;
-        try {
-          var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/send"), payload);
-          if (res !== null && res !== void 0 && res.data) {
-            result = res.data;
-            cloudSuccess = true;
-          }
-        } catch (cloudErr) {
-          var _cloudErr$response, _cloudErr$response2;
-          console.warn('[InvoiceWhatsApp] Cloud dispatch attempt note:', (cloudErr === null || cloudErr === void 0 || (_cloudErr$response = cloudErr.response) === null || _cloudErr$response === void 0 ? void 0 : _cloudErr$response.data) || cloudErr.message);
-          if (cloudErr !== null && cloudErr !== void 0 && (_cloudErr$response2 = cloudErr.response) !== null && _cloudErr$response2 !== void 0 && (_cloudErr$response2 = _cloudErr$response2.data) !== null && _cloudErr$response2 !== void 0 && _cloudErr$response2.cloudStatus) {
-            setCloudWaStatus(prev => _objectSpread(_objectSpread({}, prev), {}, {
-              status: cloudErr.response.data.cloudStatus,
-              qrCode: cloudErr.response.data.qrCode || prev.qrCode
-            }));
-          }
-        }
-
-        // 2. Secondary Fallback: Local HTTP daemon if active on this PC
-        if (!cloudSuccess) {
-          try {
-            var localCheck = yield axios/* default */.A.get('http://127.0.0.1:5055/status', {
-              timeout: 1500
-            });
-            if (localCheck.status === 200) {
-              var localRes = yield axios/* default */.A.post('http://127.0.0.1:5055/send-invoices', payload, {
-                timeout: 180000
-              });
-              if (localRes !== null && localRes !== void 0 && localRes.data) {
-                result = localRes.data;
-              }
-            }
-          } catch (_) {}
-        }
-
-        // 3. Tertiary Fallback: Desktop Electron IPC
-        if (!result) {
-          if (typeof window !== 'undefined' && window.electron && typeof window.electron.sendInvoiceWhatsApp === 'function') {
-            result = yield window.electron.sendInvoiceWhatsApp(payload);
-          }
-        }
-        if (!result) {
-          throw new Error('Cloud WhatsApp Master is not connected. Please click the status badge to link the company phone via QR code.');
-        }
-        setDispatchResult(result);
-
-        // Support BOTH top-level format and nested report format
-        var sentCount = Number((_ref19 = (_result$sent = (_result = result) === null || _result === void 0 ? void 0 : _result.sent) !== null && _result$sent !== void 0 ? _result$sent : (_result2 = result) === null || _result2 === void 0 || (_result2 = _result2.report) === null || _result2 === void 0 ? void 0 : _result2.sent) !== null && _ref19 !== void 0 ? _ref19 : 0);
-        var failedCount = Number((_ref20 = (_result$failed = (_result3 = result) === null || _result3 === void 0 ? void 0 : _result3.failed) !== null && _result$failed !== void 0 ? _result$failed : (_result4 = result) === null || _result4 === void 0 || (_result4 = _result4.report) === null || _result4 === void 0 ? void 0 : _result4.failed) !== null && _ref20 !== void 0 ? _ref20 : Math.max(0, selectedInvoices.length - sentCount));
-        var totalCount = Number((_ref21 = (_result$total = (_result5 = result) === null || _result5 === void 0 ? void 0 : _result5.total) !== null && _result$total !== void 0 ? _result$total : (_result6 = result) === null || _result6 === void 0 || (_result6 = _result6.report) === null || _result6 === void 0 ? void 0 : _result6.total) !== null && _ref21 !== void 0 ? _ref21 : selectedInvoices.length);
-
-        // Determine the exact invoices that actually succeeded
-        var detailsList = Array.isArray((_result7 = result) === null || _result7 === void 0 ? void 0 : _result7.details) ? result.details : Array.isArray((_result8 = result) === null || _result8 === void 0 || (_result8 = _result8.report) === null || _result8 === void 0 ? void 0 : _result8.details) ? result.report.details : [];
-        var sentDetails = detailsList.filter(d => d.status === 'sent');
-        var actuallySentInvoices = [];
-        if (sentDetails.length > 0) {
-          actuallySentInvoices = selectedInvoices.filter(inv => {
-            var invNum = String(inv.invoiceNumber);
-            var invId = String(inv._id || inv.id);
-            return sentDetails.some(d => String(d.invoiceNumber) === invNum || String(d.invoiceId) === invId);
-          });
-        } else if (sentCount > 0 && sentCount === selectedInvoices.length) {
-          actuallySentInvoices = selectedInvoices;
-        } else if (sentCount > 0) {
-          actuallySentInvoices = selectedInvoices.slice(0, sentCount);
-        }
-
-        // ALWAYS record history in MongoDB for any invoice that actually delivered!
-        if (actuallySentInvoices.length > 0) {
-          try {
-            var _user$data3;
-            yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/record-history"), {
-              records: actuallySentInvoices.map(inv => {
-                var _inv$customerName, _inv$customerName2;
-                return {
-                  invoiceId: inv._id || inv.id,
-                  invoiceNumber: inv.invoiceNumber,
-                  customerName: typeof inv.customerName === 'object' ? ((_inv$customerName = inv.customerName) === null || _inv$customerName === void 0 ? void 0 : _inv$customerName.Customer) || ((_inv$customerName2 = inv.customerName) === null || _inv$customerName2 === void 0 ? void 0 : _inv$customerName2.customerName) || '' : inv.customerName,
-                  phone: phoneOverrides[inv._id || inv.id] || getInvoicePhone(inv, customerPhoneMap),
-                  amount: Number(inv.balanceDue !== undefined ? inv.balanceDue : inv.totalInvoice || inv.total || 0),
-                  caption: whatsAppMessage.trim(),
-                  status: 'sent'
-                };
-              }),
-              sentBy: (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || 'GG'
-            });
-            fetchSentHistory();
-          } catch (histErr) {
-            console.warn('[InvoiceWhatsApp] History record warning:', histErr);
-          }
-        }
-        if (sentCount > 0 && failedCount === 0) {
-          react_toastify_esm/* toast */.oR.success("WhatsApp dispatch complete: ".concat(sentCount, " of ").concat(totalCount, " invoice(s) sent!"));
-          fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
-        } else if (sentCount > 0 && failedCount > 0) {
-          react_toastify_esm/* toast */.oR.warn("WhatsApp dispatch partial: ".concat(sentCount, " sent, ").concat(failedCount, " failed. Recorded in Sent History."));
-          fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
-        } else {
-          var _result9;
-          react_toastify_esm/* toast */.oR.error(((_result9 = result) === null || _result9 === void 0 ? void 0 : _result9.error) || "Failed to dispatch WhatsApp invoices (0 of ".concat(totalCount, " sent)."));
-        }
-      } catch (err) {
-        var _err$response;
-        console.error('WhatsApp dispatch error:', err);
-        var errMsg = (err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || err.message;
-        setDispatchResult({
-          success: false,
-          error: errMsg
-        });
-        react_toastify_esm/* toast */.oR.error('Dispatch failed: ' + errMsg);
-      } finally {
-        setDispatchingWhatsApp(false);
-      }
-    });
-    return function handleExecuteWhatsAppDispatch() {
-      return _ref18.apply(this, arguments);
-    };
-  }();
-  var _useState61 = (0,react.useState)(false),
-    _useState62 = _slicedToArray(_useState61, 2),
-    loading = _useState62[0],
-    setLoading = _useState62[1];
-  var _useState63 = (0,react.useState)(false),
-    _useState64 = _slicedToArray(_useState63, 2),
-    ErrorOpenModal = _useState64[0],
-    setErrorOpenModal = _useState64[1];
-  var _useState65 = (0,react.useState)(false),
-    _useState66 = _slicedToArray(_useState65, 2),
-    loadingOpenModal = _useState66[0],
-    setLoadingOpenModal = _useState66[1];
-  var _useState67 = (0,react.useState)(false),
-    _useState68 = _slicedToArray(_useState67, 2),
-    modalDeleteOpenLoading = _useState68[0],
-    setModalDeleteOpenLoading = _useState68[1];
-  {/** Loading Update View Start */}
-  var handleOpenLoading = () => {
-    setLoadingOpenModal(true);
-    setLoading(true);
-    handleCloseUpdate();
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleCloseLoading = () => {
-    setLoadingOpenModal(false);
-    setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue);
-  };
-  {/** Loading Update View End */}
-  {/** Loading Delete View Start */}
-  var handleDeleteOpenLoading = () => {
-    setModalDeleteOpenLoading(true);
-    setLoading(true);
-    handleClose();
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleDeleteCloseLoading = () => {
-    setModalDeleteOpenLoading(false);
-    setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue);
-  };
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState10 = _slicedToArray(_useState1, 2),
+    loading = _useState10[0],
+    setLoading = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    loadingOpenModal = _useState12[0],
+    setLoadingOpenModal = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    ErrorOpenModal = _useState14[0],
+    setErrorOpenModal = _useState14[1];
   var handleOpenOffline = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -2983,29 +2987,61 @@ function InvoiceViewAdmin() {
       setLoading(false);
     }, 500);
   };
-  (0,react.useEffect)(() => {
-    var fetchDataHidden = /*#__PURE__*/function () {
-      var _ref22 = _asyncToGenerator(function* () {
-        try {
-          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/hidden"));
-          setHiddenRow(res.data.data.map(row => row.idRow));
-          setHidden(res.data.data);
-          localStorage.removeItem('Hidden');
-        } catch (error) {
-          console.error('Error fetching data:', error);
-          react_toastify_esm/* toast */.oR.error('Failed to fetch hidden rows.');
-        }
-      });
-      return function fetchDataHidden() {
-        return _ref22.apply(this, arguments);
+  var handleCreateNotificationOffline = /*#__PURE__*/function () {
+    var _ref10 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoName) {
+      var data = {
+        idInfo: ReferenceInfo,
+        person: user.data.userName + ' Created ',
+        reason: ReferenceInfoName,
+        dateNotification: new Date()
       };
-    }();
-    fetchDataHidden();
+      try {
+        yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
+      } catch (error) {
+        console.log(error);
+      }
+    });
+    return function handleCreateNotificationOffline(_x, _x2) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
+  var syncOff = /*#__PURE__*/function () {
+    var _ref11 = _asyncToGenerator(function* () {
+      // Online-only: syncOff logic removed
+    });
+    return function syncOff() {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    localStorage.removeItem('activeSidebarMenu');
+    localStorage.removeItem('activeSidebarMenuE2');
+    fetchData();
   }, []);
-  var _useState69 = (0,react.useState)(false),
-    _useState70 = _slicedToArray(_useState69, 2),
-    openReasonDelete = _useState70[0],
-    setOpenReasonDelete = _useState70[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState16 = _slicedToArray(_useState15, 2),
+    open = _useState16[0],
+    setOpen = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    DeleteId = _useState18[0],
+    setDeleteId = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState20 = _slicedToArray(_useState19, 2),
+    modalOpenLoading = _useState20[0],
+    setModalOpenLoading = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState22 = _slicedToArray(_useState21, 2),
+    selectedRows = _useState22[0],
+    setSelectedRows = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    openDeleteMultiple = _useState24[0],
+    setOpenDeleteMultiple = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    openReasonDelete = _useState26[0],
+    setOpenReasonDelete = _useState26[1];
   var handleOpenReasonDelete = e => {
     e.preventDefault();
     setOpenReasonDelete(true);
@@ -3013,438 +3049,239 @@ function InvoiceViewAdmin() {
   var handleCloseReasonDelete = () => {
     setOpenReasonDelete(false);
   };
-  {/** End Get Invoice */}
-  var _useState71 = (0,react.useState)(false),
-    _useState72 = _slicedToArray(_useState71, 2),
-    open = _useState72[0],
-    setOpen = _useState72[1];
-  var _useState73 = (0,react.useState)(null),
-    _useState74 = _slicedToArray(_useState73, 2),
-    DeleteId = _useState74[0],
-    setDeleteId = _useState74[1];
-  var handleOpen = id => {
-    setOpen(true);
-    setDeleteId(id);
-  };
-  var handleClose = () => {
-    setLoadingOpenModal(false);
-    setOpen(false);
-  };
-  var _useState75 = (0,react.useState)(false),
-    _useState76 = _slicedToArray(_useState75, 2),
-    open1 = _useState76[0],
-    setOpen1 = _useState76[1];
-  var _useState77 = (0,react.useState)(null),
-    _useState78 = _slicedToArray(_useState77, 2),
-    updateId = _useState78[0],
-    setUpdateId = _useState78[1];
-  var _useState79 = (0,react.useState)(""),
-    _useState80 = _slicedToArray(_useState79, 2),
-    status = _useState80[0],
-    setStatus = _useState80[1];
-  var handleOpenUpdate = id => {
-    setOpen1(true);
-    setUpdateId(id);
-  };
-  var handleCloseUpdate = () => {
-    setOpen1(false);
-    setUpdateId(null);
-  };
-  {/** delete multiple && all modal start */}
-  var _useState81 = (0,react.useState)(false),
-    _useState82 = _slicedToArray(_useState81, 2),
-    openDeleteMultiple = _useState82[0],
-    setOpenDeleteMultiple = _useState82[1];
   var handleOpenMultiple = () => {
     setOpenDeleteMultiple(true);
   };
   var handleCloseMultiple = () => {
     setOpenDeleteMultiple(false);
   };
-  var _useState83 = (0,react.useState)(false),
-    _useState84 = _slicedToArray(_useState83, 2),
-    openDeleteAll = _useState84[0],
-    setOpenDeleteAll = _useState84[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    openDeleteAll = _useState28[0],
+    setOpenDeleteAll = _useState28[1];
   var handleOpenAll = () => {
     setOpenDeleteAll(true);
   };
   var handleCloseAll = () => {
     setOpenDeleteAll(false);
   };
-  {/** Delete Function */}
+  var handleOpen = id => {
+    setOpen(true);
+    setDeleteId(id);
+  };
+  var handleOpenModal = () => {
+    setModalOpenLoading(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleClose = () => {
+    setLoadingOpenModal(false);
+    setOpen(false);
+  };
+  var handleCloseModal = () => {
+    setModalOpenLoading(false);
+    setLoading(false);
+    setOpen(false);
+    setOpenDeleteAll(false);
+    setOpenDeleteMultiple(false);
+    fetchData();
+  };
   var handleDelete = /*#__PURE__*/function () {
-    var _ref23 = _asyncToGenerator(function* () {
-      setLoading(true);
-      setModalDeleteOpenLoading(true);
-      handleClose();
+    var _ref12 = _asyncToGenerator(function* () {
       try {
-        var invToDelete = invoice.find(inv => inv._id === DeleteId);
-        if (invToDelete && invToDelete.ReferenceName && invToDelete.Position === 'Maintenance') {
-          try {
-            yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-maintenance/").concat(invToDelete.ReferenceName), {
-              Converted: false,
-              ReferenceName: '',
-              status: 'Close'
-            });
-          } catch (e) {
-            console.error('Failed to update maintenance order', e);
-          }
-        }
-        var res = yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-invoice/").concat(DeleteId));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/delete-employee/").concat(DeleteId));
         if (res) {
-          setLoading(false);
+          handleOpenModal();
         }
       } catch (error) {
-        console.error(error);
-        setLoading(false);
-        react_toastify_esm/* toast */.oR.error('Failed to delete invoice.');
-        handleError();
+        alert(error);
       }
     });
     return function handleDelete() {
-      return _ref23.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
-  var _useState85 = (0,react.useState)([]),
-    _useState86 = _slicedToArray(_useState85, 2),
-    InvoiceDeleted = _useState86[0],
-    setInvoiceDeleted = _useState86[1];
-  (0,react.useEffect)(() => {
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState30 = _slicedToArray(_useState29, 2),
+    EmployeeDeleted = _useState30[0],
+    setEmployeeDeleted = _useState30[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchFunction = /*#__PURE__*/function () {
-      var _ref24 = _asyncToGenerator(function* () {
+      var _ref13 = _asyncToGenerator(function* () {
         var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-          var _ref25 = _asyncToGenerator(function* (idToDelete) {
-            return axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-invoice/").concat(idToDelete));
+          var _ref14 = _asyncToGenerator(function* (idToDelete) {
+            return axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-employee/").concat(idToDelete));
           });
-          return function (_x6) {
-            return _ref25.apply(this, arguments);
+          return function (_x3) {
+            return _ref14.apply(this, arguments);
           };
         }());
         try {
           var res = yield Promise.all(deletePromises);
-          setInvoiceDeleted(res.map(row => 'INV-' + String(row.data.data.invoiceNumber).padStart(6, '0')));
+          setEmployeeDeleted(res.map(row => row.data.data.employeeName));
         } catch (error) {
-          console.error('Fetch error:', error);
+          console.log(error);
         }
       });
       return function fetchFunction() {
-        return _ref24.apply(this, arguments);
+        return _ref13.apply(this, arguments);
       };
     }();
-    fetchFunction();
+    if (selectedRows && selectedRows.length > 0) {
+      fetchFunction();
+    } else {
+      setEmployeeDeleted([]);
+    }
   }, [selectedRows]);
-  var related = InvoiceDeleted.map(row => row);
-  var info = related.toString();
+  var infoFromState = (selectedRows || []).map(id => {
+    var found = (employee || []).find(e => e._id === id || e.id === id);
+    return (found === null || found === void 0 ? void 0 : found.employeeName) || '';
+  }).filter(Boolean);
+  var info = infoFromState.length > 0 ? infoFromState.join(', ') : EmployeeDeleted.length > 0 ? EmployeeDeleted.join(', ') : selectedRows.length > 0 ? "".concat(selectedRows.length, " employee(s)") : '';
   var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref26 = _asyncToGenerator(function* () {
+    var _ref15 = _asyncToGenerator(function* () {
       var data = {
         idInfo: '',
-        person: user.data.userName + ' Deleted ' + info,
+        person: user.data.userName + ' Deleted ' + (info || 'Employee(s)'),
         reason,
         dateNotification: new Date()
       };
       try {
-        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification"), data);
+        yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
       } catch (error) {
-        console.error('Notification error:', error);
+        console.log(error);
       }
     });
     return function handleCreateNotification() {
-      return _ref26.apply(this, arguments);
+      return _ref15.apply(this, arguments);
     };
   }();
   var handleDeleteMany = /*#__PURE__*/function () {
-    var _ref27 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      setLoading(true);
-      setModalDeleteOpenLoading(true);
-      handleCloseMultiple();
-      handleCloseAll();
-      handleCloseReasonDelete();
+    var _ref16 = _asyncToGenerator(function* (e) {
+      if (e && e.preventDefault) e.preventDefault();
       var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-        var _ref28 = _asyncToGenerator(function* (idToDelete) {
-          var invToDelete = invoice.find(inv => inv._id === idToDelete);
-          if (invToDelete && invToDelete.ReferenceName && invToDelete.Position === 'Maintenance') {
-            try {
-              yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-maintenance/").concat(invToDelete.ReferenceName), {
-                Converted: false,
-                ReferenceName: '',
-                status: 'Close'
-              });
-            } catch (e) {
-              console.error('Failed to update maintenance order', e);
-            }
-          }
-          return axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-invoice/").concat(idToDelete));
+        var _ref17 = _asyncToGenerator(function* (idToDelete) {
+          return axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/delete-employee/").concat(idToDelete));
         });
-        return function (_x8) {
-          return _ref28.apply(this, arguments);
+        return function (_x5) {
+          return _ref17.apply(this, arguments);
         };
       }());
       try {
         var res = yield Promise.all(deletePromises);
         if (res) {
           handleCreateNotification();
-          setLoading(false);
+          setOpenReasonDelete(false);
+          setOpenDeleteAll(false);
+          setOpenDeleteMultiple(false);
           setSelectedRows([]);
+          setReason('');
+          handleOpenModal();
         }
       } catch (error) {
-        console.error('Delete Many error:', error);
-        setLoading(false);
-        react_toastify_esm/* toast */.oR.error('Failed to delete multiple invoices.');
-        handleError();
+        console.log(error);
+        alert("Error deleting employees. Please try again.");
       }
     });
-    return function handleDeleteMany(_x7) {
-      return _ref27.apply(this, arguments);
+    return function handleDeleteMany(_x4) {
+      return _ref16.apply(this, arguments);
     };
   }();
-  {/** End Delete Function */}
-  {/** Update Invoice Status start */}
-  var _useState87 = (0,react.useState)(0),
-    _useState88 = _slicedToArray(_useState87, 2),
-    invoiceN = _useState88[0],
-    setInvoiceN = _useState88[1];
-  (0,react.useEffect)(() => {
-    var fetchId = /*#__PURE__*/function () {
-      var _ref29 = _asyncToGenerator(function* () {
-        if (updateId !== null) {
-          try {
-            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-invoice/").concat(updateId));
-            setStatus(res.data.data.status);
-            setInvoiceN(res.data.data.invoiceNumber);
-          } catch (error) {
-            console.error('Error fetching data:', error);
-            react_toastify_esm/* toast */.oR.error('Failed to fetch invoice detail.');
-          }
-        }
-      });
-      return function fetchId() {
-        return _ref29.apply(this, arguments);
-      };
-    }();
-    fetchId();
-  }, [updateId]);
-  var handleCreateComment = /*#__PURE__*/function () {
-    var _ref30 = _asyncToGenerator(function* () {
-      var data = {
-        idInfo: updateId,
-        person: user.data.userName,
-        reason: status + ' INV-' + String(invoiceN).padStart(6, '0'),
-        dateNotification: new Date()
-      };
-      try {
-        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification/"), data);
-      } catch (error) {
-        console.error('Notification error:', error);
-      }
-    });
-    return function handleCreateComment() {
-      return _ref30.apply(this, arguments);
-    };
-  }();
-  var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref31 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      var data = {
-        status
-      };
-      try {
-        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-invoice/").concat(updateId), data);
-        if (res) {
-          handleCreateComment();
-          handleOpenLoading();
-        }
-      } catch (error) {
-        console.error('Error making PUT request:', error);
-        react_toastify_esm/* toast */.oR.error('Failed to update invoice status.');
-      }
-    });
-    return function handleSubmitUpdateStatus(_x9) {
-      return _ref31.apply(this, arguments);
-    };
-  }();
-  {/** Update Invoice Status End */}
-  var handleHideRow = /*#__PURE__*/function () {
-    var _ref32 = _asyncToGenerator(function* (id) {
-      if (user.data.role === 'CEO') {
-        try {
-          if (hiddenRow.includes(id)) {
-            setHiddenRow(hiddenRow.filter(row => row !== id));
-            var result = hidden.filter(row => row.idRow === id).map(row => row._id);
-            var hiddenId = result.toString();
-            yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-hidden/").concat(hiddenId));
-          } else {
-            setHiddenRow([...hiddenRow, id]);
-            yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-hidden"), {
-              idRow: id,
-              hiddenByCEO: true
-            });
-          }
-        } catch (error) {
-          console.error('Hide error:', error);
-          react_toastify_esm/* toast */.oR.error('Failed to update row visibility.');
-        }
-      }
-    });
-    return function handleHideRow(_x0) {
-      return _ref32.apply(this, arguments);
-    };
-  }();
-  var rowRenderer = params => {
-    if (hiddenRow.includes(params.row._id)) {
-      return null;
-    }
-    return /*#__PURE__*/react.createElement("div", null, params.row[params.field]);
-  };
-  var _useState89 = (0,react.useState)([]),
-    _useState90 = _slicedToArray(_useState89, 2),
-    filteredRows = _useState90[0],
-    setFilteredRows = _useState90[1];
-  (0,react.useEffect)(() => {
-    var Inv = invoice.filter(row => !hiddenRow.includes(row._id));
-    setFilteredRows(Inv);
-  }, [invoice, hiddenRow]);
   {/** search start */}
-  var _useState91 = (0,react.useState)(""),
-    _useState92 = _slicedToArray(_useState91, 2),
-    searchInvoice = _useState92[0],
-    setSearchInvoice = _useState92[1];
-  (0,react.useEffect)(() => {
-    var storedValue = localStorage.getItem('QuickFilterInvoice');
-    if (storedValue) {
-      setSearchInvoice(storedValue);
-    }
-  }, []);
-  var _React$useState = react.useState({
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => localStorage.getItem('QuickFilterEmployee') || ""),
+    _useState32 = _slicedToArray(_useState31, 2),
+    searchEmployee = _useState32[0],
+    setSearchEmployee = _useState32[1];
+  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState({
       items: [],
       quickFilterExcludeHiddenColumns: true,
-      quickFilterValues: searchTerm ? searchTerm.split(/\s+/).filter(Boolean) : []
+      quickFilterValues: []
     }),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     filterModel = _React$useState2[0],
     setFilterModel = _React$useState2[1];
-  var _useState93 = (0,react.useState)({}),
-    _useState94 = _slicedToArray(_useState93, 2),
-    columnVisibilityModel = _useState94[0],
-    setColumnVisibilityModel = _useState94[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState34 = _slicedToArray(_useState33, 2),
+    columnVisibilityModel = _useState34[0],
+    setColumnVisibilityModel = _useState34[1];
   var handelHiddenColumn = newHidden => {
     setColumnVisibilityModel(newHidden);
-    localStorage.setItem('HiddenColumnsInvoice', JSON.stringify(newHidden));
+    localStorage.setItem('HiddenColumnsEmployee', JSON.stringify(newHidden));
   };
   var handleFilter = newModel => {
-    var _newModel$quickFilter;
-    var searchTerm = ((_newModel$quickFilter = newModel.quickFilterValues) === null || _newModel$quickFilter === void 0 ? void 0 : _newModel$quickFilter.join(' ')) || '';
-    setSearchTerm(searchTerm);
     setFilterModel(newModel);
-    setPage(0);
   };
-  (0,react.useEffect)(() => {
-    var storedQuick = JSON.parse(localStorage.getItem('QuickFilterInvoiceTst'));
-    if (storedQuick) {
-      var _storedQuick$quickFil;
-      var _searchTerm = ((_storedQuick$quickFil = storedQuick.quickFilterValues) === null || _storedQuick$quickFil === void 0 ? void 0 : _storedQuick$quickFil.join(' ')) || '';
-      setSearchTerm(_searchTerm);
-      setFilterModel(storedQuick);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    try {
+      var storedQuick = JSON.parse(localStorage.getItem('QuickFilterEmployeeTst'));
+      if (storedQuick) {
+        setFilterModel(storedQuick);
+      }
+      var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsEmployee'));
+      if (storedColumns) {
+        setColumnVisibilityModel(storedColumns);
+      }
+    } catch (e) {
+      console.error('Error parsing stored employee filter/column settings:', e);
     }
-    var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsInvoice'));
-    if (storedColumns) {
-      setColumnVisibilityModel(storedColumns);
-    }
-  }, [searchInvoice]);
-  var _React$useState3 = react.useState(true),
+  }, []);
+  {/** search end */}
+  var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     sideBar = _React$useState4[0],
     setSideBar = _React$useState4[1];
   var toggleDrawer = () => {
     setSideBar(!sideBar);
   };
-  {/** search end */}
+  var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_0__.useState(() => localStorage.getItem('SelectEmployeeView') || '1'),
+    _React$useState6 = _slicedToArray(_React$useState5, 2),
+    value3 = _React$useState6[0],
+    setValue3 = _React$useState6[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var result = localStorage.getItem('SelectEmployeeView');
+    if (result && result !== value3) {
+      setValue3(result);
+    }
+  }, []);
+  var handleChange3 = (event, newValue) => {
+    var changeValue = newValue;
+    setValue3(changeValue);
+    localStorage.setItem('SelectEmployeeView', changeValue);
+  };
   var columns = [{
-    field: 'invoiceNumber',
-    headerName: 'Invoice#',
-    minWidth: 100,
-    flex: 1,
-    renderCell: params => /*#__PURE__*/react.createElement("div", null, " ", /*#__PURE__*/react.createElement("span", null, "INV-", String(params.row.invoiceNumber).padStart(6, '0')), " ")
-  }, {
-    field: 'customer',
-    headerName: 'Customer Name',
-    minWidth: 200,
-    flex: 2,
-    valueGetter: params => {
-      var _params$row, _params$row2, _params$row3;
-      var raw = ((_params$row = params.row) === null || _params$row === void 0 ? void 0 : _params$row.customerName) || ((_params$row2 = params.row) === null || _params$row2 === void 0 ? void 0 : _params$row2.Customer) || ((_params$row3 = params.row) === null || _params$row3 === void 0 ? void 0 : _params$row3.customer);
-      if (!raw) return '';
-      if (typeof raw === 'string') return raw.toUpperCase();
-      var fullName = [raw.customerFirstName, raw.customerLastName].filter(Boolean).join(' ');
-      var name = raw.Customer || raw.customerName || raw.customerFullName || raw.companyName || fullName || raw.name || raw.clientName || '';
-      return String(name).toUpperCase();
-    }
-  }, {
-    field: 'status',
-    headerName: 'Status',
-    minWidth: 100,
-    flex: 1,
-    renderCell: params => {
-      var isActuallyPaid = parseFloat(params.row.balanceDue) <= 0 && parseFloat(params.row.totalInvoice) > 0;
-      var fallbackStatus = parseFloat(params.row.total) > 0 && parseFloat(params.row.balanceDue) > 0 ? 'Partially-Paid' : 'Sent';
-      var displayStatus = isActuallyPaid ? "Paid" : params.row.status || fallbackStatus;
-      return (0,formatUtils/* renderStatusBadge */.UM)(displayStatus);
-    }
-  }, {
-    field: 'invoiceSubject',
-    headerName: 'Subject',
-    minWidth: 150,
-    flex: 1,
-    valueGetter: params => {
-      var _params$row4;
-      return ((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.invoiceSubject) || '';
-    }
-  }, {
-    field: 'dateField',
+    field: 'dataField',
     headerName: 'Date',
-    minWidth: 100,
-    flex: 1
+    width: 100
   }, {
-    field: 'totalInvoice',
-    headerName: 'I-Amount',
-    minWidth: 100,
-    flex: 1,
-    renderCell: params => {
-      var _params$row$totalInvo;
-      return "$".concat((_params$row$totalInvo = params.row.totalInvoice) === null || _params$row$totalInvo === void 0 ? void 0 : _params$row$totalInvo.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    }
+    field: 'employeeName',
+    headerName: 'EmployeeName',
+    width: 170
   }, {
-    field: 'total',
-    headerName: 'A-Paid',
-    minWidth: 100,
-    flex: 1,
-    renderCell: params => {
-      var _params$row$total;
-      return "$".concat((_params$row$total = params.row.total) === null || _params$row$total === void 0 ? void 0 : _params$row$total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    }
+    field: 'employeeAddress',
+    headerName: 'Address',
+    width: 220
   }, {
-    field: 'balanceDue',
-    headerName: 'B-Due',
-    minWidth: 100,
-    flex: 1,
-    renderCell: params => {
-      var _params$row$balanceDu;
-      return "$".concat((_params$row$balanceDu = params.row.balanceDue) === null || _params$row$balanceDu === void 0 ? void 0 : _params$row$balanceDu.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    }
+    field: 'employeeRole',
+    headerName: 'Role',
+    width: 120
+  }, {
+    field: 'department',
+    headerName: 'Department',
+    width: 190
   }, {
     field: 'view',
     headerName: 'View',
-    width: 60,
-    minWidth: 60,
-    renderCell: params => /*#__PURE__*/react.createElement(ViewTooltip, {
+    width: 50,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
       title: "View"
-    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      disabled: InvoiceInfoV.length === 0
-    }, /*#__PURE__*/react.createElement(react_router_dom_dist/* NavLink */.k2, {
-      to: "/InvoiceViewAdminAll/".concat(params.row._id),
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      disabled: EmployeeInfoV.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+      to: "/EmployeeViewAdminAll/".concat(params.row._id),
       className: "LinkName"
-    }, /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -3453,144 +3290,143 @@ function InvoiceViewAdmin() {
     field: 'edit',
     headerName: 'Edit',
     width: 50,
-    renderCell: params => /*#__PURE__*/react.createElement(EditTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
       title: "Edit"
-    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      onClick: () => handleOpenUpdate(params.row._id),
-      disabled: params.row.status !== 'Draft' && InvoiceInfoU.length === 0
-    }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      disabled: EmployeeInfoU.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+      to: "/EmployeeUpdateView/".concat(params.row._id),
+      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
       style: {
         color: 'gray'
       }
-    }))))
+    })))))
   }, {
     field: 'Delete',
     headerName: 'Delete',
     width: 50,
-    renderCell: params => /*#__PURE__*/react.createElement(DeleteTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete"
-    }, /*#__PURE__*/react.createElement("span", null, "                                ", /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      onClick: () => handleOpen(params.row._id),
-      disabled: InvoiceInfoD.length === 0
-    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                                ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      onClick: handleOpenAll,
+      disabled: EmployeeInfoD.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       style: {
         cursor: 'pointer',
         color: 'red'
       }
     }))))
-  }, {
-    field: 'whatsapp',
-    headerName: 'WhatsApp',
-    width: 60,
-    sortable: false,
-    renderCell: params => {
-      var isEligible = isEligibleInvoiceStatus(params.row.status);
-      if (!canSendWhatsAppInvoice) return null;
-      if (!isEligible) {
-        return /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-          title: "Only invoices with status SENT, PARTIALLY-PAID, or FREE OF CHARGE can be sent via WhatsApp"
-        }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-          size: "small",
-          disabled: true,
-          sx: {
-            color: '#cbd5e1'
-          }
-        }, /*#__PURE__*/react.createElement(WhatsApp, {
-          sx: {
-            fontSize: 18
-          }
-        }))));
-      }
-      return /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-        title: "Send ".concat(params.row.invoiceName || 'invoice', " via WhatsApp")
-      }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-        size: "small",
-        onClick: () => handleOpenWhatsAppSingleModal(params.row),
-        sx: {
-          color: '#25D366',
-          '&:hover': {
-            color: '#1ebe5d',
-            backgroundColor: '#f0fdf4'
-          }
-        }
-      }, /*#__PURE__*/react.createElement(WhatsApp, {
-        sx: {
-          fontSize: 20
-        }
-      }))));
-    }
-  }, {
-    field: 'hide',
-    headerName: 'Action',
-    sortable: false,
-    width: 40,
-    renderCell: params => {
-      if (user.data.role === 'CEO') {
-        return /*#__PURE__*/react.createElement("div", null, hiddenRow.includes(params.row._id) ? /*#__PURE__*/react.createElement(ViewTooltip, {
-          title: "UnHide"
-        }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-          onClick: () => handleHideRow(params.row._id)
-        }, /*#__PURE__*/react.createElement(PersonOffRounded/* default */.A, {
-          style: {
-            color: '#202a5a'
-          }
-        })))) : /*#__PURE__*/react.createElement(ViewTooltip, {
-          title: "Hide"
-        }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-          onClick: () => handleHideRow(params.row._id)
-        }, /*#__PURE__*/react.createElement(Person2Outlined/* default */.A, {
-          style: {
-            color: '#202a5a'
-          }
-        })))));
-      }
-    }
   }];
-  {/** Search View End */}
+  var columns1 = [{
+    field: 'dataField',
+    headerName: 'Date',
+    width: 100
+  }, {
+    field: 'employeeName',
+    headerName: 'EmployeeName',
+    width: 200
+  }, {
+    field: 'status',
+    headerName: 'Status',
+    width: 180,
+    renderCell: params => (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_32__/* .renderStatusBadge */ .UM)(params.row.status)
+  }, {
+    field: 'employeeRole',
+    headerName: 'Role',
+    width: sideBar ? 100 : 200
+  }, {
+    field: 'salary',
+    headerName: 'Salary',
+    width: sideBar ? 200 : 240,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "FC", parseFloat(Number(params.row.salary) + Number(params.row.basicTransport) + Number(params.row.foodBasic) + Number(params.row.bounceAllowances) + Number(params.row.other)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))
+  }, {
+    field: 'department',
+    headerName: 'Department',
+    width: 150
+  }, {
+    field: 'view',
+    headerName: 'View',
+    width: 50,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+      title: "View"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      disabled: user.data.role !== 'CEO'
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+      to: "/EmployeeViewAdminAll/".concat(params.row._id),
+      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+      style: {
+        color: '#202a5a'
+      }
+    })))))
+  }, {
+    field: 'edit',
+    headerName: 'Edit',
+    width: 50,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
+      title: "Edit"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      disabled: user.data.role !== 'CEO'
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+      to: "/EmployeeUpdateView/".concat(params.row._id),
+      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+      style: {
+        color: 'gray'
+      }
+    })))))
+  }, {
+    field: 'Delete',
+    headerName: 'Delete',
+    width: 50,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
+      title: "Delete"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                                ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      disabled: user.data.role !== 'CEO',
+      onClick: handleOpenAll
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      style: {
+        cursor: 'pointer',
+        color: 'red'
+      }
+    }))))
+  }];
   if (isMobile) {
-    return loadingData ? /*#__PURE__*/react.createElement("div", {
+    return loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         position: 'relative',
         top: '120px',
         textAlign: 'center'
       }
-    }, /*#__PURE__*/react.createElement(Loader/* default */.A, null)) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       sx: {
         width: '100%',
         py: 1
       }
-    }, /*#__PURE__*/react.createElement(MobileCardList/* default */.A, {
-      type: "invoices",
-      data: invoice,
-      searchPlaceholder: "Search invoices, clients, items, amounts...",
-      searchValue: searchTerm,
-      onSearchChange: setSearchTerm,
-      page: page,
-      totalCount: totalItemCount,
-      onPageChange: setPage,
-      loading: loadingData,
-      statusFilter: statusFilter,
-      onStatusFilterChange: handleStatusClick,
-      statusCounts: statusCounts
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+      type: "employees",
+      data: employee,
+      searchPlaceholder: "Search employees..."
     }));
   }
-  return /*#__PURE__*/react.createElement("div", {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     className: "Homeemployee"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: {
       display: 'flex'
     }
-  }, /*#__PURE__*/react.createElement(CssBaseline/* default */.Ay, null), /*#__PURE__*/react.createElement(InvoiceViewAdmin_AppBar, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
     position: "absolute",
     open: sideBar,
     sx: {
       backgroundColor: '#30368a'
     }
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
     sx: {
       pr: '24px' // keep right padding when drawer closed
     }
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     edge: "start",
     color: "inherit",
     "aria-label": "open drawer",
@@ -3600,7 +3436,7 @@ function InvoiceViewAdmin() {
     }, sideBar && {
       display: 'none'
     })
-  }, /*#__PURE__*/react.createElement(Menu/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     component: "h1",
     variant: "h6",
     color: "inherit",
@@ -3608,35 +3444,35 @@ function InvoiceViewAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "Invoice"), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+  }, "Employee"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
-  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })))), /*#__PURE__*/react.createElement(InvoiceViewAdmin_Drawer, {
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(Drawer, {
     variant: "permanent",
     open: sideBar,
     onMouseEnter: () => setSideBar(true),
     onMouseLeave: () => setSideBar(false)
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'flex-end',
       px: [1]
     }
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     onClick: toggleDrawer
-  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, null))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(List/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Divider__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
     sx: {
       height: '700px'
     }
-  }, /*#__PURE__*/react.createElement(SidebarDash/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     component: "main",
     sx: {
       backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
@@ -3645,297 +3481,164 @@ function InvoiceViewAdmin() {
       height: '100vh',
       overflow: 'auto'
     }
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, null), /*#__PURE__*/react.createElement(Container/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
     maxWidth: "none",
     sx: {
-      mt: 0.5,
-      px: {
-        xs: 1,
-        sm: 2
-      }
+      mt: 1
     }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'grid',
-      gridTemplateColumns: {
-        xs: 'repeat(2, 1fr)',
-        sm: 'repeat(4, 1fr)',
-        md: 'repeat(8, 1fr)'
-      },
-      gap: 1,
-      mb: 0.75,
-      mt: 0.25
-    }
-  }, [{
-    key: 'ALL',
-    label: 'ALL ORDERS',
-    count: statusCounts.all,
-    color: '#30368a',
-    bgLight: '#eef2ff',
-    icon: /*#__PURE__*/react.createElement(Assignment/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#30368a'
-      }
-    })
-  }, {
-    key: 'Paid',
-    label: 'PAID',
-    count: statusCounts.paid,
-    color: '#16a34a',
-    bgLight: '#dcfce7',
-    icon: /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#16a34a'
-      }
-    })
-  }, {
-    key: 'Partially-Paid',
-    label: 'PARTIALLY-PAID',
-    count: statusCounts.partiallyPaid,
-    color: '#d97706',
-    bgLight: '#fef3c7',
-    icon: /*#__PURE__*/react.createElement(Payments, {
-      sx: {
-        fontSize: 15,
-        color: '#d97706'
-      }
-    })
-  }, {
-    key: 'Draft',
-    label: 'DRAFT',
-    count: statusCounts.draft,
-    color: '#78909c',
-    bgLight: '#eceff1',
-    icon: /*#__PURE__*/react.createElement(EditNote/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#78909c'
-      }
-    })
-  }, {
-    key: 'Sent',
-    label: 'SENT',
-    count: statusCounts.sent,
-    color: '#1976d2',
-    bgLight: '#e3f2fd',
-    icon: /*#__PURE__*/react.createElement(Send/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#1976d2'
-      }
-    })
-  }, {
-    key: 'Pending',
-    label: 'PENDING',
-    count: statusCounts.pending,
-    color: '#801313',
-    bgLight: '#fbe9e7',
-    icon: /*#__PURE__*/react.createElement(HourglassEmpty/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#801313'
-      }
-    })
-  }, {
-    key: 'Decline',
-    label: 'DECLINE',
-    count: statusCounts.decline,
-    color: '#d32f2f',
-    bgLight: '#ffebee',
-    icon: /*#__PURE__*/react.createElement(Cancel/* default */.A, {
-      sx: {
-        fontSize: 15,
-        color: '#d32f2f'
-      }
-    })
-  }, {
-    key: 'Free of Charge',
-    label: 'FREE OF CHARGE',
-    count: statusCounts.freeOfCharge,
-    color: '#9c27b0',
-    bgLight: '#f3e5f5',
-    icon: /*#__PURE__*/react.createElement(CardGiftcard, {
-      sx: {
-        fontSize: 15,
-        color: '#9c27b0'
-      }
-    })
-  }].map(card => {
-    var isSelected = statusFilter.toLowerCase() === card.key.toLowerCase();
-    return /*#__PURE__*/react.createElement(Box/* default */.A, {
-      key: card.key,
-      onClick: () => handleStatusClick(card.key),
-      sx: {
-        backgroundColor: '#ffffff',
-        borderRadius: '8px',
-        p: '6px 10px',
-        cursor: 'pointer',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        border: isSelected ? "2px solid ".concat(card.color) : '1px solid #e2e8f0',
-        boxShadow: isSelected ? "0 4px 12px -2px ".concat(card.color, "33, 0 2px 4px -1px rgba(0, 0, 0, 0.06)") : '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
-        transform: isSelected ? 'translateY(-1px)' : 'none',
-        transition: 'all 0.15s ease-in-out',
-        '&:hover': {
-          boxShadow: "0 4px 10px -2px ".concat(card.color, "25, 0 2px 4px -1px rgba(0, 0, 0, 0.06)"),
-          transform: 'translateY(-1px)',
-          borderColor: card.color
-        }
-      }
-    }, isSelected && /*#__PURE__*/react.createElement(Box/* default */.A, {
-      sx: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '3px',
-        backgroundColor: card.color
-      }
-    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
-      sx: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        mb: 0.25
-      }
-    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      sx: {
-        fontSize: '9.5px',
-        fontWeight: 700,
-        letterSpacing: '0.4px',
-        color: isSelected ? card.color : '#64748b',
-        textTransform: 'uppercase'
-      }
-    }, card.label), /*#__PURE__*/react.createElement(Box/* default */.A, {
-      sx: {
-        width: 22,
-        height: 22,
-        borderRadius: '50%',
-        backgroundColor: card.bgLight,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }
-    }, card.icon)), /*#__PURE__*/react.createElement(Box/* default */.A, {
-      sx: {
-        display: 'flex',
-        alignItems: 'baseline',
-        gap: 1
-      }
-    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      sx: {
-        fontSize: '16px',
-        fontWeight: 800,
-        color: isSelected ? card.color : '#1e293b',
-        lineHeight: 1.1
-      }
-    }, (card.count || 0).toLocaleString())));
-  })), loadingData ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react.createElement(Loader/* default */.A, null))) : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .Ay, {
+    value: value3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
+    onChange: handleChange3,
+    "aria-label": "lab API tabs example",
     sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      mb: 0.5,
-      mt: 0.25
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, null, invoice.length > 0 && selectedRows.length > 1 && selectedRows.length < invoice.length && /*#__PURE__*/react.createElement("button", {
-    disabled: user.data.role !== 'CEO',
-    onClick: handleOpenAll,
-    className: "btnCustomer2"
-  }, "Delete multiple"), invoice.length > 0 && selectedRows.length === invoice.length && /*#__PURE__*/react.createElement("button", {
-    onClick: handleOpenAll,
-    disabled: user.data.role !== 'CEO',
-    className: "btnCustomer2"
-  }, "Delete all")), !(0,utils_isMobile/* isNativeMobile */.g1)() && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1
-    }
-  }, /*#__PURE__*/react.createElement(ViewTooltip, null, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    disabled: InvoiceInfoC.length === 0,
-    size: "small"
-  }, /*#__PURE__*/react.createElement(react_router_dom_dist/* NavLink */.k2, {
-    to: '/InvoiceForm',
-    className: "LinkName"
-  }, /*#__PURE__*/react.createElement("span", {
-    className: "btnCustomerAdding"
-  }, /*#__PURE__*/react.createElement(Add/* default */.A, {
-    sx: {
-      fontSize: 18
-    }
-  })))))), /*#__PURE__*/react.createElement("button", {
-    onClick: handleRefreshSearch,
-    className: "btnCustomer2",
-    style: {
-      height: '32px',
-      lineHeight: '32px',
-      padding: '0 12px'
-    }
-  }, "Refresh Search"), canSendWhatsAppInvoice && /*#__PURE__*/react.createElement(Button/* default */.A, {
-    variant: "contained",
-    size: "small",
-    startIcon: /*#__PURE__*/react.createElement(WhatsApp, {
-      sx: {
-        fontSize: 18
+      '& .MuiTabs-indicator': {
+        backgroundColor: 'white',
+        height: '0px'
       }
-    }),
-    onClick: handleOpenWhatsAppBatchModal,
-    sx: {
-      backgroundColor: '#25D366',
-      '&:hover': {
-        backgroundColor: '#1ebe5d'
-      },
-      color: '#fff',
-      fontWeight: 700,
-      textTransform: 'none',
-      height: '32px',
-      px: 1.5,
-      borderRadius: '4px',
-      boxShadow: '0 2px 4px rgba(37,211,102,0.25)'
     }
-  }, "Send WhatsApp Invoices"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    label: "Employee",
+    value: "1",
     sx: {
-      height: (0,utils_isMobile/* isNativeMobile */.g1)() ? 'auto' : 'calc(100vh - 200px)',
-      minHeight: 380,
+      '&.Mui-selected': {
+        color: 'white',
+        backgroundColor: 'gray',
+        borderRadius: '10px'
+      },
+      '&:hover': {
+        color: 'gray',
+        bgcolor: 'white',
+        border: '1px solid gray',
+        borderRadius: '10px'
+      }
+    }
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    label: "Today's Attendance",
+    value: "2",
+    sx: {
+      '&.Mui-selected': {
+        color: 'white',
+        backgroundColor: 'gray',
+        borderRadius: '10px'
+      },
+      '&:hover': {
+        color: 'gray',
+        bgcolor: 'white',
+        border: '1px solid gray',
+        borderRadius: '10px'
+      }
+    }
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    label: "Attendance Sheet",
+    value: "3",
+    sx: {
+      '&.Mui-selected': {
+        color: 'white',
+        backgroundColor: 'gray',
+        borderRadius: '10px'
+      },
+      '&:hover': {
+        color: 'gray',
+        bgcolor: 'white',
+        border: '1px solid gray',
+        borderRadius: '10px'
+      }
+    }
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    label: "Today's Assignment",
+    value: "4",
+    sx: {
+      '&.Mui-selected': {
+        color: 'white',
+        backgroundColor: 'gray',
+        borderRadius: '10px'
+      },
+      '&:hover': {
+        color: 'gray',
+        bgcolor: 'white',
+        border: '1px solid gray',
+        borderRadius: '10px'
+      }
+    }
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+    value: "1"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    sx: {
+      marginTop: '-60px',
+      height: 580,
       width: '100%'
     }
-  }, (0,utils_isMobile/* isNativeMobile */.g1)() ? /*#__PURE__*/react.createElement(MobileCardList/* default */.A, {
-    type: "invoices",
-    data: invoice,
-    searchPlaceholder: "Search invoices, clients, items, amounts...",
-    searchValue: searchTerm,
-    onSearchChange: setSearchTerm,
-    page: page,
-    totalCount: totalItemCount,
-    onPageChange: setPage,
-    loading: loadingData,
-    statusFilter: statusFilter,
-    onStatusFilterChange: handleStatusClick,
-    statusCounts: statusCounts
-  }) : user.data.role === 'CEO' ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
-    paginationMode: "server",
-    filterMode: "server",
-    rowCount: totalItemCount,
-    paginationModel: {
-      page: page,
-      pageSize: limit
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      position: 'relative',
+      float: 'right',
+      margin: '10px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
+    }
+  }, employee.length > 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", null, selectedRows.length > 1 && selectedRows.length < employee.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    disabled: user.data.role !== 'CEO',
+    onClick: handleOpenAll,
+    className: "btnCustomer2"
+  }, "Delete multiple"), selectedRows.length === employee.length ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleOpenAll,
+    disabled: user.data.role !== 'CEO',
+    className: "btnCustomer2"
+  }, "Delete all") : '') : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
+    style: {
+      position: 'relative',
+      float: 'right',
+      margin: '10px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    disabled: EmployeeInfoC.length === 0
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+    to: '/EmployeeFormView',
+    className: "LinkName"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "btnCustomerAdding"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, null)))))))), user.data.role === 'CEO' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_42__/* .DataGrid */ .zh, {
+    rows: employee,
+    columns: columns1,
+    slots: {
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_43__/* .GridToolbar */ .O
     },
-    onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: invoice,
+    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
+    slotProps: {
+      toolbar: {
+        showQuickFilter: true,
+        quickFilterProps: {
+          debounceMs: 500
+        },
+        printOptions: {
+          disableToolbarButton: true
+        }
+      }
+    },
+    checkboxSelection: true,
+    disableDensitySelector: true,
+    rowSelectionModel: selectedRows,
+    filterModel: filterModel,
+    onFilterModelChange: newModel => handleFilter(newModel),
+    columnVisibilityModel: columnVisibilityModel,
+    onColumnVisibilityModelChange: handelHiddenColumn,
+    sx: {
+      width: '100%',
+      backgroundColor: 'white',
+      padding: '10px'
+    }
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_42__/* .DataGrid */ .zh, {
+    rows: employee,
     columns: columns,
     slots: {
-      toolbar: GridToolbar/* GridToolbar */.O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_43__/* .GridToolbar */ .O
     },
     slotProps: {
       toolbar: {
@@ -3948,11 +3651,7 @@ function InvoiceViewAdmin() {
         }
       }
     },
-    getRowClassName: params => FilterInvoiceWith.some(filteredRow => filteredRow.id === params.row.id) ? 'new-Purchase' : '',
-    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
-    rowRenderer: rowRenderer,
     checkboxSelection: true,
-    disableColumnFilter: true,
     disableDensitySelector: true,
     rowSelectionModel: selectedRows,
     filterModel: filterModel,
@@ -3962,217 +3661,263 @@ function InvoiceViewAdmin() {
     sx: {
       width: '100%',
       backgroundColor: 'white',
-      padding: '10px',
-      '& .new-Purchase': {
-        backgroundColor: '#e3f2fd'
-      }
+      padding: '10px'
     }
-  }), /*#__PURE__*/react.createElement(Pagination/* default */.A, {
-    count: totalPage,
-    page: page + 1,
-    onChange: (e, value) => setPage(value - 1),
-    color: "primary",
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+    value: "2"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_PageView_EmployeeView_EmployeeTodayAttendance__WEBPACK_IMPORTED_MODULE_44__["default"], null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+    value: "3"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: {
+      marginLeft: '-35px',
+      marginRight: '-35px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
       position: 'relative',
-      top: '-52px',
-      zIndex: 1000,
+      float: 'right',
+      margin: '10px',
       display: 'flex',
-      justifyContent: 'center',
-      width: 'fit-content',
-      margin: '0 auto'
+      alignItems: 'center',
+      gap: '10px'
     }
-  })) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
-    paginationMode: "server",
-    filterMode: "server",
-    rowCount: totalItemCount,
-    paginationModel: {
-      page: page,
-      pageSize: limit
-    },
-    onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: filteredRows,
-    columns: columns,
-    slots: {
-      toolbar: GridToolbar/* GridToolbar */.O
-    },
-    slotProps: {
-      toolbar: {
-        showQuickFilter: true,
-        quickFilterProps: {
-          debounceMs: 500
-        },
-        printOptions: {
-          disableToolbarButton: true
-        }
-      }
-    },
-    getRowClassName: params => FilterInvoiceWith.some(filteredRow => filteredRow.id === params.row.id) ? 'new-Purchase' : '',
-    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
-    checkboxSelection: true,
-    disableColumnFilter: true,
-    disableDensitySelector: true,
-    rowSelectionModel: selectedRows,
-    filterModel: filterModel,
-    onFilterModelChange: newModel => handleFilter(newModel),
-    columnVisibilityModel: columnVisibilityModel,
-    onColumnVisibilityModelChange: handelHiddenColumn,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+    to: "/EmployeeAttendanceForm",
+    className: "LinkName"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    className: "btnCustomer"
+  }, "Check-In")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+    to: "/EmployeeAttendanceFormOut",
+    className: "LinkName"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    className: "btnCustomer"
+  }, "Check-Out"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_PageView_EmployeeView_EmployeeAttendanceSheet__WEBPACK_IMPORTED_MODULE_50__["default"], null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+    value: "4"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: {
-      width: '100%',
-      backgroundColor: 'white',
-      padding: '10px',
-      '& .new-Purchase': {
-        backgroundColor: '#e3f2fd'
-      }
+      marginLeft: '-35px',
+      marginRight: '-35px'
     }
-  }), /*#__PURE__*/react.createElement(Pagination/* default */.A, {
-    count: totalPage,
-    page: page + 1,
-    onChange: (e, value) => setPage(value - 1),
-    color: "primary",
-    sx: {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
       position: 'relative',
-      top: '-52px',
-      zIndex: 1000,
+      float: 'right',
+      margin: '10px',
       display: 'flex',
-      justifyContent: 'center',
-      width: 'fit-content',
-      margin: '0 auto'
+      alignItems: 'center',
+      gap: '10px'
     }
-  }))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: open,
-    onClose: handleClose,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
+    to: '/EmployeePlaningForm',
+    className: "LinkName"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "btnCustomerAdding"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, null))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_PageView_EmployeeView_EmployeePlaningView__WEBPACK_IMPORTED_MODULE_51__["default"], {
+    user: user
+  })))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    open: loadingOpenModal,
+    onClose: handleCloseModal,
+    closeAfterTransition: true,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("button", {
-    className: "btnCustomer2",
-    onClick: handleDelete
-  }, "Delete"), /*#__PURE__*/react.createElement("button", {
-    className: "btnCustomer",
-    onClick: handleClose
-  }, "Cancel"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: modalDeleteOpenLoading,
-    onClose: handleDeleteCloseLoading,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
       width: '40px'
     }
-  })), /*#__PURE__*/react.createElement("h2", null, " Done Successfully"), /*#__PURE__*/react.createElement("div", {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       display: 'flex',
       gap: '60px',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleDeleteCloseLoading,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseModal,
     className: "btnCustomer"
-  }, "Close")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: openDeleteAll,
-    onClose: handleCloseAll,
+  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    open: open,
+    onClose: handleClose,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement("h2", null, "Do you want to Delete ?"), selectedRows.length === 1 && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " Selected rows will be deleted"), selectedRows.length > 1 && selectedRows.length < invoice.length && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " All selected rows will be deleted"), selectedRows.length === invoice.length && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " All rows will be deleted"), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       display: 'flex',
       gap: '60px',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer2",
+    onClick: handleDelete
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer",
+    onClick: handleClose
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    open: openDeleteMultiple,
+    onClose: handleCloseMultiple,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note:"), " All selected rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer2",
+    onClick: handleDeleteMany
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    className: "btnCustomer",
+    onClick: handleCloseMultiple
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    open: openDeleteAll,
+    onClose: handleCloseAll,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), selectedRows.length === 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note:"), " Selected rows will be deleted"), selectedRows.length > 1 && selectedRows.length < employee.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note:"), " All selected rows will be deleted"), selectedRows.length === employee.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    className: "txt2",
+    style: {
+      color: 'red'
+    }
+  }, "Note:"), " All rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer2",
     onClick: handleOpenReasonDelete
-  }, "Delete"), /*#__PURE__*/react.createElement("button", {
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseAll
-  }, "Cancel"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    open: modalOpenLoading,
+    onClose: handleCloseModal,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data successfully deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseModal,
+    className: "btnCustomer"
+  }, "Close")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     open: openReasonDelete,
     onClose: handleCloseReasonDelete,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
     title: "Close",
     placement: "left"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     onClick: handleCloseReasonDelete,
     style: {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
-  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     id: "modal-modal-title",
     variant: "h6",
     component: "h2"
-  }, "Why do you want to delete: ", info, "?"), /*#__PURE__*/react.createElement("form", {
+  }, "Why do you want to delete: ", info || (selectedRows.length > 1 ? "".concat(selectedRows.length, " selected employees") : 'this employee'), "?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
     onSubmit: handleDeleteMany
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .Ay, {
     container: true,
     style: {
       alignItems: 'center',
       padding: '15px'
     },
     spacing: 2
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
     required: true,
     id: "reason",
     name: "reason",
@@ -4186,885 +3931,22 @@ function InvoiceViewAdmin() {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer",
     style: {
       width: '100%'
     }
-  }, "Save")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: open1,
-    onClose: handleCloseUpdate,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: style
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Update Invoice Status"), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("form", {
-    onSubmit: handleSubmitUpdateStatus
-  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
-    fullWidth: true
-  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, {
-    id: "demo-simple-select-label"
-  }, "Status"), /*#__PURE__*/react.createElement(Select/* default */.A, {
-    labelId: "demo-simple-select-label",
-    id: "demo-simple-select",
-    value: status,
-    label: "Status",
-    onChange: e => setStatus(e.target.value)
-  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: 'Draft'
-  }, "Draft"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: 'Sent'
-  }, "Sent"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: 'Pending'
-  }, "Pending"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: 'Decline'
-  }, "Decline"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: 'Free of Charge'
-  }, "Free of Charge"))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("button", {
-    type: "submit",
-    className: "btnCustomer6",
-    style: {
-      width: '100%'
-    }
-  }, "Update")))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: loadingOpenModal,
-    onClose: handleCloseLoading,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react.createElement("h2", null, " Done Successfully"), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleCloseLoading,
-    className: "btnCustomer"
-  }, "Close")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    open: ErrorOpenModal,
-    onClose: () => setErrorOpenModal(false),
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("h2", null, " Error Occured"), /*#__PURE__*/react.createElement("p", null, "Please try again later"), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: () => setErrorOpenModal(false),
-    className: "btnCustomer"
-  }, "Close"))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
-    open: openWhatsAppModal,
-    onClose: () => !dispatchingWhatsApp && setOpenWhatsAppModal(false),
-    maxWidth: "lg",
-    fullWidth: true,
-    PaperProps: {
-      sx: {
-        borderRadius: 2,
-        p: 1,
-        maxWidth: 980,
-        width: '100%'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      pb: 0.5,
-      flexWrap: 'wrap',
-      gap: 1
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1.2,
-      flexWrap: 'wrap'
-    }
-  }, /*#__PURE__*/react.createElement(WhatsApp, {
-    sx: {
-      color: '#25D366',
-      fontSize: 28
-    }
-  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "h6",
-    sx: {
-      fontWeight: 800,
-      color: '#0f172a'
-    }
-  }, "Send Invoices via WhatsApp (+243 827 722 222)"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    size: "small",
-    clickable: true,
-    onClick: () => setOpenQrDialog(true),
-    label: cloudWaStatus.isReady ? "\u25CF Cloud Master: Connected" : cloudWaStatus.status === 'QR_READY' ? "\u25CF Cloud Master: Scan QR to Link" : cloudWaStatus.status === 'CONNECTING' ? "\u25CF Cloud Master: Connecting..." : "\u25CF Cloud Master: Offline (Click to Link)",
-    sx: {
-      fontWeight: 700,
-      fontSize: '0.72rem',
-      cursor: 'pointer',
-      bgcolor: cloudWaStatus.isReady ? '#dcfce7' : cloudWaStatus.status === 'QR_READY' ? '#fef3c7' : '#fee2e2',
-      color: cloudWaStatus.isReady ? '#15803d' : cloudWaStatus.status === 'QR_READY' ? '#b45309' : '#b91c1c',
-      border: '1px solid',
-      borderColor: cloudWaStatus.isReady ? '#86efac' : cloudWaStatus.status === 'QR_READY' ? '#fcd34d' : '#fca5a5'
-    }
-  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    size: "small",
-    onClick: () => !dispatchingWhatsApp && setOpenWhatsAppModal(false),
-    disabled: dispatchingWhatsApp
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      px: 3,
-      pt: 1,
-      borderBottom: 1,
-      borderColor: 'divider'
-    }
-  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
-    value: modalTab,
-    onChange: (e, val) => setModalTab(val),
-    textColor: "primary",
-    indicatorColor: "primary"
-  }, /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    icon: /*#__PURE__*/react.createElement(WhatsApp, {
-      sx: {
-        fontSize: 18
-      }
-    }),
-    iconPosition: "start",
-    label: "Send Queue (".concat(whatsAppInvoicesList.length, ")"),
-    sx: {
-      textTransform: 'none',
-      fontWeight: 700
-    }
-  }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    icon: /*#__PURE__*/react.createElement(History, {
-      sx: {
-        fontSize: 18
-      }
-    }),
-    iconPosition: "start",
-    label: "Sent History (".concat(historyList.length, ")"),
-    sx: {
-      textTransform: 'none',
-      fontWeight: 700
-    }
-  }))), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
-    dividers: true,
-    sx: {
-      pt: 1.5,
-      pb: 2
-    }
-  }, modalTab === 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Alert/* default */.A, {
-    severity: "info",
-    sx: {
-      mb: 2,
-      fontSize: '0.85rem'
-    }
-  }, /*#__PURE__*/react.createElement("strong", null, "Eligible Invoices:"), " Invoices with status ", /*#__PURE__*/react.createElement("strong", null, "SENT"), ", ", /*#__PURE__*/react.createElement("strong", null, "PARTIALLY-PAID"), ", or ", /*#__PURE__*/react.createElement("strong", null, "FREE OF CHARGE"), " are listed and eligible for WhatsApp dispatch. Dispatches are sent one-by-one from official company line ", /*#__PURE__*/react.createElement("strong", null, "+243 827 722 222"), "."), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      mb: 2,
-      p: 2,
-      border: '1px solid #e2e8f0',
-      borderRadius: 1.5,
-      backgroundColor: '#f8fafc'
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      mb: 1
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle2",
-    sx: {
-      fontWeight: 700,
-      color: '#1e293b'
-    }
-  }, "Customizable Short Message (English)"), /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    variant: "outlined",
-    startIcon: /*#__PURE__*/react.createElement(Save, null),
-    onClick: handleSaveTemplateAsDefault,
-    disabled: savingTemplate || dispatchingWhatsApp,
-    sx: {
-      textTransform: 'none',
-      py: 0.25,
-      fontSize: '0.78rem'
-    }
-  }, savingTemplate ? 'Saving...' : 'Save as Default')), /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    fullWidth: true,
-    multiline: true,
-    rows: 4.5,
-    value: whatsAppMessage,
-    onChange: e => setWhatsAppMessage(e.target.value),
-    placeholder: "Type short message in English...",
-    disabled: dispatchingWhatsApp,
-    sx: {
-      backgroundColor: '#fff',
-      '& .MuiInputBase-root': {
-        fontSize: '0.92rem',
-        lineHeight: 1.6,
-        p: 1.5
-      }
-    }
-  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#64748b',
-      mt: 0.5,
-      display: 'block'
-    }
-  }, "* When a client has multiple invoices, this short message is attached to the first invoice PDF, followed sequentially by subsequent invoices.")), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      mb: 1.5,
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 1,
-      alignItems: 'center',
-      justifyContent: 'space-between'
-    }
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    size: "small",
-    placeholder: "Search by customer, invoice #, phone...",
-    value: queueSearchTerm,
-    onChange: e => setQueueSearchTerm(e.target.value),
-    disabled: dispatchingWhatsApp,
-    InputProps: {
-      startAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
-        position: "start"
-      }, /*#__PURE__*/react.createElement(Search/* default */.A, {
-        sx: {
-          color: '#94a3b8',
-          fontSize: 20
-        }
-      })),
-      endAdornment: queueSearchTerm ? /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
-        position: "end"
-      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-        size: "small",
-        onClick: () => setQueueSearchTerm('')
-      }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-        sx: {
-          fontSize: 16
-        }
-      }))) : null
-    },
-    sx: {
-      minWidth: 280,
-      flex: 1,
-      backgroundColor: '#fff'
-    }
-  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      gap: 0.5,
-      alignItems: 'center'
-    }
-  }, queueSearchTerm.trim() && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    variant: "outlined",
-    onClick: handleSelectFiltered,
-    disabled: dispatchingWhatsApp || filteredQueueInvoices.length === 0,
-    sx: {
-      textTransform: 'none',
-      fontSize: '0.75rem',
-      py: 0.3
-    }
-  }, "Select Filtered (", filteredQueueInvoices.length, ")"), /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    variant: "outlined",
-    onClick: handleUncheckFiltered,
-    disabled: dispatchingWhatsApp || filteredQueueInvoices.length === 0,
-    sx: {
-      textTransform: 'none',
-      fontSize: '0.75rem',
-      py: 0.3
-    }
-  }, "Uncheck Filtered")), /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    onClick: handleToggleSelectAllWhatsApp,
-    disabled: dispatchingWhatsApp || whatsAppInvoicesList.length === 0,
-    sx: {
-      textTransform: 'none',
-      fontSize: '0.78rem'
-    }
-  }, selectedWhatsAppInvoiceIds.size === whatsAppInvoicesList.length ? 'Uncheck All' : 'Select All'))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      mb: 1
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      fontWeight: 700,
-      color: '#475569'
-    }
-  }, "Showing ", filteredQueueInvoices.length, " of ", whatsAppInvoicesList.length, " Invoices (", selectedWhatsAppInvoiceIds.size, " Selected to Send)")), loadingSentInvoices ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 4,
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Loader/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#64748b',
-      mt: 1,
-      display: 'block'
-    }
-  }, "Loading eligible invoices (SENT, PARTIALLY-PAID, FREE OF CHARGE)...")) : whatsAppInvoicesList.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 4,
-      textAlign: 'center',
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2"
-  }, "No invoices with status SENT, PARTIALLY-PAID, or FREE OF CHARGE found.")) : filteredQueueInvoices.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 3,
-      textAlign: 'center',
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2"
-  }, "No invoices match your search term \"", queueSearchTerm, "\".")) : /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
-    component: Paper/* default */.A,
-    variant: "outlined",
-    sx: {
-      maxHeight: 310,
-      borderRadius: 1.5
-    }
-  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
-    size: "small",
-    stickyHeader: true
-  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-    sx: {
-      '& th': {
-        fontWeight: 700,
-        backgroundColor: '#f1f5f9'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    padding: "checkbox",
-    sx: {
-      width: 40
-    }
-  }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
-    size: "small",
-    checked: filteredQueueInvoices.length > 0 && filteredQueueInvoices.every(inv => selectedWhatsAppInvoiceIds.has(inv._id || inv.id)),
-    indeterminate: filteredQueueInvoices.some(inv => selectedWhatsAppInvoiceIds.has(inv._id || inv.id)) && !filteredQueueInvoices.every(inv => selectedWhatsAppInvoiceIds.has(inv._id || inv.id)),
-    onChange: () => {
-      var allFilteredSelected = filteredQueueInvoices.every(inv => selectedWhatsAppInvoiceIds.has(inv._id || inv.id));
-      if (allFilteredSelected) {
-        handleUncheckFiltered();
-      } else {
-        handleSelectFiltered();
-      }
-    },
-    disabled: dispatchingWhatsApp
-  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 110
-    }
-  }, "Invoice #"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 95
-    }
-  }, "Date"), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, "Customer Name"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 165
-    }
-  }, "WhatsApp Phone (Editable)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 125,
-      textAlign: 'right'
-    }
-  }, "Balance Due"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 110,
-      textAlign: 'center'
-    }
-  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 110,
-      textAlign: 'center'
-    }
-  }, "Sent History"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, filteredQueueInvoices.map(inv => {
-    var id = inv._id || inv.id;
-    var isChecked = selectedWhatsAppInvoiceIds.has(id);
-    var cust = inv.customerName || {};
-    var clientName = (typeof cust === 'string' ? cust : cust.Customer || cust.customerName || cust.customerFullName || 'Customer').toUpperCase();
-    var phoneVal = phoneOverrides[id] !== undefined ? phoneOverrides[id] : getInvoicePhone(inv, customerPhoneMap);
-    var totalAmount = Number(inv.totalInvoice || inv.total || 0).toFixed(2);
-    var hasValidBalance = inv.balanceDue !== undefined && inv.balanceDue !== null && !isNaN(parseFloat(inv.balanceDue));
-    var balanceDueAmount = hasValidBalance ? parseFloat(inv.balanceDue).toFixed(2) : totalAmount;
-    var isPartial = String(inv.status || '').toUpperCase().includes('PARTIAL');
-    var isFree = String(inv.status || '').toUpperCase().includes('FREE');
-    var amount = isFree ? '0.00' : balanceDueAmount;
-    var prevSent = sentHistoryMap[Number(inv.invoiceNumber)];
-    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-      key: id,
-      hover: true,
-      selected: isChecked,
-      sx: {
-        '&.Mui-selected': {
-          backgroundColor: 'rgba(37,211,102,0.06)'
-        }
-      }
-    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      padding: "checkbox"
-    }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
-      size: "small",
-      checked: isChecked,
-      onChange: () => handleToggleWhatsAppInvoice(id),
-      disabled: dispatchingWhatsApp
-    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        fontWeight: 700,
-        color: '#0f172a'
-      }
-    }, "INV-", String(inv.invoiceNumber).padStart(6, '0')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        fontSize: '0.8rem',
-        color: '#64748b'
-      }
-    }, inv.dateField || (inv.invoiceDate ? dayjs_min_default()(inv.invoiceDate).format('DD/MM/YYYY') : '')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        fontWeight: 600
-      }
-    }, clientName), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-      size: "small",
-      value: phoneVal,
-      onChange: e => setPhoneOverrides(prev => _objectSpread(_objectSpread({}, prev), {}, {
-        [id]: e.target.value
-      })),
-      placeholder: "+243 xxx xxx xxx",
-      disabled: dispatchingWhatsApp,
-      sx: {
-        '& input': {
-          py: 0.5,
-          px: 1,
-          fontSize: '0.8rem'
-        },
-        width: '100%'
-      }
-    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        textAlign: 'right'
-      }
-    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      variant: "body2",
-      sx: {
-        fontWeight: 700,
-        color: isPartial ? '#b45309' : isFree ? '#15803d' : '#0f172a'
-      }
-    }, "$", amount), isPartial && Number(totalAmount) > Number(balanceDueAmount) && /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      variant: "caption",
-      sx: {
-        color: '#64748b',
-        fontSize: '0.72rem',
-        display: 'block'
-      }
-    }, "Total: $", totalAmount)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        textAlign: 'center'
-      }
-    }, renderInvoiceStatusChip(inv.status)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        textAlign: 'center'
-      }
-    }, prevSent ? /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-      title: "Previously sent on ".concat(dayjs_min_default()(prevSent.sentAt).format('DD/MM/YYYY HH:mm'), " by ").concat(prevSent.sentBy || 'GG')
-    }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
-      size: "small",
-      icon: /*#__PURE__*/react.createElement(History, {
-        sx: {
-          fontSize: '12px !important'
-        }
-      }),
-      label: "Sent ".concat(dayjs_min_default()(prevSent.sentAt).format('DD/MM HH:mm')),
-      sx: {
-        bgcolor: '#ecfdf5',
-        color: '#047857',
-        fontWeight: 600,
-        fontSize: '0.68rem',
-        height: 20
-      }
-    })) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      variant: "caption",
-      sx: {
-        color: '#94a3b8'
-      }
-    }, "-")));
-  })))), dispatchingWhatsApp && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      mt: 2
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2",
-    sx: {
-      fontWeight: 600,
-      color: '#166534',
-      mb: 0.5
-    }
-  }, "\u23F3 Dispatching invoice PDFs via WhatsApp Web client... Please wait (do not close this window)."), /*#__PURE__*/react.createElement(LinearProgress/* default */.A, {
-    color: "success"
-  })), dispatchResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
-    severity: dispatchResult.success && (!((_dispatchResult$repor = dispatchResult.report) !== null && _dispatchResult$repor !== void 0 && _dispatchResult$repor.failed) || dispatchResult.report.failed === 0) ? 'success' : ((_dispatchResult$repor2 = dispatchResult.report) === null || _dispatchResult$repor2 === void 0 ? void 0 : _dispatchResult$repor2.sent) > 0 ? 'warning' : 'error',
-    sx: {
-      mt: 2,
-      fontSize: '0.85rem'
-    }
-  }, /*#__PURE__*/react.createElement("strong", null, dispatchResult.success && (!((_dispatchResult$repor3 = dispatchResult.report) !== null && _dispatchResult$repor3 !== void 0 && _dispatchResult$repor3.failed) || dispatchResult.report.failed === 0) ? '✅ Dispatch Completed:' : ((_dispatchResult$repor4 = dispatchResult.report) === null || _dispatchResult$repor4 === void 0 ? void 0 : _dispatchResult$repor4.sent) > 0 ? '⚠️ Partial Dispatch Result:' : '❌ Dispatch Failed:'), ' ', ((_dispatchResult$repor5 = dispatchResult.report) === null || _dispatchResult$repor5 === void 0 ? void 0 : _dispatchResult$repor5.sent) !== undefined ? "".concat(dispatchResult.report.sent, " sent, ").concat(dispatchResult.report.failed || 0, " failed.") : dispatchResult.error || 'Finished processing.', Array.isArray((_dispatchResult$repor6 = dispatchResult.report) === null || _dispatchResult$repor6 === void 0 ? void 0 : _dispatchResult$repor6.details) && dispatchResult.report.details.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      mt: 1,
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 0.5
-    }
-  }, dispatchResult.report.details.map((d, i) => /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    key: i,
-    size: "small",
-    label: "#".concat(d.invoiceNumber, ": ").concat(d.status).concat(d.error ? " (".concat(d.error, ")") : ''),
-    color: d.status === 'sent' ? 'success' : 'error',
-    variant: "outlined",
-    sx: {
-      fontSize: '0.72rem'
-    }
-  }))))) :
-  /*#__PURE__*/
-  /* Modal Tab 1: Sent History (3-Month Retention) */
-  react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Alert/* default */.A, {
-    severity: "success",
-    sx: {
-      mb: 2,
-      fontSize: '0.85rem'
-    }
-  }, /*#__PURE__*/react.createElement("strong", null, "3-Month Auto-Retention:"), " Dispatched invoices are tracked here with the exact date and time sent. Records are automatically purged after 3 months (90 days) via MongoDB TTL."), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      mb: 1.5,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between'
-    }
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    size: "small",
-    placeholder: "Search history by invoice #, customer name, phone, sent by...",
-    value: historySearchTerm,
-    onChange: e => setHistorySearchTerm(e.target.value),
-    InputProps: {
-      startAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
-        position: "start"
-      }, /*#__PURE__*/react.createElement(Search/* default */.A, {
-        sx: {
-          color: '#94a3b8',
-          fontSize: 20
-        }
-      })),
-      endAdornment: historySearchTerm ? /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
-        position: "end"
-      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-        size: "small",
-        onClick: () => setHistorySearchTerm('')
-      }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-        sx: {
-          fontSize: 16
-        }
-      }))) : null
-    },
-    sx: {
-      minWidth: 320,
-      flex: 1,
-      backgroundColor: '#fff'
-    }
-  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    onClick: fetchSentHistory,
-    disabled: loadingHistory,
-    sx: {
-      textTransform: 'none',
-      ml: 1.5
-    }
-  }, "Refresh History")), loadingHistory ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 4,
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Loader/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#64748b',
-      mt: 1,
-      display: 'block'
-    }
-  }, "Loading dispatched history...")) : historyList.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 4,
-      textAlign: 'center',
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2"
-  }, "No WhatsApp invoices have been dispatched in the last 3 months.")) : filteredHistoryList.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      py: 3,
-      textAlign: 'center',
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2"
-  }, "No sent records match your search term \"", historySearchTerm, "\".")) : /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
-    component: Paper/* default */.A,
-    variant: "outlined",
-    sx: {
-      maxHeight: 360,
-      borderRadius: 1.5
-    }
-  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
-    size: "small",
-    stickyHeader: true
-  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-    sx: {
-      '& th': {
-        fontWeight: 700,
-        backgroundColor: '#f1f5f9'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 140
-    }
-  }, "Date & Time Sent"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 110
-    }
-  }, "Invoice #"), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, "Customer Name"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 150
-    }
-  }, "WhatsApp Phone"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 100,
-      textAlign: 'right'
-    }
-  }, "Amount"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 100,
-      textAlign: 'center'
-    }
-  }, "Sent By"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      width: 80,
-      textAlign: 'center'
-    }
-  }, "Status"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, filteredHistoryList.map((h, idx) => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-    key: h._id || idx,
-    hover: true
-  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontSize: '0.8rem',
-      color: '#334155',
-      fontWeight: 600
-    }
-  }, dayjs_min_default()(h.sentAt).format('DD/MM/YYYY HH:mm')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      color: '#0f172a'
-    }
-  }, "INV-", String(h.invoiceNumber).padStart(6, '0')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 600,
-      color: '#1e293b'
-    }
-  }, h.customerName), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontSize: '0.82rem',
-      color: '#475569'
-    }
-  }, h.phone), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      textAlign: 'right',
-      fontWeight: 700,
-      color: '#0f172a'
-    }
-  }, "$", Number(h.amount || 0).toFixed(2)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      textAlign: 'center',
-      fontSize: '0.8rem',
-      color: '#64748b'
-    }
-  }, h.sentBy || 'GG'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    label: "SENT",
-    size: "small",
-    sx: {
-      bgcolor: '#ecfdf5',
-      color: '#047857',
-      fontWeight: 700,
-      height: 20,
-      fontSize: '0.7rem'
-    }
-  }))))))))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
-    sx: {
-      px: 2,
-      py: 1.5
-    }
-  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
-    onClick: () => setOpenWhatsAppModal(false),
-    disabled: dispatchingWhatsApp,
-    color: "inherit",
-    sx: {
-      textTransform: 'none'
-    }
-  }, dispatchResult || modalTab === 1 ? 'Close' : 'Cancel'), modalTab === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
-    variant: "contained",
-    onClick: handleExecuteWhatsAppDispatch,
-    disabled: dispatchingWhatsApp || selectedWhatsAppInvoiceIds.size === 0,
-    startIcon: /*#__PURE__*/react.createElement(WhatsApp, null),
-    sx: {
-      backgroundColor: '#25D366',
-      '&:hover': {
-        backgroundColor: '#1ebe5d'
-      },
-      color: '#fff',
-      fontWeight: 700,
-      textTransform: 'none',
-      px: 2.5
-    }
-  }, dispatchingWhatsApp ? 'Dispatching...' : "Send ".concat(selectedWhatsAppInvoiceIds.size, " Invoice(s) via WhatsApp")))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
-    open: openQrDialog,
-    onClose: () => setOpenQrDialog(false),
-    maxWidth: "xs",
-    fullWidth: true,
-    PaperProps: {
-      sx: {
-        borderRadius: 2,
-        p: 2,
-        textAlign: 'center'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
-    sx: {
-      fontWeight: 800,
-      pb: 1
-    }
-  }, "WhatsApp Cloud Master Pairing"), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
-    sx: {
-      pt: 1
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2",
-    color: "text.secondary",
-    sx: {
-      mb: 2
-    }
-  }, "Official Company WhatsApp Line: ", /*#__PURE__*/react.createElement("strong", null, "+243 827 722 222")), cloudWaStatus.isReady ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      p: 2,
-      bgcolor: '#f0fdf4',
-      borderRadius: 2,
-      border: '1px solid #86efac',
-      mb: 2
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle1",
-    sx: {
-      color: '#16a34a',
-      fontWeight: 800
-    }
-  }, "\u2705 Cloud Master is Online & Connected!"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#15803d'
-    }
-  }, "Linked Device: ", cloudWaStatus.name || 'Global Gate SARL', " (", cloudWaStatus.phone, ")")) : cloudWaStatus.qrCode ? /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      mb: 2
-    }
-  }, /*#__PURE__*/react.createElement("img", {
-    src: cloudWaStatus.qrCode,
-    alt: "WhatsApp QR Code",
-    style: {
-      width: 240,
-      height: 240,
-      borderRadius: 8,
-      border: '1px solid #cbd5e1'
-    }
-  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      mt: 1.5,
-      color: '#475569',
-      fontWeight: 600
-    }
-  }, "1. Open WhatsApp on +243 827 722 222", /*#__PURE__*/react.createElement("br", null), "2. Tap ", /*#__PURE__*/react.createElement("strong", null, "Linked Devices"), " > ", /*#__PURE__*/react.createElement("strong", null, "Link a Device"), /*#__PURE__*/react.createElement("br", null), "3. Point your camera at this QR code")) : /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      p: 3,
-      bgcolor: '#f8fafc',
-      borderRadius: 2,
-      mb: 2
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2",
-    color: "text.secondary"
-  }, cloudWaStatus.status === 'CONNECTING' ? 'Connecting to WhatsApp Cloud Master...' : 'Ready to link device.'))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
-    sx: {
-      justifyContent: 'space-between',
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    variant: "outlined",
-    onClick: handleReconnectCloud,
-    disabled: refreshingQr
-  }, refreshingQr ? 'Refreshing...' : 'Refresh QR / Reconnect'), /*#__PURE__*/react.createElement(Button/* default */.A, {
-    size: "small",
-    variant: "contained",
-    onClick: () => setOpenQrDialog(false)
-  }, "Close"))))))));
+  }, "Save")))))));
 }
-/* harmony default export */ const AdminView1_InvoiceViewAdmin = (InvoiceViewAdmin);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TewmViewAdmin);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
 
 /***/ },
 
@@ -6355,6 +5237,8 @@ var permissionUtils = __webpack_require__(13266);
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/utils/formatUtils.js
 var formatUtils = __webpack_require__(37402);
+// EXTERNAL MODULE: ./src/js/ErrorBoundary.js
+var ErrorBoundary = __webpack_require__(54168);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
 var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
@@ -6383,6 +5267,9 @@ var Add = __webpack_require__(16718);
 var Inventory2Outlined = __webpack_require__(53225);
 // EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
 var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 // EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
 var react_toastify_esm = __webpack_require__(99571);
 // EXTERNAL MODULE: ./src/js/utils/modalBackManager.js
@@ -6476,7 +5363,7 @@ function formatMoney(val) {
   });
 }
 function MobileDocumentPrintModal(_ref) {
-  var _record$_id, _record$customerName, _record$customerName2, _record$customerName3, _record$createdAt, _ref8, _record$subTotal, _record$discount, _ref9, _record$shippingFee, _ref0, _ref1, _ref10, _record$totalInvoice, _record$balanceDue, _doc, _doc2, _doc3, _doc4, _doc5;
+  var _record$_id, _record$customerName, _record$customerName2, _record$customerName3, _record$createdAt, _ref8, _record$subTotal, _record$discount, _ref9, _record$shippingFee, _ref0, _ref1, _ref10, _record$totalInvoice, _record$balanceDue;
   var open = _ref.open,
     onClose = _ref.onClose,
     record = _ref.record,
@@ -6485,7 +5372,7 @@ function MobileDocumentPrintModal(_ref) {
   var _useCompanyProfile = (0,useCompanyProfile/* default */.A)(),
     getBranchDetails = _useCompanyProfile.getBranchDetails;
   var printContentRef = (0,react.useRef)(null);
-  if (!record) return null;
+  if (!open || !record) return null;
   var branchId = (record === null || record === void 0 ? void 0 : record.branchId) || localStorage.getItem('selectedBranch') || 'HQ';
   var company = getBranchDetails(branchId) || {
     companyName: 'GLOBAL GATE SARL',
@@ -6521,7 +5408,7 @@ function MobileDocumentPrintModal(_ref) {
   var defectDesc = safeText((record === null || record === void 0 ? void 0 : record.defectDescription) || (record === null || record === void 0 ? void 0 : record.defect) || '');
   var maintenanceSubj = itemDesc && defectDesc ? "".concat(itemDesc, " - ").concat(defectDesc) : itemDesc || defectDesc;
   var subject = safeText((record === null || record === void 0 ? void 0 : record.invoiceSubject) || (record === null || record === void 0 ? void 0 : record.subject) || maintenanceSubj || (record === null || record === void 0 ? void 0 : record.reason) || '');
-  var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record === null || record === void 0 ? void 0 : record.items) || (record === null || record === void 0 ? void 0 : record.itemInfo) || [];
+  var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : [];
   var calcSubTotal = lineItems.reduce((acc, it) => {
     var _ref2, _ref3, _it$itemQty, _ref4, _ref5, _ref6, _it$itemRate, _ref7, _it$itemAmount;
     var qty = Number((_ref2 = (_ref3 = (_it$itemQty = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref3 !== void 0 ? _ref3 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref2 !== void 0 ? _ref2 : 1);
@@ -7139,7 +6026,7 @@ function MobileDocumentPrintModal(_ref) {
     sx: {
       color: '#475569'
     }
-  }, "Sub Total ", !((_doc = doc) !== null && _doc !== void 0 && _doc.CheckTvA || Number(((_doc2 = doc) === null || _doc2 === void 0 ? void 0 : _doc2.tax) || 0) > 0) && /*#__PURE__*/react.createElement("span", {
+  }, "Sub Total ", !(record !== null && record !== void 0 && record.CheckTvA || Number((record === null || record === void 0 ? void 0 : record.tax) || 0) > 0) && /*#__PURE__*/react.createElement("span", {
     style: {
       color: '#94a3b8'
     }
@@ -7187,7 +6074,7 @@ function MobileDocumentPrintModal(_ref) {
       fontWeight: 700,
       color: '#0f172a'
     }
-  }, formatMoney(shipping))), (((_doc3 = doc) === null || _doc3 === void 0 ? void 0 : _doc3.CheckTvA) || Number(((_doc4 = doc) === null || _doc4 === void 0 ? void 0 : _doc4.tax) || 0) > 0) && /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, formatMoney(shipping))), ((record === null || record === void 0 ? void 0 : record.CheckTvA) || Number((record === null || record === void 0 ? void 0 : record.tax) || 0) > 0) && /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -7206,7 +6093,7 @@ function MobileDocumentPrintModal(_ref) {
       fontWeight: 700,
       color: '#0f172a'
     }
-  }, formatMoney(((_doc5 = doc) === null || _doc5 === void 0 ? void 0 : _doc5.tax) || 0))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, formatMoney((record === null || record === void 0 ? void 0 : record.tax) || 0))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -7420,6 +6307,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 function MobileDetailSheet_safeText(val) {
   var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
   if (val === null || val === undefined) return fallback;
@@ -7467,6 +6355,12 @@ function MobileDetailSheet_formatMoney(val) {
     maximumFractionDigits: 2
   });
 }
+function sanitizeRecordId(rawId) {
+  if (rawId === null || rawId === undefined) return '';
+  var str = String(rawId).trim();
+  if (!str || str === 'null' || str === 'undefined') return '';
+  return str;
+}
 function getItemImageSrc(item) {
   if (!item) return null;
   var candidates = [item.data, item.image, item.img, item.picture, item.photo, item.itemImage, item.imageUrl, item.imageURL, item.imagesURL];
@@ -7476,9 +6370,13 @@ function getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       var trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return "".concat(apiConfig/* ENDPOINT_URL */.m).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      }
+      if (trimmed.startsWith('/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed);
       }
     }
   }
@@ -7582,12 +6480,12 @@ function MobileDetailSheet(_ref) {
   var cameraInputRef = (0,react.useRef)(null);
   var fetchAttachments = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* () {
-      var docId = (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id);
-      if (!docId) return;
+      var docId = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
+      if (!docId || type === 'items' || type === 'tech_store') return;
       try {
         var _res$data, _res$data2;
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/attachments/").concat(docId));
-        var list = ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+        var list = Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : [];
         setAttachmentsList(list);
         setAttachmentCount(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.count) || list.length || 0);
       } catch (err) {
@@ -7599,13 +6497,14 @@ function MobileDetailSheet(_ref) {
     };
   }();
   (0,react.useEffect)(() => {
-    if (open && (record !== null && record !== void 0 && record._id || record !== null && record !== void 0 && record.id)) {
+    var docId = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
+    if (open && docId && type !== 'items' && type !== 'tech_store') {
       fetchAttachments();
     } else {
       setAttachmentsList([]);
       setAttachmentCount(0);
     }
-  }, [open, record === null || record === void 0 ? void 0 : record._id, record === null || record === void 0 ? void 0 : record.id]);
+  }, [open, record === null || record === void 0 ? void 0 : record._id, record === null || record === void 0 ? void 0 : record.id, type]);
   var handleDirectCameraCapture = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* (e) {
       var _user$data, _user$data2;
@@ -7629,7 +6528,7 @@ function MobileDetailSheet(_ref) {
       var documentType = typeMapping[type] || 'Invoice';
       var docNumber = '';
       if (type === 'invoices') docNumber = "INV-".concat(String((record === null || record === void 0 ? void 0 : record.invoiceNumber) || '').padStart(6, '0'));else if (type === 'quotations' || type === 'estimates') docNumber = "Q-".concat(String((record === null || record === void 0 ? void 0 : record.estimateNumber) || '').padStart(6, '0'));else if (type === 'maintenance' || type === 'maintenance_orders') docNumber = MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.serviceNumber) || (record === null || record === void 0 ? void 0 : record.orderNumber) || (record === null || record === void 0 ? void 0 : record.maintenanceNumber));else if (type === 'projects') docNumber = "P-".concat(String((record === null || record === void 0 ? void 0 : record.projectNumber) || '').padStart(6, '0'));
-      var finalFileName = file.name && file.name !== 'image.jpg' && file.name !== 'input_file.jpg' ? file.name : "".concat(docNumber || 'Photo', "_").concat(dayjs().format('YYYYMMDD_HHmmss'), ".jpg");
+      var finalFileName = file.name && file.name !== 'image.jpg' && file.name !== 'input_file.jpg' ? file.name : "".concat(docNumber || 'Photo', "_").concat(dayjs_min_default()().format('YYYYMMDD_HHmmss'), ".jpg");
       var formData = new FormData();
       formData.append('files', file, finalFileName);
       formData.append('documentId', docId);
@@ -7872,8 +6771,8 @@ function MobileDetailSheet(_ref) {
   };
   if (!record) return null;
   try {
-    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName2, _record$customerName3, _record$customerName4, _record$customerName5, _ref27, _record$subTotal, _record$discount, _ref28, _record$shippingFee, _record$shippingFee2;
-    var id = (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id);
+    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _record$itemUpc2, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemQuantity2, _ref16, _ref17, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName2, _record$customerName3, _record$customerName4, _record$customerName5, _ref29, _record$subTotal, _record$discount, _ref30, _record$shippingFee, _record$shippingFee2;
+    var id = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
     var isTechStore = type === 'tech_store' || isTechnician;
     var isItem = type === 'items' || isTechStore;
 
@@ -7881,7 +6780,7 @@ function MobileDetailSheet(_ref) {
     var title = 'Record Detail';
     var refNum = '';
     var customerName = MobileDetailSheet_safeText((record === null || record === void 0 || (_record$customerName = record.customerName) === null || _record$customerName === void 0 ? void 0 : _record$customerName.customerName) || (record === null || record === void 0 ? void 0 : record.customerName) || (record === null || record === void 0 ? void 0 : record.customer) || (record === null || record === void 0 ? void 0 : record.Customer) || (record === null || record === void 0 ? void 0 : record.clientName));
-    var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record === null || record === void 0 ? void 0 : record.items) || (record === null || record === void 0 ? void 0 : record.itemInfo) || [];
+    var lineItems = Array.isArray(record === null || record === void 0 ? void 0 : record.items) && record.items.length > 0 ? record.items : Array.isArray(record === null || record === void 0 ? void 0 : record.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : [];
     var calcLineTotal = lineItems.reduce((acc, it) => {
       var _ref5, _ref6, _it$itemQty, _ref7, _ref8, _ref9, _it$itemRate;
       var qty = Number((_ref5 = (_ref6 = (_it$itemQty = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref6 !== void 0 ? _ref6 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref5 !== void 0 ? _ref5 : 1);
@@ -7923,6 +6822,7 @@ function MobileDetailSheet(_ref) {
 
     // Handle Edit Navigation
     var handleEdit = () => {
+      if (!id) return;
       if (isConverted) {
         alert("This maintenance order has been converted to an invoice. You cannot edit it until the converted invoice is deleted.");
         return;
@@ -8114,16 +7014,39 @@ function MobileDetailSheet(_ref) {
         color: '#64748B',
         mt: 0.5
       }
-    }, "Code: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCode) || (record === null || record === void 0 ? void 0 : record.code) || (record === null || record === void 0 || (_record$itemUpc = record.itemUpc) === null || _record$itemUpc === void 0 ? void 0 : _record$itemUpc.newCode) || (record === null || record === void 0 ? void 0 : record.itemUpc), 'N/A')), (record === null || record === void 0 ? void 0 : record.category) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
-      label: MobileDetailSheet_safeText(record.category),
+    }, "Code: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCode) || (record === null || record === void 0 ? void 0 : record.code) || (record !== null && record !== void 0 && (_record$itemUpc = record.itemUpc) !== null && _record$itemUpc !== void 0 && _record$itemUpc.newCode ? "".concat(record.itemUpc.newCode).concat((_record$itemUpc2 = record.itemUpc) !== null && _record$itemUpc2 !== void 0 && _record$itemUpc2.itemNumber ? "-0".concat(record.itemUpc.itemNumber) : '') : record === null || record === void 0 ? void 0 : record.itemUpc), 'N/A')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: 0.8,
+        mt: 1
+      }
+    }, ((record === null || record === void 0 ? void 0 : record.itemCategory) || (record === null || record === void 0 ? void 0 : record.category)) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.itemCategory) || (record === null || record === void 0 ? void 0 : record.category)),
       size: "small",
       sx: {
-        mt: 1,
         backgroundColor: '#f1f5f9',
         fontWeight: 600,
         color: '#475569'
       }
-    })), !isTechStore && /*#__PURE__*/react.createElement(Card/* default */.A, {
+    }), (record === null || record === void 0 ? void 0 : record.itemBrand) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText(record.itemBrand),
+      size: "small",
+      sx: {
+        backgroundColor: '#eef2ff',
+        fontWeight: 600,
+        color: '#30368a'
+      }
+    }), (record === null || record === void 0 ? void 0 : record.itemStore) && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: MobileDetailSheet_safeText(record.itemStore),
+      size: "small",
+      sx: {
+        backgroundColor: '#f0fdf4',
+        fontWeight: 600,
+        color: '#15803d'
+      }
+    }))), !isTechStore && /*#__PURE__*/react.createElement(Card/* default */.A, {
       sx: {
         borderRadius: 3.5,
         p: 2.5,
@@ -8157,7 +7080,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#10B981'
       }
-    }, Number((_ref12 = (_ref13 = (_record$itemQuantity = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity !== void 0 ? _record$itemQuantity : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref13 !== void 0 ? _ref13 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref12 !== void 0 ? _ref12 : 0))), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    }, Number.isFinite(Number((_ref12 = (_ref13 = (_record$itemQuantity = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity !== void 0 ? _record$itemQuantity : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref13 !== void 0 ? _ref13 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref12 !== void 0 ? _ref12 : 0)) ? Number((_ref14 = (_ref15 = (_record$itemQuantity2 = record === null || record === void 0 ? void 0 : record.itemQuantity) !== null && _record$itemQuantity2 !== void 0 ? _record$itemQuantity2 : record === null || record === void 0 ? void 0 : record.balanceQty) !== null && _ref15 !== void 0 ? _ref15 : record === null || record === void 0 ? void 0 : record.quantity) !== null && _ref14 !== void 0 ? _ref14 : 0) : 0, record !== null && record !== void 0 && record.unit ? " ".concat(MobileDetailSheet_safeText(record.unit)) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       sx: {
         color: '#94A3B8'
@@ -8168,7 +7091,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#30368a'
       }
-    }, MobileDetailSheet_formatMoney(Number((_ref14 = (_ref15 = (_record$itemSellingPr = record === null || record === void 0 ? void 0 : record.itemSellingPrice) !== null && _record$itemSellingPr !== void 0 ? _record$itemSellingPr : record === null || record === void 0 ? void 0 : record.Sell) !== null && _ref15 !== void 0 ? _ref15 : record === null || record === void 0 ? void 0 : record.sellPrice) !== null && _ref14 !== void 0 ? _ref14 : 0)))))), Boolean((record === null || record === void 0 ? void 0 : record.itemDescription) || (record === null || record === void 0 ? void 0 : record.description) || (record === null || record === void 0 ? void 0 : record.specifications)) && /*#__PURE__*/react.createElement(Card/* default */.A, {
+    }, MobileDetailSheet_formatMoney(Number((_ref16 = (_ref17 = (_record$itemSellingPr = record === null || record === void 0 ? void 0 : record.itemSellingPrice) !== null && _record$itemSellingPr !== void 0 ? _record$itemSellingPr : record === null || record === void 0 ? void 0 : record.Sell) !== null && _ref17 !== void 0 ? _ref17 : record === null || record === void 0 ? void 0 : record.sellPrice) !== null && _ref16 !== void 0 ? _ref16 : 0)))))), Boolean((record === null || record === void 0 ? void 0 : record.itemDescription) || (record === null || record === void 0 ? void 0 : record.description) || (record === null || record === void 0 ? void 0 : record.specifications)) && /*#__PURE__*/react.createElement(Card/* default */.A, {
       sx: {
         borderRadius: 3.5,
         p: 2.5,
@@ -8434,14 +7357,14 @@ function MobileDetailSheet(_ref) {
         display: 'block'
       }
     }, "Parts / Items Used (", lineItems.length, ")"), lineItems.map((it, idx) => {
-      var _it$itemName, _ref16, _ref17, _it$itemQty2, _ref18, _ref19, _ref20, _it$itemRate2, _it$itemAmount;
+      var _it$itemName, _ref18, _ref19, _it$itemQty2, _ref20, _ref21, _ref22, _it$itemRate2, _it$itemAmount;
       var rawItemName = typeof (it === null || it === void 0 ? void 0 : it.itemName) === 'object' ? it === null || it === void 0 || (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName : it === null || it === void 0 ? void 0 : it.itemName;
       var rawDesc = (it === null || it === void 0 ? void 0 : it.itemDescription) || (it === null || it === void 0 ? void 0 : it.description) || '';
       var isCustomEmpty = !rawItemName || String(rawItemName).trim().toLowerCase() === 'empty';
       var itName = isCustomEmpty ? rawDesc || "Custom Part #".concat(idx + 1) : rawItemName || rawDesc || "Item #".concat(idx + 1);
       var itSubDesc = !isCustomEmpty && rawDesc && rawDesc !== rawItemName ? rawDesc : '';
-      var qty = Number((_ref16 = (_ref17 = (_it$itemQty2 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref17 !== void 0 ? _ref17 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref16 !== void 0 ? _ref16 : 1);
-      var rate = Number((_ref18 = (_ref19 = (_ref20 = (_it$itemRate2 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref20 !== void 0 ? _ref20 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref19 !== void 0 ? _ref19 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref18 !== void 0 ? _ref18 : 0);
+      var qty = Number((_ref18 = (_ref19 = (_it$itemQty2 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref19 !== void 0 ? _ref19 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref18 !== void 0 ? _ref18 : 1);
+      var rate = Number((_ref20 = (_ref21 = (_ref22 = (_it$itemRate2 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref22 !== void 0 ? _ref22 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref21 !== void 0 ? _ref21 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref20 !== void 0 ? _ref20 : 0);
       var lineAmount = Number((_it$itemAmount = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount !== void 0 ? _it$itemAmount : qty * rate);
       var showPrices = canViewCosts && type === 'maintenance';
       return /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -9368,11 +8291,11 @@ function MobileDetailSheet(_ref) {
         display: 'block'
       }
     }, "Items & Services (", lineItems.length, ")"), lineItems.map((it, idx) => {
-      var _it$itemName2, _it$itemName3, _ref21, _ref22, _it$itemQty3, _ref23, _ref24, _ref25, _it$itemRate3, _ref26, _it$itemAmount2;
+      var _it$itemName2, _it$itemName3, _ref23, _ref24, _it$itemQty3, _ref25, _ref26, _ref27, _it$itemRate3, _ref28, _it$itemAmount2;
       var itName = MobileDetailSheet_safeText((it === null || it === void 0 || (_it$itemName2 = it.itemName) === null || _it$itemName2 === void 0 ? void 0 : _it$itemName2.itemName) || (it === null || it === void 0 || (_it$itemName3 = it.itemName) === null || _it$itemName3 === void 0 ? void 0 : _it$itemName3.name) || (it === null || it === void 0 ? void 0 : it.itemName) || (it === null || it === void 0 ? void 0 : it.description), "Item #".concat(idx + 1));
-      var qty = Number((_ref21 = (_ref22 = (_it$itemQty3 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty3 !== void 0 ? _it$itemQty3 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref22 !== void 0 ? _ref22 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref21 !== void 0 ? _ref21 : 1);
-      var rate = Number((_ref23 = (_ref24 = (_ref25 = (_it$itemRate3 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate3 !== void 0 ? _it$itemRate3 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref25 !== void 0 ? _ref25 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref24 !== void 0 ? _ref24 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref23 !== void 0 ? _ref23 : 0);
-      var itTotal = Number((_ref26 = (_it$itemAmount2 = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount2 !== void 0 ? _it$itemAmount2 : it === null || it === void 0 ? void 0 : it.itemTotal) !== null && _ref26 !== void 0 ? _ref26 : 0);
+      var qty = Number((_ref23 = (_ref24 = (_it$itemQty3 = it === null || it === void 0 ? void 0 : it.itemQty) !== null && _it$itemQty3 !== void 0 ? _it$itemQty3 : it === null || it === void 0 ? void 0 : it.itemQuantity) !== null && _ref24 !== void 0 ? _ref24 : it === null || it === void 0 ? void 0 : it.quantity) !== null && _ref23 !== void 0 ? _ref23 : 1);
+      var rate = Number((_ref25 = (_ref26 = (_ref27 = (_it$itemRate3 = it === null || it === void 0 ? void 0 : it.itemRate) !== null && _it$itemRate3 !== void 0 ? _it$itemRate3 : it === null || it === void 0 ? void 0 : it.itemSellingPrice) !== null && _ref27 !== void 0 ? _ref27 : it === null || it === void 0 ? void 0 : it.rate) !== null && _ref26 !== void 0 ? _ref26 : it === null || it === void 0 ? void 0 : it.price) !== null && _ref25 !== void 0 ? _ref25 : 0);
+      var itTotal = Number((_ref28 = (_it$itemAmount2 = it === null || it === void 0 ? void 0 : it.itemAmount) !== null && _it$itemAmount2 !== void 0 ? _it$itemAmount2 : it === null || it === void 0 ? void 0 : it.itemTotal) !== null && _ref28 !== void 0 ? _ref28 : 0);
       if (!itTotal && rate > 0) itTotal = qty * rate;
       if (!itTotal && !rate && lineItems.length === 1 && totalAmount > 0) {
         itTotal = totalAmount;
@@ -9446,7 +8369,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 700,
         color: '#1E293B'
       }
-    }, MobileDetailSheet_formatMoney((_ref27 = (_record$subTotal = record === null || record === void 0 ? void 0 : record.subTotal) !== null && _record$subTotal !== void 0 ? _record$subTotal : record === null || record === void 0 ? void 0 : record.subtotal) !== null && _ref27 !== void 0 ? _ref27 : totalAmount))), Number((_record$discount = record === null || record === void 0 ? void 0 : record.discount) !== null && _record$discount !== void 0 ? _record$discount : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, MobileDetailSheet_formatMoney((_ref29 = (_record$subTotal = record === null || record === void 0 ? void 0 : record.subTotal) !== null && _record$subTotal !== void 0 ? _record$subTotal : record === null || record === void 0 ? void 0 : record.subtotal) !== null && _ref29 !== void 0 ? _ref29 : totalAmount))), Number((_record$discount = record === null || record === void 0 ? void 0 : record.discount) !== null && _record$discount !== void 0 ? _record$discount : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         justifyContent: 'space-between',
@@ -9463,7 +8386,7 @@ function MobileDetailSheet(_ref) {
         fontWeight: 700,
         color: '#EF4444'
       }
-    }, "-", MobileDetailSheet_formatMoney(record === null || record === void 0 ? void 0 : record.discount))), Number((_ref28 = (_record$shippingFee = record === null || record === void 0 ? void 0 : record.shippingFee) !== null && _record$shippingFee !== void 0 ? _record$shippingFee : record === null || record === void 0 ? void 0 : record.shipping) !== null && _ref28 !== void 0 ? _ref28 : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, "-", MobileDetailSheet_formatMoney(record === null || record === void 0 ? void 0 : record.discount))), Number((_ref30 = (_record$shippingFee = record === null || record === void 0 ? void 0 : record.shippingFee) !== null && _record$shippingFee !== void 0 ? _record$shippingFee : record === null || record === void 0 ? void 0 : record.shipping) !== null && _ref30 !== void 0 ? _ref30 : 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         justifyContent: 'space-between',
@@ -9502,22 +8425,22 @@ function MobileDetailSheet(_ref) {
         fontWeight: 800,
         color: '#30368a'
       }
-    }, MobileDetailSheet_formatMoney(totalAmount)))))), /*#__PURE__*/react.createElement(MobileDocumentPrintModal, {
+    }, MobileDetailSheet_formatMoney(totalAmount)))))), isPrintable && printOpen && /*#__PURE__*/react.createElement(MobileDocumentPrintModal, {
       open: printOpen,
       onClose: () => setPrintOpen(false),
       record: record,
       type: type
-    }), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
+    }), openAttachments && id && /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
       open: openAttachments,
       onClose: () => setOpenAttachments(false),
-      documentId: (record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id),
+      documentId: id,
       documentType: type === 'maintenance_orders' ? 'MaintenanceOrder' : type === 'maintenance' ? 'Maintenance' : type === 'projects' ? 'Project' : type === 'quotations' || type === 'estimates' ? 'Estimation' : 'Invoice',
       documentNumber: type === 'invoices' ? typeof (record === null || record === void 0 ? void 0 : record.invoiceNumber) === 'number' ? "INV-".concat(String(record.invoiceNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.invoiceNumber, '') : type === 'quotations' || type === 'estimates' ? typeof (record === null || record === void 0 ? void 0 : record.estimateNumber) === 'number' ? "Q-".concat(String(record.estimateNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.estimateNumber, '') : type === 'projects' ? typeof (record === null || record === void 0 ? void 0 : record.projectNumber) === 'number' ? "P-".concat(String(record.projectNumber).padStart(6, '0')) : MobileDetailSheet_safeText(record === null || record === void 0 ? void 0 : record.projectNumber, '') : MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.serviceNumber) || (record === null || record === void 0 ? void 0 : record.orderNumber) || (record === null || record === void 0 ? void 0 : record.maintenanceNumber), ''),
       onAttachmentCountChange: count => {
         setAttachmentCount(count);
         fetchAttachments();
       }
-    }), /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
+    }), Boolean(previewAttachment) && /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
       open: Boolean(previewAttachment),
       onClose: () => setPreviewAttachment(null),
       attachment: previewAttachment
@@ -9538,6 +8461,7 @@ function MobileCardList_arrayLikeToArray(r, a) { (null == a || a > r.length) && 
 function MobileCardList_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function MobileCardList_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -9612,9 +8536,13 @@ function MobileCardList_getItemImageSrc(item) {
     if (url) return url;
     if (typeof cand === 'string') {
       var trimmed = cand.trim();
+      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
       if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/') || trimmed.startsWith('uploads/') || trimmed.startsWith('images/')) {
-        return "".concat(apiConfig/* ENDPOINT_URL */.m).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed.startsWith('/') ? '' : '/').concat(trimmed);
+      }
+      if (trimmed.startsWith('/')) {
+        return "".concat(apiConfig/* API_BASE_URL */.J).concat(trimmed);
       }
     }
   }
@@ -10347,7 +9275,7 @@ function MobileCardList(_ref) {
           mt: 0.2
         },
         noWrap: true
-      }, isTechStore ? "Code: ".concat(code) : "Code: ".concat(code, " \u2022 Stock: ").concat(qty), item.itemBrand ? " \u2022 ".concat(item.itemBrand) : '', item.itemCategory ? " \u2022 ".concat(item.itemCategory) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      }, isTechStore ? "Code: ".concat(code) : "Code: ".concat(code, " \u2022 Stock: ").concat(Number.isFinite(qty) ? qty : 0), item.itemBrand ? " \u2022 ".concat(MobileCardList_safeText(item.itemBrand)) : '', item.itemCategory ? " \u2022 ".concat(MobileCardList_safeText(item.itemCategory)) : '')), /*#__PURE__*/react.createElement(Box/* default */.A, {
         sx: {
           textAlign: 'right',
           flexShrink: 0
@@ -10972,12 +9900,17 @@ function MobileCardList(_ref) {
     sx: {
       fontSize: 26
     }
-  })), /*#__PURE__*/react.createElement(component_MobileDetailSheet, {
+  })), /*#__PURE__*/react.createElement(ErrorBoundary/* default */.A, {
+    title: "Unable to display item details",
+    message: "This record could not be displayed cleanly. Tap Go Back to return to the list.",
+    resetKey: (selectedRecord === null || selectedRecord === void 0 ? void 0 : selectedRecord._id) || (selectedRecord === null || selectedRecord === void 0 ? void 0 : selectedRecord.id) || 'none',
+    onReset: () => setSelectedRecord(null)
+  }, /*#__PURE__*/react.createElement(component_MobileDetailSheet, {
     open: Boolean(selectedRecord),
     onClose: () => setSelectedRecord(null),
     record: selectedRecord,
     type: type
-  }), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
+  })), /*#__PURE__*/react.createElement(DocumentAttachmentsModal/* default */.A, {
     open: Boolean(quickAttachmentRecord),
     onClose: () => setQuickAttachmentRecord(null),
     documentId: (quickAttachmentRecord === null || quickAttachmentRecord === void 0 || (_quickAttachmentRecor = quickAttachmentRecord.record) === null || _quickAttachmentRecor === void 0 ? void 0 : _quickAttachmentRecor._id) || (quickAttachmentRecord === null || quickAttachmentRecord === void 0 || (_quickAttachmentRecor2 = quickAttachmentRecord.record) === null || _quickAttachmentRecor2 === void 0 ? void 0 : _quickAttachmentRecor2.id),

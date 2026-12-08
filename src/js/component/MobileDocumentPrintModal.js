@@ -44,7 +44,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
   const { getBranchDetails } = useCompanyProfile();
   const printContentRef = useRef(null);
 
-  if (!record) return null;
+  if (!open || !record) return null;
 
   const branchId = record?.branchId || localStorage.getItem('selectedBranch') || 'HQ';
   const company = getBranchDetails(branchId) || {
@@ -96,7 +96,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
 
   const lineItems = Array.isArray(record?.items) && record.items.length > 0
     ? record.items
-    : (Array.isArray(record?.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : (record?.items || record?.itemInfo || []));
+    : (Array.isArray(record?.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : []);
 
   const calcSubTotal = lineItems.reduce((acc, it) => {
     const qty = Number(it?.itemQty ?? it?.itemQuantity ?? it?.quantity ?? 1);
@@ -520,7 +520,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
               <Box sx={{ width: '50%' }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', py: 0.5, borderBottom: '1px solid #e2e8f0', fontSize: '12px' }}>
                   <Typography variant="caption" sx={{ color: '#475569' }}>
-                    Sub Total {!(doc?.CheckTvA || Number(doc?.tax || 0) > 0) && <span style={{ color: '#94a3b8' }}>(Tax Excluded)</span>}
+                    Sub Total {!(record?.CheckTvA || Number(record?.tax || 0) > 0) && <span style={{ color: '#94a3b8' }}>(Tax Excluded)</span>}
                   </Typography>
                   <Typography variant="caption" sx={{ fontWeight: 700, color: '#0f172a' }}>
                     {formatMoney(subTotal)}
@@ -541,10 +541,10 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
                   </Box>
                 )}
 
-                {(doc?.CheckTvA || Number(doc?.tax || 0) > 0) && (
+                {(record?.CheckTvA || Number(record?.tax || 0) > 0) && (
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', py: 0.5, borderBottom: '1px solid #e2e8f0', fontSize: '12px' }}>
                     <Typography variant="caption" sx={{ color: '#475569' }}>TVA @ 16%</Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0f172a' }}>{formatMoney(doc?.tax || 0)}</Typography>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#0f172a' }}>{formatMoney(record?.tax || 0)}</Typography>
                   </Box>
                 )}
 
