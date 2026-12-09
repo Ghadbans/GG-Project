@@ -9,7 +9,7 @@ import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import { Table, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Modal, Box, Grid, FormControl, InputLabel, Select, MenuItem, Backdrop, Autocomplete, TextField, Collapse, Pagination } from '@mui/material';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
@@ -324,6 +324,15 @@ function ItemPurchaseViewAdmin() {
   const [idView, setIdView] = useState(null);
   const [itemPurchaseView, setItemPurchaseView] = useState(null)
   const [item, SetItems] = useState([])
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  useEffect(() => {
+    const viewIdParam = searchParams.get('viewId');
+    if (viewIdParam && viewIdParam !== 'null' && viewIdParam !== 'undefined' && viewIdParam.trim() !== '') {
+      setIdView(viewIdParam.trim());
+      setOpenView(true);
+    }
+  }, [searchParams]);
 
   const handleOpenView = (id) => {
     setOpenView(true);
@@ -333,6 +342,11 @@ function ItemPurchaseViewAdmin() {
     setOpenView(false);
     setIdView(null);
     setItemPurchaseView(null);
+    if (searchParams.get('viewId')) {
+      const next = new URLSearchParams(searchParams);
+      next.delete('viewId');
+      setSearchParams(next, { replace: true });
+    }
     setSelectedRows([]);
   };
   const [openReasonDelete, setOpenReasonDelete] = useState(false);

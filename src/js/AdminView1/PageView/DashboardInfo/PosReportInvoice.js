@@ -31,7 +31,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection }) {
+function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, focusPos = null, onClearFocusPos }) {
   const [month, setMonth] = useState('');
   const [infoOptions, setInfoOptions] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
@@ -49,17 +49,47 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
     return date
   });
   const [invoiceRevenue, setInvoiceRevenue] = useState([]);
+  const [focusedPosId, setFocusedPosId] = useState(null);
+
+  const normalizePosDigits = (val) => String(val || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
+  const formatPosDisplay = (factureNumber) => {
+    const digits = normalizePosDigits(factureNumber);
+    return digits ? `POS-${digits}` : `POS-${factureNumber || ''}`;
+  };
 
   useEffect(() => {
-    if (onMonth) {
-      setMonth(onMonth);
+    if (onInvoice) {
       setInvoiceRevenue(onInvoice);
     }
-    if (onMonthOption) {
-      setSelectOptions(onMonthOption)
-      setInfoOptions(OnAllSelection)
+    if (onMonth) {
+      setMonth(onMonth);
     }
-  }, [onMonth, onInvoice, onMonthOption]);
+    if (onMonthOption) {
+      setSelectOptions(onMonthOption);
+      setInfoOptions(OnAllSelection);
+    }
+  }, [onMonth, onInvoice, onMonthOption, OnAllSelection]);
+
+  useEffect(() => {
+    if (focusPos) {
+      setFocusedPosId(focusPos._id || focusPos.reference || null);
+      setInfoOptions('Revenue');
+      if (focusPos.date) {
+        const dt = new Date(focusPos.date);
+        if (!isNaN(dt.getTime())) {
+          setFromDate(dt);
+          setEndDate(dt);
+          setSelectOptions('Custom');
+        } else {
+          setSelectOptions('All');
+        }
+      } else {
+        setSelectOptions('All');
+      }
+    } else {
+      setFocusedPosId(null);
+    }
+  }, [focusPos]);
 
   const [filteredData, setFilteredData] = useState([]);
 
@@ -75,22 +105,32 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
 
   const [FilterInvoiceRevenue, setFilterInvoiceRevenue] = useState([])
   useEffect(() => {
+    let baseList = invoiceRevenue || [];
+    if (focusedPosId) {
+      const targetDigits = normalizePosDigits(focusPos?.reference || focusedPosId);
+      const exactMatches = baseList.filter((row) =>
+        String(row._id) === String(focusedPosId) ||
+        (targetDigits && normalizePosDigits(row.factureNumber) === targetDigits)
+      );
+      setFilterInvoiceRevenue(exactMatches);
+      return;
+    }
     if (selectOptions === 'Month') {
-      setFilterInvoiceRevenue(invoiceRevenue?.filter((row) => dayjs(row.invoiceDate).format('MMMM') === month))
+      setFilterInvoiceRevenue(baseList.filter((row) => dayjs(row.invoiceDate).format('MMMM') === month))
     } else if (selectOptions === 'Year') {
-      setFilterInvoiceRevenue(invoiceRevenue?.filter((row) => dayjs(row.invoiceDate).format('YYYY') === dayjs(startDate).format('YYYY')))
+      setFilterInvoiceRevenue(baseList.filter((row) => dayjs(row.invoiceDate).format('YYYY') === dayjs(startDate).format('YYYY')))
     }
     else if (selectOptions === 'Custom') {
-      setFilterInvoiceRevenue(invoiceRevenue?.filter((row) => {
+      setFilterInvoiceRevenue(baseList.filter((row) => {
         const itemDate = dayjs(row.invoiceDate);
         return (itemDate.isAfter(dayjs(fromDate).startOf('day')) || itemDate.isSame(dayjs(fromDate).startOf('day'))) &&
                (itemDate.isBefore(dayjs(endDate).endOf('day')) || itemDate.isSame(dayjs(endDate).endOf('day')));
       }))
     }
     else if (selectOptions === 'All') {
-      setFilterInvoiceRevenue(invoiceRevenue)
+      setFilterInvoiceRevenue(baseList)
     }
-  }, [selectOptions, month, startDate, fromDate, endDate, invoiceRevenue])
+  }, [selectOptions, month, startDate, fromDate, endDate, invoiceRevenue, focusedPosId, focusPos])
 
 
 
@@ -157,8 +197,8 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
   };
 
   function Row(props) {
-    const { row } = props;
-    const [open, setOpen] = React.useState(false);
+    const { row, defaultExpanded = false } = props;
+    const [open, setOpen] = React.useState(defaultExpanded);
 
     return (
       <React.Fragment>
@@ -173,7 +213,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
             </IconButton>
           </TableCell>
           <TableCell component="th" scope="row">
-            {`POS-${row.factureNumber}`}
+            {formatPosDisplay(row.factureNumber)}
           </TableCell>
           <TableCell component="th" scope="row">
             {dayjs(row.invoiceDate).format('DD-MMMM-YYYY')}
@@ -215,7 +255,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
                                     <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemRate}</td>
@@ -244,8 +284,8 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
     );
   }
   function Row2(props) {
-    const { row } = props;
-    const [open, setOpen] = React.useState(false);
+    const { row, defaultExpanded = false } = props;
+    const [open, setOpen] = React.useState(defaultExpanded);
 
     return (
       <React.Fragment>
@@ -260,7 +300,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
             </IconButton>
           </TableCell>
           <TableCell component="th" scope="row">
-            {`POS-${row.factureNumber}`}
+            {formatPosDisplay(row.factureNumber)}
           </TableCell>
           <TableCell component="th" scope="row">
             {dayjs(row.invoiceDate).format('DD-MMMM-YYYY')}
@@ -302,7 +342,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
                                     <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemCost}</td>
@@ -330,8 +370,8 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
     );
   }
   function Row3(props) {
-    const { row } = props;
-    const [open, setOpen] = React.useState(false);
+    const { row, defaultExpanded = false } = props;
+    const [open, setOpen] = React.useState(defaultExpanded);
 
     return (
       <React.Fragment>
@@ -346,7 +386,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
             </IconButton>
           </TableCell>
           <TableCell component="th" scope="row">
-            {`POS-${row.factureNumber}`}
+            {formatPosDisplay(row.factureNumber)}
           </TableCell>
           <TableCell component="th" scope="row">
             {dayjs(row.invoiceDate).format('DD-MMMM-YYYY')}
@@ -393,7 +433,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
                                     <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemRate}</td>
@@ -546,6 +586,24 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
           </PrintTooltip>
         </section>
       </section>
+      {focusedPosId && (
+        <Box sx={{ mb: 1.5, px: 2, py: 1, borderRadius: '8px', backgroundColor: '#eff6ff', border: '1px solid #bfdbfe', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Typography sx={{ fontSize: '13px', fontWeight: 700, color: '#1e3a8a' }}>
+            Focused on {formatPosDisplay(focusPos?.reference || focusedPosId)}
+            {focusPos?.date ? ` (${dayjs(focusPos.date).format('DD/MM/YYYY')})` : ''} — Item Cost &amp; Sell Breakdown Expanded
+          </Typography>
+          <Button
+            size="small"
+            variant="outlined"
+            onClick={() => {
+              setFocusedPosId(null);
+              if (onClearFocusPos) onClearFocusPos();
+            }}
+          >
+            Show All POS Sales
+          </Button>
+        </Box>
+      )}
       <Box sx={{ padding: '20px' }} component={Paper}>
         <div ref={componentRef} style={{ padding: '20px' }}>
           <PrintHeader branchId={typeof row !== "undefined" ? row?.branchId : typeof data !== "undefined" ? data?.branchId : ""} />
@@ -645,7 +703,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                     </TableHead>
                     <TableBody>
                       {FilterInvoiceRevenue.map((row) => (
-                        <Row key={row._id} row={row} />
+                        <Row key={row._id} row={row} defaultExpanded={Boolean(focusedPosId)} />
                       ))}
                       <TableRow>
                         <TableCell colSpan={4}></TableCell>
@@ -673,7 +731,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                     </TableHead>
                     <TableBody>
                       {FilterInvoiceRevenue.map((row) => (
-                        <Row2 key={row._id} row={row} />
+                        <Row2 key={row._id} row={row} defaultExpanded={Boolean(focusedPosId)} />
                       ))}
                       <TableRow>
                         <TableCell colSpan={4}></TableCell>
@@ -705,7 +763,7 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection })
                     </TableHead>
                     <TableBody>
                       {FilterInvoiceRevenue.map((row) => (
-                        <Row3 key={row._id} row={row} />
+                        <Row3 key={row._id} row={row} defaultExpanded={Boolean(focusedPosId)} />
                       ))}
                       <TableRow>
                         <TableCell colSpan={7}></TableCell>

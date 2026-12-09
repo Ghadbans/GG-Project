@@ -340,6 +340,7 @@ function AdminHome() {
   const [chartTab, setChartTab] = useState('pnl'); // 'pnl' | 'cashflow'
   const [auditMetric, setAuditMetric] = useState('netRevenue');
   const [auditMonth, setAuditMonth] = useState('');
+  const [focusPosRecord, setFocusPosRecord] = useState(null);
   const mainChartContainerRef = React.useRef(null);
   const [mainChartWidth, setMainChartWidth] = useState(740);
 
@@ -2370,11 +2371,24 @@ function AdminHome() {
                         showInfo === 11 ?
                           <div>
                             <section style={{ position: 'relative', float: 'right', margin: '10px' }}>
-                              <Close onClick={() => handleClick(1, '')} className='btnCustomer' style={{ fontSize: '40px' }} />
+                              <Close
+                                onClick={() => {
+                                  if (focusPosRecord) {
+                                    setFocusPosRecord(null);
+                                    setShowInfo(16);
+                                  } else {
+                                    handleClick(1, '');
+                                  }
+                                }}
+                                className='btnCustomer'
+                                style={{ fontSize: '40px' }}
+                              />
                             </section>
                             <PosReportInvoice
                               onMonth={infoName}
                               onInvoice={posInvoice}
+                              focusPos={focusPosRecord}
+                              onClearFocusPos={() => setFocusPosRecord(null)}
                             />
                           </div>
                           : ''
@@ -2431,6 +2445,11 @@ function AdminHome() {
                               year={parseInt(dayjs(date).format('YYYY'), 10)}
                               initialMonth={auditMonth}
                               onBack={() => setShowInfo(1)}
+                              onOpenPosReport={(row) => {
+                                setFocusPosRecord(row);
+                                setInfoName('Revenue');
+                                setShowInfo(11);
+                              }}
                             />
                           </div>
                           : ''

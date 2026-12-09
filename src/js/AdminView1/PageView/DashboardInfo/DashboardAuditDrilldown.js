@@ -56,7 +56,8 @@ export default function DashboardAuditDrilldown({
   metric = 'netRevenue',
   year,
   initialMonth = '',
-  onBack
+  onBack,
+  onOpenPosReport
 }) {
   const printRef = useRef(null);
   const [selectedMonth, setSelectedMonth] = useState(initialMonth || 'All Months');
@@ -328,7 +329,16 @@ export default function DashboardAuditDrilldown({
                               {fmtMoney(row.amount)}
                             </TableCell>
                             <TableCell align="center" sx={{ '@media print': { display: 'none' } }}>
-                              {row.detailRoute ? (
+                              {row.detailRoute === 'POS_REPORT' ? (
+                                <Tooltip title="Open in POS Report (Item Cost / Sell Breakdown)">
+                                  <IconButton
+                                    size="small"
+                                    onClick={() => onOpenPosReport && onOpenPosReport(row)}
+                                  >
+                                    <VisibilityIcon sx={{ fontSize: 18, color: '#202a5a' }} />
+                                  </IconButton>
+                                </Tooltip>
+                              ) : row.detailRoute ? (
                                 <Tooltip title="Open source record">
                                   <IconButton size="small" component={NavLink} to={row.detailRoute}>
                                     <VisibilityIcon sx={{ fontSize: 18, color: '#202a5a' }} />

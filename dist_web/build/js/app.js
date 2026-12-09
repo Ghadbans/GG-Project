@@ -88536,35 +88536,36 @@ function PayRollReportInfo(_ref3) {
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(29571);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(2071);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(73896);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(60538);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(33198);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(64137);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(96627);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(43884);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(11848);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(92785);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(54972);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_23__);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(67415);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(41845);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_27___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_27__);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(48484);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(61087);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(58331);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_34__);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(8659);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_36___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_36__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_37__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(85781);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(86990);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(33198);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(64137);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(96627);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(43884);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(11848);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(92785);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(54972);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_24___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_24__);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(67415);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(41845);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_28___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_28__);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(61087);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(58331);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_35___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_35__);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(8659);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_37__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_38__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(85781);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -88598,10 +88599,10 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_ref => {
+var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -88609,7 +88610,7 @@ var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] 
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'white',
       color: 'black',
       boxShadow: theme.shadows[1],
@@ -88622,7 +88623,10 @@ function PosReportInvoice(_ref3) {
   var onMonth = _ref3.onMonth,
     onInvoice = _ref3.onInvoice,
     onMonthOption = _ref3.onMonthOption,
-    OnAllSelection = _ref3.OnAllSelection;
+    OnAllSelection = _ref3.OnAllSelection,
+    _ref3$focusPos = _ref3.focusPos,
+    focusPos = _ref3$focusPos === void 0 ? null : _ref3$focusPos,
+    onClearFocusPos = _ref3.onClearFocusPos;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState2 = _slicedToArray(_useState, 2),
     month = _useState2[0],
@@ -88661,20 +88665,51 @@ function PosReportInvoice(_ref3) {
     _useState12 = _slicedToArray(_useState11, 2),
     invoiceRevenue = _useState12[0],
     setInvoiceRevenue = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
+    _useState14 = _slicedToArray(_useState13, 2),
+    focusedPosId = _useState14[0],
+    setFocusedPosId = _useState14[1];
+  var normalizePosDigits = val => String(val || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
+  var formatPosDisplay = factureNumber => {
+    var digits = normalizePosDigits(factureNumber);
+    return digits ? "POS-".concat(digits) : "POS-".concat(factureNumber || '');
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    if (onInvoice) {
+      setInvoiceRevenue(onInvoice);
+    }
     if (onMonth) {
       setMonth(onMonth);
-      setInvoiceRevenue(onInvoice);
     }
     if (onMonthOption) {
       setSelectOptions(onMonthOption);
       setInfoOptions(OnAllSelection);
     }
-  }, [onMonth, onInvoice, onMonthOption]);
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
-    _useState14 = _slicedToArray(_useState13, 2),
-    filteredData = _useState14[0],
-    setFilteredData = _useState14[1];
+  }, [onMonth, onInvoice, onMonthOption, OnAllSelection]);
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    if (focusPos) {
+      setFocusedPosId(focusPos._id || focusPos.reference || null);
+      setInfoOptions('Revenue');
+      if (focusPos.date) {
+        var dt = new Date(focusPos.date);
+        if (!isNaN(dt.getTime())) {
+          setFromDate(dt);
+          setEndDate(dt);
+          setSelectOptions('Custom');
+        } else {
+          setSelectOptions('All');
+        }
+      } else {
+        setSelectOptions('All');
+      }
+    } else {
+      setFocusedPosId(null);
+    }
+  }, [focusPos]);
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState16 = _slicedToArray(_useState15, 2),
+    filteredData = _useState16[0],
+    setFilteredData = _useState16[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var headers = [];
     var currentDate = new Date(fromDate);
@@ -88684,47 +88719,54 @@ function PosReportInvoice(_ref3) {
     }
     setFilteredData(headers);
   }, [fromDate, endDate]);
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
-    _useState16 = _slicedToArray(_useState15, 2),
-    FilterInvoiceRevenue = _useState16[0],
-    setFilterInvoiceRevenue = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState18 = _slicedToArray(_useState17, 2),
+    FilterInvoiceRevenue = _useState18[0],
+    setFilterInvoiceRevenue = _useState18[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    var baseList = invoiceRevenue || [];
+    if (focusedPosId) {
+      var targetDigits = normalizePosDigits((focusPos === null || focusPos === void 0 ? void 0 : focusPos.reference) || focusedPosId);
+      var exactMatches = baseList.filter(row => String(row._id) === String(focusedPosId) || targetDigits && normalizePosDigits(row.factureNumber) === targetDigits);
+      setFilterInvoiceRevenue(exactMatches);
+      return;
+    }
     if (selectOptions === 'Month') {
-      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('MMMM') === month));
+      setFilterInvoiceRevenue(baseList.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('MMMM') === month));
     } else if (selectOptions === 'Year') {
-      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_23___default()(startDate).format('YYYY')));
+      setFilterInvoiceRevenue(baseList.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_24___default()(startDate).format('YYYY')));
     } else if (selectOptions === 'Custom') {
-      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => {
-        var itemDate = dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate);
-        return (itemDate.isAfter(dayjs__WEBPACK_IMPORTED_MODULE_23___default()(fromDate).startOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_23___default()(fromDate).startOf('day'))) && (itemDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_23___default()(endDate).endOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_23___default()(endDate).endOf('day')));
+      setFilterInvoiceRevenue(baseList.filter(row => {
+        var itemDate = dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate);
+        return (itemDate.isAfter(dayjs__WEBPACK_IMPORTED_MODULE_24___default()(fromDate).startOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_24___default()(fromDate).startOf('day'))) && (itemDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_24___default()(endDate).endOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_24___default()(endDate).endOf('day')));
       }));
     } else if (selectOptions === 'All') {
-      setFilterInvoiceRevenue(invoiceRevenue);
+      setFilterInvoiceRevenue(baseList);
     }
-  }, [selectOptions, month, startDate, fromDate, endDate, invoiceRevenue]);
+  }, [selectOptions, month, startDate, fromDate, endDate, invoiceRevenue, focusedPosId, focusPos]);
   var handleChangeSelected = e => {
     setInfoOptions(e.target.value);
   };
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
-    _useState18 = _slicedToArray(_useState17, 2),
-    TotalExpenses = _useState18[0],
-    setTotalExpenses = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState20 = _slicedToArray(_useState19, 2),
-    TotalDExpenses = _useState20[0],
-    setTotalDExpenses = _useState20[1];
+    TotalExpenses = _useState20[0],
+    setTotalExpenses = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState22 = _slicedToArray(_useState21, 2),
-    TotalProfit = _useState22[0],
-    setTotalProfit = _useState22[1];
+    TotalDExpenses = _useState22[0],
+    setTotalDExpenses = _useState22[1];
   var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState24 = _slicedToArray(_useState23, 2),
-    TotalPayment = _useState24[0],
-    setTotalPayment = _useState24[1];
+    TotalProfit = _useState24[0],
+    setTotalProfit = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState26 = _slicedToArray(_useState25, 2),
-    TotalRevenue = _useState26[0],
-    setTotalRevenue = _useState26[1];
+    TotalPayment = _useState26[0],
+    setTotalPayment = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+    _useState28 = _slicedToArray(_useState27, 2),
+    TotalRevenue = _useState28[0],
+    setTotalRevenue = _useState28[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var TPayment = (FilterInvoiceRevenue || []).reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0);
     var TPaymentTax = (FilterInvoiceRevenue || []).reduce((sum, item) => sum + (parseFloat(item.TaxUSd) || 0), 0);
@@ -88735,13 +88777,13 @@ function PosReportInvoice(_ref3) {
     setTotalPayment(TPaymentTax);
   }, [FilterInvoiceRevenue]);
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_34__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_35__.useReactToPrint)({
     content: () => componentRef.current,
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
   var exportToExcel = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_36___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_37___default().Workbook)();
       var workSheet = workbook.addWorksheet('POS Sales');
       workSheet.columns = [{
         header: "POS #",
@@ -88785,7 +88827,7 @@ function PosReportInvoice(_ref3) {
         var profit = sell - cost;
         workSheet.addRow({
           number: "POS-".concat(row.factureNumber),
-          date: dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('DD/MM/YYYY'),
+          date: dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('DD/MM/YYYY'),
           customer: customerDisplayName,
           type: row.type || 'POS Sale',
           sell: Number(sell.toFixed(2)),
@@ -88798,7 +88840,7 @@ function PosReportInvoice(_ref3) {
       var blob = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_37__.saveAs)(blob, 'POS_Sales_Report.xlsx');
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_38__.saveAs)(blob, 'POS_Sales_Report.xlsx');
     });
     return function exportToExcel() {
       return _ref4.apply(this, arguments);
@@ -88806,8 +88848,10 @@ function PosReportInvoice(_ref3) {
   }();
   function Row(props) {
     var _row$customerName3, _row$customerName4;
-    var row = props.row;
-    var _React$useState = react__WEBPACK_IMPORTED_MODULE_2__.useState(false),
+    var row = props.row,
+      _props$defaultExpande = props.defaultExpanded,
+      defaultExpanded = _props$defaultExpande === void 0 ? false : _props$defaultExpande;
+    var _React$useState = react__WEBPACK_IMPORTED_MODULE_2__.useState(defaultExpanded),
       _React$useState2 = _slicedToArray(_React$useState, 2),
       open = _React$useState2[0],
       setOpen = _React$useState2[1];
@@ -88821,16 +88865,16 @@ function PosReportInvoice(_ref3) {
       "aria-label": "expand row",
       size: "small",
       onClick: () => setOpen(!open)
-    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, "POS-".concat(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, formatPosDisplay(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.Customer) || (row === null || row === void 0 || (_row$customerName4 = row.customerName) === null || _row$customerName4 === void 0 ? void 0 : _row$customerName4.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "right"
@@ -88895,7 +88939,7 @@ function PosReportInvoice(_ref3) {
         backgroundColor: '#e8f7fe'
       }
     }, "Total"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, row.items.map((Item, i) => {
-      var _Item$itemName, _Item$itemName2, _Item$itemName3;
+      var _Item$itemName, _Item$itemName2, _Item$itemName3, _Item$itemName4;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
         key: Item.idRow
       }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName = Item.itemName) !== null && _Item$itemName !== void 0 && _Item$itemName._id) || ((_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
@@ -88910,7 +88954,7 @@ function PosReportInvoice(_ref3) {
         }
       }, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
         hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3.itemName).trim().toLowerCase() === 'empty' : ''
-      }, Item.itemName.itemName.toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, (typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.itemName) || '').toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           border: '1px solid #DDD',
           width: '200px'
@@ -88952,8 +88996,10 @@ function PosReportInvoice(_ref3) {
   }
   function Row2(props) {
     var _row$customerName5, _row$customerName6;
-    var row = props.row;
-    var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_2__.useState(false),
+    var row = props.row,
+      _props$defaultExpande2 = props.defaultExpanded,
+      defaultExpanded = _props$defaultExpande2 === void 0 ? false : _props$defaultExpande2;
+    var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_2__.useState(defaultExpanded),
       _React$useState4 = _slicedToArray(_React$useState3, 2),
       open = _React$useState4[0],
       setOpen = _React$useState4[1];
@@ -88967,16 +89013,16 @@ function PosReportInvoice(_ref3) {
       "aria-label": "expand row",
       size: "small",
       onClick: () => setOpen(!open)
-    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, "POS-".concat(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, formatPosDisplay(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName5 = row.customerName) === null || _row$customerName5 === void 0 ? void 0 : _row$customerName5.Customer) || (row === null || row === void 0 || (_row$customerName6 = row.customerName) === null || _row$customerName6 === void 0 ? void 0 : _row$customerName6.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "right"
@@ -89041,10 +89087,10 @@ function PosReportInvoice(_ref3) {
         backgroundColor: '#e8f7fe'
       }
     }, "Total"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, row.items.map((Item, i) => {
-      var _Item$itemName4, _Item$itemName5, _Item$itemName6;
+      var _Item$itemName5, _Item$itemName6, _Item$itemName7, _Item$itemName8;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
         key: Item.idRow
-      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName4 = Item.itemName) !== null && _Item$itemName4 !== void 0 && _Item$itemName4._id) || ((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName5 = Item.itemName) !== null && _Item$itemName5 !== void 0 && _Item$itemName5._id) || ((_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'center',
           border: '1px solid #DDD'
@@ -89055,8 +89101,8 @@ function PosReportInvoice(_ref3) {
           border: '1px solid #DDD'
         }
       }, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-        hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName).trim().toLowerCase() === 'empty' : ''
-      }, Item.itemName.itemName.toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+        hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName7 = Item.itemName) === null || _Item$itemName7 === void 0 ? void 0 : _Item$itemName7.itemName).trim().toLowerCase() === 'empty' : ''
+      }, (typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName8 = Item.itemName) === null || _Item$itemName8 === void 0 ? void 0 : _Item$itemName8.itemName) || '').toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           border: '1px solid #DDD',
           width: '200px'
@@ -89100,8 +89146,10 @@ function PosReportInvoice(_ref3) {
   }
   function Row3(props) {
     var _row$customerName7, _row$customerName8;
-    var row = props.row;
-    var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_2__.useState(false),
+    var row = props.row,
+      _props$defaultExpande3 = props.defaultExpanded,
+      defaultExpanded = _props$defaultExpande3 === void 0 ? false : _props$defaultExpande3;
+    var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_2__.useState(defaultExpanded),
       _React$useState6 = _slicedToArray(_React$useState5, 2),
       open = _React$useState6[0],
       setOpen = _React$useState6[1];
@@ -89115,16 +89163,16 @@ function PosReportInvoice(_ref3) {
       "aria-label": "expand row",
       size: "small",
       onClick: () => setOpen(!open)
-    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, "POS-".concat(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, formatPosDisplay(row.factureNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(row.invoiceDate).format('HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.Customer) || (row === null || row === void 0 || (_row$customerName8 = row.customerName) === null || _row$customerName8 === void 0 ? void 0 : _row$customerName8.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       align: "right"
@@ -89209,10 +89257,10 @@ function PosReportInvoice(_ref3) {
         backgroundColor: '#e8f7fe'
       }
     }, "Total"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, row.items.map((Item, i) => {
-      var _Item$itemName7, _Item$itemName8, _Item$itemName9;
+      var _Item$itemName9, _Item$itemName0, _Item$itemName1, _Item$itemName10;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
         key: Item.idRow
-      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName7 = Item.itemName) !== null && _Item$itemName7 !== void 0 && _Item$itemName7._id) || ((_Item$itemName8 = Item.itemName) === null || _Item$itemName8 === void 0 ? void 0 : _Item$itemName8.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName9 = Item.itemName) !== null && _Item$itemName9 !== void 0 && _Item$itemName9._id) || ((_Item$itemName0 = Item.itemName) === null || _Item$itemName0 === void 0 ? void 0 : _Item$itemName0.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'center',
           border: '1px solid #DDD'
@@ -89223,8 +89271,8 @@ function PosReportInvoice(_ref3) {
           border: '1px solid #DDD'
         }
       }, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-        hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName9 = Item.itemName) === null || _Item$itemName9 === void 0 ? void 0 : _Item$itemName9.itemName).trim().toLowerCase() === 'empty' : ''
-      }, Item.itemName.itemName.toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+        hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName1 = Item.itemName) === null || _Item$itemName1 === void 0 ? void 0 : _Item$itemName1.itemName).trim().toLowerCase() === 'empty' : ''
+      }, (typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName10 = Item.itemName) === null || _Item$itemName10 === void 0 ? void 0 : _Item$itemName10.itemName) || '').toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           border: '1px solid #DDD',
           width: '200px'
@@ -89378,14 +89426,14 @@ function PosReportInvoice(_ref3) {
     value: "November"
   }, "November"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     value: "December"
-  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_28__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_30__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
+  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_31__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_32__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_30__/* .DatePicker */ .l, {
     required: true,
     name: "startDate",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_23___default()(startDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_24___default()(startDate),
     onChange: date => setStartDate(date),
     format: "YYYY",
     label: '"year"',
@@ -89397,26 +89445,26 @@ function PosReportInvoice(_ref3) {
       justifyContent: 'space-between',
       gap: '20px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_28__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_30__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_31__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_32__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_30__/* .DatePicker */ .l, {
     required: true,
     name: "fromDate",
     label: "From Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_23___default()(fromDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_24___default()(fromDate),
     onChange: date => setFromDate(date),
     format: "DD/MM/YYYY"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_28__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_30__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_31__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_32__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_29__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_30__/* .DatePicker */ .l, {
     required: true,
     name: "endDate",
     label: "To Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_23___default()(endDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_24___default()(endDate),
     onChange: date => setEndDate(date),
     format: "DD/MM/YYYY"
   }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
@@ -89429,15 +89477,40 @@ function PosReportInvoice(_ref3) {
     title: "Export to Excel"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     onClick: exportToExcel
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
     title: "Print"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     onClick: handlePrint
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null))))), focusedPosId && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    sx: {
+      mb: 1.5,
+      px: 2,
+      py: 1,
+      borderRadius: '8px',
+      backgroundColor: '#eff6ff',
+      border: '1px solid #bfdbfe',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    sx: {
+      fontSize: '13px',
+      fontWeight: 700,
+      color: '#1e3a8a'
+    }
+  }, "Focused on ", formatPosDisplay((focusPos === null || focusPos === void 0 ? void 0 : focusPos.reference) || focusedPosId), focusPos !== null && focusPos !== void 0 && focusPos.date ? " (".concat(dayjs__WEBPACK_IMPORTED_MODULE_24___default()(focusPos.date).format('DD/MM/YYYY'), ")") : '', " \u2014 Item Cost & Sell Breakdown Expanded"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    size: "small",
+    variant: "outlined",
+    onClick: () => {
+      setFocusedPosId(null);
+      if (onClearFocusPos) onClearFocusPos();
+    }
+  }, "Show All POS Sales")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     sx: {
       padding: '20px'
     },
-    component: _mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A
+    component: _mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     ref: componentRef,
     style: {
@@ -89496,7 +89569,7 @@ function PosReportInvoice(_ref3) {
       borderBottom: '1px solid #e2e8f0',
       textAlign: 'right'
     }
-  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_23___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_23___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_23___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_24___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_24___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_24___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
     colSpan: 2,
     style: {
       backgroundColor: '#e8f7fe',
@@ -89601,9 +89674,9 @@ function PosReportInvoice(_ref3) {
       fontWeight: 600,
       color: '#059669'
     }
-  }, "$".concat((TotalPayment || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Sell' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  }, "$".concat((TotalPayment || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Sell' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     "aria-label": "collapsible table"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
   }, "Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
@@ -89611,14 +89684,15 @@ function PosReportInvoice(_ref3) {
     align: "left"
   }, "Customer Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "right"
-  }, "Total Sell"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row, {
+  }, "Total Sell"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row, {
     key: row._id,
-    row: row
+    row: row,
+    defaultExpanded: Boolean(focusedPosId)
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     colSpan: 4
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Total Sell"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$".concat((TotalRevenue || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Cost' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Total Sell"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$".concat((TotalRevenue || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Cost' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     "aria-label": "collapsible table"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
   }, "Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
@@ -89626,14 +89700,15 @@ function PosReportInvoice(_ref3) {
     align: "left"
   }, "Customer Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "right"
-  }, "Total Cost"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row2, {
+  }, "Total Cost"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row2, {
     key: row._id,
-    row: row
+    row: row,
+    defaultExpanded: Boolean(focusedPosId)
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     colSpan: 4
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Total Cost"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$".concat((TotalDExpenses || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Revenue' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Total Cost"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$".concat((TotalDExpenses || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))))), infoOptions === 'Revenue' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     "aria-label": "collapsible table"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
   }, "Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "left"
@@ -89647,9 +89722,10 @@ function PosReportInvoice(_ref3) {
     align: "right"
   }, "Total Tax"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     align: "right"
-  }, "Revenue"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row3, {
+  }, "Revenue"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null, FilterInvoiceRevenue.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row3, {
     key: row._id,
-    row: row
+    row: row,
+    defaultExpanded: Boolean(focusedPosId)
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     colSpan: 7
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Total Profit"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
@@ -89662,19 +89738,19 @@ function PosReportInvoice(_ref3) {
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PosReportInvoice);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
@@ -99413,9 +99489,10 @@ let react__WEBPACK_IMPORTED_MODULE_0___namespace_cache;
 let react_dom__WEBPACK_IMPORTED_MODULE_1___namespace_cache;
 /* empty/unused harmony star reexport */
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   I9: () => (/* binding */ HashRouter)
+/* harmony export */   I9: () => (/* binding */ HashRouter),
+/* harmony export */   ok: () => (/* binding */ useSearchParams)
 /* harmony export */ });
-/* unused harmony exports BrowserRouter, Form, RouterProvider, ScrollRestoration, UNSAFE_FetchersContext, UNSAFE_ViewTransitionContext, UNSAFE_useScrollRestoration, createBrowserRouter, createHashRouter, createSearchParams, unstable_HistoryRouter, unstable_usePrompt, useBeforeUnload, useFetcher, useFetchers, useFormAction, useLinkClickHandler, useSearchParams, useSubmit, useViewTransitionState */
+/* unused harmony exports BrowserRouter, Form, RouterProvider, ScrollRestoration, UNSAFE_FetchersContext, UNSAFE_ViewTransitionContext, UNSAFE_useScrollRestoration, createBrowserRouter, createHashRouter, createSearchParams, unstable_HistoryRouter, unstable_usePrompt, useBeforeUnload, useFetcher, useFetchers, useFormAction, useLinkClickHandler, useSubmit, useViewTransitionState */
 /* unused harmony import specifier */ var React;
 /* unused harmony import specifier */ var UNSAFE_mapRouteProperties;
 /* unused harmony import specifier */ var UNSAFE_logV6DeprecationWarnings;
@@ -99423,12 +99500,11 @@ let react_dom__WEBPACK_IMPORTED_MODULE_1___namespace_cache;
 /* unused harmony import specifier */ var UNSAFE_DataRouterStateContext;
 /* unused harmony import specifier */ var Router;
 /* unused harmony import specifier */ var UNSAFE_useRoutesImpl;
-/* unused harmony import specifier */ var useLocation;
-/* unused harmony import specifier */ var useNavigate;
 /* unused harmony import specifier */ var UNSAFE_NavigationContext;
 /* unused harmony import specifier */ var UNSAFE_useRouteId;
 /* unused harmony import specifier */ var UNSAFE_RouteContext;
 /* unused harmony import specifier */ var useResolvedPath;
+/* unused harmony import specifier */ var useLocation;
 /* unused harmony import specifier */ var useMatches;
 /* unused harmony import specifier */ var useNavigation;
 /* unused harmony import specifier */ var useBlocker;
@@ -100458,16 +100534,16 @@ function useLinkClickHandler(to, _temp) {
  */
 function useSearchParams(defaultInit) {
    false ? 0 : void 0;
-  let defaultSearchParamsRef = React.useRef(createSearchParams(defaultInit));
-  let hasSetSearchParamsRef = React.useRef(false);
-  let location = useLocation();
-  let searchParams = React.useMemo(() =>
+  let defaultSearchParamsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(createSearchParams(defaultInit));
+  let hasSetSearchParamsRef = react__WEBPACK_IMPORTED_MODULE_0__.useRef(false);
+  let location = (0,react_router__WEBPACK_IMPORTED_MODULE_2__/* .useLocation */ .zy)();
+  let searchParams = react__WEBPACK_IMPORTED_MODULE_0__.useMemo(() =>
   // Only merge in the defaults if we haven't yet called setSearchParams.
   // Once we call that we want those to take precedence, otherwise you can't
   // remove a param with setSearchParams({}) if it has an initial value
   getSearchParamsForLocation(location.search, hasSetSearchParamsRef.current ? null : defaultSearchParamsRef.current), [location.search]);
-  let navigate = useNavigate();
-  let setSearchParams = React.useCallback((nextInit, navigateOptions) => {
+  let navigate = (0,react_router__WEBPACK_IMPORTED_MODULE_2__/* .useNavigate */ .Zp)();
+  let setSearchParams = react__WEBPACK_IMPORTED_MODULE_0__.useCallback((nextInit, navigateOptions) => {
     const newSearchParams = createSearchParams(typeof nextInit === "function" ? nextInit(searchParams) : nextInit);
     hasSetSearchParamsRef.current = true;
     navigate("?" + newSearchParams, navigateOptions);
@@ -126448,7 +126524,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.51"};
+module.exports = {"rE":"3.7.52"};
 
 /***/ },
 
@@ -126580,7 +126656,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"1997c8d1deada7345a5e","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -137041,7 +137117,8 @@ function DashboardAuditDrilldown(_ref) {
     year = _ref.year,
     _ref$initialMonth = _ref.initialMonth,
     initialMonth = _ref$initialMonth === void 0 ? '' : _ref$initialMonth,
-    onBack = _ref.onBack;
+    onBack = _ref.onBack,
+    onOpenPosReport = _ref.onOpenPosReport;
   var printRef = (0,react.useRef)(null);
   var _useState = (0,react.useState)(initialMonth || 'All Months'),
     _useState2 = DashboardAuditDrilldown_slicedToArray(_useState, 2),
@@ -137478,7 +137555,17 @@ function DashboardAuditDrilldown(_ref) {
         display: 'none'
       }
     }
-  }, row.detailRoute ? /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+  }, row.detailRoute === 'POS_REPORT' ? /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Open in POS Report (Item Cost / Sell Breakdown)"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => onOpenPosReport && onOpenPosReport(row)
+  }, /*#__PURE__*/react.createElement(esm_Visibility/* default */.A, {
+    sx: {
+      fontSize: 18,
+      color: '#202a5a'
+    }
+  }))) : row.detailRoute ? /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
     title: "Open source record"
   }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     size: "small",
@@ -138094,11 +138181,15 @@ function AdminHome() {
     _useState60 = AdminHome_slicedToArray(_useState59, 2),
     auditMonth = _useState60[0],
     setAuditMonth = _useState60[1];
-  var mainChartContainerRef = react.useRef(null);
-  var _useState61 = (0,react.useState)(740),
+  var _useState61 = (0,react.useState)(null),
     _useState62 = AdminHome_slicedToArray(_useState61, 2),
-    mainChartWidth = _useState62[0],
-    setMainChartWidth = _useState62[1];
+    focusPosRecord = _useState62[0],
+    setFocusPosRecord = _useState62[1];
+  var mainChartContainerRef = react.useRef(null);
+  var _useState63 = (0,react.useState)(740),
+    _useState64 = AdminHome_slicedToArray(_useState63, 2),
+    mainChartWidth = _useState64[0],
+    setMainChartWidth = _useState64[1];
   (0,react.useEffect)(() => {
     var el = mainChartContainerRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -139242,22 +139333,22 @@ function AdminHome() {
       }
     })))))
   }];
-  var _useState63 = (0,react.useState)(''),
-    _useState64 = AdminHome_slicedToArray(_useState63, 2),
-    monthAllRevenueExpenses = _useState64[0],
-    setMonthAllRevenueExpenses = _useState64[1];
-  var _useState65 = (0,react.useState)(1),
+  var _useState65 = (0,react.useState)(''),
     _useState66 = AdminHome_slicedToArray(_useState65, 2),
-    showInfo = _useState66[0],
-    setShowInfo = _useState66[1];
-  var _useState67 = (0,react.useState)(''),
+    monthAllRevenueExpenses = _useState66[0],
+    setMonthAllRevenueExpenses = _useState66[1];
+  var _useState67 = (0,react.useState)(1),
     _useState68 = AdminHome_slicedToArray(_useState67, 2),
-    infoName = _useState68[0],
-    setInfoName = _useState68[1];
-  var _useState69 = (0,react.useState)('All'),
+    showInfo = _useState68[0],
+    setShowInfo = _useState68[1];
+  var _useState69 = (0,react.useState)(''),
     _useState70 = AdminHome_slicedToArray(_useState69, 2),
-    metricType = _useState70[0],
-    setMetricType = _useState70[1];
+    infoName = _useState70[0],
+    setInfoName = _useState70[1];
+  var _useState71 = (0,react.useState)('All'),
+    _useState72 = AdminHome_slicedToArray(_useState71, 2),
+    metricType = _useState72[0],
+    setMetricType = _useState72[1];
   var handleClick = function handleClick(e, monthI) {
     var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'All';
     setShowInfo(e);
@@ -141793,14 +141884,23 @@ function AdminHome() {
       margin: '10px'
     }
   }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-    onClick: () => handleClick(1, ''),
+    onClick: () => {
+      if (focusPosRecord) {
+        setFocusPosRecord(null);
+        setShowInfo(16);
+      } else {
+        handleClick(1, '');
+      }
+    },
     className: "btnCustomer",
     style: {
       fontSize: '40px'
     }
   })), /*#__PURE__*/react.createElement(PosReportInvoice/* default */.A, {
     onMonth: infoName,
-    onInvoice: posInvoice
+    onInvoice: posInvoice,
+    focusPos: focusPosRecord,
+    onClearFocusPos: () => setFocusPosRecord(null)
   })) : '', showInfo === 10 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("section", {
     style: {
       position: 'relative',
@@ -141855,7 +141955,12 @@ function AdminHome() {
     metric: auditMetric,
     year: parseInt(dayjs_min_default()(date).format('YYYY'), 10),
     initialMonth: auditMonth,
-    onBack: () => setShowInfo(1)
+    onBack: () => setShowInfo(1),
+    onOpenPosReport: row => {
+      setFocusPosRecord(row);
+      setInfoName('Revenue');
+      setShowInfo(11);
+    }
   })) : '') : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
     className: "projectSection1"
   }, /*#__PURE__*/react.createElement("div", {

@@ -1763,6 +1763,17 @@ function ItemPurchaseViewAdmin() {
     _useState36 = _slicedToArray(_useState35, 2),
     item = _useState36[0],
     SetItems = _useState36[1];
+  var _useSearchParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .useSearchParams */ .ok)(),
+    _useSearchParams2 = _slicedToArray(_useSearchParams, 2),
+    searchParams = _useSearchParams2[0],
+    setSearchParams = _useSearchParams2[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var viewIdParam = searchParams.get('viewId');
+    if (viewIdParam && viewIdParam !== 'null' && viewIdParam !== 'undefined' && viewIdParam.trim() !== '') {
+      setIdView(viewIdParam.trim());
+      setOpenView(true);
+    }
+  }, [searchParams]);
   var handleOpenView = id => {
     setOpenView(true);
     setIdView(id);
@@ -1771,6 +1782,13 @@ function ItemPurchaseViewAdmin() {
     setOpenView(false);
     setIdView(null);
     setItemPurchaseView(null);
+    if (searchParams.get('viewId')) {
+      var next = new URLSearchParams(searchParams);
+      next.delete('viewId');
+      setSearchParams(next, {
+        replace: true
+      });
+    }
     setSelectedRows([]);
   };
   var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),

@@ -396,7 +396,7 @@ async function computeFinancialModel(year, rawBranchId) {
       amount: round2(netUSD),
       subAmount: round2(grossUSD),
       vat: round2(vatUSD),
-      detailRoute: '/PointOfSale'
+      detailRoute: 'POS_REPORT'
     });
 
     if (cogsUSD > 0) {
@@ -410,7 +410,7 @@ async function computeFinancialModel(year, rawBranchId) {
         status: pos.status,
         amount: round2(cogsUSD),
         subAmount: round2(netUSD),
-        detailRoute: '/PointOfSale'
+        detailRoute: 'POS_REPORT'
       });
     }
 
@@ -425,7 +425,7 @@ async function computeFinancialModel(year, rawBranchId) {
         status: pos.status,
         amount: round2(netPosCashUSD),
         subAmount: round2(grossUSD),
-        detailRoute: '/PointOfSale'
+        detailRoute: 'POS_REPORT'
       });
     }
 
@@ -441,7 +441,7 @@ async function computeFinancialModel(year, rawBranchId) {
         status: pos.status,
         amount: round2(vatUSD),
         subAmount: round2(grossUSD),
-        detailRoute: '/PointOfSale'
+        detailRoute: 'POS_REPORT'
       });
     }
   }
@@ -651,7 +651,7 @@ async function computeFinancialModel(year, rawBranchId) {
             status: ip.status || 'Paid',
             amount: round2(pUSD),
             subAmount: round2(totalUSD),
-            detailRoute: `/ItemPurchaseViewAdmin`
+            detailRoute: `/ItemPurchaseViewAdmin?viewId=${ip._id}`
           });
         }
       }
@@ -671,7 +671,7 @@ async function computeFinancialModel(year, rawBranchId) {
           status: ip.status || 'Paid',
           amount: round2(totalUSD),
           subAmount: round2(totalUSD),
-          detailRoute: `/ItemPurchaseViewAdmin`
+          detailRoute: `/ItemPurchaseViewAdmin?viewId=${ip._id}`
         });
       }
     }
@@ -689,7 +689,7 @@ async function computeFinancialModel(year, rawBranchId) {
         status: ip.status || 'UNPAID',
         amount: round2(unpaidAP),
         subAmount: round2(totalUSD),
-        detailRoute: `/ItemPurchaseViewAdmin`
+        detailRoute: `/ItemPurchaseViewAdmin?viewId=${ip._id}`
       });
     }
 
@@ -708,7 +708,7 @@ async function computeFinancialModel(year, rawBranchId) {
         status: ip.status || 'UNPAID',
         amount: round2(totalUSD),
         subAmount: round2(totalPaidAllTime),
-        detailRoute: `/ItemPurchaseViewAdmin`
+        detailRoute: `/ItemPurchaseViewAdmin?viewId=${ip._id}`
       });
 
       const vatUSD = resolveVatInclusive(ip, totalUSD);
@@ -724,7 +724,7 @@ async function computeFinancialModel(year, rawBranchId) {
           status: ip.status || 'UNPAID',
           amount: round2(vatUSD),
           subAmount: round2(totalUSD),
-          detailRoute: `/ItemPurchaseViewAdmin`
+          detailRoute: `/ItemPurchaseViewAdmin?viewId=${ip._id}`
         });
       }
     }

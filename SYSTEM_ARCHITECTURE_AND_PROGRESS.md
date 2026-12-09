@@ -6921,3 +6921,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2c: Financial Dashboard Accounting & 12-Month Reconciliation]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (259 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (29/29 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.51.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.51.apk`, `15.14 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.50` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 148 (v3.7.52 - Dashboard Audit Drill-Down Deep-Link Fixes for POS Report & Item Purchase Detail Modal):
+1. **POS COGS & POS Sales Eye (`VIEW`) Routing -> `POS Report` (`server/routes/dashboardRoutes.js`, `DashboardAuditDrilldown.js`, `AdminHome.js`, `PosReportInvoice.js`)**:
+   - Replaced `detailRoute: '/PointOfSale'` (which opened the cashier POS Display) with `detailRoute: 'POS_REPORT'` across all POS audit drill-down rows (`netRevenue`, `cogs`, `cashIn`, `vatCollected`).
+   - Wired `onOpenPosReport` from `DashboardAuditDrilldown.js` into `AdminHome.js`, switching to `PosReportInvoice` (`showInfo === 11`) with `focusPos` pre-filtering directly to the exact POS sale (`_id` / normalized `POS-####`) and date, setting `infoOptions = 'Revenue'` (full Sell + Cost + Tax + Profit view), automatically expanding the item cost/sell breakdown (`defaultExpanded={true}`), and guarding legacy `Item.itemName` null-safely.
+   - Kept `INVOICE COGS` calculation (`itemOut * itemCost`) untouched (verified accurate against store `Summary Out`).
+2. **Inventory / Stock Purchases Eye (`VIEW`) Routing -> Auto-Open Specific `IP-####` Detail Modal (`server/routes/dashboardRoutes.js`, `ItemPurchaseViewAdmin.js`)**:
+   - Updated all `itemPurchase` drill-down rows (`inventoryPurchases`, `supplierPayments`, `accountsPayable`, `vatPaid`) to deep-link directly to `/ItemPurchaseViewAdmin?viewId=${ip._id}`.
+   - Added `useSearchParams` support in `ItemPurchaseViewAdmin.js` to read `viewId` on mount (sanitizing empty/`"null"`/`"undefined"`), automatically open the specific `IP-####` detail modal (`setIdView` + `setOpenView(true)`), and clean `viewId` from URL search params on modal close.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.52`)**:
+   - Synchronized `3.7.52` (`versionCode 30752`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `POS_REPORT` and `?viewId=` deep-link assertions in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js` (259 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (31/31 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.52.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.52.apk`, `15.14 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.51` to `Release_Archive`), and pushed to `origin main`.

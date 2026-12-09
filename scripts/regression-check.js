@@ -187,6 +187,8 @@ async function runTests() {
   const dashboardSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'dashboardRoutes.js'), 'utf8');
   assert(dashboardSrc.includes('/dashboard/financial-summary') && dashboardSrc.includes('/dashboard/audit-drilldown'), 'dashboardRoutes exposes /financial-summary and /audit-drilldown');
   assert(!dashboardSrc.includes('GLOBAL GATE'), 'GLOBAL GATE SARL is included normally as a standard client');
+  assert(dashboardSrc.includes("detailRoute: 'POS_REPORT'") && !dashboardSrc.includes("detailRoute: '/PointOfSale'"), 'POS audit drill-down routes to POS_REPORT (never POS Display)');
+  assert(dashboardSrc.includes('/ItemPurchaseViewAdmin?viewId=${ip._id}'), 'ItemPurchase audit drill-down deep-links directly to ?viewId=<id>');
 
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();

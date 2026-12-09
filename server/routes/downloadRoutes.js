@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.51';
+const APP_VERSION = '3.7.52';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Dashboard Audit Drill-Down Deep-Link Fixes (v3.7.52): Fixed POS COGS / POS row eye (VIEW) icon in Dashboard Audit Drill-Down to open POS Report (Statement of Accounts - POS Sales) pre-filtered to that exact POS sale and date with its item cost/sell breakdown expanded (instead of POS Display), and fixed Inventory / Stock Purchases eye (VIEW) icon to navigate to Item Purchase and automatically open that specific IP-#### detail modal.',
   'CFO/CEO Financial Dashboard Upgrade & 12-Month Audit Reconciliation (v3.7.51): Added authoritative backend /endpoint/dashboard/financial-summary and /audit-drilldown endpoints separating Accrual P&L (Net Revenue excl. 16% VAT with Gross Billed subtitle, matched COGS, Operating Expenses, Net Profit & Margin %), strict Cash Flow (excluding non-cash Credit-Account offsets and including prior-year supplier bills paid this year), Working Capital & Balance Sheet cards (AR, AP, live canonical Customer Credit Liability, YTD Inventory Purchases separate from OpEx), reconciled year-scoped VAT Account, synchronized 12-month Jan-Dec charts/sparklines, and one-click Audit Drill-Downs.',
-  'Financial Integrity Lock-Down & Immutable Payment Audit Trail (v3.7.50): Blocked client-sent customer.credit overwrites in PUT /update-customer/:id and POST /create-customer, added server-only POST /endpoint/reconcile-customer-credit/:id and invoice void/delete credit sync, and added immutable before/after payment audit snapshots written to both Payment HISTORY and Customer HISTORY on every create, edit, mode change, and delete.',
-  'Legacy Zero-Remaining Credit Fix & Full Customer Credit Reconciliation (v3.7.49): Updated customerCreditUtils, CustomerInformationView, PaymentView, and reconcile_customer_credits so legacy Credit entries with remaining === 0 (e.g. closed 2024 deposits) are never counted as open credit, achieving 0 mismatches across all customers between Payment -> CREDIT and Customer View.'
+  'Financial Integrity Lock-Down & Immutable Payment Audit Trail (v3.7.50): Blocked client-sent customer.credit overwrites in PUT /update-customer/:id and POST /create-customer, added server-only POST /endpoint/reconcile-customer-credit/:id and invoice void/delete credit sync, and added immutable before/after payment audit snapshots written to both Payment HISTORY and Customer HISTORY on every create, edit, mode change, and delete.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
