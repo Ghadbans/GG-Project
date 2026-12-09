@@ -72,7 +72,8 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
     const customerInvoices = useMemo(() => {
         if (!selectedCustomer || !onInvoice || !Array.isArray(onInvoice)) return [];
         return onInvoice.filter(inv => {
-            if (['Draft', 'Voided', 'Void', 'Decline'].includes(inv.status)) return false;
+            const st = String(inv.status || '').trim().toLowerCase();
+            if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return false;
             const balance = Number(inv.balanceDue || 0);
             if (balance <= 0) return false;
             const custInfo = getCustomerIdentity(inv, customers);
@@ -86,8 +87,9 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
         const customerMap = {};
 
         onInvoice.forEach(inv => {
-            // Only consider invoices with a balance due and not voided/draft
-            if (['Draft', 'Voided', 'Void', 'Decline'].includes(inv.status)) return;
+            // Only consider active unpaid/partially-paid invoices with a balance due
+            const st = String(inv.status || '').trim().toLowerCase();
+            if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return;
             
             const balance = Number(inv.balanceDue || 0);
             if (balance <= 0) return;

@@ -189,6 +189,10 @@ async function runTests() {
   assert(!dashboardSrc.includes('GLOBAL GATE'), 'GLOBAL GATE SARL is included normally as a standard client');
   assert(dashboardSrc.includes("detailRoute: 'POS_REPORT'") && !dashboardSrc.includes("detailRoute: '/PointOfSale'"), 'POS audit drill-down routes to POS_REPORT (never POS Display)');
   assert(dashboardSrc.includes('/ItemPurchaseViewAdmin?viewId=${ip._id}'), 'ItemPurchase audit drill-down deep-links directly to ?viewId=<id>');
+  const itemRoutesSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'itemRoutes.js'), 'utf8');
+  assert(itemRoutesSrc.includes('totalRevenue') && itemRoutesSrc.includes('marginPct'), '/item-usage returns full per-item profitability metrics (Cost, Revenue, Profit, Margin %)');
+  const reportsSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'js', 'AdminView1', 'ReportsViewAdmin.js'), 'utf8');
+  assert(reportsSrc.includes('/dashboard/financial-summary') && reportsSrc.includes('onMonth=""'), 'ReportsViewAdmin uses canonical /dashboard/financial-summary and passes onMonth="" (All Months)');
 
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();

@@ -88,8 +88,9 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
     return date
   });
   useEffect(() => {
-    if (onMonth) {
-      setMonth(onMonth);
+    const cleanMonth = onMonth && String(onMonth).trim().toLowerCase() !== 'all' ? onMonth : '';
+    if (cleanMonth) {
+      setMonth(cleanMonth);
       setSelectOptions('Month');
       if (selectedYear) setStartDate(new Date(dayjs(selectedYear).format('YYYY'), 0, 1));
     } else if (selectedYear) {

@@ -17,7 +17,7 @@ dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
 function InventoryMovementReport({ onInventoryIn, onInventoryOut }) {
-    const [dateRange, setDateRange] = useState('Month');
+    const [dateRange, setDateRange] = useState('All');
     const [searchTerm, setSearchTerm] = useState('');
 
     const processedData = useMemo(() => {

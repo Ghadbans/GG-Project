@@ -341,6 +341,7 @@ function AdminHome() {
   const [auditMetric, setAuditMetric] = useState('netRevenue');
   const [auditMonth, setAuditMonth] = useState('');
   const [focusPosRecord, setFocusPosRecord] = useState(null);
+  const [opsScope, setOpsScope] = useState('year'); // 'year' | 'all'
   const mainChartContainerRef = React.useRef(null);
   const [mainChartWidth, setMainChartWidth] = useState(740);
 
@@ -406,7 +407,8 @@ function AdminHome() {
             axios.get(`${ENDPOINT_URL}/employeeattendance`)
           ]);
           setEmployee(resEmployee.data.data.reverse());
-          setAttendance(resAttendance.data?.data?.filter((row) => dayjs(row.timeIn).format('DD/MM/YYYY') === dayjs(date).format('DD/MM/YYYY') && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
+          const todayISO = dayjs().format('YYYY-MM-DD');
+          setAttendance(resAttendance.data?.data?.filter((row) => dayjs(row.timeIn).format('YYYY-MM-DD') === todayISO && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
           return;
         } catch (error) {
           console.error('Error fetching non-CEO data:', error);
@@ -533,7 +535,8 @@ function AdminHome() {
         });
 
         safeGet(`${ENDPOINT_URL}/employeeattendance`).then(resAttendance => {
-          setAttendance(resAttendance.data?.data?.filter(row => dayjs(row.timeIn).format('DD/MM/YYYY') === dayjs(date).format('DD/MM/YYYY') && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
+          const todayISO = dayjs().format('YYYY-MM-DD');
+          setAttendance(resAttendance.data?.data?.filter(row => dayjs(row.timeIn).format('YYYY-MM-DD') === todayISO && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
         });
 
         safeGet(`${ENDPOINT_URL}/notification`).then(resNotification => {
@@ -551,20 +554,44 @@ function AdminHome() {
     fetchAll();
   }, [date, user.data.role, dispatch]);
 
-  const fetchValue = async () => {
+  const fetchValue = async (scopeOverride) => {
     try {
-      const resItemOutItemReturn = await axios.get(`${ENDPOINT_URL}/item-usage`)
-      setItemValue((resItemOutItemReturn.data || []).map((item) => ({
-        ...item,
-        id: item.itemId,
-        ItemNumber: item.itemUpc?.newCode 
-          ? `${item.itemUpc.newCode}-0${item.itemUpc.itemNumber ?? ''}`
-          : (item.itemCode || item.code || item.ItemNumber || '')
-      })))
+      const effectiveScope = scopeOverride || opsScope;
+      const params = effectiveScope === 'year' ? { year: dayjs(date).format('YYYY') } : {};
+      const resItemOutItemReturn = await axios.get(`${ENDPOINT_URL}/item-usage`, { params });
+      setItemValue((resItemOutItemReturn.data || []).map((item) => {
+        const qty = Number(item.balanceQty) || 0;
+        const sell = Number(item.Sell) || 0;
+        const cost = Number(item.Cost) || 0;
+        const totalRevenue = item.totalRevenue !== undefined ? Number(item.totalRevenue) : Math.round(qty * sell * 100) / 100;
+        const totalCost = item.totalCost !== undefined ? Number(item.totalCost) : Math.round(qty * cost * 100) / 100;
+        const netProfit = item.netProfit !== undefined ? Number(item.netProfit) : Math.round((totalRevenue - totalCost) * 100) / 100;
+        const marginPct = item.marginPct !== undefined ? Number(item.marginPct) : (totalRevenue > 0 ? Math.round((netProfit / totalRevenue) * 10000) / 100 : 0);
+        return {
+          ...item,
+          id: item.itemId,
+          ItemNumber: item.itemUpc?.newCode
+            ? `${item.itemUpc.newCode}-${String(item.itemUpc.itemNumber ?? '').padStart(6, '0')}`
+            : (item.itemCode || item.code || item.ItemNumber || ''),
+          balanceQty: qty,
+          Sell: sell,
+          Cost: cost,
+          totalRevenue,
+          totalCost,
+          netProfit,
+          marginPct
+        };
+      }));
     } catch (error) {
-      console.log(error)
+      console.log(error);
     }
-  }
+  };
+
+  useEffect(() => {
+    if (user?.data?.role === 'CEO') {
+      fetchValue(opsScope);
+    }
+  }, [date, opsScope, user?.data?.role]);
   const payment = [];
 
   payment1.forEach(row => {
@@ -630,6 +657,16 @@ function AdminHome() {
 
 
 
+  const selectedYearStr = dayjs(date).format('YYYY');
+  const matchesOpsYear = (rawDate) => {
+    if (opsScope === 'all') return true;
+    if (!rawDate) return false;
+    return dayjs(rawDate).format('YYYY') === selectedYearStr;
+  };
+
+  const scopedMaintenance = (maintenance || []).filter((row) => matchesOpsYear(row.serviceDate));
+  const scopedPosInvoice = (posInvoice || []).filter((row) => matchesOpsYear(row.invoiceDate));
+
   const projectWithAll = (project || []).map((row) => {
     const relatedExpenses = (expenses || []).filter((row2) => row2.accountNameInfo !== undefined ? row2.accountNameInfo?._id === row._id : null)
     const relatedPurchase = (purchase || []).filter((row3) => row3.projectName?._id === row._id || row3.projectName === row._id)
@@ -641,17 +678,23 @@ function AdminHome() {
       totalExpenses: (relatedExpenses || []).reduce((sum, item) => sum + (parseFloat(item.total) || 0), 0),
       totalItemCost: (relatedPurchase || []).reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0)
     })
-  })
+  }).filter((row) => {
+    if (opsScope === 'all') return true;
+    const pDate = row.visitDate || row.startDate || row.createdAt || row.relatedPurchase?.[0]?.RelatedInvoice?.invoiceDate;
+    return matchesOpsYear(pDate);
+  });
   const filterInvoice = (invoice || []).filter((row) =>
-    !(purchase || []).some((Item) => Item._id === row.ReferenceName2) && !(relatedMaintenance || []).some((Item2) => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName)
+    !(purchase || []).some((Item) => Item._id === row.ReferenceName2) &&
+    !(relatedMaintenance || []).some((Item2) => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName) &&
+    matchesOpsYear(row.invoiceDate)
   )
 
   const totalSellInvoice = filterInvoice.length > 0 ? filterInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0
   const totalCostInvoice = filterInvoice.length > 0 ? filterInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0
   const invoiceRevenue = totalSellInvoice - totalCostInvoice
 
-  const totalPOSSellInvoice = (posInvoice || []).length > 0 ? posInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0
-  const totalPOSCostInvoice = (posInvoice || []).length > 0 ? posInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0
+  const totalPOSSellInvoice = scopedPosInvoice.length > 0 ? scopedPosInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0
+  const totalPOSCostInvoice = scopedPosInvoice.length > 0 ? scopedPosInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0
   const invoicePOSRevenue = totalPOSSellInvoice - totalPOSCostInvoice
 
   const projectCostInfo = projectWithAll.length > 0 ? projectWithAll.reduce((acc, row) => { return acc + (row.relatedPurchase || []).reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) }, 0) : 0
@@ -659,9 +702,10 @@ function AdminHome() {
   const projectSellInfo = projectWithAll.length > 0 ? projectWithAll.reduce((acc, row) => { return acc + (row.relatedPurchase || []).filter((item) => item.RelatedInvoice !== undefined).reduce((sum, item) => sum + (parseFloat(item.RelatedInvoice?.totalInvoice) || 0), 0) }, 0) : 0
   const projectRevenue = projectSellInfo - (projectCostInfo + projectExpensesInfo)
 
-  const totalMaintenanceRevenue = (maintenance || []).length > 0 ? maintenance.reduce((sum, row) => sum + (parseFloat(row.infoSell) || 0), 0) : 0
-  const totalMaintenanceCost = (maintenance || []).length > 0 ? maintenance.reduce((sum, row) => sum + (parseFloat(row.infoCost) || 0), 0) : 0
-  const totalMaintenanceLaborFees = (maintenance || []).reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0)
+  const totalMaintenanceRevenue = scopedMaintenance.length > 0 ? scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.infoSell) || 0), 0) : 0
+  const totalMaintenanceCost = scopedMaintenance.length > 0 ? scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.infoCost) || 0), 0) : 0
+  const totalMaintenanceLaborFees = scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0)
+  const totalMaintenanceOperatingGain = totalMaintenanceRevenue - totalMaintenanceCost - totalMaintenanceLaborFees
 
 
   const monthsOfYear = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -1000,10 +1044,10 @@ function AdminHome() {
     { label: 'Credit Accounts', value: totalCreditAccounts, color: '#0d47a1' },
   ];
   const data2 = [
-    { label: 'Total Sell', value: totalMaintenanceRevenue },
-    { label: 'Total Cost', value: totalMaintenanceCost },
-    { label: 'Labor Fees', value: totalMaintenanceLaborFees },
-    { label: 'Total Gain', value: totalMaintenanceRevenue - totalMaintenanceCost },
+    { label: 'Total Sell', value: Math.max(0, totalMaintenanceRevenue) },
+    { label: 'Total Cost', value: Math.max(0, totalMaintenanceCost) },
+    { label: 'Labor Fees', value: Math.max(0, totalMaintenanceLaborFees) },
+    { label: 'Operating Gain', value: Math.max(0, totalMaintenanceOperatingGain) },
   ];
   const data3 = [
     { label: 'Total Sell', value: projectSellInfo },
@@ -1040,21 +1084,76 @@ function AdminHome() {
     setOpen(!open);
   };
   const columnsItemOut = [
-    { field: 'ItemNumber', headerName: '#', width: 80 },
-    { field: 'itemName', headerName: 'Item Name', width: open ? 250 : 250, renderCell: (params) => params.row.itemName.toUpperCase() },
-    { field: 'balanceQty', headerName: 'Total Sell', width: open ? 120 : 100, renderCell: (params) => params.row.balanceQty?.toFixed(2) },
-    { field: 'Sell', headerName: 'Sell Rate', width: 100, renderCell: (params) => `$${params.row.Sell?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'Value', headerName: 'Value', width: 150, renderCell: (params) => parseFloat(params.row.balanceQty * params.row.Sell).toFixed(2) }
+    { field: 'ItemNumber', headerName: '#', width: 95 },
+    { field: 'itemName', headerName: 'Item Name', width: 210, renderCell: (params) => String(params.row?.itemName || '').toUpperCase() },
+    { field: 'balanceQty', headerName: 'Qty Sold', width: 90, renderCell: (params) => (Number(params.row?.balanceQty) || 0).toFixed(2) },
+    { field: 'Sell', headerName: 'Sell Rate', width: 95, renderCell: (params) => fmtUsd(params.row?.Sell) },
+    { field: 'Cost', headerName: 'Cost Rate', width: 95, renderCell: (params) => fmtUsd(params.row?.Cost) },
+    { field: 'totalRevenue', headerName: 'Total Revenue', width: 120, renderCell: (params) => fmtUsd(params.row?.totalRevenue) },
+    { field: 'totalCost', headerName: 'Total Cost', width: 115, renderCell: (params) => fmtUsd(params.row?.totalCost) },
+    {
+      field: 'netProfit',
+      headerName: 'Net Profit',
+      width: 115,
+      renderCell: (params) => {
+        const profit = Number(params.row?.netProfit) || 0;
+        const loss = profit < 0 || ((Number(params.row?.Cost) || 0) >= (Number(params.row?.Sell) || 0) && (Number(params.row?.Cost) || 0) > 0);
+        return <span style={{ fontWeight: 700, color: loss ? '#dc2626' : '#059669' }}>{fmtUsd(profit)}</span>;
+      }
+    },
+    {
+      field: 'marginPct',
+      headerName: 'Margin %',
+      width: 95,
+      renderCell: (params) => {
+        const pct = Number(params.row?.marginPct) || 0;
+        const loss = pct <= 0 || ((Number(params.row?.Cost) || 0) >= (Number(params.row?.Sell) || 0) && (Number(params.row?.Cost) || 0) > 0);
+        return (
+          <span style={{
+            padding: '2px 8px',
+            borderRadius: '12px',
+            fontWeight: 700,
+            fontSize: '11.5px',
+            backgroundColor: loss ? '#fee2e2' : '#dcfce7',
+            color: loss ? '#b91c1c' : '#15803d'
+          }}>
+            {pct.toFixed(1)}%
+          </span>
+        );
+      }
+    },
+    {
+      field: 'view',
+      headerName: 'View',
+      width: 55,
+      renderCell: (params) => (
+        <ViewTooltip title="Open Item in Store">
+          <span>
+            <IconButton size="small" component={NavLink} to={`/ItemInformationVIew/${params.row.id}`}>
+              <Visibility style={{ color: '#202a5a', fontSize: 18 }} />
+            </IconButton>
+          </span>
+        </ViewTooltip>
+      )
+    }
   ]
   const columnMaintenance = [
     { field: 'serviceNumber', headerName: 'Service#', width: 80 },
     { field: 'dateField', headerName: 'Service Date', width: 100 },
     { field: 'customer', headerName: 'Customer Name', width: open ? 200 : 260, valueGetter: (params) => params.row?.customerName?.Customer || params.row?.customerName?.customerName || (typeof params.row?.customerName === 'string' ? params.row.customerName : 'No Customer') },
     { field: 'defectDescription', headerName: 'Defect', width: open ? 130 : 200 },
-    { field: 'infoSell', headerName: 'Total Sell', width: 150, renderCell: (params) => `$${(parseFloat(params.row?.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'infoCost', headerName: 'Total Cost', width: 150, renderCell: (params) => `$${(parseFloat(params.row?.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'revenue', headerName: 'Revenue', width: 150, renderCell: (params) => `$${(parseFloat(parseFloat(params.row?.infoSell || 0) - (params.row?.infoCost || 0)) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'totalLaborFeesGenerale', headerName: 'Labor Fees', width: 150, renderCell: (params) => `$${params.row?.totalLaborFeesGenerale !== undefined ? (parseFloat(params.row.totalLaborFeesGenerale) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 'Undefined'}` },
+    { field: 'infoSell', headerName: 'Total Sell', width: 130, renderCell: (params) => fmtUsd(params.row?.infoSell) },
+    { field: 'infoCost', headerName: 'Total Cost', width: 130, renderCell: (params) => fmtUsd(params.row?.infoCost) },
+    { field: 'totalLaborFeesGenerale', headerName: 'Labor Fees', width: 130, renderCell: (params) => fmtUsd(params.row?.totalLaborFeesGenerale) },
+    {
+      field: 'revenue',
+      headerName: 'Operating Gain',
+      width: 140,
+      renderCell: (params) => {
+        const gain = (parseFloat(params.row?.infoSell) || 0) - (parseFloat(params.row?.infoCost) || 0) - (parseFloat(params.row?.totalLaborFeesGenerale) || 0);
+        return <span style={{ fontWeight: 700, color: gain >= 0 ? '#059669' : '#dc2626' }}>{fmtUsd(gain)}</span>;
+      }
+    },
     {
       field: 'view', headerName: 'View', width: 50, renderCell: (params) => (
         <ViewTooltip title="View">
@@ -1117,14 +1216,39 @@ function AdminHome() {
     }
   ]
   const columnPOSInvoice = [
-    { field: 'factureNumber', headerName: 'Invoice#', width: 80 },
+    { field: 'factureNumber', headerName: 'Invoice#', width: 95 },
     { field: 'dateField', headerName: 'Invoice Date', width: 100 },
-    { field: 'time', headerName: 'Time', width: 100, valueGetter: (params) => dayjs(params.row.invoiceDate).format('HH:mm') },
-    { field: 'customer', headerName: 'Customer Name', width: open ? 250 : 260, valueGetter: (params) => params.row?.customerName?.Customer || params.row?.customerName?.customerName || (typeof params.row?.customerName === 'string' ? params.row.customerName : '') },
-    { field: 'totalInvoice', headerName: 'Invoice Amount', width: 150, renderCell: (params) => `$${((parseFloat(params.row?.totalInvoice) || 0) / (parseFloat(params.row?.rate) || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'infoSell', headerName: 'Total Paid', width: 150, renderCell: (params) => `$${(parseFloat(params.row?.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'infoCost', headerName: 'Total Cost', width: 150, renderCell: (params) => `$${(parseFloat(params.row?.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'revenue', headerName: 'Revenue', width: 150, renderCell: (params) => `$${((parseFloat(params.row?.infoSell) || 0) - (parseFloat(params.row?.infoCost) || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` }
+    { field: 'time', headerName: 'Time', width: 85, valueGetter: (params) => dayjs(params.row.invoiceDate).format('HH:mm') },
+    { field: 'customer', headerName: 'Customer Name', width: open ? 220 : 240, valueGetter: (params) => params.row?.customerName?.Customer || params.row?.customerName?.customerName || (typeof params.row?.customerName === 'string' ? params.row.customerName : '') },
+    { field: 'totalInvoice', headerName: 'Invoice Amount', width: 135, renderCell: (params) => fmtUsd((parseFloat(params.row?.totalInvoice) || 0) / (parseFloat(params.row?.rate) > 0 ? parseFloat(params.row.rate) : 2800)) },
+    { field: 'infoSell', headerName: 'Total Paid', width: 130, renderCell: (params) => fmtUsd(params.row?.infoSell) },
+    { field: 'infoCost', headerName: 'Total Cost', width: 130, renderCell: (params) => fmtUsd(params.row?.infoCost) },
+    { field: 'revenue', headerName: 'Revenue', width: 130, renderCell: (params) => fmtUsd((parseFloat(params.row?.infoSell) || 0) - (parseFloat(params.row?.infoCost) || 0)) },
+    {
+      field: 'view',
+      headerName: 'View',
+      width: 55,
+      renderCell: (params) => (
+        <ViewTooltip title="Open in POS Report (Item Cost / Sell Breakdown)">
+          <span>
+            <IconButton
+              size="small"
+              onClick={() => {
+                setFocusPosRecord({
+                  _id: params.row._id,
+                  reference: params.row.factureNumber,
+                  date: params.row.invoiceDate
+                });
+                setInfoName('Revenue');
+                setShowInfo(11);
+              }}
+            >
+              <Visibility style={{ color: '#202a5a', fontSize: 18 }} />
+            </IconButton>
+          </span>
+        </ViewTooltip>
+      )
+    }
   ]
   const columnCustomer = [
     { field: 'customer', headerName: 'Customer Name', width: open ? 160 : 220, valueGetter: (params) => params.row.Customer },
@@ -1798,9 +1922,18 @@ function AdminHome() {
 
                             <Grid item xs={12} lg={8}>
                               <Card sx={{ borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2, backgroundColor: '#ffffff' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                                  <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>Inventory Valuation Overview</Typography>
-                                  {itemsValue.length === 0 && <Button variant="outlined" size="small" onClick={fetchValue}>Load Values</Button>}
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
+                                  <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>
+                                    Inventory Valuation &amp; Profitability ({opsScope === 'year' ? `Year ${selectedYearStr}` : 'All-Time'})
+                                  </Typography>
+                                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                                    <Button size="small" variant={opsScope === 'year' ? 'contained' : 'outlined'} onClick={() => setOpsScope('year')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>
+                                      Year {selectedYearStr}
+                                    </Button>
+                                    <Button size="small" variant={opsScope === 'all' ? 'contained' : 'outlined'} onClick={() => setOpsScope('all')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>
+                                      All-Time
+                                    </Button>
+                                  </div>
                                 </div>
                                 <TableContainer sx={{ height: '380px', width: '100%', borderRadius: '8px' }}>
                                   <DataGrid
@@ -1826,9 +1959,15 @@ function AdminHome() {
 
                             {/* Section: Maintenance */}
                             <Grid item xs={12}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
-                                <PriceChange sx={{ color: '#0f172a', fontSize: '26px' }} />
-                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Maintenance Operations</Typography>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <PriceChange sx={{ color: '#0f172a', fontSize: '26px' }} />
+                                  <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Maintenance Operations ({opsScope === 'year' ? `Year ${selectedYearStr}` : 'All-Time'})</Typography>
+                                </div>
+                                <div style={{ display: 'flex', gap: '6px' }}>
+                                  <Button size="small" variant={opsScope === 'year' ? 'contained' : 'outlined'} onClick={() => setOpsScope('year')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>Year {selectedYearStr}</Button>
+                                  <Button size="small" variant={opsScope === 'all' ? 'contained' : 'outlined'} onClick={() => setOpsScope('all')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>All-Time</Button>
+                                </div>
                               </div>
                             </Grid>
                             <Grid item xs={12} lg={4}>
@@ -1880,8 +2019,8 @@ function AdminHome() {
                                 </Grid>
                                 <Grid item xs={6}>
                                   <Card sx={{ borderRadius: '12px', border: '1px solid #e2e8f0', p: 2, cursor: 'pointer' }} onClick={() => handleClick(7, 'Revenue')}>
-                                    <Typography sx={{ fontSize: '0.8rem', color: '#64748b' }}>Operating Gain</Typography>
-                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#059669' }}>${(totalMaintenanceRevenue - totalMaintenanceCost)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</Typography>
+                                    <Typography sx={{ fontSize: '0.8rem', color: '#64748b' }}>Operating Gain (Sell - Cost - Labor)</Typography>
+                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 'bold', color: totalMaintenanceOperatingGain >= 0 ? '#059669' : '#dc2626' }}>{fmtUsd(totalMaintenanceOperatingGain)}</Typography>
                                   </Card>
                                 </Grid>
                               </Grid>
@@ -1890,7 +2029,7 @@ function AdminHome() {
                               <Card sx={{ borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2, backgroundColor: '#ffffff' }}>
                                 <TableContainer sx={{ height: '400px', width: '100%', borderRadius: '8px' }}>
                                   <DataGrid
-                                    rows={maintenance}
+                                    rows={scopedMaintenance}
                                     columns={columnMaintenance}
                                     sx={{ border: 'none', '& .MuiDataGrid-columnHeaders': { backgroundColor: '#f8fafc', fontWeight: 'bold' } }}
                                   />
@@ -1900,9 +2039,15 @@ function AdminHome() {
 
                             {/* Section: Project */}
                             <Grid item xs={12}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
-                                <Sell sx={{ color: '#0f172a', fontSize: '26px' }} />
-                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Project Management</Typography>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <Sell sx={{ color: '#0f172a', fontSize: '26px' }} />
+                                  <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Project Management ({opsScope === 'year' ? `Year ${selectedYearStr}` : 'All-Time'})</Typography>
+                                </div>
+                                <div style={{ display: 'flex', gap: '6px' }}>
+                                  <Button size="small" variant={opsScope === 'year' ? 'contained' : 'outlined'} onClick={() => setOpsScope('year')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>Year {selectedYearStr}</Button>
+                                  <Button size="small" variant={opsScope === 'all' ? 'contained' : 'outlined'} onClick={() => setOpsScope('all')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>All-Time</Button>
+                                </div>
                               </div>
                             </Grid>
                             <Grid item xs={12} lg={4}>
@@ -1974,9 +2119,15 @@ function AdminHome() {
 
                             {/* Section: Invoices */}
                             <Grid item xs={12}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
-                                <Receipt sx={{ color: '#0f172a', fontSize: '26px' }} />
-                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Commercial Invoices</Typography>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <Receipt sx={{ color: '#0f172a', fontSize: '26px' }} />
+                                  <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Commercial Invoices ({opsScope === 'year' ? `Year ${selectedYearStr}` : 'All-Time'})</Typography>
+                                </div>
+                                <div style={{ display: 'flex', gap: '6px' }}>
+                                  <Button size="small" variant={opsScope === 'year' ? 'contained' : 'outlined'} onClick={() => setOpsScope('year')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>Year {selectedYearStr}</Button>
+                                  <Button size="small" variant={opsScope === 'all' ? 'contained' : 'outlined'} onClick={() => setOpsScope('all')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>All-Time</Button>
+                                </div>
                               </div>
                             </Grid>
                             <Grid item xs={12} lg={4}>
@@ -2042,9 +2193,15 @@ function AdminHome() {
 
                             {/* Section: Point of Sale (Shop) */}
                             <Grid item xs={12}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
-                                <Storefront sx={{ color: '#0f172a', fontSize: '26px' }} />
-                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Point of Sale (Shop)</Typography>
+                              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <Storefront sx={{ color: '#0f172a', fontSize: '26px' }} />
+                                  <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Point of Sale (Shop) ({opsScope === 'year' ? `Year ${selectedYearStr}` : 'All-Time'})</Typography>
+                                </div>
+                                <div style={{ display: 'flex', gap: '6px' }}>
+                                  <Button size="small" variant={opsScope === 'year' ? 'contained' : 'outlined'} onClick={() => setOpsScope('year')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>Year {selectedYearStr}</Button>
+                                  <Button size="small" variant={opsScope === 'all' ? 'contained' : 'outlined'} onClick={() => setOpsScope('all')} sx={{ textTransform: 'none', borderRadius: '16px', fontSize: '11.5px', py: 0.25 }}>All-Time</Button>
+                                </div>
                               </div>
                             </Grid>
                             <Grid item xs={12} lg={4}>
@@ -2100,7 +2257,7 @@ function AdminHome() {
                               <Card sx={{ borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2, backgroundColor: '#ffffff' }}>
                                 <TableContainer sx={{ height: '400px', width: '100%', borderRadius: '8px' }}>
                                   <DataGrid
-                                    rows={posInvoice}
+                                    rows={scopedPosInvoice}
                                     columns={columnPOSInvoice}
                                     sx={{ border: 'none', '& .MuiDataGrid-columnHeaders': { backgroundColor: '#f8fafc', fontWeight: 'bold' } }}
                                   />

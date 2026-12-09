@@ -9,6 +9,7 @@ const itemPurchaseSchema = require('../model/itemPurchaseSchema');
 const payRollSchema = require('../model/payRollSchema');
 const customerSchema = require('../model/Model');
 const rateSchema = require('../model/rateSchema');
+const itemSchema = require('../model/itemSchema');
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -48,9 +49,19 @@ function parseDate(v) {
 }
 
 function parseYear(rawYear) {
+  if (rawYear !== undefined && rawYear !== null) {
+    const s = String(rawYear).trim().toUpperCase();
+    if (s === 'ALL') return 'ALL';
+  }
   const y = parseInt(rawYear, 10);
   if (Number.isFinite(y) && y >= 2000 && y <= 2100) return y;
   return new Date().getFullYear();
+}
+
+function matchesTargetYear(dateObj, year) {
+  if (!dateObj) return false;
+  if (year === 'ALL') return true;
+  return dateObj.getFullYear() === year;
 }
 
 function parseMonthIndex(rawMonth) {
@@ -181,7 +192,7 @@ async function computeFinancialModel(year, rawBranchId) {
   const branchFilter = buildBranchFilter(rawBranchId);
   const branchRate = await resolveBranchExchangeRate(rawBranchId);
 
-  const [invoices, posDocs, payments, expenses, itemPurchases, payRolls, customers] = await Promise.all([
+  const [invoices, posDocs, payments, expenses, itemPurchases, payRolls, customers, storeItems] = await Promise.all([
     invoiceSchema.find(branchFilter, {
       invoiceNumber: 1, invoiceName: 1, invoiceDate: 1, invoiceDueDate: 1, invoiceSubject: 1,
       status: 1, totalInvoice: 1, total: 1, subTotal: 1, balanceDue: 1, tax: 1, CheckTvA: 1,
@@ -213,6 +224,9 @@ async function computeFinancialModel(year, rawBranchId) {
     }).lean(),
     customerSchema.find(branchFilter, {
       Customer: 1, customerName: 1, customerFullName: 1, companyName: 1, credit: 1, branchId: 1
+    }).lean(),
+    itemSchema.find(branchFilter, {
+      typeItem: 1, itemQuantity: 1, itemCostPrice: 1
     }).lean()
   ]);
 
@@ -282,7 +296,7 @@ async function computeFinancialModel(year, rawBranchId) {
     }
 
     const d = parseDate(inv.invoiceDate);
-    if (!d || d.getFullYear() !== year) continue;
+    if (!matchesTargetYear(d, year)) continue;
     const mIdx = d.getMonth();
 
     const vatUSD = resolveVatInclusive(inv, grossUSD);
@@ -349,7 +363,7 @@ async function computeFinancialModel(year, rawBranchId) {
     if (!ACTIVE_POS_STATUSES.has(statusLower)) continue;
 
     const d = parseDate(pos.invoiceDate);
-    if (!d || d.getFullYear() !== year) continue;
+    if (!matchesTargetYear(d, year)) continue;
     const mIdx = d.getMonth();
 
     const rate = resolveRate(pos.rate, branchRate);
@@ -452,7 +466,7 @@ async function computeFinancialModel(year, rawBranchId) {
     if (statusLower === 'voided' || statusLower === 'void' || statusLower === 'pending') continue;
 
     const d = parseDate(pay.paymentDate);
-    if (!d || d.getFullYear() !== year) continue;
+    if (!matchesTargetYear(d, year)) continue;
     const mIdx = d.getMonth();
 
     const payNum = 'PAY-' + String(pay.paymentNumber || '').padStart(6, '0');
@@ -526,7 +540,7 @@ async function computeFinancialModel(year, rawBranchId) {
   // 4. Daily Expenses (OpEx + Cash Out + Input VAT)
   for (const exp of expenses) {
     const d = parseDate(exp.expenseDate);
-    if (!d || d.getFullYear() !== year) continue;
+    if (!matchesTargetYear(d, year)) continue;
     const mIdx = d.getMonth();
 
     const expNum = 'D-' + String(exp.expenseNumber || '').padStart(6, '0');
@@ -583,7 +597,7 @@ async function computeFinancialModel(year, rawBranchId) {
       : (safeNum(pr.totalNet) > 0 ? safeNum(pr.totalNet) / resolveRate(pr.rate, branchRate) : 0);
 
     const accrualDate = parseDate(pr.month) || parseDate(pr.payDate);
-    if (accrualDate && accrualDate.getFullYear() === year && accruedUSD > 0) {
+    if (accrualDate && matchesTargetYear(accrualDate, year) && accruedUSD > 0) {
       const mIdx = accrualDate.getMonth();
       mPayrollAccrual[mIdx] += accruedUSD;
       records.payrollAccrual.push({
@@ -601,7 +615,7 @@ async function computeFinancialModel(year, rawBranchId) {
     }
 
     const cashDate = parseDate(pr.payDate) || parseDate(pr.month);
-    if (cashDate && cashDate.getFullYear() === year && paidUSD > 0) {
+    if (cashDate && matchesTargetYear(cashDate, year) && paidUSD > 0) {
       const mIdx = cashDate.getMonth();
       mPayrollCash[mIdx] += paidUSD;
       records.payrollCash.push({
@@ -638,7 +652,7 @@ async function computeFinancialModel(year, rawBranchId) {
 
         // Cash Out in target `year` (captures 2025 bills paid in 2026!)
         const pDate = parseDate(p.date);
-        if (pDate && pDate.getFullYear() === year && pUSD > 0.005) {
+        if (pDate && matchesTargetYear(pDate, year) && pUSD > 0.005) {
           const mIdx = pDate.getMonth();
           mSupplierPayments[mIdx] += pUSD;
           records.supplierPayments.push({
@@ -658,7 +672,7 @@ async function computeFinancialModel(year, rawBranchId) {
     } else if (statusLower === 'paid') {
       totalPaidAllTime = totalUSD;
       const ipDate = parseDate(ip.itemPurchaseDate);
-      if (ipDate && ipDate.getFullYear() === year && totalUSD > 0.005) {
+      if (ipDate && matchesTargetYear(ipDate, year) && totalUSD > 0.005) {
         const mIdx = ipDate.getMonth();
         mSupplierPayments[mIdx] += totalUSD;
         records.supplierPayments.push({
@@ -695,7 +709,7 @@ async function computeFinancialModel(year, rawBranchId) {
 
     // YTD Inventory / Stock Purchases & Input VAT
     const ipDate = parseDate(ip.itemPurchaseDate);
-    if (ipDate && ipDate.getFullYear() === year) {
+    if (ipDate && matchesTargetYear(ipDate, year)) {
       const mIdx = ipDate.getMonth();
       mInventoryPurchases[mIdx] += totalUSD;
       records.inventoryPurchases.push({
@@ -810,6 +824,9 @@ async function computeFinancialModel(year, rawBranchId) {
   const accountsReceivableTotal = round2(records.accountsReceivable.reduce((s, r) => s + r.amount, 0));
   const accountsPayableTotal = round2(records.accountsPayable.reduce((s, r) => s + r.amount, 0));
   const customerCreditTotal = round2(records.customerCredit.reduce((s, r) => s + r.amount, 0));
+  const inventoryValueTotal = round2((storeItems || [])
+    .filter(it => String(it.typeItem || '').toLowerCase() === 'goods')
+    .reduce((s, it) => s + (Math.max(0, safeNum(it.itemQuantity)) * Math.max(0, safeNum(it.itemCostPrice))), 0));
   const netVatAnnual = round2(vatCollected.annual - vatPaid.annual);
 
   const summary = {
@@ -870,6 +887,7 @@ async function computeFinancialModel(year, rawBranchId) {
       accountsPayableCount: records.accountsPayable.length,
       customerCreditLiability: customerCreditTotal,
       customerCreditCount: records.customerCredit.length,
+      inventoryValue: inventoryValueTotal,
       inventoryPurchasesYTD: inventoryPurchases.annual,
       inventoryPurchasesCount: records.inventoryPurchases.length,
       monthlyInventoryPurchases: inventoryPurchases.monthly

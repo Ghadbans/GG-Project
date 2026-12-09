@@ -83526,8 +83526,9 @@ function DailyExpensesReportInfo(_ref3) {
     endDate = _useState0[0],
     setEndDate = _useState0[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    if (onMonth) {
-      setMonth(onMonth);
+    var cleanMonth = onMonth && String(onMonth).trim().toLowerCase() !== 'all' ? onMonth : '';
+    if (cleanMonth) {
+      setMonth(cleanMonth);
       setSelectOptions('Month');
       if (selectedYear) setStartDate(new Date(dayjs__WEBPACK_IMPORTED_MODULE_16___default()(selectedYear).format('YYYY'), 0, 1));
     } else if (selectedYear) {
@@ -86187,7 +86188,7 @@ function MaintenanceReportInfo(_ref3) {
     var TLabor = (FilterMaintenanceRevenue || []).reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0);
     setTotalRevenue(TSell);
     setTotalDExpenses(TCost);
-    setTotalPayRoll(TSell - TCost);
+    setTotalPayRoll(TSell - TCost - TLabor);
     setTotalPayment(TLabor);
   }, [FilterMaintenanceRevenue]);
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
@@ -87665,8 +87666,9 @@ function PayRollReportInfo(_ref3) {
     endDate = _useState10[0],
     setEndDate = _useState10[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    if (onMonth) {
-      setMonth(onMonth);
+    var cleanMonth = onMonth && String(onMonth).trim().toLowerCase() !== 'all' ? onMonth : '';
+    if (cleanMonth) {
+      setMonth(cleanMonth);
       setSelectOptions('Month');
       if (selectedYear) setStartDate(new Date(dayjs__WEBPACK_IMPORTED_MODULE_16___default()(selectedYear).format('YYYY'), 0, 1));
     } else if (selectedYear) {
@@ -91257,8 +91259,9 @@ function RevenueExpensesAll(_ref3) {
     endDate = _useState0[0],
     setEndDate = _useState0[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    if (onMonth) {
-      setMonth(onMonth);
+    var cleanMonth = onMonth && String(onMonth).trim().toLowerCase() !== 'all' ? onMonth : '';
+    if (cleanMonth) {
+      setMonth(cleanMonth);
       setSelectOptions('Month');
       if (selectedYear) setStartDate(new Date(dayjs__WEBPACK_IMPORTED_MODULE_18___default()(selectedYear).format('YYYY'), 0, 1));
     } else if (selectedYear) {
@@ -126524,7 +126527,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.52"};
+module.exports = {"rE":"3.7.53"};
 
 /***/ },
 
@@ -126656,7 +126659,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"e3361cd4797e2a10791b","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -137842,7 +137845,7 @@ var uData = (/* unused pure expression or super */ null && ([4000, 3000, 2000, 2
 var pData = (/* unused pure expression or super */ null && ([2400, 1398, 9800, 3908, 4800, 3800, 4300]));
 var xLabels = (/* unused pure expression or super */ null && (['Page A', 'Page B', 'Page C', 'Page D', 'Page E', 'Page F', 'Page G']));
 function AdminHome() {
-  var _user$data3, _ref24;
+  var _user$data3, _user$data5;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var isMobile = (0,utils_isMobile/* useIsMobile */.al)();
   var dispatch = (0,react_redux_es/* useDispatch */.wA)();
@@ -138185,11 +138188,15 @@ function AdminHome() {
     _useState62 = AdminHome_slicedToArray(_useState61, 2),
     focusPosRecord = _useState62[0],
     setFocusPosRecord = _useState62[1];
-  var mainChartContainerRef = react.useRef(null);
-  var _useState63 = (0,react.useState)(740),
+  var _useState63 = (0,react.useState)('year'),
     _useState64 = AdminHome_slicedToArray(_useState63, 2),
-    mainChartWidth = _useState64[0],
-    setMainChartWidth = _useState64[1];
+    opsScope = _useState64[0],
+    setOpsScope = _useState64[1]; // 'year' | 'all'
+  var mainChartContainerRef = react.useRef(null);
+  var _useState65 = (0,react.useState)(740),
+    _useState66 = AdminHome_slicedToArray(_useState65, 2),
+    mainChartWidth = _useState66[0],
+    setMainChartWidth = _useState66[1];
   (0,react.useEffect)(() => {
     var el = mainChartContainerRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -138258,7 +138265,8 @@ function AdminHome() {
               resEmployee = _yield$Promise$all2[0],
               resAttendance = _yield$Promise$all2[1];
             setEmployee(resEmployee.data.data.reverse());
-            setAttendance((_resAttendance$data = resAttendance.data) === null || _resAttendance$data === void 0 || (_resAttendance$data = _resAttendance$data.data) === null || _resAttendance$data === void 0 ? void 0 : _resAttendance$data.filter(row => dayjs_min_default()(row.timeIn).format('DD/MM/YYYY') === dayjs_min_default()(date).format('DD/MM/YYYY') && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
+            var todayISO = dayjs_min_default()().format('YYYY-MM-DD');
+            setAttendance((_resAttendance$data = resAttendance.data) === null || _resAttendance$data === void 0 || (_resAttendance$data = _resAttendance$data.data) === null || _resAttendance$data === void 0 ? void 0 : _resAttendance$data.filter(row => dayjs_min_default()(row.timeIn).format('YYYY-MM-DD') === todayISO && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
             return;
           } catch (error) {
             console.error('Error fetching non-CEO data:', error);
@@ -138376,7 +138384,8 @@ function AdminHome() {
           });
           safeGet("".concat(apiConfig/* ENDPOINT_URL */.m, "/employeeattendance")).then(resAttendance => {
             var _resAttendance$data2;
-            setAttendance((_resAttendance$data2 = resAttendance.data) === null || _resAttendance$data2 === void 0 || (_resAttendance$data2 = _resAttendance$data2.data) === null || _resAttendance$data2 === void 0 ? void 0 : _resAttendance$data2.filter(row => dayjs_min_default()(row.timeIn).format('DD/MM/YYYY') === dayjs_min_default()(date).format('DD/MM/YYYY') && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
+            var todayISO = dayjs_min_default()().format('YYYY-MM-DD');
+            setAttendance((_resAttendance$data2 = resAttendance.data) === null || _resAttendance$data2 === void 0 || (_resAttendance$data2 = _resAttendance$data2.data) === null || _resAttendance$data2 === void 0 ? void 0 : _resAttendance$data2.filter(row => dayjs_min_default()(row.timeIn).format('YYYY-MM-DD') === todayISO && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
           });
           safeGet("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification")).then(resNotification => {
             var _resNotification$data;
@@ -138395,24 +138404,50 @@ function AdminHome() {
     fetchAll();
   }, [date, user.data.role, dispatch]);
   var fetchValue = /*#__PURE__*/function () {
-    var _ref13 = AdminHome_asyncToGenerator(function* () {
+    var _ref13 = AdminHome_asyncToGenerator(function* (scopeOverride) {
       try {
-        var resItemOutItemReturn = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/item-usage"));
+        var effectiveScope = scopeOverride || opsScope;
+        var params = effectiveScope === 'year' ? {
+          year: dayjs_min_default()(date).format('YYYY')
+        } : {};
+        var resItemOutItemReturn = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/item-usage"), {
+          params
+        });
         setItemValue((resItemOutItemReturn.data || []).map(item => {
           var _item$itemUpc2, _item$itemUpc$itemNum2;
+          var qty = Number(item.balanceQty) || 0;
+          var sell = Number(item.Sell) || 0;
+          var cost = Number(item.Cost) || 0;
+          var totalRevenue = item.totalRevenue !== undefined ? Number(item.totalRevenue) : Math.round(qty * sell * 100) / 100;
+          var totalCost = item.totalCost !== undefined ? Number(item.totalCost) : Math.round(qty * cost * 100) / 100;
+          var netProfit = item.netProfit !== undefined ? Number(item.netProfit) : Math.round((totalRevenue - totalCost) * 100) / 100;
+          var marginPct = item.marginPct !== undefined ? Number(item.marginPct) : totalRevenue > 0 ? Math.round(netProfit / totalRevenue * 10000) / 100 : 0;
           return AdminHome_objectSpread(AdminHome_objectSpread({}, item), {}, {
             id: item.itemId,
-            ItemNumber: (_item$itemUpc2 = item.itemUpc) !== null && _item$itemUpc2 !== void 0 && _item$itemUpc2.newCode ? "".concat(item.itemUpc.newCode, "-0").concat((_item$itemUpc$itemNum2 = item.itemUpc.itemNumber) !== null && _item$itemUpc$itemNum2 !== void 0 ? _item$itemUpc$itemNum2 : '') : item.itemCode || item.code || item.ItemNumber || ''
+            ItemNumber: (_item$itemUpc2 = item.itemUpc) !== null && _item$itemUpc2 !== void 0 && _item$itemUpc2.newCode ? "".concat(item.itemUpc.newCode, "-").concat(String((_item$itemUpc$itemNum2 = item.itemUpc.itemNumber) !== null && _item$itemUpc$itemNum2 !== void 0 ? _item$itemUpc$itemNum2 : '').padStart(6, '0')) : item.itemCode || item.code || item.ItemNumber || '',
+            balanceQty: qty,
+            Sell: sell,
+            Cost: cost,
+            totalRevenue,
+            totalCost,
+            netProfit,
+            marginPct
           });
         }));
       } catch (error) {
         console.log(error);
       }
     });
-    return function fetchValue() {
+    return function fetchValue(_x) {
       return _ref13.apply(this, arguments);
     };
   }();
+  (0,react.useEffect)(() => {
+    var _user$data4;
+    if ((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) === 'CEO') {
+      fetchValue(opsScope);
+    }
+  }, [date, opsScope, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role]);
   var payment = [];
   payment1.forEach(row => {
     payment.push({
@@ -138472,6 +138507,14 @@ function AdminHome() {
       tax: row.tax || 0
     });
   });
+  var selectedYearStr = dayjs_min_default()(date).format('YYYY');
+  var matchesOpsYear = rawDate => {
+    if (opsScope === 'all') return true;
+    if (!rawDate) return false;
+    return dayjs_min_default()(rawDate).format('YYYY') === selectedYearStr;
+  };
+  var scopedMaintenance = (maintenance || []).filter(row => matchesOpsYear(row.serviceDate));
+  var scopedPosInvoice = (posInvoice || []).filter(row => matchesOpsYear(row.invoiceDate));
   var projectWithAll = (project || []).map(row => {
     var relatedExpenses = (expenses || []).filter(row2 => {
       var _row2$accountNameInfo;
@@ -138491,13 +138534,18 @@ function AdminHome() {
       totalExpenses: (relatedExpenses || []).reduce((sum, item) => sum + (parseFloat(item.total) || 0), 0),
       totalItemCost: (relatedPurchase || []).reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0)
     });
+  }).filter(row => {
+    var _row$relatedPurchase;
+    if (opsScope === 'all') return true;
+    var pDate = row.visitDate || row.startDate || row.createdAt || ((_row$relatedPurchase = row.relatedPurchase) === null || _row$relatedPurchase === void 0 || (_row$relatedPurchase = _row$relatedPurchase[0]) === null || _row$relatedPurchase === void 0 || (_row$relatedPurchase = _row$relatedPurchase.RelatedInvoice) === null || _row$relatedPurchase === void 0 ? void 0 : _row$relatedPurchase.invoiceDate);
+    return matchesOpsYear(pDate);
   });
-  var filterInvoice = (invoice || []).filter(row => !(purchase || []).some(Item => Item._id === row.ReferenceName2) && !(relatedMaintenance || []).some(Item2 => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName));
+  var filterInvoice = (invoice || []).filter(row => !(purchase || []).some(Item => Item._id === row.ReferenceName2) && !(relatedMaintenance || []).some(Item2 => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName) && matchesOpsYear(row.invoiceDate));
   var totalSellInvoice = filterInvoice.length > 0 ? filterInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0;
   var totalCostInvoice = filterInvoice.length > 0 ? filterInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0;
   var invoiceRevenue = totalSellInvoice - totalCostInvoice;
-  var totalPOSSellInvoice = (posInvoice || []).length > 0 ? posInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0;
-  var totalPOSCostInvoice = (posInvoice || []).length > 0 ? posInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0;
+  var totalPOSSellInvoice = scopedPosInvoice.length > 0 ? scopedPosInvoice.reduce((sum, item) => sum + (parseFloat(item.infoSell) || 0), 0) : 0;
+  var totalPOSCostInvoice = scopedPosInvoice.length > 0 ? scopedPosInvoice.reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0) : 0;
   var invoicePOSRevenue = totalPOSSellInvoice - totalPOSCostInvoice;
   var projectCostInfo = projectWithAll.length > 0 ? projectWithAll.reduce((acc, row) => {
     return acc + (row.relatedPurchase || []).reduce((sum, item) => sum + (parseFloat(item.infoCost) || 0), 0);
@@ -138512,9 +138560,10 @@ function AdminHome() {
     }, 0);
   }, 0) : 0;
   var projectRevenue = projectSellInfo - (projectCostInfo + projectExpensesInfo);
-  var totalMaintenanceRevenue = (maintenance || []).length > 0 ? maintenance.reduce((sum, row) => sum + (parseFloat(row.infoSell) || 0), 0) : 0;
-  var totalMaintenanceCost = (maintenance || []).length > 0 ? maintenance.reduce((sum, row) => sum + (parseFloat(row.infoCost) || 0), 0) : 0;
-  var totalMaintenanceLaborFees = (maintenance || []).reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0);
+  var totalMaintenanceRevenue = scopedMaintenance.length > 0 ? scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.infoSell) || 0), 0) : 0;
+  var totalMaintenanceCost = scopedMaintenance.length > 0 ? scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.infoCost) || 0), 0) : 0;
+  var totalMaintenanceLaborFees = scopedMaintenance.reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0);
+  var totalMaintenanceOperatingGain = totalMaintenanceRevenue - totalMaintenanceCost - totalMaintenanceLaborFees;
   var monthsOfYear = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   //Month Payment Start
   var TotalMonthPayment = payment ? payment.filter(item => {
@@ -138950,16 +138999,16 @@ function AdminHome() {
   }];
   var data2 = [{
     label: 'Total Sell',
-    value: totalMaintenanceRevenue
+    value: Math.max(0, totalMaintenanceRevenue)
   }, {
     label: 'Total Cost',
-    value: totalMaintenanceCost
+    value: Math.max(0, totalMaintenanceCost)
   }, {
     label: 'Labor Fees',
-    value: totalMaintenanceLaborFees
+    value: Math.max(0, totalMaintenanceLaborFees)
   }, {
-    label: 'Total Gain',
-    value: totalMaintenanceRevenue - totalMaintenanceCost
+    label: 'Operating Gain',
+    value: Math.max(0, totalMaintenanceOperatingGain)
   }];
   var data3 = [{
     label: 'Total Sell',
@@ -139015,33 +139064,105 @@ function AdminHome() {
   var columnsItemOut = [{
     field: 'ItemNumber',
     headerName: '#',
-    width: 80
+    width: 95
   }, {
     field: 'itemName',
     headerName: 'Item Name',
-    width: open ? 250 : 250,
-    renderCell: params => params.row.itemName.toUpperCase()
+    width: 210,
+    renderCell: params => {
+      var _params$row;
+      return String(((_params$row = params.row) === null || _params$row === void 0 ? void 0 : _params$row.itemName) || '').toUpperCase();
+    }
   }, {
     field: 'balanceQty',
-    headerName: 'Total Sell',
-    width: open ? 120 : 100,
+    headerName: 'Qty Sold',
+    width: 90,
     renderCell: params => {
-      var _params$row$balanceQt;
-      return (_params$row$balanceQt = params.row.balanceQty) === null || _params$row$balanceQt === void 0 ? void 0 : _params$row$balanceQt.toFixed(2);
+      var _params$row2;
+      return (Number((_params$row2 = params.row) === null || _params$row2 === void 0 ? void 0 : _params$row2.balanceQty) || 0).toFixed(2);
     }
   }, {
     field: 'Sell',
     headerName: 'Sell Rate',
-    width: 100,
+    width: 95,
     renderCell: params => {
-      var _params$row$Sell;
-      return "$".concat((_params$row$Sell = params.row.Sell) === null || _params$row$Sell === void 0 ? void 0 : _params$row$Sell.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row3;
+      return fmtUsd((_params$row3 = params.row) === null || _params$row3 === void 0 ? void 0 : _params$row3.Sell);
     }
   }, {
-    field: 'Value',
-    headerName: 'Value',
-    width: 150,
-    renderCell: params => parseFloat(params.row.balanceQty * params.row.Sell).toFixed(2)
+    field: 'Cost',
+    headerName: 'Cost Rate',
+    width: 95,
+    renderCell: params => {
+      var _params$row4;
+      return fmtUsd((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.Cost);
+    }
+  }, {
+    field: 'totalRevenue',
+    headerName: 'Total Revenue',
+    width: 120,
+    renderCell: params => {
+      var _params$row5;
+      return fmtUsd((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.totalRevenue);
+    }
+  }, {
+    field: 'totalCost',
+    headerName: 'Total Cost',
+    width: 115,
+    renderCell: params => {
+      var _params$row6;
+      return fmtUsd((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.totalCost);
+    }
+  }, {
+    field: 'netProfit',
+    headerName: 'Net Profit',
+    width: 115,
+    renderCell: params => {
+      var _params$row7, _params$row8, _params$row9, _params$row0;
+      var profit = Number((_params$row7 = params.row) === null || _params$row7 === void 0 ? void 0 : _params$row7.netProfit) || 0;
+      var loss = profit < 0 || (Number((_params$row8 = params.row) === null || _params$row8 === void 0 ? void 0 : _params$row8.Cost) || 0) >= (Number((_params$row9 = params.row) === null || _params$row9 === void 0 ? void 0 : _params$row9.Sell) || 0) && (Number((_params$row0 = params.row) === null || _params$row0 === void 0 ? void 0 : _params$row0.Cost) || 0) > 0;
+      return /*#__PURE__*/react.createElement("span", {
+        style: {
+          fontWeight: 700,
+          color: loss ? '#dc2626' : '#059669'
+        }
+      }, fmtUsd(profit));
+    }
+  }, {
+    field: 'marginPct',
+    headerName: 'Margin %',
+    width: 95,
+    renderCell: params => {
+      var _params$row1, _params$row10, _params$row11, _params$row12;
+      var pct = Number((_params$row1 = params.row) === null || _params$row1 === void 0 ? void 0 : _params$row1.marginPct) || 0;
+      var loss = pct <= 0 || (Number((_params$row10 = params.row) === null || _params$row10 === void 0 ? void 0 : _params$row10.Cost) || 0) >= (Number((_params$row11 = params.row) === null || _params$row11 === void 0 ? void 0 : _params$row11.Sell) || 0) && (Number((_params$row12 = params.row) === null || _params$row12 === void 0 ? void 0 : _params$row12.Cost) || 0) > 0;
+      return /*#__PURE__*/react.createElement("span", {
+        style: {
+          padding: '2px 8px',
+          borderRadius: '12px',
+          fontWeight: 700,
+          fontSize: '11.5px',
+          backgroundColor: loss ? '#fee2e2' : '#dcfce7',
+          color: loss ? '#b91c1c' : '#15803d'
+        }
+      }, pct.toFixed(1), "%");
+    }
+  }, {
+    field: 'view',
+    headerName: 'View',
+    width: 55,
+    renderCell: params => /*#__PURE__*/react.createElement(ViewTooltip, {
+      title: "Open Item in Store"
+    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      component: react_router_dom_dist/* NavLink */.k2,
+      to: "/ItemInformationVIew/".concat(params.row.id)
+    }, /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+      style: {
+        color: '#202a5a',
+        fontSize: 18
+      }
+    }))))
   }];
   var columnMaintenance = [{
     field: 'serviceNumber',
@@ -139056,8 +139177,8 @@ function AdminHome() {
     headerName: 'Customer Name',
     width: open ? 200 : 260,
     valueGetter: params => {
-      var _params$row, _params$row2, _params$row3;
-      return ((_params$row = params.row) === null || _params$row === void 0 || (_params$row = _params$row.customerName) === null || _params$row === void 0 ? void 0 : _params$row.Customer) || ((_params$row2 = params.row) === null || _params$row2 === void 0 || (_params$row2 = _params$row2.customerName) === null || _params$row2 === void 0 ? void 0 : _params$row2.customerName) || (typeof ((_params$row3 = params.row) === null || _params$row3 === void 0 ? void 0 : _params$row3.customerName) === 'string' ? params.row.customerName : 'No Customer');
+      var _params$row13, _params$row14, _params$row15;
+      return ((_params$row13 = params.row) === null || _params$row13 === void 0 || (_params$row13 = _params$row13.customerName) === null || _params$row13 === void 0 ? void 0 : _params$row13.Customer) || ((_params$row14 = params.row) === null || _params$row14 === void 0 || (_params$row14 = _params$row14.customerName) === null || _params$row14 === void 0 ? void 0 : _params$row14.customerName) || (typeof ((_params$row15 = params.row) === null || _params$row15 === void 0 ? void 0 : _params$row15.customerName) === 'string' ? params.row.customerName : 'No Customer');
     }
   }, {
     field: 'defectDescription',
@@ -139066,34 +139187,40 @@ function AdminHome() {
   }, {
     field: 'infoSell',
     headerName: 'Total Sell',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row4;
-      return "$".concat((parseFloat((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row16;
+      return fmtUsd((_params$row16 = params.row) === null || _params$row16 === void 0 ? void 0 : _params$row16.infoSell);
     }
   }, {
     field: 'infoCost',
     headerName: 'Total Cost',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row5;
-      return "$".concat((parseFloat((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    }
-  }, {
-    field: 'revenue',
-    headerName: 'Revenue',
-    width: 150,
-    renderCell: params => {
-      var _params$row6, _params$row7;
-      return "$".concat((parseFloat(parseFloat(((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.infoSell) || 0) - (((_params$row7 = params.row) === null || _params$row7 === void 0 ? void 0 : _params$row7.infoCost) || 0)) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row17;
+      return fmtUsd((_params$row17 = params.row) === null || _params$row17 === void 0 ? void 0 : _params$row17.infoCost);
     }
   }, {
     field: 'totalLaborFeesGenerale',
     headerName: 'Labor Fees',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row8;
-      return "$".concat(((_params$row8 = params.row) === null || _params$row8 === void 0 ? void 0 : _params$row8.totalLaborFeesGenerale) !== undefined ? (parseFloat(params.row.totalLaborFeesGenerale) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 'Undefined');
+      var _params$row18;
+      return fmtUsd((_params$row18 = params.row) === null || _params$row18 === void 0 ? void 0 : _params$row18.totalLaborFeesGenerale);
+    }
+  }, {
+    field: 'revenue',
+    headerName: 'Operating Gain',
+    width: 140,
+    renderCell: params => {
+      var _params$row19, _params$row20, _params$row21;
+      var gain = (parseFloat((_params$row19 = params.row) === null || _params$row19 === void 0 ? void 0 : _params$row19.infoSell) || 0) - (parseFloat((_params$row20 = params.row) === null || _params$row20 === void 0 ? void 0 : _params$row20.infoCost) || 0) - (parseFloat((_params$row21 = params.row) === null || _params$row21 === void 0 ? void 0 : _params$row21.totalLaborFeesGenerale) || 0);
+      return /*#__PURE__*/react.createElement("span", {
+        style: {
+          fontWeight: 700,
+          color: gain >= 0 ? '#059669' : '#dc2626'
+        }
+      }, fmtUsd(gain));
     }
   }, {
     field: 'view',
@@ -139117,8 +139244,8 @@ function AdminHome() {
     headerName: 'Customer Name',
     width: open ? 200 : 240,
     valueGetter: params => {
-      var _params$row9, _params$row0, _params$row1;
-      return ((_params$row9 = params.row) === null || _params$row9 === void 0 || (_params$row9 = _params$row9.customerName) === null || _params$row9 === void 0 ? void 0 : _params$row9.Customer) || ((_params$row0 = params.row) === null || _params$row0 === void 0 || (_params$row0 = _params$row0.customerName) === null || _params$row0 === void 0 ? void 0 : _params$row0.customerName) || (typeof ((_params$row1 = params.row) === null || _params$row1 === void 0 ? void 0 : _params$row1.customerName) === 'string' ? params.row.customerName : 'No Customer');
+      var _params$row22, _params$row23, _params$row24;
+      return ((_params$row22 = params.row) === null || _params$row22 === void 0 || (_params$row22 = _params$row22.customerName) === null || _params$row22 === void 0 ? void 0 : _params$row22.Customer) || ((_params$row23 = params.row) === null || _params$row23 === void 0 || (_params$row23 = _params$row23.customerName) === null || _params$row23 === void 0 ? void 0 : _params$row23.customerName) || (typeof ((_params$row24 = params.row) === null || _params$row24 === void 0 ? void 0 : _params$row24.customerName) === 'string' ? params.row.customerName : 'No Customer');
     }
   }, {
     field: 'projectName',
@@ -139149,8 +139276,8 @@ function AdminHome() {
     headerName: 'Total Expenses',
     width: 150,
     renderCell: params => {
-      var _params$row10;
-      return "$".concat((parseFloat((_params$row10 = params.row) === null || _params$row10 === void 0 ? void 0 : _params$row10.totalExpenses) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row25;
+      return "$".concat((parseFloat((_params$row25 = params.row) === null || _params$row25 === void 0 ? void 0 : _params$row25.totalExpenses) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'Gain',
@@ -139159,8 +139286,8 @@ function AdminHome() {
     renderCell: params => {
       var _params$row$relatedPu3;
       return (_params$row$relatedPu3 = params.row.relatedPurchase) === null || _params$row$relatedPu3 === void 0 ? void 0 : _params$row$relatedPu3.map(item => {
-        var _params$row11;
-        return item.RelatedInvoice ? '$' + (parseFloat(parseFloat(item.RelatedInvoice.totalInvoice || 0) - (Number(item.infoCost || 0) + Number(((_params$row11 = params.row) === null || _params$row11 === void 0 ? void 0 : _params$row11.totalExpenses) || 0))) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0;
+        var _params$row26;
+        return item.RelatedInvoice ? '$' + (parseFloat(parseFloat(item.RelatedInvoice.totalInvoice || 0) - (Number(item.infoCost || 0) + Number(((_params$row26 = params.row) === null || _params$row26 === void 0 ? void 0 : _params$row26.totalExpenses) || 0))) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0;
       });
     }
   }, {
@@ -139193,8 +139320,8 @@ function AdminHome() {
     headerName: 'Customer Name',
     width: open ? 200 : 260,
     valueGetter: params => {
-      var _params$row12, _params$row13, _params$row14;
-      return ((_params$row12 = params.row) === null || _params$row12 === void 0 || (_params$row12 = _params$row12.customerName) === null || _params$row12 === void 0 ? void 0 : _params$row12.Customer) || ((_params$row13 = params.row) === null || _params$row13 === void 0 || (_params$row13 = _params$row13.customerName) === null || _params$row13 === void 0 ? void 0 : _params$row13.customerName) || (typeof ((_params$row14 = params.row) === null || _params$row14 === void 0 ? void 0 : _params$row14.customerName) === 'string' ? params.row.customerName : '');
+      var _params$row27, _params$row28, _params$row29;
+      return ((_params$row27 = params.row) === null || _params$row27 === void 0 || (_params$row27 = _params$row27.customerName) === null || _params$row27 === void 0 ? void 0 : _params$row27.Customer) || ((_params$row28 = params.row) === null || _params$row28 === void 0 || (_params$row28 = _params$row28.customerName) === null || _params$row28 === void 0 ? void 0 : _params$row28.customerName) || (typeof ((_params$row29 = params.row) === null || _params$row29 === void 0 ? void 0 : _params$row29.customerName) === 'string' ? params.row.customerName : '');
     }
   }, {
     field: 'invoiceSubject',
@@ -139205,32 +139332,32 @@ function AdminHome() {
     headerName: 'A-Paid',
     width: 150,
     renderCell: params => {
-      var _params$row15;
-      return "$".concat((parseFloat((_params$row15 = params.row) === null || _params$row15 === void 0 ? void 0 : _params$row15.total) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row30;
+      return "$".concat((parseFloat((_params$row30 = params.row) === null || _params$row30 === void 0 ? void 0 : _params$row30.total) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'infoSell',
     headerName: 'Total Sell',
     width: 150,
     renderCell: params => {
-      var _params$row16;
-      return "$".concat((parseFloat((_params$row16 = params.row) === null || _params$row16 === void 0 ? void 0 : _params$row16.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row31;
+      return "$".concat((parseFloat((_params$row31 = params.row) === null || _params$row31 === void 0 ? void 0 : _params$row31.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'infoCost',
     headerName: 'Total Cost',
     width: 150,
     renderCell: params => {
-      var _params$row17;
-      return "$".concat((parseFloat((_params$row17 = params.row) === null || _params$row17 === void 0 ? void 0 : _params$row17.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row32;
+      return "$".concat((parseFloat((_params$row32 = params.row) === null || _params$row32 === void 0 ? void 0 : _params$row32.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'revenue',
     headerName: 'Revenue',
     width: 150,
     renderCell: params => {
-      var _params$row18, _params$row19;
-      return "$".concat(((parseFloat((_params$row18 = params.row) === null || _params$row18 === void 0 ? void 0 : _params$row18.infoSell) || 0) - (parseFloat((_params$row19 = params.row) === null || _params$row19 === void 0 ? void 0 : _params$row19.infoCost) || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row33, _params$row34;
+      return "$".concat(((parseFloat((_params$row33 = params.row) === null || _params$row33 === void 0 ? void 0 : _params$row33.infoSell) || 0) - (parseFloat((_params$row34 = params.row) === null || _params$row34 === void 0 ? void 0 : _params$row34.infoCost) || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'view',
@@ -139252,7 +139379,7 @@ function AdminHome() {
   var columnPOSInvoice = [{
     field: 'factureNumber',
     headerName: 'Invoice#',
-    width: 80
+    width: 95
   }, {
     field: 'dateField',
     headerName: 'Invoice Date',
@@ -139260,48 +139387,71 @@ function AdminHome() {
   }, {
     field: 'time',
     headerName: 'Time',
-    width: 100,
+    width: 85,
     valueGetter: params => dayjs_min_default()(params.row.invoiceDate).format('HH:mm')
   }, {
     field: 'customer',
     headerName: 'Customer Name',
-    width: open ? 250 : 260,
+    width: open ? 220 : 240,
     valueGetter: params => {
-      var _params$row20, _params$row21, _params$row22;
-      return ((_params$row20 = params.row) === null || _params$row20 === void 0 || (_params$row20 = _params$row20.customerName) === null || _params$row20 === void 0 ? void 0 : _params$row20.Customer) || ((_params$row21 = params.row) === null || _params$row21 === void 0 || (_params$row21 = _params$row21.customerName) === null || _params$row21 === void 0 ? void 0 : _params$row21.customerName) || (typeof ((_params$row22 = params.row) === null || _params$row22 === void 0 ? void 0 : _params$row22.customerName) === 'string' ? params.row.customerName : '');
+      var _params$row35, _params$row36, _params$row37;
+      return ((_params$row35 = params.row) === null || _params$row35 === void 0 || (_params$row35 = _params$row35.customerName) === null || _params$row35 === void 0 ? void 0 : _params$row35.Customer) || ((_params$row36 = params.row) === null || _params$row36 === void 0 || (_params$row36 = _params$row36.customerName) === null || _params$row36 === void 0 ? void 0 : _params$row36.customerName) || (typeof ((_params$row37 = params.row) === null || _params$row37 === void 0 ? void 0 : _params$row37.customerName) === 'string' ? params.row.customerName : '');
     }
   }, {
     field: 'totalInvoice',
     headerName: 'Invoice Amount',
-    width: 150,
+    width: 135,
     renderCell: params => {
-      var _params$row23, _params$row24;
-      return "$".concat(((parseFloat((_params$row23 = params.row) === null || _params$row23 === void 0 ? void 0 : _params$row23.totalInvoice) || 0) / (parseFloat((_params$row24 = params.row) === null || _params$row24 === void 0 ? void 0 : _params$row24.rate) || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row38, _params$row39;
+      return fmtUsd((parseFloat((_params$row38 = params.row) === null || _params$row38 === void 0 ? void 0 : _params$row38.totalInvoice) || 0) / (parseFloat((_params$row39 = params.row) === null || _params$row39 === void 0 ? void 0 : _params$row39.rate) > 0 ? parseFloat(params.row.rate) : 2800));
     }
   }, {
     field: 'infoSell',
     headerName: 'Total Paid',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row25;
-      return "$".concat((parseFloat((_params$row25 = params.row) === null || _params$row25 === void 0 ? void 0 : _params$row25.infoSell) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row40;
+      return fmtUsd((_params$row40 = params.row) === null || _params$row40 === void 0 ? void 0 : _params$row40.infoSell);
     }
   }, {
     field: 'infoCost',
     headerName: 'Total Cost',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row26;
-      return "$".concat((parseFloat((_params$row26 = params.row) === null || _params$row26 === void 0 ? void 0 : _params$row26.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row41;
+      return fmtUsd((_params$row41 = params.row) === null || _params$row41 === void 0 ? void 0 : _params$row41.infoCost);
     }
   }, {
     field: 'revenue',
     headerName: 'Revenue',
-    width: 150,
+    width: 130,
     renderCell: params => {
-      var _params$row27, _params$row28;
-      return "$".concat(((parseFloat((_params$row27 = params.row) === null || _params$row27 === void 0 ? void 0 : _params$row27.infoSell) || 0) - (parseFloat((_params$row28 = params.row) === null || _params$row28 === void 0 ? void 0 : _params$row28.infoCost) || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row42, _params$row43;
+      return fmtUsd((parseFloat((_params$row42 = params.row) === null || _params$row42 === void 0 ? void 0 : _params$row42.infoSell) || 0) - (parseFloat((_params$row43 = params.row) === null || _params$row43 === void 0 ? void 0 : _params$row43.infoCost) || 0));
     }
+  }, {
+    field: 'view',
+    headerName: 'View',
+    width: 55,
+    renderCell: params => /*#__PURE__*/react.createElement(ViewTooltip, {
+      title: "Open in POS Report (Item Cost / Sell Breakdown)"
+    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => {
+        setFocusPosRecord({
+          _id: params.row._id,
+          reference: params.row.factureNumber,
+          date: params.row.invoiceDate
+        });
+        setInfoName('Revenue');
+        setShowInfo(11);
+      }
+    }, /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+      style: {
+        color: '#202a5a',
+        fontSize: 18
+      }
+    }))))
   }];
   var columnCustomer = [{
     field: 'customer',
@@ -139333,22 +139483,22 @@ function AdminHome() {
       }
     })))))
   }];
-  var _useState65 = (0,react.useState)(''),
-    _useState66 = AdminHome_slicedToArray(_useState65, 2),
-    monthAllRevenueExpenses = _useState66[0],
-    setMonthAllRevenueExpenses = _useState66[1];
-  var _useState67 = (0,react.useState)(1),
+  var _useState67 = (0,react.useState)(''),
     _useState68 = AdminHome_slicedToArray(_useState67, 2),
-    showInfo = _useState68[0],
-    setShowInfo = _useState68[1];
-  var _useState69 = (0,react.useState)(''),
+    monthAllRevenueExpenses = _useState68[0],
+    setMonthAllRevenueExpenses = _useState68[1];
+  var _useState69 = (0,react.useState)(1),
     _useState70 = AdminHome_slicedToArray(_useState69, 2),
-    infoName = _useState70[0],
-    setInfoName = _useState70[1];
-  var _useState71 = (0,react.useState)('All'),
+    showInfo = _useState70[0],
+    setShowInfo = _useState70[1];
+  var _useState71 = (0,react.useState)(''),
     _useState72 = AdminHome_slicedToArray(_useState71, 2),
-    metricType = _useState72[0],
-    setMetricType = _useState72[1];
+    infoName = _useState72[0],
+    setInfoName = _useState72[1];
+  var _useState73 = (0,react.useState)('All'),
+    _useState74 = AdminHome_slicedToArray(_useState73, 2),
+    metricType = _useState74[0],
+    setMetricType = _useState74[1];
   var handleClick = function handleClick(e, monthI) {
     var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'All';
     setShowInfo(e);
@@ -140634,7 +140784,9 @@ function AdminHome() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      mb: 1.5
+      marginBottom: '12px',
+      flexWrap: 'wrap',
+      gap: '8px'
     }
   }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
@@ -140642,11 +140794,33 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Inventory Valuation Overview"), itemsValue.length === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
-    variant: "outlined",
+  }, "Inventory Valuation & Profitability (", opsScope === 'year' ? "Year ".concat(selectedYearStr) : 'All-Time', ")"), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '6px',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
     size: "small",
-    onClick: fetchValue
-  }, "Load Values")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    variant: opsScope === 'year' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('year'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "Year ", selectedYearStr), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'all' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('all'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "All-Time"))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     sx: {
       height: '380px',
       width: '100%',
@@ -140704,9 +140878,17 @@ function AdminHome() {
     style: {
       display: 'flex',
       alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
       gap: '10px',
       marginTop: '16px',
       marginBottom: '8px'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
     }
   }, /*#__PURE__*/react.createElement(PriceChange, {
     sx: {
@@ -140719,7 +140901,32 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Maintenance Operations"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Maintenance Operations (", opsScope === 'year' ? "Year ".concat(selectedYearStr) : 'All-Time', ")")), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '6px'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'year' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('year'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "Year ", selectedYearStr), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'all' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('all'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "All-Time")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     lg: 4
@@ -140852,13 +141059,13 @@ function AdminHome() {
       fontSize: '0.8rem',
       color: '#64748b'
     }
-  }, "Operating Gain"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Operating Gain (Sell - Cost - Labor)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
       fontSize: '1.2rem',
       fontWeight: 'bold',
-      color: '#059669'
+      color: totalMaintenanceOperatingGain >= 0 ? '#059669' : '#dc2626'
     }
-  }, "$", (_ref24 = totalMaintenanceRevenue - totalMaintenanceCost) === null || _ref24 === void 0 ? void 0 : _ref24.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd(totalMaintenanceOperatingGain)))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(Card/* default */.A, {
@@ -140876,7 +141083,7 @@ function AdminHome() {
       borderRadius: '8px'
     }
   }, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
-    rows: maintenance,
+    rows: scopedMaintenance,
     columns: columnMaintenance,
     sx: {
       border: 'none',
@@ -140892,9 +141099,17 @@ function AdminHome() {
     style: {
       display: 'flex',
       alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
       gap: '10px',
       marginTop: '16px',
       marginBottom: '8px'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
     }
   }, /*#__PURE__*/react.createElement(Sell, {
     sx: {
@@ -140907,7 +141122,32 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Project Management"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Project Management (", opsScope === 'year' ? "Year ".concat(selectedYearStr) : 'All-Time', ")")), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '6px'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'year' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('year'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "Year ", selectedYearStr), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'all' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('all'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "All-Time")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     lg: 4
@@ -141080,9 +141320,17 @@ function AdminHome() {
     style: {
       display: 'flex',
       alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
       gap: '10px',
       marginTop: '16px',
       marginBottom: '8px'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
     }
   }, /*#__PURE__*/react.createElement(esm_Receipt/* default */.A, {
     sx: {
@@ -141095,7 +141343,32 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Commercial Invoices"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Commercial Invoices (", opsScope === 'year' ? "Year ".concat(selectedYearStr) : 'All-Time', ")")), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '6px'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'year' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('year'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "Year ", selectedYearStr), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'all' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('all'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "All-Time")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     lg: 4
@@ -141246,9 +141519,17 @@ function AdminHome() {
     style: {
       display: 'flex',
       alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
       gap: '10px',
       marginTop: '16px',
       marginBottom: '8px'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px'
     }
   }, /*#__PURE__*/react.createElement(esm_Storefront/* default */.A, {
     sx: {
@@ -141261,7 +141542,32 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Point of Sale (Shop)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Point of Sale (Shop) (", opsScope === 'year' ? "Year ".concat(selectedYearStr) : 'All-Time', ")")), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '6px'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'year' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('year'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "Year ", selectedYearStr), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: opsScope === 'all' ? 'contained' : 'outlined',
+    onClick: () => setOpsScope('all'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '16px',
+      fontSize: '11.5px',
+      py: 0.25
+    }
+  }, "All-Time")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     lg: 4
@@ -141396,7 +141702,7 @@ function AdminHome() {
       borderRadius: '8px'
     }
   }, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
-    rows: posInvoice,
+    rows: scopedPosInvoice,
     columns: columnPOSInvoice,
     sx: {
       border: 'none',

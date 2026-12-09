@@ -6937,3 +6937,23 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `POS_REPORT` and `?viewId=` deep-link assertions in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (259 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (31/31 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.52.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.52.apk`, `15.14 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.51` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 149 (v3.7.53 - Dashboard Operational Tables Upgrade & Professional Report Center Canonical Reconciliation):
+1. **Inventory Valuation & Profitability Upgrade (`server/routes/itemRoutes.js`, `src/js/AdminView1/AdminHome.js`)**:
+   - Upgraded `GET /endpoint/item-usage` to accept optional `?branchId=...&year=...` (with canonical HQ/branch scoping and year filtering on `itemOutDate` / `itemReturnDate`) and return per-item `Cost` (`item.itemCostPrice`), `Sell`, `balanceQty`, `totalRevenue`, `totalCost`, `netProfit`, and `marginPct`.
+   - Upgraded `Inventory Valuation Overview` in `AdminHome.js` to auto-load with 10 profitability columns (`#`, `Item Name`, `Qty Sold`, `Sell Rate`, `Cost Rate`, `Total Revenue`, `Total Cost`, `Net Profit`, color-coded `Margin %` green/red pill, and `VIEW` eye icon to `/ItemInformationVIew/:id`) plus a `Selected Year` / `All-Time` toggle.
+2. **Maintenance Operating Gain, Operational Table Year Sync, POS Eye Icon & Live Attendance Fix (`AdminHome.js`, `MaintenanceReportInfo.js`)**:
+   - Fixed Maintenance `Operating Gain` everywhere (`Total Sell - Total Cost - Labor Fees`) across `AdminHome.js` KPI card, positive-slice Donut chart, per-row `Operating Gain` column, and `MaintenanceReportInfo.js` (`setTotalPayRoll(TSell - TCost - TLabor)`).
+   - Added `Selected Year` / `All-Time` scope toggle (`opsScope`) across `Inventory Valuation`, `Maintenance Operations`, `Project Management`, `Commercial Invoices`, and `Point of Sale (Shop)`.
+   - Added `VIEW` eye icon column to `Point of Sale (Shop)` opening `PosReportInvoice` pre-filtered to that exact POS ticket with item cost/sell breakdown expanded.
+   - Fixed `Today's Employee Attendance` in `AdminHome.js` to always compare against today's live ISO date (`dayjs().format('YYYY-MM-DD')`) instead of the Year Picker `date` state.
+3. **Professional Report Center Canonical Financial Engine & Sub-Report Fixes (`server/routes/dashboardRoutes.js`, `ReportsViewAdmin.js`, `RevenueExpensesAll.js`, `DailyExpensesReportInfo.js`, `PayRollReportInfo.js`, `SalesByCustomerReport.js`, `ARAgingReport.js`, `SupplierReportInfo.js`, `POSAnalyticsReport.js`, `InventoryMovementReport.js`)**:
+   - Extended `GET /endpoint/dashboard/financial-summary` to support `year=ALL` and return live `balanceSheet.inventoryValue`.
+   - Wired `ReportsViewAdmin.js` top KPI cards directly to `/endpoint/dashboard/financial-summary` (defaulting to current year, formatted cleanly to 2 decimals `$0.00` — eliminating `$652,711.823` / `-$111,645.223` discrepancies), fixed `itemOut` fetch (`/itemOut` instead of `/item-usage`), enriched `projects` & `maintenance`, and passed `onMonth=""` + `selectedYear` cleanly into every sub-report.
+   - Fixed the `$0.00` `onMonth="All"` bug in `RevenueExpensesAll.js`, `DailyExpensesReportInfo.js`, and `PayRollReportInfo.js` (defaulting to All Months / Year view); hardened case-insensitive status exclusions and safe currency rate fallbacks (`rate > 0 ? rate : 2800`) across `SalesByCustomerReport.js`, `ARAgingReport.js`, `SupplierReportInfo.js`, `POSAnalyticsReport.js`, and `InventoryMovementReport.js`.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.53`)**:
+   - Synchronized `3.7.53` (`versionCode 30753`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (259 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (33/33 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.53.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.53.apk`, `15.14 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.52` to `Release_Archive`), and pushed to `origin main`.

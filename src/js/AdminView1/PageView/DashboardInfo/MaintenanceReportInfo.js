@@ -150,7 +150,7 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
 
     setTotalRevenue(TSell);
     setTotalDExpenses(TCost);
-    setTotalPayRoll(TSell - TCost);
+    setTotalPayRoll(TSell - TCost - TLabor);
     setTotalPayment(TLabor);
   }, [FilterMaintenanceRevenue]);
 

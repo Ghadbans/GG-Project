@@ -382,7 +382,8 @@ function SalesByCustomerReport(_ref) {
 
     // 1. Process Invoices
     if (onInvoice && Array.isArray(onInvoice)) {
-      allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !['Draft', 'Decline', 'Void'].includes(inv.status)).map(inv => _objectSpread(_objectSpread({}, inv), {}, {
+      var excluded = new Set(['draft', 'decline', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
+      allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !excluded.has(String(inv.status).trim().toLowerCase())).map(inv => _objectSpread(_objectSpread({}, inv), {}, {
         type: 'Invoice',
         date: inv.invoiceDate,
         amount: Number(inv.totalInvoice || inv.total || 0),
@@ -394,8 +395,10 @@ function SalesByCustomerReport(_ref) {
 
     // 2. Process POS Sales (if customer is attached)
     if (onPos && Array.isArray(onPos)) {
-      allTransactions = [...allTransactions, ...onPos.filter(p => p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string')).map(pos => {
-        var posTotal = (pos.TotalAmountPaid || pos.totalInvoice || 0) / (pos.rate || 1);
+      var activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
+      allTransactions = [...allTransactions, ...onPos.filter(p => activePos.has(String(p.status || '').trim().toLowerCase()) && p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string')).map(pos => {
+        var safeRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
+        var posTotal = Number(pos.TotalAmountPaid || pos.totalInvoice || 0) / safeRate;
         return _objectSpread(_objectSpread({}, pos), {}, {
           type: 'POS',
           date: pos.invoiceDate || pos.paymentDate,
@@ -1037,8 +1040,9 @@ function POSAnalyticsReport_arrayWithHoles(r) { if (Array.isArray(r)) return r; 
 dayjs_min_default().extend((isBetween_default()));
 dayjs_min_default().extend((customParseFormat_default()));
 function POSAnalyticsReport(_ref) {
-  var onPos = _ref.onPos;
-  var _useState = (0,react.useState)('Month'),
+  var onPos = _ref.onPos,
+    selectedYear = _ref.selectedYear;
+  var _useState = (0,react.useState)('All'),
     _useState2 = POSAnalyticsReport_slicedToArray(_useState, 2),
     dateRange = _useState2[0],
     setDateRange = _useState2[1];
@@ -1072,16 +1076,18 @@ function POSAnalyticsReport(_ref) {
       start = dayjs_min_default()(customStart);
       end = dayjs_min_default()(customEnd);
     }
+    var activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
     var filtered = onPos.filter(inv => {
+      if (!activePos.has(String(inv.status || '').trim().toLowerCase())) return false;
       if (dateRange === 'All') return true;
       var d = dayjs_min_default()(inv.invoiceDate, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
       if (!d.isValid()) d = dayjs_min_default()(inv.invoiceDate);
       return d.isValid() && d.isBetween(start, end, 'day', '[]');
     });
     var stats = filtered.reduce((acc, curr) => {
-      var _curr$items;
-      var sell = (curr.TotalAmountPaid || 0) / (curr.rate || 1);
-      var cost = ((_curr$items = curr.items) === null || _curr$items === void 0 ? void 0 : _curr$items.reduce((sum, it) => sum + (it.itemQty || 0) * (it.itemCost || 0), 0)) / (curr.rate || 1);
+      var safeRate = Number(curr.rate) > 0 ? Number(curr.rate) : 2800;
+      var sell = Number(curr.TotalAmountPaid || 0) / safeRate;
+      var cost = (curr.items || []).reduce((sum, it) => sum + (Number(it.itemQty) || 0) * (Number(it.itemCost) || 0), 0) / safeRate;
       return {
         revenue: acc.revenue + sell,
         count: acc.count + 1,
@@ -1100,10 +1106,13 @@ function POSAnalyticsReport(_ref) {
       var startM = m.startOf('month');
       var endM = m.endOf('month');
       var monthLabel = m.format('MMM');
-      var monthSales = onPos.filter(inv => dayjs_min_default()(inv.invoiceDate).isBetween(startM, endM, 'day', '[]')).reduce((sum, inv) => sum + (inv.TotalAmountPaid || 0) / (inv.rate || 1), 0);
+      var monthSales = onPos.filter(inv => activePos.has(String(inv.status || '').trim().toLowerCase()) && dayjs_min_default()(inv.invoiceDate).isBetween(startM, endM, 'day', '[]')).reduce((sum, inv) => {
+        var safeRate = Number(inv.rate) > 0 ? Number(inv.rate) : 2800;
+        return sum + Number(inv.TotalAmountPaid || 0) / safeRate;
+      }, 0);
       months.push({
         label: monthLabel,
-        value: monthSales
+        value: Math.round(monthSales * 100) / 100
       });
     };
     for (var i = 11; i >= 0; i--) {
@@ -1410,7 +1419,7 @@ dayjs_min_default().extend((customParseFormat_default()));
 function InventoryMovementReport(_ref) {
   var onInventoryIn = _ref.onInventoryIn,
     onInventoryOut = _ref.onInventoryOut;
-  var _useState = (0,react.useState)('Month'),
+  var _useState = (0,react.useState)('All'),
     _useState2 = InventoryMovementReport_slicedToArray(_useState, 2),
     dateRange = _useState2[0],
     setDateRange = _useState2[1];
@@ -1955,7 +1964,8 @@ function ARAgingReport(_ref) {
   var customerInvoices = (0,react.useMemo)(() => {
     if (!selectedCustomer || !onInvoice || !Array.isArray(onInvoice)) return [];
     return onInvoice.filter(inv => {
-      if (['Draft', 'Voided', 'Void', 'Decline'].includes(inv.status)) return false;
+      var st = String(inv.status || '').trim().toLowerCase();
+      if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return false;
       var balance = Number(inv.balanceDue || 0);
       if (balance <= 0) return false;
       var custInfo = ARAgingReport_getCustomerIdentity(inv, customers);
@@ -1966,8 +1976,9 @@ function ARAgingReport(_ref) {
     if (!onInvoice || !Array.isArray(onInvoice)) return [];
     var customerMap = {};
     onInvoice.forEach(inv => {
-      // Only consider invoices with a balance due and not voided/draft
-      if (['Draft', 'Voided', 'Void', 'Decline'].includes(inv.status)) return;
+      // Only consider active unpaid/partially-paid invoices with a balance due
+      var st = String(inv.status || '').trim().toLowerCase();
+      if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return;
       var balance = Number(inv.balanceDue || 0);
       if (balance <= 0) return;
       var custInfo = ARAgingReport_getCustomerIdentity(inv, customers);
@@ -2540,6 +2551,8 @@ function SupplierReportInfo(_ref) {
 
     // Map purchases to suppliers and calculate
     purchasesList.forEach(purchase => {
+      var stLower = String(purchase.status || 'Unpaid').trim().toLowerCase();
+      if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(stLower)) return;
       // Find supplier match (either by ID or storeName/manufacturer string match)
       var matchedSupplierId = purchase.manufacturerID;
 
@@ -2549,16 +2562,19 @@ function SupplierReportInfo(_ref) {
         if (found) matchedSupplierId = found._id;
       }
       if (matchedSupplierId && supplierMap[matchedSupplierId]) {
-        var totalVal = purchase.totalUSD !== undefined ? purchase.totalUSD : purchase.total || 0;
+        var totalVal = purchase.totalUSD !== undefined && Number(purchase.totalUSD) > 0 ? Number(purchase.totalUSD) : Number(purchase.total || 0);
         var purchaseStatus = purchase.status || 'Unpaid';
-        if (purchaseStatus.toLowerCase() === 'partially-paid') {
+        if (stLower === 'partially-paid' || stLower === 'partially_paid') {
           purchaseStatus = 'Partially-Paid';
         }
         var paidVal = 0;
-        if (purchaseStatus.toLowerCase() === 'paid') {
+        if (stLower === 'paid') {
           paidVal = totalVal;
-        } else if (purchaseStatus === 'Partially-Paid') {
-          paidVal = (purchase.payments || []).reduce((sum, p) => sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || 1)), 0);
+        } else if (Array.isArray(purchase.payments) && purchase.payments.length > 0) {
+          paidVal = purchase.payments.reduce((sum, p) => {
+            var safeRate = parseFloat(p.rate) > 0 ? parseFloat(p.rate) : 2800;
+            return sum + (parseFloat(p.totalUSD) || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / safeRate);
+          }, 0);
         }
         var unpaidVal = Math.max(0, totalVal - paidVal);
         supplierMap[matchedSupplierId].purchases.push(SupplierReportInfo_objectSpread(SupplierReportInfo_objectSpread({}, purchase), {}, {
@@ -3178,9 +3194,19 @@ var ReportsViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay,
     })
   };
 });
+var fmtUsd = val => {
+  var n = Number(val);
+  var safe = Number.isFinite(n) ? n : 0;
+  var sign = safe < 0 ? '-' : '';
+  return "".concat(sign, "$").concat(Math.abs(safe).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }));
+};
 var KPICard = _ref3 => {
   var title = _ref3.title,
     value = _ref3.value,
+    subtitle = _ref3.subtitle,
     icon = _ref3.icon,
     color = _ref3.color;
   return /*#__PURE__*/react.createElement(Card/* default */.A, {
@@ -3200,14 +3226,23 @@ var KPICard = _ref3 => {
     gutterBottom: true,
     variant: "overline",
     sx: {
-      fontSize: '0.7rem'
+      fontSize: '0.7rem',
+      fontWeight: 700
     }
   }, title), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "h5",
     sx: {
-      fontWeight: 'bold'
+      fontWeight: 'bold',
+      color: '#0f172a'
     }
-  }, value)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, value), subtitle && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b',
+      display: 'block',
+      mt: 0.25
+    }
+  }, subtitle)), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       color: color
     }
@@ -3305,24 +3340,18 @@ function ReportsViewAdmin() {
     _useState0 = ReportsViewAdmin_slicedToArray(_useState9, 2),
     loadingData = _useState0[0],
     setLoadingData = _useState0[1];
-  var _useState1 = (0,react.useState)({
-      revenue: 0,
-      expenses: 0,
-      profit: 0,
-      inventoryValue: 0
-    }),
+  var _useState1 = (0,react.useState)(null),
     _useState10 = ReportsViewAdmin_slicedToArray(_useState1, 2),
-    stats = _useState10[0],
-    setStats = _useState10[1];
-  var _useState11 = (0,react.useState)('All'),
+    financialSummary = _useState10[0],
+    setFinancialSummary = _useState10[1];
+  var _useState11 = (0,react.useState)(String(new Date().getFullYear())),
     _useState12 = ReportsViewAdmin_slicedToArray(_useState11, 2),
     selectedYear = _useState12[0],
     setSelectedYear = _useState12[1];
   var availableYears = react.useMemo(() => {
-    var years = new Set();
+    var years = new Set([String(new Date().getFullYear())]);
     var getYear = date => {
       if (!date) return null;
-      // Try parsing common formats
       var d = dayjs_min_default()(date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
       if (!d.isValid()) d = dayjs_min_default()(date);
       return d.isValid() ? d.format('YYYY') : null;
@@ -3343,64 +3372,45 @@ function ReportsViewAdmin() {
       var y = getYear(p.invoiceDate || p.paymentDate);
       if (y) years.add(y);
     });
-    var finalYears = Array.from(years).sort((a, b) => b - a);
-    return ['All', ...finalYears];
+    var finalYears = Array.from(years).sort((a, b) => Number(b) - Number(a));
+    return [...finalYears, 'All'];
   }, [data]);
   (0,react.useEffect)(() => {
-    var filterByYear = (items, dateField) => {
-      if (selectedYear === 'All' || !items) return items || [];
-      return items.filter(item => {
-        var date = item[dateField];
-        if (!date) return false;
-        var d = dayjs_min_default()(date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
-        if (!d.isValid()) d = dayjs_min_default()(date);
-        return d.isValid() && d.format('YYYY') === selectedYear;
-      });
+    var active = true;
+    var yearParam = selectedYear === 'All' ? 'ALL' : selectedYear;
+    axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/financial-summary"), {
+      params: {
+        year: yearParam
+      }
+    }).then(res => {
+      var _res$data;
+      if (active && res !== null && res !== void 0 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.data) {
+        setFinancialSummary(res.data.data);
+      }
+    }).catch(err => console.error('Report Center financial summary error:', err));
+    return () => {
+      active = false;
     };
-    var filteredInvoices = filterByYear(data.invoices, 'invoiceDate');
-    var filteredPos = filterByYear(data.pos, 'invoiceDate');
-    var filteredExpenses = filterByYear(data.expenses, 'expenseDate');
-    var filteredPayroll = filterByYear(data.payroll, 'month');
-    var filteredItemPurchases = filterByYear(data.itemPurchases, 'itemPurchaseDate');
-
-    // For Inventory Value, we show total value regardless of selected year for the snapshot
-    var filteredItems = data.items;
-
-    // 1. INVOICES: Only count Invoices that have actually been PAID or PARTIALLY-PAID (Actual money received)
-    var totalInvoiceRevenue = filteredInvoices.filter(inv => {
-      var s = (inv.status || '').toUpperCase();
-      return s === 'PAID' || s === 'FULL PAID' || s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID';
-    }).reduce((sum, inv) => sum + Number(inv.total || 0), 0);
-
-    // 2. POS SALES: Already counts 'TotalAmountPaid' (money actually collected)
-    var totalPosRevenue = filteredPos.reduce((sum, p) => sum + Number(p.TotalAmountPaid || 0) / Number(p.rate || 1), 0);
-    var totalRevenue = totalInvoiceRevenue + totalPosRevenue;
-
-    // 3. EXPENSES: Add Daily Expenses, Payroll, AND Item Purchases
-    var totalExp = filteredExpenses.reduce((sum, exp) => sum + Number(exp.total || 0), 0);
-    var totalPayroll = filteredPayroll.reduce((sum, roll) => sum + Number(roll.totalPaidDollars || 0), 0);
-    var totalItemPurchases = filteredItemPurchases.filter(item => {
-      var s = (item.status || '').toUpperCase();
-      return s === 'PAID' || s === 'FULL PAID' || s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID';
-    }).reduce((sum, item) => {
-      // Sum the actual money paid to suppliers for this item purchase
-      var paidAmount = (item.payments || []).reduce((pSum, p) => {
-        var rate = parseFloat(p.rate) || 2800;
-        var pUSD = parseFloat(p.amount) || 0;
-        var pFC = parseFloat(p.amountFC) || 0;
-        return pSum + (parseFloat(p.totalUSD) || pUSD + pFC / rate);
-      }, 0);
-      return sum + paidAmount;
-    }, 0);
-    var totalExpenses = totalExp + totalPayroll + totalItemPurchases;
-    var invVal = filteredItems.filter(item => item.typeItem === 'Goods').reduce((sum, item) => sum + Number(item.itemQuantity || 0) * Number(item.itemCostPrice || 0), 0);
-    setStats({
-      revenue: totalRevenue,
-      expenses: totalExpenses,
-      profit: totalRevenue - totalExpenses,
-      inventoryValue: Number(invVal.toFixed(2))
-    });
-  }, [data, selectedYear]);
+  }, [selectedYear]);
+  var canonicalStats = react.useMemo(() => {
+    var pnl = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.pnl) || {};
+    var cash = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.cashFlow) || {};
+    var bs = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.balanceSheet) || {};
+    var invValFallback = (data.items || []).filter(item => String(item.typeItem || '').toLowerCase() === 'goods').reduce((sum, item) => sum + Math.max(0, Number(item.itemQuantity || 0)) * Math.max(0, Number(item.itemCostPrice || 0)), 0);
+    return {
+      netRevenue: Number(pnl.netRevenue || 0),
+      grossRevenue: Number(pnl.grossRevenue || 0),
+      cogs: Number(pnl.cogs || 0),
+      opex: Number(pnl.opex || 0),
+      totalCosts: Number(pnl.cogs || 0) + Number(pnl.opex || 0),
+      netProfit: Number(pnl.netProfit || 0),
+      netMarginPct: Number(pnl.netMarginPct || 0),
+      cashIn: Number(cash.cashIn || 0),
+      cashOut: Number(cash.cashOut || 0),
+      netCashFlow: Number(cash.netCashFlow || 0),
+      inventoryValue: bs.inventoryValue !== undefined ? Number(bs.inventoryValue) : invValFallback
+    };
+  }, [financialSummary, data.items]);
   (0,react.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
@@ -3442,9 +3452,9 @@ function ReportsViewAdmin() {
       var fetchNumber = /*#__PURE__*/function () {
         var _ref6 = ReportsViewAdmin_asyncToGenerator(function* () {
           try {
-            var _res$data;
+            var _res$data2;
             var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-            var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(row => row.userID === user.data.id);
+            var userAccess = (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.filter(row => row.userID === user.data.id);
             if (userAccess.length > 0) {
               setGrantAccess(userAccess[0].modules);
             }
@@ -3474,10 +3484,18 @@ function ReportsViewAdmin() {
     var fetchAllData = /*#__PURE__*/function () {
       var _ref7 = ReportsViewAdmin_asyncToGenerator(function* () {
         try {
-          var _resItems$data, _resInvoices$data, _resExpenses$data, _resPayroll$data, _resPayments$data, _resItemPurchases$dat, _resMaintenance$data, _resProjects$data, _resPos$data, _resItemOut$data, _resSuppliers$data, _resCustomers$data;
+          var _resInvoices$data, _resExpenses$data, _resPurchases$data, _resProjects$data, _resMaintenance$data, _resItems$data, _resPayroll$data, _resPayments$data, _resItemPurchases$dat, _resPos$data, _resItemOut$data, _resSuppliers$data, _resCustomers$data;
           setLoadingData(true);
-          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/item")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/maintenance?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/projects")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/item-usage")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/Supplier")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer"))]),
-            _yield$Promise$all2 = ReportsViewAdmin_slicedToArray(_yield$Promise$all, 12),
+          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/item")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/maintenance?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/projects")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemOut")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/Supplier")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchase?summary=true")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = ReportsViewAdmin_slicedToArray(_yield$Promise$all, 13),
             resItems = _yield$Promise$all2[0],
             resInvoices = _yield$Promise$all2[1],
             resExpenses = _yield$Promise$all2[2],
@@ -3489,18 +3507,48 @@ function ReportsViewAdmin() {
             resPos = _yield$Promise$all2[8],
             resItemOut = _yield$Promise$all2[9],
             resSuppliers = _yield$Promise$all2[10],
-            resCustomers = _yield$Promise$all2[11];
+            resCustomers = _yield$Promise$all2[11],
+            resPurchases = _yield$Promise$all2[12];
+          var rawInvoices = ((_resInvoices$data = resInvoices.data) === null || _resInvoices$data === void 0 ? void 0 : _resInvoices$data.data) || [];
+          var rawExpenses = ((_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.data) || [];
+          var rawPurchases = (((_resPurchases$data = resPurchases.data) === null || _resPurchases$data === void 0 ? void 0 : _resPurchases$data.data) || []).map(row => ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
+            infoCost: (row.items || []).reduce((sum, it) => sum + (parseFloat(it === null || it === void 0 ? void 0 : it.itemOut) || 0) * (parseFloat(it === null || it === void 0 ? void 0 : it.itemCost) || 0), 0),
+            RelatedInvoice: rawInvoices.find(inv => inv.ReferenceName2 === row._id)
+          }));
+          var enrichedProjects = (((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) || []).map(row => {
+            var relatedExpenses = rawExpenses.filter(e => e.accountNameInfo && e.accountNameInfo._id === row._id);
+            var relatedPurchase = rawPurchases.filter(p => {
+              var _p$projectName;
+              return ((_p$projectName = p.projectName) === null || _p$projectName === void 0 ? void 0 : _p$projectName._id) === row._id || p.projectName === row._id;
+            });
+            return ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
+              id: row._id,
+              expenses: relatedExpenses,
+              relatedPurchase,
+              totalSell: relatedPurchase.filter(i => i.RelatedInvoice).reduce((s, i) => {
+                var _i$RelatedInvoice;
+                return s + (parseFloat((_i$RelatedInvoice = i.RelatedInvoice) === null || _i$RelatedInvoice === void 0 ? void 0 : _i$RelatedInvoice.totalInvoice) || 0);
+              }, 0),
+              totalExpenses: relatedExpenses.reduce((s, i) => s + (parseFloat(i.total) || 0), 0),
+              totalItemCost: relatedPurchase.reduce((s, i) => s + (parseFloat(i.infoCost) || 0), 0)
+            });
+          });
+          var enrichedMaintenance = (((_resMaintenance$data = resMaintenance.data) === null || _resMaintenance$data === void 0 ? void 0 : _resMaintenance$data.data) || []).map(row => ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
+            id: row._id,
+            infoSell: parseFloat(row.subTotal) || 0 || (row.items || []).reduce((sum, it) => sum + (parseFloat(it.itemAmount) || parseFloat(it.itemQty || 0) * parseFloat(it.itemRate || 0) || 0), 0),
+            infoCost: (row.items || []).reduce((sum, it) => sum + (parseFloat(it.itemOut !== undefined ? it.itemOut : it.itemQty || 0) * parseFloat(it.itemCost !== undefined ? it.itemCost : it.costPrice || it.itemCostPrice || 0) || 0), 0)
+          }));
           var fetchedData = {
             items: ((_resItems$data = resItems.data) === null || _resItems$data === void 0 ? void 0 : _resItems$data.data) || [],
-            invoices: ((_resInvoices$data = resInvoices.data) === null || _resInvoices$data === void 0 ? void 0 : _resInvoices$data.data) || [],
-            expenses: ((_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.data) || [],
+            invoices: rawInvoices,
+            expenses: rawExpenses,
             payroll: ((_resPayroll$data = resPayroll.data) === null || _resPayroll$data === void 0 ? void 0 : _resPayroll$data.data) || [],
             payments: ((_resPayments$data = resPayments.data) === null || _resPayments$data === void 0 ? void 0 : _resPayments$data.data) || [],
             itemPurchases: ((_resItemPurchases$dat = resItemPurchases.data) === null || _resItemPurchases$dat === void 0 ? void 0 : _resItemPurchases$dat.data) || [],
-            maintenance: ((_resMaintenance$data = resMaintenance.data) === null || _resMaintenance$data === void 0 ? void 0 : _resMaintenance$data.data) || [],
-            projects: ((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) || [],
+            maintenance: enrichedMaintenance,
+            projects: enrichedProjects,
             pos: ((_resPos$data = resPos.data) === null || _resPos$data === void 0 ? void 0 : _resPos$data.data) || [],
-            itemOut: ((_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.data) || [],
+            itemOut: Array.isArray((_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.data) ? resItemOut.data.data : Array.isArray(resItemOut.data) ? resItemOut.data : [],
             suppliers: ((_resSuppliers$data = resSuppliers.data) === null || _resSuppliers$data === void 0 ? void 0 : _resSuppliers$data.data) || [],
             customers: ((_resCustomers$data = resCustomers.data) === null || _resCustomers$data === void 0 ? void 0 : _resCustomers$data.data) || []
           };
@@ -3691,9 +3739,9 @@ function ReportsViewAdmin() {
     value: year
   }, year)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
-    spacing: 3,
+    spacing: 2.5,
     sx: {
-      mb: 4
+      mb: 2.5
     }
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
@@ -3701,44 +3749,48 @@ function ReportsViewAdmin() {
     sm: 6,
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
-    title: "Total Revenue",
-    value: "$".concat(stats.revenue.toLocaleString()),
+    title: "Net Revenue (Excl. VAT)",
+    value: fmtUsd(canonicalStats.netRevenue),
+    subtitle: "Gross Billed: ".concat(fmtUsd(canonicalStats.grossRevenue)),
     icon: /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
       fontSize: "large"
     }),
-    color: "#2e7d32"
+    color: "#16a34a"
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
-    title: "Total Expenses",
-    value: "$".concat(stats.expenses.toLocaleString()),
+    title: "COGS & Operating Exp.",
+    value: fmtUsd(canonicalStats.totalCosts),
+    subtitle: "COGS: ".concat(fmtUsd(canonicalStats.cogs), " \xB7 OpEx: ").concat(fmtUsd(canonicalStats.opex)),
     icon: /*#__PURE__*/react.createElement(Receipt/* default */.A, {
       fontSize: "large"
     }),
-    color: "#d32f2f"
+    color: "#dc2626"
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
-    title: "Net Profit",
-    value: "$".concat(stats.profit.toLocaleString()),
+    title: "Net Profit (Accrual)",
+    value: fmtUsd(canonicalStats.netProfit),
+    subtitle: "Net Margin: ".concat(canonicalStats.netMarginPct.toFixed(1), "%"),
     icon: /*#__PURE__*/react.createElement(Assessment/* default */.A, {
       fontSize: "large"
     }),
-    color: "#0288d1"
+    color: canonicalStats.netProfit >= 0 ? '#2563eb' : '#dc2626'
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
-    title: "Inventory Value",
-    value: "$".concat(stats.inventoryValue.toLocaleString()),
+    title: "Inventory Value (Stock)",
+    value: fmtUsd(canonicalStats.inventoryValue),
+    subtitle: "Cash Flow: ".concat(fmtUsd(canonicalStats.netCashFlow), " (In ").concat(fmtUsd(canonicalStats.cashIn), ")"),
     icon: /*#__PURE__*/react.createElement(Inventory, {
       fontSize: "large"
     }),
@@ -3905,7 +3957,8 @@ function ReportsViewAdmin() {
     variant: "body2",
     color: "textSecondary"
   }, "Loading report data...")) : /*#__PURE__*/react.createElement(react.Fragment, null, activeReport === 'revenue' && /*#__PURE__*/react.createElement(RevenueExpensesAll/* default */.A, {
-    onMonth: "All",
+    onMonth: "",
+    selectedYear: selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1),
     onPayment: data.payments,
     onPayRoll: data.payroll,
     onItemPurChase: data.itemPurchases,
@@ -3918,9 +3971,11 @@ function ReportsViewAdmin() {
     onItem: data.items
   }), activeReport === 'maintenance' && /*#__PURE__*/react.createElement(MaintenanceReportInfo/* default */.A, {
     onMonth: "All",
-    onMaintenance: data.maintenance
+    selectedYear: selectedYear,
+    onMaintenance: selectedYear === 'All' ? data.maintenance : data.maintenance.filter(m => dayjs_min_default()(m.serviceDate).format('YYYY') === selectedYear)
   }), activeReport === 'daily_exp' && /*#__PURE__*/react.createElement(DailyExpensesReportInfo/* default */.A, {
-    onMonth: "All",
+    onMonth: "",
+    selectedYear: selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1),
     onExpenses: data.expenses
   }), activeReport === 'ar_aging' && /*#__PURE__*/react.createElement(DashboardInfo_ARAgingReport, {
     onInvoice: data.invoices,
@@ -3928,23 +3983,26 @@ function ReportsViewAdmin() {
     customers: data.customers
   }), activeReport === 'payroll' && /*#__PURE__*/react.createElement(PayRollReportInfo/* default */.A, {
     onMonth: "",
+    selectedYear: selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1),
     onPayRoll: data.payroll
   }), activeReport === 'projects' && /*#__PURE__*/react.createElement(ProjectReportInfo/* default */.A, {
     onMonth: "Revenue",
-    onProjectName: data.projects,
+    onProjectName: selectedYear === 'All' ? data.projects : data.projects.filter(p => dayjs_min_default()(p.visitDate || p.startDate || p.createdAt).format('YYYY') === selectedYear),
     onPayment: data.payments
   }), activeReport === 'stock_val' && /*#__PURE__*/react.createElement(DashboardInfo_InventoryValuationReport, {
     items: data.items
   }), activeReport === 'sales_customer' && /*#__PURE__*/react.createElement(DashboardInfo_SalesByCustomerReport, {
-    onInvoice: data.invoices,
-    onPos: data.pos,
-    onPayment: data.payments,
+    selectedYear: selectedYear,
+    onInvoice: selectedYear === 'All' ? data.invoices : data.invoices.filter(i => dayjs_min_default()(i.invoiceDate).format('YYYY') === selectedYear),
+    onPos: selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs_min_default()(p.invoiceDate || p.paymentDate).format('YYYY') === selectedYear),
+    onPayment: selectedYear === 'All' ? data.payments : data.payments.filter(p => dayjs_min_default()(p.paymentDate).format('YYYY') === selectedYear),
     customers: data.customers
   }), activeReport === 'pos_analysis' && /*#__PURE__*/react.createElement(DashboardInfo_POSAnalyticsReport, {
-    onPos: data.pos
+    selectedYear: selectedYear,
+    onPos: selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs_min_default()(p.invoiceDate).format('YYYY') === selectedYear)
   }), activeReport === 'inventory_movement' && /*#__PURE__*/react.createElement(DashboardInfo_InventoryMovementReport, {
-    onInventoryIn: data.itemPurchases,
-    onInventoryOut: data.itemOut
+    onInventoryIn: selectedYear === 'All' ? data.itemPurchases : data.itemPurchases.filter(p => dayjs_min_default()(p.itemPurchaseDate).format('YYYY') === selectedYear),
+    onInventoryOut: selectedYear === 'All' ? data.itemOut : data.itemOut.filter(o => dayjs_min_default()(o.itemOutDate).format('YYYY') === selectedYear)
   }), activeReport === 'supplier_payables' && /*#__PURE__*/react.createElement(DashboardInfo_SupplierReportInfo, {
     onSuppliers: data.suppliers,
     onItemPurchase: data.itemPurchases

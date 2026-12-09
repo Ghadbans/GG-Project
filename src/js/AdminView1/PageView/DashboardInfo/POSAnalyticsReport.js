@@ -17,8 +17,8 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
-function POSAnalyticsReport({ onPos }) {
-    const [dateRange, setDateRange] = useState('Month');
+function POSAnalyticsReport({ onPos, selectedYear }) {
+    const [dateRange, setDateRange] = useState('All');
     const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
     const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
 
@@ -39,7 +39,9 @@ function POSAnalyticsReport({ onPos }) {
             end = dayjs(customEnd);
         }
 
+        const activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
         const filtered = onPos.filter(inv => {
+            if (!activePos.has(String(inv.status || '').trim().toLowerCase())) return false;
             if (dateRange === 'All') return true;
             let d = dayjs(inv.invoiceDate, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
             if (!d.isValid()) d = dayjs(inv.invoiceDate);
@@ -47,8 +49,9 @@ function POSAnalyticsReport({ onPos }) {
         });
 
         const stats = filtered.reduce((acc, curr) => {
-            const sell = (curr.TotalAmountPaid || 0) / (curr.rate || 1);
-            const cost = curr.items?.reduce((sum, it) => sum + ((it.itemQty || 0) * (it.itemCost || 0)), 0) / (curr.rate || 1);
+            const safeRate = Number(curr.rate) > 0 ? Number(curr.rate) : 2800;
+            const sell = (Number(curr.TotalAmountPaid || 0)) / safeRate;
+            const cost = (curr.items || []).reduce((sum, it) => sum + ((Number(it.itemQty) || 0) * (Number(it.itemCost) || 0)), 0) / safeRate;
 
             return {
                 revenue: acc.revenue + sell,
@@ -65,9 +68,12 @@ function POSAnalyticsReport({ onPos }) {
             const endM = m.endOf('month');
             const monthLabel = m.format('MMM');
             const monthSales = onPos
-                .filter(inv => dayjs(inv.invoiceDate).isBetween(startM, endM, 'day', '[]'))
-                .reduce((sum, inv) => sum + ((inv.TotalAmountPaid || 0) / (inv.rate || 1)), 0);
-            months.push({ label: monthLabel, value: monthSales });
+                .filter(inv => activePos.has(String(inv.status || '').trim().toLowerCase()) && dayjs(inv.invoiceDate).isBetween(startM, endM, 'day', '[]'))
+                .reduce((sum, inv) => {
+                    const safeRate = Number(inv.rate) > 0 ? Number(inv.rate) : 2800;
+                    return sum + (Number(inv.TotalAmountPaid || 0) / safeRate);
+                }, 0);
+            months.push({ label: monthLabel, value: Math.round(monthSales * 100) / 100 });
         }
 
         return { items: filtered, chartData: months, stats };

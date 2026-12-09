@@ -47,6 +47,8 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
 
         // Map purchases to suppliers and calculate
         purchasesList.forEach(purchase => {
+            const stLower = String(purchase.status || 'Unpaid').trim().toLowerCase();
+            if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(stLower)) return;
             // Find supplier match (either by ID or storeName/manufacturer string match)
             let matchedSupplierId = purchase.manufacturerID;
             
@@ -57,20 +59,21 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
             }
 
             if (matchedSupplierId && supplierMap[matchedSupplierId]) {
-                const totalVal = purchase.totalUSD !== undefined ? purchase.totalUSD : (purchase.total || 0);
+                const totalVal = (purchase.totalUSD !== undefined && Number(purchase.totalUSD) > 0) ? Number(purchase.totalUSD) : Number(purchase.total || 0);
                 
                 let purchaseStatus = purchase.status || 'Unpaid';
-                if (purchaseStatus.toLowerCase() === 'partially-paid') {
+                if (stLower === 'partially-paid' || stLower === 'partially_paid') {
                     purchaseStatus = 'Partially-Paid';
                 }
 
                 let paidVal = 0;
-                if (purchaseStatus.toLowerCase() === 'paid') {
+                if (stLower === 'paid') {
                     paidVal = totalVal;
-                } else if (purchaseStatus === 'Partially-Paid') {
-                    paidVal = (purchase.payments || []).reduce((sum, p) => 
-                        sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || 1)))), 0
-                    );
+                } else if (Array.isArray(purchase.payments) && purchase.payments.length > 0) {
+                    paidVal = purchase.payments.reduce((sum, p) => {
+                        const safeRate = parseFloat(p.rate) > 0 ? parseFloat(p.rate) : 2800;
+                        return sum + (parseFloat(p.totalUSD) || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / safeRate)));
+                    }, 0);
                 }
                 
                 const unpaidVal = Math.max(0, totalVal - paidVal);

@@ -127,9 +127,37 @@ Route.route("/item", cors(corsOptionsDelegate)).get(async (req, res, next) => {
 
 Route.get('/item-usage', async (req, res) => {
   try {
-    const items = await itemSchema.find({});
-    const outDocs = await itemOutSchema.find({});
-    const returnDocs = await itemReturnSchema.find({});
+    const rawBranchId = Array.isArray(req.query.branchId) ? req.query.branchId[0] : req.query.branchId;
+    const branchQuery = {};
+    if (rawBranchId && rawBranchId !== 'ALL' && rawBranchId !== 'null' && rawBranchId !== 'undefined') {
+      const cleanBranch = String(rawBranchId).trim();
+      if (cleanBranch === 'HQ') {
+        branchQuery.$or = [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }];
+      } else {
+        branchQuery.branchId = cleanBranch;
+      }
+    }
+
+    const rawYear = String(req.query.year || '').trim();
+    const parsedYear = /^\d{4}$/.test(rawYear) ? parseInt(rawYear, 10) : null;
+    const outQuery = { ...branchQuery };
+    const returnQuery = { ...branchQuery };
+    if (parsedYear) {
+      const startOfYear = new Date(parsedYear, 0, 1, 0, 0, 0, 0);
+      const endOfYear = new Date(parsedYear, 11, 31, 23, 59, 59, 999);
+      outQuery.itemOutDate = { $gte: startOfYear, $lte: endOfYear };
+      returnQuery.itemReturnDate = { $gte: startOfYear, $lte: endOfYear };
+    }
+
+    const [items, outDocs, returnDocs] = await Promise.all([
+      itemSchema.find(branchQuery, {
+        itemName: 1, itemUpc: 1, itemCode: 1, code: 1, ItemNumber: 1,
+        itemSellingPrice: 1, itemCostPrice: 1, buyingPrice: 1, costPrice: 1,
+        itemQuantity: 1, typeItem: 1, branchId: 1
+      }).lean(),
+      itemOutSchema.find(outQuery, { itemsQtyArray: 1, itemOutDate: 1 }).lean(),
+      itemReturnSchema.find(returnQuery, { itemsQtyArray: 1, itemReturnDate: 1 }).lean()
+    ]);
 
     // Flatten itemQtyArray from out and return
     const outArray = outDocs.flatMap(doc => doc.itemsQtyArray || []);
@@ -139,15 +167,16 @@ Route.get('/item-usage', async (req, res) => {
     function aggregateTotals(arr, qtyKey) {
       const totals = {};
       arr.forEach(entry => {
-        if (entry.itemName && entry.itemName._id) {
+        if (entry && entry.itemName && entry.itemName._id) {
           const id = entry.itemName._id.toString();
-          const qty = parseFloat(entry[qtyKey] || "0");
+          const qty = Number(entry[qtyKey] || entry.itemOut || 0);
+          const safeQty = Number.isFinite(qty) ? qty : 0;
 
           if (!totals[id]) {
-            totals[id] = { count: 1, total: qty };
+            totals[id] = { count: 1, total: safeQty };
           } else {
             totals[id].count += 1;
-            totals[id].total += qty;
+            totals[id].total += safeQty;
           }
         }
       });
@@ -157,28 +186,45 @@ Route.get('/item-usage', async (req, res) => {
     const outStats = aggregateTotals(outArray, "newItemOut");
     const returnStats = aggregateTotals(returnArray, "newItemOut");
 
-    // Merge data into item catalog
+    const round2 = (n) => Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
+
+    // Merge data into item catalog with full per-item profitability metrics
     const result = items.map(item => {
       const id = item._id.toString();
-
       const out = outStats[id] || { count: 0, total: 0 };
       const ret = returnStats[id] || { count: 0, total: 0 };
+      const balanceQty = round2(out.total - ret.total);
+      const sellRate = Number(item.itemSellingPrice) || 0;
+      const costRate = Number(item.itemCostPrice ?? item.costPrice ?? item.buyingPrice ?? 0) || 0;
+      const totalRevenue = round2(balanceQty * sellRate);
+      const totalCost = round2(balanceQty * costRate);
+      const netProfit = round2(totalRevenue - totalCost);
+      const marginPct = totalRevenue > 0 ? round2((netProfit / totalRevenue) * 100) : (costRate > 0 && sellRate <= costRate ? -100 : 0);
 
       return {
         itemId: id,
-        itemUpc:item.itemUpc,
-        itemName: item.itemName,
-        Sell: item.itemSellingPrice,
+        itemUpc: item.itemUpc,
+        itemCode: item.itemCode || item.code || item.ItemNumber || '',
+        itemName: item.itemName || '',
+        Sell: sellRate,
+        Cost: costRate,
         timesOut: out.count,
-        totalQtyOut: out.total,
+        totalQtyOut: round2(out.total),
         timesReturn: ret.count,
-        totalQtyReturn: ret.total,
-        balanceQty: out.total - ret.total
+        totalQtyReturn: round2(ret.total),
+        balanceQty,
+        totalRevenue,
+        totalCost,
+        netProfit,
+        marginPct
       };
     });
 
-    // Sort by highest balanceQty and return top 200
-    const sortedResult = result.sort((a, b) => b.balanceQty - a.balanceQty).slice(0, 1000);
+    // When year-filtered, prioritize items with actual movement; sort by highest balanceQty
+    const filteredResult = parsedYear
+      ? result.filter(r => r.totalQtyOut > 0 || r.totalQtyReturn > 0)
+      : result;
+    const sortedResult = filteredResult.sort((a, b) => b.balanceQty - a.balanceQty).slice(0, 1000);
 
     res.json(sortedResult);
 

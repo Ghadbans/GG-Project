@@ -87,7 +87,8 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
 
         // 1. Process Invoices
         if (onInvoice && Array.isArray(onInvoice)) {
-            allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !['Draft', 'Decline', 'Void'].includes(inv.status)).map(inv => ({
+            const excluded = new Set(['draft', 'decline', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
+            allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !excluded.has(String(inv.status).trim().toLowerCase())).map(inv => ({
                 ...inv,
                 type: 'Invoice',
                 date: inv.invoiceDate,
@@ -99,10 +100,12 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
 
         // 2. Process POS Sales (if customer is attached)
         if (onPos && Array.isArray(onPos)) {
+            const activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
             allTransactions = [...allTransactions, ...onPos
-                .filter(p => p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string'))
+                .filter(p => activePos.has(String(p.status || '').trim().toLowerCase()) && p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string'))
                 .map(pos => {
-                    const posTotal = (pos.TotalAmountPaid || pos.totalInvoice || 0) / (pos.rate || 1);
+                    const safeRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
+                    const posTotal = (Number(pos.TotalAmountPaid || pos.totalInvoice || 0)) / safeRate;
                     return {
                         ...pos,
                         type: 'POS',

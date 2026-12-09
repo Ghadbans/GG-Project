@@ -89,17 +89,29 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
   }),
 );
 
-const KPICard = ({ title, value, icon, color }) => (
+const fmtUsd = (val) => {
+  const n = Number(val);
+  const safe = Number.isFinite(n) ? n : 0;
+  const sign = safe < 0 ? '-' : '';
+  return `${sign}$${Math.abs(safe).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
+const KPICard = ({ title, value, subtitle, icon, color }) => (
   <Card sx={{ height: '100%', boxShadow: 3, borderLeft: `5px solid ${color}` }}>
     <CardContent>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Box>
-          <Typography color="textSecondary" gutterBottom variant="overline" sx={{ fontSize: '0.7rem' }}>
+          <Typography color="textSecondary" gutterBottom variant="overline" sx={{ fontSize: '0.7rem', fontWeight: 700 }}>
             {title}
           </Typography>
-          <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+          <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#0f172a' }}>
             {value}
           </Typography>
+          {subtitle && (
+            <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mt: 0.25 }}>
+              {subtitle}
+            </Typography>
+          )}
         </Box>
         <Box sx={{ color: color }}>
           {icon}
@@ -159,112 +171,61 @@ function ReportsViewAdmin() {
     customers: []
   });
   const [loadingData, setLoadingData] = useState(true);
-  const [stats, setStats] = useState({
-    revenue: 0,
-    expenses: 0,
-    profit: 0,
-    inventoryValue: 0
-  });
-
-  const [selectedYear, setSelectedYear] = useState('All');
+  const [financialSummary, setFinancialSummary] = useState(null);
+  const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
 
   const availableYears = React.useMemo(() => {
-    const years = new Set();
+    const years = new Set([String(new Date().getFullYear())]);
     const getYear = (date) => {
       if (!date) return null;
-      // Try parsing common formats
       let d = dayjs(date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
       if (!d.isValid()) d = dayjs(date);
       return d.isValid() ? d.format('YYYY') : null;
     };
 
-    data.invoices.forEach(i => {
-      const y = getYear(i.invoiceDate || i.dateInvoice || i.date);
-      if (y) years.add(y);
-    });
-    data.expenses.forEach(e => {
-      const y = getYear(e.expenseDate);
-      if (y) years.add(y);
-    });
-    data.payroll.forEach(p => {
-      const y = getYear(p.month);
-      if (y) years.add(y);
-    });
-    data.pos.forEach(p => {
-      const y = getYear(p.invoiceDate || p.paymentDate);
-      if (y) years.add(y);
-    });
+    data.invoices.forEach(i => { const y = getYear(i.invoiceDate || i.dateInvoice || i.date); if (y) years.add(y); });
+    data.expenses.forEach(e => { const y = getYear(e.expenseDate); if (y) years.add(y); });
+    data.payroll.forEach(p => { const y = getYear(p.month); if (y) years.add(y); });
+    data.pos.forEach(p => { const y = getYear(p.invoiceDate || p.paymentDate); if (y) years.add(y); });
 
-    const finalYears = Array.from(years).sort((a, b) => b - a);
-    return ['All', ...finalYears];
+    const finalYears = Array.from(years).sort((a, b) => Number(b) - Number(a));
+    return [...finalYears, 'All'];
   }, [data]);
 
   useEffect(() => {
-    const filterByYear = (items, dateField) => {
-      if (selectedYear === 'All' || !items) return items || [];
-      return items.filter(item => {
-        const date = item[dateField];
-        if (!date) return false;
-        let d = dayjs(date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
-        if (!d.isValid()) d = dayjs(date);
-        return d.isValid() && d.format('YYYY') === selectedYear;
-      });
+    let active = true;
+    const yearParam = selectedYear === 'All' ? 'ALL' : selectedYear;
+    axios.get(`${ENDPOINT_URL}/dashboard/financial-summary`, { params: { year: yearParam } })
+      .then(res => {
+        if (active && res?.data?.data) {
+          setFinancialSummary(res.data.data);
+        }
+      })
+      .catch(err => console.error('Report Center financial summary error:', err));
+    return () => { active = false; };
+  }, [selectedYear]);
+
+  const canonicalStats = React.useMemo(() => {
+    const pnl = financialSummary?.pnl || {};
+    const cash = financialSummary?.cashFlow || {};
+    const bs = financialSummary?.balanceSheet || {};
+    const invValFallback = (data.items || [])
+      .filter(item => String(item.typeItem || '').toLowerCase() === 'goods')
+      .reduce((sum, item) => sum + (Math.max(0, Number(item.itemQuantity || 0)) * Math.max(0, Number(item.itemCostPrice || 0))), 0);
+    return {
+      netRevenue: Number(pnl.netRevenue || 0),
+      grossRevenue: Number(pnl.grossRevenue || 0),
+      cogs: Number(pnl.cogs || 0),
+      opex: Number(pnl.opex || 0),
+      totalCosts: Number(pnl.cogs || 0) + Number(pnl.opex || 0),
+      netProfit: Number(pnl.netProfit || 0),
+      netMarginPct: Number(pnl.netMarginPct || 0),
+      cashIn: Number(cash.cashIn || 0),
+      cashOut: Number(cash.cashOut || 0),
+      netCashFlow: Number(cash.netCashFlow || 0),
+      inventoryValue: bs.inventoryValue !== undefined ? Number(bs.inventoryValue) : invValFallback
     };
-
-    const filteredInvoices = filterByYear(data.invoices, 'invoiceDate');
-    const filteredPos = filterByYear(data.pos, 'invoiceDate');
-    const filteredExpenses = filterByYear(data.expenses, 'expenseDate');
-    const filteredPayroll = filterByYear(data.payroll, 'month');
-    const filteredItemPurchases = filterByYear(data.itemPurchases, 'itemPurchaseDate');
-
-    // For Inventory Value, we show total value regardless of selected year for the snapshot
-    const filteredItems = data.items;
-
-    // 1. INVOICES: Only count Invoices that have actually been PAID or PARTIALLY-PAID (Actual money received)
-    const totalInvoiceRevenue = filteredInvoices
-      .filter(inv => {
-        const s = (inv.status || '').toUpperCase();
-        return s === 'PAID' || s === 'FULL PAID' || s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID';
-      })
-      .reduce((sum, inv) => sum + (Number(inv.total || 0)), 0);
-
-    // 2. POS SALES: Already counts 'TotalAmountPaid' (money actually collected)
-    const totalPosRevenue = filteredPos.reduce((sum, p) => sum + (Number(p.TotalAmountPaid || 0) / (Number(p.rate || 1))), 0);
-    const totalRevenue = totalInvoiceRevenue + totalPosRevenue;
-
-    // 3. EXPENSES: Add Daily Expenses, Payroll, AND Item Purchases
-    const totalExp = filteredExpenses.reduce((sum, exp) => sum + (Number(exp.total || 0)), 0);
-    const totalPayroll = filteredPayroll.reduce((sum, roll) => sum + (Number(roll.totalPaidDollars || 0)), 0);
-    
-    const totalItemPurchases = filteredItemPurchases
-      .filter(item => {
-        const s = (item.status || '').toUpperCase();
-        return s === 'PAID' || s === 'FULL PAID' || s === 'PARTIALLY-PAID' || s === 'PARTIALLY PAID';
-      })
-      .reduce((sum, item) => {
-        // Sum the actual money paid to suppliers for this item purchase
-        const paidAmount = (item.payments || []).reduce((pSum, p) => {
-          const rate = parseFloat(p.rate) || 2800;
-          const pUSD = parseFloat(p.amount) || 0;
-          const pFC = parseFloat(p.amountFC) || 0;
-          return pSum + (parseFloat(p.totalUSD) || (pUSD + (pFC / rate)));
-        }, 0);
-        return sum + paidAmount;
-      }, 0);
-
-    const totalExpenses = totalExp + totalPayroll + totalItemPurchases;
-
-    const invVal = filteredItems
-      .filter(item => item.typeItem === 'Goods')
-      .reduce((sum, item) => sum + (Number(item.itemQuantity || 0) * Number(item.itemCostPrice || 0)), 0);
-
-    setStats({
-      revenue: totalRevenue,
-      expenses: totalExpenses,
-      profit: totalRevenue - totalExpenses,
-      inventoryValue: Number(invVal.toFixed(2))
-    });
-  }, [data, selectedYear]);
+  }, [financialSummary, data.items]);
 
   useEffect(() => {
     const storesUserId = localStorage.getItem('user');
@@ -323,7 +284,7 @@ function ReportsViewAdmin() {
         const [
           resItems, resInvoices, resExpenses, resPayroll,
           resPayments, resItemPurchases, resMaintenance, resProjects,
-          resPos, resItemOut, resSuppliers, resCustomers
+          resPos, resItemOut, resSuppliers, resCustomers, resPurchases
         ] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/item`),
           cachedGet(`${ENDPOINT_URL}/invoice?summary=true`),
@@ -334,22 +295,50 @@ function ReportsViewAdmin() {
           cachedGet(`${ENDPOINT_URL}/maintenance?summary=true`),
           cachedGet(`${ENDPOINT_URL}/projects`),
           cachedGet(`${ENDPOINT_URL}/pos?summary=true`),
-          cachedGet(`${ENDPOINT_URL}/item-usage`),
+          cachedGet(`${ENDPOINT_URL}/itemOut`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/Supplier`),
-          cachedGet(`${ENDPOINT_URL}/customer`)
+          cachedGet(`${ENDPOINT_URL}/customer`),
+          cachedGet(`${ENDPOINT_URL}/purchase?summary=true`).catch(() => ({ data: { data: [] } }))
         ]);
+
+        const rawInvoices = resInvoices.data?.data || [];
+        const rawExpenses = resExpenses.data?.data || [];
+        const rawPurchases = (resPurchases.data?.data || []).map(row => ({
+          ...row,
+          infoCost: (row.items || []).reduce((sum, it) => sum + ((parseFloat(it?.itemOut) || 0) * (parseFloat(it?.itemCost) || 0)), 0),
+          RelatedInvoice: rawInvoices.find(inv => inv.ReferenceName2 === row._id)
+        }));
+        const enrichedProjects = (resProjects.data?.data || []).map(row => {
+          const relatedExpenses = rawExpenses.filter(e => e.accountNameInfo && e.accountNameInfo._id === row._id);
+          const relatedPurchase = rawPurchases.filter(p => p.projectName?._id === row._id || p.projectName === row._id);
+          return {
+            ...row,
+            id: row._id,
+            expenses: relatedExpenses,
+            relatedPurchase,
+            totalSell: relatedPurchase.filter(i => i.RelatedInvoice).reduce((s, i) => s + (parseFloat(i.RelatedInvoice?.totalInvoice) || 0), 0),
+            totalExpenses: relatedExpenses.reduce((s, i) => s + (parseFloat(i.total) || 0), 0),
+            totalItemCost: relatedPurchase.reduce((s, i) => s + (parseFloat(i.infoCost) || 0), 0)
+          };
+        });
+        const enrichedMaintenance = (resMaintenance.data?.data || []).map(row => ({
+          ...row,
+          id: row._id,
+          infoSell: (parseFloat(row.subTotal) || 0) || (row.items || []).reduce((sum, it) => sum + (parseFloat(it.itemAmount) || (parseFloat(it.itemQty || 0) * parseFloat(it.itemRate || 0)) || 0), 0),
+          infoCost: (row.items || []).reduce((sum, it) => sum + ((parseFloat(it.itemOut !== undefined ? it.itemOut : (it.itemQty || 0)) * parseFloat(it.itemCost !== undefined ? it.itemCost : (it.costPrice || it.itemCostPrice || 0))) || 0), 0)
+        }));
 
         const fetchedData = {
           items: resItems.data?.data || [],
-          invoices: resInvoices.data?.data || [],
-          expenses: resExpenses.data?.data || [],
+          invoices: rawInvoices,
+          expenses: rawExpenses,
           payroll: resPayroll.data?.data || [],
           payments: resPayments.data?.data || [],
           itemPurchases: resItemPurchases.data?.data || [],
-          maintenance: resMaintenance.data?.data || [],
-          projects: resProjects.data?.data || [],
+          maintenance: enrichedMaintenance,
+          projects: enrichedProjects,
           pos: resPos.data?.data || [],
-          itemOut: resItemOut.data?.data || [],
+          itemOut: Array.isArray(resItemOut.data?.data) ? resItemOut.data.data : (Array.isArray(resItemOut.data) ? resItemOut.data : []),
           suppliers: resSuppliers.data?.data || [],
           customers: resCustomers.data?.data || []
         };
@@ -466,18 +455,42 @@ function ReportsViewAdmin() {
                   </TextField>
                 </Box>
 
-                <Grid container spacing={3} sx={{ mb: 4 }}>
+                <Grid container spacing={2.5} sx={{ mb: 2.5 }}>
                   <Grid item xs={12} sm={6} md={3}>
-                    <KPICard title="Total Revenue" value={`$${stats.revenue.toLocaleString()}`} icon={<MonetizationOn fontSize="large" />} color="#2e7d32" />
+                    <KPICard
+                      title="Net Revenue (Excl. VAT)"
+                      value={fmtUsd(canonicalStats.netRevenue)}
+                      subtitle={`Gross Billed: ${fmtUsd(canonicalStats.grossRevenue)}`}
+                      icon={<MonetizationOn fontSize="large" />}
+                      color="#16a34a"
+                    />
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
-                    <KPICard title="Total Expenses" value={`$${stats.expenses.toLocaleString()}`} icon={<Receipt fontSize="large" />} color="#d32f2f" />
+                    <KPICard
+                      title="COGS & Operating Exp."
+                      value={fmtUsd(canonicalStats.totalCosts)}
+                      subtitle={`COGS: ${fmtUsd(canonicalStats.cogs)} · OpEx: ${fmtUsd(canonicalStats.opex)}`}
+                      icon={<Receipt fontSize="large" />}
+                      color="#dc2626"
+                    />
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
-                    <KPICard title="Net Profit" value={`$${stats.profit.toLocaleString()}`} icon={<Assessment fontSize="large" />} color="#0288d1" />
+                    <KPICard
+                      title="Net Profit (Accrual)"
+                      value={fmtUsd(canonicalStats.netProfit)}
+                      subtitle={`Net Margin: ${canonicalStats.netMarginPct.toFixed(1)}%`}
+                      icon={<Assessment fontSize="large" />}
+                      color={canonicalStats.netProfit >= 0 ? '#2563eb' : '#dc2626'}
+                    />
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
-                    <KPICard title="Inventory Value" value={`$${stats.inventoryValue.toLocaleString()}`} icon={<Inventory fontSize="large" />} color="#ed6c02" />
+                    <KPICard
+                      title="Inventory Value (Stock)"
+                      value={fmtUsd(canonicalStats.inventoryValue)}
+                      subtitle={`Cash Flow: ${fmtUsd(canonicalStats.netCashFlow)} (In ${fmtUsd(canonicalStats.cashIn)})`}
+                      icon={<Inventory fontSize="large" />}
+                      color="#ed6c02"
+                    />
                   </Grid>
                 </Grid>
 
@@ -578,7 +591,8 @@ function ReportsViewAdmin() {
                             <>
                               {activeReport === 'revenue' && (
                                 <RevenueExpensesAll
-                                  onMonth="All"
+                                  onMonth=""
+                                  selectedYear={selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1)}
                                   onPayment={data.payments}
                                   onPayRoll={data.payroll}
                                   onItemPurChase={data.itemPurchases}
@@ -597,12 +611,14 @@ function ReportsViewAdmin() {
                               {activeReport === 'maintenance' && (
                                 <MaintenanceReportInfo
                                   onMonth="All"
-                                  onMaintenance={data.maintenance}
+                                  selectedYear={selectedYear}
+                                  onMaintenance={selectedYear === 'All' ? data.maintenance : data.maintenance.filter(m => dayjs(m.serviceDate).format('YYYY') === selectedYear)}
                                 />
                               )}
                               {activeReport === 'daily_exp' && (
                                 <DailyExpensesReportInfo
-                                  onMonth="All"
+                                  onMonth=""
+                                  selectedYear={selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1)}
                                   onExpenses={data.expenses}
                                 />
                               )}
@@ -612,13 +628,14 @@ function ReportsViewAdmin() {
                               {activeReport === 'payroll' && (
                                 <PayRollReportInfo
                                   onMonth=""
+                                  selectedYear={selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1)}
                                   onPayRoll={data.payroll}
                                 />
                               )}
                               {activeReport === 'projects' && (
                                 <ProjectReportInfo
                                   onMonth="Revenue"
-                                  onProjectName={data.projects}
+                                  onProjectName={selectedYear === 'All' ? data.projects : data.projects.filter(p => dayjs(p.visitDate || p.startDate || p.createdAt).format('YYYY') === selectedYear)}
                                   onPayment={data.payments}
                                 />
                               )}
@@ -626,13 +643,25 @@ function ReportsViewAdmin() {
                                 <InventoryValuationReport items={data.items} />
                               )}
                               {activeReport === 'sales_customer' && (
-                                <SalesByCustomerReport onInvoice={data.invoices} onPos={data.pos} onPayment={data.payments} customers={data.customers} />
+                                <SalesByCustomerReport
+                                  selectedYear={selectedYear}
+                                  onInvoice={selectedYear === 'All' ? data.invoices : data.invoices.filter(i => dayjs(i.invoiceDate).format('YYYY') === selectedYear)}
+                                  onPos={selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs(p.invoiceDate || p.paymentDate).format('YYYY') === selectedYear)}
+                                  onPayment={selectedYear === 'All' ? data.payments : data.payments.filter(p => dayjs(p.paymentDate).format('YYYY') === selectedYear)}
+                                  customers={data.customers}
+                                />
                               )}
                               {activeReport === 'pos_analysis' && (
-                                <POSAnalyticsReport onPos={data.pos} />
+                                <POSAnalyticsReport
+                                  selectedYear={selectedYear}
+                                  onPos={selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs(p.invoiceDate).format('YYYY') === selectedYear)}
+                                />
                               )}
                               {activeReport === 'inventory_movement' && (
-                                <InventoryMovementReport onInventoryIn={data.itemPurchases} onInventoryOut={data.itemOut} />
+                                <InventoryMovementReport
+                                  onInventoryIn={selectedYear === 'All' ? data.itemPurchases : data.itemPurchases.filter(p => dayjs(p.itemPurchaseDate).format('YYYY') === selectedYear)}
+                                  onInventoryOut={selectedYear === 'All' ? data.itemOut : data.itemOut.filter(o => dayjs(o.itemOutDate).format('YYYY') === selectedYear)}
+                                />
                               )}
                               {activeReport === 'supplier_payables' && (
                                 <SupplierReportInfo onSuppliers={data.suppliers} onItemPurchase={data.itemPurchases} />
