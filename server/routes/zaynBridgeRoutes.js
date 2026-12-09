@@ -52,28 +52,40 @@ function buildClientMatchFilter(cust) {
   const idStr = String(cust._id);
   const custKey = String(cust.Customer || '').trim();
   const custFull = String(cust.customerFullName || '').trim();
-  const compName = String(cust.companyName || '').trim();
+  const placeholders = new Set(['na', 'n/a', 'none', 'null', 'undefined', 'individual', 'unknown', '-', '.']);
 
   const orClauses = [
     { 'customerName._id': idStr },
+    { 'customerName.id': idStr },
+    { customerId: idStr },
     { customerName: idStr }
   ];
   if (mongoose.Types.ObjectId.isValid(idStr)) {
-    orClauses.push({ 'customerName._id': new mongoose.Types.ObjectId(idStr) });
+    const objId = new mongoose.Types.ObjectId(idStr);
+    orClauses.push({ 'customerName._id': objId });
+    orClauses.push({ 'customerName.id': objId });
+    orClauses.push({ customerId: objId });
   }
-  if (custKey) {
+
+  // Legacy name fallback ONLY when document has no customerName._id
+  const legacyMatches = [];
+  if (custKey && custKey.length >= 2 && !placeholders.has(custKey.toLowerCase())) {
     const exactKey = new RegExp(`^${escapeRegex(custKey)}$`, 'i');
-    orClauses.push({ 'customerName.Customer': exactKey });
-    orClauses.push({ 'customerName.customerName': exactKey });
-    orClauses.push({ customerName: exactKey });
+    legacyMatches.push({ 'customerName.Customer': exactKey });
+    legacyMatches.push({ 'customerName.customerName': exactKey });
+    legacyMatches.push({ customerName: exactKey });
   }
-  if (custFull) {
+  if (custFull && custFull.length >= 2 && !placeholders.has(custFull.toLowerCase())) {
     const exactFull = new RegExp(`^${escapeRegex(custFull)}$`, 'i');
-    orClauses.push({ 'customerName.customerName': exactFull });
+    legacyMatches.push({ 'customerName.customerName': exactFull });
   }
-  if (compName) {
-    const exactComp = new RegExp(`^${escapeRegex(compName)}$`, 'i');
-    orClauses.push({ 'customerName.companyName': exactComp });
+  if (legacyMatches.length > 0) {
+    orClauses.push({
+      $and: [
+        { $or: [{ 'customerName._id': { $exists: false } }, { 'customerName._id': null }, { 'customerName._id': '' }] },
+        { $or: legacyMatches }
+      ]
+    });
   }
   return { $or: orClauses };
 }

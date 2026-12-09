@@ -396,8 +396,8 @@ function ItemInformationVIew() {
         const res = await axios.get(`${ENDPOINT_URL}/comment`)
         const resp = (Array.isArray(res.data?.data) ? res.data.data : []).filter((row) => row?.CommentInfo?.idInfo === safeId)
         setComments(resp.reverse())
-        const resNotification = await axios.get(`${ENDPOINT_URL}/notification`)
-        setNotification((Array.isArray(resNotification.data?.data) ? resNotification.data.data : []).filter((row) => row?.idInfo === safeId))
+        const resNotification = await axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(safeId)}`)
+        setNotification(Array.isArray(resNotification.data?.data) ? resNotification.data.data : [])
       } catch (error) {
         console.error('Error fetching data:', error);
       }

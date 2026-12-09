@@ -1763,10 +1763,15 @@ function PaymentView() {
               var paymentsList = ((_resPay$data = resPay.data) === null || _resPay$data === void 0 ? void 0 : _resPay$data.data) || [];
               var calcCredit = 0;
               paymentsList.forEach(row => {
-                if (row.modes === 'Credit' || row.modes === 'Cash' && row.remaining > 0 || row.modes === 'Bank Transfer' && row.remaining > 0) {
-                  calcCredit += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
+                if (!row || row.status === 'Voided') return;
+                if (row.transactionType === 'Refund') {
+                  if (row.reason === 'Customer Credit') calcCredit -= parseFloat(row.amount || 0);
+                } else if (row.modes === 'Credit') {
+                  calcCredit += parseFloat(row.amount || 0);
                 } else if (row.modes === 'Credit-Account') {
                   calcCredit -= parseFloat(row.amount || 0);
+                } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {
+                  calcCredit += parseFloat(row.remaining || 0);
                 }
               });
               var roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
@@ -1788,7 +1793,7 @@ function PaymentView() {
     }();
     fetchCustomer();
   }, [relatedCustomerID]);
-  var totalR = modes === 'Credit-Account' ? Math.max(0, parseFloat(oldCredit + amount)) : Math.max(0, parseFloat(oldCredit - (relatedCredit || amount)));
+  var totalR = modes === 'Credit-Account' ? Math.max(0, parseFloat(oldCredit + amount)) : Math.max(0, parseFloat(oldCredit - (modes === 'Credit' ? amount : Number(relatedCredit || 0))));
   var updateInvoiceAmount = relatedInvoice ? relatedInvoice.map(row => {
     var status = '';
     var relatedI = invoiceInfo === null || invoiceInfo === void 0 ? void 0 : invoiceInfo.find(row2 => (row2 === null || row2 === void 0 ? void 0 : row2._id) === row.id);

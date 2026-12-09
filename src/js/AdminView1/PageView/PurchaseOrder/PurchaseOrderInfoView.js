@@ -250,8 +250,11 @@ function PurchaseOrderInfoView() {
         const res = await axios.get(`${ENDPOINT_URL}/comment`)
         const resp = res.data?.data?.filter((row) => row.CommentInfo.idInfo === id)
         setComments(resp)
-        const resNotification = await axios.get(`${ENDPOINT_URL}/notification`)
-        setNotification(resNotification.data?.data?.filter((row) => row.idInfo === id))
+        const safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+        const resNotification = safeId
+          ? await axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(safeId)}`)
+          : { data: { data: [] } };
+        setNotification(Array.isArray(resNotification.data?.data) ? resNotification.data.data : [])
       } catch (error) {
         console.error('Error fetching data:', error);
       }

@@ -1,13 +1,34 @@
 const mongoose = require('mongoose');
 const customerSchema = require('../model/Model');
 
+const GENERIC_PLACEHOLDER_NAMES = new Set([
+  'na',
+  'n/a',
+  'none',
+  'null',
+  'undefined',
+  'individual',
+  'unknown',
+  '-',
+  '--',
+  '.',
+  '..',
+]);
+
+function isMeaningfulCustomerName(val) {
+  const s = (val || '').toString().trim();
+  if (s.length < 2) return false;
+  return !GENERIC_PLACEHOLDER_NAMES.has(s.toLowerCase());
+}
+
 /**
- * Builds a robust MongoDB $or filter that matches a customer across all legacy and current formats:
- * - Object with _id (as String or ObjectId)
- * - Object with id (as String or ObjectId)
- * - Object with Customer, customerName, companyName, customerFullName (String or exact Regex)
- * - Direct String/ObjectId ID
- * - Direct String name (String or exact Regex)
+ * Builds a strict MongoDB customer filter (Rule 144):
+ * 1. Primary match: exact ObjectId / string ID on customerName._id, customerName.id,
+ *    customerId, customerName, customer._id, customer.id.
+ * 2. Legacy string-only fallback: ONLY matches documents that have NO customerName._id
+ *    and NO customerId (preventing cross-customer bleed when two customers share a
+ *    companyName like "NA" or similar first name).
+ * 3. Never matches on companyName or generic placeholders ("NA", "N/A", "-", etc.).
  *
  * @param {string|mongoose.Types.ObjectId} customerId - The customer ID or name to filter by.
  * @returns {Promise<{ $or: Array<Object> }|null>}
@@ -15,7 +36,7 @@ const customerSchema = require('../model/Model');
 async function buildCustomerFilter(customerId) {
   if (!customerId) return null;
   const cIdStr = customerId.toString().trim();
-  if (!cIdStr) return null;
+  if (!cIdStr || cIdStr === 'null' || cIdStr === 'undefined') return null;
 
   let cIdObj = null;
   try {
@@ -39,56 +60,65 @@ async function buildCustomerFilter(customerId) {
   try {
     let custDoc = null;
     if (cIdObj) {
-      custDoc = await customerSchema.findById(cIdObj).select('Customer customerName customerFullName companyName').lean();
+      custDoc = await customerSchema.findById(cIdObj).select('Customer customerName customerFullName').lean();
     }
-    if (!custDoc) {
+    if (!custDoc && !cIdObj && isMeaningfulCustomerName(cIdStr)) {
       custDoc = await customerSchema.findOne({
         $or: [
           { Customer: cIdStr },
           { customerName: cIdStr },
-          { customerFullName: cIdStr },
-          { companyName: cIdStr }
+          { customerFullName: cIdStr }
         ]
-      }).select('Customer customerName customerFullName companyName').lean();
+      }).select('Customer customerName customerFullName').lean();
+      if (custDoc && custDoc._id) {
+        const resolvedIds = [String(custDoc._id), custDoc._id];
+        orConditions.push(
+          { 'customerName._id': { $in: resolvedIds } },
+          { 'customerName.id': { $in: resolvedIds } },
+          { 'customerId': { $in: resolvedIds } }
+        );
+      }
     }
 
     const nameList = [];
     if (custDoc) {
-      if (custDoc.Customer) nameList.push(custDoc.Customer);
-      if (custDoc.customerName) nameList.push(custDoc.customerName);
-      if (custDoc.customerFullName) nameList.push(custDoc.customerFullName);
-      if (custDoc.companyName) nameList.push(custDoc.companyName);
-    } else if (!cIdObj) {
-      // If customerId is not a valid ObjectId and no doc found, treat cIdStr itself as a potential customer name
+      if (isMeaningfulCustomerName(custDoc.Customer)) nameList.push(custDoc.Customer);
+      if (isMeaningfulCustomerName(custDoc.customerName)) nameList.push(custDoc.customerName);
+      if (isMeaningfulCustomerName(custDoc.customerFullName)) nameList.push(custDoc.customerFullName);
+    } else if (!cIdObj && isMeaningfulCustomerName(cIdStr)) {
       nameList.push(cIdStr);
     }
 
-    const uniqueNames = Array.from(new Set(nameList.map(n => (n || '').toString().trim()).filter(Boolean)));
+    const uniqueNames = Array.from(new Set(nameList.map(n => n.toString().trim()).filter(isMeaningfulCustomerName)));
 
-    for (const name of uniqueNames) {
-      const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const exactRegex = new RegExp(`^${escaped}$`, 'i');
+    // Legacy name fallback ONLY applies when the document has NO customerName._id and NO customerId
+    if (uniqueNames.length > 0) {
+      const noExplicitIdGuard = {
+        $and: [
+          { $or: [{ 'customerName._id': { $exists: false } }, { 'customerName._id': null }, { 'customerName._id': '' }] },
+          { $or: [{ customerId: { $exists: false } }, { customerId: null }, { customerId: '' }] }
+        ]
+      };
 
-      orConditions.push(
-        { 'customerName': name },
-        { 'customerName': exactRegex },
-        { 'customerName.Customer': name },
-        { 'customerName.Customer': exactRegex },
-        { 'customerName.customerName': name },
-        { 'customerName.customerName': exactRegex },
-        { 'customerName.companyName': name },
-        { 'customerName.companyName': exactRegex },
-        { 'customerName.customerFullName': name },
-        { 'customerName.customerFullName': exactRegex },
-        { 'customer.Customer': name },
-        { 'customer.Customer': exactRegex },
-        { 'customer.customerName': name },
-        { 'customer.customerName': exactRegex },
-        { 'customer': name },
-        { 'customer': exactRegex },
-        { 'Customer': name },
-        { 'Customer': exactRegex }
-      );
+      const legacyNameMatches = [];
+      for (const name of uniqueNames) {
+        const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const exactRegex = new RegExp(`^${escaped}$`, 'i');
+        legacyNameMatches.push(
+          { customerName: exactRegex },
+          { 'customerName.Customer': exactRegex },
+          { 'customerName.customerName': exactRegex },
+          { 'customerName.customerFullName': exactRegex },
+          { 'customer.Customer': exactRegex },
+          { 'customer.customerName': exactRegex },
+          { customer: exactRegex },
+          { Customer: exactRegex }
+        );
+      }
+
+      orConditions.push({
+        $and: [noExplicitIdGuard, { $or: legacyNameMatches }]
+      });
     }
   } catch (err) {
     console.error('Error in buildCustomerFilter:', err);

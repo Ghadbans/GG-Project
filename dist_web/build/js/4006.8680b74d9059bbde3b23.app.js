@@ -497,7 +497,7 @@ function PaymentInformationForm() {
                 if (!row) return false;
                 var rowCustId = ((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName._id) || ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.id) || row.customerId || (typeof row.customerName === 'string' && row.customerName.length === 24 ? row.customerName : null);
                 if (rowCustId && customerId && String(rowCustId) === String(customerId)) return true;
-                if (isMobile) {
+                if (isMobile && !rowCustId) {
                   var _row$customerName3, _row$customerName4;
                   var rowCustName = String(((_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.customerName) || ((_row$customerName4 = row.customerName) === null || _row$customerName4 === void 0 ? void 0 : _row$customerName4.Customer) || row.customerName || row.Customer || '').trim().toLowerCase();
                   var targetCustName = String((customerName === null || customerName === void 0 ? void 0 : customerName.customerName) || (customerName === null || customerName === void 0 ? void 0 : customerName.Customer) || '').trim().toLowerCase();
@@ -550,7 +550,7 @@ function PaymentInformationForm() {
                 var _row$customerName5, _row$customerName6, _row$customerName7;
                 var rowCustId = ((_row$customerName5 = row.customerName) === null || _row$customerName5 === void 0 ? void 0 : _row$customerName5._id) || ((_row$customerName6 = row.customerName) === null || _row$customerName6 === void 0 ? void 0 : _row$customerName6.id) || row.customerId;
                 var matchId = rowCustId && customerId && String(rowCustId) === String(customerId);
-                var matchName = String(((_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.customerName) || row.customerName || '').trim().toLowerCase() === String((customerName === null || customerName === void 0 ? void 0 : customerName.customerName) || '').trim().toLowerCase();
+                var matchName = !rowCustId && String(((_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.customerName) || row.customerName || '').trim().toLowerCase() === String((customerName === null || customerName === void 0 ? void 0 : customerName.customerName) || '').trim().toLowerCase();
                 return (matchId || matchName) && row.status === "On-Going";
               });
               setProject(filterData2);

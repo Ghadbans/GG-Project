@@ -3,6 +3,8 @@ const Route = express.Router();
 const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO } = require("../Middleware/auth");
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
+const { upsertOrDedupeFrontendNotification } = require("../utils/historyUtils");
+const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -267,15 +269,7 @@ Route.route("/notification", cors(corsOptionsDelegate)).get(
 
 Route.route("/create-notification").post(async (req, res, next) => {
   try {
-    const payload = { ...req.body };
-    if (!payload.dateNotification || isNaN(new Date(payload.dateNotification).getTime())) {
-      payload.dateNotification = new Date();
-    }
-    const notification = new notificationSchema(payload);
-    await notification.save();
-    if (req.io) {
-      req.io.emit('newNotification', notification);
-    }
+    await upsertOrDedupeFrontendNotification(req.body, req);
     res.status(201).send('notification Saved Successfully');
   } catch (error) {
     console.warn('create-notification non-fatal error:', error.message);
@@ -847,6 +841,11 @@ Route.route("/create-payment").post(async (req, res, next) => {
       }
     }
 
+    const createdCustId = extractCustomerId(createdResult?.customerName || customerName);
+    if (createdCustId) {
+      await recalculateAndSyncCustomerCredit(createdCustId);
+    }
+
     return res.json({
       data: createdResult,
       message: "Data successfully added.",
@@ -908,6 +907,14 @@ Route.route("/update-payment/:id").put(async (req, res, next) => {
       await syncInvoiceBalances(allIds).catch(e => console.error("Error in syncInvoiceBalances:", e.message));
     }
 
+    const affectedCustIds = Array.from(new Set([
+      extractCustomerId(paymentBefore?.customerName),
+      extractCustomerId(result?.customerName || req.body?.customerName)
+    ].filter(Boolean)));
+    for (const cid of affectedCustIds) {
+      await recalculateAndSyncCustomerCredit(cid);
+    }
+
     res.json({
       data: result,
       msg: "Data successfully updated.",
@@ -929,6 +936,11 @@ Route.route("/delete-payment/:id").delete(async (req, res, next) => {
     const invIds = collectPaymentInvoiceIds(paymentBefore);
     if (invIds.length > 0) {
       await syncInvoiceBalances(invIds).catch(e => console.error("Error in syncInvoiceBalances:", e.message));
+    }
+
+    const deletedCustId = extractCustomerId(paymentBefore?.customerName);
+    if (deletedCustId) {
+      await recalculateAndSyncCustomerCredit(deletedCustId);
     }
 
     res.json({

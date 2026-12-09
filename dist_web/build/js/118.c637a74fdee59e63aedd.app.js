@@ -1042,14 +1042,25 @@ function PayRollViewInformation() {
     _useState14 = PayRollViewInformation_slicedToArray(_useState13, 2),
     Comments1 = _useState14[0],
     setComments = _useState14[1];
+  var _useState15 = (0,react.useState)([]),
+    _useState16 = PayRollViewInformation_slicedToArray(_useState15, 2),
+    notification = _useState16[0],
+    setNotification = _useState16[1];
   (0,react.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref13 = _asyncToGenerator(function* () {
         try {
-          var _res$data3;
+          var _res$data3, _resNotification$data;
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/comment"));
           var resp = (_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp.reverse());
+          var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+          var resNotification = safeId ? yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
+            data: {
+              data: []
+            }
+          };
+          setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -1066,18 +1077,18 @@ function PayRollViewInformation() {
     reason
   };
   {/** Loading Start */}
-  var _useState15 = (0,react.useState)(false),
-    _useState16 = PayRollViewInformation_slicedToArray(_useState15, 2),
-    loading = _useState16[0],
-    setLoading = _useState16[1];
   var _useState17 = (0,react.useState)(false),
     _useState18 = PayRollViewInformation_slicedToArray(_useState17, 2),
-    loadingOpenModal = _useState18[0],
-    setLoadingOpenModal = _useState18[1];
+    loading = _useState18[0],
+    setLoading = _useState18[1];
   var _useState19 = (0,react.useState)(false),
     _useState20 = PayRollViewInformation_slicedToArray(_useState19, 2),
-    ErrorOpenModal = _useState20[0],
-    setErrorOpenModal = _useState20[1];
+    loadingOpenModal = _useState20[0],
+    setLoadingOpenModal = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = PayRollViewInformation_slicedToArray(_useState21, 2),
+    ErrorOpenModal = _useState22[0],
+    setErrorOpenModal = _useState22[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1123,29 +1134,29 @@ function PayRollViewInformation() {
       return _ref14.apply(this, arguments);
     };
   }();
-  var _useState21 = (0,react.useState)(1),
-    _useState22 = PayRollViewInformation_slicedToArray(_useState21, 2),
-    show2 = _useState22[0],
-    setShow2 = _useState22[1];
+  var _useState23 = (0,react.useState)(1),
+    _useState24 = PayRollViewInformation_slicedToArray(_useState23, 2),
+    show2 = _useState24[0],
+    setShow2 = _useState24[1];
   var handleShow2 = e => {
     setShow2(e);
   };
-  var _useState23 = (0,react.useState)(1),
-    _useState24 = PayRollViewInformation_slicedToArray(_useState23, 2),
-    showRef = _useState24[0],
-    setShowRef = _useState24[1];
+  var _useState25 = (0,react.useState)(1),
+    _useState26 = PayRollViewInformation_slicedToArray(_useState25, 2),
+    showRef = _useState26[0],
+    setShowRef = _useState26[1];
   var handleShowRef = e => {
     setShowRef(e);
     setAnchorEl(null);
   };
-  var _useState25 = (0,react.useState)(0),
-    _useState26 = PayRollViewInformation_slicedToArray(_useState25, 2),
-    value = _useState26[0],
-    setValue = _useState26[1];
   var _useState27 = (0,react.useState)(0),
     _useState28 = PayRollViewInformation_slicedToArray(_useState27, 2),
-    value2 = _useState28[0],
-    setValue2 = _useState28[1];
+    value = _useState28[0],
+    setValue = _useState28[1];
+  var _useState29 = (0,react.useState)(0),
+    _useState30 = PayRollViewInformation_slicedToArray(_useState29, 2),
+    value2 = _useState30[0],
+    setValue2 = _useState30[1];
   (0,react.useEffect)(() => {
     var selectedIndex = payRoll.findIndex(row => row._id === id);
     if (selectedIndex !== -1) {
@@ -1158,10 +1169,10 @@ function PayRollViewInformation() {
   var handleChange2 = (e, newValue) => {
     setValue2(newValue);
   };
-  var _useState29 = (0,react.useState)(''),
-    _useState30 = PayRollViewInformation_slicedToArray(_useState29, 2),
-    search = _useState30[0],
-    setSearch = _useState30[1];
+  var _useState31 = (0,react.useState)(''),
+    _useState32 = PayRollViewInformation_slicedToArray(_useState31, 2),
+    search = _useState32[0],
+    setSearch = _useState32[1];
   var handleSearch = e => {
     var value = e.target.value;
     setSearch(value);
@@ -1481,7 +1492,18 @@ function PayRollViewInformation() {
         color: 'gray',
         width: '100%'
       }
-    }, /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null), /*#__PURE__*/react.createElement("span", null, "Print")))))), /*#__PURE__*/react.createElement("hr", null), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null), /*#__PURE__*/react.createElement("span", null, "Print")), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+      onClick: () => {
+        handleShow(3);
+        handleCloseMenu();
+      },
+      sx: {
+        display: 'flex',
+        gap: '20px',
+        color: 'gray',
+        width: '100%'
+      }
+    }, /*#__PURE__*/react.createElement("span", null, "History")))))), /*#__PURE__*/react.createElement("hr", null), /*#__PURE__*/react.createElement(Box/* default */.A, {
       style: {
         height: 'calc(100vh - 230px)',
         overflow: 'hidden',
@@ -2146,9 +2168,15 @@ function PayRollViewInformation() {
     style: {
       padding: '10px'
     }
-  }, payRoll.filter(row => row._id === id).map(row => /*#__PURE__*/react.createElement("p", {
+  }, payRoll.filter(row => row._id === id).map(row => row.Create ? /*#__PURE__*/react.createElement("p", {
     key: row._id
-  }, row.Create ? /*#__PURE__*/react.createElement("span", null, row.Create) : '')))))) : ""))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, /*#__PURE__*/react.createElement("span", null, typeof row.Create === 'string' ? row.Create : "".concat(row.Create.person || '', " ").concat(row.Create.dateComment || ''))) : null), notification === null || notification === void 0 ? void 0 : notification.map(row => /*#__PURE__*/react.createElement("p", {
+    key: row._id,
+    style: {
+      marginBottom: '10px',
+      fontSize: '13px'
+    }
+  }, /*#__PURE__*/react.createElement("span", null, row.person, " on ", dayjs_min_default()(row.dateNotification).format('DD/MM/YYYY HH:mm'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
     open: loadingOpenModal,
     onClose: handleClose,
     closeAfterTransition: true,

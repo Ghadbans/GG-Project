@@ -286,7 +286,7 @@ function PaymentInformationUpdate() {
               const rowCustId = row.customerName?._id || row.customerName?.id || row.customerId || (typeof row.customerName === 'string' && row.customerName.length === 24 ? row.customerName : null);
               if (rowCustId && customerId && String(rowCustId) === String(customerId)) return true;
 
-              if (isMobile) {
+              if (isMobile && !rowCustId) {
                 const rowCustName = String(row.customerName?.customerName || row.customerName?.Customer || row.customerName || row.Customer || '').trim().toLowerCase();
                 const targetCustName = String(customerName?.customerName || customerName?.Customer || '').trim().toLowerCase();
                 if (rowCustName && targetCustName && rowCustName === targetCustName) return true;
@@ -361,7 +361,7 @@ function PaymentInformationUpdate() {
             const filterData2 = (resProject.data?.data || []).filter((row) => {
               const rowCustId = row.customerName?._id || row.customerName?.id || row.customerId;
               const matchId = rowCustId && customerId && String(rowCustId) === String(customerId);
-              const matchName = String(row.customerName?.customerName || row.customerName || '').trim().toLowerCase() === String(customerName?.customerName || '').trim().toLowerCase();
+              const matchName = !rowCustId && String(row.customerName?.customerName || row.customerName || '').trim().toLowerCase() === String(customerName?.customerName || '').trim().toLowerCase();
               return (matchId || matchName) && row.status === "On-Going";
             });
             const exProject = filterData2.filter((row) => !(invoice1 || []).some((row1) => row1.id === row._id))
@@ -619,6 +619,7 @@ function PaymentInformationUpdate() {
     const effectiveRemaining = excessAction === 'Return' ? Math.max(0, remaining - totalReturnUSDVal) : remaining;
 
     const data = {
+      ...(customerName && customerName._id ? { customerName } : {}),
       amount,
       bankCharge,
       modes,

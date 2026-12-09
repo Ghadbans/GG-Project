@@ -326,13 +326,14 @@ function EstimateViewAdminAll() {
   useEffect(() => {
     const fetchComment = async () => {
       try {
+        const safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
         // Fetch comment and notification IN PARALLEL instead of sequentially
         const [resComment, resNotification] = await Promise.all([
           axios.get(`${ENDPOINT_URL}/comment`),
-          axios.get(`${ENDPOINT_URL}/notification`)
+          safeId ? axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(safeId)}`) : Promise.resolve({ data: { data: [] } })
         ]);
         setComments(resComment.data?.data?.filter((row) => row.CommentInfo.idInfo === id).reverse());
-        setNotification(resNotification.data?.data?.filter((row) => row.idInfo === id));
+        setNotification(Array.isArray(resNotification.data?.data) ? resNotification.data.data : []);
       } catch (error) {
         console.error('Error fetching data:', error);
       }

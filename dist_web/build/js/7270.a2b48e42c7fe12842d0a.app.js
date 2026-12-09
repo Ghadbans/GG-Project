@@ -1354,13 +1354,21 @@ function CustomerInformationView() {
   var newStatementInfo = [lastYearInfo, ...filteredStatement];
   var credit1 = 0;
   payment === null || payment === void 0 || payment.forEach(row => {
-    if (row.modes === 'Credit' || row.modes === 'Cash' && row.remaining > 0 || row.modes === 'Bank Transfer' && row.remaining > 0) {
-      credit1 += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
+    if (!row || row.status === 'Voided') return;
+    if (row.transactionType === 'Refund') {
+      if (row.reason === 'Customer Credit') {
+        credit1 -= parseFloat(row.amount || 0);
+      }
+    } else if (row.modes === 'Credit') {
+      credit1 += parseFloat(row.amount || 0);
     } else if (row.modes === 'Credit-Account') {
       credit1 -= parseFloat(row.amount || 0);
+    } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {
+      credit1 += parseFloat(row.remaining || 0);
     }
   });
-  credit1 = Math.max(0, credit1);
+  credit1 = Math.max(0, Math.round(credit1 * 100) / 100);
+  if (credit1 < 0.01) credit1 = 0;
   var credit2 = credit1.toFixed(2);
   var totalAmountReceived = (payment === null || payment === void 0 ? void 0 : payment.reduce((sum, row) => {
     if (row.status === 'Voided' || row.transactionType === 'Refund' || row.modes === 'Credit-Account') {
@@ -1562,8 +1570,13 @@ function CustomerInformationView() {
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/comment"));
           var resp = (_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp.reverse());
-          var resNotification = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification"));
-          setNotification((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 || (_resNotification$data = _resNotification$data.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.filter(row => row.idInfo === id));
+          var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+          var resNotification = safeId ? yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
+            data: {
+              data: []
+            }
+          };
+          setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -2783,7 +2796,7 @@ function CustomerInformationView() {
       }, (parseFloat(row.remaining) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
     })), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
       colSpan: 4
-    }), /*#__PURE__*/react.createElement("td", null, "Total Credit"), /*#__PURE__*/react.createElement("td", null, "$", i.credit !== undefined ? i.credit : 0)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    }), /*#__PURE__*/react.createElement("td", null, "Total Credit"), /*#__PURE__*/react.createElement("td", null, "$", credit2 !== undefined ? credit2 : i.credit !== undefined ? i.credit : 0)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
       colSpan: 4
     }), /*#__PURE__*/react.createElement("td", null, "Total Received"), /*#__PURE__*/react.createElement("td", null, "$", totalAmountReceivedFormatted))))))))), /*#__PURE__*/react.createElement("tfoot", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("div", {
       style: {

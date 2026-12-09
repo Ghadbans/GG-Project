@@ -731,8 +731,8 @@ function ItemInformationVIew() {
             return (row === null || row === void 0 || (_row$CommentInfo = row.CommentInfo) === null || _row$CommentInfo === void 0 ? void 0 : _row$CommentInfo.idInfo) === safeId;
           });
           setComments(resp.reverse());
-          var resNotification = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/notification"));
-          setNotification((Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []).filter(row => (row === null || row === void 0 ? void 0 : row.idInfo) === safeId));
+          var resNotification = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId)));
+          setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }

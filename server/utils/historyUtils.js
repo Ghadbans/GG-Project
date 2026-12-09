@@ -1,0 +1,281 @@
+const notificationSchema = require('../model/notificationSchema');
+
+/**
+ * Resolves the human-readable actor name from an Express request.
+ * Identifies Zayn (JWT service user or webhook bridge) as "ZAYN (AI Agent)".
+ */
+function resolveActorName(req, fallbackName = 'System') {
+  const rawName = (req?.user?.employeeName || req?.user?.userName || '').toString().trim();
+  if (rawName) {
+    if (rawName.toUpperCase() === 'ZAYN' || rawName.toUpperCase().startsWith('ZAYN ')) {
+      return 'ZAYN (AI Agent)';
+    }
+    return rawName;
+  }
+  if (req?.headers && (req.headers['x-gg-webhook-secret'] || req.headers['X-GG-Webhook-Secret'])) {
+    return 'ZAYN (AI Agent)';
+  }
+  return fallbackName;
+}
+
+/**
+ * Extracts a normalized actor token for deduplication matching
+ * (e.g. "ZAYN (AI Agent)" -> "zayn", "GG Created PAYMENT" -> "gg").
+ */
+function extractActorKey(personStr) {
+  const s = (personStr || '').toString().trim().toLowerCase();
+  if (!s) return '';
+  if (s.startsWith('zayn')) return 'zayn';
+  const m = s.match(/^(.+?)\s+(created|modified|modify|updated|deleted|delete|status|converted|opened|closed|voided|refunded)\b/i);
+  if (m && m[1]) return m[1].trim();
+  return s.split(/\s+/)[0] || '';
+}
+
+/**
+ * Shared audit-trail helper across all ERP modules (Rule 144).
+ * Records a clean history entry in the `notification` collection with
+ * idInfo, actor (including ZAYN (AI Agent)), action, details, timestamp, and branchId.
+ * Safe & non-fatal: never throws or breaks the calling CRUD route.
+ */
+async function appendHistoryEntry(docOrId, req, action, details = '', options = {}) {
+  try {
+    const idInfo =
+      typeof docOrId === 'string'
+        ? docOrId.trim()
+        : docOrId && docOrId._id
+          ? String(docOrId._id)
+          : '';
+
+    const actor = resolveActorName(req, options.actor || 'System');
+    const moduleLabel = options.module ? ` ${options.module}` : '';
+    const person = options.person || `${actor} ${action}${moduleLabel}`.trim();
+    const reason = (details !== undefined && details !== null ? String(details) : '').trim();
+    const branchId =
+      options.branchId ||
+      (docOrId && typeof docOrId === 'object' && docOrId.branchId) ||
+      req?.body?.branchId ||
+      req?.query?.branchId ||
+      req?.user?.branchId ||
+      'HQ';
+
+    if (idInfo) {
+      const recentWindow = new Date(Date.now() - 15000);
+      const recent = await notificationSchema
+        .findOne({ idInfo, dateNotification: { $gte: recentWindow } })
+        .sort({ dateNotification: -1 })
+        .lean();
+      if (recent && extractActorKey(recent.person) === extractActorKey(person)) {
+        return recent;
+      }
+    }
+
+    const entry = new notificationSchema({
+      idInfo,
+      person,
+      reason,
+      dateNotification: new Date(),
+      branchId: branchId === 'ALL' ? 'HQ' : String(branchId || 'HQ'),
+    });
+    const saved = await entry.save();
+    if (req?.io) {
+      req.io.emit('newNotification', saved);
+    }
+    return saved;
+  } catch (err) {
+    console.warn('appendHistoryEntry non-fatal error:', err.message);
+    return null;
+  }
+}
+
+/**
+ * Used by POST /endpoint/create-notification to avoid duplicating a server-logged
+ * entry from the preceding POST/PUT/DELETE within 15 seconds. If the frontend sends
+ * a richer user-entered reason (e.g., an edit comment), it enriches the existing entry.
+ */
+async function upsertOrDedupeFrontendNotification(payload, req) {
+  const idInfo = (payload?.idInfo || '').toString().trim();
+  const person = (payload?.person || '').toString().trim();
+  const reason = (payload?.reason || '').toString().trim();
+
+  if (idInfo) {
+    const recentWindow = new Date(Date.now() - 15000);
+    const existing = await notificationSchema
+      .findOne({ idInfo, dateNotification: { $gte: recentWindow } })
+      .sort({ dateNotification: -1 });
+
+    if (existing && extractActorKey(existing.person) === extractActorKey(person)) {
+      if (reason && reason.length > 0 && (!existing.reason || reason !== existing.reason)) {
+        existing.reason =
+          existing.reason && !reason.includes(existing.reason)
+            ? `${existing.reason} — ${reason}`
+            : reason;
+        await existing.save();
+      }
+      return { deduped: true, notification: existing };
+    }
+  }
+
+  const finalPayload = { ...payload };
+  if (!finalPayload.dateNotification || isNaN(new Date(finalPayload.dateNotification).getTime())) {
+    finalPayload.dateNotification = new Date();
+  }
+  const notification = new notificationSchema(finalPayload);
+  await notification.save();
+  if (req?.io) {
+    req.io.emit('newNotification', notification);
+  }
+  return { deduped: false, notification };
+}
+
+const SKIP_AUDIT_PATH_REGEX = /^\/(create-notification|create-comment|locks|translate|marketing|invoice-whatsapp|zayn-bridge|upload-image|attachments|grantAccess|create-grantAccess|update-grantAccess|delete-grantAccess|backup|delete-branch|message|hidden|rate|create-rate|update-rate|delete-rate)/i;
+
+const MODULE_PATH_MAP = [
+  { regex: /payment/i, label: 'PAYMENT' },
+  { regex: /invoice/i, label: 'INVOICE' },
+  { regex: /estimation|quotation/i, label: 'QUOTATION' },
+  { regex: /maintenance/i, label: 'MAINTENANCE' },
+  { regex: /project/i, label: 'PROJECT' },
+  { regex: /purchaseorder/i, label: 'PURCHASE ORDER' },
+  { regex: /itempurchase/i, label: 'ITEM PURCHASE' },
+  { regex: /itemout/i, label: 'ITEM OUT' },
+  { regex: /itemreturn/i, label: 'ITEM RETURN' },
+  { regex: /purchase/i, label: 'PURCHASE REQUEST' },
+  { regex: /customer/i, label: 'CUSTOMER' },
+  { regex: /supplier/i, label: 'SUPPLIER' },
+  { regex: /item|transfer-item/i, label: 'ITEM' },
+  { regex: /expense/i, label: 'EXPENSE' },
+  { regex: /\bpos\b|shop-pos/i, label: 'POS' },
+  { regex: /block/i, label: 'BLOCK FACTORY' },
+  { regex: /payroll/i, label: 'PAYROLL' },
+  { regex: /fleet/i, label: 'FLEET' },
+  { regex: /inspection-report/i, label: 'INSPECTION REPORT' },
+  { regex: /deliverynote/i, label: 'DELIVERY NOTE' },
+  { regex: /employee/i, label: 'EMPLOYEE' },
+];
+
+function resolveModuleFromPath(pathStr) {
+  for (const entry of MODULE_PATH_MAP) {
+    if (entry.regex.test(pathStr)) return entry.label;
+  }
+  return null;
+}
+
+function buildAuditDetails(moduleLabel, doc, reqBody) {
+  const src = doc && typeof doc === 'object' ? doc : reqBody || {};
+  const parts = [];
+
+  if (src.paymentNumber !== undefined) parts.push(`PAY-${String(src.paymentNumber).padStart(6, '0')}`);
+  else if (src.invoiceName) parts.push(src.invoiceName);
+  else if (src.invoiceNumber !== undefined) parts.push(`INV-${String(src.invoiceNumber).padStart(6, '0')}`);
+  else if (src.estimateName) parts.push(src.estimateName);
+  else if (src.estimateNumber !== undefined) parts.push(`QT-${String(src.estimateNumber).padStart(6, '0')}`);
+  else if (src.serviceName) parts.push(src.serviceName);
+  else if (src.serviceNumber !== undefined) parts.push(`M-${String(src.serviceNumber).padStart(6, '0')}`);
+  else if (src.projectName) parts.push(typeof src.projectName === 'string' ? src.projectName : src.projectName?.projectName || '');
+  else if (src.outNumber !== undefined) parts.push(`PO-${String(src.outNumber).padStart(6, '0')}`);
+  else if (src.purchaseNumber !== undefined) parts.push(`PR-${String(src.purchaseNumber).padStart(6, '0')}`);
+  else if (src.itemPurchaseNumber !== undefined) parts.push(`IP-${String(src.itemPurchaseNumber).padStart(6, '0')}`);
+  else if (src.expenseNumber !== undefined) parts.push(`D-${String(src.expenseNumber).padStart(6, '0')}`);
+  else if (src.factureNumber !== undefined) parts.push(`POS-${src.factureNumber}`);
+  else if (src.payNumber !== undefined) parts.push(`PR-${String(src.payNumber).padStart(6, '0')}`);
+  else if (src.reportNumber) parts.push(src.reportNumber);
+  else if (src.deliveryNumber !== undefined) parts.push(`DN-${src.deliveryNumber}`);
+  else if (src.Customer) parts.push(src.Customer);
+  else if (src.supplierName) parts.push(src.supplierName);
+  else if (src.itemName && typeof src.itemName === 'string') parts.push(src.itemName);
+  else if (src.plateNumber) parts.push(src.plateNumber);
+  else if (src.employeeName && typeof src.employeeName === 'string') parts.push(src.employeeName);
+
+  const cust = src.customerName;
+  const custStr =
+    typeof cust === 'string'
+      ? cust
+      : cust && typeof cust === 'object'
+        ? cust.customerName || cust.Customer || ''
+        : '';
+  if (custStr && !parts.includes(custStr)) {
+    parts.push(`For ${custStr}`);
+  }
+
+  if (reqBody && reqBody.status && Object.keys(reqBody).length <= 3) {
+    parts.push(`(Status: ${reqBody.status})`);
+  } else if (reqBody && (reqBody.Converted === true || reqBody.Converted === 'true')) {
+    parts.push('(Converted)');
+  }
+
+  return parts.filter(Boolean).join(' ') || moduleLabel;
+}
+
+/**
+ * Express middleware that automatically logs Created / Modified / Status Changed /
+ * Converted / Deleted audit entries to `notificationSchema` for every 2xx mutation
+ * across all ERP modules (including Zayn AI Agent API calls).
+ */
+function auditTrailMiddleware(req, res, next) {
+  const method = (req.method || '').toUpperCase();
+  if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+    return next();
+  }
+
+  const reqPath = req.path || '';
+  if (SKIP_AUDIT_PATH_REGEX.test(reqPath)) {
+    return next();
+  }
+
+  const moduleLabel = resolveModuleFromPath(reqPath);
+  if (!moduleLabel) {
+    return next();
+  }
+
+  const originalJson = res.json.bind(res);
+  res.json = function interceptedJson(body) {
+    const result = originalJson(body);
+    try {
+      if (res.statusCode >= 200 && res.statusCode < 300) {
+        const doc =
+          (body && body.data && typeof body.data === 'object' && !Array.isArray(body.data) && body.data) ||
+          (body && body.report && typeof body.report === 'object' && body.report) ||
+          (body && body._id && body) ||
+          null;
+
+        const pathIdMatch = reqPath.match(/([a-f0-9]{24})(?:\/|$)/i);
+        const idInfo = (doc && doc._id ? String(doc._id) : '') || (pathIdMatch ? pathIdMatch[1] : '');
+
+        if (idInfo) {
+          let action = 'Modified';
+          if (method === 'POST') {
+            action = 'Created';
+          } else if (method === 'DELETE') {
+            action = 'Deleted';
+          } else if (req.body && (req.body.Converted === true || req.body.Converted === 'true')) {
+            action = 'Converted';
+          } else if (req.body && req.body.status && Object.keys(req.body).length <= 3) {
+            action = 'Updated Status of';
+          }
+
+          const details = buildAuditDetails(moduleLabel, doc, req.body);
+          const branchId = (doc && doc.branchId) || req.body?.branchId || req.user?.branchId || 'HQ';
+
+          setImmediate(() => {
+            appendHistoryEntry(idInfo, req, action, details, {
+              module: moduleLabel,
+              branchId,
+            });
+          });
+        }
+      }
+    } catch (e) {
+      // Never affect response
+    }
+    return result;
+  };
+
+  return next();
+}
+
+module.exports = {
+  resolveActorName,
+  appendHistoryEntry,
+  upsertOrDedupeFrontendNotification,
+  auditTrailMiddleware,
+};

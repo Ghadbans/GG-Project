@@ -289,6 +289,7 @@ function PayRollViewInformation() {
 
   const [reason, setReason] = useState("");
   const [Comments1, setComments] = useState([]);
+  const [notification, setNotification] = useState([]);
 
   useEffect(() => {
     const fetchComment = async () => {
@@ -296,6 +297,11 @@ function PayRollViewInformation() {
         const res = await axios.get(`${ENDPOINT_URL}/comment`)
         const resp = res.data?.data?.filter((row) => row.CommentInfo.idInfo === id)
         setComments(resp.reverse())
+        const safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+        const resNotification = safeId
+          ? await axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(safeId)}`)
+          : { data: { data: [] } };
+        setNotification(Array.isArray(resNotification.data?.data) ? resNotification.data.data : [])
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -660,6 +666,9 @@ function PayRollViewInformation() {
                                             <LocalPrintshopIcon />
                                             <span>Print</span>
                                           </MenuItem>
+                                          <MenuItem onClick={() => { handleShow(3); handleCloseMenu(); }} sx={{ display: 'flex', gap: '20px', color: 'gray', width: '100%' }}>
+                                            <span>History</span>
+                                          </MenuItem>
 
                                         </Menu>
                                       </div>
@@ -960,11 +969,16 @@ function PayRollViewInformation() {
                               {
                                 payRoll.filter((row) => row._id === id)
                                   .map((row) => (
-                                    <p key={row._id}>{row.Create ? (
-                                      <span>{row.Create}</span>
-                                    ) : ''}</p>
+                                    row.Create ? (
+                                      <p key={row._id}><span>{typeof row.Create === 'string' ? row.Create : `${row.Create.person || ''} ${row.Create.dateComment || ''}`}</span></p>
+                                    ) : null
                                   ))
                               }
+                              {notification?.map((row) => (
+                                <p key={row._id} style={{ marginBottom: '10px', fontSize: '13px' }}>
+                                  <span>{row.person} on {dayjs(row.dateNotification).format('DD/MM/YYYY HH:mm')}: {row.reason}</span>
+                                </p>
+                              ))}
                             </div>
                           </div>
                         </div>

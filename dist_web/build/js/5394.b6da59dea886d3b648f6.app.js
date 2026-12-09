@@ -1236,13 +1236,18 @@ function EstimateViewAdminAll() {
       var _ref12 = _asyncToGenerator(function* () {
         try {
           var _resComment$data, _resNotification$data;
+          var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
           // Fetch comment and notification IN PARALLEL instead of sequentially
-          var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/comment")), axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/notification"))]),
+          var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/comment")), safeId ? axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : Promise.resolve({
+              data: {
+                data: []
+              }
+            })]),
             _yield$Promise$all6 = _slicedToArray(_yield$Promise$all5, 2),
             resComment = _yield$Promise$all6[0],
             resNotification = _yield$Promise$all6[1];
           setComments((_resComment$data = resComment.data) === null || _resComment$data === void 0 || (_resComment$data = _resComment$data.data) === null || _resComment$data === void 0 ? void 0 : _resComment$data.filter(row => row.CommentInfo.idInfo === id).reverse());
-          setNotification((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 || (_resNotification$data = _resNotification$data.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.filter(row => row.idInfo === id));
+          setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }

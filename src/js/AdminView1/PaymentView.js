@@ -546,10 +546,15 @@ useEffect(()=>{
          const paymentsList = resPay.data?.data || [];
          let calcCredit = 0;
          paymentsList.forEach(row => {
-           if (row.modes === 'Credit' || (row.modes === 'Cash' && row.remaining > 0) || (row.modes === 'Bank Transfer' && row.remaining > 0)) {
-             calcCredit += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
+           if (!row || row.status === 'Voided') return;
+           if (row.transactionType === 'Refund') {
+             if (row.reason === 'Customer Credit') calcCredit -= parseFloat(row.amount || 0);
+           } else if (row.modes === 'Credit') {
+             calcCredit += parseFloat(row.amount || 0);
            } else if (row.modes === 'Credit-Account') {
              calcCredit -= parseFloat(row.amount || 0);
+           } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {
+             calcCredit += parseFloat(row.remaining || 0);
            }
          });
          const roundedCredit = Math.max(0, Math.round(calcCredit * 100) / 100);
@@ -565,7 +570,7 @@ useEffect(()=>{
   }
   fetchCustomer()
 },[relatedCustomerID])
-const totalR = modes === 'Credit-Account' ? Math.max(0, parseFloat(oldCredit + amount)) : Math.max(0, parseFloat(oldCredit - (relatedCredit || amount)))
+const totalR = modes === 'Credit-Account' ? Math.max(0, parseFloat(oldCredit + amount)) : Math.max(0, parseFloat(oldCredit - (modes === 'Credit' ? amount : Number(relatedCredit || 0))))
 const updateInvoiceAmount = relatedInvoice ? 
 relatedInvoice.map((row)=>
    {

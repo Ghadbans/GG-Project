@@ -325,7 +325,7 @@ function MaintenanceViewInformation() {
             axios.get(`${ENDPOINT_URL}/planing`),
             axios.get(`${ENDPOINT_URL}/invoice?summary=true`),
             axios.get(`${ENDPOINT_URL}/comment`),
-            axios.get(`${ENDPOINT_URL}/notification`),
+            axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(id)}`),
             axios.get(`${ENDPOINT_URL}/expense?summary=true`)
           ]);
 

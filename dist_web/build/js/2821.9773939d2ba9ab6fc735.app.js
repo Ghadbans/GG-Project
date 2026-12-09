@@ -988,8 +988,13 @@ function SupplierViewInformation() {
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/comment"));
           var resp = (_res$data6 = res.data) === null || _res$data6 === void 0 || (_res$data6 = _res$data6.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp.reverse());
-          var resNotification = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification"));
-          setNotification((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 || (_resNotification$data = _resNotification$data.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.filter(row => row.idInfo === id));
+          var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+          var resNotification = safeId ? yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
+            data: {
+              data: []
+            }
+          };
+          setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {
           console.error('Error fetching data:', error);
         }

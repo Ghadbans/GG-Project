@@ -440,13 +440,21 @@ function CustomerInformationView() {
 
   let credit1 = 0
   payment?.forEach((row) => {
-    if (row.modes === 'Credit' || (row.modes === 'Cash' && row.remaining > 0) || (row.modes === 'Bank Transfer' && row.remaining > 0)) {
-      credit1 += parseFloat(row.remaining !== undefined && row.remaining !== null ? row.remaining : row.amount || 0);
+    if (!row || row.status === 'Voided') return;
+    if (row.transactionType === 'Refund') {
+      if (row.reason === 'Customer Credit') {
+        credit1 -= parseFloat(row.amount || 0);
+      }
+    } else if (row.modes === 'Credit') {
+      credit1 += parseFloat(row.amount || 0);
     } else if (row.modes === 'Credit-Account') {
       credit1 -= parseFloat(row.amount || 0);
+    } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {
+      credit1 += parseFloat(row.remaining || 0);
     }
   });
-  credit1 = Math.max(0, credit1);
+  credit1 = Math.max(0, Math.round(credit1 * 100) / 100);
+  if (credit1 < 0.01) credit1 = 0;
   const credit2 = credit1.toFixed(2);
   const totalAmountReceived = payment?.reduce((sum, row) => {
     if (row.status === 'Voided' || row.transactionType === 'Refund' || row.modes === 'Credit-Account') {
@@ -614,8 +622,11 @@ function CustomerInformationView() {
         const res = await axios.get(`${ENDPOINT_URL}/comment`)
         const resp = res.data?.data?.filter((row) => row.CommentInfo.idInfo === id)
         setComments(resp.reverse())
-        const resNotification = await axios.get(`${ENDPOINT_URL}/notification`)
-        setNotification(resNotification.data?.data?.filter((row) => row.idInfo === id))
+        const safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
+        const resNotification = safeId
+          ? await axios.get(`${ENDPOINT_URL}/notification?idInfo=${encodeURIComponent(safeId)}`)
+          : { data: { data: [] } };
+        setNotification(Array.isArray(resNotification.data?.data) ? resNotification.data.data : [])
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -1639,7 +1650,7 @@ function CustomerInformationView() {
                                                       <tr>
                                                         <td colSpan={4}></td>
                                                         <td>Total Credit</td>
-                                                        <td>${i.credit !== undefined ? i.credit : 0}</td>
+                                                        <td>${credit2 !== undefined ? credit2 : (i.credit !== undefined ? i.credit : 0)}</td>
                                                       </tr>
                                                       <tr>
                                                         <td colSpan={4}></td>
