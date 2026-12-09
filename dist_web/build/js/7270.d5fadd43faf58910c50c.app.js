@@ -1388,11 +1388,8 @@ function CustomerInformationView() {
   var handleUpdateCredit = /*#__PURE__*/function () {
     var _ref13 = _asyncToGenerator(function* (e) {
       if (e && e.preventDefault) e.preventDefault();
-      var data = {
-        credit: credit2
-      };
       try {
-        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-customer/").concat(id), data);
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/reconcile-customer-credit/").concat(id));
         if (res) {
           setIsCredit('true');
           handleOpen();

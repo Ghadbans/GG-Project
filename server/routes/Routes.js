@@ -3,7 +3,7 @@ const Route = express.Router();
 const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO } = require("../Middleware/auth");
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
-const { upsertOrDedupeFrontendNotification } = require("../utils/historyUtils");
+const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const cors = require("cors");
 const multer = require("multer");
@@ -842,9 +842,12 @@ Route.route("/create-payment").post(async (req, res, next) => {
     }
 
     const createdCustId = extractCustomerId(createdResult?.customerName || customerName);
+    const creditMap = {};
     if (createdCustId) {
-      await recalculateAndSyncCustomerCredit(createdCustId);
+      const syncRes = await recalculateAndSyncCustomerCredit(createdCustId);
+      if (syncRes) creditMap[createdCustId] = syncRes.credit;
     }
+    await logPaymentAuditSnapshot({ action: 'Created', req, after: createdResult, creditMap });
 
     return res.json({
       data: createdResult,
@@ -911,9 +914,12 @@ Route.route("/update-payment/:id").put(async (req, res, next) => {
       extractCustomerId(paymentBefore?.customerName),
       extractCustomerId(result?.customerName || req.body?.customerName)
     ].filter(Boolean)));
+    const creditMap = {};
     for (const cid of affectedCustIds) {
-      await recalculateAndSyncCustomerCredit(cid);
+      const syncRes = await recalculateAndSyncCustomerCredit(cid);
+      if (syncRes) creditMap[cid] = syncRes.credit;
     }
+    await logPaymentAuditSnapshot({ action: 'Modified', req, before: paymentBefore, after: result, creditMap });
 
     res.json({
       data: result,
@@ -939,9 +945,12 @@ Route.route("/delete-payment/:id").delete(async (req, res, next) => {
     }
 
     const deletedCustId = extractCustomerId(paymentBefore?.customerName);
+    const creditMap = {};
     if (deletedCustId) {
-      await recalculateAndSyncCustomerCredit(deletedCustId);
+      const syncRes = await recalculateAndSyncCustomerCredit(deletedCustId);
+      if (syncRes) creditMap[deletedCustId] = syncRes.credit;
     }
+    await logPaymentAuditSnapshot({ action: 'Deleted', req, before: paymentBefore, creditMap });
 
     res.json({
       msg: "Data successfully updated.",

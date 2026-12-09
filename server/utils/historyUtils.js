@@ -104,6 +104,11 @@ async function upsertOrDedupeFrontendNotification(payload, req) {
       .sort({ dateNotification: -1 });
 
     if (existing && extractActorKey(existing.person) === extractActorKey(person)) {
+      const isImmutableAudit = String(existing.reason || '').startsWith('[AUDIT]');
+      if (isImmutableAudit) {
+        // Never overwrite an immutable financial audit snapshot; ignore redundant generic frontend echo
+        return { deduped: true, notification: existing };
+      }
       if (reason && reason.length > 0 && (!existing.reason || reason !== existing.reason)) {
         existing.reason =
           existing.reason && !reason.includes(existing.reason)
@@ -127,7 +132,7 @@ async function upsertOrDedupeFrontendNotification(payload, req) {
   return { deduped: false, notification };
 }
 
-const SKIP_AUDIT_PATH_REGEX = /^\/(create-notification|create-comment|locks|translate|marketing|invoice-whatsapp|zayn-bridge|upload-image|attachments|grantAccess|create-grantAccess|update-grantAccess|delete-grantAccess|backup|delete-branch|message|hidden|rate|create-rate|update-rate|delete-rate)/i;
+const SKIP_AUDIT_PATH_REGEX = /^\/(create-notification|create-comment|create-payment|update-payment|delete-payment|reconcile-customer-credit|locks|translate|marketing|invoice-whatsapp|zayn-bridge|upload-image|attachments|grantAccess|create-grantAccess|update-grantAccess|delete-grantAccess|backup|delete-branch|message|hidden|rate|create-rate|update-rate|delete-rate)/i;
 
 const MODULE_PATH_MAP = [
   { regex: /payment/i, label: 'PAYMENT' },
@@ -273,9 +278,122 @@ function auditTrailMiddleware(req, res, next) {
   return next();
 }
 
+/**
+ * Builds a concise immutable snapshot of a payment document for financial audit trails.
+ */
+function summarizePaymentSnapshot(doc) {
+  if (!doc || typeof doc !== 'object') return null;
+  const payNo = `PAY-${String(doc.paymentNumber || 0).padStart(6, '0')}`;
+  const custObj = doc.customerName;
+  const customerId =
+    custObj && typeof custObj === 'object'
+      ? String(custObj._id || custObj.id || '')
+      : typeof custObj === 'string' && custObj.length === 24
+        ? custObj
+        : '';
+  const customerLabel =
+    custObj && typeof custObj === 'object'
+      ? custObj.customerName || custObj.Customer || 'Unknown'
+      : typeof custObj === 'string'
+        ? custObj
+        : 'Unknown';
+
+  const invRefs = Array.isArray(doc.TotalAmount)
+    ? doc.TotalAmount.map((item) => {
+        if (!item) return null;
+        const prefix = item.prefix || 'INV-';
+        const ref = item.Ref !== undefined ? String(item.Ref).padStart(6, '0') : '';
+        return ref ? `${prefix}${ref}` : null;
+      }).filter(Boolean)
+    : [];
+
+  return {
+    paymentId: doc._id ? String(doc._id) : '',
+    payNo,
+    customerId,
+    customerLabel,
+    amount: Number(doc.amount || 0).toFixed(2),
+    modes: doc.modes || 'N/A',
+    remaining: Number(doc.remaining || 0).toFixed(2),
+    status: doc.status || 'Cleared',
+    transactionType: doc.transactionType || 'Payment',
+    invoices: invRefs.length > 0 ? invRefs.join(', ') : 'None',
+    branchId: doc.branchId || 'HQ',
+  };
+}
+
+/**
+ * Immutable Financial Audit Trail for Payment Create / Edit / Mode-Change / Delete (Rule 146).
+ * Always writes a before/after snapshot to BOTH the Payment's HISTORY (idInfo = payment._id)
+ * and every affected Customer's HISTORY (idInfo = customerId).
+ */
+async function logPaymentAuditSnapshot({ action, req, before = null, after = null, creditMap = {} }) {
+  try {
+    const actor = resolveActorName(req, 'System');
+    const b = summarizePaymentSnapshot(before);
+    const a = summarizePaymentSnapshot(after);
+    const primary = a || b;
+    if (!primary) return [];
+
+    const now = new Date();
+    const branchId = primary.branchId || req?.body?.branchId || req?.user?.branchId || 'HQ';
+    const paymentId = primary.paymentId;
+
+    const affectedCustomerIds = Array.from(
+      new Set([b?.customerId, a?.customerId].filter((x) => x && x.length === 24))
+    );
+
+    const creditSummary = affectedCustomerIds
+      .map((cid) =>
+        creditMap[cid] !== undefined ? `$${Number(creditMap[cid]).toFixed(2)}` : null
+      )
+      .filter(Boolean)
+      .join(' / ');
+
+    let person = `${actor} ${action} PAYMENT`;
+    let reason = '';
+
+    if (action === 'Created' && a) {
+      reason = `[AUDIT] ${a.payNo} Created | Customer: ${a.customerLabel} | Mode: ${a.modes} | Amt: $${a.amount} | Rem: $${a.remaining} | Status: ${a.status} | Invoices: ${a.invoices}${creditSummary ? ` | Credit After: ${creditSummary}` : ''}`;
+    } else if (action === 'Deleted' && b) {
+      person = `${actor} DELETED PAYMENT`;
+      reason = `[AUDIT] ${b.payNo} DELETED | Snapshot [Customer: ${b.customerLabel}, Mode: ${b.modes}, Amt: $${b.amount}, Rem: $${b.remaining}, Status: ${b.status}, Invoices: ${b.invoices}]${creditSummary ? ` | Credit After: ${creditSummary}` : ''}`;
+    } else if (b && a) {
+      const modeChanged = b.modes !== a.modes;
+      person = modeChanged ? `${actor} Changed Mode on PAYMENT` : `${actor} Modified PAYMENT`;
+      reason = `[AUDIT] ${a.payNo} Modified | BEFORE [Customer: ${b.customerLabel}, Mode: ${b.modes}, Amt: $${b.amount}, Rem: $${b.remaining}, Status: ${b.status}, Inv: ${b.invoices}] -> AFTER [Customer: ${a.customerLabel}, Mode: ${a.modes}, Amt: $${a.amount}, Rem: $${a.remaining}, Status: ${a.status}, Inv: ${a.invoices}]${creditSummary ? ` | Credit After: ${creditSummary}` : ''}`;
+    } else {
+      reason = `[AUDIT] ${primary.payNo} ${action} | Customer: ${primary.customerLabel} | Mode: ${primary.modes} | Amt: $${primary.amount}`;
+    }
+
+    const targetIds = Array.from(new Set([paymentId, ...affectedCustomerIds].filter(Boolean)));
+    const savedEntries = [];
+    for (const targetId of targetIds) {
+      const entry = new notificationSchema({
+        idInfo: targetId,
+        person,
+        reason,
+        dateNotification: now,
+        branchId: branchId === 'ALL' ? 'HQ' : String(branchId || 'HQ'),
+      });
+      const saved = await entry.save();
+      savedEntries.push(saved);
+      if (req?.io) {
+        req.io.emit('newNotification', saved);
+      }
+    }
+    return savedEntries;
+  } catch (err) {
+    console.warn('logPaymentAuditSnapshot non-fatal error:', err.message);
+    return [];
+  }
+}
+
 module.exports = {
   resolveActorName,
   appendHistoryEntry,
   upsertOrDedupeFrontendNotification,
   auditTrailMiddleware,
+  summarizePaymentSnapshot,
+  logPaymentAuditSnapshot,
 };

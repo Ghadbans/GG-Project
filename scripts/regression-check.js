@@ -129,6 +129,41 @@ async function runTests() {
   const projectViewSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'js', 'AdminView1', 'PageView', 'ProjectView', 'ProjectViewInformation.js'), 'utf8');
   assert(projectViewSrc.includes('isCleanId'), 'ProjectViewInformation.js sanitizes null/undefined query params via isCleanId');
 
+  // 2b. Financial Integrity Lock-Down — Customer Credit Ledger & Zero Drift (Rule 146)
+  console.log('\n[Group 2b: Financial Integrity — Customer Credit Ledger & Drift Prevention]');
+  const { computeCustomerCreditFromPayments } = require('../server/utils/customerCreditUtils');
+  // Step 1: Create Cash Payment ($500, remaining $0) -> credit = $0.00
+  const ledgerStep1 = [{ modes: 'Cash', status: 'Cleared', transactionType: 'Payment', amount: 500, remaining: 0 }];
+  assert(computeCustomerCreditFromPayments(ledgerStep1) === 0, 'Cash payment ($500, rem=$0) yields $0.00 credit');
+  // Step 2: Edit / Mode-Change to Credit ($500, remaining $500) -> credit = $500.00
+  const ledgerStep2 = [{ modes: 'Credit', status: 'Cleared', transactionType: 'Payment', amount: 500, remaining: 500 }];
+  assert(computeCustomerCreditFromPayments(ledgerStep2) === 500, 'Edit Cash -> Credit ($500) yields $500.00 credit');
+  // Step 3: Delete Payment -> credit = $0.00
+  const ledgerStep3 = [];
+  assert(computeCustomerCreditFromPayments(ledgerStep3) === 0, 'Deleting payment resets credit to $0.00 (no orphan credit)');
+  // Step 4: Re-enter as Credit ($500) + apply partial Credit-Account ($150) -> credit = $350.00
+  const ledgerStep4 = [
+    { modes: 'Credit', status: 'Cleared', transactionType: 'Payment', amount: 500, remaining: 500 },
+    { modes: 'Credit-Account', status: 'Cleared', transactionType: 'Payment', amount: 150, remaining: 0 }
+  ];
+  assert(computeCustomerCreditFromPayments(ledgerStep4) === 350, 'Re-enter Credit ($500) - Credit-Account ($150) yields $350.00');
+  // Step 5: Legacy zero-remaining Credit + negative remaining + Voided Credit -> credit stays $350.00 (zero drift)
+  const ledgerStep5 = [
+    ...ledgerStep4,
+    { modes: 'Credit', status: 'Cleared', transactionType: 'Payment', amount: 215, remaining: 0 },
+    { modes: 'Cash', status: 'Cleared', transactionType: 'Payment', amount: 2000, remaining: -0.03 },
+    { modes: 'Credit', status: 'Voided', transactionType: 'Payment', amount: 1000, remaining: 1000 }
+  ];
+  assert(computeCustomerCreditFromPayments(ledgerStep5) === 350, 'Legacy closed Credit (rem=0), negative rem, and Voided entries cause $0.00 drift');
+
+  const customerRoutesSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'customerRoutes.js'), 'utf8');
+  assert(customerRoutesSrc.includes('delete safeBody.credit'), 'PUT /update-customer/:id strips client-sent credit (zero frontend trust)');
+  assert(customerRoutesSrc.includes('/reconcile-customer-credit/:id'), 'customerRoutes.js exposes server-side /reconcile-customer-credit/:id');
+  const mainRoutesSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'Routes.js'), 'utf8');
+  assert(mainRoutesSrc.includes('recalculateAndSyncCustomerCredit') && mainRoutesSrc.includes('logPaymentAuditSnapshot'), 'Routes.js runs atomic credit sync + immutable audit snapshots on payment CRUD');
+  const invoiceRoutesSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'invoiceRoutes.js'), 'utf8');
+  assert(invoiceRoutesSrc.includes('recalculateAndSyncCustomerCredit'), 'invoiceRoutes.js syncs customer credit on invoice void/delete');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

@@ -2,6 +2,7 @@ const express = require("express");
 const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
+const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -705,6 +706,13 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
       { $set: updatePayload },
       { new: true }
     );
+    const updatedStatus = String(updatePayload.status || '').trim().toLowerCase();
+    if (result && (updatedStatus === 'void' || updatedStatus === 'voided' || updatedStatus === 'decline' || updatedStatus === 'declined')) {
+      const custId = extractCustomerId(result.customerName);
+      if (custId) {
+        await recalculateAndSyncCustomerCredit(custId);
+      }
+    }
     res.json({
       data: result,
       msg: "Data successfully updated.",
@@ -755,6 +763,11 @@ Route.route("/delete-invoice/:id").delete(async (req, res, next) => {
             );
           } else if (row.Position === 'Second' && (!row.ReferenceName2 || row.ReferenceName2 === 'null')) {
             await estimationSchema.findOneAndUpdate({ReferenceName:row._id},{$set:{status: 'Approved',ReferenceName:''}});
+          }
+
+          const deletedInvCustId = extractCustomerId(row.customerName);
+          if (deletedInvCustId) {
+            await recalculateAndSyncCustomerCredit(deletedInvCustId);
           }
         }));
         res.json({ msg: "Data successfully deleted." });

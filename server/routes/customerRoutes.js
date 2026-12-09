@@ -2,6 +2,7 @@ const express = require("express");
 const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
+const { recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -129,6 +130,8 @@ Route.route("/create-customer").post(async (req, res, next) => {
 
     req.body.customerCompanyPhone = cleanPhone1;
     req.body.customerPhone = cleanPhone2;
+    // Financial Integrity Lock-Down (Rule 146): never accept client-sent credit on creation
+    req.body.credit = 0;
 
     const result = await customerSchema.create(req.body);
     res.json({
@@ -180,7 +183,13 @@ Route.route("/update-customer/:id").put(async (req, res, next) => {
       req.body.customerPhone = clean2;
     }
 
-    const { Customer, customerCompanyPhone, billingAddress, billingCity, customerEmail, companyName } = req.body;
+    // Financial Integrity Lock-Down (Rule 146): Zero frontend trust for customer.credit.
+    // Always strip client-sent credit and recompute authoritatively from MongoDB payments if requested.
+    const safeBody = { ...req.body };
+    const creditSyncRequested = Object.prototype.hasOwnProperty.call(safeBody, 'credit');
+    delete safeBody.credit;
+
+    const { Customer, customerCompanyPhone, billingAddress, billingCity, customerEmail, companyName } = safeBody;
       
       // Build update object dynamically based on what was sent
       const updateObj = {};
@@ -198,9 +207,12 @@ Route.route("/update-customer/:id").put(async (req, res, next) => {
 
     const updateQuery = Object.keys(updateObj).length > 0 ? { $set: updateObj } : {};
 
-    const updatePromises = [
-      customerSchema.findByIdAndUpdate(id, { $set: req.body })
-    ];
+    const updatePromises = [];
+    if (Object.keys(safeBody).length > 0) {
+      updatePromises.push(customerSchema.findByIdAndUpdate(id, { $set: safeBody }, { new: true }));
+    } else {
+      updatePromises.push(customerSchema.findById(id));
+    }
 
     if (Object.keys(updateObj).length > 0) {
       updatePromises.push(invoiceSchema.updateMany({ 'customerName._id': idFilter }, updateQuery));
@@ -212,9 +224,28 @@ Route.route("/update-customer/:id").put(async (req, res, next) => {
     }
 
     const results = await Promise.all(updatePromises);
-    res.json({ data: results[0], msg: "Data successfully updated." });
+    let finalDoc = results[0];
+    if (creditSyncRequested) {
+      await recalculateAndSyncCustomerCredit(id);
+      finalDoc = await customerSchema.findById(id);
+    }
+    res.json({ data: finalDoc, msg: "Data successfully updated." });
   } catch (error) {
     return next(error);
+  }
+});
+
+// Authoritative server-side customer credit recalculation endpoint (Rule 146)
+Route.route("/reconcile-customer-credit/:id").post(async (req, res, next) => {
+  try {
+    const syncRes = await recalculateAndSyncCustomerCredit(req.params.id);
+    if (!syncRes) {
+      return res.status(400).json({ msg: "Invalid customer ID" });
+    }
+    const updated = await customerSchema.findById(req.params.id);
+    return res.json({ data: updated, credit: syncRes.credit, msg: "Customer credit reconciled from ledger." });
+  } catch (err) {
+    return next(err);
   }
 });
 

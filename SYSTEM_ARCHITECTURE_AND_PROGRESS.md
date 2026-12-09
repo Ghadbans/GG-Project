@@ -6884,3 +6884,21 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.49` (`versionCode 30749`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.49.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.49.apk`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.48` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 146 (v3.7.50 - Financial Integrity Lock-Down: Backend-Only `customer.credit` & Immutable Payment Audit Trail):
+1. **Zero Frontend Trust for `customer.credit` (`server/routes/customerRoutes.js`, `server/routes/invoiceRoutes.js`, `src/js/AdminView1/PageView/CustomerVIew/CustomerInformationView.js`)**:
+   - Forced `req.body.credit = 0` on `POST /endpoint/create-customer`.
+   - Stripped client-sent `credit` (`delete safeBody.credit`) in `PUT /endpoint/update-customer/:id`; if a legacy/stale client sends `{ credit }` to `PUT /update-customer/:id`, the server ignores the client's number and recomputes `customer.credit` authoritatively via `recalculateAndSyncCustomerCredit(id)`.
+   - Added dedicated `POST /endpoint/reconcile-customer-credit/:id` endpoint and updated `CustomerInformationView.js` (`handleUpdateCredit`) to invoke it instead of sending client-computed credit values.
+   - Wired `recalculateAndSyncCustomerCredit` into `PUT /endpoint/update-invoice/:id` (on `Void`/`Decline` transitions) and `DELETE /endpoint/delete-invoice/:id` in `server/routes/invoiceRoutes.js`, complementing atomic backend sync in `POST /create-payment`, `PUT /update-payment/:id`, and `DELETE /delete-payment/:id`.
+2. **Immutable Financial Audit Snapshots on Payment CRUD (`server/utils/historyUtils.js`, `server/routes/Routes.js`)**:
+   - Added `summarizePaymentSnapshot` and `logPaymentAuditSnapshot` in `server/utils/historyUtils.js`, writing `[AUDIT]` before/after snapshots (`PAY-#`, `customerName`, `modes`, `amount`, `remaining`, `status`, `invoices`, `actorName`, `Credit After`) to **both** the Payment's `HISTORY` (`idInfo = payment._id`) and every affected Customer's `HISTORY` (`idInfo = customerId`) on every `POST /create-payment`, `PUT /update-payment/:id` (capturing mode changes and customer changes), and `DELETE /delete-payment/:id`.
+   - Protected `[AUDIT]` entries inside `upsertOrDedupeFrontendNotification` so legacy frontend notification echoes can never overwrite an immutable financial audit snapshot.
+3. **Financial Integrity Regression Tests (`scripts/regression-check.js`)**:
+   - Added `[Group 2b: Financial Integrity — Customer Credit Ledger & Drift Prevention]` verifying Cash -> Credit mode change -> Delete -> Re-enter Credit -> Credit-Account application -> Legacy zero-remaining/negative-remaining/Voided zero-drift invariants, plus static route lock-down assertions (21/21 regression checks passing).
+4. **Version Synchronization, Verification & Builds (`v3.7.50`)**:
+   - Synchronized `3.7.50` (`versionCode 30750`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (21/21 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.50.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.50.apk`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.49` to `Release_Archive`), and pushed to `origin main`.

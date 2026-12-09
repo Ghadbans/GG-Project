@@ -469,11 +469,8 @@ function CustomerInformationView() {
 
   const handleUpdateCredit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    const data = {
-      credit: credit2
-    };
     try {
-      const res = await axios.put(`${ENDPOINT_URL}/update-customer/${id}`, data)
+      const res = await axios.post(`${ENDPOINT_URL}/reconcile-customer-credit/${id}`)
       if (res) {
         setIsCredit('true')
         handleOpen();

@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.49';
+const APP_VERSION = '3.7.50';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Financial Integrity Lock-Down & Immutable Payment Audit Trail (v3.7.50): Blocked client-sent customer.credit overwrites in PUT /update-customer/:id and POST /create-customer, added server-only POST /endpoint/reconcile-customer-credit/:id and invoice void/delete credit sync, and added immutable before/after payment audit snapshots written to both Payment HISTORY and Customer HISTORY on every create, edit, mode change, and delete.',
   'Legacy Zero-Remaining Credit Fix & Full Customer Credit Reconciliation (v3.7.49): Updated customerCreditUtils, CustomerInformationView, PaymentView, and reconcile_customer_credits so legacy Credit entries with remaining === 0 (e.g. closed 2024 deposits) are never counted as open credit, achieving 0 mismatches across all customers between Payment -> CREDIT and Customer View.',
-  'Universal HISTORY Audit Trail, Zayn AI Logging & Strict Customer Credit Isolation (v3.7.48): Fixed empty HISTORY drawers across 10 modules (Payments, Invoices, Quotations, Purchase Orders/Requests, Customers, Suppliers, Items, Employees, Payroll) by querying ?idInfo= server-side instead of truncating at 300 global notifications, added automatic backend audit trail logging (including ZAYN (AI Agent) API actions), hardened customerFilterUtils to strict ObjectId matching to prevent cross-customer payment/invoice leaks (e.g. shared "NA" companyName), and unified backend customer.credit sync on all payment mutations.',
-  'Auto-Updater Clean Relaunch & Compact What\'s New (v3.7.47): Fixed Electron Restart & Install so Global Gate automatically relaunches to the login screen after silent NSIS installation (triggering quitAndInstall before window teardown and guarding window-all-closed), and capped What\'s New release notes to the latest 3 updates.'
+  'Universal HISTORY Audit Trail, Zayn AI Logging & Strict Customer Credit Isolation (v3.7.48): Fixed empty HISTORY drawers across 10 modules (Payments, Invoices, Quotations, Purchase Orders/Requests, Customers, Suppliers, Items, Employees, Payroll) by querying ?idInfo= server-side instead of truncating at 300 global notifications, added automatic backend audit trail logging (including ZAYN (AI Agent) API actions), hardened customerFilterUtils to strict ObjectId matching to prevent cross-customer payment/invoice leaks (e.g. shared "NA" companyName), and unified backend customer.credit sync on all payment mutations.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
