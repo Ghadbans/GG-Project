@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.48';
+const APP_VERSION = '3.7.49';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Legacy Zero-Remaining Credit Fix & Full Customer Credit Reconciliation (v3.7.49): Updated customerCreditUtils, CustomerInformationView, PaymentView, and reconcile_customer_credits so legacy Credit entries with remaining === 0 (e.g. closed 2024 deposits) are never counted as open credit, achieving 0 mismatches across all customers between Payment -> CREDIT and Customer View.',
   'Universal HISTORY Audit Trail, Zayn AI Logging & Strict Customer Credit Isolation (v3.7.48): Fixed empty HISTORY drawers across 10 modules (Payments, Invoices, Quotations, Purchase Orders/Requests, Customers, Suppliers, Items, Employees, Payroll) by querying ?idInfo= server-side instead of truncating at 300 global notifications, added automatic backend audit trail logging (including ZAYN (AI Agent) API actions), hardened customerFilterUtils to strict ObjectId matching to prevent cross-customer payment/invoice leaks (e.g. shared "NA" companyName), and unified backend customer.credit sync on all payment mutations.',
-  'Auto-Updater Clean Relaunch & Compact What\'s New (v3.7.47): Fixed Electron Restart & Install so Global Gate automatically relaunches to the login screen after silent NSIS installation (triggering quitAndInstall before window teardown and guarding window-all-closed), and capped What\'s New release notes to the latest 3 updates.',
-  'Quotation CONVERTED KPI Status Filter Card (v3.7.46): Added a 6th equal-width purple CONVERTED KPI status filter card next to APPROVED in the Quotation module (Desktop, Web & Mobile), wired live branch-aware converted count aggregation and explicit status filtering in GET /endpoint/estimation-Information, and preserved active status filters across post-edit/delete refreshes.'
+  'Auto-Updater Clean Relaunch & Compact What\'s New (v3.7.47): Fixed Electron Restart & Install so Global Gate automatically relaunches to the login screen after silent NSIS installation (triggering quitAndInstall before window teardown and guarding window-all-closed), and capped What\'s New release notes to the latest 3 updates.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

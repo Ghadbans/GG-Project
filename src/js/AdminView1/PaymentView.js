@@ -550,7 +550,8 @@ useEffect(()=>{
            if (row.transactionType === 'Refund') {
              if (row.reason === 'Customer Credit') calcCredit -= parseFloat(row.amount || 0);
            } else if (row.modes === 'Credit') {
-             calcCredit += parseFloat(row.amount || 0);
+             const creditVal = (row.remaining !== undefined && row.remaining !== null) ? parseFloat(row.remaining) : parseFloat(row.amount || 0);
+             if (creditVal > 0) calcCredit += creditVal;
            } else if (row.modes === 'Credit-Account') {
              calcCredit -= parseFloat(row.amount || 0);
            } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {

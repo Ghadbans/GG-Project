@@ -39,7 +39,8 @@ function computeCustomerCreditFromPayments(payments) {
         calc -= Number(row.amount || 0);
       }
     } else if (row.modes === 'Credit') {
-      calc += Number(row.amount || 0);
+      const creditVal = (row.remaining !== undefined && row.remaining !== null) ? Number(row.remaining) : Number(row.amount || 0);
+      if (creditVal > 0) calc += creditVal;
     } else if (row.modes === 'Credit-Account') {
       calc -= Number(row.amount || 0);
     } else if (row.excessAction !== 'Return' && Number(row.remaining || 0) > 0) {

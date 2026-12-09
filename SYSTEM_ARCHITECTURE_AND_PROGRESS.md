@@ -6870,3 +6870,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.48` (`versionCode 30748`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed; live DB checks skipped without local MongoDB).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.48.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.48.apk`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.47` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 145 (v3.7.49 - Legacy Zero-Remaining `Credit` Entry Exclusion & Full Customer Credit Reconciliation):
+1. **Exclude Closed Zero-Remaining `Credit` Deposits (`server/utils/customerCreditUtils.js`, `src/js/AdminView1/PageView/CustomerVIew/CustomerInformationView.js`, `src/js/AdminView1/PaymentView.js`, `scripts/reconcile_customer_credits.js`)**:
+   - Updated the `modes === 'Credit'` branch across backend and frontend to use `(row.remaining !== undefined && row.remaining !== null) ? Number(row.remaining) : Number(row.amount || 0)` (only adding when `> 0`), matching `PaymentInformationForm.js` and `InvoiceViewAdminAll.js`.
+   - Prevents closed legacy 2024 `modes: 'Credit'` entries with `remaining === 0` (such as `PAY-000034` on `PALM CENTER BLD` and `PAY-000147` on `Mr. HASSAN HAMOUD`) from being counted as open credit, keeping both accounts consistently at `$0.00` across `Payment -> CREDIT` and `Customer View`.
+2. **Targeted Production Credit Reconciliation (`scripts/reconcile_customer_credits.js`)**:
+   - Applied targeted reconciliation on `GLOBAL GATE SARL GG SARL` (`65d7233cd109b5868efe8501`: `$47,839.65 -> $55,000.00` for `PAY-001045`) and `AFRICELL SA.` (`65c71a4b943fe854a395a5a2`: `$0.51 -> $3.42`).
+   - Verified `scripts/reconcile_customer_credits.js --dry-run` across the entire production database: **0 mismatched customers found**.
+3. **Version Synchronization, Verification & Builds (`v3.7.49`)**:
+   - Synchronized `3.7.49` (`versionCode 30749`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (258 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (12/12 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.49.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.49.apk`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.48` to `Release_Archive`), and pushed to `origin main`.

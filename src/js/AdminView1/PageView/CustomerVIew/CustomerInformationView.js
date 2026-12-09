@@ -446,7 +446,8 @@ function CustomerInformationView() {
         credit1 -= parseFloat(row.amount || 0);
       }
     } else if (row.modes === 'Credit') {
-      credit1 += parseFloat(row.amount || 0);
+      const creditVal = (row.remaining !== undefined && row.remaining !== null) ? parseFloat(row.remaining) : parseFloat(row.amount || 0);
+      if (creditVal > 0) credit1 += creditVal;
     } else if (row.modes === 'Credit-Account') {
       credit1 -= parseFloat(row.amount || 0);
     } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {

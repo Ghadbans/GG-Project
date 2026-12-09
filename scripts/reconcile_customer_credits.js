@@ -25,7 +25,11 @@ function computeContribution(row) {
     return { delta: 0, note: `Refund (${row.reason || 'other'}, skipped)` };
   }
   if (row.modes === 'Credit') {
-    return { delta: Number(row.amount || 0), note: 'Credit Deposit (+amount)' };
+    const creditVal = (row.remaining !== undefined && row.remaining !== null) ? Number(row.remaining) : Number(row.amount || 0);
+    return {
+      delta: creditVal > 0 ? creditVal : 0,
+      note: creditVal > 0 ? 'Credit Deposit (+remaining/amount)' : 'Legacy Credit Deposit (remaining=0, closed)'
+    };
   }
   if (row.modes === 'Credit-Account') {
     return { delta: -Number(row.amount || 0), note: 'Credit-Account Applied (-amount)' };
