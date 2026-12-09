@@ -72,7 +72,8 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onExpenses, allInvoices, posInvoice, type, selectedYear, customers }) {
+function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onExpenses, allInvoices, posInvoice, type, selectedYear, customers, financialSummary }) {
+  const [canonicalSummary, setCanonicalSummary] = useState(financialSummary || null);
   const [month, setMonth] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
   const [startDate, setStartDate] = useState(() => {
@@ -102,6 +103,24 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
       setSelectOptions('All');
     }
   }, [onMonth, selectedYear]);
+
+  // Rule 151: Keep Statement of Accounts 4 KPI cards reconciled 100% with canonical /dashboard/financial-summary
+  useEffect(() => {
+    if (selectOptions === 'Custom') return;
+    const queryYear = selectOptions === 'All' ? 'ALL' : String(dayjs(startDate).format('YYYY'));
+    if (financialSummary && String(financialSummary.year) === queryYear) {
+      setCanonicalSummary(financialSummary);
+      return;
+    }
+    let active = true;
+    const branchId = localStorage.getItem('selectedBranch') || 'HQ';
+    cachedGet(`${ENDPOINT_URL}/dashboard/financial-summary?year=${encodeURIComponent(queryYear)}&branchId=${encodeURIComponent(branchId)}`)
+      .then((res) => {
+        if (active && res?.data?.data) setCanonicalSummary(res.data.data);
+      })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [selectOptions, startDate, financialSummary]);
 
   {/** All Start */ }
   const payment = onPayment;
@@ -1012,25 +1031,50 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
           </div>
         </div>
 
-        {/* 4 Floating KPI Pill Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-          <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.2)' }}>
-            <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>Gross Revenue (Accrual)</span>
-            <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>${(TotalInvoices + TotalPOS).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</h3>
-          </div>
-          <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(239, 68, 68, 0.2)' }}>
-            <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>{type === 'Cash Out' || type === 'Gross Cash Flow' ? 'Total Cash Out (Disbursements)' : 'Total Expenses (Accrual)'}</span>
-            <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>${(type === 'Cash Out' || type === 'Gross Cash Flow' ? totalCashOut : TotalExpenses).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</h3>
-          </div>
-          <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.2)' }}>
-            <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>Cash In (Collections)</span>
-            <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>${totalCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</h3>
-          </div>
-          <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(245, 158, 11, 0.2)' }}>
-            <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>Gross Cash Flow</span>
-            <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>${grossCashFlow.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</h3>
-          </div>
-        </div>
+        {/* 4 Floating KPI Pill Cards (Rule 151: Reconciled with canonical /dashboard/financial-summary) */}
+        {(() => {
+          const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+          const mIdx = selectOptions === 'Month' ? MONTHS.indexOf(month) : -1;
+          const useCanonical = Boolean(canonicalSummary && selectOptions !== 'Custom' && (selectOptions !== 'Month' || mIdx >= 0));
+          const cardRevenue = useCanonical
+            ? (mIdx >= 0 ? Number(canonicalSummary.pnl?.monthly?.netRevenue?.[mIdx]?.total || 0) : Number(canonicalSummary.pnl?.netRevenue || 0))
+            : (TotalInvoices + TotalPOS);
+          const cardExpenses = useCanonical
+            ? (type === 'Cash Out' || type === 'Gross Cash Flow'
+                ? (mIdx >= 0 ? Number(canonicalSummary.cashFlow?.monthly?.cashOut?.[mIdx]?.total || 0) : Number(canonicalSummary.cashFlow?.cashOut || 0))
+                : (mIdx >= 0
+                    ? Number(canonicalSummary.pnl?.monthly?.cogs?.[mIdx]?.total || 0) + Number(canonicalSummary.pnl?.monthly?.opex?.[mIdx]?.total || 0)
+                    : Number(canonicalSummary.pnl?.cogs || 0) + Number(canonicalSummary.pnl?.opex || 0)))
+            : (type === 'Cash Out' || type === 'Gross Cash Flow' ? totalCashOut : TotalExpenses);
+          const cardCashIn = useCanonical
+            ? (mIdx >= 0 ? Number(canonicalSummary.cashFlow?.monthly?.cashIn?.[mIdx]?.total || 0) : Number(canonicalSummary.cashFlow?.cashIn || 0))
+            : totalCashIn;
+          const cardCashFlow = useCanonical
+            ? (mIdx >= 0 ? Number(canonicalSummary.cashFlow?.monthly?.netCashFlow?.[mIdx]?.total || 0) : Number(canonicalSummary.cashFlow?.netCashFlow || 0))
+            : grossCashFlow;
+          const fmtMoney = (val) => `${val < 0 ? '-' : ''}$${Math.abs(val).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+
+          return (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+              <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.2)' }}>
+                <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>Net Revenue (Accrual)</span>
+                <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>{fmtMoney(cardRevenue)}</h3>
+              </div>
+              <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(239, 68, 68, 0.2)' }}>
+                <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>{type === 'Cash Out' || type === 'Gross Cash Flow' ? 'True Cash Out (Disbursements)' : 'Total Costs (COGS + OpEx)'}</span>
+                <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>{fmtMoney(cardExpenses)}</h3>
+              </div>
+              <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.2)' }}>
+                <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>True Cash In (Collections)</span>
+                <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>{fmtMoney(cardCashIn)}</h3>
+              </div>
+              <div style={{ padding: '16px', borderRadius: '12px', background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', color: 'white', boxShadow: '0 4px 6px -1px rgba(245, 158, 11, 0.2)' }}>
+                <span style={{ fontSize: '12px', opacity: 0.9, fontWeight: '500' }}>Net Cash Flow</span>
+                <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: 'bold' }}>{fmtMoney(cardCashFlow)}</h3>
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Upper Grid: Pie Chart + Summary Box */}
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(250px, 320px) 1fr', gap: '24px', marginBottom: '24px', alignItems: 'center' }}>

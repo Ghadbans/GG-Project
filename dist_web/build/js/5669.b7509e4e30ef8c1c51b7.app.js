@@ -1611,17 +1611,23 @@ function InventoryValuationReport(_ref) {
     setSearchTerm = _useState2[1];
   var processedData = (0,react.useMemo)(() => {
     if (!items || !Array.isArray(items)) return [];
-    return items.filter(item => item.typeItem === 'Goods').filter(item => {
+    return items.filter(item => String(item.typeItem || '').trim().toLowerCase() === 'goods').filter(item => {
       var _item$itemName, _item$itemDescription;
       return ((_item$itemName = item.itemName) === null || _item$itemName === void 0 ? void 0 : _item$itemName.toLowerCase().includes(searchTerm.toLowerCase())) || ((_item$itemDescription = item.itemDescription) === null || _item$itemDescription === void 0 ? void 0 : _item$itemDescription.toLowerCase().includes(searchTerm.toLowerCase()));
-    }).map(item => ({
-      id: item._id,
-      name: item.itemName || 'Unnamed Item',
-      description: item.itemDescription || '-',
-      quantity: item.itemQuantity || 0,
-      costPrice: item.itemCostPrice || 0,
-      valuation: (item.itemQuantity || 0) * (item.itemCostPrice || 0)
-    })).sort((a, b) => b.valuation - a.valuation);
+    }).map(item => {
+      var rawQty = Number(item.itemQuantity) || 0;
+      var safeCost = Math.max(0, Number(item.itemCostPrice) || 0);
+      // Rule 151: Match dashboardRoutes.js balanceSheet.inventoryValue (clamp negative stock to 0 for asset valuation)
+      var valuation = Math.max(0, rawQty) * safeCost;
+      return {
+        id: item._id,
+        name: item.itemName || 'Unnamed Item',
+        description: item.itemDescription || '-',
+        quantity: rawQty,
+        costPrice: safeCost,
+        valuation
+      };
+    }).sort((a, b) => b.valuation - a.valuation);
   }, [items, searchTerm]);
   var totals = (0,react.useMemo)(() => {
     return processedData.reduce((acc, curr) => ({
@@ -3965,7 +3971,8 @@ function ReportsViewAdmin() {
     onExpenses: data.expenses,
     allInvoices: data.invoices,
     posInvoice: data.pos,
-    customers: data.customers
+    customers: data.customers,
+    financialSummary: financialSummary
   }), activeReport === 'item_report' && /*#__PURE__*/react.createElement(ItemReportInfo/* default */.A, {
     onMonth: "Category",
     onItem: data.items

@@ -6977,3 +6977,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2d: Services Non-Stock Isolation, Goods Cost-Revert Guard & Canonical COGS]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (260 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (43/43 passed).
    - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.54.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.54.apk`, `15.14 MB`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.53` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 151 (v3.7.55 - Professional Report Center Canonical Reconciliation: Revenue Centrals & Stock Valuation):
+1. **Revenue Centrals -> Statement of Accounts Canonical KPI Reconciliation (`src/js/AdminView1/ReportsViewAdmin.js`, `src/js/AdminView1/PageView/DashboardInfo/RevenueExpensesAll.js`)**:
+   - Passed `financialSummary` from `ReportsViewAdmin.js` into `<RevenueExpensesAll />` and added automatic year/branch-scoped fetching against `/endpoint/dashboard/financial-summary` whenever the user switches period (`Year`, `All`, `Month`) inside Revenue Centrals.
+   - Aligned all 4 `Statement of Accounts` KPI pill cards (**Net Revenue (Accrual)**, **Total Costs (COGS + OpEx)**, **True Cash In (Collections)**, and **Net Cash Flow**) directly with the canonical backend `financial-summary` engine so they match the top Performance Overview KPI cards to the exact penny (`$0.00` discrepancy), while preserving client-side date-range fallback for `Custom` date windows.
+2. **Inventory Value & Stock Valuation Exact Penny Alignment (`src/js/AdminView1/PageView/DashboardInfo/InventoryValuationReport.js`)**:
+   - Updated `InventoryValuationReport.js` to filter `Goods` case-insensitively (`String(item.typeItem || '').trim().toLowerCase() === 'goods'`) and clamp negative stock quantities to `0` when computing asset valuation (`Math.max(0, rawQty) * safeCost`), matching `server/routes/dashboardRoutes.js` (`balanceSheet.inventoryValue`) and eliminating the `$335.41` discrepancy from 28 negative-stock items.
+3. **Accounts Receivable (`AR`) Integrity Preserved (`server/routes/dashboardRoutes.js`)**:
+   - Confirmed all active unpaid invoices (including `GLOBAL GATE SARL GG SARL` `INV-000105` / `INV-000106`, `INV-00751`, `INV-00767` intentionally moved to `Partially-Paid`) remain tracked in `Accounts Receivable (AR)` untouched.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.55`)**:
+   - Synchronized `3.7.55` (`versionCode 30755`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2e: Revenue Centrals & Stock Valuation Canonical Reconciliation]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js` (260 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (46/46 passed).
+   - Built Web (`dist_web/`), Electron (`Global Gate Setup 3.7.55.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.55.apk`), synced via `scripts/sync-releases.js` (auto-archived `v3.7.54` to `Release_Archive`), and pushed to `origin main`.

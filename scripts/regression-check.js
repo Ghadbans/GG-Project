@@ -236,6 +236,14 @@ async function runTests() {
   const itemOutFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemOutView/ItemOutViewForm.js'), 'utf8');
   assert(itemOutFormSrc.includes('SERVICE (Non-Stock)'), 'ItemOutViewForm.js bypasses warehouse stock validation for Services');
 
+  // 2e. Revenue Centrals & Stock Valuation Canonical Reconciliation (Rule 151)
+  console.log('\n[Group 2e: Revenue Centrals & Stock Valuation Canonical Reconciliation]');
+  const revExpSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/RevenueExpensesAll.js'), 'utf8');
+  assert(revExpSrc.includes('canonicalSummary') && revExpSrc.includes('/dashboard/financial-summary'), 'RevenueExpensesAll reconciles Statement of Accounts KPI cards with canonical /dashboard/financial-summary');
+  const invValSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/InventoryValuationReport.js'), 'utf8');
+  assert(invValSrc.includes('Math.max(0, rawQty)') && invValSrc.includes("toLowerCase() === 'goods'"), 'InventoryValuationReport clamps negative stock identically to dashboardRoutes.js');
+  assert(!dashboardRoutesSrc.includes('isInternalCompanyCustomer'), 'dashboardRoutes.js preserves all active unpaid invoices (including GLOBAL GATE SARL) in AR');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

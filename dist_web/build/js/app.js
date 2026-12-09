@@ -91263,36 +91263,41 @@ function RevenueExpensesAll(_ref3) {
     posInvoice = _ref3.posInvoice,
     type = _ref3.type,
     selectedYear = _ref3.selectedYear,
-    customers = _ref3.customers;
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    customers = _ref3.customers,
+    financialSummary = _ref3.financialSummary;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(financialSummary || null),
     _useState2 = _slicedToArray(_useState, 2),
-    month = _useState2[0],
-    setMonth = _useState2[1];
+    canonicalSummary = _useState2[0],
+    setCanonicalSummary = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState4 = _slicedToArray(_useState3, 2),
-    selectOptions = _useState4[0],
-    setSelectOptions = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
+    month = _useState4[0],
+    setMonth = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState6 = _slicedToArray(_useState5, 2),
+    selectOptions = _useState6[0],
+    setSelectOptions = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
       return new Date();
     }),
-    _useState6 = _slicedToArray(_useState5, 2),
-    startDate = _useState6[0],
-    setStartDate = _useState6[1];
-  var transactionYears = new Date(startDate).getFullYear();
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
-      var date = new Date();
-      return date;
-    }),
     _useState8 = _slicedToArray(_useState7, 2),
-    fromDate = _useState8[0],
-    setFromDate = _useState8[1];
+    startDate = _useState8[0],
+    setStartDate = _useState8[1];
+  var transactionYears = new Date(startDate).getFullYear();
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
       var date = new Date();
       return date;
     }),
     _useState0 = _slicedToArray(_useState9, 2),
-    endDate = _useState0[0],
-    setEndDate = _useState0[1];
+    fromDate = _useState0[0],
+    setFromDate = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
+    _useState10 = _slicedToArray(_useState1, 2),
+    endDate = _useState10[0],
+    setEndDate = _useState10[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var cleanMonth = onMonth && String(onMonth).trim().toLowerCase() !== 'all' ? onMonth : '';
     if (cleanMonth) {
@@ -91308,6 +91313,25 @@ function RevenueExpensesAll(_ref3) {
       setSelectOptions('All');
     }
   }, [onMonth, selectedYear]);
+
+  // Rule 151: Keep Statement of Accounts 4 KPI cards reconciled 100% with canonical /dashboard/financial-summary
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    if (selectOptions === 'Custom') return;
+    var queryYear = selectOptions === 'All' ? 'ALL' : String(dayjs__WEBPACK_IMPORTED_MODULE_18___default()(startDate).format('YYYY'));
+    if (financialSummary && String(financialSummary.year) === queryYear) {
+      setCanonicalSummary(financialSummary);
+      return;
+    }
+    var active = true;
+    var branchId = localStorage.getItem('selectedBranch') || 'HQ';
+    (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_14__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_15__/* .ENDPOINT_URL */ .m, "/dashboard/financial-summary?year=").concat(encodeURIComponent(queryYear), "&branchId=").concat(encodeURIComponent(branchId))).then(res => {
+      var _res$data;
+      if (active && res !== null && res !== void 0 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.data) setCanonicalSummary(res.data.data);
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [selectOptions, startDate, financialSummary]);
   {/** All Start */}
   var payment = onPayment;
   var payRoll = onPayRoll;
@@ -91315,53 +91339,53 @@ function RevenueExpensesAll(_ref3) {
   var expenses = onExpenses;
   {/** All End */}
   {/** Month Filter Start */}
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
-    _useState10 = _slicedToArray(_useState1, 2),
-    filterMonthPayment = _useState10[0],
-    setFilterMonthPayment = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState12 = _slicedToArray(_useState11, 2),
-    filterMonthPayRoll = _useState12[0],
-    setFilterMonthPayRoll = _useState12[1];
+    filterMonthPayment = _useState12[0],
+    setFilterMonthPayment = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
-    filterMonthItemPurchase = _useState14[0],
-    setFilterMonthItemPurchase = _useState14[1];
+    filterMonthPayRoll = _useState14[0],
+    setFilterMonthPayRoll = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState16 = _slicedToArray(_useState15, 2),
-    filterMonthItemPayments = _useState16[0],
-    setFilterMonthItemPayments = _useState16[1];
+    filterMonthItemPurchase = _useState16[0],
+    setFilterMonthItemPurchase = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState18 = _slicedToArray(_useState17, 2),
-    filterMonthExpenses = _useState18[0],
-    setFilterMonthExpenses = _useState18[1];
+    filterMonthItemPayments = _useState18[0],
+    setFilterMonthItemPayments = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState20 = _slicedToArray(_useState19, 2),
-    filterMonthAllInvoices = _useState20[0],
-    setFilterMonthAllInvoices = _useState20[1];
+    filterMonthExpenses = _useState20[0],
+    setFilterMonthExpenses = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState22 = _slicedToArray(_useState21, 2),
-    filterMonthPOS = _useState22[0],
-    setFilterMonthPOS = _useState22[1];
+    filterMonthAllInvoices = _useState22[0],
+    setFilterMonthAllInvoices = _useState22[1];
   var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState24 = _slicedToArray(_useState23, 2),
-    filteredData = _useState24[0],
-    setFilteredData = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
+    filterMonthPOS = _useState24[0],
+    setFilterMonthPOS = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState26 = _slicedToArray(_useState25, 2),
-    systemRate = _useState26[0],
-    setSystemRate = _useState26[1];
+    filteredData = _useState26[0],
+    setFilteredData = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
+    _useState28 = _slicedToArray(_useState27, 2),
+    systemRate = _useState28[0],
+    setSystemRate = _useState28[1];
 
   // Fetch system rate for currency conversion fallback
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var fetchRate = /*#__PURE__*/function () {
       var _ref4 = _asyncToGenerator(function* () {
         try {
-          var _res$data;
+          var _res$data2;
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_14__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_15__/* .ENDPOINT_URL */ .m, "/rate"));
-          if (Array.isArray(res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) && res.data.data.length > 0) {
-            var _res$data2;
-            setSystemRate(parseFloat(((_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2[0]) === null || _res$data2 === void 0 ? void 0 : _res$data2.rate) || 1));
+          if (Array.isArray(res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) && res.data.data.length > 0) {
+            var _res$data3;
+            setSystemRate(parseFloat(((_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3[0]) === null || _res$data3 === void 0 ? void 0 : _res$data3.rate) || 1));
           }
         } catch (error) {
           console.error('Error fetching system rate:', error);
@@ -91619,66 +91643,66 @@ function RevenueExpensesAll(_ref3) {
       }
     });
   }
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
-    _useState28 = _slicedToArray(_useState27, 2),
-    TotalExpenses = _useState28[0],
-    setTotalExpenses = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState30 = _slicedToArray(_useState29, 2),
-    TotalDExpenses = _useState30[0],
-    setTotalDExpenses = _useState30[1];
+    TotalExpenses = _useState30[0],
+    setTotalExpenses = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState32 = _slicedToArray(_useState31, 2),
-    TotalItemPurchase = _useState32[0],
-    setTotalItemPurchase = _useState32[1];
+    TotalDExpenses = _useState32[0],
+    setTotalDExpenses = _useState32[1];
   var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState34 = _slicedToArray(_useState33, 2),
-    TotalPayRoll = _useState34[0],
-    setTotalPayRoll = _useState34[1];
+    TotalItemPurchase = _useState34[0],
+    setTotalItemPurchase = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState36 = _slicedToArray(_useState35, 2),
-    TotalInvoices = _useState36[0],
-    setTotalInvoices = _useState36[1];
+    TotalPayRoll = _useState36[0],
+    setTotalPayRoll = _useState36[1];
   var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState38 = _slicedToArray(_useState37, 2),
-    TotalPOS = _useState38[0],
-    setTotalPOS = _useState38[1];
+    TotalInvoices = _useState38[0],
+    setTotalInvoices = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState40 = _slicedToArray(_useState39, 2),
-    TotalRevenue = _useState40[0],
-    setTotalRevenue = _useState40[1];
+    TotalPOS = _useState40[0],
+    setTotalPOS = _useState40[1];
   var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState42 = _slicedToArray(_useState41, 2),
-    directCollections = _useState42[0],
-    setDirectCollections = _useState42[1];
+    TotalRevenue = _useState42[0],
+    setTotalRevenue = _useState42[1];
   var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState44 = _slicedToArray(_useState43, 2),
-    posCollections = _useState44[0],
-    setPosCollections = _useState44[1];
+    directCollections = _useState44[0],
+    setDirectCollections = _useState44[1];
   var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState46 = _slicedToArray(_useState45, 2),
-    totalCashIn = _useState46[0],
-    setTotalCashIn = _useState46[1];
+    posCollections = _useState46[0],
+    setPosCollections = _useState46[1];
   var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState48 = _slicedToArray(_useState47, 2),
-    totalCashOut = _useState48[0],
-    setTotalCashOut = _useState48[1];
+    totalCashIn = _useState48[0],
+    setTotalCashIn = _useState48[1];
   var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState50 = _slicedToArray(_useState49, 2),
-    grossCashFlow = _useState50[0],
-    setGrossCashFlow = _useState50[1];
+    totalCashOut = _useState50[0],
+    setTotalCashOut = _useState50[1];
   var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState52 = _slicedToArray(_useState51, 2),
-    totalNewCredit = _useState52[0],
-    setTotalNewCredit = _useState52[1];
+    grossCashFlow = _useState52[0],
+    setGrossCashFlow = _useState52[1];
   var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState54 = _slicedToArray(_useState53, 2),
-    totalCreditSettled = _useState54[0],
-    setTotalCreditSettled = _useState54[1];
+    totalNewCredit = _useState54[0],
+    setTotalNewCredit = _useState54[1];
   var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState56 = _slicedToArray(_useState55, 2),
-    netCreditActivity = _useState56[0],
-    setNetCreditActivity = _useState56[1];
+    totalCreditSettled = _useState56[0],
+    setTotalCreditSettled = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+    _useState58 = _slicedToArray(_useState57, 2),
+    netCreditActivity = _useState58[0],
+    setNetCreditActivity = _useState58[1];
   var handleChangeSelected = e => {
     setSelectOptions(e.target.value);
     setMonth('');
@@ -92682,94 +92706,104 @@ function RevenueExpensesAll(_ref3) {
       backgroundColor: '#f1f5f9',
       color: '#475569'
     }
-  }, selectOptions === 'Month' ? "".concat(month, " ").concat(dayjs__WEBPACK_IMPORTED_MODULE_18___default()(startDate).format('YYYY')) : selectOptions === 'Year' ? "Year ".concat(transactionYears) : selectOptions))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-      gap: '16px',
-      marginBottom: '24px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      padding: '16px',
-      borderRadius: '12px',
-      background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-      color: 'white',
-      boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.2)'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-    style: {
-      fontSize: '12px',
-      opacity: 0.9,
-      fontWeight: '500'
-    }
-  }, "Gross Revenue (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
-    style: {
-      margin: '4px 0 0 0',
-      fontSize: '22px',
-      fontWeight: 'bold'
-    }
-  }, "$", (TotalInvoices + TotalPOS).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      padding: '16px',
-      borderRadius: '12px',
-      background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-      color: 'white',
-      boxShadow: '0 4px 6px -1px rgba(239, 68, 68, 0.2)'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-    style: {
-      fontSize: '12px',
-      opacity: 0.9,
-      fontWeight: '500'
-    }
-  }, type === 'Cash Out' || type === 'Gross Cash Flow' ? 'Total Cash Out (Disbursements)' : 'Total Expenses (Accrual)'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
-    style: {
-      margin: '4px 0 0 0',
-      fontSize: '22px',
-      fontWeight: 'bold'
-    }
-  }, "$", (type === 'Cash Out' || type === 'Gross Cash Flow' ? totalCashOut : TotalExpenses).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      padding: '16px',
-      borderRadius: '12px',
-      background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-      color: 'white',
-      boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.2)'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-    style: {
-      fontSize: '12px',
-      opacity: 0.9,
-      fontWeight: '500'
-    }
-  }, "Cash In (Collections)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
-    style: {
-      margin: '4px 0 0 0',
-      fontSize: '22px',
-      fontWeight: 'bold'
-    }
-  }, "$", totalCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      padding: '16px',
-      borderRadius: '12px',
-      background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-      color: 'white',
-      boxShadow: '0 4px 6px -1px rgba(245, 158, 11, 0.2)'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
-    style: {
-      fontSize: '12px',
-      opacity: 0.9,
-      fontWeight: '500'
-    }
-  }, "Gross Cash Flow"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
-    style: {
-      margin: '4px 0 0 0',
-      fontSize: '22px',
-      fontWeight: 'bold'
-    }
-  }, "$", grossCashFlow.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, selectOptions === 'Month' ? "".concat(month, " ").concat(dayjs__WEBPACK_IMPORTED_MODULE_18___default()(startDate).format('YYYY')) : selectOptions === 'Year' ? "Year ".concat(transactionYears) : selectOptions))), ((_canonicalSummary$pnl, _canonicalSummary$pnl2, _canonicalSummary$cas, _canonicalSummary$cas2, _canonicalSummary$pnl3, _canonicalSummary$pnl4, _canonicalSummary$pnl5, _canonicalSummary$pnl6, _canonicalSummary$cas3, _canonicalSummary$cas4, _canonicalSummary$cas5, _canonicalSummary$cas6) => {
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var mIdx = selectOptions === 'Month' ? MONTHS.indexOf(month) : -1;
+    var useCanonical = Boolean(canonicalSummary && selectOptions !== 'Custom' && (selectOptions !== 'Month' || mIdx >= 0));
+    var cardRevenue = useCanonical ? mIdx >= 0 ? Number(((_canonicalSummary$pnl = canonicalSummary.pnl) === null || _canonicalSummary$pnl === void 0 || (_canonicalSummary$pnl = _canonicalSummary$pnl.monthly) === null || _canonicalSummary$pnl === void 0 || (_canonicalSummary$pnl = _canonicalSummary$pnl.netRevenue) === null || _canonicalSummary$pnl === void 0 || (_canonicalSummary$pnl = _canonicalSummary$pnl[mIdx]) === null || _canonicalSummary$pnl === void 0 ? void 0 : _canonicalSummary$pnl.total) || 0) : Number(((_canonicalSummary$pnl2 = canonicalSummary.pnl) === null || _canonicalSummary$pnl2 === void 0 ? void 0 : _canonicalSummary$pnl2.netRevenue) || 0) : TotalInvoices + TotalPOS;
+    var cardExpenses = useCanonical ? type === 'Cash Out' || type === 'Gross Cash Flow' ? mIdx >= 0 ? Number(((_canonicalSummary$cas = canonicalSummary.cashFlow) === null || _canonicalSummary$cas === void 0 || (_canonicalSummary$cas = _canonicalSummary$cas.monthly) === null || _canonicalSummary$cas === void 0 || (_canonicalSummary$cas = _canonicalSummary$cas.cashOut) === null || _canonicalSummary$cas === void 0 || (_canonicalSummary$cas = _canonicalSummary$cas[mIdx]) === null || _canonicalSummary$cas === void 0 ? void 0 : _canonicalSummary$cas.total) || 0) : Number(((_canonicalSummary$cas2 = canonicalSummary.cashFlow) === null || _canonicalSummary$cas2 === void 0 ? void 0 : _canonicalSummary$cas2.cashOut) || 0) : mIdx >= 0 ? Number(((_canonicalSummary$pnl3 = canonicalSummary.pnl) === null || _canonicalSummary$pnl3 === void 0 || (_canonicalSummary$pnl3 = _canonicalSummary$pnl3.monthly) === null || _canonicalSummary$pnl3 === void 0 || (_canonicalSummary$pnl3 = _canonicalSummary$pnl3.cogs) === null || _canonicalSummary$pnl3 === void 0 || (_canonicalSummary$pnl3 = _canonicalSummary$pnl3[mIdx]) === null || _canonicalSummary$pnl3 === void 0 ? void 0 : _canonicalSummary$pnl3.total) || 0) + Number(((_canonicalSummary$pnl4 = canonicalSummary.pnl) === null || _canonicalSummary$pnl4 === void 0 || (_canonicalSummary$pnl4 = _canonicalSummary$pnl4.monthly) === null || _canonicalSummary$pnl4 === void 0 || (_canonicalSummary$pnl4 = _canonicalSummary$pnl4.opex) === null || _canonicalSummary$pnl4 === void 0 || (_canonicalSummary$pnl4 = _canonicalSummary$pnl4[mIdx]) === null || _canonicalSummary$pnl4 === void 0 ? void 0 : _canonicalSummary$pnl4.total) || 0) : Number(((_canonicalSummary$pnl5 = canonicalSummary.pnl) === null || _canonicalSummary$pnl5 === void 0 ? void 0 : _canonicalSummary$pnl5.cogs) || 0) + Number(((_canonicalSummary$pnl6 = canonicalSummary.pnl) === null || _canonicalSummary$pnl6 === void 0 ? void 0 : _canonicalSummary$pnl6.opex) || 0) : type === 'Cash Out' || type === 'Gross Cash Flow' ? totalCashOut : TotalExpenses;
+    var cardCashIn = useCanonical ? mIdx >= 0 ? Number(((_canonicalSummary$cas3 = canonicalSummary.cashFlow) === null || _canonicalSummary$cas3 === void 0 || (_canonicalSummary$cas3 = _canonicalSummary$cas3.monthly) === null || _canonicalSummary$cas3 === void 0 || (_canonicalSummary$cas3 = _canonicalSummary$cas3.cashIn) === null || _canonicalSummary$cas3 === void 0 || (_canonicalSummary$cas3 = _canonicalSummary$cas3[mIdx]) === null || _canonicalSummary$cas3 === void 0 ? void 0 : _canonicalSummary$cas3.total) || 0) : Number(((_canonicalSummary$cas4 = canonicalSummary.cashFlow) === null || _canonicalSummary$cas4 === void 0 ? void 0 : _canonicalSummary$cas4.cashIn) || 0) : totalCashIn;
+    var cardCashFlow = useCanonical ? mIdx >= 0 ? Number(((_canonicalSummary$cas5 = canonicalSummary.cashFlow) === null || _canonicalSummary$cas5 === void 0 || (_canonicalSummary$cas5 = _canonicalSummary$cas5.monthly) === null || _canonicalSummary$cas5 === void 0 || (_canonicalSummary$cas5 = _canonicalSummary$cas5.netCashFlow) === null || _canonicalSummary$cas5 === void 0 || (_canonicalSummary$cas5 = _canonicalSummary$cas5[mIdx]) === null || _canonicalSummary$cas5 === void 0 ? void 0 : _canonicalSummary$cas5.total) || 0) : Number(((_canonicalSummary$cas6 = canonicalSummary.cashFlow) === null || _canonicalSummary$cas6 === void 0 ? void 0 : _canonicalSummary$cas6.netCashFlow) || 0) : grossCashFlow;
+    var fmtMoney = val => "".concat(val < 0 ? '-' : '', "$").concat(Math.abs(val).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+        gap: '16px',
+        marginBottom: '24px'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        padding: '16px',
+        borderRadius: '12px',
+        background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+        color: 'white',
+        boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.2)'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+      style: {
+        fontSize: '12px',
+        opacity: 0.9,
+        fontWeight: '500'
+      }
+    }, "Net Revenue (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
+      style: {
+        margin: '4px 0 0 0',
+        fontSize: '22px',
+        fontWeight: 'bold'
+      }
+    }, fmtMoney(cardRevenue))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        padding: '16px',
+        borderRadius: '12px',
+        background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
+        color: 'white',
+        boxShadow: '0 4px 6px -1px rgba(239, 68, 68, 0.2)'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+      style: {
+        fontSize: '12px',
+        opacity: 0.9,
+        fontWeight: '500'
+      }
+    }, type === 'Cash Out' || type === 'Gross Cash Flow' ? 'True Cash Out (Disbursements)' : 'Total Costs (COGS + OpEx)'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
+      style: {
+        margin: '4px 0 0 0',
+        fontSize: '22px',
+        fontWeight: 'bold'
+      }
+    }, fmtMoney(cardExpenses))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        padding: '16px',
+        borderRadius: '12px',
+        background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
+        color: 'white',
+        boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.2)'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+      style: {
+        fontSize: '12px',
+        opacity: 0.9,
+        fontWeight: '500'
+      }
+    }, "True Cash In (Collections)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
+      style: {
+        margin: '4px 0 0 0',
+        fontSize: '22px',
+        fontWeight: 'bold'
+      }
+    }, fmtMoney(cardCashIn))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        padding: '16px',
+        borderRadius: '12px',
+        background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+        color: 'white',
+        boxShadow: '0 4px 6px -1px rgba(245, 158, 11, 0.2)'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+      style: {
+        fontSize: '12px',
+        opacity: 0.9,
+        fontWeight: '500'
+      }
+    }, "Net Cash Flow"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("h3", {
+      style: {
+        margin: '4px 0 0 0',
+        fontSize: '22px',
+        fontWeight: 'bold'
+      }
+    }, fmtMoney(cardCashFlow))));
+  })(), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       display: 'grid',
       gridTemplateColumns: 'minmax(250px, 320px) 1fr',
@@ -126697,7 +126731,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.54"};
+module.exports = {"rE":"3.7.55"};
 
 /***/ },
 
@@ -126829,7 +126863,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"e3361cd4797e2a10791b","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"b797c72bda9cac413fea","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"b7509e4e30ef8c1c51b7","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"b797c72bda9cac413fea","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	

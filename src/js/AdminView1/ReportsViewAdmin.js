@@ -600,6 +600,7 @@ function ReportsViewAdmin() {
                                   allInvoices={data.invoices}
                                   posInvoice={data.pos}
                                   customers={data.customers}
+                                  financialSummary={financialSummary}
                                 />
                               )}
                               {activeReport === 'item_report' && (

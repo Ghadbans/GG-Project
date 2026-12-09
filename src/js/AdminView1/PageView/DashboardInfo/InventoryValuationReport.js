@@ -16,19 +16,25 @@ function InventoryValuationReport({ items }) {
         if (!items || !Array.isArray(items)) return [];
 
         return items
-            .filter(item => item.typeItem === 'Goods')
+            .filter(item => String(item.typeItem || '').trim().toLowerCase() === 'goods')
             .filter(item =>
                 item.itemName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 item.itemDescription?.toLowerCase().includes(searchTerm.toLowerCase())
             )
-            .map(item => ({
-                id: item._id,
-                name: item.itemName || 'Unnamed Item',
-                description: item.itemDescription || '-',
-                quantity: item.itemQuantity || 0,
-                costPrice: item.itemCostPrice || 0,
-                valuation: (item.itemQuantity || 0) * (item.itemCostPrice || 0)
-            }))
+            .map(item => {
+                const rawQty = Number(item.itemQuantity) || 0;
+                const safeCost = Math.max(0, Number(item.itemCostPrice) || 0);
+                // Rule 151: Match dashboardRoutes.js balanceSheet.inventoryValue (clamp negative stock to 0 for asset valuation)
+                const valuation = Math.max(0, rawQty) * safeCost;
+                return {
+                    id: item._id,
+                    name: item.itemName || 'Unnamed Item',
+                    description: item.itemDescription || '-',
+                    quantity: rawQty,
+                    costPrice: safeCost,
+                    valuation
+                };
+            })
             .sort((a, b) => b.valuation - a.valuation);
     }, [items, searchTerm]);
 
