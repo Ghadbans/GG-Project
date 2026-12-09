@@ -293,6 +293,8 @@ var AttachFile = __webpack_require__(40530);
 var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./src/js/utils/apiCache.js
 var apiCache = __webpack_require__(46986);
+// EXTERNAL MODULE: ./src/js/utils/cogsUtils.js
+var cogsUtils = __webpack_require__(79015);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Tabs/Tabs.js + 6 modules
@@ -924,6 +926,7 @@ function InvoiceViewAdminAll_objectWithoutPropertiesLoose(r, e) { if (null == r)
 
 
 
+
 var palette = ['red', 'blue', 'green'];
 var InvoiceViewAdminAll_ViewTooltip = (0,styled/* default */.Ay)(_ref => {
   var className = _ref.className,
@@ -1443,16 +1446,8 @@ function InvoiceViewAdminAll() {
           var fetchedItems = ((_res$data9 = res.data) === null || _res$data9 === void 0 || (_res$data9 = _res$data9.data) === null || _res$data9 === void 0 ? void 0 : _res$data9.items) || [];
           setItems(fetchedItems);
           setInvoiceNumber(Number(((_res$data0 = res.data) === null || _res$data0 === void 0 || (_res$data0 = _res$data0.data) === null || _res$data0 === void 0 ? void 0 : _res$data0.invoiceNumber) || ((_res$data1 = res.data) === null || _res$data1 === void 0 ? void 0 : _res$data1.invoiceNumber) || 0));
-          var totalInfo = fetchedItems.map(row => ({
-            total: (row.itemOut || 0) * (row.itemCost || 0)
-          }));
-          var totalInfoSell = fetchedItems.map(row => ({
-            total: (row.itemQty || 0) * (row.itemRate || 0)
-          }));
           var sellInfo = Number(((_res$data10 = res.data) === null || _res$data10 === void 0 || (_res$data10 = _res$data10.data) === null || _res$data10 === void 0 ? void 0 : _res$data10.totalInvoice) || 0);
           setTotalSell(sellInfo.toFixed(2));
-          var costInfo = totalInfo.reduce((sum, row) => sum + row.total, 0);
-          setTotalCost(costInfo.toFixed(2));
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -1463,6 +1458,13 @@ function InvoiceViewAdminAll() {
     }();
     fetchInvoice();
   }, [id]);
+
+  // Rule 150: Canonical COGS (Goods: itemOut * itemCost; Services & Blank/Manual: linked IP-#### cost)
+  var serviceItemIds = (0,react.useMemo)(() => (0,cogsUtils/* buildServiceItemIdSet */.Mx)(item), [item]);
+  (0,react.useEffect)(() => {
+    var costInfo = (items || []).reduce((sum, row) => sum + (0,cogsUtils/* computeLineCogsUSD */.Ow)(row, serviceItemIds), 0);
+    setTotalCost(costInfo.toFixed(2));
+  }, [items, serviceItemIds]);
   var showDiscount = (0,react.useMemo)(() => {
     return (items || []).some(item => ((item === null || item === void 0 ? void 0 : item.itemDiscount) || 0) > 0);
   }, [items]);

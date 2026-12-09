@@ -2304,10 +2304,25 @@ function ItemViewAdmin() {
   }, {
     field: 'itemQuantity',
     headerName: 'Stock',
-    minWidth: 100,
+    minWidth: 130,
     flex: 1,
     renderCell: params => {
       var _params$row$itemQuant;
+      var isService = String(params.row.typeItem || '').trim().toLowerCase() === 'services' || String(params.row.typeItem || '').trim().toLowerCase() === 'service';
+      if (isService) {
+        return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+          style: {
+            backgroundColor: '#e0f2fe',
+            color: '#0369a1',
+            border: '1px solid #7dd3fc',
+            borderRadius: '12px',
+            padding: '2px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            whiteSpace: 'nowrap'
+          }
+        }, "SERVICE (Non-Stock)");
+      }
       return "".concat(((_params$row$itemQuant = params.row.itemQuantity) !== null && _params$row$itemQuant !== void 0 ? _params$row$itemQuant : '') + ' ' + (params.row.unit || '').toUpperCase());
     }
   }, {
@@ -2408,10 +2423,25 @@ function ItemViewAdmin() {
   }, {
     field: 'itemQuantity',
     headerName: 'Stock',
-    minWidth: 100,
+    minWidth: 130,
     flex: 1,
     renderCell: params => {
       var _params$row$itemQuant2;
+      var isService = String(params.row.typeItem || '').trim().toLowerCase() === 'services' || String(params.row.typeItem || '').trim().toLowerCase() === 'service';
+      if (isService) {
+        return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+          style: {
+            backgroundColor: '#e0f2fe',
+            color: '#0369a1',
+            border: '1px solid #7dd3fc',
+            borderRadius: '12px',
+            padding: '2px 8px',
+            fontSize: '11px',
+            fontWeight: 700,
+            whiteSpace: 'nowrap'
+          }
+        }, "SERVICE (Non-Stock)");
+      }
       return "".concat(((_params$row$itemQuant2 = params.row.itemQuantity) !== null && _params$row$itemQuant2 !== void 0 ? _params$row$itemQuant2 : '') + ' ' + (params.row.unit || '').toUpperCase());
     }
   }, {

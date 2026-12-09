@@ -1323,6 +1323,12 @@ function AdminHome() {
   const cfoVat = financialSummary?.vat || {
     collected: 0, paid: 0, netVat: 0, status: 'Due'
   };
+  const cfoServicesCustom = financialSummary?.servicesAndCustom || {
+    revenue: 0, cost: 0, grossProfit: 0, marginPct: 0,
+    lineCount: 0, invoiceCount: 0,
+    serviceRevenue: 0, serviceCost: 0, serviceLineCount: 0,
+    customRevenue: 0, customCost: 0, customLineCount: 0
+  };
 
   const executiveDonutData = chartTab === 'pnl'
     ? [
@@ -1848,6 +1854,43 @@ function AdminHome() {
                                     }}>
                                       {fmtUsd(Math.abs(cfoVat.netVat))} ({cfoVat.status})
                                     </span>
+                                  </div>
+                                </div>
+                              </Card>
+                            </Grid>
+                            <Grid item xs={12} md={6}>
+                              <Card
+                                sx={{
+                                  borderRadius: '16px',
+                                  boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
+                                  border: '1px solid #e2e8f0',
+                                  borderLeft: '4px solid #0284c7',
+                                  p: 2.5,
+                                  cursor: 'pointer',
+                                  transition: 'all 0.2s',
+                                  '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 20px -2px rgba(0,0,0,0.1)' }
+                                }}
+                                onClick={() => openAuditDrilldown('servicesAndCustom')}
+                              >
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                                  <div>
+                                    <Typography sx={{ fontSize: '1.05rem', fontWeight: 'bold', color: '#0f172a' }}>
+                                      Services &amp; Custom Work Profitability ({dayjs(date).format('YYYY')})
+                                    </Typography>
+                                    <Typography sx={{ fontSize: '0.8rem', color: '#64748b', mt: 0.25 }}>
+                                      Billed: {fmtUsd(cfoServicesCustom.revenue)} · IP-Backed Cost: {fmtUsd(cfoServicesCustom.cost)} ({cfoServicesCustom.invoiceCount} inv / {cfoServicesCustom.lineCount} lines)
+                                    </Typography>
+                                    <Typography sx={{ fontSize: '0.75rem', color: '#475569', mt: 0.25 }}>
+                                      Services: {fmtUsd(cfoServicesCustom.serviceRevenue)} (Cost {fmtUsd(cfoServicesCustom.serviceCost)}) · Custom/Manual: {fmtUsd(cfoServicesCustom.customRevenue)} (Cost {fmtUsd(cfoServicesCustom.customCost)})
+                                    </Typography>
+                                  </div>
+                                  <div style={{ textAlign: 'right' }}>
+                                    <Typography sx={{ fontSize: '1.35rem', fontWeight: 800, color: cfoServicesCustom.grossProfit >= 0 ? '#16a34a' : '#dc2626' }}>
+                                      {fmtUsd(cfoServicesCustom.grossProfit)}
+                                    </Typography>
+                                    <Typography sx={{ fontSize: '0.75rem', fontWeight: 700, color: '#0369a1' }}>
+                                      Margin {Number(cfoServicesCustom.marginPct || 0).toFixed(1)}%
+                                    </Typography>
                                   </div>
                                 </div>
                               </Card>

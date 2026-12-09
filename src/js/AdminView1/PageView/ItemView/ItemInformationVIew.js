@@ -350,6 +350,9 @@ function ItemInformationVIew() {
 
 
   const fetchStock = async () => {
+    const currentItem = item && item[0];
+    const isSvc = String(currentItem?.typeItem || '').trim().toLowerCase() === 'services' || String(currentItem?.typeItem || '').trim().toLowerCase() === 'service';
+    if (isSvc) return; // Rule 150: Services items are non-stock
     try {
       await axios.put(`${ENDPOINT_URL}/update-item/${id}`, {
         itemQuantity: stock
@@ -1187,7 +1190,15 @@ function ItemInformationVIew() {
                                       <tbody>
                                         <tr>
                                           <th align='left' style={{ height: '30px' }}><span >Stock</span></th>
-                                          <td align='left' style={{ color: 'gray', textAlign: 'left' }}> {row.itemQuantity} {completed === true ? <> {row.itemQuantity !== stock ? <button onClick={fetchStock} className='btnCustomer'>  sync</button> : ''}</> : ""} </td>
+                                          <td align='left' style={{ color: 'gray', textAlign: 'left' }}>
+                                            {String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service' ? (
+                                              <span style={{ backgroundColor: '#e0f2fe', color: '#0369a1', border: '1px solid #7dd3fc', borderRadius: '12px', padding: '3px 10px', fontSize: '13px', fontWeight: 700 }}>
+                                                SERVICE (Non-Stock)
+                                              </span>
+                                            ) : (
+                                              <> {row.itemQuantity} {completed === true ? <> {row.itemQuantity !== stock ? <button onClick={fetchStock} className='btnCustomer'>  sync</button> : ''}</> : ""} </>
+                                            )}
+                                          </td>
                                         </tr>
                                       </tbody>
                                     </table>
@@ -1443,7 +1454,9 @@ function ItemInformationVIew() {
                                     </Card>
                                     <Card sx={{ backgroundColor: '#2e7d32', color: 'white', padding: '5px 15px', textAlign: 'center', minWidth: '110px' }}>
                                       <Typography variant="caption" sx={{ color: '#c8e6c9', display: 'block' }}>Live Stock</Typography>
-                                      <Typography variant="body1" sx={{ fontWeight: 'bold' }}>{stock}</Typography>
+                                      <Typography variant="body1" sx={{ fontWeight: 'bold' }}>
+                                        {(String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service') ? 'SERVICE (Non-Stock)' : stock}
+                                      </Typography>
                                     </Card>
                                     <Card sx={{ backgroundColor: '#d32f2f', color: 'white', padding: '5px 15px', textAlign: 'center', minWidth: '120px' }}>
                                       <Typography variant="caption" sx={{ color: '#ffcdd2', display: 'block' }}>Transfer Out</Typography>
@@ -1454,7 +1467,7 @@ function ItemInformationVIew() {
                                       <Typography variant="body1" sx={{ fontWeight: 'bold' }}>{totalTransferIn}</Typography>
                                     </Card>
                                   </div>
-                                  {canEditItem && (
+                                  {canEditItem && !(String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service') && (
                                     <Button
                                       variant="contained"
                                       startIcon={<SwapHorizIcon />}

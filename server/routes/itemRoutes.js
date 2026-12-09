@@ -1286,6 +1286,80 @@ async function sanitizeAndEnrichPurchaseItems(items) {
   }
 })();
 
+// Rule 150: Safe master itemCostPrice synchronization for Goods / Used Items ONLY.
+// - Never overwrites itemCostPrice on `Services` (`typeItem === 'Services'`).
+// - On PUT /update-itemPurchase/:id, skips cost sync completely when no line's `itemRate` changed
+//   (e.g. recording a supplier payment in `payments[]` or updating status/notes), and only updates
+//   master cost when the edited IP is the latest Item Purchase for that item.
+async function syncGoodsMasterCostFromPurchase(items, { isUpdate = false, existingDoc = null, currentIpId = null } = {}) {
+  if (!Array.isArray(items) || items.length === 0) return;
+
+  const existingByRowId = new Map();
+  const existingByItemId = new Map();
+  if (isUpdate && existingDoc && Array.isArray(existingDoc.items)) {
+    for (const oldIt of existingDoc.items) {
+      if (!oldIt) continue;
+      if (oldIt.idRow) existingByRowId.set(String(oldIt.idRow), oldIt);
+      const oldItemId = oldIt.itemName && oldIt.itemName._id ? String(oldIt.itemName._id) : '';
+      if (oldItemId) existingByItemId.set(oldItemId, oldIt);
+    }
+  }
+
+  const candidates = [];
+  for (const purchaseItem of items) {
+    if (!purchaseItem || !purchaseItem.itemName || !purchaseItem.itemName._id) continue;
+    const itemId = String(purchaseItem.itemName._id).trim();
+    if (!mongoose.Types.ObjectId.isValid(itemId)) continue;
+    const newRate = parseFloat(purchaseItem.itemRate || 0);
+    if (!Number.isFinite(newRate) || newRate <= 0) continue;
+
+    if (isUpdate) {
+      const oldLine = (purchaseItem.idRow && existingByRowId.get(String(purchaseItem.idRow)))
+        || existingByItemId.get(itemId);
+      const oldRate = oldLine ? parseFloat(oldLine.itemRate || 0) : 0;
+      // Skip if rate did not actually change (e.g. payment recorded or status/note edited)
+      if (oldLine && Math.abs(newRate - oldRate) < 0.0001) continue;
+    }
+
+    candidates.push({ itemId, newRate });
+  }
+
+  if (candidates.length === 0) return;
+
+  const uniqueIds = [...new Set(candidates.map(c => c.itemId))];
+  const masterItems = await itemSchema.find({
+    _id: { $in: uniqueIds.map(id => new mongoose.Types.ObjectId(id)) }
+  }).select('_id typeItem').lean();
+
+  const goodsIdSet = new Set();
+  for (const m of (masterItems || [])) {
+    const t = String(m?.typeItem || '').trim().toLowerCase();
+    if (t !== 'services' && t !== 'service') {
+      goodsIdSet.add(String(m._id));
+    }
+  }
+
+  for (const { itemId, newRate } of candidates) {
+    if (!goodsIdSet.has(itemId)) continue; // Protect Services items
+
+    if (isUpdate && currentIpId) {
+      // Only update master cost if this IP is the latest purchase for this Goods item
+      const idObj = new mongoose.Types.ObjectId(itemId);
+      const latestIp = await itemPurchaseSchema.findOne({
+        $or: [
+          { 'items.itemName._id': itemId },
+          { 'items.itemName._id': idObj }
+        ]
+      }).sort({ itemPurchaseDate: -1, _id: -1 }).select('_id').lean();
+      if (latestIp && String(latestIp._id) !== String(currentIpId)) {
+        continue;
+      }
+    }
+
+    await itemSchema.updateOne({ _id: itemId }, { $set: { itemCostPrice: newRate } });
+  }
+}
+
 // Create itemPurchase
 Route.route("/create-itemPurchase").post(async (req, res, next) => {
   const { itemPurchaseDate,POID,itemPurchaseNumber,
@@ -1306,11 +1380,7 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
 
     if (Array.isArray(items)) {
       req.body.items = await sanitizeAndEnrichPurchaseItems(items);
-      for( const purchaseItem of req.body.items) {
-        if (purchaseItem.itemRate !== 0 && purchaseItem.itemName && purchaseItem.itemName._id) {
-          await itemSchema.updateOne({_id:purchaseItem.itemName._id},{$set: {itemCostPrice : purchaseItem.itemRate}})
-        } 
-      }
+      await syncGoodsMasterCostFromPurchase(req.body.items, { isUpdate: false });
     }
     
       await itemPurchaseSchema.create(req.body).then((result)=>{
@@ -1350,13 +1420,16 @@ Route.route("/get-itemPurchase/:id").get(async (req, res, next) => {
 Route.route("/update-itemPurchase/:id").put(async (req, res, next) => {
   const {items} = req.body
   try {
+    const existingDoc = Array.isArray(items)
+      ? await itemPurchaseSchema.findById(req.params.id).lean()
+      : null;
     if (Array.isArray(items)){
       req.body.items = await sanitizeAndEnrichPurchaseItems(items);
-      for( const purchaseItem of req.body.items) {
-        if (purchaseItem.itemRate !== 0 && purchaseItem.itemName && purchaseItem.itemName._id) {
-          await itemSchema.updateOne({_id:purchaseItem.itemName._id},{$set: {itemCostPrice : purchaseItem.itemRate}})
-        } 
-      }
+      await syncGoodsMasterCostFromPurchase(req.body.items, {
+        isUpdate: true,
+        existingDoc,
+        currentIpId: req.params.id
+      });
     }
     await itemPurchaseSchema
     .findByIdAndUpdate(req.params.id, {

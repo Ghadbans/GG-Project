@@ -507,7 +507,20 @@ function ItemViewAdmin() {
     { field: 'itemBrand', headerName: 'itemBrand', minWidth: 100, flex: 1 },
     { field: 'itemDescription', headerName: 'Description', minWidth: 200, flex: 2, renderCell: (params) => (params.row.itemDescription || '').toUpperCase() },
     { field: 'itemSellingPrice', headerName: 'Price', minWidth: 100, flex: 1, renderCell: (params) => `$${params.row.itemSellingPrice ?? ''}` },
-    { field: 'itemQuantity', headerName: 'Stock', minWidth: 100, flex: 1, renderCell: (params) => `${(params.row.itemQuantity ?? '') + ' ' + (params.row.unit || '').toUpperCase()}` },
+    {
+      field: 'itemQuantity', headerName: 'Stock', minWidth: 130, flex: 1,
+      renderCell: (params) => {
+        const isService = String(params.row.typeItem || '').trim().toLowerCase() === 'services' || String(params.row.typeItem || '').trim().toLowerCase() === 'service';
+        if (isService) {
+          return (
+            <span style={{ backgroundColor: '#e0f2fe', color: '#0369a1', border: '1px solid #7dd3fc', borderRadius: '12px', padding: '2px 8px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+              SERVICE (Non-Stock)
+            </span>
+          );
+        }
+        return `${(params.row.itemQuantity ?? '') + ' ' + (params.row.unit || '').toUpperCase()}`;
+      }
+    },
     {
       field: 'view', headerName: 'View', width: 60, minWidth: 60, renderCell: (params) => (
         <ViewTooltip title="View">
@@ -557,7 +570,20 @@ function ItemViewAdmin() {
     { field: 'itemBrand', headerName: 'itemBrand', minWidth: 100, flex: 1 },
     { field: 'itemDescription', headerName: 'Description', minWidth: 200, flex: 2, renderCell: (params) => (params.row.itemDescription || '').toUpperCase() },
     { field: 'itemSellingPrice', headerName: 'Price', minWidth: 100, flex: 1, renderCell: (params) => { parseFloat(params.row.itemSellingPrice)?.toFixed(2) } },
-    { field: 'itemQuantity', headerName: 'Stock', minWidth: 100, flex: 1, renderCell: (params) => `${(params.row.itemQuantity ?? '') + ' ' + (params.row.unit || '').toUpperCase()}` },
+    {
+      field: 'itemQuantity', headerName: 'Stock', minWidth: 130, flex: 1,
+      renderCell: (params) => {
+        const isService = String(params.row.typeItem || '').trim().toLowerCase() === 'services' || String(params.row.typeItem || '').trim().toLowerCase() === 'service';
+        if (isService) {
+          return (
+            <span style={{ backgroundColor: '#e0f2fe', color: '#0369a1', border: '1px solid #7dd3fc', borderRadius: '12px', padding: '2px 8px', fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap' }}>
+              SERVICE (Non-Stock)
+            </span>
+          );
+        }
+        return `${(params.row.itemQuantity ?? '') + ' ' + (params.row.unit || '').toUpperCase()}`;
+      }
+    },
     {
       field: 'view', headerName: 'View', width: 60, minWidth: 60, renderCell: (params) => (
         <ViewTooltip title="View">

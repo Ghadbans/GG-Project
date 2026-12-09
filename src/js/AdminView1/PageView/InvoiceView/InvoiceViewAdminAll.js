@@ -16,6 +16,7 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import SendIcon from '@mui/icons-material/Send';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import { buildServiceItemIdSet, computeLineCogsUSD } from '../../../utils/cogsUtils';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import InvoiceInformation from './InvoiceInformation';
 import DocumentAttachmentsModal from '../../../component/DocumentAttachmentsModal';
@@ -436,26 +437,21 @@ function InvoiceViewAdminAll() {
         const fetchedItems = res.data?.data?.items || [];
         setItems(fetchedItems);
         setInvoiceNumber(Number(res.data?.data?.invoiceNumber || res.data?.invoiceNumber || 0));
-        const totalInfo = fetchedItems.map((row) =>
-        ({
-          total: (row.itemOut || 0) * (row.itemCost || 0)
-        })
-        )
-        const totalInfoSell = fetchedItems.map((row) =>
-        ({
-          total: (row.itemQty || 0) * (row.itemRate || 0)
-        })
-        )
         const sellInfo = Number(res.data?.data?.totalInvoice || 0)
         setTotalSell(sellInfo.toFixed(2));
-        const costInfo = totalInfo.reduce((sum, row) => sum + row.total, 0)
-        setTotalCost(costInfo.toFixed(2))
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     }
     fetchInvoice()
   }, [id])
+
+  // Rule 150: Canonical COGS (Goods: itemOut * itemCost; Services & Blank/Manual: linked IP-#### cost)
+  const serviceItemIds = useMemo(() => buildServiceItemIdSet(item), [item]);
+  useEffect(() => {
+    const costInfo = (items || []).reduce((sum, row) => sum + computeLineCogsUSD(row, serviceItemIds), 0);
+    setTotalCost(costInfo.toFixed(2));
+  }, [items, serviceItemIds]);
 
   const showDiscount = useMemo(() => {
     return (items || []).some(item => (item?.itemDiscount || 0) > 0)

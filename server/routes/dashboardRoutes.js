@@ -10,6 +10,12 @@ const payRollSchema = require('../model/payRollSchema');
 const customerSchema = require('../model/Model');
 const rateSchema = require('../model/rateSchema');
 const itemSchema = require('../model/itemSchema');
+const {
+  buildServiceItemIdSet,
+  classifyLineItem,
+  computeLineCogsUSD,
+  computeLineRevenueUSD
+} = require('../utils/cogsUtils');
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -245,10 +251,22 @@ async function computeFinancialModel(year, rawBranchId) {
   const mVatCollected = createZeroMonths();
   const mVatPaid = createZeroMonths();
 
+  // Build lookup set of Services item IDs (Rule 150)
+  const serviceItemIds = buildServiceItemIdSet(storeItems);
+
+  // Services & Custom Work Profitability accumulators (Rule 150)
+  let serviceRevenueTotal = 0;
+  let serviceCostTotal = 0;
+  let customRevenueTotal = 0;
+  let customCostTotal = 0;
+  let serviceLineCount = 0;
+  let customLineCount = 0;
+
   // Drilldown record stores
   const records = {
     netRevenue: [],
     cogs: [],
+    servicesAndCustom: [],
     dailyExpenses: [],
     payrollAccrual: [],
     cashIn: [],
@@ -301,11 +319,55 @@ async function computeFinancialModel(year, rawBranchId) {
 
     const vatUSD = resolveVatInclusive(inv, grossUSD);
     const netUSD = Math.max(0, grossUSD - vatUSD);
-    const cogsUSD = (inv.items || []).reduce((sum, it) => {
-      const qty = it && it.itemOut !== undefined && it.itemOut !== null ? safeNum(it.itemOut) : safeNum(it?.itemQty);
-      const cost = safeNum(it?.itemCost);
-      return sum + (qty * cost);
-    }, 0);
+    let cogsUSD = 0;
+    let invSvcCustomRev = 0;
+    let invSvcCustomCost = 0;
+    let invSvcLines = 0;
+    let invCustomLines = 0;
+
+    for (const it of (inv.items || [])) {
+      const kind = classifyLineItem(it, serviceItemIds);
+      const lineCost = computeLineCogsUSD(it, serviceItemIds);
+      cogsUSD += lineCost;
+
+      if (kind === 'service' || kind === 'blank') {
+        const lineRev = computeLineRevenueUSD(it);
+        if (lineRev > 0 || lineCost > 0) {
+          invSvcCustomRev += lineRev;
+          invSvcCustomCost += lineCost;
+          if (kind === 'service') {
+            serviceRevenueTotal += lineRev;
+            serviceCostTotal += lineCost;
+            serviceLineCount += 1;
+            invSvcLines += 1;
+          } else {
+            customRevenueTotal += lineRev;
+            customCostTotal += lineCost;
+            customLineCount += 1;
+            invCustomLines += 1;
+          }
+        }
+      }
+    }
+
+    if (invSvcCustomRev > 0 || invSvcCustomCost > 0) {
+      const catLabel = (invSvcLines > 0 && invCustomLines > 0)
+        ? 'Services & Custom Work'
+        : (invSvcLines > 0 ? 'Services' : 'Custom / Manual Work');
+      records.servicesAndCustom.push({
+        _id: String(inv._id),
+        date: inv.invoiceDate,
+        monthIndex: mIdx,
+        reference: invNum,
+        party: cust,
+        category: catLabel,
+        status: inv.status,
+        amount: round2(invSvcCustomRev - invSvcCustomCost),
+        subAmount: round2(invSvcCustomRev),
+        costAmount: round2(invSvcCustomCost),
+        detailRoute: `/InvoiceViewAdminAll/${inv._id}`
+      });
+    }
 
     mGrossRevenue[mIdx] += grossUSD;
     mNetRevenue[mIdx] += netUSD;
@@ -901,7 +963,27 @@ async function computeFinancialModel(year, rawBranchId) {
         collected: vatCollected.monthly,
         paid: vatPaid.monthly
       }
-    }
+    },
+    servicesAndCustom: (() => {
+      const rev = round2(serviceRevenueTotal + customRevenueTotal);
+      const cost = round2(serviceCostTotal + customCostTotal);
+      const gp = round2(rev - cost);
+      const marginPct = rev > 0 ? round2((gp / rev) * 100) : 0;
+      return {
+        revenue: rev,
+        cost,
+        grossProfit: gp,
+        marginPct,
+        lineCount: serviceLineCount + customLineCount,
+        invoiceCount: records.servicesAndCustom.length,
+        serviceRevenue: round2(serviceRevenueTotal),
+        serviceCost: round2(serviceCostTotal),
+        serviceLineCount,
+        customRevenue: round2(customRevenueTotal),
+        customCost: round2(customCostTotal),
+        customLineCount
+      };
+    })()
   };
 
   return { summary, records };
@@ -938,6 +1020,10 @@ router.get('/dashboard/audit-drilldown', async (req, res, next) => {
       case 'cogs':
         title = 'Direct Costs / COGS — Matched to Sales';
         rows = records.cogs;
+        break;
+      case 'servicesAndCustom':
+        title = 'Services & Custom Work Profitability (IP-Backed Cost)';
+        rows = records.servicesAndCustom;
         break;
       case 'dailyExpenses':
         title = 'Operating Daily Expenses (Net of VAT)';

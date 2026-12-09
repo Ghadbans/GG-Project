@@ -766,19 +766,20 @@ function ItemOutViewForm() {
                   {
                     related?.itemQty !== undefined && related.itemQty > related.itemOut ? (
                       <TextField
-                        disabled={relatedItemQty && parseFloat(relatedItemQty.itemQuantity) <= 0}
+                        disabled={!(String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'services' || String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'service') && relatedItemQty && parseFloat(relatedItemQty.itemQuantity) <= 0}
                         required
                         size="small"
                         name='newItemOut' id='newItemOut'
-                        helperText={relatedItemQty && relatedItemQty.itemQuantity !== undefined ? 'Stock :' + relatedItemQty.itemQuantity : 0}
+                        helperText={(String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'services' || String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'service') ? 'SERVICE (Non-Stock)' : (relatedItemQty && relatedItemQty.itemQuantity !== undefined ? 'Stock :' + relatedItemQty.itemQuantity : 0)}
                         value={Item.newItemOut}
                         onChange={(e) => {
                           const value = e.target.value
                           if (!isNaN(value) && value !== '') {
-                            const numericValue = parseInt(value, 10);
+                            const isSvc = String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'services' || String(relatedItemQty?.typeItem || '').trim().toLowerCase() === 'service';
+                            const numericValue = parseFloat(value);
                             const maxStock = relatedItemQty?.itemQuantity || 0;
                             const maxNeeded = (typeof related !== 'undefined' && related?.itemQty !== undefined) ? (related.itemQty - (related.itemOut || 0)) : Infinity;
-                            const maxAllowed = Math.min(maxStock, maxNeeded);
+                            const maxAllowed = isSvc ? maxNeeded : Math.min(maxStock, maxNeeded);
                             if (numericValue <= maxAllowed) {
                               handleChange(Item.idRow, 'newItemOut', value)
                             } else {

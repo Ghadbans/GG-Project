@@ -69,7 +69,12 @@ const calculateQuantity = async (branchId = null, specificItemIds = null) => {
       itemQuery._id = inClause;
     }
 
-    const items = await itemSchema.find(itemQuery);
+    const rawItems = await itemSchema.find(itemQuery);
+    // Rule 150: Services items are non-stock and must NEVER accumulate or deduct warehouse itemQuantity
+    const items = (rawItems || []).filter(it => {
+      const t = String(it?.typeItem || '').trim().toLowerCase();
+      return t !== 'services' && t !== 'service';
+    });
     if (!items || items.length === 0) return;
 
     const itemQuantities = {};

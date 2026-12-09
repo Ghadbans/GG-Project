@@ -2266,6 +2266,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(95236);
 /* harmony import */ var _Supplier_SupplierForm2__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(644);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(46986);
+/* harmony import */ var _utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(79015);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -2289,6 +2290,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -2984,12 +2986,15 @@ function ConvertPoToIP() {
             var currentRes = yield axios__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_37__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(maintenanceRow._id));
             var currentData = currentRes.data.data;
             var updatedItems = currentData.items.map(Item => {
-              var RelatedItem = arrayItemRelated.find(Item2 => Item2.idRow === Item.idRow);
+              var RelatedItem = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .findMatchingPurchaseLine */ .sj)(Item, arrayItemRelated);
               if (RelatedItem) {
                 var itemBuy = parseFloat(Item.itemBuy || 0) + parseFloat(RelatedItem.itemQty || 0);
-                var totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+                var effectiveRate = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .resolvePurchaseLineUnitCostUSD */ .Ly)(RelatedItem);
+                var itemCost = effectiveRate > 0 ? effectiveRate : parseFloat(Item.itemCost || 0);
+                var totalGenerale = Math.round(itemCost * itemBuy * 100) / 100;
                 return _objectSpread(_objectSpread({}, Item), {}, {
                   itemBuy,
+                  itemCost,
                   totalGenerale
                 });
               }
@@ -2997,11 +3002,12 @@ function ConvertPoToIP() {
             });
 
             // Append manually added items that were not originally in the maintenance request
-            var newItems = arrayItemRelated.filter(Item2 => !currentData.items.some(Item => Item.idRow === Item2.idRow));
+            var newItems = arrayItemRelated.filter(Item2 => !currentData.items.some(Item => (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .findMatchingPurchaseLine */ .sj)(Item, [Item2])));
             newItems.forEach(RelatedItem => {
               var _RelatedItem$itemName3, _RelatedItem$itemName4;
               var itemBuy = parseFloat(RelatedItem.itemQty || 0);
-              var totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+              var effectiveRate = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .resolvePurchaseLineUnitCostUSD */ .Ly)(RelatedItem);
+              var totalGenerale = Math.round(effectiveRate * itemBuy * 100) / 100;
               updatedItems.push({
                 idRow: RelatedItem.idRow,
                 itemName: {
@@ -3042,12 +3048,15 @@ function ConvertPoToIP() {
             var currentRes = yield axios__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_37__/* .ENDPOINT_URL */ .m, "/get-invoice/").concat(invoiceRow._id));
             var currentData = currentRes.data.data;
             var updatedItems = currentData.items.map(Item => {
-              var RelatedItem = arrayItemRelated.find(Item2 => Item2.idRow === Item.idRow);
+              var RelatedItem = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .findMatchingPurchaseLine */ .sj)(Item, arrayItemRelated);
               if (RelatedItem) {
                 var itemBuy = parseFloat(Item.itemBuy || 0) + parseFloat(RelatedItem.itemQty || 0);
-                var totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+                var effectiveRate = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .resolvePurchaseLineUnitCostUSD */ .Ly)(RelatedItem);
+                var itemCost = effectiveRate > 0 ? effectiveRate : parseFloat(Item.itemCost || 0);
+                var totalGenerale = Math.round(itemCost * itemBuy * 100) / 100;
                 return _objectSpread(_objectSpread({}, Item), {}, {
                   itemBuy,
+                  itemCost,
                   totalGenerale
                 });
               }
@@ -3055,11 +3064,12 @@ function ConvertPoToIP() {
             });
 
             // Append manually added items that were not originally in the invoice request
-            var newItems = arrayItemRelated.filter(Item2 => !currentData.items.some(Item => Item.idRow === Item2.idRow));
+            var newItems = arrayItemRelated.filter(Item2 => !currentData.items.some(Item => (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .findMatchingPurchaseLine */ .sj)(Item, [Item2])));
             newItems.forEach(RelatedItem => {
               var _RelatedItem$itemName5, _RelatedItem$itemName6;
               var itemBuy = parseFloat(RelatedItem.itemQty || 0);
-              var totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+              var effectiveRate = (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_59__/* .resolvePurchaseLineUnitCostUSD */ .Ly)(RelatedItem);
+              var totalGenerale = Math.round(effectiveRate * itemBuy * 100) / 100;
               updatedItems.push({
                 idRow: RelatedItem.idRow,
                 itemName: {

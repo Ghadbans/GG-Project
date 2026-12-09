@@ -45,6 +45,7 @@ import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import SupplierForm2 from '../Supplier/SupplierForm2';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { findMatchingPurchaseLine, resolvePurchaseLineUnitCostUSD } from '../../../utils/cogsUtils';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -702,20 +703,23 @@ const handleUpdatePurchase = async () => {
         const currentData = currentRes.data.data;
 
         const updatedItems = currentData.items.map((Item) => {
-          const RelatedItem = arrayItemRelated.find((Item2) => Item2.idRow === Item.idRow);
+          const RelatedItem = findMatchingPurchaseLine(Item, arrayItemRelated);
           if (RelatedItem) {
             const itemBuy = parseFloat(Item.itemBuy || 0) + parseFloat(RelatedItem.itemQty || 0);
-            const totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
-            return { ...Item, itemBuy, totalGenerale };
+            const effectiveRate = resolvePurchaseLineUnitCostUSD(RelatedItem);
+            const itemCost = effectiveRate > 0 ? effectiveRate : parseFloat(Item.itemCost || 0);
+            const totalGenerale = Math.round((itemCost * itemBuy) * 100) / 100;
+            return { ...Item, itemBuy, itemCost, totalGenerale };
           }
           return Item;
         });
 
         // Append manually added items that were not originally in the maintenance request
-        const newItems = arrayItemRelated.filter((Item2) => !currentData.items.some((Item) => Item.idRow === Item2.idRow));
+        const newItems = arrayItemRelated.filter((Item2) => !currentData.items.some((Item) => findMatchingPurchaseLine(Item, [Item2])));
         newItems.forEach((RelatedItem) => {
           const itemBuy = parseFloat(RelatedItem.itemQty || 0);
-          const totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+          const effectiveRate = resolvePurchaseLineUnitCostUSD(RelatedItem);
+          const totalGenerale = Math.round((effectiveRate * itemBuy) * 100) / 100;
           updatedItems.push({
             idRow: RelatedItem.idRow,
             itemName: {
@@ -726,8 +730,8 @@ const handleUpdatePurchase = async () => {
             itemDescription: RelatedItem.itemDescription || "",
             itemDiscount: 0,
             itemQty: 0,
-            itemRate: RelatedItem.itemRate || 0,
-            itemCost: RelatedItem.itemRate || 0,
+            itemRate: effectiveRate || RelatedItem.itemRate || 0,
+            itemCost: effectiveRate,
             totalAmount: 0,
             discount: 0,
             percentage: 0,
@@ -755,20 +759,23 @@ const handleUpdatePurchase = async () => {
         const currentData = currentRes.data.data;
 
         const updatedItems = currentData.items.map((Item) => {
-          const RelatedItem = arrayItemRelated.find((Item2) => Item2.idRow === Item.idRow);
+          const RelatedItem = findMatchingPurchaseLine(Item, arrayItemRelated);
           if (RelatedItem) {
             const itemBuy = parseFloat(Item.itemBuy || 0) + parseFloat(RelatedItem.itemQty || 0);
-            const totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
-            return { ...Item, itemBuy, totalGenerale };
+            const effectiveRate = resolvePurchaseLineUnitCostUSD(RelatedItem);
+            const itemCost = effectiveRate > 0 ? effectiveRate : parseFloat(Item.itemCost || 0);
+            const totalGenerale = Math.round((itemCost * itemBuy) * 100) / 100;
+            return { ...Item, itemBuy, itemCost, totalGenerale };
           }
           return Item;
         });
 
         // Append manually added items that were not originally in the invoice request
-        const newItems = arrayItemRelated.filter((Item2) => !currentData.items.some((Item) => Item.idRow === Item2.idRow));
+        const newItems = arrayItemRelated.filter((Item2) => !currentData.items.some((Item) => findMatchingPurchaseLine(Item, [Item2])));
         newItems.forEach((RelatedItem) => {
           const itemBuy = parseFloat(RelatedItem.itemQty || 0);
-          const totalGenerale = parseFloat(RelatedItem.itemRate || 0) * itemBuy;
+          const effectiveRate = resolvePurchaseLineUnitCostUSD(RelatedItem);
+          const totalGenerale = Math.round((effectiveRate * itemBuy) * 100) / 100;
           updatedItems.push({
             idRow: RelatedItem.idRow,
             itemName: {
@@ -779,8 +786,8 @@ const handleUpdatePurchase = async () => {
             itemDescription: RelatedItem.itemDescription || "",
             itemDiscount: 0,
             itemQty: 0,
-            itemRate: RelatedItem.itemRate || 0,
-            itemCost: RelatedItem.itemRate || 0,
+            itemRate: effectiveRate || RelatedItem.itemRate || 0,
+            itemCost: effectiveRate,
             totalAmount: 0,
             discount: 0,
             percentage: 0,

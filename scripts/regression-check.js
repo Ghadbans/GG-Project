@@ -194,6 +194,48 @@ async function runTests() {
   const reportsSrc = fs.readFileSync(path.join(__dirname, '..', 'src', 'js', 'AdminView1', 'ReportsViewAdmin.js'), 'utf8');
   assert(reportsSrc.includes('/dashboard/financial-summary') && reportsSrc.includes('onMonth=""'), 'ReportsViewAdmin uses canonical /dashboard/financial-summary and passes onMonth="" (All Months)');
 
+  // 2d. Services Non-Stock Isolation, Goods Cost-Revert Guard & Canonical IP-Backed COGS (Rule 150)
+  console.log('\n[Group 2d: Services Non-Stock Isolation, Goods Cost-Revert Guard & Canonical COGS]');
+  const {
+    buildServiceItemIdSet,
+    classifyLineItem,
+    computeLineCogsUSD
+  } = require('../server/utils/cogsUtils');
+
+  const mockStoreItems = [
+    { _id: '6a7f1df694ed24d0853f9391', typeItem: 'Services' },
+    { _id: '6766ce88f1d7525a23cfed9d', typeItem: 'Goods' }
+  ];
+  const svcSet = buildServiceItemIdSet(mockStoreItems);
+  assert(svcSet.has('6a7f1df694ed24d0853f9391') && !svcSet.has('6766ce88f1d7525a23cfed9d'), 'buildServiceItemIdSet isolates Services from Goods');
+
+  // Goods line uses itemOut * itemCost
+  const goodsLine = { itemName: { _id: '6766ce88f1d7525a23cfed9d', itemName: 'PVC COUD' }, itemQty: 3, itemOut: 2, itemCost: 1.5 };
+  assert(classifyLineItem(goodsLine, svcSet) === 'goods' && computeLineCogsUSD(goodsLine, svcSet) === 3, 'Goods line COGS uses itemOut * itemCost ($3.00)');
+
+  // Corrupted Services line (like INV-002523 with itemOut=3.8, stale master itemCost=6000, no IP writeback) must NOT multiply 3.8 * 6000
+  const staleSvcLine = { itemName: { _id: '6a7f1df694ed24d0853f9391', itemName: 'ALUMINUM FABRICATION' }, itemQty: 3.8, itemOut: 3.8, itemCost: 6000, itemBuy: 0, totalGenerale: 0 };
+  assert(classifyLineItem(staleSvcLine, svcSet) === 'service' && computeLineCogsUSD(staleSvcLine, svcSet) === 0, 'Services line without IP-#### writeback returns $0.00 (never stale master itemCost * itemOut)');
+
+  // Services line WITH IP-#### writeback uses totalGenerale / itemBuy * itemCost
+  const backedSvcLine = { itemName: { _id: '6a7f1df694ed24d0853f9391', itemName: 'ALUMINUM FABRICATION' }, itemQty: 1, itemOut: 0, itemBuy: 1, itemCost: 320, totalGenerale: 320 };
+  assert(computeLineCogsUSD(backedSvcLine, svcSet) === 320, 'Services line with IP-#### writeback returns linked IP cost ($320.00)');
+
+  // Blank/Manual line (like INV-002799 FLEXIBLE 45CM) with IP-#### writeback uses IP cost; without IP returns $0.00
+  const blankBackedLine = { itemName: { _id: '', itemName: 'empty' }, itemDescription: 'FLEXIBLE 45CM', itemQty: 2, itemOut: 0, itemBuy: 2, itemCost: 1.52, totalGenerale: 3.04 };
+  const blankUnbackedLine = { itemName: { _id: '', itemName: 'empty' }, itemDescription: 'Labor Fees', itemQty: 1, itemOut: 0, itemBuy: 0, itemCost: 0 };
+  assert(classifyLineItem(blankBackedLine, svcSet) === 'blank' && computeLineCogsUSD(blankBackedLine, svcSet) === 3.04, 'Blank/manual line with IP-#### writeback returns linked IP cost ($3.04)');
+  assert(computeLineCogsUSD(blankUnbackedLine, svcSet) === 0, 'Blank/manual line without IP-#### writeback returns $0.00');
+
+  // Static guards on stockUtils.js, itemRoutes.js, dashboardRoutes.js, ItemOutViewForm.js
+  const stockUtilsSrc = fs.readFileSync(path.join(__dirname, '../server/model/stockUtils.js'), 'utf8');
+  assert(stockUtilsSrc.includes("t !== 'services'"), 'stockUtils.js excludes Services from calculateQuantity()');
+  assert(itemRoutesSrc.includes('syncGoodsMasterCostFromPurchase') && itemRoutesSrc.includes('currentIpId'), 'itemRoutes.js protects Services and historical IPs from overwriting itemCostPrice');
+  const dashboardRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
+  assert(dashboardRoutesSrc.includes('servicesAndCustom') && dashboardRoutesSrc.includes('computeLineCogsUSD'), 'dashboardRoutes.js uses canonical computeLineCogsUSD and exposes servicesAndCustom breakdown');
+  const itemOutFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemOutView/ItemOutViewForm.js'), 'utf8');
+  assert(itemOutFormSrc.includes('SERVICE (Non-Stock)'), 'ItemOutViewForm.js bypasses warehouse stock validation for Services');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

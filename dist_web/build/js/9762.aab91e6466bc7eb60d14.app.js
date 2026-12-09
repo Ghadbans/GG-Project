@@ -3068,20 +3068,21 @@ function ItemOutViewForm() {
         backgroundColor: 'white'
       }
     })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, (related === null || related === void 0 ? void 0 : related.itemQty) !== undefined && related.itemQty > related.itemOut ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-      disabled: relatedItemQty && parseFloat(relatedItemQty.itemQuantity) <= 0,
+      disabled: !(String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'services' || String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'service') && relatedItemQty && parseFloat(relatedItemQty.itemQuantity) <= 0,
       required: true,
       size: "small",
       name: "newItemOut",
       id: "newItemOut",
-      helperText: relatedItemQty && relatedItemQty.itemQuantity !== undefined ? 'Stock :' + relatedItemQty.itemQuantity : 0,
+      helperText: String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'services' || String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'service' ? 'SERVICE (Non-Stock)' : relatedItemQty && relatedItemQty.itemQuantity !== undefined ? 'Stock :' + relatedItemQty.itemQuantity : 0,
       value: Item.newItemOut,
       onChange: e => {
         var value = e.target.value;
         if (!isNaN(value) && value !== '') {
-          var numericValue = parseInt(value, 10);
+          var isSvc = String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'services' || String((relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.typeItem) || '').trim().toLowerCase() === 'service';
+          var numericValue = parseFloat(value);
           var maxStock = (relatedItemQty === null || relatedItemQty === void 0 ? void 0 : relatedItemQty.itemQuantity) || 0;
           var maxNeeded = typeof related !== 'undefined' && (related === null || related === void 0 ? void 0 : related.itemQty) !== undefined ? related.itemQty - (related.itemOut || 0) : Infinity;
-          var maxAllowed = Math.min(maxStock, maxNeeded);
+          var maxAllowed = isSvc ? maxNeeded : Math.min(maxStock, maxNeeded);
           if (numericValue <= maxAllowed) {
             handleChange(Item.idRow, 'newItemOut', value);
           } else {

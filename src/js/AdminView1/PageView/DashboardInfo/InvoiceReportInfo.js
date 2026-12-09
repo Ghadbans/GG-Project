@@ -16,6 +16,9 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
+import { cachedGet } from '../../../utils/apiCache';
+import { ENDPOINT_URL } from '../../../apiConfig';
+import { buildServiceItemIdSet, computeLineCogsUSD } from '../../../utils/cogsUtils';
 import { useNavigate, NavLink, Link } from 'react-router-dom'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
@@ -136,27 +139,34 @@ function InvoiceReportInfo({ onMonth, onInvoice }) {
   const [TotalPayRoll, setTotalPayRoll] = useState(0);
   const [TotalPayment, setTotalPayment] = useState(0);
   const [TotalRevenue, setTotalRevenue] = useState(0);
+  const [serviceItemIds, setServiceItemIds] = useState(() => new Set());
+  useEffect(() => {
+    let active = true;
+    cachedGet(`${ENDPOINT_URL}/item`).then(res => {
+      if (active) setServiceItemIds(buildServiceItemIdSet(res?.data?.data || []));
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const TSell = (FilterInvoiceRevenue || []).reduce((acc, row) => {
       const sell = row.infoSell !== undefined ? parseFloat(row.infoSell) : (parseFloat(row.subTotal) || parseFloat(row.totalInvoice) || 0);
       return acc + (isNaN(sell) ? 0 : sell);
     }, 0);
     const TCost = (FilterInvoiceRevenue || []).reduce((acc, row) => {
+      if (Array.isArray(row.items) && row.items.length > 0) {
+        const itemsCost = row.items.reduce((sum, item) => sum + computeLineCogsUSD(item, serviceItemIds), 0);
+        return acc + itemsCost;
+      }
       if (row.infoCost !== undefined) {
         const cost = parseFloat(row.infoCost);
         return acc + (isNaN(cost) ? 0 : cost);
       }
-      const itemsCost = (row.items || []).reduce((sum, item) => {
-        const qty = parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty) || 0;
-        const c = parseFloat(item.itemCost !== undefined ? item.itemCost : (item.costPrice || item.itemCostPrice)) || 0;
-        return sum + (qty * c);
-      }, 0);
-      return acc + itemsCost;
+      return acc;
     }, 0);
     setTotalRevenue(TSell);
     setTotalDExpenses(TCost);
     setTotalPayRoll(TSell - TCost);
-  }, [FilterInvoiceRevenue]);
+  }, [FilterInvoiceRevenue, serviceItemIds]);
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
@@ -181,14 +191,10 @@ function InvoiceReportInfo({ onMonth, onInvoice }) {
       const customerDisplayName = row?.customerName?.Customer || row?.customerName?.customerName || (typeof row?.customerName === 'string' ? row.customerName : '');
       const sell = row.infoSell !== undefined ? parseFloat(row.infoSell) : (parseFloat(row.subTotal) || parseFloat(row.totalInvoice) || 0);
       let cost = 0;
-      if (row.infoCost !== undefined) {
+      if (Array.isArray(row.items) && row.items.length > 0) {
+        cost = row.items.reduce((sum, item) => sum + computeLineCogsUSD(item, serviceItemIds), 0);
+      } else if (row.infoCost !== undefined) {
         cost = parseFloat(row.infoCost);
-      } else {
-        cost = (row.items || []).reduce((sum, item) => {
-          const qty = parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty) || 0;
-          const c = parseFloat(item.itemCost !== undefined ? item.itemCost : (item.costPrice || item.itemCostPrice)) || 0;
-          return sum + (qty * c);
-        }, 0);
       }
       const revenue = sell - cost;
 

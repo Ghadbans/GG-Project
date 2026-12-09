@@ -274,38 +274,39 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(8451);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(86701);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(46986);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(71510);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(67626);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(29682);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(47767);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_54___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_54__);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(82299);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(65821);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(40301);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_62___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_62__);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_63___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_63__);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(39781);
-/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(9483);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(5733);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(38339);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(38354);
-/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(17925);
-/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(78398);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(95236);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_73___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_73__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_74___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_74__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(85781);
+/* harmony import */ var _utils_cogsUtils__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(79015);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(71510);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(67626);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(29682);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(47767);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_55___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_55__);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(82299);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(65821);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(40301);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_63___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_63__);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_64___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_64__);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(39781);
+/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(9483);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(5733);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(38339);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(38354);
+/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(17925);
+/* harmony import */ var _mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(78398);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(95236);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_74___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_74__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_75___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_75__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(85781);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -327,6 +328,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -527,21 +529,21 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .Ay
 var palette = ['red', 'blue', 'green'];
 function MaintenanceViewInformation() {
   var _user$data3, _user$data5, _maintenance$filter;
-  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .useParams */ .g)(),
+  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_54__/* .useParams */ .g)(),
     id = _useParams.id;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_59__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_59__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_60__/* .selectCurrentUser */ .xu);
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_54__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_60__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_60__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_61__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_60__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_61__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -561,7 +563,7 @@ function MaintenanceViewInformation() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_60__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_61__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
@@ -582,7 +584,7 @@ function MaintenanceViewInformation() {
         var storesUserId = localStorage.getItem('user');
         try {
           var _resEmp$data, _resGrant$data;
-          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_48__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/grantAccess")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/employee"))]),
+          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_48__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/grantAccess")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/employee"))]),
             _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
             resGrant = _yield$Promise$all2[0],
             resEmp = _yield$Promise$all2[1];
@@ -659,7 +661,7 @@ function MaintenanceViewInformation() {
     setAttachmentCount = _useState26[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     if (id) {
-      axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/attachments/").concat(id)).then(res => {
+      axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/attachments/").concat(id)).then(res => {
         var _res$data, _res$data2;
         setAttachmentCount(((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.count) || (((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || []).length || 0);
       }).catch(() => {});
@@ -670,7 +672,7 @@ function MaintenanceViewInformation() {
       var _ref11 = _asyncToGenerator(function* () {
         try {
           var _resM$data, _resI$data, _resSingle$data, _resSingle$data2;
-          var _yield$Promise$all3 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/item")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(id)), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/estimation?summary=true"))]),
+          var _yield$Promise$all3 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/item")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(id)), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/estimation?summary=true"))]),
             _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 4),
             resM = _yield$Promise$all4[0],
             resI = _yield$Promise$all4[1],
@@ -711,7 +713,7 @@ function MaintenanceViewInformation() {
           }
           try {
             // Attempt to fetch optimized specific data
-            var resRelated = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-maintenance-related-info/").concat(id));
+            var resRelated = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/get-maintenance-related-info/").concat(id));
             var relatedData = resRelated.data.data;
             setItemOut(relatedData.itemOuts.map(row => _objectSpread(_objectSpread({}, row), {}, {
               outNumber: "O-".concat(String(row.outNumber).padStart(6, '0')),
@@ -735,7 +737,7 @@ function MaintenanceViewInformation() {
           } catch (fallbackError) {
             var _resIO$data, _resIR$data, _resP$data, _resComment$data, _resNotification$data, _resExp$data;
             // Fallback to old massive data fetch if endpoint not found yet
-            var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/itemOut")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/itemReturn")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/planing")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/invoice?summary=true")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/comment")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(id))), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/expense?summary=true"))]),
+            var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/itemOut")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/itemReturn")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/planing")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/invoice?summary=true")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/comment")), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(id))), axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/expense?summary=true"))]),
               _yield$Promise$all6 = _slicedToArray(_yield$Promise$all5, 7),
               resIO = _yield$Promise$all6[0],
               resIR = _yield$Promise$all6[1],
@@ -848,18 +850,17 @@ function MaintenanceViewInformation() {
     var totalExp = (maintenanceExpenses || []).reduce((sum, row) => sum + (parseFloat(row.total) || 0), 0);
     setTotalMaintenanceExpenses(totalExp);
   }, [maintenanceExpenses]);
+  var serviceItemIds = (0,react__WEBPACK_IMPORTED_MODULE_2__.useMemo)(() => (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_49__/* .buildServiceItemIdSet */ .Mx)(item), [item]);
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     if (items.length > 0) {
-      var totalInfo = items.map(row => ({
-        total: parseFloat(row.itemOut || 0) * parseFloat(row.itemCost || 0)
-      }));
-      var costInfo = totalInfo.reduce((sum, row) => sum + row.total, 0);
+      // Rule 150: Goods use itemOut * itemCost; Services & Blank/Manual use linked IP-#### cost
+      var costInfo = items.reduce((sum, row) => sum + (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_49__/* .computeLineCogsUSD */ .Ow)(row, serviceItemIds), 0);
       var totalCostInfo = Number(totalAmountPlaning || 0) + Number(costInfo) + Number(totalMaintenanceExpenses || 0);
       setTotalCost(totalCostInfo.toFixed(2));
     } else {
       setTotalCost((Number(totalAmountPlaning || 0) + Number(totalMaintenanceExpenses || 0)).toFixed(2));
     }
-  }, [items, totalAmountPlaning, totalMaintenanceExpenses]);
+  }, [items, serviceItemIds, totalAmountPlaning, totalMaintenanceExpenses]);
   {/** Item out sync start */}
   var itemMap = (0,react__WEBPACK_IMPORTED_MODULE_2__.useMemo)(() => {
     var map = {};
@@ -951,7 +952,7 @@ function MaintenanceViewInformation() {
       try {
         var updateTasks = relatedPurchase.map(/*#__PURE__*/function () {
           var _ref15 = _asyncToGenerator(function* (row) {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(row._id));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(row._id));
             var currentData = res.data.data;
             var mergedItems = (currentData.items || []).map(currentItem => {
               var syncItem = row.items.find(item => item.idRow === currentItem.idRow);
@@ -962,7 +963,7 @@ function MaintenanceViewInformation() {
               }
               return currentItem;
             });
-            return axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(row._id), {
+            return axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(row._id), {
               items: mergedItems
             });
           });
@@ -1012,7 +1013,7 @@ function MaintenanceViewInformation() {
     setAnchorEl(null);
   };
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_62__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_63__.useReactToPrint)({
     content: () => componentRef.current,
     documentTitle: "M-".concat(String(serviceNumber).padStart(6, '0'), " For ").concat(customerName1),
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
@@ -1072,7 +1073,7 @@ function MaintenanceViewInformation() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_54___default()(Date.now());
+  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_55___default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
     var _ref16 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -1081,7 +1082,7 @@ function MaintenanceViewInformation() {
         dateComment
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_50__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
         if (res) {
           setReason("");
           handleOpen();
@@ -1181,8 +1182,8 @@ function MaintenanceViewInformation() {
   };
   var data1 = maintenance.filter(row => row._id === id).map(row => ({
     number: "M-".concat(String(row.serviceNumber).padStart(6, '0')),
-    visitDate: dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.visitDate).format('DD/MM/YYYY'),
-    serviceDate: dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.serviceDate).format('DD/MM/YYYY'),
+    visitDate: dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.visitDate).format('DD/MM/YYYY'),
+    serviceDate: dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.serviceDate).format('DD/MM/YYYY'),
     status: row.status === 'Close' && (row.Converted === true || row.Converted === 'true') || row.status === 'Converted' || row.Converted === true || row.Converted === 'true' ? 'Converted' : row.status
   }));
   var data2 = maintenance.filter(row => row._id === id).map(row => {
@@ -1238,7 +1239,7 @@ function MaintenanceViewInformation() {
   }));
   var exportToExcel = /*#__PURE__*/function () {
     var _ref17 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_73___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_74___default().Workbook)();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
         header: "#",
@@ -1381,7 +1382,7 @@ function MaintenanceViewInformation() {
         var units = Array.isArray(report.units) ? report.units : [];
         assetSheet.addRow(['GLOBAL GATE GENERAL SERVICES - ASSET CONTROL SCHEDULE']);
         assetSheet.addRow([]);
-        assetSheet.addRow(['Prepared By / Client', report.preparedBy || ((_currentMaintenance$c2 = currentMaintenance.customerName) === null || _currentMaintenance$c2 === void 0 ? void 0 : _currentMaintenance$c2.customerName) || '', 'Date of Visit', report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_54___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_54___default()(currentMaintenance.visitDate || currentMaintenance.serviceDate).format('DD/MM/YYYY')]);
+        assetSheet.addRow(['Prepared By / Client', report.preparedBy || ((_currentMaintenance$c2 = currentMaintenance.customerName) === null || _currentMaintenance$c2 === void 0 ? void 0 : _currentMaintenance$c2.customerName) || '', 'Date of Visit', report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_55___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_55___default()(currentMaintenance.visitDate || currentMaintenance.serviceDate).format('DD/MM/YYYY')]);
         assetSheet.addRow(['Ref No', report.refNo || currentMaintenance.serviceName || "M-".concat(String(currentMaintenance.serviceNumber).padStart(6, '0')), 'Subject', report.subject || 'Assets Report']);
         assetSheet.addRow(['Technician', report.technicianName || currentMaintenance.technicianAssign || '']);
         assetSheet.addRow([]);
@@ -1452,7 +1453,7 @@ function MaintenanceViewInformation() {
       var bold = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_74__.saveAs)(bold, "M-".concat(String(serviceNumber).padStart(6, '0'), " for ").concat(customerName1, ".xlsx"));
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_75__.saveAs)(bold, "M-".concat(String(serviceNumber).padStart(6, '0'), " for ").concat(customerName1, ".xlsx"));
     });
     return function exportToExcel() {
       return _ref17.apply(this, arguments);
@@ -1478,7 +1479,7 @@ function MaintenanceViewInformation() {
         cursor: 'pointer'
       },
       onClick: () => setOpen(!open)
-    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "1")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "1")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       colSpan: 4,
       align: "left",
       style: {
@@ -1582,7 +1583,7 @@ function MaintenanceViewInformation() {
         cursor: 'pointer'
       },
       onClick: () => setOpen(!open)
-    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "2")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "2")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       colSpan: 4,
       align: "left",
       style: {
@@ -1685,7 +1686,7 @@ function MaintenanceViewInformation() {
           border: '1px solid black',
           padding: '4px 8px'
         }
-      }, dayjs__WEBPACK_IMPORTED_MODULE_54___default()(exp.expenseDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, dayjs__WEBPACK_IMPORTED_MODULE_55___default()(exp.expenseDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid black',
@@ -1762,11 +1763,11 @@ function MaintenanceViewInformation() {
     }
   }, "Maintenance Information"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     onClick: () => navigate(-1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_72__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_71__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_73__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_72__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
@@ -1777,7 +1778,7 @@ function MaintenanceViewInformation() {
   }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -1818,7 +1819,7 @@ function MaintenanceViewInformation() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2
   }, show === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
@@ -1869,7 +1870,7 @@ function MaintenanceViewInformation() {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
       key: index,
       label: ((_row$customerName5 = row.customerName) === null || _row$customerName5 === void 0 ? void 0 : _row$customerName5.customerName) + ' | ' + row.serviceName,
-      component: react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .Link */ .N_,
+      component: react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .Link */ .N_,
       to: "/MaintenanceViewInformation/".concat(row._id),
       sx: {
         '&.Mui-selected': {
@@ -1909,7 +1910,7 @@ function MaintenanceViewInformation() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
     style: {
       color: '#30368a'
     }
@@ -1934,7 +1935,7 @@ function MaintenanceViewInformation() {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
       key: index,
       label: ((_row$customerName6 = row.customerName) === null || _row$customerName6 === void 0 ? void 0 : _row$customerName6.customerName) + ' | ' + row.serviceName,
-      component: react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .Link */ .N_,
+      component: react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .Link */ .N_,
       to: "/MaintenanceViewInformation/".concat(row._id),
       sx: {
         '&.Mui-selected': {
@@ -2018,7 +2019,7 @@ function MaintenanceViewInformation() {
       variant: "contained",
       disableElevation: true,
       onClick: handleClick,
-      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, null),
+      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .A, null),
       sx: {
         bgcolor: 'gray',
         '&:hover': {
@@ -2048,7 +2049,7 @@ function MaintenanceViewInformation() {
           color: 'lightgray',
           cursor: 'not-allowed'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Edit (Converted)")) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Edit (Converted)")) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
         to: isOwner || (grantAccess || []).some(r => r.moduleName === "Maintenance" && r.access.editM === true) ? "/MaintenanceUpdateView/".concat(row._id) : "/MaintenanceOrderUpdate/".concat(row._id),
         className: "LinkName",
         style: {
@@ -2068,7 +2069,7 @@ function MaintenanceViewInformation() {
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_AttachFile__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Attachments ", attachmentCount > 0 ? "(".concat(attachmentCount, ")") : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_AttachFile__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Attachments ", attachmentCount > 0 ? "(".concat(attachmentCount, ")") : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
       to: "/MaintenanceFormClone/".concat(row._id),
       className: "LinkName",
       style: {
@@ -2077,7 +2078,7 @@ function MaintenanceViewInformation() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Clone"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Clone"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
       onClick: handleOpenPrint,
       sx: {
         display: 'flex',
@@ -2091,7 +2092,7 @@ function MaintenanceViewInformation() {
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_76__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
       onClick: () => handleShow(2)
     }, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
       style: {
@@ -2113,13 +2114,13 @@ function MaintenanceViewInformation() {
       style: {
         color: 'gray'
       }
-    }, "No Related Reference")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, row.status === 'Close' && row.Converted !== true && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+    }, "No Related Reference")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, row.status === 'Close' && row.Converted !== true && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
       to: "/MaintenanceConvertToInvoice/".concat(row._id),
       className: "LinkName",
       style: {
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Convert To Invoice")), row.Converted === true && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Convert To Invoice")), row.Converted === true && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
       to: "/MaintenanceConvertToInvoice/".concat(row._id),
       className: "LinkName",
       style: {
@@ -2146,7 +2147,7 @@ function MaintenanceViewInformation() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.estimateDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.estimateDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -2167,7 +2168,7 @@ function MaintenanceViewInformation() {
           textAlign: 'center',
           border: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
         to: "/EstimateViewAdminAll/".concat(row._id),
         className: "LinkName"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
@@ -2184,7 +2185,7 @@ function MaintenanceViewInformation() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -2209,7 +2210,7 @@ function MaintenanceViewInformation() {
           textAlign: 'center',
           border: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
         to: "/InvoiceViewAdminAll/".concat(row._id),
         className: "LinkName"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
@@ -2226,7 +2227,7 @@ function MaintenanceViewInformation() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -2251,7 +2252,7 @@ function MaintenanceViewInformation() {
           textAlign: 'center',
           border: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_53__/* .NavLink */ .k2, {
         to: "/InvoiceViewAdminAll/".concat(row._id),
         className: "LinkName"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
@@ -2268,7 +2269,7 @@ function MaintenanceViewInformation() {
         position: 'relative',
         float: 'right'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -2277,14 +2278,14 @@ function MaintenanceViewInformation() {
         width: '100%',
         typography: 'body1'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .Ay, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .Ay, {
       value: value3
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       sx: {
         borderBottom: 1,
         borderColor: 'divider'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_68__/* ["default"] */ .A, {
       onChange: handleChange3,
       "aria-label": "lab API tabs example",
       sx: {
@@ -2341,7 +2342,7 @@ function MaintenanceViewInformation() {
           borderRadius: '10px'
         }
       }
-    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_68__/* ["default"] */ .A, {
+    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A, {
       value: "1",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -2385,7 +2386,7 @@ function MaintenanceViewInformation() {
       style: {
         border: '1px solid black'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.serviceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.serviceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         border: '1px solid black'
       }
@@ -2401,7 +2402,7 @@ function MaintenanceViewInformation() {
       style: {
         border: '1px solid black'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.visitDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.visitDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         border: '1px solid black'
       }
@@ -2848,7 +2849,7 @@ function MaintenanceViewInformation() {
           padding: '5px 8px',
           width: '30%'
         }
-      }, report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_54___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.visitDate || row.serviceDate).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_55___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.visitDate || row.serviceDate).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           border: '1px solid black',
           backgroundColor: '#f1f5f9',
@@ -3181,7 +3182,7 @@ function MaintenanceViewInformation() {
           marginBottom: '5px'
         }
       }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("strong", null, "CLIENT REPRESENTATIVE & STAMP:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, ((_row$customerName10 = row.customerName) === null || _row$customerName10 === void 0 ? void 0 : _row$customerName10.customerName) || 'Authorized Signatory'))))));
-    })())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_68__/* ["default"] */ .A, {
+    })())))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A, {
       value: "2",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -3207,7 +3208,7 @@ function MaintenanceViewInformation() {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("button", {
       onClick: handleSynced,
       className: "btnCustomer"
-    }, "sync"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_69__/* .PieChart */ .r, {
+    }, "sync"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_70__/* .PieChart */ .r, {
       colors: palette,
       series: [{
         arcLabel: item => "".concat(item.label, "($").concat(item.value, ")"),
@@ -3238,7 +3239,7 @@ function MaintenanceViewInformation() {
       width: 450,
       height: 250,
       sx: {
-        ["& .".concat(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_70__/* .pieArcLabelClasses */ .hM.root)]: {
+        ["& .".concat(_mui_x_charts_PieChart__WEBPACK_IMPORTED_MODULE_71__/* .pieArcLabelClasses */ .hM.root)]: {
           fill: 'white',
           fontWeight: 'bold'
         }
@@ -3413,7 +3414,7 @@ function MaintenanceViewInformation() {
       }
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
       "data-prefix": true
-    }, "$ "), row.totalLaborFees !== undefined ? row.totalLaborFees : 0))))))), row.includeAssetControl && row.assetControlReport && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_68__/* ["default"] */ .A, {
+    }, "$ "), row.totalLaborFees !== undefined ? row.totalLaborFees : 0))))))), row.includeAssetControl && row.assetControlReport && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A, {
       value: "3",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -3668,7 +3669,7 @@ function MaintenanceViewInformation() {
         sx: {
           fontWeight: 'bold'
         }
-      }, report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_54___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.visitDate || row.serviceDate).format('DD/MM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      }, report.dateOfVisit ? dayjs__WEBPACK_IMPORTED_MODULE_55___default()(report.dateOfVisit).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.visitDate || row.serviceDate).format('DD/MM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
         variant: "subtitle2",
         sx: {
           fontWeight: 'bold',
@@ -3896,7 +3897,7 @@ function MaintenanceViewInformation() {
       width: '100%',
       borderBottom: '1px solid black'
     }
-  }, dayjs__WEBPACK_IMPORTED_MODULE_54___default()(Item.dateComment).format('DD/MM'), " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
+  }, dayjs__WEBPACK_IMPORTED_MODULE_55___default()(Item.dateComment).format('DD/MM'), " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
@@ -3921,7 +3922,7 @@ function MaintenanceViewInformation() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3938,7 +3939,7 @@ function MaintenanceViewInformation() {
     }
   }, notification.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     key: row._id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_54___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
     open: loadingOpenModal,
     onClose: handleClose,
     closeAfterTransition: true,
@@ -3952,12 +3953,12 @@ function MaintenanceViewInformation() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3987,12 +3988,12 @@ function MaintenanceViewInformation() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',

@@ -84250,33 +84250,36 @@ function DailyExpensesReportInfo(_ref3) {
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(11848);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(92785);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(54972);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(58331);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_26__);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_27___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_27__);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(40301);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(65821);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(95236);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(67415);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(41845);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_37__);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(48484);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(61087);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(8659);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_43___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_43__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_44___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_44__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(85781);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(46986);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(71510);
+/* harmony import */ var _utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(79015);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(58331);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_29___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_29__);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_30___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_30__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(40301);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(65821);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(95236);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(67415);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(41845);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_40__);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(61087);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(8659);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_46___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_46__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_47__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(85781);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -84349,10 +84352,13 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
+
+
+
 var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -84360,7 +84366,7 @@ var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] 
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'white',
       color: 'black',
       boxShadow: theme.shadows[1],
@@ -84437,13 +84443,13 @@ function InvoiceReportInfo(_ref3) {
     setFilterInvoiceRevenue = _useState16[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     if (selectOptions === 'Month') {
-      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('MMMM') === month));
+      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('MMMM') === month));
     } else if (selectOptions === 'Year') {
-      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate).format('YYYY')));
+      setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_29___default()(startDate).format('YYYY')));
     } else if (selectOptions === 'Custom') {
       setFilterInvoiceRevenue(invoiceRevenue === null || invoiceRevenue === void 0 ? void 0 : invoiceRevenue.filter(row => {
-        var itemDate = dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate);
-        return (itemDate.isAfter(dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate).startOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate).startOf('day'))) && (itemDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate).endOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate).endOf('day')));
+        var itemDate = dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate);
+        return (itemDate.isAfter(dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate).startOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate).startOf('day'))) && (itemDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate).endOf('day')) || itemDate.isSame(dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate).endOf('day')));
       }));
     } else if (selectOptions === 'All') {
       setFilterInvoiceRevenue(invoiceRevenue);
@@ -84472,35 +84478,48 @@ function InvoiceReportInfo(_ref3) {
     _useState26 = _slicedToArray(_useState25, 2),
     TotalRevenue = _useState26[0],
     setTotalRevenue = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => new Set()),
+    _useState28 = _slicedToArray(_useState27, 2),
+    serviceItemIds = _useState28[0],
+    setServiceItemIds = _useState28[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    var active = true;
+    (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_24__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/item")).then(res => {
+      var _res$data;
+      if (active) setServiceItemIds((0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .buildServiceItemIdSet */ .Mx)((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || []));
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var TSell = (FilterInvoiceRevenue || []).reduce((acc, row) => {
       var sell = row.infoSell !== undefined ? parseFloat(row.infoSell) : parseFloat(row.subTotal) || parseFloat(row.totalInvoice) || 0;
       return acc + (isNaN(sell) ? 0 : sell);
     }, 0);
     var TCost = (FilterInvoiceRevenue || []).reduce((acc, row) => {
+      if (Array.isArray(row.items) && row.items.length > 0) {
+        var itemsCost = row.items.reduce((sum, item) => sum + (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .computeLineCogsUSD */ .Ow)(item, serviceItemIds), 0);
+        return acc + itemsCost;
+      }
       if (row.infoCost !== undefined) {
         var cost = parseFloat(row.infoCost);
         return acc + (isNaN(cost) ? 0 : cost);
       }
-      var itemsCost = (row.items || []).reduce((sum, item) => {
-        var qty = parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty) || 0;
-        var c = parseFloat(item.itemCost !== undefined ? item.itemCost : item.costPrice || item.itemCostPrice) || 0;
-        return sum + qty * c;
-      }, 0);
-      return acc + itemsCost;
+      return acc;
     }, 0);
     setTotalRevenue(TSell);
     setTotalDExpenses(TCost);
     setTotalPayRoll(TSell - TCost);
-  }, [FilterInvoiceRevenue]);
+  }, [FilterInvoiceRevenue, serviceItemIds]);
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_27__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_30__.useReactToPrint)({
     content: () => componentRef.current,
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
   var exportToExcel = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_43___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_46___default().Workbook)();
       var workSheet = workbook.addWorksheet('Commercial Invoices');
       workSheet.columns = [{
         header: "Invoice #",
@@ -84536,19 +84555,15 @@ function InvoiceReportInfo(_ref3) {
         var customerDisplayName = (row === null || row === void 0 || (_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.Customer) || (row === null || row === void 0 || (_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row.customerName : '');
         var sell = row.infoSell !== undefined ? parseFloat(row.infoSell) : parseFloat(row.subTotal) || parseFloat(row.totalInvoice) || 0;
         var cost = 0;
-        if (row.infoCost !== undefined) {
+        if (Array.isArray(row.items) && row.items.length > 0) {
+          cost = row.items.reduce((sum, item) => sum + (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .computeLineCogsUSD */ .Ow)(item, serviceItemIds), 0);
+        } else if (row.infoCost !== undefined) {
           cost = parseFloat(row.infoCost);
-        } else {
-          cost = (row.items || []).reduce((sum, item) => {
-            var qty = parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty) || 0;
-            var c = parseFloat(item.itemCost !== undefined ? item.itemCost : item.costPrice || item.itemCostPrice) || 0;
-            return sum + qty * c;
-          }, 0);
         }
         var revenue = sell - cost;
         workSheet.addRow({
           number: "INV-".concat(row.invoiceNumber),
-          date: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('DD/MM/YYYY'),
+          date: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('DD/MM/YYYY'),
           customer: customerDisplayName,
           salesOrder: row.salesOrderNumber || '',
           sell: Number((isNaN(sell) ? 0 : sell).toFixed(2)),
@@ -84560,7 +84575,7 @@ function InvoiceReportInfo(_ref3) {
       var blob = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_44__.saveAs)(blob, 'Commercial_Invoices_Report.xlsx');
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_47__.saveAs)(blob, 'Commercial_Invoices_Report.xlsx');
     });
     return function exportToExcel() {
       return _ref4.apply(this, arguments);
@@ -84589,7 +84604,7 @@ function InvoiceReportInfo(_ref3) {
     }, "INV-".concat(row.invoiceNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.Customer) || (row === null || row === void 0 || (_row$customerName4 = row.customerName) === null || _row$customerName4 === void 0 ? void 0 : _row$customerName4.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -84747,7 +84762,7 @@ function InvoiceReportInfo(_ref3) {
     }, "INV-".concat(row.invoiceNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName5 = row.customerName) === null || _row$customerName5 === void 0 ? void 0 : _row$customerName5.Customer) || (row === null || row === void 0 || (_row$customerName6 = row.customerName) === null || _row$customerName6 === void 0 ? void 0 : _row$customerName6.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -84894,7 +84909,7 @@ function InvoiceReportInfo(_ref3) {
     }, "INV-".concat(row.invoiceNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.invoiceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, (row === null || row === void 0 || (_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.Customer) || (row === null || row === void 0 || (_row$customerName8 = row.customerName) === null || _row$customerName8 === void 0 ? void 0 : _row$customerName8.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -85177,14 +85192,14 @@ function InvoiceReportInfo(_ref3) {
     value: "November"
   }, "November"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     value: "December"
-  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "startDate",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(startDate),
     onChange: date => setStartDate(date),
     format: "YYYY",
     label: '"year"',
@@ -85196,26 +85211,26 @@ function InvoiceReportInfo(_ref3) {
       justifyContent: 'space-between',
       gap: '20px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "fromDate",
     label: "From Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate),
     onChange: date => setFromDate(date),
     format: "DD/MM/YYYY"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "endDate",
     label: "To Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate),
     onChange: date => setEndDate(date),
     format: "DD/MM/YYYY"
   }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
@@ -85228,11 +85243,11 @@ function InvoiceReportInfo(_ref3) {
     title: "Export to Excel"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     onClick: exportToExcel
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
     title: "Print"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     onClick: handlePrint
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     sx: {
       padding: '20px'
     },
@@ -85295,7 +85310,7 @@ function InvoiceReportInfo(_ref3) {
       borderBottom: '1px solid #e2e8f0',
       textAlign: 'right'
     }
-  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_26___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_29___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
     colSpan: 2,
     style: {
       backgroundColor: '#e8f7fe',
@@ -85433,19 +85448,19 @@ function InvoiceReportInfo(_ref3) {
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (InvoiceReportInfo);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
@@ -85963,33 +85978,36 @@ function ItemReportInfo(_ref3) {
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(11848);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(92785);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(54972);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(58331);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_26___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_26__);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_27___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_27__);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(40301);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(65821);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(95236);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(67415);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(41845);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_37__);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(48484);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(61087);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(8659);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_43___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_43__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_44___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_44__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(85781);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(46986);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(71510);
+/* harmony import */ var _utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(79015);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(58331);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_29___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_29__);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_30___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_30__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(40301);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(65821);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(95236);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(67415);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(41845);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_40__);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(61087);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(8659);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_46___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_46__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_47__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(85781);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -86062,10 +86080,13 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
+
+
+
 var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -86073,7 +86094,7 @@ var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] 
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'white',
       color: 'black',
       boxShadow: theme.shadows[1],
@@ -86139,15 +86160,15 @@ function MaintenanceReportInfo(_ref3) {
     if (!selectOptions || selectOptions === 'All') {
       setFilterMaintenanceRevenue(maintenanceRevenue || []);
     } else if (selectOptions === 'Month') {
-      setFilterMaintenanceRevenue((maintenanceRevenue || []).filter(row => dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('MMMM') === month && dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate).format('YYYY')));
+      setFilterMaintenanceRevenue((maintenanceRevenue || []).filter(row => dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('MMMM') === month && dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_29___default()(startDate).format('YYYY')));
     } else if (selectOptions === 'Year') {
-      setFilterMaintenanceRevenue((maintenanceRevenue || []).filter(row => dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate).format('YYYY')));
+      setFilterMaintenanceRevenue((maintenanceRevenue || []).filter(row => dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_29___default()(startDate).format('YYYY')));
     } else if (selectOptions === 'Custom') {
-      var start = dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate).startOf('day');
-      var end = dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate).endOf('day');
+      var start = dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate).startOf('day');
+      var end = dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate).endOf('day');
       var isBetween = d => {
         if (!d) return false;
-        var day = dayjs__WEBPACK_IMPORTED_MODULE_26___default()(d);
+        var day = dayjs__WEBPACK_IMPORTED_MODULE_29___default()(d);
         return (day.isAfter(start) || day.isSame(start)) && (day.isBefore(end) || day.isSame(end));
       };
       setFilterMaintenanceRevenue((maintenanceRevenue || []).filter(row => isBetween(row.serviceDate)));
@@ -86176,13 +86197,27 @@ function MaintenanceReportInfo(_ref3) {
     _useState24 = _slicedToArray(_useState23, 2),
     TotalRevenue = _useState24[0],
     setTotalRevenue = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => new Set()),
+    _useState26 = _slicedToArray(_useState25, 2),
+    serviceItemIds = _useState26[0],
+    setServiceItemIds = _useState26[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    var active = true;
+    (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_24__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_25__/* .ENDPOINT_URL */ .m, "/item")).then(res => {
+      var _res$data;
+      if (active) setServiceItemIds((0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .buildServiceItemIdSet */ .Mx)((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || []));
+    }).catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var TSell = (FilterMaintenanceRevenue || []).reduce((acc, row) => {
       var rowSell = row.infoSell !== undefined && !isNaN(row.infoSell) ? parseFloat(row.infoSell) : parseFloat(row.subTotal) || 0 || (row.items || []).reduce((sum, item) => sum + (parseFloat(item.itemAmount) || parseFloat(item.itemQty || 0) * parseFloat(item.itemRate || 0) || 0), 0);
       return acc + (isFinite(rowSell) ? rowSell : 0);
     }, 0);
     var TCost = (FilterMaintenanceRevenue || []).reduce((acc, row) => {
-      var rowCost = row.infoCost !== undefined && !isNaN(row.infoCost) ? parseFloat(row.infoCost) : (row.items || []).reduce((sum, item) => sum + (parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty || 0) * parseFloat(item.itemCost !== undefined ? item.itemCost : item.costPrice || item.itemCostPrice || 0) || 0), 0);
+      var rowCost = Array.isArray(row.items) && row.items.length > 0 ? row.items.reduce((sum, item) => sum + (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .computeLineCogsUSD */ .Ow)(item, serviceItemIds), 0) : row.infoCost !== undefined && !isNaN(row.infoCost) ? parseFloat(row.infoCost) : 0;
       return acc + (isFinite(rowCost) ? rowCost : 0);
     }, 0);
     var TLabor = (FilterMaintenanceRevenue || []).reduce((sum, row) => sum + (parseFloat(row.totalLaborFeesGenerale) || 0), 0);
@@ -86190,15 +86225,15 @@ function MaintenanceReportInfo(_ref3) {
     setTotalDExpenses(TCost);
     setTotalPayRoll(TSell - TCost - TLabor);
     setTotalPayment(TLabor);
-  }, [FilterMaintenanceRevenue]);
+  }, [FilterMaintenanceRevenue, serviceItemIds]);
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_27__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_30__.useReactToPrint)({
     content: () => componentRef.current,
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
   var exportToExcel = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_43___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_46___default().Workbook)();
       var workSheet = workbook.addWorksheet('Maintenance Operations');
       workSheet.columns = [{
         header: "Service #",
@@ -86237,12 +86272,12 @@ function MaintenanceReportInfo(_ref3) {
         var _row$customerName, _row$customerName2;
         var customerDisplayName = (row === null || row === void 0 || (_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.Customer) || (row === null || row === void 0 || (_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row.customerName : '');
         var rowSell = row.infoSell !== undefined && !isNaN(row.infoSell) ? parseFloat(row.infoSell) : parseFloat(row.subTotal) || 0;
-        var rowCost = row.infoCost !== undefined && !isNaN(row.infoCost) ? parseFloat(row.infoCost) : (row.items || []).reduce((sum, item) => sum + (parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty || 0) * parseFloat(item.itemCost !== undefined ? item.itemCost : item.costPrice || item.itemCostPrice || 0) || 0), 0);
+        var rowCost = Array.isArray(row.items) && row.items.length > 0 ? row.items.reduce((sum, item) => sum + (0,_utils_cogsUtils__WEBPACK_IMPORTED_MODULE_26__/* .computeLineCogsUSD */ .Ow)(item, serviceItemIds), 0) : row.infoCost !== undefined && !isNaN(row.infoCost) ? parseFloat(row.infoCost) : 0;
         var rowLabor = parseFloat(row.totalLaborFeesGenerale || 0);
         var rowRevenue = rowSell - rowCost;
         workSheet.addRow({
           number: "M-".concat(row.serviceNumber || (row.maintenanceNumber || '').replace(/\D/g, '')),
-          date: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD/MM/YYYY'),
+          date: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD/MM/YYYY'),
           customer: customerDisplayName,
           defect: row.defectDescription || row.defect || '',
           sell: Number(rowSell.toFixed(2)),
@@ -86255,7 +86290,7 @@ function MaintenanceReportInfo(_ref3) {
       var blob = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_44__.saveAs)(blob, 'Maintenance_Operations_Report.xlsx');
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_47__.saveAs)(blob, 'Maintenance_Operations_Report.xlsx');
     });
     return function exportToExcel() {
       return _ref4.apply(this, arguments);
@@ -86286,7 +86321,7 @@ function MaintenanceReportInfo(_ref3) {
     }, "M-".concat(row.serviceNumber || (row.maintenanceNumber || '').replace(/\D/g, ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, customerDisplayName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -86444,7 +86479,7 @@ function MaintenanceReportInfo(_ref3) {
     }, "M-".concat(row.serviceNumber || (row.maintenanceNumber || '').replace(/\D/g, ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, customerDisplayName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -86595,7 +86630,7 @@ function MaintenanceReportInfo(_ref3) {
     }, "M-".concat(row.serviceNumber || (row.maintenanceNumber || '').replace(/\D/g, ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, customerDisplayName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -86815,7 +86850,7 @@ function MaintenanceReportInfo(_ref3) {
     }, "M-".concat(row.serviceNumber || (row.maintenanceNumber || '').replace(/\D/g, ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
     }, customerDisplayName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "left"
@@ -87129,14 +87164,14 @@ function MaintenanceReportInfo(_ref3) {
     value: "November"
   }, "November"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     value: "December"
-  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }, "December"))), selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "startDate",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(startDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(startDate),
     onChange: date => setStartDate(date),
     format: "YYYY",
     label: '"year"',
@@ -87148,26 +87183,26 @@ function MaintenanceReportInfo(_ref3) {
       justifyContent: 'space-between',
       gap: '20px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "fromDate",
     label: "From Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate),
     onChange: date => setFromDate(date),
     format: "DD/MM/YYYY"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_38__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_40__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_41__/* .DemoContainer */ .j, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_44__/* .DemoContainer */ .j, {
     components: ['DatePicker', 'DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_39__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
     required: true,
     name: "endDate",
     label: "To Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate),
     onChange: date => setEndDate(date),
     format: "DD/MM/YYYY"
   }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
@@ -87180,11 +87215,11 @@ function MaintenanceReportInfo(_ref3) {
     title: "Export to Excel"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     onClick: exportToExcel
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(PrintTooltip, {
     title: "Print"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     onClick: handlePrint
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     sx: {
       padding: '20px'
     },
@@ -87247,7 +87282,7 @@ function MaintenanceReportInfo(_ref3) {
       borderBottom: '1px solid #e2e8f0',
       textAlign: 'right'
     }
-  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_26___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_26___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+  }, selectOptions === 'Year' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(new Date(transactionYears, 0, 1)).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_29___default()(new Date(transactionYears, 11, 31)).format('DD/MM/YYYY')), selectOptions === 'Custom' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(fromDate).format('DD/MM/YYYY'), " To ", dayjs__WEBPACK_IMPORTED_MODULE_29___default()(endDate).format('DD/MM/YYYY')), selectOptions === 'All' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "All Transactions"), selectOptions === 'Month' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", month)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
     colSpan: 2,
     style: {
       backgroundColor: '#e8f7fe',
@@ -87402,7 +87437,7 @@ function MaintenanceReportInfo(_ref3) {
     var _row$customerName1, _row$customerName10;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       key: row._id
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, row.serviceNumber), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_26___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, (row === null || row === void 0 || (_row$customerName1 = row.customerName) === null || _row$customerName1 === void 0 ? void 0 : _row$customerName1.Customer) || (row === null || row === void 0 || (_row$customerName10 = row.customerName) === null || _row$customerName10 === void 0 ? void 0 : _row$customerName10.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, row.defectDescription), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, row.serviceNumber), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_29___default()(row.serviceDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, (row === null || row === void 0 || (_row$customerName1 = row.customerName) === null || _row$customerName1 === void 0 ? void 0 : _row$customerName1.Customer) || (row === null || row === void 0 || (_row$customerName10 = row.customerName) === null || _row$customerName10 === void 0 ? void 0 : _row$customerName10.customerName) || (typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row === null || row === void 0 ? void 0 : row.customerName : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, row.defectDescription), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "right"
     }, row.laborQty !== undefined ? row.laborQty : 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "right"
@@ -87465,19 +87500,19 @@ function MaintenanceReportInfo(_ref3) {
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     style: {
       display: 'flex',
       gap: '5px',
       alignItems: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MaintenanceReportInfo);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
@@ -96624,6 +96659,141 @@ function getCacheStats() {
     });
   }
   return entries;
+}
+
+/***/ },
+
+/***/ 79015
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Ly: () => (/* binding */ resolvePurchaseLineUnitCostUSD),
+/* harmony export */   Mx: () => (/* binding */ buildServiceItemIdSet),
+/* harmony export */   Ow: () => (/* binding */ computeLineCogsUSD),
+/* harmony export */   sj: () => (/* binding */ findMatchingPurchaseLine)
+/* harmony export */ });
+/* unused harmony exports safeNum, isServiceType, extractLineItemId, isBlankOrManualLine, classifyLineItem */
+/**
+ * Canonical Line-Item COGS, Classification & IP-#### Writeback Helpers (Rule 150)
+ *
+ * Mirrors `server/utils/cogsUtils.js` so Invoice Detail, Maintenance Detail,
+ * Professional Report Center, and Dashboard reconcile 100%:
+ *  - Goods / Used Items: issued warehouse stock cost (`itemOut * itemCost`)
+ *  - Services (`typeItem === 'Services'`) & Blank/Manual Description lines:
+ *    strictly from linked Item Purchase (`IP-####`) writeback (`totalGenerale` or `itemBuy * itemCost`),
+ *    or `$0.00` when no `IP-####` exists.
+ */
+
+function safeNum(v) {
+  var n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+function isServiceType(typeItem) {
+  var t = String(typeItem || '').trim().toLowerCase();
+  return t === 'services' || t === 'service';
+}
+function buildServiceItemIdSet(storeItems) {
+  var set = new Set();
+  if (!Array.isArray(storeItems)) return set;
+  for (var it of storeItems) {
+    if (it && it._id && isServiceType(it.typeItem)) {
+      set.add(String(it._id));
+    }
+  }
+  return set;
+}
+function extractLineItemId(line) {
+  if (!line || !line.itemName) return '';
+  if (typeof line.itemName === 'object') {
+    return line.itemName._id ? String(line.itemName._id).trim() : '';
+  }
+  if (typeof line.itemName === 'string') {
+    var s = line.itemName.trim();
+    return /^[0-9a-fA-F]{24}$/.test(s) ? s : '';
+  }
+  return '';
+}
+function isBlankOrManualLine(line) {
+  var _line$itemName, _line$itemName2;
+  if (!line) return true;
+  var id = extractLineItemId(line);
+  if (!id) return true;
+  var nameStr = typeof line.itemName === 'string' ? line.itemName : ((_line$itemName = line.itemName) === null || _line$itemName === void 0 ? void 0 : _line$itemName.itemName) || ((_line$itemName2 = line.itemName) === null || _line$itemName2 === void 0 ? void 0 : _line$itemName2.name) || '';
+  var norm = String(nameStr || '').trim().toLowerCase();
+  return norm === '' || norm === 'empty';
+}
+function classifyLineItem(line, serviceItemIds) {
+  var _line$itemName3;
+  if (isBlankOrManualLine(line)) return 'blank';
+  var id = extractLineItemId(line);
+  if (id && serviceItemIds && typeof serviceItemIds.has === 'function' && serviceItemIds.has(id)) {
+    return 'service';
+  }
+  if (isServiceType(line === null || line === void 0 ? void 0 : line.typeItem) || isServiceType(line === null || line === void 0 || (_line$itemName3 = line.itemName) === null || _line$itemName3 === void 0 ? void 0 : _line$itemName3.typeItem)) {
+    return 'service';
+  }
+  return 'goods';
+}
+
+/**
+ * Compute canonical COGS for a single Invoice / Maintenance line item.
+ */
+function computeLineCogsUSD(line, serviceItemIds) {
+  if (!line) return 0;
+  var kind = classifyLineItem(line, serviceItemIds);
+  if (kind === 'service' || kind === 'blank') {
+    var totalGen = safeNum(line.totalGenerale);
+    if (totalGen > 0) return totalGen;
+    var buyQty = safeNum(line.itemBuy);
+    var _cost = safeNum(line.itemCost);
+    if (buyQty > 0 && _cost > 0) return buyQty * _cost;
+    return 0;
+  }
+  var qty = line.itemOut !== undefined && line.itemOut !== null ? safeNum(line.itemOut) : safeNum(line.itemQty);
+  var cost = safeNum(line.itemCost);
+  return Math.max(0, qty) * Math.max(0, cost);
+}
+
+/**
+ * Resolve effective unit cost in USD for an Item Purchase (`IP-####`) line,
+ * supporting both direct USD `itemRate` and FC-converted `totalAmountUSD / itemQty`.
+ */
+function resolvePurchaseLineUnitCostUSD(ipLine) {
+  if (!ipLine) return 0;
+  var directRate = parseFloat(ipLine.itemRate || 0);
+  if (Number.isFinite(directRate) && directRate > 0) return directRate;
+  var qty = parseFloat(ipLine.itemQty || 0);
+  var totalUsd = parseFloat(ipLine.totalAmountUSD || ipLine.fcConvertToUsdTotal || ipLine.totalAmount || 0);
+  if (Number.isFinite(qty) && qty > 0 && Number.isFinite(totalUsd) && totalUsd > 0) {
+    return Math.round(totalUsd / qty * 10000) / 10000;
+  }
+  return 0;
+}
+
+/**
+ * Match a target line (from Maintenance / Invoice / Purchase Request) against
+ * an array of Item Purchase lines using idRow -> itemName._id -> normalized description.
+ */
+function findMatchingPurchaseLine(targetItem, purchaseLines) {
+  if (!targetItem || !Array.isArray(purchaseLines)) return undefined;
+  if (targetItem.idRow) {
+    var byRow = purchaseLines.find(p => p && p.idRow && String(p.idRow) === String(targetItem.idRow));
+    if (byRow) return byRow;
+  }
+  var targetId = extractLineItemId(targetItem);
+  if (targetId) {
+    var byId = purchaseLines.find(p => extractLineItemId(p) === targetId);
+    if (byId) return byId;
+  }
+  var normDesc = String(targetItem.itemDescription || targetItem.newDescription || '').trim().toUpperCase();
+  if (normDesc) {
+    return purchaseLines.find(p => {
+      var pDesc = String((p === null || p === void 0 ? void 0 : p.itemDescription) || (p === null || p === void 0 ? void 0 : p.newDescription) || '').trim().toUpperCase();
+      return pDesc && pDesc === normDesc;
+    });
+  }
+  return undefined;
 }
 
 /***/ },
@@ -126527,7 +126697,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.53"};
+module.exports = {"rE":"3.7.54"};
 
 /***/ },
 
@@ -126659,7 +126829,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"e3361cd4797e2a10791b","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"e3361cd4797e2a10791b","5754":"118ae67f8624ed9aa09d","5824":"a9a29abaac633e3a18a1","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"b797c72bda9cac413fea","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -139587,6 +139757,20 @@ function AdminHome() {
     netVat: 0,
     status: 'Due'
   };
+  var cfoServicesCustom = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.servicesAndCustom) || {
+    revenue: 0,
+    cost: 0,
+    grossProfit: 0,
+    marginPct: 0,
+    lineCount: 0,
+    invoiceCount: 0,
+    serviceRevenue: 0,
+    serviceCost: 0,
+    serviceLineCount: 0,
+    customRevenue: 0,
+    customCost: 0,
+    customLineCount: 0
+  };
   var executiveDonutData = chartTab === 'pnl' ? [{
     label: 'COGS',
     value: Math.max(0, cfoPnl.cogs),
@@ -140601,6 +140785,67 @@ function AdminHome() {
       color: cfoVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
     }
   }, fmtUsd(Math.abs(cfoVat.netVat)), " (", cfoVat.status, ")"))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 6
+  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      borderRadius: '16px',
+      boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
+      border: '1px solid #e2e8f0',
+      borderLeft: '4px solid #0284c7',
+      p: 2.5,
+      cursor: 'pointer',
+      transition: 'all 0.2s',
+      '&:hover': {
+        transform: 'translateY(-2px)',
+        boxShadow: '0 8px 20px -2px rgba(0,0,0,0.1)'
+      }
+    },
+    onClick: () => openAuditDrilldown('servicesAndCustom')
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: '12px'
+    }
+  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.05rem',
+      fontWeight: 'bold',
+      color: '#0f172a'
+    }
+  }, "Services & Custom Work Profitability (", dayjs_min_default()(date).format('YYYY'), ")"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.8rem',
+      color: '#64748b',
+      mt: 0.25
+    }
+  }, "Billed: ", fmtUsd(cfoServicesCustom.revenue), " \xB7 IP-Backed Cost: ", fmtUsd(cfoServicesCustom.cost), " (", cfoServicesCustom.invoiceCount, " inv / ", cfoServicesCustom.lineCount, " lines)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.75rem',
+      color: '#475569',
+      mt: 0.25
+    }
+  }, "Services: ", fmtUsd(cfoServicesCustom.serviceRevenue), " (Cost ", fmtUsd(cfoServicesCustom.serviceCost), ") \xB7 Custom/Manual: ", fmtUsd(cfoServicesCustom.customRevenue), " (Cost ", fmtUsd(cfoServicesCustom.customCost), ")")), /*#__PURE__*/react.createElement("div", {
+    style: {
+      textAlign: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.35rem',
+      fontWeight: 800,
+      color: cfoServicesCustom.grossProfit >= 0 ? '#16a34a' : '#dc2626'
+    }
+  }, fmtUsd(cfoServicesCustom.grossProfit)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.75rem',
+      fontWeight: 700,
+      color: '#0369a1'
+    }
+  }, "Margin ", Number(cfoServicesCustom.marginPct || 0).toFixed(1), "%"))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement("div", {

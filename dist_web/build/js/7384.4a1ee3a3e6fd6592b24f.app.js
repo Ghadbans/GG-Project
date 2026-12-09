@@ -661,6 +661,9 @@ function ItemInformationVIew() {
   };
   var fetchStock = /*#__PURE__*/function () {
     var _ref11 = _asyncToGenerator(function* () {
+      var currentItem = item && item[0];
+      var isSvc = String((currentItem === null || currentItem === void 0 ? void 0 : currentItem.typeItem) || '').trim().toLowerCase() === 'services' || String((currentItem === null || currentItem === void 0 ? void 0 : currentItem.typeItem) || '').trim().toLowerCase() === 'service';
+      if (isSvc) return; // Rule 150: Services items are non-stock
       try {
         yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/update-item/").concat(id), {
           itemQuantity: stock
@@ -1778,10 +1781,20 @@ function ItemInformationVIew() {
         color: 'gray',
         textAlign: 'left'
       }
-    }, " ", row.itemQuantity, " ", completed === true ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, " ", row.itemQuantity !== stock ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    }, String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+      style: {
+        backgroundColor: '#e0f2fe',
+        color: '#0369a1',
+        border: '1px solid #7dd3fc',
+        borderRadius: '12px',
+        padding: '3px 10px',
+        fontSize: '13px',
+        fontWeight: 700
+      }
+    }, "SERVICE (Non-Stock)") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, " ", row.itemQuantity, " ", completed === true ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, " ", row.itemQuantity !== stock ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
       onClick: fetchStock,
       className: "btnCustomer"
-    }, "  sync") : '') : "", " ")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
+    }, "  sync") : '') : "", " "))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
       align: "left",
       style: {
         height: '30px'
@@ -2275,7 +2288,7 @@ function ItemInformationVIew() {
       sx: {
         fontWeight: 'bold'
       }
-    }, stock)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    }, String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service' ? 'SERVICE (Non-Stock)' : stock)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
       sx: {
         backgroundColor: '#d32f2f',
         color: 'white',
@@ -2313,7 +2326,7 @@ function ItemInformationVIew() {
       sx: {
         fontWeight: 'bold'
       }
-    }, totalTransferIn))), canEditItem && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    }, totalTransferIn))), canEditItem && !(String(row.typeItem || '').trim().toLowerCase() === 'services' || String(row.typeItem || '').trim().toLowerCase() === 'service') && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       variant: "contained",
       startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_SwapHoriz__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, null),
       onClick: () => setOpenTransferModal(true),

@@ -28,6 +28,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import { buildServiceItemIdSet, computeLineCogsUSD } from '../../../utils/cogsUtils';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { Add, ArrowUpwardOutlined, ExitToApp, FileCopy, KeyboardArrowUp } from '@mui/icons-material';
 import { v4 } from 'uuid';
@@ -395,19 +396,18 @@ function MaintenanceViewInformation() {
     setTotalMaintenanceExpenses(totalExp);
   }, [maintenanceExpenses]);
 
+  const serviceItemIds = useMemo(() => buildServiceItemIdSet(item), [item]);
+
   useEffect(() => {
     if (items.length > 0) {
-      const totalInfo = items.map((row) => ({
-        total: parseFloat(row.itemOut || 0) * parseFloat(row.itemCost || 0)
-      }));
-
-      const costInfo = totalInfo.reduce((sum, row) => sum + row.total, 0);
+      // Rule 150: Goods use itemOut * itemCost; Services & Blank/Manual use linked IP-#### cost
+      const costInfo = items.reduce((sum, row) => sum + computeLineCogsUSD(row, serviceItemIds), 0);
       const totalCostInfo = Number(totalAmountPlaning || 0) + Number(costInfo) + Number(totalMaintenanceExpenses || 0);
       setTotalCost(totalCostInfo.toFixed(2));
     } else {
       setTotalCost((Number(totalAmountPlaning || 0) + Number(totalMaintenanceExpenses || 0)).toFixed(2));
     }
-  }, [items, totalAmountPlaning, totalMaintenanceExpenses]);
+  }, [items, serviceItemIds, totalAmountPlaning, totalMaintenanceExpenses]);
 
   {/** Item out sync start */ }
   const itemMap = useMemo(() => {

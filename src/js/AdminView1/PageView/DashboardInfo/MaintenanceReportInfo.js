@@ -16,6 +16,9 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
+import { cachedGet } from '../../../utils/apiCache';
+import { ENDPOINT_URL } from '../../../apiConfig';
+import { buildServiceItemIdSet, computeLineCogsUSD } from '../../../utils/cogsUtils';
 import { useNavigate, NavLink, Link } from 'react-router-dom'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
@@ -130,6 +133,15 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
   const [TotalPayRoll, setTotalPayRoll] = useState(0);
   const [TotalPayment, setTotalPayment] = useState(0);
   const [TotalRevenue, setTotalRevenue] = useState(0);
+  const [serviceItemIds, setServiceItemIds] = useState(() => new Set());
+
+  useEffect(() => {
+    let active = true;
+    cachedGet(`${ENDPOINT_URL}/item`).then(res => {
+      if (active) setServiceItemIds(buildServiceItemIdSet(res?.data?.data || []));
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     const TSell = (FilterMaintenanceRevenue || []).reduce((acc, row) => {
@@ -140,9 +152,9 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
     }, 0);
 
     const TCost = (FilterMaintenanceRevenue || []).reduce((acc, row) => {
-      const rowCost = (row.infoCost !== undefined && !isNaN(row.infoCost))
-        ? parseFloat(row.infoCost)
-        : (row.items || []).reduce((sum, item) => sum + ((parseFloat(item.itemOut !== undefined ? item.itemOut : (item.itemQty || 0)) * parseFloat(item.itemCost !== undefined ? item.itemCost : (item.costPrice || item.itemCostPrice || 0))) || 0), 0);
+      const rowCost = (Array.isArray(row.items) && row.items.length > 0)
+        ? row.items.reduce((sum, item) => sum + computeLineCogsUSD(item, serviceItemIds), 0)
+        : ((row.infoCost !== undefined && !isNaN(row.infoCost)) ? parseFloat(row.infoCost) : 0);
       return acc + (isFinite(rowCost) ? rowCost : 0);
     }, 0);
 
@@ -152,7 +164,7 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
     setTotalDExpenses(TCost);
     setTotalPayRoll(TSell - TCost - TLabor);
     setTotalPayment(TLabor);
-  }, [FilterMaintenanceRevenue]);
+  }, [FilterMaintenanceRevenue, serviceItemIds]);
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
@@ -177,7 +189,7 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
     (FilterMaintenanceRevenue || []).forEach(row => {
       const customerDisplayName = row?.customerName?.Customer || row?.customerName?.customerName || (typeof row?.customerName === 'string' ? row.customerName : '');
       const rowSell = (row.infoSell !== undefined && !isNaN(row.infoSell)) ? parseFloat(row.infoSell) : (parseFloat(row.subTotal) || 0);
-      const rowCost = (row.infoCost !== undefined && !isNaN(row.infoCost)) ? parseFloat(row.infoCost) : (row.items || []).reduce((sum, item) => sum + ((parseFloat(item.itemOut !== undefined ? item.itemOut : item.itemQty || 0) * parseFloat(item.itemCost !== undefined ? item.itemCost : (item.costPrice || item.itemCostPrice || 0))) || 0), 0);
+      const rowCost = (Array.isArray(row.items) && row.items.length > 0) ? row.items.reduce((sum, item) => sum + computeLineCogsUSD(item, serviceItemIds), 0) : ((row.infoCost !== undefined && !isNaN(row.infoCost)) ? parseFloat(row.infoCost) : 0);
       const rowLabor = parseFloat(row.totalLaborFeesGenerale || 0);
       const rowRevenue = rowSell - rowCost;
 
