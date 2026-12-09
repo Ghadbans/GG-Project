@@ -173,15 +173,17 @@ export default function PosRefundModal({ open, handleClose, posId }) {
       ? (parseFloat(posData.totalUSD || 0) + (parseFloat(posData.refundedCashUSD || 0)) + givenCashUSD)
       : parseFloat(posData.totalUSD || 0);
 
+    const newTotalAmountPaid = Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC);
+    const newBalanceDue = newStatus === 'Refunded' ? 0 : Math.max(0, Math.round((newTotalInvoice - newTotalAmountPaid) * 100) / 100);
     const payload = {
       items: newItems.map(({ refundInput, ...rest }) => rest),
-      TotalAmountPaid: Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC),
+      TotalAmountPaid: newTotalAmountPaid,
       subTotal: newSubTotal,
       totalInvoice: newTotalInvoice,
       totalFC: origTotalFC,
       totalUSD: origTotalUSD,
       remaining: 0,
-      balanceDue: 0,
+      balanceDue: newBalanceDue,
       status: newStatus,
       tax: posData.tax,
       refundedAmountFC: (parseFloat(posData.refundedAmountFC) || 0) + refundFC,

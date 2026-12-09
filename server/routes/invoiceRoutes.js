@@ -633,7 +633,8 @@ Route.route("/create-invoice").post(async (req, res, next) => {
       req.body.invoiceName = 'INV-' + String(finalNumber).padStart(6, '0');
   
     
-        await invoiceSchema.create({
+        const safeTotalInvoice = Math.max(0, Math.round((Number(totalInvoice || 0)) * 100) / 100);
+        const createdInv = await invoiceSchema.create({
           customerName,
           invoiceNumber: finalNumber,
           invoiceDate,
@@ -646,22 +647,23 @@ Route.route("/create-invoice").post(async (req, res, next) => {
           subTotal,
           ReferenceName,ReferenceName2,
           projectId: req.body.projectId || (req.body.Ref && req.body.Ref._id ? req.body.Ref._id : null),
-          total,noteInfo,
-          balanceDue,
+          total: 0,
+          noteInfo,
+          balanceDue: safeTotalInvoice,
           totalW,actionTaken,
           invoiceName: 'INV-' + String(finalNumber).padStart(6, '0'),
-          note,Create,shipping,adjustment,adjustmentNumber,totalInvoice,CheckTvA: Boolean(CheckTvA),tax: Number(tax || 0),terms,Ref,
+          note,Create,shipping,adjustment,adjustmentNumber,totalInvoice: safeTotalInvoice,CheckTvA: Boolean(CheckTvA),tax: Number(tax || 0),terms,Ref,
           branchId
-        }).then(async (result)=>{
-          if (result && result._id) {
-            try {
-              await syncInvoiceBalances([result._id]);
-            } catch (_) {}
-          }
-          res.json({ data: result, message: "Data successfully added.", status: 200 });
-        }).catch((err)=>{
-          return next(err);
         });
+        let finalDoc = createdInv;
+        if (createdInv && createdInv._id) {
+          try {
+            await syncInvoiceBalances([createdInv._id]);
+            const synced = await invoiceSchema.findById(createdInv._id);
+            if (synced) finalDoc = synced;
+          } catch (_) {}
+        }
+        res.json({ data: finalDoc, message: "Data successfully added.", status: 200 });
    } catch (error) {
     next(error);
    }
@@ -685,6 +687,13 @@ Route.route("/get-invoice/:id").get(async (req, res, next) => {
 Route.route("/update-invoice/:id").put(async (req, res, next) => {
   try {
     const updatePayload = { ...req.body };
+    delete updatePayload._id;
+    delete updatePayload.__v;
+    // Rule 152: Never trust client-sent paid `total` or `balanceDue` on invoice edit;
+    // always derive them authoritatively from linked non-voided payments via syncInvoiceBalances.
+    delete updatePayload.total;
+    delete updatePayload.balanceDue;
+
     if ('customerName' in updatePayload && !isValidCustomer(updatePayload.customerName)) {
       delete updatePayload.customerName;
     }
@@ -694,6 +703,9 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
     if ('tax' in updatePayload) {
       updatePayload.tax = Number(updatePayload.tax || 0);
     }
+    if ('status' in updatePayload && (!updatePayload.status || !String(updatePayload.status).trim())) {
+      delete updatePayload.status;
+    }
     if (updatePayload.invoiceNumber !== undefined && updatePayload.invoiceNumber !== null && updatePayload.invoiceNumber !== '') {
       const num = Number(updatePayload.invoiceNumber);
       if (!isNaN(num) && num > 0) {
@@ -701,11 +713,16 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
         updatePayload.invoiceName = 'INV-' + String(num).padStart(6, '0');
       }
     }
-    const result = await invoiceSchema.findByIdAndUpdate(
+    let result = await invoiceSchema.findByIdAndUpdate(
       req.params.id,
       { $set: updatePayload },
       { new: true }
     );
+    if (result && result._id) {
+      await syncInvoiceBalances([result._id]);
+      const synced = await invoiceSchema.findById(result._id);
+      if (synced) result = synced;
+    }
     const updatedStatus = String(updatePayload.status || '').trim().toLowerCase();
     if (result && (updatedStatus === 'void' || updatedStatus === 'voided' || updatedStatus === 'decline' || updatedStatus === 'declined')) {
       const custId = extractCustomerId(result.customerName);

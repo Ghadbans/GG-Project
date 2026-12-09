@@ -776,7 +776,7 @@ function MaintenanceConvertToInvoice() {
   }, [totalInvoice])
 
   {/** Converted Boolean start */ }
-  const Converted = 'true'
+  const Converted = true;
   const handleSubmitStatusUpdate = async (ReferenceInfo) => {
     const data = {
       Converted,
@@ -807,14 +807,7 @@ function MaintenanceConvertToInvoice() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving('true')
-    let status = ''
-    if (total > 0 && total < totalInvoice) {
-      status = 'Partially-Paid'
-    } else if (parseFloat(total) === parseFloat(totalInvoice) && parseFloat(total) !== 0) {
-      status = 'Paid'
-    } else {
-      status = 'Pending'
-    }
+    const status = 'Pending';
     const data = {
       customerName,
       invoiceNumber,
@@ -829,8 +822,8 @@ function MaintenanceConvertToInvoice() {
       invoicePurchase: 'Make',
       Position: 'Maintenance',
       subTotal, noteInfo,
-      total,
-      balanceDue,
+      total: 0,
+      balanceDue: totalInvoice,
       totalW, actionTaken,
       note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
     }
@@ -840,7 +833,7 @@ function MaintenanceConvertToInvoice() {
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.invoiceNumber
         handleCreateNotification(ReferenceInfo, ReferenceInfoNumber)
-        handleSubmitStatusUpdate(ReferenceInfo);
+        await handleSubmitStatusUpdate(ReferenceInfo);
         setIdInvoice(res.data.data._id);
         handleOpen();
       }

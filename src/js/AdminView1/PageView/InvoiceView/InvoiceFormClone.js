@@ -604,14 +604,14 @@ function InvoiceFormClone() {
   const handleCreateItem = (newItem)=> {
     setItemInformation([newItem,...ItemInformation])
   }
-  useEffect (() => {
-    const result1 = items.reduce((sum, row)=>  sum + row.itemAmount,0)
-    setSubTotal(result1.toFixed(2))
-    let newTotal = Math.round((Number(subTotal) + Number(shipping) + Number(adjustmentNumber))*100)/100
-    setTotalInvoice(newTotal)
-    let newBalance = Math.round((totalInvoice-total)*100)/100
-    setBalanceDue(newBalance)
-  })
+  useEffect(() => {
+    const result1 = items.reduce((sum, row) => sum + (parseFloat(row.itemAmount) || 0), 0);
+    setSubTotal(result1.toFixed(2));
+    const newTotal = Math.round((result1 + Number(shipping || 0) + Number(adjustmentNumber || 0)) * 100) / 100;
+    setTotalInvoice(newTotal);
+    const newBalance = Math.max(0, Math.round((newTotal - Number(total || 0)) * 100) / 100);
+    setBalanceDue(newBalance);
+  }, [items, shipping, adjustmentNumber, total]);
   useEffect(()=> {
     if (totalInvoice) {
       const wholePart = Math.floor(totalInvoice)

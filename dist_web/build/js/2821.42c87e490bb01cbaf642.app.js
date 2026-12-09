@@ -1429,11 +1429,18 @@ function SupplierViewInformation() {
     if (filterPaid === 'unpaid') return ((_row$status4 = row.status) === null || _row$status4 === void 0 ? void 0 : _row$status4.toLowerCase()) === 'unpaid' || ((_row$status5 = row.status) === null || _row$status5 === void 0 ? void 0 : _row$status5.toLowerCase()) === 'partially-paid';
     return true;
   });
-  var payFc = filteredArray1.filter(row1 => isMatchingSupplier(row1)).reduce((acc, row) => {
+  var payFc = filteredArray1.filter(row1 => {
+    var st = String(row1.status || '').trim().toLowerCase();
+    if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(st)) return false;
+    return isMatchingSupplier(row1);
+  }).reduce((acc, row) => {
     var _row$status6;
-    var totalVal = row.totalUSD !== undefined ? row.totalUSD : row.total || 0;
+    var totalVal = parseFloat(row.totalUSD !== undefined && row.totalUSD !== null ? row.totalUSD : row.total || 0) || 0;
     if (((_row$status6 = row.status) === null || _row$status6 === void 0 ? void 0 : _row$status6.toLowerCase()) === 'partially-paid') {
-      var paidVal = (row.payments || []).reduce((sum, p) => sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || 1)), 0);
+      var paidVal = (row.payments || []).reduce((sum, p) => {
+        var safeR = parseFloat(p.rate) > 0 ? parseFloat(p.rate) : 2800;
+        return sum + (parseFloat(p.totalUSD) || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / safeR);
+      }, 0);
       if (filterPaid === 'paid') {
         return acc + paidVal;
       } else if (filterPaid === 'unpaid') {
@@ -1488,13 +1495,17 @@ function SupplierViewInformation() {
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
   var transactionYears = new Date(startDate).getFullYear();
-  var sortedPurchases = [...itemPurchase].filter(p => isMatchingSupplier(p)).sort((a, b) => new Date(a.itemPurchaseDate) - new Date(b.itemPurchaseDate));
+  var sortedPurchases = [...itemPurchase].filter(p => {
+    var st = String(p.status || '').trim().toLowerCase();
+    if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(st)) return false;
+    return isMatchingSupplier(p);
+  }).sort((a, b) => new Date(a.itemPurchaseDate) - new Date(b.itemPurchaseDate));
   var openingBalanceTotal = 0;
   var periodPurchases = [];
   if (selectOptions === 'Year') {
     openingBalanceTotal = sortedPurchases.filter(p => new Date(p.itemPurchaseDate).getFullYear() < transactionYears).reduce((acc, p) => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / parseFloat(pay.rate || 1)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+      var pPaid = Array.isArray(p.payments) && p.payments.length > 0 ? p.payments.reduce((sum, pay) => sum + (parseFloat(pay.totalUSD) || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) : (p.status || '').toLowerCase() === 'paid' ? pTotal : 0;
       return acc + Math.max(0, pTotal - pPaid);
     }, 0);
     periodPurchases = sortedPurchases.filter(p => new Date(p.itemPurchaseDate).getFullYear() === transactionYears);
@@ -1503,7 +1514,7 @@ function SupplierViewInformation() {
     var endCustom = dayjs_min_default()(endDate).endOf('day');
     openingBalanceTotal = sortedPurchases.filter(p => dayjs_min_default()(p.itemPurchaseDate).isBefore(startCustom)).reduce((acc, p) => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / parseFloat(pay.rate || 1)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
       return acc + Math.max(0, pTotal - pPaid);
     }, 0);
     periodPurchases = sortedPurchases.filter(p => {
@@ -1514,7 +1525,7 @@ function SupplierViewInformation() {
     openingBalanceTotal = 0;
     periodPurchases = sortedPurchases.filter(p => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / parseFloat(pay.rate || 1)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
       return pTotal - pPaid > 0.01;
     });
   } else {
@@ -1525,7 +1536,7 @@ function SupplierViewInformation() {
   var invoicePurchasedTotal = periodPurchases.reduce((sum, p) => sum + parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0), 0);
   var paymentPaidTotal = periodPurchases.reduce((sum, p) => {
     var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / parseFloat(pay.rate || 1)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
     return sum + pPaid;
   }, 0);
   var totalBalanceDue = openingBalanceTotal + invoicePurchasedTotal - paymentPaidTotal;
@@ -1544,7 +1555,7 @@ function SupplierViewInformation() {
   }
   periodPurchases.forEach(p => {
     var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / parseFloat(pay.rate || 1)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
     currentRunningBalance = currentRunningBalance + pTotal - pPaid;
     statementRows.push({
       _id: p._id,

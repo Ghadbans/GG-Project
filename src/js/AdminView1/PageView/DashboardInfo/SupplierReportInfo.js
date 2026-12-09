@@ -67,13 +67,13 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
                 }
 
                 let paidVal = 0;
-                if (stLower === 'paid') {
-                    paidVal = totalVal;
-                } else if (Array.isArray(purchase.payments) && purchase.payments.length > 0) {
+                if (Array.isArray(purchase.payments) && purchase.payments.length > 0) {
                     paidVal = purchase.payments.reduce((sum, p) => {
                         const safeRate = parseFloat(p.rate) > 0 ? parseFloat(p.rate) : 2800;
                         return sum + (parseFloat(p.totalUSD) || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / safeRate)));
                     }, 0);
+                } else if (stLower === 'paid') {
+                    paidVal = totalVal;
                 }
                 
                 const unpaidVal = Math.max(0, totalVal - paidVal);

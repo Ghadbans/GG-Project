@@ -577,13 +577,13 @@ function ShopPosUpdateForm() {
       console.log(error)
     }
   }
-  let status = ''
-  if (parseInt(balanceDue) > 0 && balanceDue !== totalInvoice) {
-    status = 'Partially-Paid'
-  } else if (parseFloat(balanceDue) <= 0) {
-    status = 'Paid'
-  } else {
-    status = 'Draft'
+  let status = 'Draft';
+  const numBal = Math.max(0, parseFloat(balanceDue || 0));
+  const numTotInv = parseFloat(totalInvoice || 0);
+  if (numTotInv > 0 && numBal <= 0.01) {
+    status = 'Paid';
+  } else if (numBal > 0.01 && numBal < numTotInv) {
+    status = 'Partially-Paid';
   }
   const itemFilter = items.filter((row) => (row.itemName && (typeof row.itemName === 'object' ? (row.itemName.itemName || row.itemName._id) : row.itemName)))
   const [saving, setSaving] = useState('')

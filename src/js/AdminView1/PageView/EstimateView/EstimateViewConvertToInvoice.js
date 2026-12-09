@@ -237,7 +237,7 @@ function EstimateViewConvertToInvoice() {
         setSubTotal(res.data.data.subTotal);
         setCheckTvA(Boolean(res.data.data.CheckTvA || Number(res.data.data.tax || 0) > 0));
         setTax(Number(res.data.data.tax || 0));
-        setTotal(res.data.data.total);
+        setTotal(0);
         setRef(res.data.data.Ref);
         setEstimateDefect(res.data.data.estimateDefect);
         setShipping(res.data.data.shipping);
@@ -603,14 +603,7 @@ function EstimateViewConvertToInvoice() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSaving('true')
-    let status = ''
-    if (total > 0 && total < subTotal) {
-      status = 'Partially-Paid'
-    } else if (balanceDue === 0) {
-      status = 'Paid'
-    } else if (total === 0) {
-      status = 'Pending'
-    }
+    let status = 'Sent'
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-invoice`, {
         customerName,
@@ -624,7 +617,7 @@ function EstimateViewConvertToInvoice() {
         Position: 'Second',
         invoicePurchase, noteInfo,
         ReferenceName: id
-        , items, subTotal, total, balanceDue,
+        , items, subTotal, total: 0, balanceDue: totalInvoice,
         totalW, Ref, note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
       })
       if (res) {

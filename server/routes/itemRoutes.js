@@ -64,6 +64,7 @@ let RateReturnSchema = require("../model/rateReturnSchema");
 let itemTransferHistorySchema = require("../model/itemTransferHistorySchema");
 const { calculateQuantity } = require("../model/stockUtils");
 const { parseSafeIdList, toSafeObjectId } = require("../utils/objectIdUtils");
+const { computeItemPurchasePaymentState } = require("../utils/invoiceBalanceUtils");
 
 const { object } = require("joi");
 const { default: mongoose } = require("mongoose");
@@ -1382,7 +1383,12 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
       req.body.items = await sanitizeAndEnrichPurchaseItems(items);
       await syncGoodsMasterCostFromPurchase(req.body.items, { isUpdate: false });
     }
-    
+    if (req.body.totalUSD !== undefined) req.body.totalUSD = Number(req.body.totalUSD || 0);
+    if (req.body.total !== undefined) req.body.total = Number(req.body.total || 0);
+    const ipPayState = computeItemPurchasePaymentState(req.body);
+    req.body.status = ipPayState.status;
+    req.body.isPaid = ipPayState.isPaid;
+
       await itemPurchaseSchema.create(req.body).then((result)=>{
         res.json({ data: result, message: "Data successfully added.", status: 200 });
       }).catch((err)=>{
@@ -1420,20 +1426,28 @@ Route.route("/get-itemPurchase/:id").get(async (req, res, next) => {
 Route.route("/update-itemPurchase/:id").put(async (req, res, next) => {
   const {items} = req.body
   try {
-    const existingDoc = Array.isArray(items)
-      ? await itemPurchaseSchema.findById(req.params.id).lean()
-      : null;
+    const existingDoc = await itemPurchaseSchema.findById(req.params.id).lean();
+    const updatePayload = { ...req.body };
+    delete updatePayload._id;
+    delete updatePayload.__v;
     if (Array.isArray(items)){
-      req.body.items = await sanitizeAndEnrichPurchaseItems(items);
-      await syncGoodsMasterCostFromPurchase(req.body.items, {
+      updatePayload.items = await sanitizeAndEnrichPurchaseItems(items);
+      await syncGoodsMasterCostFromPurchase(updatePayload.items, {
         isUpdate: true,
         existingDoc,
         currentIpId: req.params.id
       });
     }
+    if (updatePayload.totalUSD !== undefined) updatePayload.totalUSD = Number(updatePayload.totalUSD || 0);
+    if (updatePayload.total !== undefined) updatePayload.total = Number(updatePayload.total || 0);
+    const mergedDoc = existingDoc ? { ...existingDoc, ...updatePayload } : updatePayload;
+    const ipPayState = computeItemPurchasePaymentState(mergedDoc);
+    updatePayload.status = ipPayState.status;
+    updatePayload.isPaid = ipPayState.isPaid;
+
     await itemPurchaseSchema
     .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
+      $set: updatePayload,
     }, { new: true })
     .then((result) => {
       res.json({

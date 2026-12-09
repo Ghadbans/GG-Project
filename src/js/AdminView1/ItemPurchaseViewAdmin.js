@@ -648,8 +648,8 @@ function ItemPurchaseViewAdmin() {
       }, 0);
       
       let newStatus = 'UnPaid';
-      if (totalPaidUSD >= totalWithTax - 0.01) newStatus = 'Paid';
-      else if (totalPaidUSD > 0) newStatus = 'Partially-Paid';
+      if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';
+      else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
       // 1. Update Item Purchase
       const { _id, ...restData } = latestIPData;
@@ -693,8 +693,8 @@ function ItemPurchaseViewAdmin() {
       }, 0);
 
       let newStatus = 'UnPaid';
-      if (totalPaidUSD >= totalWithTax - 0.01) newStatus = 'Paid';
-      else if (totalPaidUSD > 0) newStatus = 'Partially-Paid';
+      if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';
+      else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
       const { _id, ...restData } = latestIPData;
       await axios.put(`${ENDPOINT_URL}/update-itemPurchase/${selectedPurchase._id}`, {
@@ -702,6 +702,7 @@ function ItemPurchaseViewAdmin() {
         payments: updatedPayments,
         status: newStatus
       });
+      invalidateCache('/itemPurchase');
 
       setItemPurchase(prev => prev.map(item => item._id === selectedPurchase._id ? { ...item, status: newStatus, payments: updatedPayments } : item));
       setSelectedPurchase({ ...selectedPurchase, payments: updatedPayments, status: newStatus });

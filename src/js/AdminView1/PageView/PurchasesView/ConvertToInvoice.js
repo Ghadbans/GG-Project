@@ -885,10 +885,6 @@ function ConvertToInvoice() {
       status = 'Pending'
     }
     try {
-      const overage = Math.max(0, parseFloat(total) - parseFloat(totalInvoice));
-      const finalPaidAmount = Math.min(parseFloat(total), parseFloat(totalInvoice));
-      const finalBalanceDue = Math.max(0, parseFloat(totalInvoice) - finalPaidAmount);
-
       const res = await axios.post(apiUrl, {
         customerName,
         invoiceNumber,
@@ -896,7 +892,7 @@ function ConvertToInvoice() {
         invoiceDueDate: invoiceDueDate && dayjs.isDayjs(invoiceDueDate) ? invoiceDueDate.toDate() : (invoiceDueDate ? new Date(invoiceDueDate) : new Date()),
         invoiceSubject: (invoiceSubject && String(invoiceSubject).trim()) || 'PROJECT CONVERSION',
         invoiceDefect,
-        status: (finalBalanceDue === 0 && parseFloat(totalInvoice) > 0) ? 'Paid' : (finalPaidAmount > 0 ? 'Partially-Paid' : 'Sent'),
+        status: 'Sent',
         items,
         subTotal, noteInfo,
         invoiceName,
@@ -905,15 +901,12 @@ function ConvertToInvoice() {
         ReferenceName2: id,
         projectId: projectId,
         Ref: { _id: projectId, projectName: invoiceSubject },
-        total: finalPaidAmount,
-        balanceDue: finalBalanceDue,
+        total: 0,
+        balanceDue: totalInvoice,
         totalW,
         note, Create, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
       });
       if (res) {
-        if (overage > 0) {
-          await handleUpdateCredit(overage);
-        }
         // Open Loading View
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.invoiceNumber

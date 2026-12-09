@@ -291,7 +291,7 @@ function CustomerInformationView() {
 
         const invoices = invoiceResponse.data?.data ? [...invoiceResponse.data.data].reverse() : [];
         setInvoice(invoices);
-        setInvoice1(invoices.filter((row) => row.status === 'Sent' || row.status === 'Paid' || row.status === 'Partially-Paid'));
+        setInvoice1(invoices.filter((row) => ['sent', 'paid', 'partially-paid', 'pending'].includes(String(row.status || '').trim().toLowerCase())));
 
         const purchases = purChaseResponse.data?.data ? [...purChaseResponse.data.data].reverse() : [];
         setPurchase(purchases);
@@ -374,14 +374,17 @@ function CustomerInformationView() {
     });
   });
   posHistory.forEach(row => {
-    const usdAmount = row.rate > 0 ? (row.totalInvoice / row.rate) : 0;
+    const posSt = String(row.status || '').trim().toLowerCase();
+    if (posSt === 'refunded' || posSt === 'void') return;
+    const safePosRate = Number(row.rate || 0) > 0 ? Number(row.rate) : 2800;
+    const usdAmount = Number(row.totalInvoice || 0) / safePosRate;
     statement.push({
       type: 'POS',
       date: row.invoiceDate || row.paymentDate,
       number: row.factureNumber,
       defect: 'POS Sale',
       amount: usdAmount,
-      payment: row.status === 'Paid' ? usdAmount : (row.TotalAmountPaid / row.rate),
+      payment: posSt === 'paid' ? usdAmount : (Number(row.TotalAmountPaid || 0) / safePosRate),
       status: row.status
     })
   })
@@ -405,7 +408,7 @@ function CustomerInformationView() {
   const previousYear = new Date(startDate).getFullYear() - 1;
   let prevBalance = 0;
 
-  statement.forEach(row => {
+  [...statement].sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0)).forEach(row => {
     let credit = 0
     const transaction = new Date(row.date).getFullYear()
     if (transaction <= previousYear) {

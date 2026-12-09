@@ -643,10 +643,11 @@ function PaymentInformationUpdate() {
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.paymentNumber
         handleCreateNotification(ReferenceInfo, ReferenceInfoNumber)
+        // Rule 152: Backend PUT /update-payment/:id atomically syncs invoice balances & customer credit
+        invalidateCache('/payment');
+        invalidateCache('/invoice');
+        invalidateCache('/customer');
         handleOpen();
-
-        handleUpdateInvoice();
-        handleUpdateCredit();
       }
     } catch (error) {
       if (error) {

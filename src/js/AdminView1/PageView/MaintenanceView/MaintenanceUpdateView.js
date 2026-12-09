@@ -2582,7 +2582,7 @@ function MaintenanceUpdateView() {
           ) : (
             <div style={{ justifyContent: 'center', textAlign: 'center' }}>
               {
-                converted === true ? (
+                (converted === true || converted === 'true') ? (
                   <div style={{ justifyContent: 'center', textAlign: 'center' }}>
                     <p><CheckCircleIcon style={{ color: 'green', height: '40px', width: '40px' }} /></p>
                     <h2> Data Saved successfully</h2>

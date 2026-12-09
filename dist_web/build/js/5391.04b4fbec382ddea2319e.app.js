@@ -1030,8 +1030,6 @@ __webpack_require__.r(__webpack_exports__);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
-function _toArray(r) { return _arrayWithHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest(); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -1821,89 +1819,21 @@ function PaymentView() {
   }) : null;
   var handleUpdateInvoice = /*#__PURE__*/function () {
     var _ref17 = _asyncToGenerator(function* () {
-      if (!navigator.onLine) return;
-      if (!relatedInvoice || relatedInvoice.length === 0) return;
-      try {
-        var _allPaymentsRes$data;
-        // Fetch ALL remaining payments and each invoice's current state
-        var _yield$Promise$all3 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_48__/* .ENDPOINT_URL */ .m, "/payment")), ...relatedInvoice.map(row => axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_48__/* .ENDPOINT_URL */ .m, "/get-invoice/").concat(row.id)))]),
-          _yield$Promise$all4 = _toArray(_yield$Promise$all3),
-          allPaymentsRes = _yield$Promise$all4[0],
-          freshInvoiceResponses = _arrayLikeToArray(_yield$Promise$all4).slice(1);
-        var allPayments = ((_allPaymentsRes$data = allPaymentsRes.data) === null || _allPaymentsRes$data === void 0 ? void 0 : _allPaymentsRes$data.data) || [];
-        var updates = relatedInvoice.map((row, idx) => {
-          var _freshInvoiceResponse;
-          var invoice = (_freshInvoiceResponse = freshInvoiceResponses[idx]) === null || _freshInvoiceResponse === void 0 || (_freshInvoiceResponse = _freshInvoiceResponse.data) === null || _freshInvoiceResponse === void 0 ? void 0 : _freshInvoiceResponse.data;
-          if (!invoice) return null;
-
-          // Sum all remaining payments still linked to this invoice
-          var totalPaid = 0;
-          allPayments.forEach(payment => {
-            if (payment.TotalAmount && Array.isArray(payment.TotalAmount)) {
-              payment.TotalAmount.forEach(ta => {
-                if (ta.id === row.id) {
-                  totalPaid += parseFloat(ta.total || 0);
-                }
-              });
-            }
-          });
-          totalPaid = Math.round(totalPaid * 100) / 100;
-          var invoiceTotal = parseFloat(invoice.totalInvoice || 0);
-          var balanceDue = Math.round((invoiceTotal - totalPaid) * 100) / 100;
-          var status = totalPaid <= 0 ? 'Sent' : totalPaid >= invoiceTotal ? 'Paid' : 'Partially-Paid';
-          return {
-            id: row.id,
-            data: {
-              total: totalPaid,
-              balanceDue,
-              status
-            }
-          };
-        }).filter(Boolean);
-        yield Promise.all(updates.map(_ref18 => {
-          var id = _ref18.id,
-            data = _ref18.data;
-          return axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_48__/* .ENDPOINT_URL */ .m, "/update-invoice/").concat(id), data);
-        }));
-        yield Promise.all(updates.map(/*#__PURE__*/function () {
-          var _ref20 = _asyncToGenerator(function* (_ref19) {
-            var id = _ref19.id,
-              data = _ref19.data;
-            yield _dexieDb__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.invoiceSchema.update(id, _objectSpread(_objectSpread({}, data), {}, {
-              updateS: true
-            }));
-          });
-          return function (_x4) {
-            return _ref20.apply(this, arguments);
-          };
-        }()));
-        (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .invalidateCache */ .gm)('/invoice');
-      } catch (error) {
-        console.log('An error occurred during invoice update:', error);
-      }
+      // Rule 152: Backend DELETE /delete-payment/:id atomically syncs invoice balances & customer credit
+      (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .invalidateCache */ .gm)('/invoice');
+      (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .invalidateCache */ .gm)('/payment');
+      (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .invalidateCache */ .gm)('/customer');
     });
     return function handleUpdateInvoice() {
       return _ref17.apply(this, arguments);
     };
   }();
   var handleUpdateCredit = /*#__PURE__*/function () {
-    var _ref21 = _asyncToGenerator(function* () {
-      var data = {
-        credit: totalR
-      };
-      if (navigator.onLine) {
-        try {
-          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_48__/* .ENDPOINT_URL */ .m, "/update-customer/").concat(relatedCustomerID), data);
-          yield _dexieDb__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A.customerSchema.update(relatedCustomerID, _objectSpread(_objectSpread({}, data), {}, {
-            updateS: true
-          }));
-        } catch (error) {
-          console.error('Error fetching data:', error);
-        }
-      }
+    var _ref18 = _asyncToGenerator(function* () {
+      (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_26__/* .invalidateCache */ .gm)('/customer');
     });
     return function handleUpdateCredit() {
-      return _ref21.apply(this, arguments);
+      return _ref18.apply(this, arguments);
     };
   }();
   {/** delete multiple && all modal end */}
@@ -1926,7 +1856,7 @@ function PaymentView() {
   };
   {/** Loading Delete View End */}
   var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref22 = _asyncToGenerator(function* () {
+    var _ref19 = _asyncToGenerator(function* () {
       var data = {
         idInfo: '',
         person: user.data.userName + ' Deleted ' + "PAY-".concat(String(relatedNumber).padStart(6, '0')),
@@ -1940,11 +1870,11 @@ function PaymentView() {
       }
     });
     return function handleCreateNotification() {
-      return _ref22.apply(this, arguments);
+      return _ref19.apply(this, arguments);
     };
   }();
   var handleDelete = /*#__PURE__*/function () {
-    var _ref23 = _asyncToGenerator(function* (e) {
+    var _ref20 = _asyncToGenerator(function* (e) {
       e.preventDefault();
       if (navigator.onLine) {
         try {
@@ -1962,8 +1892,8 @@ function PaymentView() {
         }
       }
     });
-    return function handleDelete(_x5) {
-      return _ref23.apply(this, arguments);
+    return function handleDelete(_x4) {
+      return _ref20.apply(this, arguments);
     };
   }();
   {/** search end */}

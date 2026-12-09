@@ -601,64 +601,13 @@ relatedInvoice.map((row)=>
   )
 :null
 const handleUpdateInvoice = async () => {
-  if (!navigator.onLine) return;
-  if (!relatedInvoice || relatedInvoice.length === 0) return;
-  try {
-    // Fetch ALL remaining payments and each invoice's current state
-    const [allPaymentsRes, ...freshInvoiceResponses] = await Promise.all([
-      axios.get(`${ENDPOINT_URL}/payment`),
-      ...relatedInvoice.map((row) => axios.get(`${ENDPOINT_URL}/get-invoice/${row.id}`))
-    ]);
-
-    const allPayments = allPaymentsRes.data?.data || [];
-
-    const updates = relatedInvoice.map((row, idx) => {
-      const invoice = freshInvoiceResponses[idx]?.data?.data;
-      if (!invoice) return null;
-
-      // Sum all remaining payments still linked to this invoice
-      let totalPaid = 0;
-      allPayments.forEach((payment) => {
-        if (payment.TotalAmount && Array.isArray(payment.TotalAmount)) {
-          payment.TotalAmount.forEach((ta) => {
-            if (ta.id === row.id) {
-              totalPaid += parseFloat(ta.total || 0);
-            }
-          });
-        }
-      });
-
-      totalPaid = Math.round(totalPaid * 100) / 100;
-      const invoiceTotal = parseFloat(invoice.totalInvoice || 0);
-      const balanceDue = Math.round((invoiceTotal - totalPaid) * 100) / 100;
-      const status = totalPaid <= 0 ? 'Sent' : (totalPaid >= invoiceTotal ? 'Paid' : 'Partially-Paid');
-
-      return { id: row.id, data: { total: totalPaid, balanceDue, status } };
-    }).filter(Boolean);
-
-    await Promise.all(updates.map(({ id, data }) =>
-      axios.put(`${ENDPOINT_URL}/update-invoice/${id}`, data)
-    ));
-    await Promise.all(updates.map(async ({ id, data }) => {
-      await db.invoiceSchema.update(id, { ...data, updateS: true });
-    }));
-    invalidateCache('/invoice');
-  } catch (error) {
-    console.log('An error occurred during invoice update:', error);
-  }
+  // Rule 152: Backend DELETE /delete-payment/:id atomically syncs invoice balances & customer credit
+  invalidateCache('/invoice');
+  invalidateCache('/payment');
+  invalidateCache('/customer');
 }
 const handleUpdateCredit = async () => {
-  const data = {
-    credit:totalR
-  }
-if (navigator.onLine) {
-    try {
-     await axios.put(`${ENDPOINT_URL}/update-customer/${relatedCustomerID}`,data) 
-     await db.customerSchema.update(relatedCustomerID,{...data,updateS:true})
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-}
+  invalidateCache('/customer');
 } 
 {/** delete multiple && all modal end */}
 const [modalDeleteOpenLoading,setModalDeleteOpenLoading]= useState(false);

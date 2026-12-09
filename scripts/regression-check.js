@@ -244,6 +244,55 @@ async function runTests() {
   assert(invValSrc.includes('Math.max(0, rawQty)') && invValSrc.includes("toLowerCase() === 'goods'"), 'InventoryValuationReport clamps negative stock identically to dashboardRoutes.js');
   assert(!dashboardRoutesSrc.includes('isInternalCompanyCustomer'), 'dashboardRoutes.js preserves all active unpaid invoices (including GLOBAL GATE SARL) in AR');
 
+  // 2f. Payment, Balance & Edit-Sync Integrity (Rule 152)
+  console.log('\n[Group 2f: Payment, Balance & Edit-Sync Integrity]');
+  const {
+    computeInvoiceBalanceFromPayments,
+    computeItemPurchasePaymentState,
+    normalizePosBalances
+  } = require('../server/utils/invoiceBalanceUtils');
+
+  // INV-002335 regression: project credit deposit (P-000153 $1000) MUST NOT be double-counted onto invoice paid total
+  const inv2335Mock = { _id: '6a3d15684441ad10fe3be459', totalInvoice: 4200, status: 'Partially-Paid', ReferenceName2: '6a30dcc8bbaf77e078bceb15' };
+  const inv2335Payments = [
+    { status: 'Cleared', modes: 'Cash', remaining: 1000, TotalAmount: [{ id: '6a30dcb0bbaf77e078bceaf0', total: 1000 }] }, // project credit deposit — MUST be ignored
+    { status: 'Cleared', modes: 'Credit-Account', remaining: 0, TotalAmount: [{ id: '6a3d15684441ad10fe3be459', total: 845.50 }] },
+    { status: 'Cleared', modes: 'Cash', remaining: 0, TotalAmount: [{ id: '6a3d15684441ad10fe3be459', total: 1454.21 }] },
+    { status: 'Voided', modes: 'Cash', remaining: 0, TotalAmount: [{ id: '6a3d15684441ad10fe3be459', total: 500 }] } // voided — MUST be ignored
+  ];
+  const inv2335Res = computeInvoiceBalanceFromPayments(inv2335Mock, inv2335Payments);
+  assert(
+    inv2335Res.total === 2299.71 && inv2335Res.balanceDue === 1900.29 && inv2335Res.status === 'Partially-Paid',
+    `INV-002335 canonical balance: total=$2299.71, balanceDue=$1900.29, status=Partially-Paid (got ${JSON.stringify(inv2335Res)})`
+  );
+
+  // Exempt invoice status (Void / Free of Charge) must be preserved
+  const focRes = computeInvoiceBalanceFromPayments({ _id: 'inv-foc', totalInvoice: 500, status: 'Free of Charge' }, []);
+  assert(focRes.status === 'Free of Charge', 'Free of Charge invoice status preserved during balance sync');
+
+  // Supplier bill payment state sync (Paid / Partially-Paid / UnPaid / legacy Paid)
+  const ipPaid = computeItemPurchasePaymentState({ totalUSD: 180, status: 'Partially-Paid', payments: [{ totalUSD: 180 }] });
+  const ipPartial = computeItemPurchasePaymentState({ totalUSD: 28.88, status: 'Paid', payments: [{ totalUSD: 28 }] });
+  const ipLegacyPaid = computeItemPurchasePaymentState({ totalUSD: 500, status: 'Paid', payments: [] });
+  assert(ipPaid.status === 'Paid' && ipPaid.isPaid === true, 'Supplier bill with full payments[] syncs to Paid');
+  assert(ipPartial.status === 'Partially-Paid' && ipPartial.isPaid === false, 'Supplier bill with partial payments[] syncs to Partially-Paid');
+  assert(ipLegacyPaid.status === 'Paid' && ipLegacyPaid.isPaid === true, 'Legacy bulk-Paid supplier bill with empty payments[] preserved as Paid');
+
+  // POS balance clamping (never negative balanceDue on overpayment)
+  const posOverpaid = normalizePosBalances({ totalInvoice: 9975, TotalAmountPaid: 10000, status: 'Paid' });
+  const posZero = normalizePosBalances({ totalInvoice: 0, TotalAmountPaid: 0, status: 'Paid' });
+  assert(posOverpaid.balanceDue === 0 && posOverpaid.status === 'Paid', 'POS overpayment clamps balanceDue to 0');
+  assert(posZero.status === 'Draft', 'Zero-total POS receipt is not auto-marked Paid');
+
+  // Static route & form guards
+  const invRoutesSrc152 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+  assert(invRoutesSrc152.includes('delete updatePayload.total') && invRoutesSrc152.includes('delete updatePayload.balanceDue') && invRoutesSrc152.includes('await syncInvoiceBalances([result._id])'), 'PUT /update-invoice/:id strips client total/balanceDue and awaits syncInvoiceBalances');
+  const routesJsSrc152 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(routesJsSrc152.includes('await syncInvoiceBalances(invIds)'), 'POST /create-payment awaits syncInvoiceBalances');
+  assert(itemRoutesSrc.includes('computeItemPurchasePaymentState'), 'itemRoutes.js enforces canonical supplier bill payment state');
+  const payUpdateSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/Payment/PaymentInformationUpdate.js'), 'utf8');
+  assert(!payUpdateSrc.includes('handleUpdateInvoice();\r\n        handleUpdateCredit();') && !payUpdateSrc.includes('handleUpdateInvoice();\n        handleUpdateCredit();'), 'PaymentInformationUpdate no longer double-counts invoice totals from client');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

@@ -47,7 +47,7 @@ let posSchema = require("../model/posSchema");
 let departmentSchema = require("../model/departmentSchema");
 let SupplierSchema = require("../model/suppliersSchema");
 let RateReturnSchema = require("../model/rateReturnSchema");
-const { syncInvoiceBalances } = require("../utils/invoiceBalanceUtils");
+const { syncInvoiceBalances, normalizePosBalances } = require("../utils/invoiceBalanceUtils");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
 
 const { object } = require("joi");
@@ -837,7 +837,7 @@ Route.route("/create-payment").post(async (req, res, next) => {
     if (createdResult && Array.isArray(TotalAmount)) {
       const invIds = TotalAmount.map(item => item?.id).filter(Boolean);
       if (invIds.length > 0) {
-        syncInvoiceBalances(invIds).catch(e => console.error("Error in syncInvoiceBalances:", e.message));
+        await syncInvoiceBalances(invIds).catch(e => console.error("Error in syncInvoiceBalances:", e.message));
       }
     }
 
@@ -1260,6 +1260,7 @@ Route.route("/create-pos").post(async (req, res, next) => {
   totalInvoice
 } = req.body
  try {
+  const posNorm = normalizePosBalances({ totalInvoice, TotalAmountPaid, status });
   const branchId = req.body.branchId || req.query.branchId;
   const posOld = await posSchema.findOne(branchId ? { branchId } : {}).sort({
     factureNumber: -1
@@ -1271,14 +1272,14 @@ Route.route("/create-pos").post(async (req, res, next) => {
       factureNumber:sum,
       invoiceDate,
       time,TotalAmountPaid,remaining,credit,creditUsd,creditFC,
-      status,
+      status: posNorm.status,
       items:itemFilter,
       subTotal,
       totalFC,
       totalUSD,tax,
       rate,
       Create
-      ,balanceDue,
+      ,balanceDue: posNorm.balanceDue,
       note,
       totalInvoice
     ,
@@ -1297,14 +1298,14 @@ Route.route("/create-pos").post(async (req, res, next) => {
         factureNumber,
         invoiceDate,
         time,TotalAmountPaid,remaining,credit,creditUsd,creditFC,
-        status,
+        status: posNorm.status,
         items:itemFilter,
         subTotal,
         totalFC,
         totalUSD,tax,
         rate,
         Create
-        ,balanceDue,
+        ,balanceDue: posNorm.balanceDue,
         note,
         totalInvoice
     ,
@@ -1341,17 +1342,22 @@ Route.route("/create-pos").post(async (req, res, next) => {
       posDoc.items = items;
       posDoc.TotalAmountPaid = TotalAmountPaid;
       posDoc.remaining = remaining;
-      posDoc.status = status;
       posDoc.subTotal = subTotal;
       posDoc.totalFC = totalFC;
       posDoc.totalUSD = totalUSD;
       posDoc.tax = tax;
-      posDoc.balanceDue = balanceDue;
       if (req.body.totalInvoice !== undefined) posDoc.totalInvoice = req.body.totalInvoice;
       if (req.body.refundedAmountFC !== undefined) posDoc.refundedAmountFC = req.body.refundedAmountFC;
       if (req.body.refundedAmountUSD !== undefined) posDoc.refundedAmountUSD = req.body.refundedAmountUSD;
       if (req.body.refundedCashFC !== undefined) posDoc.refundedCashFC = req.body.refundedCashFC;
       if (req.body.refundedCashUSD !== undefined) posDoc.refundedCashUSD = req.body.refundedCashUSD;
+      const refundNorm = normalizePosBalances({
+        totalInvoice: posDoc.totalInvoice,
+        TotalAmountPaid: posDoc.TotalAmountPaid,
+        status
+      });
+      posDoc.status = refundNorm.status;
+      posDoc.balanceDue = refundNorm.balanceDue;
       
       await posDoc.save(); // Triggers the stock hook
 
@@ -1385,22 +1391,32 @@ Route.route("/get-pos/:id").get(async (req, res, next) => {
 // Update single pos
 
 Route.route("/update-pos/:id").put(async (req, res, next) => {
-  if (req.body.customerName !== undefined && !isValidCustomer(req.body.customerName)) {
-    return res.status(400).json({ message: "Customer Name is required." });
-  }
-  await posSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
-    .then((result) => {
-      res.json({
-        data: result,
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    if (req.body.customerName !== undefined && !isValidCustomer(req.body.customerName)) {
+      return res.status(400).json({ message: "Customer Name is required." });
+    }
+    const existingPos = await posSchema.findById(req.params.id).lean();
+    const updatePayload = { ...req.body };
+    delete updatePayload._id;
+    delete updatePayload.__v;
+    if (existingPos) {
+      const merged = { ...existingPos, ...updatePayload };
+      const posNorm = normalizePosBalances(merged);
+      updatePayload.balanceDue = posNorm.balanceDue;
+      updatePayload.status = posNorm.status;
+    }
+    const result = await posSchema.findByIdAndUpdate(
+      req.params.id,
+      { $set: updatePayload },
+      { new: true }
+    );
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // Delete single pos

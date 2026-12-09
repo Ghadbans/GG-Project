@@ -1206,7 +1206,7 @@ function CustomerInformationView() {
           setEstimate(estimates);
           var invoices = (_invoiceResponse$data = invoiceResponse.data) !== null && _invoiceResponse$data !== void 0 && _invoiceResponse$data.data ? [...invoiceResponse.data.data].reverse() : [];
           setInvoice(invoices);
-          setInvoice1(invoices.filter(row => row.status === 'Sent' || row.status === 'Paid' || row.status === 'Partially-Paid'));
+          setInvoice1(invoices.filter(row => ['sent', 'paid', 'partially-paid', 'pending'].includes(String(row.status || '').trim().toLowerCase())));
           var purchases = (_purChaseResponse$dat = purChaseResponse.data) !== null && _purChaseResponse$dat !== void 0 && _purChaseResponse$dat.data ? [...purChaseResponse.data.data].reverse() : [];
           setPurchase(purchases);
           var maintenances = (_maintenanceResponse$ = maintenanceResponse.data) !== null && _maintenanceResponse$ !== void 0 && _maintenanceResponse$.data ? [...maintenanceResponse.data.data].reverse() : [];
@@ -1292,14 +1292,17 @@ function CustomerInformationView() {
     });
   });
   posHistory.forEach(row => {
-    var usdAmount = row.rate > 0 ? row.totalInvoice / row.rate : 0;
+    var posSt = String(row.status || '').trim().toLowerCase();
+    if (posSt === 'refunded' || posSt === 'void') return;
+    var safePosRate = Number(row.rate || 0) > 0 ? Number(row.rate) : 2800;
+    var usdAmount = Number(row.totalInvoice || 0) / safePosRate;
     statement.push({
       type: 'POS',
       date: row.invoiceDate || row.paymentDate,
       number: row.factureNumber,
       defect: 'POS Sale',
       amount: usdAmount,
-      payment: row.status === 'Paid' ? usdAmount : row.TotalAmountPaid / row.rate,
+      payment: posSt === 'paid' ? usdAmount : Number(row.TotalAmountPaid || 0) / safePosRate,
       status: row.status
     });
   });
@@ -1323,7 +1326,7 @@ function CustomerInformationView() {
   }, [fromDate, endDate]);
   var previousYear = new Date(startDate).getFullYear() - 1;
   var prevBalance = 0;
-  statement.forEach(row => {
+  [...statement].sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0)).forEach(row => {
     var credit = 0;
     var transaction = new Date(row.date).getFullYear();
     if (transaction <= previousYear) {

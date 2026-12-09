@@ -646,13 +646,13 @@ function PaymentInformationForm() {
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-payment`, data);
       if (res) {
+        // Rule 152: Backend POST /create-payment atomically syncs invoice balances & customer credit
         invalidateCache('/payment');
+        invalidateCache('/invoice');
+        invalidateCache('/customer');
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.paymentNumber
         handleCreateNotification(ReferenceInfo, ReferenceInfoNumber)
-        // handleOpen();
-        handleUpdateInvoice();
-        handleUpdateCredit();
         handleOpen();
       }
     } catch (error) {

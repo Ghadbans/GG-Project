@@ -2207,7 +2207,7 @@ function ItemPurchaseViewAdmin() {
           return sum + (parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
         }, 0);
         var newStatus = 'UnPaid';
-        if (totalPaidUSD >= totalWithTax - 0.01) newStatus = 'Paid';else if (totalPaidUSD > 0) newStatus = 'Partially-Paid';
+        if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
         // 1. Update Item Purchase
         var _id = latestIPData._id,
@@ -2253,13 +2253,14 @@ function ItemPurchaseViewAdmin() {
           return sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
         }, 0);
         var newStatus = 'UnPaid';
-        if (totalPaidUSD >= totalWithTax - 0.01) newStatus = 'Paid';else if (totalPaidUSD > 0) newStatus = 'Partially-Paid';
+        if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
         var _id = latestIPData._id,
           restData = _objectWithoutProperties(latestIPData, _excluded5);
         yield axios__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/update-itemPurchase/").concat(selectedPurchase._id), _objectSpread(_objectSpread({}, restData), {}, {
           payments: updatedPayments,
           status: newStatus
         }));
+        (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_37__/* .invalidateCache */ .gm)('/itemPurchase');
         setItemPurchase(prev => prev.map(item => item._id === selectedPurchase._id ? _objectSpread(_objectSpread({}, item), {}, {
           status: newStatus,
           payments: updatedPayments

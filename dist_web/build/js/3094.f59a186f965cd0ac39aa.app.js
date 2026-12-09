@@ -1006,19 +1006,21 @@ function PosRefundModal(_ref) {
       // Keep original sale cash received intact so sales row stays positive
       var origTotalFC = parseFloat(posData.totalFC || 0) < 0 ? parseFloat(posData.totalFC || 0) + parseFloat(posData.refundedCashFC || 0) + givenCashFC : parseFloat(posData.totalFC || 0);
       var origTotalUSD = parseFloat(posData.totalUSD || 0) < 0 ? parseFloat(posData.totalUSD || 0) + parseFloat(posData.refundedCashUSD || 0) + givenCashUSD : parseFloat(posData.totalUSD || 0);
+      var newTotalAmountPaid = Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC);
+      var newBalanceDue = newStatus === 'Refunded' ? 0 : Math.max(0, Math.round((newTotalInvoice - newTotalAmountPaid) * 100) / 100);
       var payload = {
         items: newItems.map(_ref4 => {
           var refundInput = _ref4.refundInput,
             rest = _objectWithoutProperties(_ref4, _excluded);
           return rest;
         }),
-        TotalAmountPaid: Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC),
+        TotalAmountPaid: newTotalAmountPaid,
         subTotal: newSubTotal,
         totalInvoice: newTotalInvoice,
         totalFC: origTotalFC,
         totalUSD: origTotalUSD,
         remaining: 0,
-        balanceDue: 0,
+        balanceDue: newBalanceDue,
         status: newStatus,
         tax: posData.tax,
         refundedAmountFC: (parseFloat(posData.refundedAmountFC) || 0) + refundFC,

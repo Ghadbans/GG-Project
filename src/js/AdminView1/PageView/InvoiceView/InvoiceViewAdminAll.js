@@ -606,17 +606,20 @@ function InvoiceViewAdminAll() {
         const projectIdsSet = new Set(relatedProjectIds);
 
         const formatDate = resPayment.data?.data?.map(row => {
-          const directPayments = row.TotalAmount?.filter((Item) => Item.id === id || (invoiceNumber && Number(Item.Ref) === Number(invoiceNumber))) || [];
-          const projectPayments = row.reason === "Project" ? (row.TotalAmount?.filter((Item) => projectIdsSet.has(Item.id)) || []) : [];
+          // Rule 152: Match strictly direct invoice payments (never pull P-### project credit deposits)
+          const directPayments = row.TotalAmount?.filter((Item) => Item.id === id) || [];
           return {
             ...row,
-            TotalAmount: [...directPayments, ...projectPayments]
+            TotalAmount: directPayments
           };
-        }).filter(row => (row.TotalAmount?.length || 0) > 0 && row.status !== 'Voided') || [];
+        }).filter(row => (row.TotalAmount?.length || 0) > 0 && row.status !== 'Voided' && row.status !== 'Void') || [];
 
         setRelatedPaymentInfo(formatDate);
-        const totalPaidAll = formatDate.reduce((sum, row) => sum + (row.TotalAmount || []).reduce((s, item) => s + parseFloat(item.total || item.amount || 0), 0), 0);
-        const roundedPaid = Math.round(totalPaidAll * 100) / 100;
+        const totalPaidAll = formatDate.reduce((sum, row) => {
+          const sign = row.transactionType === 'Refund' ? -1 : 1;
+          return sum + sign * (row.TotalAmount || []).reduce((s, item) => s + parseFloat(item.total || item.amount || 0), 0);
+        }, 0);
+        const roundedPaid = Math.max(0, Math.round(totalPaidAll * 100) / 100);
 
         setTotalAmountPaidInvoice(formatDate.map((row) => ({
           totalAP: (row.TotalAmount || []).reduce((sum, item) => sum + parseFloat(item.total || item.amount || 0), 0)
@@ -911,9 +914,10 @@ function InvoiceViewAdminAll() {
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-payment`, data);
       if (res) {
+        // Rule 152: Backend POST /create-payment atomically syncs invoice balances & customer credit
         invalidateCache('/payment');
-        handleUpdateInvoice();
-        handleUpdateCredit();
+        invalidateCache('/invoice');
+        invalidateCache('/customer');
         handleOpenPaymentModal();
       }
     } catch (error) {

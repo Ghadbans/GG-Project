@@ -613,9 +613,11 @@ function InvoiceFormUpdate() {
     setOpenBack(false);
   };
   {/** item start */ }
-  let status = ''
+  let status = statusInfo || 'Sent';
+  const statusLower = String(statusInfo || '').trim().toLowerCase();
+  const isExemptStatus = ['void', 'voided', 'decline', 'declined', 'free of charge'].includes(statusLower);
   const diffStatus = Math.round((parseFloat(totalInvoice) - parseFloat(total || 0)) * 100) / 100;
-  if (statusInfo === 'Paid' || statusInfo === 'Partially-Paid' || statusInfo === 'Sent') {
+  if (!isExemptStatus && (statusInfo === 'Paid' || statusInfo === 'Partially-Paid' || statusInfo === 'Sent')) {
     if (diffStatus <= 0 && parseFloat(totalInvoice) !== 0) {
       status = 'Paid'
     } else if (parseFloat(total || 0) > 0 && diffStatus > 0) {
@@ -839,6 +841,8 @@ function InvoiceFormUpdate() {
       return;
     }
     const itemsWithoutData = items.map(({ data, contentType, ...rest }) => rest);
+    // Rule 152: Never send client-cached total (paid) or balanceDue on invoice update;
+    // the backend derives them authoritatively from linked non-voided payments.
     const data = {
       customerName,
       invoiceNumber,
@@ -846,8 +850,7 @@ function InvoiceFormUpdate() {
       invoiceDefect,
       items: itemsWithoutData,
       subTotal,
-      total, status, invoiceDate, invoiceDueDate,
-      balanceDue,
+      status, invoiceDate, invoiceDueDate,
       totalW, invoiceName,
       noteInfo, actionTaken,
       note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms, updateS: false
@@ -855,22 +858,12 @@ function InvoiceFormUpdate() {
 
     if (navigator.onLine) {
       try {
-        // Fetch current state from server
-        const currentRes = await axios.get(`${ENDPOINT_URL}/get-invoice/${id}`);
-        const currentInvoice = currentRes.data.data;
-
-        // Merge local changes with server state
-        const updatedData = {
-          ...currentInvoice,
-          ...data,
-          updateS: false
-        };
-
-        const res = await axios.put(`${ENDPOINT_URL}/update-invoice/${id}`, updatedData);
+        const res = await axios.put(`${ENDPOINT_URL}/update-invoice/${id}`, data);
         if (res) {
+          const syncedDoc = res.data?.data || data;
           handleCreateComment();
           await db.invoiceSchema.update(data.invoiceNumber, {
-            ...updatedData,
+            ...syncedDoc,
             updateS: true
           });
           handleOpen();

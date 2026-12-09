@@ -1692,19 +1692,22 @@ function InvoiceViewAdminAll() {
           }).filter(Boolean);
           var projectIdsSet = new Set(relatedProjectIds);
           var formatDate = ((_resPayment$data = resPayment.data) === null || _resPayment$data === void 0 || (_resPayment$data = _resPayment$data.data) === null || _resPayment$data === void 0 ? void 0 : _resPayment$data.map(row => {
-            var _row$TotalAmount, _row$TotalAmount2;
-            var directPayments = ((_row$TotalAmount = row.TotalAmount) === null || _row$TotalAmount === void 0 ? void 0 : _row$TotalAmount.filter(Item => Item.id === id || invoiceNumber && Number(Item.Ref) === Number(invoiceNumber))) || [];
-            var projectPayments = row.reason === "Project" ? ((_row$TotalAmount2 = row.TotalAmount) === null || _row$TotalAmount2 === void 0 ? void 0 : _row$TotalAmount2.filter(Item => projectIdsSet.has(Item.id))) || [] : [];
+            var _row$TotalAmount;
+            // Rule 152: Match strictly direct invoice payments (never pull P-### project credit deposits)
+            var directPayments = ((_row$TotalAmount = row.TotalAmount) === null || _row$TotalAmount === void 0 ? void 0 : _row$TotalAmount.filter(Item => Item.id === id)) || [];
             return _objectSpread(_objectSpread({}, row), {}, {
-              TotalAmount: [...directPayments, ...projectPayments]
+              TotalAmount: directPayments
             });
           }).filter(row => {
-            var _row$TotalAmount3;
-            return (((_row$TotalAmount3 = row.TotalAmount) === null || _row$TotalAmount3 === void 0 ? void 0 : _row$TotalAmount3.length) || 0) > 0 && row.status !== 'Voided';
+            var _row$TotalAmount2;
+            return (((_row$TotalAmount2 = row.TotalAmount) === null || _row$TotalAmount2 === void 0 ? void 0 : _row$TotalAmount2.length) || 0) > 0 && row.status !== 'Voided' && row.status !== 'Void';
           })) || [];
           setRelatedPaymentInfo(formatDate);
-          var totalPaidAll = formatDate.reduce((sum, row) => sum + (row.TotalAmount || []).reduce((s, item) => s + parseFloat(item.total || item.amount || 0), 0), 0);
-          var roundedPaid = Math.round(totalPaidAll * 100) / 100;
+          var totalPaidAll = formatDate.reduce((sum, row) => {
+            var sign = row.transactionType === 'Refund' ? -1 : 1;
+            return sum + sign * (row.TotalAmount || []).reduce((s, item) => s + parseFloat(item.total || item.amount || 0), 0);
+          }, 0);
+          var roundedPaid = Math.max(0, Math.round(totalPaidAll * 100) / 100);
           setTotalAmountPaidInvoice(formatDate.map(row => ({
             totalAP: (row.TotalAmount || []).reduce((sum, item) => sum + parseFloat(item.total || item.amount || 0), 0)
           })));
@@ -2046,9 +2049,10 @@ function InvoiceViewAdminAll() {
       try {
         var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-payment"), data);
         if (res) {
+          // Rule 152: Backend POST /create-payment atomically syncs invoice balances & customer credit
           (0,apiCache/* invalidateCache */.gm)('/payment');
-          handleUpdateInvoice();
-          handleUpdateCredit();
+          (0,apiCache/* invalidateCache */.gm)('/invoice');
+          (0,apiCache/* invalidateCache */.gm)('/customer');
           handleOpenPaymentModal();
         }
       } catch (error) {
