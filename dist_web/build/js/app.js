@@ -4960,6 +4960,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 52653
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"
+}), 'Visibility'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 42032
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -91347,25 +91367,26 @@ function RevenueExpensesAll(_ref3) {
   {/** Month Filter End */}
   var monthArray = [];
   if (type === 'Revenue' || type === 'Net Income' || type === 'All' || !type) {
-    filterMonthAllInvoices === null || filterMonthAllInvoices === void 0 || filterMonthAllInvoices.filter(r => r.status && !['Draft', 'Decline', 'Void', 'Free of Charge'].includes(r.status)).forEach(row => {
-      var _row$customerName;
+    filterMonthAllInvoices === null || filterMonthAllInvoices === void 0 || filterMonthAllInvoices.filter(r => r.status && !['draft', 'decline', 'void', 'voided', 'free of charge'].includes(String(r.status).trim().toLowerCase())).forEach(row => {
+      var _row$customerName, _row$customerName2;
       monthArray.push({
         type: 'Direct Invoice',
         date: row.invoiceDate,
         number: row.invoiceNumber,
-        description: "Invoice for ".concat(((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || 'Customer'),
+        description: "Invoice for ".concat(((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.Customer) || 'Customer'),
         amount: parseFloat(row.totalInvoice || 0),
         payment: parseFloat(row.total || 0)
       });
     });
     filterMonthPOS === null || filterMonthPOS === void 0 || filterMonthPOS.forEach(row => {
+      var safePosRate = parseFloat(row.rate) > 0 ? parseFloat(row.rate) : systemRate > 1 ? systemRate : 2800;
       monthArray.push({
         type: 'POS Invoice',
         date: row.invoiceDate,
         number: row.factureNumber,
         description: 'POS Sale',
-        amount: parseFloat(row.totalInvoice || 0) / (parseFloat(row.rate) || 1),
-        payment: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / (parseFloat(row.rate) || 1)
+        amount: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / safePosRate,
+        payment: parseFloat(row.TotalAmountPaid || row.totalInvoice || 0) / safePosRate
       });
     });
   }
@@ -91450,9 +91471,9 @@ function RevenueExpensesAll(_ref3) {
   }
   if (type === 'Credit Accounts') {
     filterMonthPayment === null || filterMonthPayment === void 0 || filterMonthPayment.forEach(row => {
-      var _row$customerName2;
+      var _row$customerName3;
       if (row.status === 'Voided') return;
-      var custName = ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.customerName) || row.clientName || 'Customer';
+      var custName = ((_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.customerName) || row.clientName || 'Customer';
       if (row.modes === 'Credit' || row.modes === 'Cash' && parseFloat(row.remaining || 0) > 0 || row.modes === 'Bank Transfer' && parseFloat(row.remaining || 0) > 0) {
         if (parseFloat(row.remaining || 0) > 0) {
           monthArray.push({
@@ -126427,7 +126448,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.50"};
+module.exports = {"rE":"3.7.51"};
 
 /***/ },
 
@@ -126559,7 +126580,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"6b7a46b223652b5353aa","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"a4baef99950fa74a0ea0","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"1997c8d1deada7345a5e","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"719fd54e91d1d68dd716","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"9b93edbf86b6916a2917","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"e2957199a93804f89aea","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"9773939d2ba9ab6fc735","2835":"5b4521701b9a329b5216","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"bcbcd635025ef2343567","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"d54bf8dbbb6f37f4e5f1","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"dd72fffd4a97763383c6","4001":"b4cb2fff74fed0664532","4006":"8680b74d9059bbde3b23","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"a552e28e77ba35bf5b41","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"30bfd4b2d8c7168397e7","5754":"118ae67f8624ed9aa09d","5824":"1997c8d1deada7345a5e","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"0e7169963fd7d62c902c","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"d5fadd43faf58910c50c","7384":"f69f87f0ef8710fa728a","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"a83a78fe9fb772ced576","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"378d44d602e040a88964","7757":"994d309c3325c408c6d9","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"082ae9ad7840fa1beeda","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"069d56b0af179449c864","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"78ffd620b3a4c1bae890","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"612a60334cab6c8d725a","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"a49eb5631d5d99a333c2","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -135551,6 +135572,7 @@ var VatAccountView = _ref => {
     expenses = _ref$expenses === void 0 ? [] : _ref$expenses,
     _ref$itemPurchase = _ref.itemPurchase,
     itemPurchase = _ref$itemPurchase === void 0 ? [] : _ref$itemPurchase,
+    selectedYear = _ref.selectedYear,
     onAction = _ref.onAction;
   var componentRef = (0,react.useRef)();
   var _useState = (0,react.useState)(0),
@@ -135572,93 +135594,93 @@ var VatAccountView = _ref => {
 
   // Helper functions for robust data extraction
   var hasTva = item => {
-    return item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA || false;
+    return Boolean(item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA);
   };
   var getTaxAmount = (item, totalVal) => {
     var taxVal = Number(item.tax || item.taxUSd || item.taxUSD || item.taxAmount || item.vatAmount || item.TvaAmount || 0);
-    if (taxVal > 0) return taxVal;
+    if (taxVal > 0) return Math.round(taxVal * 100) / 100;
 
-    // Fallback calculation if tax field is missing but TVA flag is set
+    // Tax-inclusive 16% TVA extraction: gross * (16 / 116)
     if (hasTva(item) && totalVal > 0) {
-      return Math.round(totalVal * 0.16 * 100) / 100;
+      return Math.round(totalVal * (16 / 116) * 100) / 100;
     }
     return 0;
   };
   var getItemAmount = item => {
-    return Number(item.totalUSD || item.total || item.amount || 0);
+    var usd = Number(item.totalUSD);
+    if (Number.isFinite(usd) && usd > 0) return usd;
+    var tot = Number(item.totalInvoice || item.total || item.amount || 0);
+    return Number.isFinite(tot) ? tot : 0;
+  };
+  var isInTargetYear = rawDate => {
+    if (startDate || endDate) return true;
+    if (!selectedYear) return true;
+    if (!rawDate) return false;
+    return dayjs_min_default()(rawDate).format('YYYY') === String(selectedYear);
+  };
+  var formatRef = (prefix, val, fallback) => {
+    if (!val) return fallback;
+    var s = String(val).trim();
+    return s.toUpperCase().startsWith(prefix.toUpperCase()) ? s : "".concat(prefix).concat(s);
   };
 
-  // Combine and format all VAT-related transactions
+  // Combine and format all VAT-related transactions (strictly year-scoped, zero double-counting)
   var vatTransactions = (0,react.useMemo)(() => {
     var transactions = [];
+    var excludedInvStatuses = new Set(['draft', 'decline', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
+    var activePosStatuses = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
 
-    // 1. VAT Collected (Payments/Invoices/POS) -> TVA +
-    payments.forEach(p => {
-      var totalVal = getItemAmount(p);
-      var taxAmount = getTaxAmount(p, totalVal);
-      if (taxAmount > 0 && p.status !== 'Voided') {
+    // 1. VAT Collected (Output TVA +) — Authoritatively from active Commercial Invoices + POS Sales
+    (allInvoices || []).forEach(inv => {
+      var st = String(inv.status || '').trim().toLowerCase();
+      if (!st || excludedInvStatuses.has(st)) return;
+      if (!isInTargetYear(inv.invoiceDate)) return;
+      var grossVal = Number(inv.totalInvoice || 0);
+      var taxAmount = getTaxAmount(inv, grossVal);
+      if (taxAmount > 0.005) {
+        var invRef = inv.invoiceName ? formatRef('INV-', inv.invoiceName, 'INV-N/A') : formatRef('INV-', String(inv.invoiceNumber || '').padStart(6, '0'), 'INV-N/A');
         transactions.push({
-          id: p._id || p.id,
-          date: p.paymentDate || p.createdAt,
+          id: inv._id || inv.id,
+          date: inv.invoiceDate,
           type: 'Collected (TVA +)',
-          source: p.paymentMethod === 'Cash' && p.transactionType === 'POS' ? 'POS Sale' : 'Invoice Payment',
-          reference: p.paymentNumber ? "PAY-".concat(p.paymentNumber) : p.ReferenceNumber ? "INV-".concat(p.ReferenceNumber) : p.invoiceNumber ? "INV-".concat(p.invoiceNumber) : 'N/A',
+          source: 'Commercial Invoice',
+          reference: invRef,
           amount: taxAmount,
-          rawDate: new Date(p.paymentDate || p.createdAt),
+          rawDate: new Date(inv.invoiceDate),
           isPositive: true
         });
       }
     });
 
-    // Add Paid Invoices (Quotations are never included)
-    allInvoices.forEach(inv => {
-      var totalVal = getItemAmount(inv);
-      var taxAmount = getTaxAmount(inv, totalVal);
-      if (taxAmount > 0 && String(inv.status || '').toLowerCase() === 'paid') {
-        var paymentRecordedTax = payments.some(p => p.status !== 'Voided' && (p.invoiceNumber === inv.invoiceName || p.ReferenceNumber === inv.invoiceName) && getTaxAmount(p, getItemAmount(p)) > 0);
-        if (!paymentRecordedTax) {
-          var invRef = inv.invoiceName ? String(inv.invoiceName).startsWith('INV-') ? inv.invoiceName : "INV-".concat(inv.invoiceName) : inv.invoiceNumber ? "INV-".concat(String(inv.invoiceNumber).padStart(6, '0')) : 'INV-N/A';
-          transactions.push({
-            id: inv._id || inv.id,
-            date: inv.invoiceDate,
-            type: 'Collected (TVA +)',
-            source: 'Paid Invoice',
-            reference: invRef,
-            amount: taxAmount,
-            rawDate: new Date(inv.invoiceDate),
-            isPositive: true
-          });
-        }
-      }
-    });
-
-    // Add Paid POS Sales
-    posInvoices.forEach(pos => {
+    // Add Active POS Sales (net of refunds, never double-counted with payments)
+    (posInvoices || []).forEach(pos => {
+      var st = String(pos.status || '').trim().toLowerCase();
+      if (!activePosStatuses.has(st)) return;
+      if (!isInTargetYear(pos.invoiceDate || pos.createdAt)) return;
+      var posRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
+      var grossUsd = Math.max(0, Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / posRate - (Number(pos.refundedAmountUSD || 0) || Number(pos.refundedAmountFC || 0) / posRate));
       var posTax = Number(pos.tax || 0);
-      if (posTax > 0 && String(pos.status || '').toLowerCase() === 'paid') {
-        var posRate = Number(pos.rate || 1) || 1;
-        var taxUsd = Math.round(posTax / posRate * 100) / 100;
-        if (taxUsd > 0) {
-          transactions.push({
-            id: pos._id || pos.id,
-            date: pos.invoiceDate || pos.createdAt,
-            type: 'Collected (TVA +)',
-            source: 'POS Sale',
-            reference: pos.factureNumber || 'POS',
-            amount: taxUsd,
-            rawDate: new Date(pos.invoiceDate || pos.createdAt),
-            isPositive: true
-          });
-        }
+      var taxUsd = posTax > 0 ? Math.round(posTax / posRate * 100) / 100 : hasTva(pos) && grossUsd > 0 ? Math.round(grossUsd * (16 / 116) * 100) / 100 : 0;
+      if (taxUsd > 0.005) {
+        transactions.push({
+          id: pos._id || pos.id,
+          date: pos.invoiceDate || pos.createdAt,
+          type: 'Collected (TVA +)',
+          source: 'POS Sale',
+          reference: formatRef('S-', pos.factureNumber, 'POS'),
+          amount: taxUsd,
+          rawDate: new Date(pos.invoiceDate || pos.createdAt),
+          isPositive: true
+        });
       }
     });
 
-    // 2. VAT Paid (Expenses) -> TVA -
-    expenses.forEach(e => {
+    // 2. VAT Paid (Input TVA -) — Daily Expenses
+    (expenses || []).forEach(e => {
+      if (!isInTargetYear(e.expenseDate)) return;
       var totalVal = getItemAmount(e);
       var taxAmount = getTaxAmount(e, totalVal);
-      if (taxAmount > 0) {
-        // Robust reference/category name access
+      if (taxAmount > 0.005) {
         var ref = e.description || 'Expense';
         if (e.expenseCategory) {
           var catName = typeof e.expenseCategory === 'object' ? e.expenseCategory.expensesCategory || e.expenseCategory.name : e.expenseCategory;
@@ -135669,7 +135691,7 @@ var VatAccountView = _ref => {
           date: e.expenseDate,
           type: 'Paid (TVA -)',
           source: 'Daily Expense',
-          reference: e.expenseNumber ? "D-".concat(e.expenseNumber) : ref,
+          reference: e.expenseNumber ? formatRef('D-', e.expenseNumber, ref) : ref,
           amount: taxAmount,
           rawDate: new Date(e.expenseDate),
           isPositive: false
@@ -135677,19 +135699,23 @@ var VatAccountView = _ref => {
       }
     });
 
-    // 3. VAT Paid (Purchases) -> TVA -
-    itemPurchase.forEach(p => {
+    // 3. VAT Paid (Input TVA -) — Item Purchases
+    (itemPurchase || []).forEach(p => {
+      var st = String(p.status || '').trim().toLowerCase();
+      if (st === 'voided' || st === 'void' || st === 'cancelled' || st === 'canceled') return;
+      var dt = p.itemPurchaseDate || p.itemOutDate || p.purchaseDate;
+      if (!isInTargetYear(dt)) return;
       var totalVal = getItemAmount(p);
       var taxAmount = getTaxAmount(p, totalVal);
-      if (taxAmount > 0 && p.status !== 'Voided') {
+      if (taxAmount > 0.005) {
         transactions.push({
           id: p._id || p.outNumber,
-          date: p.itemPurchaseDate || p.itemOutDate || p.purchaseDate,
+          date: dt,
           type: 'Paid (TVA -)',
           source: 'Item Purchase',
-          reference: p.itemPurchaseNumber ? "IP-".concat(p.itemPurchaseNumber) : p.purchaseNumber ? "IP-".concat(p.purchaseNumber) : p.outNumber ? "PO-".concat(p.outNumber) : 'Purchase',
+          reference: p.itemPurchaseNumber ? formatRef('IP-', p.itemPurchaseNumber, 'Purchase') : p.purchaseNumber ? formatRef('IP-', p.purchaseNumber, 'Purchase') : p.outNumber ? formatRef('PO-', p.outNumber, 'Purchase') : 'Purchase',
           amount: taxAmount,
-          rawDate: new Date(p.itemPurchaseDate || p.itemOutDate || p.purchaseDate),
+          rawDate: new Date(dt),
           isPositive: false
         });
       }
@@ -135712,7 +135738,7 @@ var VatAccountView = _ref => {
       sortedTransactions = sortedTransactions.filter(t => t.rawDate && t.rawDate.getTime() <= endLimit.getTime());
     }
     return sortedTransactions;
-  }, [payments, allInvoices, posInvoices, expenses, itemPurchase, startDate, endDate]);
+  }, [allInvoices, posInvoices, expenses, itemPurchase, selectedYear, startDate, endDate]);
   var totalCollected = vatTransactions.filter(t => t.isPositive).reduce((sum, t) => sum + t.amount, 0);
   var totalPaid = vatTransactions.filter(t => !t.isPositive).reduce((sum, t) => sum + t.amount, 0);
   var netVat = totalCollected - totalPaid;
@@ -136966,6 +136992,529 @@ function NotificationReportInfo(_ref3) {
   }), /*#__PURE__*/react.createElement(PrintFooter/* default */.A, null)));
 }
 /* harmony default export */ const DashboardInfo_NotificationReportInfo = (NotificationReportInfo);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
+var InputAdornment = __webpack_require__(25239);
+;// ./node_modules/@mui/icons-material/esm/Search.js
+"use client";
+
+
+
+/* harmony default export */ const esm_Search = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
+}), 'Search'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Visibility.js
+var esm_Visibility = __webpack_require__(52653);
+;// ./src/js/AdminView1/PageView/DashboardInfo/DashboardAuditDrilldown.js
+function DashboardAuditDrilldown_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function DashboardAuditDrilldown_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { DashboardAuditDrilldown_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { DashboardAuditDrilldown_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function DashboardAuditDrilldown_slicedToArray(r, e) { return DashboardAuditDrilldown_arrayWithHoles(r) || DashboardAuditDrilldown_iterableToArrayLimit(r, e) || DashboardAuditDrilldown_unsupportedIterableToArray(r, e) || DashboardAuditDrilldown_nonIterableRest(); }
+function DashboardAuditDrilldown_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function DashboardAuditDrilldown_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return DashboardAuditDrilldown_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? DashboardAuditDrilldown_arrayLikeToArray(r, a) : void 0; } }
+function DashboardAuditDrilldown_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function DashboardAuditDrilldown_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function DashboardAuditDrilldown_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+
+
+var MONTH_OPTIONS = ['All Months', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var fmtMoney = val => {
+  var num = Number(val);
+  var safe = Number.isFinite(num) ? num : 0;
+  var sign = safe < 0 ? '-' : '';
+  return "".concat(sign, "$").concat(Math.abs(safe).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }));
+};
+function DashboardAuditDrilldown(_ref) {
+  var _ref$metric = _ref.metric,
+    metric = _ref$metric === void 0 ? 'netRevenue' : _ref$metric,
+    year = _ref.year,
+    _ref$initialMonth = _ref.initialMonth,
+    initialMonth = _ref$initialMonth === void 0 ? '' : _ref$initialMonth,
+    onBack = _ref.onBack;
+  var printRef = (0,react.useRef)(null);
+  var _useState = (0,react.useState)(initialMonth || 'All Months'),
+    _useState2 = DashboardAuditDrilldown_slicedToArray(_useState, 2),
+    selectedMonth = _useState2[0],
+    setSelectedMonth = _useState2[1];
+  var _useState3 = (0,react.useState)(''),
+    _useState4 = DashboardAuditDrilldown_slicedToArray(_useState3, 2),
+    search = _useState4[0],
+    setSearch = _useState4[1];
+  var _useState5 = (0,react.useState)(true),
+    _useState6 = DashboardAuditDrilldown_slicedToArray(_useState5, 2),
+    loading = _useState6[0],
+    setLoading = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = DashboardAuditDrilldown_slicedToArray(_useState7, 2),
+    error = _useState8[0],
+    setError = _useState8[1];
+  var _useState9 = (0,react.useState)({
+      title: 'Financial Audit Drill-Down',
+      year: year || new Date().getFullYear(),
+      month: 'All Months',
+      count: 0,
+      total: 0,
+      rows: []
+    }),
+    _useState0 = DashboardAuditDrilldown_slicedToArray(_useState9, 2),
+    payload = _useState0[0],
+    setPayload = _useState0[1];
+  var _useState1 = (0,react.useState)(0),
+    _useState10 = DashboardAuditDrilldown_slicedToArray(_useState1, 2),
+    page = _useState10[0],
+    setPage = _useState10[1];
+  var _useState11 = (0,react.useState)(25),
+    _useState12 = DashboardAuditDrilldown_slicedToArray(_useState11, 2),
+    rowsPerPage = _useState12[0],
+    setRowsPerPage = _useState12[1];
+  (0,react.useEffect)(() => {
+    setSelectedMonth(initialMonth || 'All Months');
+    setPage(0);
+  }, [initialMonth, metric, year]);
+  (0,react.useEffect)(() => {
+    var active = true;
+    var fetchDrilldown = /*#__PURE__*/function () {
+      var _ref2 = DashboardAuditDrilldown_asyncToGenerator(function* () {
+        setLoading(true);
+        setError('');
+        try {
+          var _res$data;
+          var params = {
+            metric,
+            year: year || new Date().getFullYear()
+          };
+          if (selectedMonth && selectedMonth !== 'All Months') {
+            params.month = selectedMonth;
+          }
+          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/audit-drilldown"), {
+            params
+          });
+          if (active && res !== null && res !== void 0 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.data) {
+            setPayload(res.data.data);
+            setPage(0);
+          }
+        } catch (err) {
+          if (active) {
+            var _err$response;
+            setError((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || err.message || 'Failed to load audit drill-down');
+          }
+        } finally {
+          if (active) setLoading(false);
+        }
+      });
+      return function fetchDrilldown() {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    fetchDrilldown();
+    return () => {
+      active = false;
+    };
+  }, [metric, year, selectedMonth]);
+  var filteredRows = (0,react.useMemo)(() => {
+    var q = (search || '').trim().toLowerCase();
+    var rows = Array.isArray(payload.rows) ? payload.rows : [];
+    if (!q) return rows;
+    return rows.filter(r => {
+      var _r$amount;
+      var ref = String(r.reference || '').toLowerCase();
+      var party = String(r.party || '').toLowerCase();
+      var cat = String(r.category || '').toLowerCase();
+      var st = String(r.status || '').toLowerCase();
+      var amt = String((_r$amount = r.amount) !== null && _r$amount !== void 0 ? _r$amount : '').toLowerCase();
+      return ref.includes(q) || party.includes(q) || cat.includes(q) || st.includes(q) || amt.includes(q);
+    });
+  }, [payload.rows, search]);
+  var filteredTotal = (0,react.useMemo)(() => {
+    return Math.round(filteredRows.reduce((s, r) => s + (Number(r.amount) || 0), 0) * 100) / 100;
+  }, [filteredRows]);
+  var handlePrint = (0,lib.useReactToPrint)({
+    content: () => printRef.current,
+    documentTitle: "".concat(payload.title || 'Audit_Drilldown', "_").concat(payload.year),
+    pageStyle: '@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }'
+  });
+  var handleExportExcel = /*#__PURE__*/function () {
+    var _ref3 = DashboardAuditDrilldown_asyncToGenerator(function* () {
+      var wb = new (exceljs_min_default()).Workbook();
+      var ws = wb.addWorksheet('Audit Drill-Down');
+      ws.addRow([payload.title, "Year ".concat(payload.year), selectedMonth]);
+      ws.getRow(1).font = {
+        bold: true,
+        size: 13
+      };
+      ws.addRow([]);
+      ws.addRow(['Date', 'Reference', 'Party / Account', 'Category', 'Status', 'Amount (USD)', 'Gross / Ref (USD)']);
+      ws.getRow(3).font = {
+        bold: true
+      };
+      filteredRows.forEach(r => {
+        ws.addRow([r.date ? dayjs_min_default()(r.date).format('YYYY-MM-DD') : 'Live Balance', r.reference || '-', r.party || '-', r.category || '-', r.status || '-', Number(r.amount || 0), Number(r.subAmount || 0)]);
+      });
+      ws.addRow([]);
+      ws.addRow(['TOTAL', "".concat(filteredRows.length, " record(s)"), '', '', '', filteredTotal, '']);
+      ws.getRow(ws.rowCount).font = {
+        bold: true
+      };
+      var buf = yield wb.xlsx.writeBuffer();
+      (0,FileSaver_min.saveAs)(new Blob([buf], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      }), "GlobalGate_Audit_".concat(metric, "_").concat(payload.year, ".xlsx"));
+    });
+    return function handleExportExcel() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 2.5
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 2,
+      mb: 2.5
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: onBack,
+    sx: {
+      backgroundColor: '#ffffff',
+      border: '1px solid #cbd5e1',
+      '&:hover': {
+        backgroundColor: '#f1f5f9'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(ArrowBack/* default */.A, null)), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.35rem',
+      fontWeight: 800,
+      color: '#0f172a'
+    }
+  }, payload.title), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.85rem',
+      color: '#64748b'
+    }
+  }, "Year ", payload.year, " \xB7 ", selectedMonth, " \xB7 ", filteredRows.length, " underlying record(s)"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    size: "small",
+    sx: {
+      minWidth: 150,
+      backgroundColor: '#ffffff'
+    }
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Month"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    value: selectedMonth,
+    label: "Month",
+    onChange: e => setSelectedMonth(e.target.value)
+  }, MONTH_OPTIONS.map(m => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    key: m,
+    value: m
+  }, m)))), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    placeholder: "Search reference, client, supplier...",
+    value: search,
+    onChange: e => {
+      setSearch(e.target.value);
+      setPage(0);
+    },
+    sx: {
+      width: 250,
+      backgroundColor: '#ffffff'
+    },
+    InputProps: {
+      startAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "start"
+      }, /*#__PURE__*/react.createElement(esm_Search, {
+        sx: {
+          fontSize: 18,
+          color: '#64748b'
+        }
+      }))
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react.createElement(Print/* default */.A, null),
+    onClick: handlePrint,
+    sx: {
+      backgroundColor: '#ffffff'
+    }
+  }, "Print PDF"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    color: "success",
+    startIcon: /*#__PURE__*/react.createElement(Download, null),
+    onClick: handleExportExcel
+  }, "Excel"))), /*#__PURE__*/react.createElement("div", {
+    ref: printRef
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'none',
+      '@media print': {
+        display: 'block',
+        mb: 2
+      }
+    }
+  }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, null)), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    sx: {
+      mb: 2.5,
+      borderRadius: '8px',
+      border: '1px solid #cbd5e1',
+      overflow: 'hidden',
+      boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      backgroundColor: '#093170',
+      color: '#ffffff',
+      px: 2.5,
+      py: 1.25,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '13.5px',
+      fontWeight: 700
+    }
+  }, "Statement of Accounts \u2014 ", payload.title), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Year ".concat(payload.year, " \xB7 ").concat(selectedMonth),
+    size: "small",
+    sx: {
+      backgroundColor: 'rgba(255,255,255,0.18)',
+      color: '#ffffff',
+      fontWeight: 600
+    }
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 2,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 2,
+      backgroundColor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '12px',
+      color: '#64748b',
+      fontWeight: 600,
+      textTransform: 'uppercase'
+    }
+  }, "Verified Records"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.25rem',
+      fontWeight: 800,
+      color: '#0f172a'
+    }
+  }, filteredRows.length, " ", search ? "(of ".concat(payload.count, ")") : '')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      textAlign: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '12px',
+      color: '#64748b',
+      fontWeight: 600,
+      textTransform: 'uppercase'
+    }
+  }, "Reconciled Audit Total"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.45rem',
+      fontWeight: 800,
+      color: filteredTotal >= 0 ? '#059669' : '#dc2626'
+    }
+  }, fmtMoney(filteredTotal))))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    sx: {
+      borderRadius: '12px',
+      border: '1px solid #e2e8f0',
+      overflow: 'hidden'
+    }
+  }, loading ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      py: 8,
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 34
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      mt: 1.5,
+      color: '#64748b',
+      fontSize: '0.9rem'
+    }
+  }, "Reconciling underlying MongoDB records...")) : error ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      py: 6,
+      textAlign: 'center',
+      color: '#dc2626'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 600
+    }
+  }, error)) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    sx: {
+      maxHeight: 560
+    }
+  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
+    stickyHeader: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Date"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Reference"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Customer / Supplier / Account"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Category"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc'
+    }
+  }, "Audit Amount (USD)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center",
+    sx: {
+      fontWeight: 700,
+      backgroundColor: '#f8fafc',
+      '@media print': {
+        display: 'none'
+      }
+    }
+  }, "View"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, filteredRows.length === 0 ? /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: 7,
+    align: "center",
+    sx: {
+      py: 5,
+      color: '#64748b'
+    }
+  }, "No underlying records found for this filter.")) : filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row, idx) => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    key: "".concat(row._id, "-").concat(idx),
+    hover: true
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      whiteSpace: 'nowrap',
+      color: '#475569'
+    }
+  }, row.date ? dayjs_min_default()(row.date).format('DD/MM/YYYY') : 'Live'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      color: '#0f172a',
+      whiteSpace: 'nowrap'
+    }
+  }, row.reference), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      maxWidth: 260,
+      overflow: 'hidden',
+      textOverflow: 'ellipsis',
+      whiteSpace: 'nowrap'
+    }
+  }, row.party), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      color: '#475569'
+    }
+  }, row.category), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: row.status || '-',
+    size: "small",
+    variant: "outlined",
+    sx: {
+      fontSize: '11px'
+    }
+  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      fontWeight: 700,
+      whiteSpace: 'nowrap',
+      color: Number(row.amount || 0) >= 0 ? '#059669' : '#dc2626'
+    }
+  }, fmtMoney(row.amount)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center",
+    sx: {
+      '@media print': {
+        display: 'none'
+      }
+    }
+  }, row.detailRoute ? /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Open source record"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: row.detailRoute
+  }, /*#__PURE__*/react.createElement(esm_Visibility/* default */.A, {
+    sx: {
+      fontSize: 18,
+      color: '#202a5a'
+    }
+  }))) : '-')))))), /*#__PURE__*/react.createElement(TablePagination/* default */.A, {
+    rowsPerPageOptions: [15, 25, 50, 100],
+    component: "div",
+    count: filteredRows.length,
+    rowsPerPage: rowsPerPage,
+    page: page,
+    onPageChange: (_, newPage) => setPage(newPage),
+    onRowsPerPageChange: e => {
+      setRowsPerPage(parseInt(e.target.value, 10));
+      setPage(0);
+    },
+    sx: {
+      '@media print': {
+        display: 'none'
+      }
+    }
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'none',
+      '@media print': {
+        display: 'block',
+        mt: 2
+      }
+    }
+  }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, null))));
+}
 ;// ./src/js/utils/authUtils.js
 function authUtils_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function authUtils_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -137064,6 +137613,7 @@ function AdminHome_extends() { return AdminHome_extends = Object.assign ? Object
 function AdminHome_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = AdminHome_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function AdminHome_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -137528,6 +138078,39 @@ function AdminHome() {
     _useState52 = AdminHome_slicedToArray(_useState51, 2),
     date = _useState52[0],
     setDate = _useState52[1];
+  var _useState53 = (0,react.useState)(null),
+    _useState54 = AdminHome_slicedToArray(_useState53, 2),
+    financialSummary = _useState54[0],
+    setFinancialSummary = _useState54[1];
+  var _useState55 = (0,react.useState)('pnl'),
+    _useState56 = AdminHome_slicedToArray(_useState55, 2),
+    chartTab = _useState56[0],
+    setChartTab = _useState56[1]; // 'pnl' | 'cashflow'
+  var _useState57 = (0,react.useState)('netRevenue'),
+    _useState58 = AdminHome_slicedToArray(_useState57, 2),
+    auditMetric = _useState58[0],
+    setAuditMetric = _useState58[1];
+  var _useState59 = (0,react.useState)(''),
+    _useState60 = AdminHome_slicedToArray(_useState59, 2),
+    auditMonth = _useState60[0],
+    setAuditMonth = _useState60[1];
+  var mainChartContainerRef = react.useRef(null);
+  var _useState61 = (0,react.useState)(740),
+    _useState62 = AdminHome_slicedToArray(_useState61, 2),
+    mainChartWidth = _useState62[0],
+    setMainChartWidth = _useState62[1];
+  (0,react.useEffect)(() => {
+    var el = mainChartContainerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    var ro = new ResizeObserver(entries => {
+      for (var entry of entries) {
+        var w = Math.floor(entry.contentRect.width);
+        if (w > 320) setMainChartWidth(w);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   (0,react.useEffect)(() => {
     var fetchAll = /*#__PURE__*/function () {
       var _ref1 = AdminHome_asyncToGenerator(function* () {
@@ -137592,6 +138175,17 @@ function AdminHome() {
           }
         }
         try {
+          var targetYear = dayjs_min_default()(date).format('YYYY');
+          axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/financial-summary"), {
+            params: {
+              year: targetYear
+            }
+          }).then(resFin => {
+            var _resFin$data;
+            if (resFin !== null && resFin !== void 0 && (_resFin$data = resFin.data) !== null && _resFin$data !== void 0 && _resFin$data.data) {
+              setFinancialSummary(resFin.data.data);
+            }
+          }).catch(err => console.error('Error fetching dashboard financial summary:', err));
           safeGet("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer")).then(resCustomer => {
             var mappedCustomers = resCustomer.data.data.map(item => AdminHome_objectSpread(AdminHome_objectSpread({}, item), {}, {
               id: item._id,
@@ -138648,22 +139242,22 @@ function AdminHome() {
       }
     })))))
   }];
-  var _useState53 = (0,react.useState)(''),
-    _useState54 = AdminHome_slicedToArray(_useState53, 2),
-    monthAllRevenueExpenses = _useState54[0],
-    setMonthAllRevenueExpenses = _useState54[1];
-  var _useState55 = (0,react.useState)(1),
-    _useState56 = AdminHome_slicedToArray(_useState55, 2),
-    showInfo = _useState56[0],
-    setShowInfo = _useState56[1];
-  var _useState57 = (0,react.useState)(''),
-    _useState58 = AdminHome_slicedToArray(_useState57, 2),
-    infoName = _useState58[0],
-    setInfoName = _useState58[1];
-  var _useState59 = (0,react.useState)('All'),
-    _useState60 = AdminHome_slicedToArray(_useState59, 2),
-    metricType = _useState60[0],
-    setMetricType = _useState60[1];
+  var _useState63 = (0,react.useState)(''),
+    _useState64 = AdminHome_slicedToArray(_useState63, 2),
+    monthAllRevenueExpenses = _useState64[0],
+    setMonthAllRevenueExpenses = _useState64[1];
+  var _useState65 = (0,react.useState)(1),
+    _useState66 = AdminHome_slicedToArray(_useState65, 2),
+    showInfo = _useState66[0],
+    setShowInfo = _useState66[1];
+  var _useState67 = (0,react.useState)(''),
+    _useState68 = AdminHome_slicedToArray(_useState67, 2),
+    infoName = _useState68[0],
+    setInfoName = _useState68[1];
+  var _useState69 = (0,react.useState)('All'),
+    _useState70 = AdminHome_slicedToArray(_useState69, 2),
+    metricType = _useState70[0],
+    setMetricType = _useState70[1];
   var handleClick = function handleClick(e, monthI) {
     var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'All';
     setShowInfo(e);
@@ -138675,6 +139269,121 @@ function AdminHome() {
     }
     setMetricType(type);
   };
+  var openAuditDrilldown = function openAuditDrilldown(metric) {
+    var monthName = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+    setAuditMetric(metric);
+    setAuditMonth(monthName || '');
+    setShowInfo(16);
+  };
+  var fmtUsd = v => {
+    var n = Number(v);
+    var safe = Number.isFinite(n) ? n : 0;
+    var sign = safe < 0 ? '-' : '';
+    return "".concat(sign, "$").concat(Math.abs(safe).toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }));
+  };
+  var shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var zeroMonthly = shortMonths.map((s, idx) => ({
+    month: monthsOfYear[idx],
+    shortMonth: s,
+    total: 0
+  }));
+  var cfoPnl = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.pnl) || {
+    netRevenue: 0,
+    grossRevenue: 0,
+    cogs: 0,
+    grossProfit: 0,
+    grossMarginPct: 0,
+    dailyExpenses: 0,
+    dailyExpensesGross: 0,
+    payroll: 0,
+    opex: 0,
+    netProfit: 0,
+    netMarginPct: 0,
+    monthly: {
+      netRevenue: zeroMonthly,
+      cogs: zeroMonthly,
+      dailyExpenses: zeroMonthly,
+      payroll: zeroMonthly,
+      opex: zeroMonthly,
+      netProfit: zeroMonthly
+    }
+  };
+  var cfoCash = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.cashFlow) || {
+    cashIn: 0,
+    creditApplied: 0,
+    cashOut: 0,
+    supplierPayments: 0,
+    dailyExpensesCash: 0,
+    payrollCash: 0,
+    netCashFlow: 0,
+    monthly: {
+      cashIn: zeroMonthly,
+      creditApplied: zeroMonthly,
+      cashOut: zeroMonthly,
+      supplierPayments: zeroMonthly,
+      dailyExpensesCash: zeroMonthly,
+      payrollCash: zeroMonthly,
+      netCashFlow: zeroMonthly
+    }
+  };
+  var cfoBalance = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.balanceSheet) || {
+    accountsReceivable: 0,
+    accountsReceivableCount: 0,
+    accountsPayable: 0,
+    accountsPayableCount: 0,
+    customerCreditLiability: 0,
+    customerCreditCount: 0,
+    inventoryPurchasesYTD: 0,
+    inventoryPurchasesCount: 0,
+    monthlyInventoryPurchases: zeroMonthly
+  };
+  var cfoVat = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.vat) || {
+    collected: 0,
+    paid: 0,
+    netVat: 0,
+    status: 'Due'
+  };
+  var executiveDonutData = chartTab === 'pnl' ? [{
+    label: 'COGS',
+    value: Math.max(0, cfoPnl.cogs),
+    color: '#f59e0b'
+  }, {
+    label: 'Daily Expenses',
+    value: Math.max(0, cfoPnl.dailyExpenses),
+    color: '#dc2626'
+  }, {
+    label: 'Payroll',
+    value: Math.max(0, cfoPnl.payroll),
+    color: '#2563eb'
+  }, {
+    label: 'Net Profit',
+    value: Math.max(0, cfoPnl.netProfit),
+    color: '#16a34a'
+  }].filter(s => s.value > 0) : [{
+    label: 'True Cash In',
+    value: Math.max(0, cfoCash.cashIn),
+    color: '#059669'
+  }, {
+    label: 'Daily Exp. Out',
+    value: Math.max(0, cfoCash.dailyExpensesCash),
+    color: '#dc2626'
+  }, {
+    label: 'Supplier Paid',
+    value: Math.max(0, cfoCash.supplierPayments),
+    color: '#7c3aed'
+  }, {
+    label: 'Payroll Paid',
+    value: Math.max(0, cfoCash.payrollCash),
+    color: '#2563eb'
+  }].filter(s => s.value > 0);
+  var safeExecutiveDonutData = executiveDonutData.length > 0 ? executiveDonutData : [{
+    label: 'No Data',
+    value: 1,
+    color: '#e2e8f0'
+  }];
   if (isMobile) {
     return /*#__PURE__*/react.createElement(component_MobileDashboard, null);
   }
@@ -138956,78 +139665,119 @@ function AdminHome() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: '12px',
       marginBottom: '16px'
     }
   }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '1.4rem',
+      fontSize: '1.35rem',
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Financial Performance & Cash Flow"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, chartTab === 'pnl' ? 'Accrual Profit & Loss Performance' : 'Cash Flow Statement Performance'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '0.85rem',
+      fontSize: '0.84rem',
       color: '#64748b'
     }
-  }, "Monthly accrual revenue, operating expenses, cash collections, and net flow")), /*#__PURE__*/react.createElement("span", {
+  }, chartTab === 'pnl' ? 'Monthly Net Revenue (excl. VAT), matched COGS, Operating Expenses (Daily + Payroll), and Net Profit' : 'Monthly True Cash In (excl. Credit-Account offsets), True Cash Out (incl. prior-year supplier bills paid), and Net Cash Flow')), /*#__PURE__*/react.createElement("div", {
     style: {
-      padding: '6px 14px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: chartTab === 'pnl' ? 'contained' : 'outlined',
+    onClick: () => setChartTab('pnl'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '20px',
+      fontWeight: 700,
+      fontSize: '12px',
+      px: 2
+    }
+  }, "Accrual P&L"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: chartTab === 'cashflow' ? 'contained' : 'outlined',
+    onClick: () => setChartTab('cashflow'),
+    sx: {
+      textTransform: 'none',
+      borderRadius: '20px',
+      fontWeight: 700,
+      fontSize: '12px',
+      px: 2
+    }
+  }, "Cash Flow"), /*#__PURE__*/react.createElement("span", {
+    style: {
+      padding: '5px 12px',
       borderRadius: '20px',
       fontSize: '12px',
       fontWeight: 'bold',
       backgroundColor: '#e0e7ff',
       color: '#3730a3'
     }
-  }, "Year ", dayjs_min_default()(date).format('YYYY'))), /*#__PURE__*/react.createElement("div", {
+  }, "Year ", dayjs_min_default()(date).format('YYYY')))), /*#__PURE__*/react.createElement("div", {
+    ref: mainChartContainerRef,
     style: {
       width: '100%',
       overflowX: 'auto'
     }
   }, /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
-    width: open ? 680 : 820,
-    height: 330,
-    series: [{
-      data: normalizeSortArrayByMonthRevenue.map(row => row.total),
-      label: 'Revenue',
+    width: Math.max(mainChartWidth, 640),
+    height: 340,
+    margin: {
+      top: 50,
+      right: 24,
+      bottom: 32,
+      left: 68
+    },
+    series: chartTab === 'pnl' ? [{
+      data: cfoPnl.monthly.netRevenue.map(row => row.total),
+      label: 'Net Revenue',
       id: 'revId',
       color: '#16a34a'
     }, {
-      data: normalizeSortArrayByMonthTotalExpensesAllChart.map(row => row.total),
-      label: 'Expenses',
-      id: 'expId',
+      data: cfoPnl.monthly.cogs.map(row => row.total),
+      label: 'COGS',
+      id: 'cogsId',
+      color: '#f59e0b'
+    }, {
+      data: cfoPnl.monthly.opex.map(row => row.total),
+      label: 'Operating Exp.',
+      id: 'opexId',
       color: '#dc2626'
     }, {
-      data: normalizeSortArrayByMonthRevenue.map((row, i) => row.total - normalizeSortArrayByMonthTotalExpensesAllChart[i].total),
-      label: 'Net Income',
+      data: cfoPnl.monthly.netProfit.map(row => row.total),
+      label: 'Net Profit',
       id: 'netId',
       color: '#2563eb'
-    }, {
-      data: normalizeSortArrayByMonthCashInChart.map(row => row.total),
-      label: 'Cash In',
+    }] : [{
+      data: cfoCash.monthly.cashIn.map(row => row.total),
+      label: 'True Cash In',
       id: 'cashInId',
-      color: '#10b981'
+      color: '#059669'
     }, {
-      data: normalizeSortArrayByMonthCashOutChart.map(row => row.total),
-      label: 'Cash Out',
+      data: cfoCash.monthly.cashOut.map(row => row.total),
+      label: 'True Cash Out',
       id: 'cashOutId',
-      color: '#f87171'
+      color: '#e11d48'
     }, {
-      data: normalizeSortArrayByMonthCashInChart.map((row, i) => row.total - normalizeSortArrayByMonthCashOutChart[i].total),
-      label: 'Gross Cash Flow',
-      id: 'grossId',
+      data: cfoCash.monthly.netCashFlow.map(row => row.total),
+      label: 'Net Cash Flow',
+      id: 'netCashId',
       color: '#d97706'
-    }, {
-      data: sortArrayByMonthCreditAccounts.map(row => row.total),
-      label: 'Credit Accounts',
-      id: 'creditAccId',
-      color: '#0d47a1'
     }],
     xAxis: [{
       scaleType: 'point',
-      data: monthsOfYear
+      data: shortMonths,
+      tickLabelInterval: () => true
     }],
-    colors: palette1,
-    onAxisClick: (e, monthsOfYear) => handleClick(2, monthsOfYear)
+    onAxisClick: (e, axisData) => {
+      var idx = shortMonths.indexOf(axisData === null || axisData === void 0 ? void 0 : axisData.axisValue);
+      var fullMonth = idx >= 0 ? monthsOfYear[idx] : '';
+      openAuditDrilldown(chartTab === 'pnl' ? 'netProfit' : 'netCashFlow', fullMonth);
+    }
   })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
@@ -139051,11 +139801,11 @@ function AdminHome() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: '12px'
+      marginBottom: '10px'
     }
   }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '1.2rem',
+      fontSize: '1.15rem',
       fontWeight: 'bold',
       color: '#0f172a'
     }
@@ -139073,7 +139823,10 @@ function AdminHome() {
     views: ['year'],
     slotProps: {
       textField: {
-        size: 'small'
+        size: 'small',
+        sx: {
+          width: 130
+        }
       }
     }
   })))), /*#__PURE__*/react.createElement("div", {
@@ -139081,127 +139834,260 @@ function AdminHome() {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      my: 1
+      my: 0.5
     }
   }, /*#__PURE__*/react.createElement(PieChart/* PieChart */.r, {
     series: [{
-      paddingAngle: 4,
-      innerRadius: 42,
-      outerRadius: 68,
-      data
+      paddingAngle: 3,
+      innerRadius: 38,
+      outerRadius: 62,
+      data: safeExecutiveDonutData
     }],
-    colors: palette,
+    colors: safeExecutiveDonutData.map(d => d.color),
     margin: {
       top: 5,
       bottom: 5,
       left: 5,
       right: 5
     },
-    width: 200,
-    height: 160,
+    width: 185,
+    height: 140,
     legend: {
       hidden: true
     }
   })), /*#__PURE__*/react.createElement(Divider/* default */.A, {
     sx: {
-      my: 1.5
+      my: 1
     }
-  }), /*#__PURE__*/react.createElement("div", {
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '10.5px',
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      letterSpacing: '0.6px',
+      mb: 0.5
+    }
+  }, "Accrual Profit & Loss (Year ", dayjs_min_default()(date).format('YYYY'), ")"), /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
-      gap: '6px'
+      gap: '5px',
+      marginBottom: '10px'
     }
   }, [{
-    label: 'Revenue',
-    value: totalRevenue,
+    label: 'Net Revenue (Excl. VAT)',
+    sub: "Gross Billed (Incl. VAT): ".concat(fmtUsd(cfoPnl.grossRevenue)),
+    value: cfoPnl.netRevenue,
     color: '#16a34a',
     bg: '#dcfce7',
-    type: 'Revenue'
+    metric: 'netRevenue'
   }, {
-    label: 'Expenses',
-    value: totalExpenses,
-    color: '#dc2626',
-    bg: '#fee2e2',
-    type: 'Expenses'
-  }, {
-    label: 'Net Income',
-    value: netIncome,
-    color: '#2563eb',
-    bg: '#dbeafe',
-    type: 'Net Income'
-  }, {
-    label: 'Cash In',
-    value: totalCashIn,
-    color: '#059669',
-    bg: '#d1fae5',
-    type: 'Cash In'
-  }, {
-    label: 'Cash Out',
-    value: totalCashOut,
-    color: '#e11d48',
-    bg: '#ffe4e6',
-    type: 'Cash Out'
-  }, {
-    label: 'Gross Cash Flow',
-    value: grossCashFlow,
+    label: 'Direct Costs / COGS',
+    value: cfoPnl.cogs,
     color: '#d97706',
     bg: '#fef3c7',
-    type: 'Gross Cash Flow'
+    metric: 'cogs'
   }, {
-    label: 'Credit Accounts',
-    value: totalCreditAccounts,
-    color: '#0d47a1',
-    bg: '#e0e7ff',
-    type: 'Credit Accounts'
-  }].map(item => {
-    var _item$value;
-    return /*#__PURE__*/react.createElement("div", {
-      key: item.label,
-      onClick: () => handleClick(2, '', item.type),
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '6px 10px',
-        borderRadius: '8px',
-        cursor: 'pointer',
-        transition: 'all 0.2s',
-        backgroundColor: '#f8fafc'
-      },
-      onMouseEnter: e => e.currentTarget.style.backgroundColor = item.bg,
-      onMouseLeave: e => e.currentTarget.style.backgroundColor = '#f8fafc'
-    }, /*#__PURE__*/react.createElement("div", {
-      style: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px'
+    label: 'Operating Expenses (OpEx)',
+    value: cfoPnl.opex,
+    color: '#dc2626',
+    bg: '#fee2e2',
+    metric: 'opex'
+  }, {
+    label: "Net Profit (".concat(cfoPnl.netMarginPct.toFixed(1), "% Margin)"),
+    value: cfoPnl.netProfit,
+    color: cfoPnl.netProfit >= 0 ? '#2563eb' : '#dc2626',
+    bg: '#dbeafe',
+    metric: 'netProfit'
+  }].map(row => /*#__PURE__*/react.createElement("div", {
+    key: row.label,
+    onClick: () => openAuditDrilldown(row.metric),
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: '5px 10px',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      transition: 'all 0.2s',
+      backgroundColor: '#f8fafc'
+    },
+    onMouseEnter: e => e.currentTarget.style.backgroundColor = row.bg,
+    onMouseLeave: e => e.currentTarget.style.backgroundColor = '#f8fafc'
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '7px'
+    }
+  }, /*#__PURE__*/react.createElement("span", {
+    style: {
+      width: '9px',
+      height: '9px',
+      borderRadius: '50%',
+      backgroundColor: row.color
+    }
+  }), /*#__PURE__*/react.createElement("span", {
+    style: {
+      fontSize: '12.5px',
+      fontWeight: 600,
+      color: '#334155'
+    }
+  }, row.label)), row.sub && /*#__PURE__*/react.createElement("span", {
+    style: {
+      fontSize: '10.5px',
+      color: '#64748b',
+      marginLeft: '16px'
+    }
+  }, row.sub)), /*#__PURE__*/react.createElement("span", {
+    style: {
+      fontSize: '13px',
+      fontWeight: 'bold',
+      color: row.color,
+      whiteSpace: 'nowrap'
+    }
+  }, fmtUsd(row.value))))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '10.5px',
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      letterSpacing: '0.6px',
+      mb: 0.5
+    }
+  }, "Cash Flow Statement (Strict Liquidity)"), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '5px'
+    }
+  }, [{
+    label: 'True Cash In',
+    value: cfoCash.cashIn,
+    color: '#059669',
+    bg: '#d1fae5',
+    metric: 'cashIn'
+  }, {
+    label: 'True Cash Out',
+    value: cfoCash.cashOut,
+    color: '#e11d48',
+    bg: '#ffe4e6',
+    metric: 'cashOut'
+  }, {
+    label: 'Net Cash Flow',
+    value: cfoCash.netCashFlow,
+    color: cfoCash.netCashFlow >= 0 ? '#059669' : '#dc2626',
+    bg: '#fef3c7',
+    metric: 'netCashFlow'
+  }].map(row => /*#__PURE__*/react.createElement("div", {
+    key: row.label,
+    onClick: () => openAuditDrilldown(row.metric),
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      padding: '5px 10px',
+      borderRadius: '8px',
+      cursor: 'pointer',
+      transition: 'all 0.2s',
+      backgroundColor: '#f8fafc'
+    },
+    onMouseEnter: e => e.currentTarget.style.backgroundColor = row.bg,
+    onMouseLeave: e => e.currentTarget.style.backgroundColor = '#f8fafc'
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '7px'
+    }
+  }, /*#__PURE__*/react.createElement("span", {
+    style: {
+      width: '9px',
+      height: '9px',
+      borderRadius: '50%',
+      backgroundColor: row.color
+    }
+  }), /*#__PURE__*/react.createElement("span", {
+    style: {
+      fontSize: '12.5px',
+      fontWeight: 600,
+      color: '#334155'
+    }
+  }, row.label)), /*#__PURE__*/react.createElement("span", {
+    style: {
+      fontSize: '13px',
+      fontWeight: 'bold',
+      color: row.color,
+      whiteSpace: 'nowrap'
+    }
+  }, fmtUsd(row.value)))))))), [{
+    title: 'True Cash In (Liquidity)',
+    value: cfoCash.cashIn,
+    color: '#059669',
+    bg: '#d1fae5',
+    shadow: 'rgba(16, 185, 129, 0.2)',
+    data: cfoCash.monthly.cashIn,
+    metric: 'cashIn',
+    icon: /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
+      sx: {
+        color: '#059669',
+        fontSize: '24px'
       }
-    }, /*#__PURE__*/react.createElement("span", {
-      style: {
-        width: '10px',
-        height: '10px',
-        borderRadius: '50%',
-        backgroundColor: item.color
+    })
+  }, {
+    title: 'Daily Expenses (OpEx)',
+    value: cfoPnl.dailyExpenses,
+    color: '#dc2626',
+    bg: '#fee2e2',
+    shadow: 'rgba(239, 68, 68, 0.2)',
+    data: cfoPnl.monthly.dailyExpenses,
+    metric: 'dailyExpenses',
+    icon: /*#__PURE__*/react.createElement(ShoppingBagOutlined/* default */.A, {
+      sx: {
+        color: '#dc2626',
+        fontSize: '24px'
       }
-    }), /*#__PURE__*/react.createElement("span", {
-      style: {
-        fontSize: '13px',
-        fontWeight: '500',
-        color: '#334155'
+    })
+  }, {
+    title: 'Inventory / Stock Purchases',
+    value: cfoBalance.inventoryPurchasesYTD,
+    color: '#7c3aed',
+    bg: '#f3e8ff',
+    shadow: 'rgba(124, 58, 237, 0.2)',
+    data: cfoBalance.monthlyInventoryPurchases,
+    metric: 'inventoryPurchases',
+    icon: /*#__PURE__*/react.createElement(ShoppingCart, {
+      sx: {
+        color: '#7c3aed',
+        fontSize: '24px'
       }
-    }, item.label)), /*#__PURE__*/react.createElement("span", {
-      style: {
-        fontSize: '13px',
-        fontWeight: 'bold',
-        color: item.color
+    })
+  }, {
+    title: 'Payroll Expenses',
+    value: cfoPnl.payroll,
+    color: '#2563eb',
+    bg: '#dbeafe',
+    shadow: 'rgba(37, 99, 235, 0.2)',
+    data: cfoPnl.monthly.payroll,
+    metric: 'payrollAccrual',
+    icon: /*#__PURE__*/react.createElement(Payment/* default */.A, {
+      sx: {
+        color: '#2563eb',
+        fontSize: '24px'
       }
-    }, "$", (_item$value = item.value) === null || _item$value === void 0 ? void 0 : _item$value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
-  }))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    })
+  }].map(kpi => /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
-    lg: 3
+    lg: 3,
+    key: kpi.metric
   }, /*#__PURE__*/react.createElement(Card/* default */.A, {
     sx: {
       borderRadius: '16px',
@@ -139212,320 +140098,83 @@ function AdminHome() {
       transition: 'transform 0.2s, box-shadow 0.2s',
       '&:hover': {
         transform: 'translateY(-3px)',
-        boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.2)'
+        boxShadow: "0 8px 25px -4px ".concat(kpi.shadow)
       }
     },
-    onClick: () => handleClick(3, '')
+    onClick: () => openAuditDrilldown(kpi.metric)
   }, /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: '8px'
+      marginBottom: '6px'
     }
   }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '0.8rem',
-      fontWeight: 600,
+      fontSize: '0.75rem',
+      fontWeight: 700,
       color: '#64748b',
       textTransform: 'uppercase'
     }
-  }, "Cash In Collections"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, kpi.title), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '1.4rem',
+      fontSize: '1.35rem',
       fontWeight: 'bold',
-      color: '#059669',
+      color: kpi.color,
       mt: 0.5
     }
-  }, "$", totalCashIn === null || totalCashIn === void 0 ? void 0 : totalCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react.createElement("div", {
+  }, fmtUsd(kpi.value))), /*#__PURE__*/react.createElement("div", {
     style: {
       width: '42px',
       height: '42px',
       borderRadius: '12px',
-      backgroundColor: '#d1fae5',
+      backgroundColor: kpi.bg,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
-    sx: {
-      color: '#059669',
-      fontSize: '24px'
-    }
-  }))), /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
-    dataset: normalizeSortArrayByMonthCashInChart,
+  }, kpi.icon)), /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
+    dataset: kpi.data,
     xAxis: [{
       scaleType: 'point',
-      data: monthsOfYear
+      data: shortMonths,
+      tickLabelInterval: () => true
     }],
     series: [{
       dataKey: 'total',
       area: false,
-      color: '#059669'
+      color: kpi.color,
+      label: kpi.title
     }],
-    width: 240,
-    height: 110,
-    sx: {
-      ["& .".concat(LineElement/* lineElementClasses */.R9.root)]: {
-        stroke: '#059669',
-        strokeWidth: 2
-      },
-      ["& .".concat(markElementClasses/* markElementClasses */.Gk.root)]: {
-        display: 'none'
-      },
-      [".".concat(axisClasses/* axisClasses */.W.root)]: {
-        [".".concat(axisClasses/* axisClasses */.W.tick, ", .").concat(axisClasses/* axisClasses */.W.line, ", .").concat(axisClasses/* axisClasses */.W.tickLabel)]: {
-          display: 'none'
-        }
-      }
-    }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12,
-    sm: 6,
-    lg: 3
-  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
-    sx: {
-      borderRadius: '16px',
-      boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-      border: '1px solid #e2e8f0',
-      p: 2,
-      cursor: 'pointer',
-      transition: 'transform 0.2s, box-shadow 0.2s',
-      '&:hover': {
-        transform: 'translateY(-3px)',
-        boxShadow: '0 8px 25px -4px rgba(239, 68, 68, 0.2)'
+    margin: {
+      top: 10,
+      right: 12,
+      bottom: 20,
+      left: 12
+    },
+    height: 95,
+    slotProps: {
+      legend: {
+        hidden: true
       }
     },
-    onClick: () => handleClick(4, '')
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '8px'
-    }
-  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '0.8rem',
-      fontWeight: 600,
-      color: '#64748b',
-      textTransform: 'uppercase'
-    }
-  }, "Daily Expenses"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '1.4rem',
-      fontWeight: 'bold',
-      color: '#dc2626',
-      mt: 0.5
-    }
-  }, "$", totalDailyExpenses === null || totalDailyExpenses === void 0 ? void 0 : totalDailyExpenses.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      width: '42px',
-      height: '42px',
-      borderRadius: '12px',
-      backgroundColor: '#fee2e2',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(ShoppingBagOutlined/* default */.A, {
-    sx: {
-      color: '#dc2626',
-      fontSize: '24px'
-    }
-  }))), /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
-    dataset: normalizeSortArrayByMonthDailyExpensesChart,
-    xAxis: [{
-      scaleType: 'point',
-      data: monthsOfYear
-    }],
-    series: [{
-      dataKey: 'total',
-      area: false,
-      color: '#dc2626'
-    }],
-    width: 240,
-    height: 110,
     sx: {
       ["& .".concat(LineElement/* lineElementClasses */.R9.root)]: {
-        stroke: '#dc2626',
+        stroke: kpi.color,
         strokeWidth: 2
       },
       ["& .".concat(markElementClasses/* markElementClasses */.Gk.root)]: {
+        r: 2.5
+      },
+      [".".concat(axisClasses/* axisClasses */.W.left)]: {
         display: 'none'
       },
-      [".".concat(axisClasses/* axisClasses */.W.root)]: {
-        [".".concat(axisClasses/* axisClasses */.W.tick, ", .").concat(axisClasses/* axisClasses */.W.line, ", .").concat(axisClasses/* axisClasses */.W.tickLabel)]: {
-          display: 'none'
-        }
+      [".".concat(axisClasses/* axisClasses */.W.bottom, " .").concat(axisClasses/* axisClasses */.W.tickLabel)]: {
+        fontSize: '9px',
+        fill: '#64748b'
       }
     }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12,
-    sm: 6,
-    lg: 3
-  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
-    sx: {
-      borderRadius: '16px',
-      boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-      border: '1px solid #e2e8f0',
-      p: 2,
-      cursor: 'pointer',
-      transition: 'transform 0.2s, box-shadow 0.2s',
-      '&:hover': {
-        transform: 'translateY(-3px)',
-        boxShadow: '0 8px 25px -4px rgba(124, 58, 237, 0.2)'
-      }
-    },
-    onClick: () => handleClick(5, '')
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '8px'
-    }
-  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '0.8rem',
-      fontWeight: 600,
-      color: '#64748b',
-      textTransform: 'uppercase'
-    }
-  }, "Item Purchases"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '1.4rem',
-      fontWeight: 'bold',
-      color: '#7c3aed',
-      mt: 0.5
-    }
-  }, "$", totalItemPurchase === null || totalItemPurchase === void 0 ? void 0 : totalItemPurchase.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      width: '42px',
-      height: '42px',
-      borderRadius: '12px',
-      backgroundColor: '#f3e8ff',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(ShoppingCart, {
-    sx: {
-      color: '#7c3aed',
-      fontSize: '24px'
-    }
-  }))), /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
-    dataset: normalizeSortArrayByMonthItemPurchaseChart,
-    xAxis: [{
-      scaleType: 'point',
-      data: monthsOfYear
-    }],
-    series: [{
-      dataKey: 'total',
-      area: false,
-      color: '#7c3aed'
-    }],
-    width: 240,
-    height: 110,
-    sx: {
-      ["& .".concat(LineElement/* lineElementClasses */.R9.root)]: {
-        stroke: '#7c3aed',
-        strokeWidth: 2
-      },
-      ["& .".concat(markElementClasses/* markElementClasses */.Gk.root)]: {
-        display: 'none'
-      },
-      [".".concat(axisClasses/* axisClasses */.W.root)]: {
-        [".".concat(axisClasses/* axisClasses */.W.tick, ", .").concat(axisClasses/* axisClasses */.W.line, ", .").concat(axisClasses/* axisClasses */.W.tickLabel)]: {
-          display: 'none'
-        }
-      }
-    }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12,
-    sm: 6,
-    lg: 3
-  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
-    sx: {
-      borderRadius: '16px',
-      boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-      border: '1px solid #e2e8f0',
-      p: 2,
-      cursor: 'pointer',
-      transition: 'transform 0.2s, box-shadow 0.2s',
-      '&:hover': {
-        transform: 'translateY(-3px)',
-        boxShadow: '0 8px 25px -4px rgba(37, 99, 235, 0.2)'
-      }
-    },
-    onClick: () => handleClick(6, '')
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginBottom: '8px'
-    }
-  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '0.8rem',
-      fontWeight: 600,
-      color: '#64748b',
-      textTransform: 'uppercase'
-    }
-  }, "Payroll Expenses"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    sx: {
-      fontSize: '1.4rem',
-      fontWeight: 'bold',
-      color: '#2563eb',
-      mt: 0.5
-    }
-  }, "$", totalPayRoll === null || totalPayRoll === void 0 ? void 0 : totalPayRoll.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      width: '42px',
-      height: '42px',
-      borderRadius: '12px',
-      backgroundColor: '#dbeafe',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Payment/* default */.A, {
-    sx: {
-      color: '#2563eb',
-      fontSize: '24px'
-    }
-  }))), /*#__PURE__*/react.createElement(LineChart/* LineChart */.b, {
-    dataset: normalizeSortArrayByMonthPayRollChart,
-    xAxis: [{
-      scaleType: 'point',
-      data: monthsOfYear
-    }],
-    series: [{
-      dataKey: 'total',
-      area: false,
-      color: '#2563eb'
-    }],
-    width: 240,
-    height: 110,
-    sx: {
-      ["& .".concat(LineElement/* lineElementClasses */.R9.root)]: {
-        stroke: '#2563eb',
-        strokeWidth: 2
-      },
-      ["& .".concat(markElementClasses/* markElementClasses */.Gk.root)]: {
-        display: 'none'
-      },
-      [".".concat(axisClasses/* axisClasses */.W.root)]: {
-        [".".concat(axisClasses/* axisClasses */.W.tick, ", .").concat(axisClasses/* axisClasses */.W.line, ", .").concat(axisClasses/* axisClasses */.W.tickLabel)]: {
-          display: 'none'
-        }
-      }
-    }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement("div", {
@@ -139533,7 +140182,98 @@ function AdminHome() {
       display: 'flex',
       alignItems: 'center',
       gap: '10px',
-      marginTop: '16px',
+      marginTop: '8px',
+      marginBottom: '4px'
+    }
+  }, /*#__PURE__*/react.createElement(AccountBalance, {
+    sx: {
+      color: '#0f172a',
+      fontSize: '24px'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.25rem',
+      fontWeight: 'bold',
+      color: '#0f172a'
+    }
+  }, "Working Capital & Balance Sheet"))), [{
+    title: 'Accounts Receivable (AR)',
+    subtitle: "".concat(cfoBalance.accountsReceivableCount, " unpaid client invoice(s)"),
+    value: cfoBalance.accountsReceivable,
+    color: '#0284c7',
+    bg: '#e0f2fe',
+    metric: 'accountsReceivable'
+  }, {
+    title: 'Accounts Payable (AP)',
+    subtitle: "".concat(cfoBalance.accountsPayableCount, " unpaid supplier bill(s)"),
+    value: cfoBalance.accountsPayable,
+    color: '#b45309',
+    bg: '#fef3c7',
+    metric: 'accountsPayable'
+  }, {
+    title: 'Customer Credit Liability',
+    subtitle: "".concat(cfoBalance.customerCreditCount, " live canonical balance(s)"),
+    value: cfoBalance.customerCreditLiability,
+    color: '#0d47a1',
+    bg: '#e0e7ff',
+    metric: 'customerCredit'
+  }, {
+    title: 'Credit-Account Offsets (YTD)',
+    subtitle: 'Non-cash credit applied to invoices',
+    value: cfoCash.creditApplied,
+    color: '#475569',
+    bg: '#f1f5f9',
+    metric: 'creditApplied'
+  }].map(wc => /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    lg: 3,
+    key: wc.metric
+  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+    onClick: () => openAuditDrilldown(wc.metric),
+    sx: {
+      borderRadius: '14px',
+      boxShadow: '0 4px 15px -2px rgba(0,0,0,0.04)',
+      border: '1px solid #e2e8f0',
+      borderLeft: "4px solid ".concat(wc.color),
+      p: 2,
+      cursor: 'pointer',
+      transition: 'all 0.2s',
+      '&:hover': {
+        transform: 'translateY(-2px)',
+        boxShadow: '0 8px 20px -4px rgba(0,0,0,0.1)'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.76rem',
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase'
+    }
+  }, wc.title), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '1.35rem',
+      fontWeight: 800,
+      color: wc.color,
+      mt: 0.5
+    }
+  }, fmtUsd(wc.value)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.75rem',
+      color: '#64748b',
+      mt: 0.25
+    }
+  }, wc.subtitle)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '10px',
+      marginTop: '12px',
       marginBottom: '8px'
     }
   }, /*#__PURE__*/react.createElement(AccountBalance, {
@@ -139569,7 +140309,9 @@ function AdminHome() {
     style: {
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'space-between'
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: '12px'
     }
   }, /*#__PURE__*/react.createElement("div", {
     style: {
@@ -139598,12 +140340,12 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "VAT Statement Account"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "VAT Statement Account (", dayjs_min_default()(date).format('YYYY'), ")"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
-      fontSize: '0.85rem',
+      fontSize: '0.82rem',
       color: '#64748b'
     }
-  }, "Collected vs Paid Tax Reconciliation"))), /*#__PURE__*/react.createElement("div", {
+  }, "Collected (TVA +): ", fmtUsd(cfoVat.collected), " \xB7 Paid (TVA -): ", fmtUsd(cfoVat.paid)))), /*#__PURE__*/react.createElement("div", {
     style: {
       textAlign: 'right'
     }
@@ -139614,13 +140356,10 @@ function AdminHome() {
       borderRadius: '20px',
       fontWeight: 'bold',
       fontSize: '14px',
-      backgroundColor: netVat >= 0 ? '#dbeafe' : '#fee2e2',
-      color: netVat >= 0 ? '#1d4ed8' : '#b91c1c'
+      backgroundColor: cfoVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
+      color: cfoVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
     }
-  }, "$", Math.abs(netVat).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }), " ", netVat >= 0 ? '(Due)' : '(Credit)'))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd(Math.abs(cfoVat.netVat)), " (", cfoVat.status, ")"))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement("div", {
@@ -141110,7 +141849,13 @@ function AdminHome() {
     allInvoices: allInvoices,
     posInvoices: posInvoice,
     itemPurchase: itemPurchase,
+    selectedYear: dayjs_min_default()(date).format('YYYY'),
     onAction: setShowInfo
+  })) : '', showInfo === 16 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(DashboardAuditDrilldown, {
+    metric: auditMetric,
+    year: parseInt(dayjs_min_default()(date).format('YYYY'), 10),
+    initialMonth: auditMonth,
+    onBack: () => setShowInfo(1)
   })) : '') : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
     className: "projectSection1"
   }, /*#__PURE__*/react.createElement("div", {

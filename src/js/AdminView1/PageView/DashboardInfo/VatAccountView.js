@@ -34,6 +34,7 @@ const VatAccountView = ({
     posInvoices = [],
     expenses = [],
     itemPurchase = [],
+    selectedYear,
     onAction
 }) => {
     const componentRef = useRef();
@@ -44,104 +45,104 @@ const VatAccountView = ({
 
     // Helper functions for robust data extraction
     const hasTva = (item) => {
-        return item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA || false;
+        return Boolean(item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA);
     };
 
     const getTaxAmount = (item, totalVal) => {
         const taxVal = Number(item.tax || item.taxUSd || item.taxUSD || item.taxAmount || item.vatAmount || item.TvaAmount || 0);
-        if (taxVal > 0) return taxVal;
+        if (taxVal > 0) return Math.round(taxVal * 100) / 100;
 
-        // Fallback calculation if tax field is missing but TVA flag is set
+        // Tax-inclusive 16% TVA extraction: gross * (16 / 116)
         if (hasTva(item) && totalVal > 0) {
-            return Math.round(totalVal * 0.16 * 100) / 100;
+            return Math.round((totalVal * (16 / 116)) * 100) / 100;
         }
         return 0;
     };
 
     const getItemAmount = (item) => {
-        return Number(item.totalUSD || item.total || item.amount || 0);
+        const usd = Number(item.totalUSD);
+        if (Number.isFinite(usd) && usd > 0) return usd;
+        const tot = Number(item.totalInvoice || item.total || item.amount || 0);
+        return Number.isFinite(tot) ? tot : 0;
     };
 
-    // Combine and format all VAT-related transactions
+    const isInTargetYear = (rawDate) => {
+        if (startDate || endDate) return true;
+        if (!selectedYear) return true;
+        if (!rawDate) return false;
+        return dayjs(rawDate).format('YYYY') === String(selectedYear);
+    };
+
+    const formatRef = (prefix, val, fallback) => {
+        if (!val) return fallback;
+        const s = String(val).trim();
+        return s.toUpperCase().startsWith(prefix.toUpperCase()) ? s : `${prefix}${s}`;
+    };
+
+    // Combine and format all VAT-related transactions (strictly year-scoped, zero double-counting)
     const vatTransactions = useMemo(() => {
         let transactions = [];
+        const excludedInvStatuses = new Set(['draft', 'decline', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
+        const activePosStatuses = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
 
-        // 1. VAT Collected (Payments/Invoices/POS) -> TVA +
-        payments.forEach(p => {
-            const totalVal = getItemAmount(p);
-            const taxAmount = getTaxAmount(p, totalVal);
+        // 1. VAT Collected (Output TVA +) — Authoritatively from active Commercial Invoices + POS Sales
+        (allInvoices || []).forEach(inv => {
+            const st = String(inv.status || '').trim().toLowerCase();
+            if (!st || excludedInvStatuses.has(st)) return;
+            if (!isInTargetYear(inv.invoiceDate)) return;
 
-            if (taxAmount > 0 && p.status !== 'Voided') {
+            const grossVal = Number(inv.totalInvoice || 0);
+            const taxAmount = getTaxAmount(inv, grossVal);
+            if (taxAmount > 0.005) {
+                const invRef = inv.invoiceName
+                    ? formatRef('INV-', inv.invoiceName, 'INV-N/A')
+                    : formatRef('INV-', String(inv.invoiceNumber || '').padStart(6, '0'), 'INV-N/A');
                 transactions.push({
-                    id: p._id || p.id,
-                    date: p.paymentDate || p.createdAt,
+                    id: inv._id || inv.id,
+                    date: inv.invoiceDate,
                     type: 'Collected (TVA +)',
-                    source: p.paymentMethod === 'Cash' && p.transactionType === 'POS' ? 'POS Sale' : 'Invoice Payment',
-                    reference: p.paymentNumber ? `PAY-${p.paymentNumber}` : 
-                               p.ReferenceNumber ? `INV-${p.ReferenceNumber}` : 
-                               p.invoiceNumber ? `INV-${p.invoiceNumber}` : 'N/A',
+                    source: 'Commercial Invoice',
+                    reference: invRef,
                     amount: taxAmount,
-                    rawDate: new Date(p.paymentDate || p.createdAt),
+                    rawDate: new Date(inv.invoiceDate),
                     isPositive: true
                 });
             }
         });
 
-        // Add Paid Invoices (Quotations are never included)
-        allInvoices.forEach(inv => {
-            const totalVal = getItemAmount(inv);
-            const taxAmount = getTaxAmount(inv, totalVal);
+        // Add Active POS Sales (net of refunds, never double-counted with payments)
+        (posInvoices || []).forEach(pos => {
+            const st = String(pos.status || '').trim().toLowerCase();
+            if (!activePosStatuses.has(st)) return;
+            if (!isInTargetYear(pos.invoiceDate || pos.createdAt)) return;
 
-            if (taxAmount > 0 && String(inv.status || '').toLowerCase() === 'paid') {
-                const paymentRecordedTax = payments.some(
-                    p => p.status !== 'Voided' && (p.invoiceNumber === inv.invoiceName || p.ReferenceNumber === inv.invoiceName) && getTaxAmount(p, getItemAmount(p)) > 0
-                );
-                if (!paymentRecordedTax) {
-                    const invRef = inv.invoiceName
-                        ? (String(inv.invoiceName).startsWith('INV-') ? inv.invoiceName : `INV-${inv.invoiceName}`)
-                        : (inv.invoiceNumber ? `INV-${String(inv.invoiceNumber).padStart(6, '0')}` : 'INV-N/A');
-                    transactions.push({
-                        id: inv._id || inv.id,
-                        date: inv.invoiceDate,
-                        type: 'Collected (TVA +)',
-                        source: 'Paid Invoice',
-                        reference: invRef,
-                        amount: taxAmount,
-                        rawDate: new Date(inv.invoiceDate),
-                        isPositive: true
-                    });
-                }
-            }
-        });
-
-        // Add Paid POS Sales
-        posInvoices.forEach(pos => {
+            const posRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
+            const grossUsd = Math.max(0, (Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / posRate) - (Number(pos.refundedAmountUSD || 0) || (Number(pos.refundedAmountFC || 0) / posRate)));
             const posTax = Number(pos.tax || 0);
-            if (posTax > 0 && String(pos.status || '').toLowerCase() === 'paid') {
-                const posRate = Number(pos.rate || 1) || 1;
-                const taxUsd = Math.round((posTax / posRate) * 100) / 100;
-                if (taxUsd > 0) {
-                    transactions.push({
-                        id: pos._id || pos.id,
-                        date: pos.invoiceDate || pos.createdAt,
-                        type: 'Collected (TVA +)',
-                        source: 'POS Sale',
-                        reference: pos.factureNumber || 'POS',
-                        amount: taxUsd,
-                        rawDate: new Date(pos.invoiceDate || pos.createdAt),
-                        isPositive: true
-                    });
-                }
+            const taxUsd = posTax > 0
+                ? Math.round((posTax / posRate) * 100) / 100
+                : (hasTva(pos) && grossUsd > 0 ? Math.round((grossUsd * (16 / 116)) * 100) / 100 : 0);
+            if (taxUsd > 0.005) {
+                transactions.push({
+                    id: pos._id || pos.id,
+                    date: pos.invoiceDate || pos.createdAt,
+                    type: 'Collected (TVA +)',
+                    source: 'POS Sale',
+                    reference: formatRef('S-', pos.factureNumber, 'POS'),
+                    amount: taxUsd,
+                    rawDate: new Date(pos.invoiceDate || pos.createdAt),
+                    isPositive: true
+                });
             }
         });
 
-        // 2. VAT Paid (Expenses) -> TVA -
-        expenses.forEach(e => {
+        // 2. VAT Paid (Input TVA -) — Daily Expenses
+        (expenses || []).forEach(e => {
+            if (!isInTargetYear(e.expenseDate)) return;
             const totalVal = getItemAmount(e);
             const taxAmount = getTaxAmount(e, totalVal);
 
-            if (taxAmount > 0) {
-                // Robust reference/category name access
+            if (taxAmount > 0.005) {
                 let ref = e.description || 'Expense';
                 if (e.expenseCategory) {
                     const catName = typeof e.expenseCategory === 'object'
@@ -155,7 +156,7 @@ const VatAccountView = ({
                     date: e.expenseDate,
                     type: 'Paid (TVA -)',
                     source: 'Daily Expense',
-                    reference: e.expenseNumber ? `D-${e.expenseNumber}` : ref,
+                    reference: e.expenseNumber ? formatRef('D-', e.expenseNumber, ref) : ref,
                     amount: taxAmount,
                     rawDate: new Date(e.expenseDate),
                     isPositive: false
@@ -163,22 +164,27 @@ const VatAccountView = ({
             }
         });
 
-        // 3. VAT Paid (Purchases) -> TVA -
-        itemPurchase.forEach(p => {
+        // 3. VAT Paid (Input TVA -) — Item Purchases
+        (itemPurchase || []).forEach(p => {
+            const st = String(p.status || '').trim().toLowerCase();
+            if (st === 'voided' || st === 'void' || st === 'cancelled' || st === 'canceled') return;
+            const dt = p.itemPurchaseDate || p.itemOutDate || p.purchaseDate;
+            if (!isInTargetYear(dt)) return;
+
             const totalVal = getItemAmount(p);
             const taxAmount = getTaxAmount(p, totalVal);
 
-            if (taxAmount > 0 && p.status !== 'Voided') {
+            if (taxAmount > 0.005) {
                 transactions.push({
                     id: p._id || p.outNumber,
-                    date: p.itemPurchaseDate || p.itemOutDate || p.purchaseDate,
+                    date: dt,
                     type: 'Paid (TVA -)',
                     source: 'Item Purchase',
-                    reference: p.itemPurchaseNumber ? `IP-${p.itemPurchaseNumber}` : 
-                               p.purchaseNumber ? `IP-${p.purchaseNumber}` : 
-                               p.outNumber ? `PO-${p.outNumber}` : 'Purchase',
+                    reference: p.itemPurchaseNumber
+                        ? formatRef('IP-', p.itemPurchaseNumber, 'Purchase')
+                        : (p.purchaseNumber ? formatRef('IP-', p.purchaseNumber, 'Purchase') : (p.outNumber ? formatRef('PO-', p.outNumber, 'Purchase') : 'Purchase')),
                     amount: taxAmount,
-                    rawDate: new Date(p.itemPurchaseDate || p.itemOutDate || p.purchaseDate),
+                    rawDate: new Date(dt),
                     isPositive: false
                 });
             }
@@ -202,7 +208,7 @@ const VatAccountView = ({
             sortedTransactions = sortedTransactions.filter(t => t.rawDate && t.rawDate.getTime() <= endLimit.getTime());
         }
         return sortedTransactions;
-    }, [payments, allInvoices, posInvoices, expenses, itemPurchase, startDate, endDate]);
+    }, [allInvoices, posInvoices, expenses, itemPurchase, selectedYear, startDate, endDate]);
 
     const totalCollected = vatTransactions.filter(t => t.isPositive).reduce((sum, t) => sum + t.amount, 0);
     const totalPaid = vatTransactions.filter(t => !t.isPositive).reduce((sum, t) => sum + t.amount, 0);

@@ -164,6 +164,30 @@ async function runTests() {
   const invoiceRoutesSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'invoiceRoutes.js'), 'utf8');
   assert(invoiceRoutesSrc.includes('recalculateAndSyncCustomerCredit'), 'invoiceRoutes.js syncs customer credit on invoice void/delete');
 
+  // 2c. Financial Dashboard Accounting & 12-Month Reconciliation (Rule 147 / v3.7.51)
+  console.log('\n[Group 2c: Financial Dashboard Accounting & 12-Month Reconciliation]');
+  const dashboardMod = require('../server/routes/dashboardRoutes');
+  const {
+    resolveRate,
+    resolveVatInclusive,
+    resolveItemPurchasePaymentUSD,
+    finalizeMonthlySeries,
+    buildBranchFilter,
+    MONTH_NAMES
+  } = dashboardMod._test;
+  assert(MONTH_NAMES.length === 12 && MONTH_NAMES[11] === 'December', 'Dashboard engine always tracks all 12 months through December');
+  assert(resolveRate(0, 2850) === 2850 && resolveRate(null, 0) === 2800, 'Currency rate resolver never falls back to 1 (prevents 2800x FC inflation)');
+  assert(Math.abs(resolveVatInclusive({ CheckTvA: true, tax: 0 }, 116) - 16) < 0.01, 'Tax-inclusive 16% VAT fallback uses 16/116 extraction ($16 on $116 gross)');
+  assert(Math.abs(resolveItemPurchasePaymentUSD({ amount: 100, amountFC: 280000, rate: 2800 }, 2800) - 200) < 0.01, 'Multi-currency supplier payment converts USD + FC accurately');
+  const sample12 = finalizeMonthlySeries([100.114, 200.226, 0, 0, 0, 0, 0, 0, 0, 0, 50.555, 13.056]);
+  const sumOf12 = Math.round(sample12.monthly.reduce((s, m) => s + m.total, 0) * 100) / 100;
+  assert(sample12.monthly.length === 12 && sample12.annual === sumOf12, '12-month series reconciles 100% identically to annual total');
+  const hqFilter = buildBranchFilter('HQ');
+  assert(Array.isArray(hqFilter.$or) && hqFilter.$or.length === 4, 'HQ branch filter consistently includes legacy empty/null branchId docs');
+  const dashboardSrc = fs.readFileSync(path.join(__dirname, '..', 'server', 'routes', 'dashboardRoutes.js'), 'utf8');
+  assert(dashboardSrc.includes('/dashboard/financial-summary') && dashboardSrc.includes('/dashboard/audit-drilldown'), 'dashboardRoutes exposes /financial-summary and /audit-drilldown');
+  assert(!dashboardSrc.includes('GLOBAL GATE'), 'GLOBAL GATE SARL is included normally as a standard client');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

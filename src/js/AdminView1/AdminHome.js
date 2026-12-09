@@ -58,6 +58,7 @@ import ItemReportInfo from './PageView/DashboardInfo/ItemReportInfo';
 import PosReportInvoice from './PageView/DashboardInfo/PosReportInvoice';
 import VatAccountView from './PageView/DashboardInfo/VatAccountView';
 import NotificationReportInfo from './PageView/DashboardInfo/NotificationReportInfo';
+import DashboardAuditDrilldown from './PageView/DashboardInfo/DashboardAuditDrilldown';
 import { handleUserLogout } from '../utils/authUtils';
 
 const ViewTooltip = styled(({ className, ...props }) => (
@@ -335,6 +336,25 @@ function AdminHome() {
     const date1 = new Date()
     return date1
   });
+  const [financialSummary, setFinancialSummary] = useState(null);
+  const [chartTab, setChartTab] = useState('pnl'); // 'pnl' | 'cashflow'
+  const [auditMetric, setAuditMetric] = useState('netRevenue');
+  const [auditMonth, setAuditMonth] = useState('');
+  const mainChartContainerRef = React.useRef(null);
+  const [mainChartWidth, setMainChartWidth] = useState(740);
+
+  useEffect(() => {
+    const el = mainChartContainerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const w = Math.floor(entry.contentRect.width);
+        if (w > 320) setMainChartWidth(w);
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const fetchAll = async () => {
@@ -394,6 +414,15 @@ function AdminHome() {
       }
 
       try {
+        const targetYear = dayjs(date).format('YYYY');
+        axios.get(`${ENDPOINT_URL}/dashboard/financial-summary`, { params: { year: targetYear } })
+          .then(resFin => {
+            if (resFin?.data?.data) {
+              setFinancialSummary(resFin.data.data);
+            }
+          })
+          .catch(err => console.error('Error fetching dashboard financial summary:', err));
+
         safeGet(`${ENDPOINT_URL}/customer`).then(resCustomer => {
           const mappedCustomers = resCustomer.data.data.map(item => ({
             ...item,
@@ -1128,6 +1157,65 @@ function AdminHome() {
     setMetricType(type)
   }
 
+  const openAuditDrilldown = (metric, monthName = '') => {
+    setAuditMetric(metric);
+    setAuditMonth(monthName || '');
+    setShowInfo(16);
+  };
+
+  const fmtUsd = (v) => {
+    const n = Number(v);
+    const safe = Number.isFinite(n) ? n : 0;
+    const sign = safe < 0 ? '-' : '';
+    return `${sign}$${Math.abs(safe).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+
+  const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const zeroMonthly = shortMonths.map((s, idx) => ({ month: monthsOfYear[idx], shortMonth: s, total: 0 }));
+
+  const cfoPnl = financialSummary?.pnl || {
+    netRevenue: 0, grossRevenue: 0, cogs: 0, grossProfit: 0, grossMarginPct: 0,
+    dailyExpenses: 0, dailyExpensesGross: 0, payroll: 0, opex: 0, netProfit: 0, netMarginPct: 0,
+    monthly: {
+      netRevenue: zeroMonthly, cogs: zeroMonthly, dailyExpenses: zeroMonthly,
+      payroll: zeroMonthly, opex: zeroMonthly, netProfit: zeroMonthly
+    }
+  };
+  const cfoCash = financialSummary?.cashFlow || {
+    cashIn: 0, creditApplied: 0, cashOut: 0, supplierPayments: 0, dailyExpensesCash: 0, payrollCash: 0, netCashFlow: 0,
+    monthly: {
+      cashIn: zeroMonthly, creditApplied: zeroMonthly, cashOut: zeroMonthly,
+      supplierPayments: zeroMonthly, dailyExpensesCash: zeroMonthly, payrollCash: zeroMonthly, netCashFlow: zeroMonthly
+    }
+  };
+  const cfoBalance = financialSummary?.balanceSheet || {
+    accountsReceivable: 0, accountsReceivableCount: 0,
+    accountsPayable: 0, accountsPayableCount: 0,
+    customerCreditLiability: 0, customerCreditCount: 0,
+    inventoryPurchasesYTD: 0, inventoryPurchasesCount: 0,
+    monthlyInventoryPurchases: zeroMonthly
+  };
+  const cfoVat = financialSummary?.vat || {
+    collected: 0, paid: 0, netVat: 0, status: 'Due'
+  };
+
+  const executiveDonutData = chartTab === 'pnl'
+    ? [
+        { label: 'COGS', value: Math.max(0, cfoPnl.cogs), color: '#f59e0b' },
+        { label: 'Daily Expenses', value: Math.max(0, cfoPnl.dailyExpenses), color: '#dc2626' },
+        { label: 'Payroll', value: Math.max(0, cfoPnl.payroll), color: '#2563eb' },
+        { label: 'Net Profit', value: Math.max(0, cfoPnl.netProfit), color: '#16a34a' },
+      ].filter(s => s.value > 0)
+    : [
+        { label: 'True Cash In', value: Math.max(0, cfoCash.cashIn), color: '#059669' },
+        { label: 'Daily Exp. Out', value: Math.max(0, cfoCash.dailyExpensesCash), color: '#dc2626' },
+        { label: 'Supplier Paid', value: Math.max(0, cfoCash.supplierPayments), color: '#7c3aed' },
+        { label: 'Payroll Paid', value: Math.max(0, cfoCash.payrollCash), color: '#2563eb' },
+      ].filter(s => s.value > 0);
+  const safeExecutiveDonutData = executiveDonutData.length > 0
+    ? executiveDonutData
+    : [{ label: 'No Data', value: 1, color: '#e2e8f0' }];
+
   if (isMobile) {
     return <MobileDashboard />;
   }
@@ -1333,45 +1421,78 @@ function AdminHome() {
                       {
                         showInfo === 1 ?
                           <Grid container spacing={3}>
-                            {/* Top Section: Main Multi-Line Financial Chart */}
+                            {/* Top Section: Main Multi-Line Financial Chart (Accrual P&L vs. Cash Flow) */}
                             <Grid item xs={12} lg={8}>
                               <Card sx={{ width: '100%', borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2.5, backgroundColor: '#ffffff' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '16px' }}>
                                   <div>
-                                    <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Financial Performance & Cash Flow</Typography>
-                                    <Typography sx={{ fontSize: '0.85rem', color: '#64748b' }}>Monthly accrual revenue, operating expenses, cash collections, and net flow</Typography>
+                                    <Typography sx={{ fontSize: '1.35rem', fontWeight: 'bold', color: '#0f172a' }}>
+                                      {chartTab === 'pnl' ? 'Accrual Profit & Loss Performance' : 'Cash Flow Statement Performance'}
+                                    </Typography>
+                                    <Typography sx={{ fontSize: '0.84rem', color: '#64748b' }}>
+                                      {chartTab === 'pnl'
+                                        ? 'Monthly Net Revenue (excl. VAT), matched COGS, Operating Expenses (Daily + Payroll), and Net Profit'
+                                        : 'Monthly True Cash In (excl. Credit-Account offsets), True Cash Out (incl. prior-year supplier bills paid), and Net Cash Flow'}
+                                    </Typography>
                                   </div>
-                                  <span style={{ padding: '6px 14px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', backgroundColor: '#e0e7ff', color: '#3730a3' }}>
-                                    Year {dayjs(date).format('YYYY')}
-                                  </span>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <Button
+                                      size="small"
+                                      variant={chartTab === 'pnl' ? 'contained' : 'outlined'}
+                                      onClick={() => setChartTab('pnl')}
+                                      sx={{ textTransform: 'none', borderRadius: '20px', fontWeight: 700, fontSize: '12px', px: 2 }}
+                                    >
+                                      Accrual P&amp;L
+                                    </Button>
+                                    <Button
+                                      size="small"
+                                      variant={chartTab === 'cashflow' ? 'contained' : 'outlined'}
+                                      onClick={() => setChartTab('cashflow')}
+                                      sx={{ textTransform: 'none', borderRadius: '20px', fontWeight: 700, fontSize: '12px', px: 2 }}
+                                    >
+                                      Cash Flow
+                                    </Button>
+                                    <span style={{ padding: '5px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', backgroundColor: '#e0e7ff', color: '#3730a3' }}>
+                                      Year {dayjs(date).format('YYYY')}
+                                    </span>
+                                  </div>
                                 </div>
-                                <div style={{ width: '100%', overflowX: 'auto' }}>
+                                <div ref={mainChartContainerRef} style={{ width: '100%', overflowX: 'auto' }}>
                                   <LineChart
-                                    width={open ? 680 : 820}
-                                    height={330}
-                                    series={[
-                                      { data: normalizeSortArrayByMonthRevenue.map((row) => row.total), label: 'Revenue', id: 'revId', color: '#16a34a' },
-                                      { data: normalizeSortArrayByMonthTotalExpensesAllChart.map((row) => row.total), label: 'Expenses', id: 'expId', color: '#dc2626' },
-                                      { data: normalizeSortArrayByMonthRevenue.map((row, i) => row.total - normalizeSortArrayByMonthTotalExpensesAllChart[i].total), label: 'Net Income', id: 'netId', color: '#2563eb' },
-                                      { data: normalizeSortArrayByMonthCashInChart.map((row) => row.total), label: 'Cash In', id: 'cashInId', color: '#10b981' },
-                                      { data: normalizeSortArrayByMonthCashOutChart.map((row) => row.total), label: 'Cash Out', id: 'cashOutId', color: '#f87171' },
-                                      { data: normalizeSortArrayByMonthCashInChart.map((row, i) => row.total - normalizeSortArrayByMonthCashOutChart[i].total), label: 'Gross Cash Flow', id: 'grossId', color: '#d97706' },
-                                      { data: sortArrayByMonthCreditAccounts.map((row) => row.total), label: 'Credit Accounts', id: 'creditAccId', color: '#0d47a1' },
+                                    width={Math.max(mainChartWidth, 640)}
+                                    height={340}
+                                    margin={{ top: 50, right: 24, bottom: 32, left: 68 }}
+                                    series={chartTab === 'pnl' ? [
+                                      { data: cfoPnl.monthly.netRevenue.map((row) => row.total), label: 'Net Revenue', id: 'revId', color: '#16a34a' },
+                                      { data: cfoPnl.monthly.cogs.map((row) => row.total), label: 'COGS', id: 'cogsId', color: '#f59e0b' },
+                                      { data: cfoPnl.monthly.opex.map((row) => row.total), label: 'Operating Exp.', id: 'opexId', color: '#dc2626' },
+                                      { data: cfoPnl.monthly.netProfit.map((row) => row.total), label: 'Net Profit', id: 'netId', color: '#2563eb' },
+                                    ] : [
+                                      { data: cfoCash.monthly.cashIn.map((row) => row.total), label: 'True Cash In', id: 'cashInId', color: '#059669' },
+                                      { data: cfoCash.monthly.cashOut.map((row) => row.total), label: 'True Cash Out', id: 'cashOutId', color: '#e11d48' },
+                                      { data: cfoCash.monthly.netCashFlow.map((row) => row.total), label: 'Net Cash Flow', id: 'netCashId', color: '#d97706' },
                                     ]}
-                                    xAxis={[{ scaleType: 'point', data: monthsOfYear }]}
-                                    colors={palette1}
-                                    onAxisClick={(e, monthsOfYear) => handleClick(2, monthsOfYear)}
+                                    xAxis={[{
+                                      scaleType: 'point',
+                                      data: shortMonths,
+                                      tickLabelInterval: () => true
+                                    }]}
+                                    onAxisClick={(e, axisData) => {
+                                      const idx = shortMonths.indexOf(axisData?.axisValue);
+                                      const fullMonth = idx >= 0 ? monthsOfYear[idx] : '';
+                                      openAuditDrilldown(chartTab === 'pnl' ? 'netProfit' : 'netCashFlow', fullMonth);
+                                    }}
                                   />
                                 </div>
                               </Card>
                             </Grid>
 
-                            {/* Top Section: Financial Health Donut & Interactive Metrics List */}
+                            {/* Top Section: Executive Summary (True P&L + Cash Flow Separation) */}
                             <Grid item xs={12} lg={4}>
                               <Card sx={{ width: '100%', height: '100%', minHeight: '430px', borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2.5, backgroundColor: '#ffffff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                                 <div>
-                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                                    <Typography sx={{ fontSize: '1.2rem', fontWeight: 'bold', color: '#0f172a' }}>Executive Summary</Typography>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                                    <Typography sx={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#0f172a' }}>Executive Summary</Typography>
                                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                                       <DemoContainer components={['DatePicker']}>
                                         <DatePicker
@@ -1382,61 +1503,91 @@ function AdminHome() {
                                           format='YYYY'
                                           label='Select Year'
                                           views={['year']}
-                                          slotProps={{ textField: { size: 'small' } }}
+                                          slotProps={{ textField: { size: 'small', sx: { width: 130 } } }}
                                         />
                                       </DemoContainer>
                                     </LocalizationProvider>
                                   </div>
-                                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', my: 1 }}>
+                                  <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', my: 0.5 }}>
                                     <PieChart
                                       series={[
                                         {
-                                          paddingAngle: 4,
-                                          innerRadius: 42,
-                                          outerRadius: 68,
-                                          data,
+                                          paddingAngle: 3,
+                                          innerRadius: 38,
+                                          outerRadius: 62,
+                                          data: safeExecutiveDonutData,
                                         },
                                       ]}
-                                      colors={palette}
+                                      colors={safeExecutiveDonutData.map(d => d.color)}
                                       margin={{ top: 5, bottom: 5, left: 5, right: 5 }}
-                                      width={200}
-                                      height={160}
+                                      width={185}
+                                      height={140}
                                       legend={{ hidden: true }}
                                     />
                                   </div>
-                                  <Divider sx={{ my: 1.5 }} />
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                  <Divider sx={{ my: 1 }} />
+                                  <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
+                                    Accrual Profit &amp; Loss (Year {dayjs(date).format('YYYY')})
+                                  </Typography>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '10px' }}>
                                     {[
-                                      { label: 'Revenue', value: totalRevenue, color: '#16a34a', bg: '#dcfce7', type: 'Revenue' },
-                                      { label: 'Expenses', value: totalExpenses, color: '#dc2626', bg: '#fee2e2', type: 'Expenses' },
-                                      { label: 'Net Income', value: netIncome, color: '#2563eb', bg: '#dbeafe', type: 'Net Income' },
-                                      { label: 'Cash In', value: totalCashIn, color: '#059669', bg: '#d1fae5', type: 'Cash In' },
-                                      { label: 'Cash Out', value: totalCashOut, color: '#e11d48', bg: '#ffe4e6', type: 'Cash Out' },
-                                      { label: 'Gross Cash Flow', value: grossCashFlow, color: '#d97706', bg: '#fef3c7', type: 'Gross Cash Flow' },
-                                      { label: 'Credit Accounts', value: totalCreditAccounts, color: '#0d47a1', bg: '#e0e7ff', type: 'Credit Accounts' },
-                                    ].map((item) => (
+                                      { label: 'Net Revenue (Excl. VAT)', sub: `Gross Billed (Incl. VAT): ${fmtUsd(cfoPnl.grossRevenue)}`, value: cfoPnl.netRevenue, color: '#16a34a', bg: '#dcfce7', metric: 'netRevenue' },
+                                      { label: 'Direct Costs / COGS', value: cfoPnl.cogs, color: '#d97706', bg: '#fef3c7', metric: 'cogs' },
+                                      { label: 'Operating Expenses (OpEx)', value: cfoPnl.opex, color: '#dc2626', bg: '#fee2e2', metric: 'opex' },
+                                      { label: `Net Profit (${cfoPnl.netMarginPct.toFixed(1)}% Margin)`, value: cfoPnl.netProfit, color: cfoPnl.netProfit >= 0 ? '#2563eb' : '#dc2626', bg: '#dbeafe', metric: 'netProfit' },
+                                    ].map((row) => (
                                       <div
-                                        key={item.label}
-                                        onClick={() => handleClick(2, '', item.type)}
+                                        key={row.label}
+                                        onClick={() => openAuditDrilldown(row.metric)}
                                         style={{
-                                          display: 'flex',
-                                          alignItems: 'center',
-                                          justifyContent: 'space-between',
-                                          padding: '6px 10px',
-                                          borderRadius: '8px',
-                                          cursor: 'pointer',
-                                          transition: 'all 0.2s',
-                                          backgroundColor: '#f8fafc',
+                                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                          padding: '5px 10px', borderRadius: '8px', cursor: 'pointer',
+                                          transition: 'all 0.2s', backgroundColor: '#f8fafc',
                                         }}
-                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = item.bg}
+                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = row.bg}
                                         onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
                                       >
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                          <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: item.color }} />
-                                          <span style={{ fontSize: '13px', fontWeight: '500', color: '#334155' }}>{item.label}</span>
+                                        <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                          <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                                            <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: row.color }} />
+                                            <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#334155' }}>{row.label}</span>
+                                          </div>
+                                          {row.sub && (
+                                            <span style={{ fontSize: '10.5px', color: '#64748b', marginLeft: '16px' }}>{row.sub}</span>
+                                          )}
                                         </div>
-                                        <span style={{ fontSize: '13px', fontWeight: 'bold', color: item.color }}>
-                                          ${item.value?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                                        <span style={{ fontSize: '13px', fontWeight: 'bold', color: row.color, whiteSpace: 'nowrap' }}>
+                                          {fmtUsd(row.value)}
+                                        </span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
+                                    Cash Flow Statement (Strict Liquidity)
+                                  </Typography>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                                    {[
+                                      { label: 'True Cash In', value: cfoCash.cashIn, color: '#059669', bg: '#d1fae5', metric: 'cashIn' },
+                                      { label: 'True Cash Out', value: cfoCash.cashOut, color: '#e11d48', bg: '#ffe4e6', metric: 'cashOut' },
+                                      { label: 'Net Cash Flow', value: cfoCash.netCashFlow, color: cfoCash.netCashFlow >= 0 ? '#059669' : '#dc2626', bg: '#fef3c7', metric: 'netCashFlow' },
+                                    ].map((row) => (
+                                      <div
+                                        key={row.label}
+                                        onClick={() => openAuditDrilldown(row.metric)}
+                                        style={{
+                                          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                          padding: '5px 10px', borderRadius: '8px', cursor: 'pointer',
+                                          transition: 'all 0.2s', backgroundColor: '#f8fafc',
+                                        }}
+                                        onMouseEnter={(e) => e.currentTarget.style.backgroundColor = row.bg}
+                                        onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#f8fafc'}
+                                      >
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                                          <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: row.color }} />
+                                          <span style={{ fontSize: '12.5px', fontWeight: 600, color: '#334155' }}>{row.label}</span>
+                                        </div>
+                                        <span style={{ fontSize: '13px', fontWeight: 'bold', color: row.color, whiteSpace: 'nowrap' }}>
+                                          {fmtUsd(row.value)}
                                         </span>
                                       </div>
                                     ))}
@@ -1445,168 +1596,94 @@ function AdminHome() {
                               </Card>
                             </Grid>
 
-                            {/* 4 Quick Overview KPI Cards */}
-                            <Grid item xs={12} sm={6} lg={3}>
-                              <Card
-                                sx={{
-                                  borderRadius: '16px',
-                                  boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-                                  border: '1px solid #e2e8f0',
-                                  p: 2,
-                                  cursor: 'pointer',
-                                  transition: 'transform 0.2s, box-shadow 0.2s',
-                                  '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 8px 25px -4px rgba(16, 185, 129, 0.2)' }
-                                }}
-                                onClick={() => handleClick(3, '')}
-                              >
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                  <div>
-                                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>Cash In Collections</Typography>
-                                    <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#059669', mt: 0.5 }}>
-                                      ${totalCashIn?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                    </Typography>
-                                  </div>
-                                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#d1fae5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                    <MonetizationOn sx={{ color: '#059669', fontSize: '24px' }} />
-                                  </div>
-                                </div>
-                                <LineChart
-                                  dataset={normalizeSortArrayByMonthCashInChart}
-                                  xAxis={[{ scaleType: 'point', data: monthsOfYear }]}
-                                  series={[{ dataKey: 'total', area: false, color: '#059669' }]}
-                                  width={240}
-                                  height={110}
+                            {/* 4 Synchronized 12-Month Sparkline KPI Cards (Jan-Dec) */}
+                            {[
+                              { title: 'True Cash In (Liquidity)', value: cfoCash.cashIn, color: '#059669', bg: '#d1fae5', shadow: 'rgba(16, 185, 129, 0.2)', data: cfoCash.monthly.cashIn, metric: 'cashIn', icon: <MonetizationOn sx={{ color: '#059669', fontSize: '24px' }} /> },
+                              { title: 'Daily Expenses (OpEx)', value: cfoPnl.dailyExpenses, color: '#dc2626', bg: '#fee2e2', shadow: 'rgba(239, 68, 68, 0.2)', data: cfoPnl.monthly.dailyExpenses, metric: 'dailyExpenses', icon: <ShoppingBagOutlined sx={{ color: '#dc2626', fontSize: '24px' }} /> },
+                              { title: 'Inventory / Stock Purchases', value: cfoBalance.inventoryPurchasesYTD, color: '#7c3aed', bg: '#f3e8ff', shadow: 'rgba(124, 58, 237, 0.2)', data: cfoBalance.monthlyInventoryPurchases, metric: 'inventoryPurchases', icon: <ShoppingCart sx={{ color: '#7c3aed', fontSize: '24px' }} /> },
+                              { title: 'Payroll Expenses', value: cfoPnl.payroll, color: '#2563eb', bg: '#dbeafe', shadow: 'rgba(37, 99, 235, 0.2)', data: cfoPnl.monthly.payroll, metric: 'payrollAccrual', icon: <Payment sx={{ color: '#2563eb', fontSize: '24px' }} /> },
+                            ].map((kpi) => (
+                              <Grid item xs={12} sm={6} lg={3} key={kpi.metric}>
+                                <Card
                                   sx={{
-                                    [`& .${lineElementClasses.root}`]: { stroke: '#059669', strokeWidth: 2 },
-                                    [`& .${markElementClasses.root}`]: { display: 'none' },
-                                    [`.${axisClasses.root}`]: { [`.${axisClasses.tick}, .${axisClasses.line}, .${axisClasses.tickLabel}`]: { display: 'none' } },
+                                    borderRadius: '16px',
+                                    boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
+                                    border: '1px solid #e2e8f0',
+                                    p: 2,
+                                    cursor: 'pointer',
+                                    transition: 'transform 0.2s, box-shadow 0.2s',
+                                    '&:hover': { transform: 'translateY(-3px)', boxShadow: `0 8px 25px -4px ${kpi.shadow}` }
                                   }}
-                                />
-                              </Card>
-                            </Grid>
+                                  onClick={() => openAuditDrilldown(kpi.metric)}
+                                >
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                                    <div>
+                                      <Typography sx={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{kpi.title}</Typography>
+                                      <Typography sx={{ fontSize: '1.35rem', fontWeight: 'bold', color: kpi.color, mt: 0.5 }}>
+                                        {fmtUsd(kpi.value)}
+                                      </Typography>
+                                    </div>
+                                    <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: kpi.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                      {kpi.icon}
+                                    </div>
+                                  </div>
+                                  <LineChart
+                                    dataset={kpi.data}
+                                    xAxis={[{ scaleType: 'point', data: shortMonths, tickLabelInterval: () => true }]}
+                                    series={[{ dataKey: 'total', area: false, color: kpi.color, label: kpi.title }]}
+                                    margin={{ top: 10, right: 12, bottom: 20, left: 12 }}
+                                    height={95}
+                                    slotProps={{ legend: { hidden: true } }}
+                                    sx={{
+                                      [`& .${lineElementClasses.root}`]: { stroke: kpi.color, strokeWidth: 2 },
+                                      [`& .${markElementClasses.root}`]: { r: 2.5 },
+                                      [`.${axisClasses.left}`]: { display: 'none' },
+                                      [`.${axisClasses.bottom} .${axisClasses.tickLabel}`]: { fontSize: '9px', fill: '#64748b' },
+                                    }}
+                                  />
+                                </Card>
+                              </Grid>
+                            ))}
 
-                            <Grid item xs={12} sm={6} lg={3}>
-                              <Card
-                                sx={{
-                                  borderRadius: '16px',
-                                  boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-                                  border: '1px solid #e2e8f0',
-                                  p: 2,
-                                  cursor: 'pointer',
-                                  transition: 'transform 0.2s, box-shadow 0.2s',
-                                  '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 8px 25px -4px rgba(239, 68, 68, 0.2)' }
-                                }}
-                                onClick={() => handleClick(4, '')}
-                              >
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                  <div>
-                                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>Daily Expenses</Typography>
-                                    <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#dc2626', mt: 0.5 }}>
-                                      ${totalDailyExpenses?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                    </Typography>
-                                  </div>
-                                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                    <ShoppingBagOutlined sx={{ color: '#dc2626', fontSize: '24px' }} />
-                                  </div>
-                                </div>
-                                <LineChart
-                                  dataset={normalizeSortArrayByMonthDailyExpensesChart}
-                                  xAxis={[{ scaleType: 'point', data: monthsOfYear }]}
-                                  series={[{ dataKey: 'total', area: false, color: '#dc2626' }]}
-                                  width={240}
-                                  height={110}
-                                  sx={{
-                                    [`& .${lineElementClasses.root}`]: { stroke: '#dc2626', strokeWidth: 2 },
-                                    [`& .${markElementClasses.root}`]: { display: 'none' },
-                                    [`.${axisClasses.root}`]: { [`.${axisClasses.tick}, .${axisClasses.line}, .${axisClasses.tickLabel}`]: { display: 'none' } },
-                                  }}
-                                />
-                              </Card>
+                            {/* Row 3: Working Capital & Balance Sheet KPI Cards */}
+                            <Grid item xs={12}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px', marginBottom: '4px' }}>
+                                <AccountBalance sx={{ color: '#0f172a', fontSize: '24px' }} />
+                                <Typography sx={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#0f172a' }}>Working Capital &amp; Balance Sheet</Typography>
+                              </div>
                             </Grid>
-
-                            <Grid item xs={12} sm={6} lg={3}>
-                              <Card
-                                sx={{
-                                  borderRadius: '16px',
-                                  boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-                                  border: '1px solid #e2e8f0',
-                                  p: 2,
-                                  cursor: 'pointer',
-                                  transition: 'transform 0.2s, box-shadow 0.2s',
-                                  '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 8px 25px -4px rgba(124, 58, 237, 0.2)' }
-                                }}
-                                onClick={() => handleClick(5, '')}
-                              >
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                  <div>
-                                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>Item Purchases</Typography>
-                                    <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#7c3aed', mt: 0.5 }}>
-                                      ${totalItemPurchase?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                    </Typography>
-                                  </div>
-                                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#f3e8ff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                    <ShoppingCart sx={{ color: '#7c3aed', fontSize: '24px' }} />
-                                  </div>
-                                </div>
-                                <LineChart
-                                  dataset={normalizeSortArrayByMonthItemPurchaseChart}
-                                  xAxis={[{ scaleType: 'point', data: monthsOfYear }]}
-                                  series={[{ dataKey: 'total', area: false, color: '#7c3aed' }]}
-                                  width={240}
-                                  height={110}
+                            {[
+                              { title: 'Accounts Receivable (AR)', subtitle: `${cfoBalance.accountsReceivableCount} unpaid client invoice(s)`, value: cfoBalance.accountsReceivable, color: '#0284c7', bg: '#e0f2fe', metric: 'accountsReceivable' },
+                              { title: 'Accounts Payable (AP)', subtitle: `${cfoBalance.accountsPayableCount} unpaid supplier bill(s)`, value: cfoBalance.accountsPayable, color: '#b45309', bg: '#fef3c7', metric: 'accountsPayable' },
+                              { title: 'Customer Credit Liability', subtitle: `${cfoBalance.customerCreditCount} live canonical balance(s)`, value: cfoBalance.customerCreditLiability, color: '#0d47a1', bg: '#e0e7ff', metric: 'customerCredit' },
+                              { title: 'Credit-Account Offsets (YTD)', subtitle: 'Non-cash credit applied to invoices', value: cfoCash.creditApplied, color: '#475569', bg: '#f1f5f9', metric: 'creditApplied' },
+                            ].map((wc) => (
+                              <Grid item xs={12} sm={6} lg={3} key={wc.metric}>
+                                <Card
+                                  onClick={() => openAuditDrilldown(wc.metric)}
                                   sx={{
-                                    [`& .${lineElementClasses.root}`]: { stroke: '#7c3aed', strokeWidth: 2 },
-                                    [`& .${markElementClasses.root}`]: { display: 'none' },
-                                    [`.${axisClasses.root}`]: { [`.${axisClasses.tick}, .${axisClasses.line}, .${axisClasses.tickLabel}`]: { display: 'none' } },
+                                    borderRadius: '14px',
+                                    boxShadow: '0 4px 15px -2px rgba(0,0,0,0.04)',
+                                    border: '1px solid #e2e8f0',
+                                    borderLeft: `4px solid ${wc.color}`,
+                                    p: 2,
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s',
+                                    '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 20px -4px rgba(0,0,0,0.1)' }
                                   }}
-                                />
-                              </Card>
-                            </Grid>
-
-                            <Grid item xs={12} sm={6} lg={3}>
-                              <Card
-                                sx={{
-                                  borderRadius: '16px',
-                                  boxShadow: '0 4px 15px -2px rgba(0,0,0,0.05)',
-                                  border: '1px solid #e2e8f0',
-                                  p: 2,
-                                  cursor: 'pointer',
-                                  transition: 'transform 0.2s, box-shadow 0.2s',
-                                  '&:hover': { transform: 'translateY(-3px)', boxShadow: '0 8px 25px -4px rgba(37, 99, 235, 0.2)' }
-                                }}
-                                onClick={() => handleClick(6, '')}
-                              >
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                                  <div>
-                                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 600, color: '#64748b', textTransform: 'uppercase' }}>Payroll Expenses</Typography>
-                                    <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#2563eb', mt: 0.5 }}>
-                                      ${totalPayRoll?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                    </Typography>
-                                  </div>
-                                  <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: '#dbeafe', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                    <Payment sx={{ color: '#2563eb', fontSize: '24px' }} />
-                                  </div>
-                                </div>
-                                <LineChart
-                                  dataset={normalizeSortArrayByMonthPayRollChart}
-                                  xAxis={[{ scaleType: 'point', data: monthsOfYear }]}
-                                  series={[{ dataKey: 'total', area: false, color: '#2563eb' }]}
-                                  width={240}
-                                  height={110}
-                                  sx={{
-                                    [`& .${lineElementClasses.root}`]: { stroke: '#2563eb', strokeWidth: 2 },
-                                    [`& .${markElementClasses.root}`]: { display: 'none' },
-                                    [`.${axisClasses.root}`]: { [`.${axisClasses.tick}, .${axisClasses.line}, .${axisClasses.tickLabel}`]: { display: 'none' } },
-                                  }}
-                                />
-                              </Card>
-                            </Grid>
+                                >
+                                  <Typography sx={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{wc.title}</Typography>
+                                  <Typography sx={{ fontSize: '1.35rem', fontWeight: 800, color: wc.color, mt: 0.5 }}>{fmtUsd(wc.value)}</Typography>
+                                  <Typography sx={{ fontSize: '0.75rem', color: '#64748b', mt: 0.25 }}>{wc.subtitle}</Typography>
+                                </Card>
+                              </Grid>
+                            ))}
 
                             {/* Section: Accounting & Taxes */}
                             <Grid item xs={12}>
-                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '16px', marginBottom: '8px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '12px', marginBottom: '8px' }}>
                                 <AccountBalance sx={{ color: '#0f172a', fontSize: '26px' }} />
-                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Accounting & Taxes</Typography>
+                                <Typography sx={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#0f172a' }}>Accounting &amp; Taxes</Typography>
                               </div>
                             </Grid>
                             <Grid item xs={12} md={6}>
@@ -1622,14 +1699,16 @@ function AdminHome() {
                                 }}
                                 onClick={() => handleClick(15, 'All')}
                               >
-                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                                     <div style={{ width: '48px', height: '48px', borderRadius: '12px', backgroundColor: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                       <AccountBalance sx={{ color: '#ffffff', fontSize: '26px' }} />
                                     </div>
                                     <div>
-                                      <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>VAT Statement Account</Typography>
-                                      <Typography sx={{ fontSize: '0.85rem', color: '#64748b' }}>Collected vs Paid Tax Reconciliation</Typography>
+                                      <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>VAT Statement Account ({dayjs(date).format('YYYY')})</Typography>
+                                      <Typography sx={{ fontSize: '0.82rem', color: '#64748b' }}>
+                                        Collected (TVA +): {fmtUsd(cfoVat.collected)} · Paid (TVA -): {fmtUsd(cfoVat.paid)}
+                                      </Typography>
                                     </div>
                                   </div>
                                   <div style={{ textAlign: 'right' }}>
@@ -1639,10 +1718,10 @@ function AdminHome() {
                                       borderRadius: '20px',
                                       fontWeight: 'bold',
                                       fontSize: '14px',
-                                      backgroundColor: netVat >= 0 ? '#dbeafe' : '#fee2e2',
-                                      color: netVat >= 0 ? '#1d4ed8' : '#b91c1c'
+                                      backgroundColor: cfoVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
+                                      color: cfoVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
                                     }}>
-                                      ${Math.abs(netVat).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {netVat >= 0 ? '(Due)' : '(Credit)'}
+                                      {fmtUsd(Math.abs(cfoVat.netVat))} ({cfoVat.status})
                                     </span>
                                   </div>
                                 </div>
@@ -2338,7 +2417,20 @@ function AdminHome() {
                               allInvoices={allInvoices}
                               posInvoices={posInvoice}
                               itemPurchase={itemPurchase}
+                              selectedYear={dayjs(date).format('YYYY')}
                               onAction={setShowInfo}
+                            />
+                          </div>
+                          : ''
+                      }
+                      {
+                        showInfo === 16 ?
+                          <div>
+                            <DashboardAuditDrilldown
+                              metric={auditMetric}
+                              year={parseInt(dayjs(date).format('YYYY'), 10)}
+                              initialMonth={auditMonth}
+                              onBack={() => setShowInfo(1)}
                             />
                           </div>
                           : ''

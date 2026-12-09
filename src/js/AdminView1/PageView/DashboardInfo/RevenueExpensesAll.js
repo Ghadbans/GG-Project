@@ -255,24 +255,25 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
   const monthArray = []
 
   if (type === 'Revenue' || type === 'Net Income' || type === 'All' || !type) {
-    filterMonthAllInvoices?.filter(r => r.status && !['Draft', 'Decline', 'Void', 'Free of Charge'].includes(r.status)).forEach(row => {
+    filterMonthAllInvoices?.filter(r => r.status && !['draft', 'decline', 'void', 'voided', 'free of charge'].includes(String(r.status).trim().toLowerCase())).forEach(row => {
       monthArray.push({
         type: 'Direct Invoice',
         date: row.invoiceDate,
         number: row.invoiceNumber,
-        description: `Invoice for ${row.customerName?.customerName || 'Customer'}`,
+        description: `Invoice for ${row.customerName?.customerName || row.customerName?.Customer || 'Customer'}`,
         amount: parseFloat(row.totalInvoice || 0),
         payment: parseFloat(row.total || 0)
       })
     })
     filterMonthPOS?.forEach(row => {
+      const safePosRate = (parseFloat(row.rate) > 0) ? parseFloat(row.rate) : (systemRate > 1 ? systemRate : 2800);
       monthArray.push({
         type: 'POS Invoice',
         date: row.invoiceDate,
         number: row.factureNumber,
         description: 'POS Sale',
-        amount: parseFloat(row.totalInvoice || 0) / (parseFloat(row.rate) || 1),
-        payment: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / (parseFloat(row.rate) || 1)
+        amount: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / safePosRate,
+        payment: parseFloat(row.TotalAmountPaid || row.totalInvoice || 0) / safePosRate
       })
     })
   }
