@@ -72,7 +72,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function DailyExpensesReportInfo({ onMonth, onExpenses, selectedYear }) {
+function DailyExpensesReportInfo({ onMonth, onExpenses, selectedYear, onPeriodModeChange }) {
   const [month, setMonth] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
   const [startDate, setStartDate] = useState(() => {
@@ -102,6 +102,12 @@ function DailyExpensesReportInfo({ onMonth, onExpenses, selectedYear }) {
       setSelectOptions('All');
     }
   }, [onMonth, selectedYear]);
+
+  useEffect(() => {
+    if (typeof onPeriodModeChange === 'function' && selectOptions) {
+      onPeriodModeChange(selectOptions);
+    }
+  }, [selectOptions, onPeriodModeChange]);
 
   {/** All Start */ }
   const expenses = onExpenses || [];

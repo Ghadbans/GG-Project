@@ -10,6 +10,14 @@ import ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { useReactToPrint } from 'react-to-print';
 
+const fmtUsd = (val) => {
+    const n = Number(val);
+    const safe = Number.isFinite(n) ? n : 0;
+    const snapped = Math.abs(safe) < 0.005 ? 0 : safe;
+    const sign = snapped < 0 ? '-' : '';
+    return `${sign}$${Math.abs(snapped).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
 function getCustomerIdentity(record, customersList = []) {
     if (!record) return { key: 'unknown', id: 'unknown', name: 'Unknown Customer' };
 
@@ -208,7 +216,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     <Card sx={{ borderTop: '4px solid #4caf50' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="caption" sx={{ fontWeight: 'bold' }}>0-30 DAYS (CURRENT)</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>${totals['0-30'].toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{fmtUsd(totals['0-30'])}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -216,7 +224,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     <Card sx={{ borderTop: '4px solid #ff9800' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="caption" sx={{ fontWeight: 'bold' }}>31-60 DAYS</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>${totals['31-60'].toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{fmtUsd(totals['31-60'])}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -224,7 +232,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     <Card sx={{ borderTop: '4px solid #f44336' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="caption" sx={{ fontWeight: 'bold' }}>61-90 DAYS</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>${totals['61-90'].toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{fmtUsd(totals['61-90'])}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -232,7 +240,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     <Card sx={{ borderTop: '4px solid #b71c1c', backgroundColor: '#fff5f5' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="caption" sx={{ fontWeight: 'bold' }}>OVER 90 DAYS</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#b71c1c' }}>${totals['90+'].toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#b71c1c' }}>{fmtUsd(totals['90+'])}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -260,19 +268,19 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                                     {row.name}
                                 </TableCell>
                                 <TableCell align="right" sx={{ color: row['0-30'] > 0 ? '#4caf50' : '#ccc' }}>
-                                    {row['0-30'] > 0 ? `$${row['0-30'].toLocaleString()}` : '-'}
+                                    {row['0-30'] > 0 ? fmtUsd(row['0-30']) : '-'}
                                 </TableCell>
                                 <TableCell align="right" sx={{ color: row['31-60'] > 0 ? '#ff9800' : '#ccc' }}>
-                                    {row['31-60'] > 0 ? `$${row['31-60'].toLocaleString()}` : '-'}
+                                    {row['31-60'] > 0 ? fmtUsd(row['31-60']) : '-'}
                                 </TableCell>
                                 <TableCell align="right" sx={{ color: row['61-90'] > 0 ? '#f44336' : '#ccc' }}>
-                                    {row['61-90'] > 0 ? `$${row['61-90'].toLocaleString()}` : '-'}
+                                    {row['61-90'] > 0 ? fmtUsd(row['61-90']) : '-'}
                                 </TableCell>
                                 <TableCell align="right" sx={{ color: row['90+'] > 0 ? '#b71c1c' : '#ccc', fontWeight: row['90+'] > 0 ? '700' : '400' }}>
-                                    {row['90+'] > 0 ? `$${row['90+'].toLocaleString()}` : '-'}
+                                    {row['90+'] > 0 ? fmtUsd(row['90+']) : '-'}
                                 </TableCell>
                                 <TableCell align="right" sx={{ fontWeight: 'bold' }}>
-                                    ${row.total.toLocaleString()}
+                                    {fmtUsd(row.total)}
                                 </TableCell>
                             </TableRow>
                         ))}
@@ -287,11 +295,11 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     <TableHead>
                         <TableRow>
                             <TableCell sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>GRAND TOTALS</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>${totals['0-30'].toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>${totals['31-60'].toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>${totals['61-90'].toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>${totals['90+'].toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4', fontSize: '1.1rem' }}>${totals.total.toLocaleString()}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>{fmtUsd(totals['0-30'])}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>{fmtUsd(totals['31-60'])}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>{fmtUsd(totals['61-90'])}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4' }}>{fmtUsd(totals['90+'])}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f1f3f4', fontSize: '1.1rem' }}>{fmtUsd(totals.total)}</TableCell>
                         </TableRow>
                     </TableHead>
                 </Table>

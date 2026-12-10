@@ -387,6 +387,45 @@ async function runTests() {
   const prListSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PayRollViewAdmin.js'), 'utf8');
   assert(prListSrc155.includes('setTotalItemCount(res.data.totalItem || 0)') && prListSrc155.includes("field: 'payDate'") && prListSrc155.includes('handleOpen(params.row._id)'), 'PayRollViewAdmin fixes server pagination totalItemCount, payDate column, and single-row Delete');
 
+  // 2j. Report Center Multi-Year Override, 2-Decimal Currency & Statement Parity (Rule 156 / v3.7.60)
+  console.log('\n[Group 2j: Report Center Multi-Year Override & Sales by Customer Integrity (Rule 156)]');
+  const reportsSrc156 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportsViewAdmin.js'), 'utf8');
+  assert(
+    reportsSrc156.includes('onInvoice={data.invoices}') &&
+    reportsSrc156.includes('onPayment={data.payments}') &&
+    reportsSrc156.includes('onPos={data.pos}') &&
+    reportsSrc156.includes('onMaintenance={data.maintenance}') &&
+    reportsSrc156.includes('onInventoryIn={data.itemPurchases}') &&
+    reportsSrc156.includes('onInventoryOut={data.itemOut}'),
+    'ReportsViewAdmin.js passes full unfiltered multi-year arrays to SalesByCustomer, POSAnalytics, Maintenance, and InventoryMovement'
+  );
+  assert(
+    reportsSrc156.includes('isYearFilterOverridden') &&
+    reportsSrc156.includes('disabled={isYearFilterOverridden}') &&
+    reportsSrc156.includes('onPeriodModeChange={setSubReportPeriodMode}'),
+    'ReportsViewAdmin.js disables and badges Filter by Year whenever a sub-report is in All Time, Custom Range, or Live Balances mode'
+  );
+  const salesCustSrc156 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/SalesByCustomerReport.js'), 'utf8');
+  assert(
+    salesCustSrc156.includes('fmtUsd(totals.sales)') &&
+    salesCustSrc156.includes('fmtUsd(totals.paid)') &&
+    salesCustSrc156.includes('fmtUsd(totals.balance)') &&
+    salesCustSrc156.includes('minimumFractionDigits: 2, maximumFractionDigits: 2'),
+    'SalesByCustomerReport.js formats Total Sales, Total Collected, Total Outstanding, and table values to exact 2 decimals'
+  );
+  assert(
+    salesCustSrc156.includes('parseDateSafe') &&
+    salesCustSrc156.includes('[...(selectedCustomer?.transactions || [])].sort') &&
+    salesCustSrc156.includes("p.reason === 'Customer Credit'") &&
+    salesCustSrc156.includes('isRefund ? -Math.abs(pAmount)'),
+    'SalesByCustomerReport.js matches CustomerInformationView refund/credit math and sorts drilldown transactions chronologically without mutating state'
+  );
+  const arAgingSrc156 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/ARAgingReport.js'), 'utf8');
+  assert(
+    arAgingSrc156.includes('fmtUsd(totals.total)') && arAgingSrc156.includes('minimumFractionDigits: 2, maximumFractionDigits: 2'),
+    'ARAgingReport.js formats all aging buckets and grand totals to exact 2 decimals'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
     Box, Table, TableBody, TableCell, TableContainer, TableHead,
     TableRow, Paper, Typography, FormControl, InputLabel, Select,
@@ -17,10 +17,16 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
-function POSAnalyticsReport({ onPos, selectedYear }) {
+function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
     const [dateRange, setDateRange] = useState('All');
     const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
     const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
+
+    useEffect(() => {
+        if (typeof onPeriodModeChange === 'function') {
+            onPeriodModeChange(dateRange);
+        }
+    }, [dateRange, onPeriodModeChange]);
 
     const processedData = useMemo(() => {
         if (!onPos || !Array.isArray(onPos)) return { items: [], chartData: [], stats: { revenue: 0, count: 0, profit: 0 } };
@@ -32,11 +38,14 @@ function POSAnalyticsReport({ onPos, selectedYear }) {
             start = now.startOf('month');
             end = now.endOf('month');
         } else if (dateRange === 'Year') {
-            start = now.startOf('year');
-            end = now.endOf('year');
+            const targetYear = (selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)))
+                ? Number(selectedYear)
+                : now.year();
+            start = dayjs().year(targetYear).startOf('year');
+            end = dayjs().year(targetYear).endOf('year');
         } else if (dateRange === 'Custom') {
-            start = dayjs(customStart);
-            end = dayjs(customEnd);
+            start = dayjs(customStart).startOf('day');
+            end = dayjs(customEnd).endOf('day');
         }
 
         const activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
@@ -77,7 +86,7 @@ function POSAnalyticsReport({ onPos, selectedYear }) {
         }
 
         return { items: filtered, chartData: months, stats };
-    }, [onPos, dateRange, customStart, customEnd]);
+    }, [onPos, dateRange, customStart, customEnd, selectedYear]);
 
     const exportToExcel = async () => {
         const workbook = new ExcelJS.Workbook();

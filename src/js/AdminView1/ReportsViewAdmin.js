@@ -5,7 +5,7 @@ import {
   IconButton, styled, Typography, Box, TextField, Grid, Card,
   CardContent, Button, Divider, Stack, List, ListItemIcon,
   ListItemText, Collapse, Container, CssBaseline, Toolbar,
-  ListSubheader, ListItemButton, Paper, CircularProgress
+  ListSubheader, ListItemButton, Paper, CircularProgress, Chip
 } from '@mui/material';
 import {
   Assessment, MonetizationOn, Inventory, Groups, Engineering,
@@ -173,6 +173,25 @@ function ReportsViewAdmin() {
   const [loadingData, setLoadingData] = useState(true);
   const [financialSummary, setFinancialSummary] = useState(null);
   const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
+  const [subReportPeriodMode, setSubReportPeriodMode] = useState(null);
+
+  useEffect(() => {
+    setSubReportPeriodMode(null);
+  }, [activeReport]);
+
+  const yearFilterOverrideLabel = React.useMemo(() => {
+    if (activeReport === 'ar_aging' || activeReport === 'supplier_payables') {
+      return 'All Years (Live Balances)';
+    }
+    if (subReportPeriodMode === 'All') {
+      return 'All Years (All Time)';
+    }
+    if (subReportPeriodMode === 'Custom') {
+      return 'Multi-Year (Custom Range)';
+    }
+    return null;
+  }, [activeReport, subReportPeriodMode]);
+  const isYearFilterOverridden = Boolean(yearFilterOverrideLabel);
 
   const availableYears = React.useMemo(() => {
     const years = new Set([String(new Date().getFullYear())]);
@@ -436,23 +455,35 @@ function ReportsViewAdmin() {
             ) : (
               <>
                 {/* KPI Section */}
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
                   <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#30368a' }}>
                     Performance Overview
                   </Typography>
-                  <TextField
-                    select
-                    size="small"
-                    label="Filter by Year"
-                    value={selectedYear}
-                    onChange={(e) => setSelectedYear(e.target.value)}
-                    SelectProps={{ native: true }}
-                    sx={{ width: 150 }}
-                  >
-                    {availableYears.map(year => (
-                      <option key={year} value={year}>{year}</option>
-                    ))}
-                  </TextField>
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                    {isYearFilterOverridden && (
+                      <Chip
+                        size="small"
+                        color="primary"
+                        variant="outlined"
+                        label={yearFilterOverrideLabel}
+                        sx={{ fontWeight: 600, backgroundColor: '#eef2ff' }}
+                      />
+                    )}
+                    <TextField
+                      select
+                      size="small"
+                      label={isYearFilterOverridden ? 'Year (Overridden)' : 'Filter by Year'}
+                      value={selectedYear}
+                      disabled={isYearFilterOverridden}
+                      onChange={(e) => setSelectedYear(e.target.value)}
+                      SelectProps={{ native: true }}
+                      sx={{ width: 165 }}
+                    >
+                      {availableYears.map(year => (
+                        <option key={year} value={year}>{year}</option>
+                      ))}
+                    </TextField>
+                  </Box>
                 </Box>
 
                 <Grid container spacing={2.5} sx={{ mb: 2.5 }}>
@@ -601,6 +632,7 @@ function ReportsViewAdmin() {
                                   posInvoice={data.pos}
                                   customers={data.customers}
                                   financialSummary={financialSummary}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'item_report' && (
@@ -613,7 +645,8 @@ function ReportsViewAdmin() {
                                 <MaintenanceReportInfo
                                   onMonth="All"
                                   selectedYear={selectedYear}
-                                  onMaintenance={selectedYear === 'All' ? data.maintenance : data.maintenance.filter(m => dayjs(m.serviceDate).format('YYYY') === selectedYear)}
+                                  onMaintenance={data.maintenance}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'daily_exp' && (
@@ -621,6 +654,7 @@ function ReportsViewAdmin() {
                                   onMonth=""
                                   selectedYear={selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1)}
                                   onExpenses={data.expenses}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'ar_aging' && (
@@ -631,6 +665,7 @@ function ReportsViewAdmin() {
                                   onMonth=""
                                   selectedYear={selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1)}
                                   onPayRoll={data.payroll}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'projects' && (
@@ -646,22 +681,26 @@ function ReportsViewAdmin() {
                               {activeReport === 'sales_customer' && (
                                 <SalesByCustomerReport
                                   selectedYear={selectedYear}
-                                  onInvoice={selectedYear === 'All' ? data.invoices : data.invoices.filter(i => dayjs(i.invoiceDate).format('YYYY') === selectedYear)}
-                                  onPos={selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs(p.invoiceDate || p.paymentDate).format('YYYY') === selectedYear)}
-                                  onPayment={selectedYear === 'All' ? data.payments : data.payments.filter(p => dayjs(p.paymentDate).format('YYYY') === selectedYear)}
+                                  onInvoice={data.invoices}
+                                  onPos={data.pos}
+                                  onPayment={data.payments}
                                   customers={data.customers}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'pos_analysis' && (
                                 <POSAnalyticsReport
                                   selectedYear={selectedYear}
-                                  onPos={selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs(p.invoiceDate).format('YYYY') === selectedYear)}
+                                  onPos={data.pos}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'inventory_movement' && (
                                 <InventoryMovementReport
-                                  onInventoryIn={selectedYear === 'All' ? data.itemPurchases : data.itemPurchases.filter(p => dayjs(p.itemPurchaseDate).format('YYYY') === selectedYear)}
-                                  onInventoryOut={selectedYear === 'All' ? data.itemOut : data.itemOut.filter(o => dayjs(o.itemOutDate).format('YYYY') === selectedYear)}
+                                  selectedYear={selectedYear}
+                                  onInventoryIn={data.itemPurchases}
+                                  onInventoryOut={data.itemOut}
+                                  onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}
                               {activeReport === 'supplier_payables' && (

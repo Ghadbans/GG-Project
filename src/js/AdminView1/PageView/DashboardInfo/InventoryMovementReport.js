@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import {
     Box, Table, TableBody, TableCell, TableContainer, TableHead,
     TableRow, Paper, Typography, FormControl, InputLabel, Select,
@@ -16,16 +16,36 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
-function InventoryMovementReport({ onInventoryIn, onInventoryOut }) {
+function InventoryMovementReport({ onInventoryIn, onInventoryOut, selectedYear, onPeriodModeChange }) {
     const [dateRange, setDateRange] = useState('All');
+    const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
+    const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
     const [searchTerm, setSearchTerm] = useState('');
+
+    useEffect(() => {
+        if (typeof onPeriodModeChange === 'function') {
+            onPeriodModeChange(dateRange);
+        }
+    }, [dateRange, onPeriodModeChange]);
 
     const processedData = useMemo(() => {
         const movement = {};
 
         const now = dayjs();
-        const start = dateRange === 'Month' ? now.startOf('month') : now.startOf('year');
-        const end = now.endOf('day');
+        let start, end;
+        if (dateRange === 'Month') {
+            start = now.startOf('month');
+            end = now.endOf('month');
+        } else if (dateRange === 'Year') {
+            const targetYear = (selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)))
+                ? Number(selectedYear)
+                : now.year();
+            start = dayjs().year(targetYear).startOf('year');
+            end = dayjs().year(targetYear).endOf('year');
+        } else if (dateRange === 'Custom') {
+            start = dayjs(customStart).startOf('day');
+            end = dayjs(customEnd).endOf('day');
+        }
 
         // Process Purchases (In)
         if (Array.isArray(onInventoryIn)) {
@@ -68,7 +88,7 @@ function InventoryMovementReport({ onInventoryIn, onInventoryOut }) {
             .filter(item => (item.name ? String(item.name).toLowerCase().includes(searchTerm.toLowerCase()) : false))
             .map(item => ({ ...item, balance: item.in - item.out }))
             .sort((a, b) => b.in + b.out - (a.in + a.out));
-    }, [onInventoryIn, onInventoryOut, dateRange, searchTerm]);
+    }, [onInventoryIn, onInventoryOut, dateRange, customStart, customEnd, selectedYear, searchTerm]);
 
     const exportToExcel = async () => {
         const workbook = new ExcelJS.Workbook();
@@ -86,7 +106,7 @@ function InventoryMovementReport({ onInventoryIn, onInventoryOut }) {
 
     return (
         <Box>
-            <Box sx={{ mb: 3, display: 'flex', gap: 2, alignItems: 'center' }}>
+            <Box sx={{ mb: 3, display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center' }}>
                 <TextField
                     label="Search Item"
                     size="small"
@@ -96,10 +116,32 @@ function InventoryMovementReport({ onInventoryIn, onInventoryOut }) {
                 <FormControl size="small" sx={{ width: 150 }}>
                     <InputLabel>Period</InputLabel>
                     <Select value={dateRange} label="Period" onChange={(e) => setDateRange(e.target.value)}>
+                        <MenuItem value="All">All Time</MenuItem>
                         <MenuItem value="Month">This Month</MenuItem>
                         <MenuItem value="Year">This Year</MenuItem>
+                        <MenuItem value="Custom">Custom Range</MenuItem>
                     </Select>
                 </FormControl>
+                {dateRange === 'Custom' && (
+                    <>
+                        <TextField
+                            type="date"
+                            label="From"
+                            size="small"
+                            value={customStart}
+                            onChange={(e) => setCustomStart(e.target.value)}
+                            InputLabelProps={{ shrink: true }}
+                        />
+                        <TextField
+                            type="date"
+                            label="To"
+                            size="small"
+                            value={customEnd}
+                            onChange={(e) => setCustomEnd(e.target.value)}
+                            InputLabelProps={{ shrink: true }}
+                        />
+                    </>
+                )}
                 <Button variant="contained" startIcon={<FileDownload />} onClick={exportToExcel} sx={{ ml: 'auto', backgroundColor: '#30368a' }}>
                     Export Excel
                 </Button>

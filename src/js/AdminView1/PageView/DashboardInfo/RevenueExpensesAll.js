@@ -72,7 +72,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onExpenses, allInvoices, posInvoice, type, selectedYear, customers, financialSummary }) {
+function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onExpenses, allInvoices, posInvoice, type, selectedYear, customers, financialSummary, onPeriodModeChange }) {
   const [canonicalSummary, setCanonicalSummary] = useState(financialSummary || null);
   const [month, setMonth] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
@@ -103,6 +103,12 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
       setSelectOptions('All');
     }
   }, [onMonth, selectedYear]);
+
+  useEffect(() => {
+    if (typeof onPeriodModeChange === 'function' && selectOptions) {
+      onPeriodModeChange(selectOptions);
+    }
+  }, [selectOptions, onPeriodModeChange]);
 
   // Rule 151: Keep Statement of Accounts 4 KPI cards reconciled 100% with canonical /dashboard/financial-summary
   useEffect(() => {

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
     Box, Table, TableBody, TableCell, TableContainer, TableHead,
     TableRow, Paper, Typography, TextField, FormControl, InputLabel,
@@ -18,8 +18,25 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
-dayjs.extend(isBetween);
-dayjs.extend(customParseFormat);
+const fmtUsd = (val) => {
+    const n = Number(val);
+    const safe = Number.isFinite(n) ? n : 0;
+    const snapped = Math.abs(safe) < 0.005 ? 0 : safe;
+    const sign = snapped < 0 ? '-' : '';
+    return `${sign}$${Math.abs(snapped).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+};
+
+const round2 = (val) => {
+    const n = Number(val);
+    return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+};
+
+const parseDateSafe = (val) => {
+    if (!val) return dayjs(NaN);
+    let d = dayjs(val, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
+    if (!d.isValid()) d = dayjs(val);
+    return d;
+};
 
 const Transition = React.forwardRef(function Transition(props, ref) {
     return <Slide direction="up" ref={ref} {...props} />;
@@ -74,13 +91,19 @@ function getCustomerIdentity(record, customersList = []) {
     };
 }
 
-function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) {
+function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [], selectedYear, onPeriodModeChange }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [dateRange, setDateRange] = useState('All');
     const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
     const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [openDetails, setOpenDetails] = useState(false);
+
+    useEffect(() => {
+        if (typeof onPeriodModeChange === 'function') {
+            onPeriodModeChange(dateRange);
+        }
+    }, [dateRange, onPeriodModeChange]);
 
     const processedData = useMemo(() => {
         let allTransactions = [];
@@ -104,50 +127,50 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
             allTransactions = [...allTransactions, ...onPos
                 .filter(p => activePos.has(String(p.status || '').trim().toLowerCase()) && p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string'))
                 .map(pos => {
+                    const posSt = String(pos.status || '').trim().toLowerCase();
                     const safeRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
-                    const posTotal = (Number(pos.TotalAmountPaid || pos.totalInvoice || 0)) / safeRate;
+                    const posTotal = Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / safeRate;
+                    const posPaid = posSt === 'paid' ? posTotal : (Number(pos.TotalAmountPaid || 0) / safeRate);
                     return {
                         ...pos,
                         type: 'POS',
                         date: pos.invoiceDate || pos.paymentDate,
                         amount: posTotal,
-                        paid: posTotal, // POS is fully paid tender
-                        due: 0
+                        paid: posPaid,
+                        due: Math.max(0, posTotal - posPaid)
                     };
                 })
             ];
         }
 
-        // 3. Process Payments (Cash, Bank Transfer, Credit-Account applied, Credit deposits)
+        // 3. Process Payments (Cash, Bank Transfer, Credit-Account applied, Credit deposits, Refunds)
         if (onPayment && Array.isArray(onPayment)) {
             allTransactions = [...allTransactions, ...onPayment
                 .filter(pay => pay.status !== 'Voided')
                 .map(pay => {
+                    const isRefund = pay.transactionType === 'Refund';
+                    const safePayRate = parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800;
                     let pAmount = parseFloat(pay.amount || 0);
                     if (pay.modes === 'Credit') {
                         const usdPart = parseFloat(pay.PaymentReceivedUSD || 0);
-                        const fcPart = parseFloat(pay.PaymentReceivedFC || 0) / parseFloat(pay.rate || 1);
+                        const fcPart = parseFloat(pay.PaymentReceivedFC || 0) / safePayRate;
                         pAmount = (usdPart + fcPart) || parseFloat(pay.amount || 0);
                     } else if (pAmount === 0 && (pay.amountFC || pay.PaymentReceivedFC)) {
-                        pAmount = parseFloat(pay.totalUSD || 0) || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || pay.PaymentReceivedFC || 0) / parseFloat(pay.rate || 1)));
+                        pAmount = parseFloat(pay.totalUSD || 0) || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || pay.PaymentReceivedFC || 0) / safePayRate));
                     }
 
-                    if (pay.transactionType === 'Refund') {
-                        pAmount = -Math.abs(pAmount);
-                    }
-
-                    // For payments with remaining credit, applied payment is (amount - remaining)
-                    // matching CustomerInformationView.js exactly
-                    const rem = parseFloat(pay.remaining || 0);
-                    const appliedAmount = Math.max(0, pAmount - rem);
+                    // Match CustomerInformationView.js exactly:
+                    // Refunds decrease net paid (increase balance); normal payments apply (amount - remaining)
+                    const rem = isRefund ? 0 : parseFloat(pay.remaining || 0);
+                    const appliedAmount = isRefund ? -Math.abs(pAmount) : Math.max(0, pAmount - rem);
 
                     return {
                         ...pay,
-                        type: 'Payment',
+                        type: isRefund ? 'Refund' : 'Payment',
                         date: pay.paymentDate,
                         amount: 0,
                         paid: appliedAmount,
-                        rawAmount: pAmount,
+                        rawAmount: isRefund ? -Math.abs(pAmount) : pAmount,
                         due: 0
                     };
                 })
@@ -163,18 +186,22 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                 start = now.startOf('month');
                 end = now.endOf('month');
             } else if (dateRange === 'Year') {
-                start = now.startOf('year');
-                end = now.endOf('year');
+                const targetYear = (selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)))
+                    ? Number(selectedYear)
+                    : now.year();
+                start = dayjs().year(targetYear).startOf('year');
+                end = dayjs().year(targetYear).endOf('year');
             } else if (dateRange === 'Custom') {
-                start = dayjs(customStart);
-                end = dayjs(customEnd);
+                start = parseDateSafe(customStart).startOf('day');
+                end = parseDateSafe(customEnd).endOf('day');
             }
 
-            filteredTransactions = filteredTransactions.filter(item => {
-                let d = dayjs(item.date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
-                if (!d.isValid()) d = dayjs(item.date);
-                return d.isValid() && d.isBetween(start, end, 'day', '[]');
-            });
+            if (start && end && start.isValid() && end.isValid()) {
+                filteredTransactions = filteredTransactions.filter(item => {
+                    const d = parseDateSafe(item.date);
+                    return d.isValid() && d.isBetween(start, end, 'day', '[]');
+                });
+            }
         }
 
         // Aggregation
@@ -208,30 +235,41 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                 customerMap[id].invoiceCount += 1;
                 customerMap[id].totalSales += (item.amount || 0);
                 customerMap[id].totalPaid += (item.paid || 0);
-            } else if (item.type === 'Payment') {
+            } else if (item.type === 'Payment' || item.type === 'Refund') {
                 customerMap[id].totalPaid += (item.paid || 0);
             }
         });
 
         // Calculate available credit and finalize balance calculation for each customer
-        // Exactly matching CustomerInformationView.js credit1 and totalBalance1 formula
+        // Matching CustomerInformationView.js credit1 and totalBalance1 formula 1-to-1
         Object.values(customerMap).forEach(c => {
             let customerCredit = 0;
-            const custPayments = c.transactions.filter(t => t.type === 'Payment');
+            const custPayments = c.transactions.filter(t => t.type === 'Payment' || t.type === 'Refund');
             custPayments.forEach(p => {
-                const remVal = (p.remaining !== undefined && p.remaining !== null && p.remaining !== '') ? parseFloat(p.remaining) : parseFloat(p.rawAmount || p.amount || 0);
-                if (p.modes === 'Credit' || (p.modes === 'Cash' && parseFloat(p.remaining || 0) > 0) || (p.modes === 'Bank Transfer' && parseFloat(p.remaining || 0) > 0)) {
-                    customerCredit += remVal;
+                if (p.transactionType === 'Refund') {
+                    if (p.reason === 'Customer Credit') {
+                        customerCredit -= Math.abs(parseFloat(p.rawAmount || p.amount || 0));
+                    }
+                } else if (p.modes === 'Credit') {
+                    const creditVal = (p.remaining !== undefined && p.remaining !== null && p.remaining !== '')
+                        ? parseFloat(p.remaining)
+                        : parseFloat(p.rawAmount || p.amount || 0);
+                    if (creditVal > 0) customerCredit += creditVal;
                 } else if (p.modes === 'Credit-Account') {
-                    customerCredit -= parseFloat(p.rawAmount || p.amount || 0);
+                    customerCredit -= Math.abs(parseFloat(p.rawAmount || p.amount || 0));
+                } else if (p.excessAction !== 'Return' && parseFloat(p.remaining || 0) > 0) {
+                    customerCredit += parseFloat(p.remaining || 0);
                 }
             });
-            customerCredit = Math.max(0, customerCredit);
+            customerCredit = Math.max(0, Math.round(customerCredit * 100) / 100);
+            if (customerCredit < 0.01) customerCredit = 0;
             c.availableCredit = customerCredit;
 
+            c.totalSales = round2(c.totalSales);
+            c.totalPaid = round2(c.totalPaid);
             const rawBalance = (c.totalSales - c.totalPaid) - customerCredit;
             // Snap floating-point rounding dust (-0.05 to 0.05) to 0
-            c.balance = Math.abs(rawBalance) < 0.05 ? 0 : rawBalance;
+            c.balance = Math.abs(rawBalance) < 0.05 ? 0 : round2(rawBalance);
         });
 
         const searchTokens = searchTerm.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -240,7 +278,7 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
             const normName = (c.name || '').replace(/\s+/g, ' ').toLowerCase();
             return searchTokens.every(token => normName.includes(token));
         }).sort((a, b) => b.totalSales - a.totalSales);
-    }, [onInvoice, onPos, onPayment, customers, searchTerm, dateRange, customStart, customEnd]);
+    }, [onInvoice, onPos, onPayment, customers, searchTerm, dateRange, customStart, customEnd, selectedYear]);
 
     const totals = useMemo(() => {
         return processedData.reduce((acc, curr) => ({
@@ -278,10 +316,10 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
             worksheet.addRow({
                 name: row.name,
                 count: row.invoiceCount,
-                sales: row.totalSales,
-                paid: row.totalPaid,
-                credit: row.availableCredit,
-                balance: row.balance
+                sales: round2(row.totalSales),
+                paid: round2(row.totalPaid),
+                credit: round2(row.availableCredit),
+                balance: round2(row.balance)
             });
         });
 
@@ -289,10 +327,10 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
         worksheet.addRow([]);
         worksheet.addRow({
             name: 'TOTALS',
-            sales: totals.sales,
-            paid: totals.paid,
-            credit: totals.credit,
-            balance: totals.balance
+            sales: round2(totals.sales),
+            paid: round2(totals.paid),
+            credit: round2(totals.credit),
+            balance: round2(totals.balance)
         }).font = { bold: true };
 
         const buffer = await workbook.xlsx.writeBuffer();
@@ -359,7 +397,7 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                     <Card sx={{ backgroundColor: '#e8f5e9' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="subtitle2">Total Sales</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>${totals.sales.toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{fmtUsd(totals.sales)}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -367,7 +405,7 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                     <Card sx={{ backgroundColor: '#e3f2fd' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="subtitle2">Total Collected</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>${totals.paid.toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold' }}>{fmtUsd(totals.paid)}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -375,7 +413,7 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                     <Card sx={{ backgroundColor: '#fff3e0' }}>
                         <CardContent>
                             <Typography color="textSecondary" variant="subtitle2">Total Outstanding</Typography>
-                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#e65100' }}>${totals.balance.toLocaleString()}</Typography>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#e65100' }}>{fmtUsd(totals.balance)}</Typography>
                         </CardContent>
                     </Card>
                 </Grid>
@@ -407,10 +445,10 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                                     {row.name}
                                 </TableCell>
                                 <TableCell align="center">{row.invoiceCount}</TableCell>
-                                <TableCell align="right">${row.totalSales.toLocaleString()}</TableCell>
-                                <TableCell align="right" sx={{ color: 'success.main' }}>${row.totalPaid.toLocaleString()}</TableCell>
+                                <TableCell align="right">{fmtUsd(row.totalSales)}</TableCell>
+                                <TableCell align="right" sx={{ color: 'success.main' }}>{fmtUsd(row.totalPaid)}</TableCell>
                                 <TableCell align="right" sx={{ color: row.balance > 0 ? 'error.main' : 'inherit' }}>
-                                    ${row.balance.toLocaleString()}
+                                    {fmtUsd(row.balance)}
                                 </TableCell>
                             </TableRow>
                         ))}
@@ -426,9 +464,9 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                         <TableRow>
                             <TableCell sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>TOTALS</TableCell>
                             <TableCell align="center" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>{processedData.reduce((a, b) => a + b.invoiceCount, 0)}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>${totals.sales.toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>${totals.paid.toLocaleString()}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>${totals.balance.toLocaleString()}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>{fmtUsd(totals.sales)}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>{fmtUsd(totals.paid)}</TableCell>
+                            <TableCell align="right" sx={{ fontWeight: 'bold', backgroundColor: '#f8f9fa' }}>{fmtUsd(totals.balance)}</TableCell>
                         </TableRow>
                     </TableHead>
                 </Table>
@@ -464,25 +502,25 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                                 <Grid item xs={12} sm={6} md={3}>
                                     <Typography variant="overline" color="textSecondary">Total Sales</Typography>
                                     <Typography variant="h5" sx={{ color: '#2e7d32', fontWeight: 'bold' }}>
-                                        ${(selectedCustomer?.totalSales || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        {fmtUsd(selectedCustomer?.totalSales || 0)}
                                     </Typography>
                                 </Grid>
                                 <Grid item xs={12} sm={6} md={3}>
                                     <Typography variant="overline" color="textSecondary">Total Paid</Typography>
                                     <Typography variant="h5" sx={{ color: '#0288d1', fontWeight: 'bold' }}>
-                                        ${(selectedCustomer?.totalPaid || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        {fmtUsd(selectedCustomer?.totalPaid || 0)}
                                     </Typography>
                                 </Grid>
                                 <Grid item xs={12} sm={6} md={3}>
                                     <Typography variant="overline" color="textSecondary">Available Credit</Typography>
                                     <Typography variant="h5" sx={{ color: '#ed6c02', fontWeight: 'bold' }}>
-                                        -${(selectedCustomer?.availableCredit || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        {(selectedCustomer?.availableCredit || 0) > 0 ? `-${fmtUsd(selectedCustomer.availableCredit)}` : fmtUsd(0)}
                                     </Typography>
                                 </Grid>
                                 <Grid item xs={12} sm={6} md={3}>
                                     <Typography variant="overline" color="textSecondary">Balance Due</Typography>
                                     <Typography variant="h5" sx={{ color: (selectedCustomer?.balance || 0) > 0 ? '#d32f2f' : '#2e7d32', fontWeight: 'bold' }}>
-                                        ${(selectedCustomer?.balance || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                        {fmtUsd(selectedCustomer?.balance || 0)}
                                     </Typography>
                                 </Grid>
                             </Grid>
@@ -504,25 +542,33 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                             <TableBody>
                                 {(() => {
                                     let runningBalance = 0;
-                                    return selectedCustomer?.transactions
-                                        ?.sort((a, b) => new Date(a.date) - new Date(b.date))
-                                        .map((item, idx) => {
+                                    const typeOrder = (t) => (t === 'Invoice' || t === 'POS' ? 0 : 1);
+                                    const sortedTx = [...(selectedCustomer?.transactions || [])].sort((a, b) => {
+                                        const da = parseDateSafe(a.date);
+                                        const db = parseDateSafe(b.date);
+                                        const ta = da.isValid() ? da.valueOf() : 0;
+                                        const tb = db.isValid() ? db.valueOf() : 0;
+                                        if (ta !== tb) return ta - tb;
+                                        return typeOrder(a.type) - typeOrder(b.type);
+                                    });
+                                    return sortedTx.map((item, idx) => {
                                             if (item.type === 'Invoice' || item.type === 'POS') {
                                                 runningBalance += (item.amount || 0);
                                             }
                                             runningBalance -= (item.paid || 0);
                                             const displayBalance = Math.abs(runningBalance) < 0.05 ? 0 : runningBalance;
+                                            const parsedDate = parseDateSafe(item.date);
 
                                             return (
-                                                <TableRow key={idx}>
-                                                    <TableCell>{dayjs(item.date).format('DD/MM/YYYY')}</TableCell>
+                                                <TableRow key={item._id ? `${item.type}-${item._id}-${idx}` : idx}>
+                                                    <TableCell>{parsedDate.isValid() ? parsedDate.format('DD/MM/YYYY') : '-'}</TableCell>
                                                     <TableCell>
                                                         <span style={{
                                                             padding: '4px 8px',
                                                             borderRadius: '4px',
                                                             fontSize: '0.75rem',
-                                                            backgroundColor: item.type === 'Invoice' ? '#e8f5e9' : item.type === 'POS' ? '#e3f2fd' : '#fff3e0',
-                                                            color: item.type === 'Invoice' ? '#2e7d32' : item.type === 'POS' ? '#0288d1' : '#e65100'
+                                                            backgroundColor: item.type === 'Invoice' ? '#e8f5e9' : item.type === 'POS' ? '#e3f2fd' : item.type === 'Refund' ? '#ffebee' : '#fff3e0',
+                                                            color: item.type === 'Invoice' ? '#2e7d32' : item.type === 'POS' ? '#0288d1' : item.type === 'Refund' ? '#c62828' : '#e65100'
                                                         }}>
                                                             {item.type}
                                                         </span>
@@ -532,10 +578,10 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [] }) 
                                                             item.type === 'POS' ? `POS-${String(item.factureNumber || '').padStart(6, '0')}` :
                                                                 `PAY-${String(item.paymentNumber || '').padStart(6, '0')}`}
                                                     </TableCell>
-                                                    <TableCell align="right">${(item.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
-                                                    <TableCell align="right">${(item.paid || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
+                                                    <TableCell align="right">{fmtUsd(item.amount || 0)}</TableCell>
+                                                    <TableCell align="right">{fmtUsd(item.paid || 0)}</TableCell>
                                                     <TableCell align="right" sx={{ fontWeight: 'bold' }}>
-                                                        ${displayBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                                        {fmtUsd(displayBalance)}
                                                     </TableCell>
                                                 </TableRow>
                                             );

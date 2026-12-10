@@ -74,7 +74,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function MaintenanceReportInfo({ onMonth, onMaintenance }) {
+function MaintenanceReportInfo({ onMonth, onMaintenance, selectedYear, onPeriodModeChange }) {
 
   const [month, setMonth] = useState('');
   const [infoOptions, setInfoOptions] = useState('');
@@ -103,6 +103,21 @@ function MaintenanceReportInfo({ onMonth, onMaintenance }) {
       setInfoOptions(onMonth);
     }
   }, [onMonth, onMaintenance]);
+
+  useEffect(() => {
+    if (selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear))) {
+      setSelectOptions('Year');
+      setStartDate(new Date(Number(selectedYear), 0, 1));
+    } else if (selectedYear === 'All') {
+      setSelectOptions('All');
+    }
+  }, [selectedYear]);
+
+  useEffect(() => {
+    if (typeof onPeriodModeChange === 'function') {
+      onPeriodModeChange(selectOptions || 'All');
+    }
+  }, [selectOptions, onPeriodModeChange]);
 
   const [FilterMaintenanceRevenue, setFilterMaintenanceRevenue] = useState([]);
   useEffect(() => {

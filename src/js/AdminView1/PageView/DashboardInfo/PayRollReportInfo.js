@@ -70,7 +70,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function PayRollReportInfo({ onMonth, onPayRoll, selectedYear }) {
+function PayRollReportInfo({ onMonth, onPayRoll, selectedYear, onPeriodModeChange }) {
   const [month, setMonth] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
   const [statusInfos, setStatusInfos] = useState('');
@@ -101,6 +101,12 @@ function PayRollReportInfo({ onMonth, onPayRoll, selectedYear }) {
       setSelectOptions('All');
     }
   }, [onMonth, selectedYear]);
+
+  useEffect(() => {
+    if (typeof onPeriodModeChange === 'function' && selectOptions) {
+      onPeriodModeChange(selectOptions);
+    }
+  }, [selectOptions, onPeriodModeChange]);
 
   {/** All Start */ }
   const payment = [];

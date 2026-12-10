@@ -88,6 +88,8 @@ var Divider = __webpack_require__(71543);
 var Container = __webpack_require__(97834);
 // EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
 var CircularProgress = __webpack_require__(73357);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
 var TextField = __webpack_require__(844);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
@@ -308,8 +310,26 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 
 dayjs_min_default().extend((isBetween_default()));
 dayjs_min_default().extend((customParseFormat_default()));
-dayjs_min_default().extend((isBetween_default()));
-dayjs_min_default().extend((customParseFormat_default()));
+var fmtUsd = val => {
+  var n = Number(val);
+  var safe = Number.isFinite(n) ? n : 0;
+  var snapped = Math.abs(safe) < 0.005 ? 0 : safe;
+  var sign = snapped < 0 ? '-' : '';
+  return "".concat(sign, "$").concat(Math.abs(snapped).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }));
+};
+var round2 = val => {
+  var n = Number(val);
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+};
+var parseDateSafe = val => {
+  if (!val) return dayjs_min_default()(NaN);
+  var d = dayjs_min_default()(val, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
+  if (!d.isValid()) d = dayjs_min_default()(val);
+  return d;
+};
 var Transition = /*#__PURE__*/react.forwardRef(function Transition(props, ref) {
   return /*#__PURE__*/react.createElement(Slide/* default */.A, _extends({
     direction: "up",
@@ -371,7 +391,9 @@ function SalesByCustomerReport(_ref) {
     onPos = _ref.onPos,
     onPayment = _ref.onPayment,
     _ref$customers = _ref.customers,
-    customers = _ref$customers === void 0 ? [] : _ref$customers;
+    customers = _ref$customers === void 0 ? [] : _ref$customers,
+    selectedYear = _ref.selectedYear,
+    onPeriodModeChange = _ref.onPeriodModeChange;
   var _useState = (0,react.useState)(''),
     _useState2 = _slicedToArray(_useState, 2),
     searchTerm = _useState2[0],
@@ -396,6 +418,11 @@ function SalesByCustomerReport(_ref) {
     _useState10 = _slicedToArray(_useState1, 2),
     openDetails = _useState10[0],
     setOpenDetails = _useState10[1];
+  (0,react.useEffect)(() => {
+    if (typeof onPeriodModeChange === 'function') {
+      onPeriodModeChange(dateRange);
+    }
+  }, [dateRange, onPeriodModeChange]);
   var processedData = (0,react.useMemo)(() => {
     var allTransactions = [];
 
@@ -416,44 +443,44 @@ function SalesByCustomerReport(_ref) {
     if (onPos && Array.isArray(onPos)) {
       var activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
       allTransactions = [...allTransactions, ...onPos.filter(p => activePos.has(String(p.status || '').trim().toLowerCase()) && p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string')).map(pos => {
+        var posSt = String(pos.status || '').trim().toLowerCase();
         var safeRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
-        var posTotal = Number(pos.TotalAmountPaid || pos.totalInvoice || 0) / safeRate;
+        var posTotal = Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / safeRate;
+        var posPaid = posSt === 'paid' ? posTotal : Number(pos.TotalAmountPaid || 0) / safeRate;
         return _objectSpread(_objectSpread({}, pos), {}, {
           type: 'POS',
           date: pos.invoiceDate || pos.paymentDate,
           amount: posTotal,
-          paid: posTotal,
-          // POS is fully paid tender
-          due: 0
+          paid: posPaid,
+          due: Math.max(0, posTotal - posPaid)
         });
       })];
     }
 
-    // 3. Process Payments (Cash, Bank Transfer, Credit-Account applied, Credit deposits)
+    // 3. Process Payments (Cash, Bank Transfer, Credit-Account applied, Credit deposits, Refunds)
     if (onPayment && Array.isArray(onPayment)) {
       allTransactions = [...allTransactions, ...onPayment.filter(pay => pay.status !== 'Voided').map(pay => {
+        var isRefund = pay.transactionType === 'Refund';
+        var safePayRate = parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800;
         var pAmount = parseFloat(pay.amount || 0);
         if (pay.modes === 'Credit') {
           var usdPart = parseFloat(pay.PaymentReceivedUSD || 0);
-          var fcPart = parseFloat(pay.PaymentReceivedFC || 0) / parseFloat(pay.rate || 1);
+          var fcPart = parseFloat(pay.PaymentReceivedFC || 0) / safePayRate;
           pAmount = usdPart + fcPart || parseFloat(pay.amount || 0);
         } else if (pAmount === 0 && (pay.amountFC || pay.PaymentReceivedFC)) {
-          pAmount = parseFloat(pay.totalUSD || 0) || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || pay.PaymentReceivedFC || 0) / parseFloat(pay.rate || 1);
-        }
-        if (pay.transactionType === 'Refund') {
-          pAmount = -Math.abs(pAmount);
+          pAmount = parseFloat(pay.totalUSD || 0) || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || pay.PaymentReceivedFC || 0) / safePayRate;
         }
 
-        // For payments with remaining credit, applied payment is (amount - remaining)
-        // matching CustomerInformationView.js exactly
-        var rem = parseFloat(pay.remaining || 0);
-        var appliedAmount = Math.max(0, pAmount - rem);
+        // Match CustomerInformationView.js exactly:
+        // Refunds decrease net paid (increase balance); normal payments apply (amount - remaining)
+        var rem = isRefund ? 0 : parseFloat(pay.remaining || 0);
+        var appliedAmount = isRefund ? -Math.abs(pAmount) : Math.max(0, pAmount - rem);
         return _objectSpread(_objectSpread({}, pay), {}, {
-          type: 'Payment',
+          type: isRefund ? 'Refund' : 'Payment',
           date: pay.paymentDate,
           amount: 0,
           paid: appliedAmount,
-          rawAmount: pAmount,
+          rawAmount: isRefund ? -Math.abs(pAmount) : pAmount,
           due: 0
         });
       })];
@@ -467,17 +494,19 @@ function SalesByCustomerReport(_ref) {
         start = now.startOf('month');
         end = now.endOf('month');
       } else if (dateRange === 'Year') {
-        start = now.startOf('year');
-        end = now.endOf('year');
+        var targetYear = selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)) ? Number(selectedYear) : now.year();
+        start = dayjs_min_default()().year(targetYear).startOf('year');
+        end = dayjs_min_default()().year(targetYear).endOf('year');
       } else if (dateRange === 'Custom') {
-        start = dayjs_min_default()(customStart);
-        end = dayjs_min_default()(customEnd);
+        start = parseDateSafe(customStart).startOf('day');
+        end = parseDateSafe(customEnd).endOf('day');
       }
-      filteredTransactions = filteredTransactions.filter(item => {
-        var d = dayjs_min_default()(item.date, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
-        if (!d.isValid()) d = dayjs_min_default()(item.date);
-        return d.isValid() && d.isBetween(start, end, 'day', '[]');
-      });
+      if (start && end && start.isValid() && end.isValid()) {
+        filteredTransactions = filteredTransactions.filter(item => {
+          var d = parseDateSafe(item.date);
+          return d.isValid() && d.isBetween(start, end, 'day', '[]');
+        });
+      }
     }
 
     // Aggregation
@@ -507,29 +536,38 @@ function SalesByCustomerReport(_ref) {
         customerMap[id].invoiceCount += 1;
         customerMap[id].totalSales += item.amount || 0;
         customerMap[id].totalPaid += item.paid || 0;
-      } else if (item.type === 'Payment') {
+      } else if (item.type === 'Payment' || item.type === 'Refund') {
         customerMap[id].totalPaid += item.paid || 0;
       }
     });
 
     // Calculate available credit and finalize balance calculation for each customer
-    // Exactly matching CustomerInformationView.js credit1 and totalBalance1 formula
+    // Matching CustomerInformationView.js credit1 and totalBalance1 formula 1-to-1
     Object.values(customerMap).forEach(c => {
       var customerCredit = 0;
-      var custPayments = c.transactions.filter(t => t.type === 'Payment');
+      var custPayments = c.transactions.filter(t => t.type === 'Payment' || t.type === 'Refund');
       custPayments.forEach(p => {
-        var remVal = p.remaining !== undefined && p.remaining !== null && p.remaining !== '' ? parseFloat(p.remaining) : parseFloat(p.rawAmount || p.amount || 0);
-        if (p.modes === 'Credit' || p.modes === 'Cash' && parseFloat(p.remaining || 0) > 0 || p.modes === 'Bank Transfer' && parseFloat(p.remaining || 0) > 0) {
-          customerCredit += remVal;
+        if (p.transactionType === 'Refund') {
+          if (p.reason === 'Customer Credit') {
+            customerCredit -= Math.abs(parseFloat(p.rawAmount || p.amount || 0));
+          }
+        } else if (p.modes === 'Credit') {
+          var creditVal = p.remaining !== undefined && p.remaining !== null && p.remaining !== '' ? parseFloat(p.remaining) : parseFloat(p.rawAmount || p.amount || 0);
+          if (creditVal > 0) customerCredit += creditVal;
         } else if (p.modes === 'Credit-Account') {
-          customerCredit -= parseFloat(p.rawAmount || p.amount || 0);
+          customerCredit -= Math.abs(parseFloat(p.rawAmount || p.amount || 0));
+        } else if (p.excessAction !== 'Return' && parseFloat(p.remaining || 0) > 0) {
+          customerCredit += parseFloat(p.remaining || 0);
         }
       });
-      customerCredit = Math.max(0, customerCredit);
+      customerCredit = Math.max(0, Math.round(customerCredit * 100) / 100);
+      if (customerCredit < 0.01) customerCredit = 0;
       c.availableCredit = customerCredit;
+      c.totalSales = round2(c.totalSales);
+      c.totalPaid = round2(c.totalPaid);
       var rawBalance = c.totalSales - c.totalPaid - customerCredit;
       // Snap floating-point rounding dust (-0.05 to 0.05) to 0
-      c.balance = Math.abs(rawBalance) < 0.05 ? 0 : rawBalance;
+      c.balance = Math.abs(rawBalance) < 0.05 ? 0 : round2(rawBalance);
     });
     var searchTokens = searchTerm.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return Object.values(customerMap).filter(c => {
@@ -537,7 +575,7 @@ function SalesByCustomerReport(_ref) {
       var normName = (c.name || '').replace(/\s+/g, ' ').toLowerCase();
       return searchTokens.every(token => normName.includes(token));
     }).sort((a, b) => b.totalSales - a.totalSales);
-  }, [onInvoice, onPos, onPayment, customers, searchTerm, dateRange, customStart, customEnd]);
+  }, [onInvoice, onPos, onPayment, customers, searchTerm, dateRange, customStart, customEnd, selectedYear]);
   var totals = (0,react.useMemo)(() => {
     return processedData.reduce((acc, curr) => ({
       sales: acc.sales + curr.totalSales,
@@ -592,10 +630,10 @@ function SalesByCustomerReport(_ref) {
         worksheet.addRow({
           name: row.name,
           count: row.invoiceCount,
-          sales: row.totalSales,
-          paid: row.totalPaid,
-          credit: row.availableCredit,
-          balance: row.balance
+          sales: round2(row.totalSales),
+          paid: round2(row.totalPaid),
+          credit: round2(row.availableCredit),
+          balance: round2(row.balance)
         });
       });
       worksheet.getRow(1).font = {
@@ -604,10 +642,10 @@ function SalesByCustomerReport(_ref) {
       worksheet.addRow([]);
       worksheet.addRow({
         name: 'TOTALS',
-        sales: totals.sales,
-        paid: totals.paid,
-        credit: totals.credit,
-        balance: totals.balance
+        sales: round2(totals.sales),
+        paid: round2(totals.paid),
+        credit: round2(totals.credit),
+        balance: round2(totals.balance)
       }).font = {
         bold: true
       };
@@ -699,7 +737,7 @@ function SalesByCustomerReport(_ref) {
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", totals.sales.toLocaleString())))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd(totals.sales))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 4
@@ -715,7 +753,7 @@ function SalesByCustomerReport(_ref) {
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", totals.paid.toLocaleString())))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd(totals.paid))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 4
@@ -732,7 +770,7 @@ function SalesByCustomerReport(_ref) {
       fontWeight: 'bold',
       color: '#e65100'
     }
-  }, "$", totals.balance.toLocaleString()))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, fmtUsd(totals.balance)))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     component: Paper/* default */.A,
     sx: {
       boxShadow: 'none',
@@ -786,17 +824,17 @@ function SalesByCustomerReport(_ref) {
     align: "center"
   }, row.invoiceCount), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right"
-  }, "$", row.totalSales.toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, fmtUsd(row.totalSales)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       color: 'success.main'
     }
-  }, "$", row.totalPaid.toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, fmtUsd(row.totalPaid)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       color: row.balance > 0 ? 'error.main' : 'inherit'
     }
-  }, "$", row.balance.toLocaleString()))), processedData.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, fmtUsd(row.balance)))), processedData.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     colSpan: 5,
     align: "center",
     sx: {
@@ -819,19 +857,19 @@ function SalesByCustomerReport(_ref) {
       fontWeight: 'bold',
       backgroundColor: '#f8f9fa'
     }
-  }, "$", totals.sales.toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, fmtUsd(totals.sales)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f8f9fa'
     }
-  }, "$", totals.paid.toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, fmtUsd(totals.paid)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f8f9fa'
     }
-  }, "$", totals.balance.toLocaleString()))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+  }, fmtUsd(totals.balance)))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
     fullScreen: true,
     open: openDetails,
     onClose: handleCloseDetails,
@@ -883,10 +921,7 @@ function SalesByCustomerReport(_ref) {
       color: '#2e7d32',
       fontWeight: 'bold'
     }
-  }, "$", ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.totalSales) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.totalSales) || 0))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
@@ -900,10 +935,7 @@ function SalesByCustomerReport(_ref) {
       color: '#0288d1',
       fontWeight: 'bold'
     }
-  }, "$", ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.totalPaid) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.totalPaid) || 0))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
@@ -917,10 +949,7 @@ function SalesByCustomerReport(_ref) {
       color: '#ed6c02',
       fontWeight: 'bold'
     }
-  }, "-$", ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.availableCredit) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.availableCredit) || 0) > 0 ? "-".concat(fmtUsd(selectedCustomer.availableCredit)) : fmtUsd(0))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6,
@@ -934,10 +963,7 @@ function SalesByCustomerReport(_ref) {
       color: ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.balance) || 0) > 0 ? '#d32f2f' : '#2e7d32',
       fontWeight: 'bold'
     }
-  }, "$", ((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.balance) || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, fmtUsd((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.balance) || 0)))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     component: Paper/* default */.A,
     sx: {
       boxShadow: 'none',
@@ -978,43 +1004,44 @@ function SalesByCustomerReport(_ref) {
       fontWeight: 'bold',
       backgroundColor: '#f8f9fa'
     }
-  }, "Balance"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, (_selectedCustomer$tra => {
+  }, "Balance"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, (() => {
     var runningBalance = 0;
-    return selectedCustomer === null || selectedCustomer === void 0 || (_selectedCustomer$tra = selectedCustomer.transactions) === null || _selectedCustomer$tra === void 0 ? void 0 : _selectedCustomer$tra.sort((a, b) => new Date(a.date) - new Date(b.date)).map((item, idx) => {
+    var typeOrder = t => t === 'Invoice' || t === 'POS' ? 0 : 1;
+    var sortedTx = [...((selectedCustomer === null || selectedCustomer === void 0 ? void 0 : selectedCustomer.transactions) || [])].sort((a, b) => {
+      var da = parseDateSafe(a.date);
+      var db = parseDateSafe(b.date);
+      var ta = da.isValid() ? da.valueOf() : 0;
+      var tb = db.isValid() ? db.valueOf() : 0;
+      if (ta !== tb) return ta - tb;
+      return typeOrder(a.type) - typeOrder(b.type);
+    });
+    return sortedTx.map((item, idx) => {
       if (item.type === 'Invoice' || item.type === 'POS') {
         runningBalance += item.amount || 0;
       }
       runningBalance -= item.paid || 0;
       var displayBalance = Math.abs(runningBalance) < 0.05 ? 0 : runningBalance;
+      var parsedDate = parseDateSafe(item.date);
       return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-        key: idx
-      }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, dayjs_min_default()(item.date).format('DD/MM/YYYY')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("span", {
+        key: item._id ? "".concat(item.type, "-").concat(item._id, "-").concat(idx) : idx
+      }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, parsedDate.isValid() ? parsedDate.format('DD/MM/YYYY') : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("span", {
         style: {
           padding: '4px 8px',
           borderRadius: '4px',
           fontSize: '0.75rem',
-          backgroundColor: item.type === 'Invoice' ? '#e8f5e9' : item.type === 'POS' ? '#e3f2fd' : '#fff3e0',
-          color: item.type === 'Invoice' ? '#2e7d32' : item.type === 'POS' ? '#0288d1' : '#e65100'
+          backgroundColor: item.type === 'Invoice' ? '#e8f5e9' : item.type === 'POS' ? '#e3f2fd' : item.type === 'Refund' ? '#ffebee' : '#fff3e0',
+          color: item.type === 'Invoice' ? '#2e7d32' : item.type === 'POS' ? '#0288d1' : item.type === 'Refund' ? '#c62828' : '#e65100'
         }
       }, item.type)), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, item.type === 'Invoice' ? "INV-".concat(String(item.invoiceNumber || '').padStart(6, '0')) : item.type === 'POS' ? "POS-".concat(String(item.factureNumber || '').padStart(6, '0')) : "PAY-".concat(String(item.paymentNumber || '').padStart(6, '0'))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
         align: "right"
-      }, "$", (item.amount || 0).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      }, fmtUsd(item.amount || 0)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
         align: "right"
-      }, "$", (item.paid || 0).toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      }, fmtUsd(item.paid || 0)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
         align: "right",
         sx: {
           fontWeight: 'bold'
         }
-      }, "$", displayBalance.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })));
+      }, fmtUsd(displayBalance)));
     });
   })()))))));
 }
@@ -1054,7 +1081,8 @@ dayjs_min_default().extend((isBetween_default()));
 dayjs_min_default().extend((customParseFormat_default()));
 function POSAnalyticsReport(_ref) {
   var onPos = _ref.onPos,
-    selectedYear = _ref.selectedYear;
+    selectedYear = _ref.selectedYear,
+    onPeriodModeChange = _ref.onPeriodModeChange;
   var _useState = (0,react.useState)('All'),
     _useState2 = POSAnalyticsReport_slicedToArray(_useState, 2),
     dateRange = _useState2[0],
@@ -1067,6 +1095,11 @@ function POSAnalyticsReport(_ref) {
     _useState6 = POSAnalyticsReport_slicedToArray(_useState5, 2),
     customEnd = _useState6[0],
     setCustomEnd = _useState6[1];
+  (0,react.useEffect)(() => {
+    if (typeof onPeriodModeChange === 'function') {
+      onPeriodModeChange(dateRange);
+    }
+  }, [dateRange, onPeriodModeChange]);
   var processedData = (0,react.useMemo)(() => {
     if (!onPos || !Array.isArray(onPos)) return {
       items: [],
@@ -1083,11 +1116,12 @@ function POSAnalyticsReport(_ref) {
       start = now.startOf('month');
       end = now.endOf('month');
     } else if (dateRange === 'Year') {
-      start = now.startOf('year');
-      end = now.endOf('year');
+      var targetYear = selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)) ? Number(selectedYear) : now.year();
+      start = dayjs_min_default()().year(targetYear).startOf('year');
+      end = dayjs_min_default()().year(targetYear).endOf('year');
     } else if (dateRange === 'Custom') {
-      start = dayjs_min_default()(customStart);
-      end = dayjs_min_default()(customEnd);
+      start = dayjs_min_default()(customStart).startOf('day');
+      end = dayjs_min_default()(customEnd).endOf('day');
     }
     var activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
     var filtered = onPos.filter(inv => {
@@ -1136,7 +1170,7 @@ function POSAnalyticsReport(_ref) {
       chartData: months,
       stats
     };
-  }, [onPos, dateRange, customStart, customEnd]);
+  }, [onPos, dateRange, customStart, customEnd, selectedYear]);
   var exportToExcel = /*#__PURE__*/function () {
     var _ref2 = POSAnalyticsReport_asyncToGenerator(function* () {
       var workbook = new (exceljs_min_default()).Workbook();
@@ -1431,20 +1465,45 @@ dayjs_min_default().extend((isBetween_default()));
 dayjs_min_default().extend((customParseFormat_default()));
 function InventoryMovementReport(_ref) {
   var onInventoryIn = _ref.onInventoryIn,
-    onInventoryOut = _ref.onInventoryOut;
+    onInventoryOut = _ref.onInventoryOut,
+    selectedYear = _ref.selectedYear,
+    onPeriodModeChange = _ref.onPeriodModeChange;
   var _useState = (0,react.useState)('All'),
     _useState2 = InventoryMovementReport_slicedToArray(_useState, 2),
     dateRange = _useState2[0],
     setDateRange = _useState2[1];
-  var _useState3 = (0,react.useState)(''),
+  var _useState3 = (0,react.useState)(dayjs_min_default()().startOf('month').format('YYYY-MM-DD')),
     _useState4 = InventoryMovementReport_slicedToArray(_useState3, 2),
-    searchTerm = _useState4[0],
-    setSearchTerm = _useState4[1];
+    customStart = _useState4[0],
+    setCustomStart = _useState4[1];
+  var _useState5 = (0,react.useState)(dayjs_min_default()().endOf('month').format('YYYY-MM-DD')),
+    _useState6 = InventoryMovementReport_slicedToArray(_useState5, 2),
+    customEnd = _useState6[0],
+    setCustomEnd = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = InventoryMovementReport_slicedToArray(_useState7, 2),
+    searchTerm = _useState8[0],
+    setSearchTerm = _useState8[1];
+  (0,react.useEffect)(() => {
+    if (typeof onPeriodModeChange === 'function') {
+      onPeriodModeChange(dateRange);
+    }
+  }, [dateRange, onPeriodModeChange]);
   var processedData = (0,react.useMemo)(() => {
     var movement = {};
     var now = dayjs_min_default()();
-    var start = dateRange === 'Month' ? now.startOf('month') : now.startOf('year');
-    var end = now.endOf('day');
+    var start, end;
+    if (dateRange === 'Month') {
+      start = now.startOf('month');
+      end = now.endOf('month');
+    } else if (dateRange === 'Year') {
+      var targetYear = selectedYear && selectedYear !== 'All' && !isNaN(Number(selectedYear)) ? Number(selectedYear) : now.year();
+      start = dayjs_min_default()().year(targetYear).startOf('year');
+      end = dayjs_min_default()().year(targetYear).endOf('year');
+    } else if (dateRange === 'Custom') {
+      start = dayjs_min_default()(customStart).startOf('day');
+      end = dayjs_min_default()(customEnd).endOf('day');
+    }
 
     // Process Purchases (In)
     if (Array.isArray(onInventoryIn)) {
@@ -1493,7 +1552,7 @@ function InventoryMovementReport(_ref) {
     return Object.values(movement).filter(item => item.name ? String(item.name).toLowerCase().includes(searchTerm.toLowerCase()) : false).map(item => InventoryMovementReport_objectSpread(InventoryMovementReport_objectSpread({}, item), {}, {
       balance: item.in - item.out
     })).sort((a, b) => b.in + b.out - (a.in + a.out));
-  }, [onInventoryIn, onInventoryOut, dateRange, searchTerm]);
+  }, [onInventoryIn, onInventoryOut, dateRange, customStart, customEnd, selectedYear, searchTerm]);
   var exportToExcel = /*#__PURE__*/function () {
     var _ref2 = InventoryMovementReport_asyncToGenerator(function* () {
       var workbook = new (exceljs_min_default()).Workbook();
@@ -1528,6 +1587,7 @@ function InventoryMovementReport(_ref) {
       mb: 3,
       display: 'flex',
       gap: 2,
+      flexWrap: 'wrap',
       alignItems: 'center'
     }
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
@@ -1545,10 +1605,32 @@ function InventoryMovementReport(_ref) {
     label: "Period",
     onChange: e => setDateRange(e.target.value)
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "All"
+  }, "All Time"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: "Month"
   }, "This Month"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: "Year"
-  }, "This Year"))), /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, "This Year"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "Custom"
+  }, "Custom Range"))), dateRange === 'Custom' && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    type: "date",
+    label: "From",
+    size: "small",
+    value: customStart,
+    onChange: e => setCustomStart(e.target.value),
+    InputLabelProps: {
+      shrink: true
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    type: "date",
+    label: "To",
+    size: "small",
+    value: customEnd,
+    onChange: e => setCustomEnd(e.target.value),
+    InputLabelProps: {
+      shrink: true
+    }
+  })), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
     startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
     onClick: exportToExcel,
@@ -1884,8 +1966,6 @@ function InventoryValuationReport(_ref) {
 var Tooltip = __webpack_require__(56655);
 // EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
 var DialogTitle = __webpack_require__(46831);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
-var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
 var DialogActions = __webpack_require__(58763);
 ;// ./node_modules/@mui/icons-material/esm/InfoOutlined.js
@@ -1912,6 +1992,16 @@ function ARAgingReport_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+var ARAgingReport_fmtUsd = val => {
+  var n = Number(val);
+  var safe = Number.isFinite(n) ? n : 0;
+  var snapped = Math.abs(safe) < 0.005 ? 0 : safe;
+  var sign = snapped < 0 ? '-' : '';
+  return "".concat(sign, "$").concat(Math.abs(snapped).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }));
+};
 function ARAgingReport_getCustomerIdentity(record) {
   var customersList = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   if (!record) return {
@@ -2156,7 +2246,7 @@ function ARAgingReport(_ref) {
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", totals['0-30'].toLocaleString())))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, ARAgingReport_fmtUsd(totals['0-30']))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 3
@@ -2175,7 +2265,7 @@ function ARAgingReport(_ref) {
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", totals['31-60'].toLocaleString())))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, ARAgingReport_fmtUsd(totals['31-60']))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 3
@@ -2194,7 +2284,7 @@ function ARAgingReport(_ref) {
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", totals['61-90'].toLocaleString())))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, ARAgingReport_fmtUsd(totals['61-90']))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 3
@@ -2215,7 +2305,7 @@ function ARAgingReport(_ref) {
       fontWeight: 'bold',
       color: '#b71c1c'
     }
-  }, "$", totals['90+'].toLocaleString()))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals['90+'])))))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     component: Paper/* default */.A,
     sx: {
       boxShadow: 'none',
@@ -2275,28 +2365,28 @@ function ARAgingReport(_ref) {
     sx: {
       color: row['0-30'] > 0 ? '#4caf50' : '#ccc'
     }
-  }, row['0-30'] > 0 ? "$".concat(row['0-30'].toLocaleString()) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, row['0-30'] > 0 ? ARAgingReport_fmtUsd(row['0-30']) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       color: row['31-60'] > 0 ? '#ff9800' : '#ccc'
     }
-  }, row['31-60'] > 0 ? "$".concat(row['31-60'].toLocaleString()) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, row['31-60'] > 0 ? ARAgingReport_fmtUsd(row['31-60']) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       color: row['61-90'] > 0 ? '#f44336' : '#ccc'
     }
-  }, row['61-90'] > 0 ? "$".concat(row['61-90'].toLocaleString()) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, row['61-90'] > 0 ? ARAgingReport_fmtUsd(row['61-90']) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       color: row['90+'] > 0 ? '#b71c1c' : '#ccc',
       fontWeight: row['90+'] > 0 ? '700' : '400'
     }
-  }, row['90+'] > 0 ? "$".concat(row['90+'].toLocaleString()) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, row['90+'] > 0 ? ARAgingReport_fmtUsd(row['90+']) : '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold'
     }
-  }, "$", row.total.toLocaleString()))), agingData.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, ARAgingReport_fmtUsd(row.total)))), agingData.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     colSpan: 6,
     align: "center",
     sx: {
@@ -2313,32 +2403,32 @@ function ARAgingReport(_ref) {
       fontWeight: 'bold',
       backgroundColor: '#f1f3f4'
     }
-  }, "$", totals['0-30'].toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals['0-30'])), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f1f3f4'
     }
-  }, "$", totals['31-60'].toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals['31-60'])), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f1f3f4'
     }
-  }, "$", totals['61-90'].toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals['61-90'])), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f1f3f4'
     }
-  }, "$", totals['90+'].toLocaleString()), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals['90+'])), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     align: "right",
     sx: {
       fontWeight: 'bold',
       backgroundColor: '#f1f3f4',
       fontSize: '1.1rem'
     }
-  }, "$", totals.total.toLocaleString()))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+  }, ARAgingReport_fmtUsd(totals.total)))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
     open: Boolean(selectedCustomer),
     onClose: () => setSelectedCustomer(null),
     maxWidth: "md",
@@ -3213,7 +3303,7 @@ var ReportsViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay,
     })
   };
 });
-var fmtUsd = val => {
+var ReportsViewAdmin_fmtUsd = val => {
   var n = Number(val);
   var safe = Number.isFinite(n) ? n : 0;
   var sign = safe < 0 ? '-' : '';
@@ -3367,6 +3457,26 @@ function ReportsViewAdmin() {
     _useState12 = ReportsViewAdmin_slicedToArray(_useState11, 2),
     selectedYear = _useState12[0],
     setSelectedYear = _useState12[1];
+  var _useState13 = (0,react.useState)(null),
+    _useState14 = ReportsViewAdmin_slicedToArray(_useState13, 2),
+    subReportPeriodMode = _useState14[0],
+    setSubReportPeriodMode = _useState14[1];
+  (0,react.useEffect)(() => {
+    setSubReportPeriodMode(null);
+  }, [activeReport]);
+  var yearFilterOverrideLabel = react.useMemo(() => {
+    if (activeReport === 'ar_aging' || activeReport === 'supplier_payables') {
+      return 'All Years (Live Balances)';
+    }
+    if (subReportPeriodMode === 'All') {
+      return 'All Years (All Time)';
+    }
+    if (subReportPeriodMode === 'Custom') {
+      return 'Multi-Year (Custom Range)';
+    }
+    return null;
+  }, [activeReport, subReportPeriodMode]);
+  var isYearFilterOverridden = Boolean(yearFilterOverrideLabel);
   var availableYears = react.useMemo(() => {
     var years = new Set([String(new Date().getFullYear())]);
     var getYear = date => {
@@ -3457,14 +3567,14 @@ function ReportsViewAdmin() {
     }();
     fetchUser();
   }, [dispatch, navigate]);
-  var _useState13 = (0,react.useState)([]),
-    _useState14 = ReportsViewAdmin_slicedToArray(_useState13, 2),
-    grantAccess = _useState14[0],
-    setGrantAccess = _useState14[1];
-  var _useState15 = (0,react.useState)(true),
+  var _useState15 = (0,react.useState)([]),
     _useState16 = ReportsViewAdmin_slicedToArray(_useState15, 2),
-    isFetchingAccess = _useState16[0],
-    setIsFetchingAccess = _useState16[1];
+    grantAccess = _useState16[0],
+    setGrantAccess = _useState16[1];
+  var _useState17 = (0,react.useState)(true),
+    _useState18 = ReportsViewAdmin_slicedToArray(_useState17, 2),
+    isFetchingAccess = _useState18[0],
+    setIsFetchingAccess = _useState18[1];
   (0,react.useEffect)(() => {
     var _user$data;
     if (user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id) {
@@ -3733,6 +3843,8 @@ function ReportsViewAdmin() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1.5,
       mb: 2
     }
   }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
@@ -3741,22 +3853,38 @@ function ReportsViewAdmin() {
       fontWeight: 'bold',
       color: '#30368a'
     }
-  }, "Performance Overview"), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+  }, "Performance Overview"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5
+    }
+  }, isYearFilterOverridden && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    color: "primary",
+    variant: "outlined",
+    label: yearFilterOverrideLabel,
+    sx: {
+      fontWeight: 600,
+      backgroundColor: '#eef2ff'
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
     select: true,
     size: "small",
-    label: "Filter by Year",
+    label: isYearFilterOverridden ? 'Year (Overridden)' : 'Filter by Year',
     value: selectedYear,
+    disabled: isYearFilterOverridden,
     onChange: e => setSelectedYear(e.target.value),
     SelectProps: {
       native: true
     },
     sx: {
-      width: 150
+      width: 165
     }
   }, availableYears.map(year => /*#__PURE__*/react.createElement("option", {
     key: year,
     value: year
-  }, year)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, year))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 2.5,
     sx: {
@@ -3769,8 +3897,8 @@ function ReportsViewAdmin() {
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
     title: "Net Revenue (Excl. VAT)",
-    value: fmtUsd(canonicalStats.netRevenue),
-    subtitle: "Gross Billed: ".concat(fmtUsd(canonicalStats.grossRevenue)),
+    value: ReportsViewAdmin_fmtUsd(canonicalStats.netRevenue),
+    subtitle: "Gross Billed: ".concat(ReportsViewAdmin_fmtUsd(canonicalStats.grossRevenue)),
     icon: /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
       fontSize: "large"
     }),
@@ -3782,8 +3910,8 @@ function ReportsViewAdmin() {
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
     title: "COGS & Operating Exp.",
-    value: fmtUsd(canonicalStats.totalCosts),
-    subtitle: "COGS: ".concat(fmtUsd(canonicalStats.cogs), " \xB7 OpEx: ").concat(fmtUsd(canonicalStats.opex)),
+    value: ReportsViewAdmin_fmtUsd(canonicalStats.totalCosts),
+    subtitle: "COGS: ".concat(ReportsViewAdmin_fmtUsd(canonicalStats.cogs), " \xB7 OpEx: ").concat(ReportsViewAdmin_fmtUsd(canonicalStats.opex)),
     icon: /*#__PURE__*/react.createElement(Receipt/* default */.A, {
       fontSize: "large"
     }),
@@ -3795,7 +3923,7 @@ function ReportsViewAdmin() {
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
     title: "Net Profit (Accrual)",
-    value: fmtUsd(canonicalStats.netProfit),
+    value: ReportsViewAdmin_fmtUsd(canonicalStats.netProfit),
     subtitle: "Net Margin: ".concat(canonicalStats.netMarginPct.toFixed(1), "%"),
     icon: /*#__PURE__*/react.createElement(Assessment/* default */.A, {
       fontSize: "large"
@@ -3808,8 +3936,8 @@ function ReportsViewAdmin() {
     md: 3
   }, /*#__PURE__*/react.createElement(KPICard, {
     title: "Inventory Value (Stock)",
-    value: fmtUsd(canonicalStats.inventoryValue),
-    subtitle: "Cash Flow: ".concat(fmtUsd(canonicalStats.netCashFlow), " (In ").concat(fmtUsd(canonicalStats.cashIn), ")"),
+    value: ReportsViewAdmin_fmtUsd(canonicalStats.inventoryValue),
+    subtitle: "Cash Flow: ".concat(ReportsViewAdmin_fmtUsd(canonicalStats.netCashFlow), " (In ").concat(ReportsViewAdmin_fmtUsd(canonicalStats.cashIn), ")"),
     icon: /*#__PURE__*/react.createElement(Inventory, {
       fontSize: "large"
     }),
@@ -3985,18 +4113,21 @@ function ReportsViewAdmin() {
     allInvoices: data.invoices,
     posInvoice: data.pos,
     customers: data.customers,
-    financialSummary: financialSummary
+    financialSummary: financialSummary,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'item_report' && /*#__PURE__*/react.createElement(ItemReportInfo/* default */.A, {
     onMonth: "Category",
     onItem: data.items
   }), activeReport === 'maintenance' && /*#__PURE__*/react.createElement(MaintenanceReportInfo/* default */.A, {
     onMonth: "All",
     selectedYear: selectedYear,
-    onMaintenance: selectedYear === 'All' ? data.maintenance : data.maintenance.filter(m => dayjs_min_default()(m.serviceDate).format('YYYY') === selectedYear)
+    onMaintenance: data.maintenance,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'daily_exp' && /*#__PURE__*/react.createElement(DailyExpensesReportInfo/* default */.A, {
     onMonth: "",
     selectedYear: selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1),
-    onExpenses: data.expenses
+    onExpenses: data.expenses,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'ar_aging' && /*#__PURE__*/react.createElement(DashboardInfo_ARAgingReport, {
     onInvoice: data.invoices,
     onPayment: data.payments,
@@ -4004,7 +4135,8 @@ function ReportsViewAdmin() {
   }), activeReport === 'payroll' && /*#__PURE__*/react.createElement(PayRollReportInfo/* default */.A, {
     onMonth: "",
     selectedYear: selectedYear === 'All' ? null : new Date(Number(selectedYear), 0, 1),
-    onPayRoll: data.payroll
+    onPayRoll: data.payroll,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'projects' && /*#__PURE__*/react.createElement(ProjectReportInfo/* default */.A, {
     onMonth: "Revenue",
     onProjectName: selectedYear === 'All' ? data.projects : data.projects.filter(p => dayjs_min_default()(p.visitDate || p.startDate || p.createdAt).format('YYYY') === selectedYear),
@@ -4013,16 +4145,20 @@ function ReportsViewAdmin() {
     items: data.items
   }), activeReport === 'sales_customer' && /*#__PURE__*/react.createElement(DashboardInfo_SalesByCustomerReport, {
     selectedYear: selectedYear,
-    onInvoice: selectedYear === 'All' ? data.invoices : data.invoices.filter(i => dayjs_min_default()(i.invoiceDate).format('YYYY') === selectedYear),
-    onPos: selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs_min_default()(p.invoiceDate || p.paymentDate).format('YYYY') === selectedYear),
-    onPayment: selectedYear === 'All' ? data.payments : data.payments.filter(p => dayjs_min_default()(p.paymentDate).format('YYYY') === selectedYear),
-    customers: data.customers
+    onInvoice: data.invoices,
+    onPos: data.pos,
+    onPayment: data.payments,
+    customers: data.customers,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'pos_analysis' && /*#__PURE__*/react.createElement(DashboardInfo_POSAnalyticsReport, {
     selectedYear: selectedYear,
-    onPos: selectedYear === 'All' ? data.pos : data.pos.filter(p => dayjs_min_default()(p.invoiceDate).format('YYYY') === selectedYear)
+    onPos: data.pos,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'inventory_movement' && /*#__PURE__*/react.createElement(DashboardInfo_InventoryMovementReport, {
-    onInventoryIn: selectedYear === 'All' ? data.itemPurchases : data.itemPurchases.filter(p => dayjs_min_default()(p.itemPurchaseDate).format('YYYY') === selectedYear),
-    onInventoryOut: selectedYear === 'All' ? data.itemOut : data.itemOut.filter(o => dayjs_min_default()(o.itemOutDate).format('YYYY') === selectedYear)
+    selectedYear: selectedYear,
+    onInventoryIn: data.itemPurchases,
+    onInventoryOut: data.itemOut,
+    onPeriodModeChange: setSubReportPeriodMode
   }), activeReport === 'supplier_payables' && /*#__PURE__*/react.createElement(DashboardInfo_SupplierReportInfo, {
     onSuppliers: data.suppliers,
     onItemPurchase: data.itemPurchases
