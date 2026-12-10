@@ -38,7 +38,13 @@ const itemPurchaseSchema = new Schema(
         mode: { type: String },
         reference: { type: String },
         note: { type: String },
-        id: { type: String }
+        id: { type: String },
+        bankAccountId: { type: String, default: '' },
+        bankAccountName: { type: String, default: '' },
+        bankFeeUSD: { type: Number, default: 0 },
+        bankFeeFC: { type: Number, default: 0 },
+        bankFeeSnapshot: { type: Schema.Types.Mixed, default: null },
+        linkedFeeExpenseId: { type: String, default: '' }
       }
     ],
     totalAmountFC: { type: String },

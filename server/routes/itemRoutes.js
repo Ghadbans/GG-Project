@@ -65,6 +65,7 @@ let itemTransferHistorySchema = require("../model/itemTransferHistorySchema");
 const { calculateQuantity } = require("../model/stockUtils");
 const { parseSafeIdList, toSafeObjectId } = require("../utils/objectIdUtils");
 const { computeItemPurchasePaymentState } = require("../utils/invoiceBalanceUtils");
+const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 
 const { object } = require("joi");
 const { default: mongoose } = require("mongoose");
@@ -1440,6 +1441,43 @@ Route.route("/update-itemPurchase/:id").put(async (req, res, next) => {
     }
     if (updatePayload.totalUSD !== undefined) updatePayload.totalUSD = Number(updatePayload.totalUSD || 0);
     if (updatePayload.total !== undefined) updatePayload.total = Number(updatePayload.total || 0);
+    // Sync linked BANK FEES expenses for supplier payments[] (Phase 2, Rule 154)
+    if (Array.isArray(updatePayload.payments)) {
+      const prevPayments = Array.isArray(existingDoc?.payments) ? existingDoc.payments : [];
+      const nextIds = new Set(updatePayload.payments.map((p) => String(p?.id || p?._id || '')));
+      for (const oldPmt of prevPayments) {
+        const oid = String(oldPmt?.id || oldPmt?._id || '');
+        if (oldPmt?.linkedFeeExpenseId && (!oid || !nextIds.has(oid))) {
+          await deleteLinkedBankFeeExpense(oldPmt.linkedFeeExpenseId);
+        }
+      }
+      const ipNumStr = `IP-${String(existingDoc?.itemPurchaseNumber || updatePayload.itemPurchaseNumber || '').padStart(5, '0')}`;
+      const branchIdVal = existingDoc?.branchId || updatePayload.branchId || 'HQ';
+      for (let i = 0; i < updatePayload.payments.length; i++) {
+        const pmt = updatePayload.payments[i];
+        const feeUSD = Number(pmt?.bankFeeUSD || 0);
+        const feeFC = Number(pmt?.bankFeeFC || 0);
+        if (feeUSD > 0 || feeFC > 0 || pmt?.linkedFeeExpenseId) {
+          const feeExpId = await syncLinkedBankFeeExpense({
+            sourceType: 'itemPurchase',
+            sourceId: req.params.id,
+            sourceNumber: ipNumStr,
+            date: pmt.date || new Date(),
+            branchId: branchIdVal,
+            accountId: pmt.bankAccountId || '',
+            accountName: pmt.bankAccountName || '',
+            feeUSD,
+            feeFC,
+            rate: pmt.rate || 2300,
+            direction: 'withdrawal',
+            actorName: req.user?.employeeName || 'Admin',
+            existingExpenseId: pmt.linkedFeeExpenseId || null,
+          }).catch((e) => { console.error('[bankFee] update-itemPurchase sync error:', e.message); return pmt.linkedFeeExpenseId || null; });
+          updatePayload.payments[i] = { ...pmt, linkedFeeExpenseId: feeExpId || '' };
+        }
+      }
+    }
+
     const mergedDoc = existingDoc ? { ...existingDoc, ...updatePayload } : updatePayload;
     const ipPayState = computeItemPurchasePaymentState(mergedDoc);
     updatePayload.status = ipPayState.status;

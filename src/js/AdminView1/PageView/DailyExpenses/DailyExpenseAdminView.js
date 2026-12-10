@@ -560,7 +560,15 @@ function DailyExpenseAdminView() {
 
   // Scoped views respecting Payment-Method Scope Filter ('ALL' | 'CASH' | 'BANK')
   const scopedExpensesFiltered = useMemo(() => {
-    return cashScope === 'BANK' ? [] : (expensesFiltered || []);
+    return (expensesFiltered || []).filter((row) => {
+      const paidAcct = String(row?.paidFromAccountName || '').trim().toUpperCase();
+      const isBankExpense =
+        Boolean(row?.isAutoBankFee) ||
+        (paidAcct && paidAcct !== 'PHYSICAL CASH BOX' && paidAcct !== 'CASH');
+      if (cashScope === 'CASH') return !isBankExpense;
+      if (cashScope === 'BANK') return isBankExpense;
+      return true;
+    });
   }, [expensesFiltered, cashScope]);
 
   const scopedPayRollFiltered = useMemo(() => {

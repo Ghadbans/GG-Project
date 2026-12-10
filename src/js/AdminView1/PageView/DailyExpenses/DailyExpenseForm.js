@@ -44,6 +44,7 @@ import Close from '@mui/icons-material/Close';
 import ProjectFormView from '../ProjectView/ProjectFormView';
 import ProjectFormView2 from '../ProjectView/ProjectFormView2';
 import MessageAdminView from '../../MessageAdminView';
+import BankAccountFeeSelector from '../../../component/BankAccountFeeSelector';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile } from '../../../utils/isMobile';
 import { Button, Card } from '@mui/material';
@@ -199,6 +200,7 @@ function DailyExpenseForm() {
   const [expenseNumber, setExpenseNumber] = useState(0);
   const [expensesCategory, setExpensesCategory] = useState("");
   const [CheckTvA, setCheckTvA] = useState(false);
+  const [paidFromMeta, setPaidFromMeta] = useState({ bankAccountId: '', bankAccountName: 'Physical Cash Box', bankFeeUSD: 0, bankFeeFC: 0, bankFeeSnapshot: null });
   const [tax, setTax] = useState(0);
   const [openAutocomplete1, setOpenAutocomplete1] = useState(false);
   const [openAutocomplete2, setOpenAutocomplete2] = useState(false);
@@ -532,6 +534,11 @@ function DailyExpenseForm() {
       amount,
       employeeName,
       CheckTvA,
+      paidFromAccountId: paidFromMeta.bankAccountId || '',
+      paidFromAccountName: paidFromMeta.bankAccountName || 'Physical Cash Box',
+      bankFeeUSD: Number(paidFromMeta.bankFeeUSD) || 0,
+      bankFeeFC: Number(paidFromMeta.bankFeeFC) || 0,
+      bankFeeSnapshot: paidFromMeta.bankFeeSnapshot || null,
       checkTvA: CheckTvA,
       CheckTva: CheckTvA,
       hasTVA: CheckTvA,
@@ -1408,11 +1415,27 @@ function DailyExpenseForm() {
                   }
                   {
                     filterCash === 'Close' ? null :
-                      <Grid item xs={12}>
-                        {
-                          saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>
-                        }
-                      </Grid>
+                      <>
+                        <Grid item xs={12}>
+                          <BankAccountFeeSelector
+                            direction="withdrawal"
+                            allowCashDefault={true}
+                            label="Paid From Account (Optional - defaults to Physical Cash Box)"
+                            grossUSD={parseFloat(amount || 0) === 0 ? parseFloat(total || 0) : 0}
+                            grossFC={parseFloat(amount || 0)}
+                            selectedAccountId={paidFromMeta.bankAccountId}
+                            selectedAccountName={paidFromMeta.bankAccountName}
+                            bankFeeUSD={paidFromMeta.bankFeeUSD}
+                            bankFeeFC={paidFromMeta.bankFeeFC}
+                            onChange={setPaidFromMeta}
+                          />
+                        </Grid>
+                        <Grid item xs={12}>
+                          {
+                            saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>
+                          }
+                        </Grid>
+                      </>
                   }
                 </Grid>
               </form>

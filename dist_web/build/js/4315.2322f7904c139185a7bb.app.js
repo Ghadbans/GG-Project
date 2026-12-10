@@ -1,0 +1,2179 @@
+"use strict";
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[4315],{
+
+/***/ 99682
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"
+}), 'Add'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 67110
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"
+}), 'Delete'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 72297
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"
+}), 'Edit'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 44315
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  "default": () => (/* binding */ AdminView1_RateViewAdmin)
+});
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./src/js/AdminView1/view.css
+var view = __webpack_require__(68525);
+// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
+var styled = __webpack_require__(11848);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
+var Grid = __webpack_require__(8239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Card/Card.js + 1 modules
+var Card = __webpack_require__(14977);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CardContent/CardContent.js + 1 modules
+var CardContent = __webpack_require__(37636);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
+var Paper = __webpack_require__(60538);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
+var Modal = __webpack_require__(35406);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
+var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Backdrop/Backdrop.js + 1 modules
+var Backdrop = __webpack_require__(47419);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
+var Tooltip = __webpack_require__(56655);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/tooltipClasses.js
+var tooltipClasses = __webpack_require__(58331);
+// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
+var AppBar = __webpack_require__(89828);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
+var Toolbar = __webpack_require__(8532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CssBaseline/CssBaseline.js
+var CssBaseline = __webpack_require__(14519);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Drawer/Drawer.js + 1 modules
+var Drawer = __webpack_require__(88248);
+// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
+var List = __webpack_require__(49799);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Container/Container.js + 1 modules
+var Container = __webpack_require__(97834);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Menu.js
+var Menu = __webpack_require__(62274);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
+var ChevronLeft = __webpack_require__(8451);
+// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
+var es = __webpack_require__(13561);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
+var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
+var dist = __webpack_require__(47767);
+// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
+var NetworkLogoutIcon = __webpack_require__(40301);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
+var SidebarDash = __webpack_require__(4640);
+// EXTERNAL MODULE: ./src/js/component/SidebarDashE2.js
+var SidebarDashE2 = __webpack_require__(34687);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Add.js
+var Add = __webpack_require__(99682);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Close.js
+var Close = __webpack_require__(17809);
+// EXTERNAL MODULE: ./src/js/component/Loader.js + 1 modules
+var Loader = __webpack_require__(65821);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CheckCircle.js
+var CheckCircle = __webpack_require__(20889);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Edit.js
+var Edit = __webpack_require__(28597);
+// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/DataGrid/DataGrid.js + 183 modules
+var DataGrid = __webpack_require__(45663);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
+// EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
+var MessageAdminView = __webpack_require__(83818);
+// EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
+var NotificationVIewInfo = __webpack_require__(95236);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
+var TableContainer = __webpack_require__(33198);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Table/Table.js + 1 modules
+var Table = __webpack_require__(64137);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableHead/TableHead.js + 1 modules
+var TableHead = __webpack_require__(96627);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableRow/TableRow.js + 1 modules
+var TableRow = __webpack_require__(86798);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableCell/TableCell.js
+var TableCell = __webpack_require__(70691);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
+var TableBody = __webpack_require__(43884);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
+// EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
+var FormControl = __webpack_require__(50779);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
+var InputLabel = __webpack_require__(29571);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
+var Select = __webpack_require__(2071);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Alert/Alert.js + 5 modules
+var Alert = __webpack_require__(36632);
+// EXTERNAL MODULE: ./node_modules/@mui/material/FormControlLabel/FormControlLabel.js + 1 modules
+var FormControlLabel = __webpack_require__(68864);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Switch/Switch.js
+var Switch = __webpack_require__(72205);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/AccountBalance.js
+var AccountBalance = __webpack_require__(46952);
+// EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
+var createSvgIcon = __webpack_require__(20561);
+// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(74848);
+;// ./node_modules/@mui/icons-material/esm/AutoFixHigh.js
+"use client";
+
+
+
+/* harmony default export */ const AutoFixHigh = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.9959.9959 0 0 0-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12z"
+}), 'AutoFixHigh'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Edit.js
+var esm_Edit = __webpack_require__(72297);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Delete.js
+var Delete = __webpack_require__(67110);
+// EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
+var react_toastify_esm = __webpack_require__(99571);
+// EXTERNAL MODULE: ./src/js/utils/apiCache.js
+var apiCache = __webpack_require__(46986);
+// EXTERNAL MODULE: ./src/js/utils/bankFeeClientUtils.js
+var bankFeeClientUtils = __webpack_require__(76710);
+;// ./src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+var EMPTY_FORM = {
+  name: '',
+  accountType: 'Bank',
+  supportedCurrencies: 'USD',
+  depositFeeType: 'NONE',
+  depositFeeFlatUSD: 0,
+  depositFeeFlatFC: 0,
+  depositFeePercent: 0,
+  withdrawalFeeType: 'NONE',
+  withdrawalFeeFlatUSD: 0,
+  withdrawalFeeFlatFC: 0,
+  withdrawalFeePercent: 0,
+  isActive: true,
+  notes: ''
+};
+var modalStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: {
+    xs: '95vw',
+    md: 760
+  },
+  maxHeight: '92vh',
+  overflowY: 'auto',
+  bgcolor: '#ffffff',
+  borderRadius: '12px',
+  boxShadow: '0 20px 50px rgba(15, 23, 42, 0.25)',
+  p: 3,
+  outline: 'none'
+};
+function BankAccountsManager(_ref) {
+  var _ref$userName = _ref.userName,
+    userName = _ref$userName === void 0 ? 'Admin' : _ref$userName;
+  var _useState = (0,react.useState)([]),
+    _useState2 = _slicedToArray(_useState, 2),
+    accounts = _useState2[0],
+    setAccounts = _useState2[1];
+  var _useState3 = (0,react.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    modalOpen = _useState6[0],
+    setModalOpen = _useState6[1];
+  var _useState7 = (0,react.useState)(null),
+    _useState8 = _slicedToArray(_useState7, 2),
+    editingId = _useState8[0],
+    setEditingId = _useState8[1];
+  var _useState9 = (0,react.useState)(EMPTY_FORM),
+    _useState0 = _slicedToArray(_useState9, 2),
+    form = _useState0[0],
+    setForm = _useState0[1];
+  var _useState1 = (0,react.useState)(false),
+    _useState10 = _slicedToArray(_useState1, 2),
+    saving = _useState10[0],
+    setSaving = _useState10[1];
+  var fetchAccounts = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    setLoading(true);
+    try {
+      var _res$data;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts"));
+      setAccounts(Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
+    } catch (err) {
+      console.error('Failed to fetch bank accounts:', err);
+    } finally {
+      setLoading(false);
+    }
+  }), []);
+  (0,react.useEffect)(() => {
+    fetchAccounts();
+  }, [fetchAccounts]);
+  var handleOpenAdd = () => {
+    setEditingId(null);
+    setForm(EMPTY_FORM);
+    setModalOpen(true);
+  };
+  var handleOpenEdit = acct => {
+    var _acct$depositFeeFlatU, _acct$depositFeeFlatF, _acct$depositFeePerce, _acct$withdrawalFeeFl, _acct$withdrawalFeeFl2, _acct$withdrawalFeePe;
+    setEditingId(acct._id);
+    setForm({
+      name: acct.name || '',
+      accountType: acct.accountType || 'Bank',
+      supportedCurrencies: acct.supportedCurrencies || 'USD',
+      depositFeeType: acct.depositFeeType || 'NONE',
+      depositFeeFlatUSD: (_acct$depositFeeFlatU = acct.depositFeeFlatUSD) !== null && _acct$depositFeeFlatU !== void 0 ? _acct$depositFeeFlatU : 0,
+      depositFeeFlatFC: (_acct$depositFeeFlatF = acct.depositFeeFlatFC) !== null && _acct$depositFeeFlatF !== void 0 ? _acct$depositFeeFlatF : 0,
+      depositFeePercent: (_acct$depositFeePerce = acct.depositFeePercent) !== null && _acct$depositFeePerce !== void 0 ? _acct$depositFeePerce : 0,
+      withdrawalFeeType: acct.withdrawalFeeType || 'NONE',
+      withdrawalFeeFlatUSD: (_acct$withdrawalFeeFl = acct.withdrawalFeeFlatUSD) !== null && _acct$withdrawalFeeFl !== void 0 ? _acct$withdrawalFeeFl : 0,
+      withdrawalFeeFlatFC: (_acct$withdrawalFeeFl2 = acct.withdrawalFeeFlatFC) !== null && _acct$withdrawalFeeFl2 !== void 0 ? _acct$withdrawalFeeFl2 : 0,
+      withdrawalFeePercent: (_acct$withdrawalFeePe = acct.withdrawalFeePercent) !== null && _acct$withdrawalFeePe !== void 0 ? _acct$withdrawalFeePe : 0,
+      isActive: acct.isActive !== undefined ? Boolean(acct.isActive) : true,
+      notes: acct.notes || ''
+    });
+    setModalOpen(true);
+  };
+  var handleClose = () => {
+    setModalOpen(false);
+    setEditingId(null);
+  };
+  var handleSeedDefaults = /*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(function* () {
+      try {
+        var _res$data2, _res$data3;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/seed-default-bank-accounts"), {
+          person: userName
+        });
+        (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
+        setAccounts(Array.isArray((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : []);
+        react_toastify_esm/* toast */.oR.success(((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.message) || 'Default accounts initialized.');
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to initialize default accounts.');
+      }
+    });
+    return function handleSeedDefaults() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleSave = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (!String(form.name || '').trim()) {
+        react_toastify_esm/* toast */.oR.warning('Account Name is required.');
+        return;
+      }
+      setSaving(true);
+      try {
+        var payload = _objectSpread(_objectSpread({}, form), {}, {
+          name: String(form.name).trim().toUpperCase(),
+          depositFeeFlatUSD: Math.max(0, Number(form.depositFeeFlatUSD) || 0),
+          depositFeeFlatFC: Math.max(0, Number(form.depositFeeFlatFC) || 0),
+          depositFeePercent: Math.max(0, Number(form.depositFeePercent) || 0),
+          withdrawalFeeFlatUSD: Math.max(0, Number(form.withdrawalFeeFlatUSD) || 0),
+          withdrawalFeeFlatFC: Math.max(0, Number(form.withdrawalFeeFlatFC) || 0),
+          withdrawalFeePercent: Math.max(0, Number(form.withdrawalFeePercent) || 0),
+          person: userName
+        });
+        if (editingId) {
+          yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-bank-account/").concat(editingId), payload);
+          react_toastify_esm/* toast */.oR.success("Updated account \"".concat(payload.name, "\" (past transactions untouched)."));
+        } else {
+          yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-bank-account"), payload);
+          react_toastify_esm/* toast */.oR.success("Created account \"".concat(payload.name, "\"."));
+        }
+        ;(0,apiCache/* invalidateCache */.gm)('/bank-accounts');
+        yield fetchAccounts();
+        handleClose();
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to save bank account.');
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleSave(_x) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var handleDelete = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(function* (acct) {
+      if (!window.confirm("Delete bank account \"".concat(acct.name, "\"? (Blocked if historical transactions exist.)"))) {
+        return;
+      }
+      try {
+        yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-bank-account/").concat(acct._id));
+        (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
+        yield fetchAccounts();
+        react_toastify_esm/* toast */.oR.success("Deleted account \"".concat(acct.name, "\"."));
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Cannot delete account with historical transactions — mark Inactive instead.');
+      }
+    });
+    return function handleDelete(_x2) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  var previewIn = (0,bankFeeClientUtils/* computeClientBankFee */.bZ)(form, 'deposit', 1000, 0);
+  var previewOut = (0,bankFeeClientUtils/* computeClientBankFee */.bZ)(form, 'withdrawal', 1000, 0);
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: Paper/* default */.A,
+    sx: {
+      width: '100%',
+      p: 2.5,
+      mt: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1.5,
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
+    sx: {
+      color: '#1e3a8a',
+      fontSize: 26
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#1e3a8a',
+      lineHeight: 1.2
+    }
+  }, "Bank & Mobile Money Accounts Manager"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b'
+    }
+  }, "100% editable accounts & fee rules (Deposit In / Withdrawal Out). Fee edits never alter historical transactions."))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1
+    }
+  }, accounts.length === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(AutoFixHigh, null),
+    onClick: handleSeedDefaults,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 600
+    }
+  }, "Initialize SOFI / TMB / WHISH / RAWBANK"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(Add/* default */.A, null),
+    onClick: handleOpenAdd,
+    sx: {
+      bgcolor: '#1e3a8a',
+      '&:hover': {
+        bgcolor: '#172554'
+      },
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "Add Account"))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    sx: {
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Account Name"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Type"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Currencies"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Deposit Fee (In)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Withdrawal Fee (Out)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    },
+    align: "center"
+  }, "Actions"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, accounts.map(acct => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    key: acct._id,
+    hover: true
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      color: '#0f172a'
+    }
+  }, acct.name), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, acct.accountType || 'Bank'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: (0,bankFeeClientUtils/* formatSupportedCurrenciesLabel */.vA)(acct.supportedCurrencies),
+    sx: {
+      fontWeight: 600,
+      fontSize: '11px',
+      bgcolor: '#eff6ff',
+      color: '#1e40af'
+    }
+  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 600,
+      color: '#0369a1'
+    }
+  }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'deposit')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 600,
+      color: '#b45309'
+    }
+  }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'withdrawal')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: acct.isActive ? 'Active' : 'Inactive',
+    sx: {
+      fontWeight: 700,
+      fontSize: '11px',
+      bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
+      color: acct.isActive ? '#166534' : '#64748b'
+    }
+  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center"
+  }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Edit Account & Fee Rules"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => handleOpenEdit(acct)
+  }, /*#__PURE__*/react.createElement(esm_Edit/* default */.A, {
+    fontSize: "small",
+    sx: {
+      color: '#1e3a8a'
+    }
+  }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Delete Account (blocked if used in history)"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => handleDelete(acct)
+  }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+    fontSize: "small",
+    sx: {
+      color: '#dc2626'
+    }
+  })))))), !loading && accounts.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: 7,
+    align: "center",
+    sx: {
+      py: 3,
+      color: '#64748b'
+    }
+  }, "No bank or mobile-money accounts configured yet. Click \"Initialize SOFI / TMB / WHISH / RAWBANK\" or \"Add Account\"."))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: modalOpen,
+    onClose: handleClose
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: modalStyle
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      pb: 1.5,
+      mb: 2,
+      borderBottom: '2px solid #1e3a8a'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#1e3a8a'
+    }
+  }, editingId ? "Edit Bank Account \u2014 ".concat(form.name) : 'Add Bank / Mobile Money Account'), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleClose,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null))), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSave
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    label: "Account Name",
+    placeholder: "e.g. SOFI, TMB, WHISH, RAWBANK",
+    value: form.name,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      name: e.target.value.toUpperCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    fullWidth: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Account Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    label: "Account Type",
+    value: form.accountType,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      accountType: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "Bank"
+  }, "Bank"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "Mobile Money"
+  }, "Mobile Money"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "Other"
+  }, "Other")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    fullWidth: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Supported Currencies"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    label: "Supported Currencies",
+    value: form.supportedCurrencies,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      supportedCurrencies: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "USD"
+  }, "USD Only"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "FC"
+  }, "FC Only"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "BOTH"
+  }, "USD & FC")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    textAlign: "left"
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 800,
+      color: '#0369a1'
+    }
+  }, "DEPOSIT FEE (MONEY IN \u2014 e.g. Customer Payments)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    fullWidth: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Deposit Fee Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    label: "Deposit Fee Type",
+    value: form.depositFeeType,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      depositFeeType: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "NONE"
+  }, "No Fee"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "FLAT"
+  }, "Flat Fee"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "PERCENT"
+  }, "Percentage (%)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "BOTH"
+  }, "Flat + % Combined")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '0.01',
+      min: 0
+    },
+    label: "Flat Fee ($)",
+    disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'PERCENT',
+    value: form.depositFeeFlatUSD,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      depositFeeFlatUSD: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '1',
+      min: 0
+    },
+    label: "Flat Fee (FC)",
+    disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'PERCENT',
+    value: form.depositFeeFlatFC,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      depositFeeFlatFC: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '0.01',
+      min: 0
+    },
+    label: "Fee (%)",
+    disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'FLAT',
+    value: form.depositFeePercent,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      depositFeePercent: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    textAlign: "left"
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 800,
+      color: '#b45309'
+    }
+  }, "WITHDRAWAL FEE (MONEY OUT \u2014 Expenses & Supplier Payments)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    fullWidth: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Withdrawal Fee Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    label: "Withdrawal Fee Type",
+    value: form.withdrawalFeeType,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      withdrawalFeeType: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "NONE"
+  }, "No Fee"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "FLAT"
+  }, "Flat Fee"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "PERCENT"
+  }, "Percentage (%)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "BOTH"
+  }, "Flat + % Combined")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '0.01',
+      min: 0
+    },
+    label: "Flat Fee ($)",
+    disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'PERCENT',
+    value: form.withdrawalFeeFlatUSD,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      withdrawalFeeFlatUSD: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '1',
+      min: 0
+    },
+    label: "Flat Fee (FC)",
+    disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'PERCENT',
+    value: form.withdrawalFeeFlatFC,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      withdrawalFeeFlatFC: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '0.01',
+      min: 0
+    },
+    label: "Fee (%)",
+    disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'FLAT',
+    value: form.withdrawalFeePercent,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      withdrawalFeePercent: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "info",
+    sx: {
+      py: 0.5
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Live Preview on $1,000.00:"), " Deposit Fee =", ' ', /*#__PURE__*/react.createElement("strong", null, "$", previewIn.feeUSD.toFixed(2)), " (Net In: $", (1000 - previewIn.feeUSD).toFixed(2), ") \xA0|\xA0 Withdrawal Fee =", ' ', /*#__PURE__*/react.createElement("strong", null, "$", previewOut.feeUSD.toFixed(2)), " (Total Bank Deduction: $", (1000 + previewOut.feeUSD).toFixed(2), ")")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 8
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Notes",
+    value: form.notes,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      notes: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4,
+    sx: {
+      display: 'flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: Boolean(form.isActive),
+      onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+        isActive: e.target.checked
+      })),
+      color: "success"
+    }),
+    label: form.isActive ? 'Active (Selectable)' : 'Inactive (Hidden)'
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      gap: 1.5,
+      mt: 1
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    color: "inherit",
+    onClick: handleClose,
+    sx: {
+      textTransform: 'none'
+    }
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: saving,
+    sx: {
+      bgcolor: '#1e3a8a',
+      textTransform: 'none',
+      fontWeight: 700,
+      px: 3
+    }
+  }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Account')))))));
+}
+/* harmony default export */ const SettingsView_BankAccountsManager = (BankAccountsManager);
+;// ./src/js/AdminView1/RateViewAdmin.js
+var _excluded = ["className"],
+  _excluded2 = ["className"];
+function RateViewAdmin_slicedToArray(r, e) { return RateViewAdmin_arrayWithHoles(r) || RateViewAdmin_iterableToArrayLimit(r, e) || RateViewAdmin_unsupportedIterableToArray(r, e) || RateViewAdmin_nonIterableRest(); }
+function RateViewAdmin_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function RateViewAdmin_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return RateViewAdmin_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? RateViewAdmin_arrayLikeToArray(r, a) : void 0; } }
+function RateViewAdmin_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function RateViewAdmin_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function RateViewAdmin_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function RateViewAdmin_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function RateViewAdmin_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { RateViewAdmin_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { RateViewAdmin_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function RateViewAdmin_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function RateViewAdmin_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? RateViewAdmin_ownKeys(Object(t), !0).forEach(function (r) { RateViewAdmin_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : RateViewAdmin_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function RateViewAdmin_defineProperty(e, r, t) { return (r = RateViewAdmin_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function RateViewAdmin_toPropertyKey(t) { var i = RateViewAdmin_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function RateViewAdmin_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var ViewTooltip = (0,styled/* default */.Ay)(_ref => {
+  var className = _ref.className,
+    props = _objectWithoutProperties(_ref, _excluded);
+  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref2 => {
+  var theme = _ref2.theme;
+  return {
+    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+      backgroundColor: '#202a5a',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
+  var className = _ref3.className,
+    props = _objectWithoutProperties(_ref3, _excluded2);
+  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+    classes: {
+      popper: className
+    }
+  }));
+})(_ref4 => {
+  var theme = _ref4.theme;
+  return {
+    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+      backgroundColor: 'gray',
+      color: 'white',
+      boxShadow: theme.shadows[1],
+      fontSize: 11
+    }
+  };
+});
+var style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  boxShadow: 24,
+  pt: 2,
+  px: 4,
+  pb: 3
+};
+var drawerWidth = 240;
+var RateViewAdmin_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, {
+  shouldForwardProp: prop => prop !== 'open'
+})(_ref5 => {
+  var theme = _ref5.theme,
+    open = _ref5.open;
+  return RateViewAdmin_objectSpread({
+    zIndex: theme.zIndex.drawer + 1,
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.leavingScreen
+    })
+  }, open && {
+    marginLeft: drawerWidth,
+    width: "calc(100% - ".concat(drawerWidth, "px)"),
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.enteringScreen
+    })
+  });
+});
+var RateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
+  shouldForwardProp: prop => prop !== 'open'
+})(_ref6 => {
+  var theme = _ref6.theme,
+    open = _ref6.open;
+  return {
+    '& .MuiDrawer-paper': RateViewAdmin_objectSpread({
+      position: 'relative',
+      whiteSpace: 'nowrap',
+      width: drawerWidth,
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.enteringScreen
+      }),
+      boxSizing: 'border-box'
+    }, !open && {
+      overflowX: 'hidden',
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.leavingScreen
+      }),
+      width: theme.spacing(7),
+      [theme.breakpoints.up('sm')]: {
+        width: theme.spacing(9)
+      }
+    })
+  };
+});
+function RateViewAdmin() {
+  var _user$data;
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var dispatch = (0,es/* useDispatch */.wA)();
+  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  (0,react.useEffect)(() => {
+    var storesUserId = localStorage.getItem('user');
+    var fetchUser = /*#__PURE__*/function () {
+      var _ref7 = RateViewAdmin_asyncToGenerator(function* () {
+        if (storesUserId) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-employeeuser/").concat(storesUserId));
+            var Name = res.data.data.employeeName;
+            var Role = res.data.data.role;
+            dispatch((0,authSlice/* setUser */.gV)({
+              userName: Name,
+              role: Role,
+              id: res.data.data._id
+            }));
+          } catch (error) {
+            console.error('Error fetching data:', error);
+            react_toastify_esm/* toast */.oR.error('Failed to fetch user data.');
+          }
+        } else {
+          navigate('/');
+        }
+      });
+      return function fetchUser() {
+        return _ref7.apply(this, arguments);
+      };
+    }();
+    fetchUser();
+  }, [dispatch]);
+  var handleLogout = () => {
+    localStorage.removeItem('user');
+    dispatch((0,authSlice/* logOut */.je)());
+    navigate('/');
+  };
+  var _React$useState = react.useState(true),
+    _React$useState2 = RateViewAdmin_slicedToArray(_React$useState, 2),
+    sideBar = _React$useState2[0],
+    setSideBar = _React$useState2[1];
+  var toggleDrawer = () => {
+    setSideBar(!sideBar);
+  };
+  var _useState = (0,react.useState)([]),
+    _useState2 = RateViewAdmin_slicedToArray(_useState, 2),
+    rate = _useState2[0],
+    setRate = _useState2[1];
+  var _useState3 = (0,react.useState)([]),
+    _useState4 = RateViewAdmin_slicedToArray(_useState3, 2),
+    rateReturned = _useState4[0],
+    setRateReturned = _useState4[1];
+  var _useState5 = (0,react.useState)([]),
+    _useState6 = RateViewAdmin_slicedToArray(_useState5, 2),
+    PayRate = _useState6[0],
+    setPayRate = _useState6[1];
+  var _useState7 = (0,react.useState)([]),
+    _useState8 = RateViewAdmin_slicedToArray(_useState7, 2),
+    category = _useState8[0],
+    setCategory = _useState8[1];
+  var _useState9 = (0,react.useState)([]),
+    _useState0 = RateViewAdmin_slicedToArray(_useState9, 2),
+    cash = _useState0[0],
+    setCash = _useState0[1];
+  var fetchData = /*#__PURE__*/function () {
+    var _ref8 = RateViewAdmin_asyncToGenerator(function* () {
+      try {
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate"));
+        setRate(res.data.data);
+        var resReturn = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rateReturn"));
+        setRateReturned(resReturn.data.data);
+        localStorage.setItem('Rate', JSON.stringify(res.data.data));
+        var resRatePayment = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/paymentRate"));
+        setPayRate(resRatePayment.data.data);
+        localStorage.setItem('PaymentRate', JSON.stringify(resRatePayment.data.data));
+
+        // Save POS Category to State and LocalStorage
+        var resCategory = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/expensesCategory"));
+        var formatDate = resCategory.data.data.map((item, i) => RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, item), {}, {
+          id: item._id,
+          number: i + 1
+        }));
+        localStorage.setItem('Category', JSON.stringify(resCategory.data.data));
+        setCategory(formatDate);
+        var resCash = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/cash"));
+        var formatDate1 = resCash.data.data.map(item => RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, item), {}, {
+          id: item._id,
+          dataField: dayjs_min_default()(item.cashDate).format('DD/MM/YYYY')
+        }));
+        localStorage.setItem('Cash', JSON.stringify(resCash.data.data));
+        setCash(formatDate1.reverse());
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        react_toastify_esm/* toast */.oR.error('Connection error.');
+      }
+    });
+    return function fetchData() {
+      return _ref8.apply(this, arguments);
+    };
+  }();
+  (0,react.useEffect)(() => {
+    fetchData();
+  }, []);
+  var _useState1 = (0,react.useState)([]),
+    _useState10 = RateViewAdmin_slicedToArray(_useState1, 2),
+    selectedRows = _useState10[0],
+    setSelectedRows = _useState10[1];
+  var _React$useState3 = react.useState({
+      items: [],
+      quickFilterExcludeHiddenColumns: true,
+      quickFilterValues: []
+    }),
+    _React$useState4 = RateViewAdmin_slicedToArray(_React$useState3, 2),
+    filterModel = _React$useState4[0],
+    setFilterModel = _React$useState4[1];
+  var _useState11 = (0,react.useState)({}),
+    _useState12 = RateViewAdmin_slicedToArray(_useState11, 2),
+    columnVisibilityModel = _useState12[0],
+    setColumnVisibilityModel = _useState12[1];
+  var handelHiddenColumn = newHidden => {
+    setColumnVisibilityModel(newHidden);
+    localStorage.setItem('HiddenColumnsDailyExpensesCategory', JSON.stringify(newHidden));
+  };
+  var handleFilter = newModel => {
+    setFilterModel(newModel);
+  };
+  (0,react.useEffect)(() => {
+    var storedQuick = JSON.parse(localStorage.getItem('QuickFilterDailyExpensesCategoryTst'));
+    if (storedQuick) {
+      setFilterModel(storedQuick);
+    }
+    var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsDailyExpensesCategory'));
+    if (storedColumns) {
+      setColumnVisibilityModel(storedColumns);
+    }
+  }, []);
+  var _useState13 = (0,react.useState)(false),
+    _useState14 = RateViewAdmin_slicedToArray(_useState13, 2),
+    open1 = _useState14[0],
+    setOpen1 = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = RateViewAdmin_slicedToArray(_useState15, 2),
+    updateId = _useState16[0],
+    setUpdateId = _useState16[1];
+  var _useState17 = (0,react.useState)(false),
+    _useState18 = RateViewAdmin_slicedToArray(_useState17, 2),
+    open3 = _useState18[0],
+    setOpen3 = _useState18[1];
+  var _useState19 = (0,react.useState)(null),
+    _useState20 = RateViewAdmin_slicedToArray(_useState19, 2),
+    updateId1 = _useState20[0],
+    setUpdateId1 = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = RateViewAdmin_slicedToArray(_useState21, 2),
+    open2 = _useState22[0],
+    setOpen2 = _useState22[1];
+  var _useState23 = (0,react.useState)(null),
+    _useState24 = RateViewAdmin_slicedToArray(_useState23, 2),
+    updateIdRate = _useState24[0],
+    setUpdateIdRate = _useState24[1];
+  var _useState25 = (0,react.useState)(""),
+    _useState26 = RateViewAdmin_slicedToArray(_useState25, 2),
+    updateRate = _useState26[0],
+    setUpdateRate = _useState26[1];
+  var _useState27 = (0,react.useState)(""),
+    _useState28 = RateViewAdmin_slicedToArray(_useState27, 2),
+    updateRateReturn = _useState28[0],
+    setUpdateRateReturn = _useState28[1];
+  var _useState29 = (0,react.useState)(""),
+    _useState30 = RateViewAdmin_slicedToArray(_useState29, 2),
+    updatePaymentRate = _useState30[0],
+    setUpdatePaymentRate = _useState30[1];
+  var handleOpenUpdate = id => {
+    setOpen1(true);
+    setUpdateId(id);
+  };
+  var handleCloseUpdate = () => {
+    setOpen1(false);
+    setUpdateId(null);
+  };
+  var handleOpenUpdateReturn = id => {
+    setOpen3(true);
+    setUpdateId1(id);
+  };
+  var handleCloseUpdateReturn = () => {
+    setOpen3(false);
+    setUpdateId1(null);
+  };
+  var handleOpenUpdatePayment = id => {
+    setOpen2(true);
+    setUpdateIdRate(id);
+  };
+  var handleCloseUpdatePayment = () => {
+    setOpen2(false);
+    setUpdateIdRate(null);
+  };
+  var _useState31 = (0,react.useState)(false),
+    _useState32 = RateViewAdmin_slicedToArray(_useState31, 2),
+    loading = _useState32[0],
+    setLoading = _useState32[1];
+  var _useState33 = (0,react.useState)(false),
+    _useState34 = RateViewAdmin_slicedToArray(_useState33, 2),
+    loadingOpenModal = _useState34[0],
+    setLoadingOpenModal = _useState34[1];
+
+  // Category Modal State
+  var _useState35 = (0,react.useState)(false),
+    _useState36 = RateViewAdmin_slicedToArray(_useState35, 2),
+    openCategoryModal = _useState36[0],
+    setOpenCategoryModal = _useState36[1];
+  var _useState37 = (0,react.useState)(false),
+    _useState38 = RateViewAdmin_slicedToArray(_useState37, 2),
+    isEditCategory = _useState38[0],
+    setIsEditCategory = _useState38[1];
+  var _useState39 = (0,react.useState)(null),
+    _useState40 = RateViewAdmin_slicedToArray(_useState39, 2),
+    categoryEditId = _useState40[0],
+    setCategoryEditId = _useState40[1];
+  var _useState41 = (0,react.useState)(""),
+    _useState42 = RateViewAdmin_slicedToArray(_useState41, 2),
+    categoryInputName = _useState42[0],
+    setCategoryInputName = _useState42[1];
+  var handleOpenCategoryModal = function handleOpenCategoryModal() {
+    var row = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+    if (row) {
+      setIsEditCategory(true);
+      setCategoryEditId(row._id || row.id);
+      setCategoryInputName(row.expensesCategory || "");
+    } else {
+      setIsEditCategory(false);
+      setCategoryEditId(null);
+      setCategoryInputName("");
+    }
+    setOpenCategoryModal(true);
+  };
+  var handleCloseCategoryModal = () => {
+    setOpenCategoryModal(false);
+    setIsEditCategory(false);
+    setCategoryEditId(null);
+    setCategoryInputName("");
+  };
+  var handleSubmitCategory = /*#__PURE__*/function () {
+    var _ref9 = RateViewAdmin_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var trimmed = (categoryInputName || "").trim();
+      if (!trimmed) {
+        react_toastify_esm/* toast */.oR.error('Category name is required.');
+        return;
+      }
+      try {
+        if (isEditCategory && categoryEditId) {
+          var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-expensesCategory/").concat(categoryEditId), {
+            expensesCategory: trimmed
+          });
+          if (res) {
+            localStorage.removeItem('Category');
+            handleCloseCategoryModal();
+            handleOpenLoading();
+          }
+        } else {
+          var _res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-expensesCategory"), {
+            expensesCategory: trimmed
+          });
+          if (_res) {
+            localStorage.removeItem('Category');
+            handleCloseCategoryModal();
+            handleOpenLoading();
+          }
+        }
+      } catch (error) {
+        var _error$response;
+        console.error('Error saving category:', error);
+        react_toastify_esm/* toast */.oR.error(((_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.error) || 'Failed to save category.');
+      }
+    });
+    return function handleSubmitCategory(_x) {
+      return _ref9.apply(this, arguments);
+    };
+  }();
+  {/** Loading Update View Start */}
+  var handleOpenLoading = () => {
+    setLoadingOpenModal(true);
+    setLoading(true);
+    handleCloseUpdate();
+    handleCloseUpdatePayment();
+    handleCloseUpdateReturn();
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleCloseLoading = () => {
+    setLoadingOpenModal(false);
+    setLoading(false);
+    fetchData();
+  };
+  {/** Loading Update View End */}
+
+  /** Start of Getting All Rate */
+  ;(0,react.useEffect)(() => {
+    var fetchRateId = /*#__PURE__*/function () {
+      var _ref0 = RateViewAdmin_asyncToGenerator(function* () {
+        if (updateId !== null) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-rate/").concat(updateId));
+            setUpdateRate(res.data.data.rate);
+          } catch (error) {
+            console.error('Error fetching data:', error);
+            react_toastify_esm/* toast */.oR.error('Error fetching rate.');
+          }
+        }
+      });
+      return function fetchRateId() {
+        return _ref0.apply(this, arguments);
+      };
+    }();
+    fetchRateId();
+  }, [updateId]);
+  (0,react.useEffect)(() => {
+    var fetchRateId = /*#__PURE__*/function () {
+      var _ref1 = RateViewAdmin_asyncToGenerator(function* () {
+        if (updateId1 !== null) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-rateReturn/").concat(updateId1));
+            setUpdateRateReturn(res.data.data.rateR);
+          } catch (error) {
+            console.error('Error fetching data:', error);
+            react_toastify_esm/* toast */.oR.error('Error fetching rate.');
+          }
+        }
+      });
+      return function fetchRateId() {
+        return _ref1.apply(this, arguments);
+      };
+    }();
+    fetchRateId();
+  }, [updateId1]);
+  (0,react.useEffect)(() => {
+    var fetchPayId = /*#__PURE__*/function () {
+      var _ref10 = RateViewAdmin_asyncToGenerator(function* () {
+        if (updateIdRate !== null) {
+          try {
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-paymentRate/").concat(updateIdRate));
+            setUpdatePaymentRate(res.data.data.paymentRate);
+          } catch (error) {
+            console.error('Error fetching data:', error);
+            react_toastify_esm/* toast */.oR.error('Error fetching rate.');
+          }
+        }
+      });
+      return function fetchPayId() {
+        return _ref10.apply(this, arguments);
+      };
+    }();
+    fetchPayId();
+  }, [updateIdRate]);
+  /** End of Getting All Rate */
+  /** Start of Updating All Rate */
+  var handleSubmitUpdateStatus = /*#__PURE__*/function () {
+    var _ref11 = RateViewAdmin_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var data = {
+        rate: updateRate
+      };
+      try {
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-rate/").concat(updateId), data);
+        if (res) {
+          handleOpenLoading();
+        }
+      } catch (error) {
+        console.error('Error making POST request:', error);
+        react_toastify_esm/* toast */.oR.error('Update failed.');
+      }
+    });
+    return function handleSubmitUpdateStatus(_x2) {
+      return _ref11.apply(this, arguments);
+    };
+  }();
+  var handleSubmitUpdateStatusReturn = /*#__PURE__*/function () {
+    var _ref12 = RateViewAdmin_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var data = {
+        rateR: updateRateReturn
+      };
+      try {
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-rateReturn/").concat(updateId1), data);
+        if (res) {
+          handleOpenLoading();
+        }
+      } catch (error) {
+        console.error('Error making POST request:', error);
+        react_toastify_esm/* toast */.oR.error('Update failed.');
+      }
+    });
+    return function handleSubmitUpdateStatusReturn(_x3) {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  var handleSubmitUpdateStatusRate = /*#__PURE__*/function () {
+    var _ref13 = RateViewAdmin_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var data = {
+        paymentRate: updatePaymentRate
+      };
+      try {
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-paymentRate/").concat(updateIdRate), data);
+        if (res) {
+          handleOpenLoading();
+        }
+      } catch (error) {
+        console.error('Error making POST request:', error);
+        react_toastify_esm/* toast */.oR.error('Update failed.');
+      }
+    });
+    return function handleSubmitUpdateStatusRate(_x4) {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  /** End of Updating All Rate */
+  var columns = [{
+    field: 'number',
+    headerName: '#',
+    width: 70
+  }, {
+    field: 'expensesCategory',
+    headerName: 'Category',
+    flex: 1,
+    minWidth: 150
+  }, {
+    field: 'action',
+    headerName: 'Action',
+    width: 90,
+    sortable: false,
+    renderCell: params => /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        height: '100%'
+      }
+    }, /*#__PURE__*/react.createElement(EditTooltip, {
+      title: "Edit Category"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleOpenCategoryModal(params.row),
+      sx: {
+        color: '#202a5a'
+      }
+    }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+      fontSize: "small"
+    }))))
+  }];
+  var columns1 = [{
+    field: 'cashNumber',
+    headerName: '#',
+    width: 80
+  }, {
+    field: 'dataField',
+    headerName: 'Date',
+    width: 100
+  }, {
+    field: 'status',
+    headerName: 'Daily Status',
+    width: 80
+  }, {
+    field: 'totalExpensesFC',
+    headerName: 'A-ExpensesFC',
+    width: 150,
+    renderCell: params => {
+      var _params$row$totalExpe;
+      return "FC".concat(params.row.totalExpensesFC !== undefined ? (_params$row$totalExpe = params.row.totalExpensesFC) === null || _params$row$totalExpe === void 0 ? void 0 : _params$row$totalExpe.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }, {
+    field: 'totalExpensesUSD',
+    headerName: 'A-Expenses$',
+    width: 150,
+    renderCell: params => {
+      var _params$row$totalExpe2;
+      return "$".concat(params.row.totalExpensesUSD !== undefined ? (_params$row$totalExpe2 = params.row.totalExpensesUSD) === null || _params$row$totalExpe2 === void 0 ? void 0 : _params$row$totalExpe2.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }, {
+    field: 'totalPayrollUSD',
+    headerName: 'A-PayRoll',
+    width: 150,
+    renderCell: params => {
+      var _params$row$totalPayr;
+      return "$".concat(params.row.totalPayrollUSD !== undefined ? (_params$row$totalPayr = params.row.totalPayrollUSD) === null || _params$row$totalPayr === void 0 ? void 0 : _params$row$totalPayr.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }, {
+    field: 'totalItemPurchaseUSD',
+    headerName: 'A-ItemPurchase',
+    width: 150,
+    renderCell: params => {
+      var _params$row$totalItem;
+      return "$".concat(params.row.totalItemPurchaseUSD !== undefined ? (_params$row$totalItem = params.row.totalItemPurchaseUSD) === null || _params$row$totalItem === void 0 ? void 0 : _params$row$totalItem.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }, {
+    field: 'returnAmountFC',
+    headerName: 'A-ReturnFC',
+    width: 150,
+    renderCell: params => {
+      var _params$row$returnAmo;
+      return "FC".concat(params.row.returnAmountFC !== undefined ? (_params$row$returnAmo = params.row.returnAmountFC) === null || _params$row$returnAmo === void 0 ? void 0 : _params$row$returnAmo.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }, {
+    field: 'returnAmountUSD',
+    headerName: 'A-Return$',
+    width: 150,
+    renderCell: params => {
+      var _params$row$returnAmo2;
+      return "$".concat(params.row.returnAmountUSD !== undefined ? (_params$row$returnAmo2 = params.row.returnAmountUSD) === null || _params$row$returnAmo2 === void 0 ? void 0 : _params$row$returnAmo2.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0);
+    }
+  }];
+  return /*#__PURE__*/react.createElement("div", {
+    className: "Homeemployee"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex'
+    }
+  }, /*#__PURE__*/react.createElement(CssBaseline/* default */.Ay, null), /*#__PURE__*/react.createElement(RateViewAdmin_AppBar, {
+    position: "absolute",
+    open: sideBar,
+    sx: {
+      backgroundColor: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+    sx: {
+      pr: '24px' // keep right padding when drawer closed
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    edge: "start",
+    color: "inherit",
+    "aria-label": "open drawer",
+    onClick: toggleDrawer,
+    sx: RateViewAdmin_objectSpread({
+      marginRight: '36px'
+    }, sideBar && {
+      display: 'none'
+    })
+  }, /*#__PURE__*/react.createElement(Menu/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    component: "h1",
+    variant: "h6",
+    color: "inherit",
+    noWrap: true,
+    sx: {
+      flexGrow: 1
+    }
+  }, "Rate"), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+    name: user.data.userName,
+    role: user.data.role
+  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    color: "inherit",
+    onClick: handleLogout
+  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+    style: {
+      color: 'white'
+    }
+  })))), /*#__PURE__*/react.createElement(RateViewAdmin_Drawer, {
+    variant: "permanent",
+    open: sideBar,
+    onMouseEnter: () => setSideBar(true),
+    onMouseLeave: () => setSideBar(false)
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      px: [1]
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: toggleDrawer
+  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, null))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(List/* default */.A, {
+    sx: {
+      height: '700px'
+    }
+  }, /*#__PURE__*/react.createElement(SidebarDashE2/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "main",
+    sx: {
+      backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
+      flexGrow: 1,
+      width: '100%',
+      height: '100vh',
+      overflow: 'auto'
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, null), /*#__PURE__*/react.createElement(Container/* default */.A, {
+    maxWidth: "none",
+    sx: {
+      mt: 1
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      textAlign: 'center',
+      padding: '10px'
+    },
+    spacing: 1
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      width: '100%',
+      marginBottom: '20px'
+    }
+  }, /*#__PURE__*/react.createElement(CardContent/* default */.A, null, /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      fontSize: '20px',
+      marginTop: '16px',
+      marginBottom: '16px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+    colSpan: 3,
+    style: {
+      textAlign: 'center'
+    }
+  }, "Today's Rate"))), /*#__PURE__*/react.createElement("tbody", null, rate.map(row => /*#__PURE__*/react.createElement("tr", {
+    key: row._id
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.rate), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+    title: "Edit"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: () => handleOpenUpdate(row._id)
+  }, "  ", /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    style: {
+      color: 'gray'
+    }
+  }))))))))))), /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      width: '100%',
+      marginBottom: '20px'
+    }
+  }, /*#__PURE__*/react.createElement(CardContent/* default */.A, null, /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      fontSize: '20px',
+      marginTop: '16px',
+      marginBottom: '16px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+    colSpan: 3,
+    style: {
+      textAlign: 'center'
+    }
+  }, "POS Rate"))), /*#__PURE__*/react.createElement("tbody", null, rateReturned === null || rateReturned === void 0 ? void 0 : rateReturned.map(row => /*#__PURE__*/react.createElement("tr", {
+    key: row._id
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.rateR), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+    title: "Edit"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: () => handleOpenUpdateReturn(row._id)
+  }, "  ", /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    style: {
+      color: 'gray'
+    }
+  }))))))))))), /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      width: '100%'
+    }
+  }, /*#__PURE__*/react.createElement(CardContent/* default */.A, null, /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      fontSize: '20px',
+      marginTop: '16px',
+      marginBottom: '16px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+    colSpan: 3,
+    style: {
+      textAlign: 'center'
+    }
+  }, "Paying Rate"))), /*#__PURE__*/react.createElement("tbody", null, PayRate.map(row => /*#__PURE__*/react.createElement("tr", {
+    key: row._id
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.paymentRate), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+    title: "Edit"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: () => handleOpenUpdatePayment(row._id)
+  }, "  ", /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    style: {
+      color: 'gray'
+    }
+  })))))))))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: Paper/* default */.A,
+    sx: {
+      width: '100%',
+      height: '100%',
+      padding: '20px'
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sx: {
+      textAlign: 'left'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6"
+  }, "All Category")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sx: {
+      textAlign: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(EditTooltip, {
+    title: "Add New Category"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(Add/* default */.A, {
+    className: "btnCustomer",
+    style: {
+      fontSize: '36px',
+      cursor: 'pointer'
+    },
+    onClick: () => handleOpenCategoryModal(null)
+  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      height: 450,
+      width: '100%'
+    }
+  }, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
+    rows: category,
+    columns: columns,
+    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
+    hideFooter: true,
+    sx: {
+      width: '100%',
+      backgroundColor: 'white',
+      padding: '10px'
+    }
+  })))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(SettingsView_BankAccountsManager, {
+    userName: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || 'Admin'
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: Paper/* default */.A,
+    sx: {
+      width: '100%',
+      height: '330px',
+      padding: '20px'
+    }
+  }, /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
+    rows: cash,
+    columns: columns1,
+    hideFooter: true,
+    sx: {
+      width: '100%',
+      backgroundColor: 'white',
+      padding: '10px'
+    }
+  }))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: open1,
+    onClose: handleCloseUpdate,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseUpdate,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Update Today's Rate"), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmitUpdateStatus
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    value: updateRate,
+    name: "updateRate",
+    onChange: e => setUpdateRate(e.target.value),
+    label: "Rate",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("button", {
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Update")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: open2,
+    onClose: handleCloseUpdatePayment,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseUpdatePayment,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Update Paying Rate"), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmitUpdateStatusRate
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    value: updatePaymentRate,
+    name: "updatePaymentRate",
+    onChange: e => setUpdatePaymentRate(e.target.value),
+    label: "Rate",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("button", {
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Update")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: open3,
+    onClose: handleCloseUpdateReturn,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseUpdateReturn,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Update POS Rate"), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmitUpdateStatusReturn
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    value: updateRateReturn,
+    name: "updateRateReturn",
+    onChange: e => setUpdateRateReturn(e.target.value),
+    label: "Rate",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("button", {
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Update")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: openCategoryModal,
+    onClose: handleCloseCategoryModal,
+    "aria-labelledby": "modal-category-title",
+    "aria-describedby": "modal-category-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleCloseCategoryModal,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    id: "modal-category-title",
+    variant: "h6",
+    component: "h2",
+    sx: {
+      mb: 2,
+      fontWeight: 'bold',
+      color: '#202a5a'
+    }
+  }, isEditCategory ? 'Edit Category' : 'Add New Category'), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmitCategory
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    value: categoryInputName,
+    name: "categoryInputName",
+    onChange: e => setCategoryInputName(e.target.value),
+    label: "Category Name",
+    required: true,
+    fullWidth: true,
+    autoFocus: true,
+    sx: {
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement("button", {
+    type: "submit",
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, isEditCategory ? 'Update Category' : 'Save Category')))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: loadingOpenModal,
+    onClose: handleCloseLoading,
+    closeAfterTransition: true,
+    BackdropComponent: Backdrop/* default */.A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: RateViewAdmin_objectSpread(RateViewAdmin_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("button", {
+    onClick: handleCloseLoading,
+    className: "btnCustomer"
+  }, "Close"))))));
+}
+/* harmony default export */ const AdminView1_RateViewAdmin = (RateViewAdmin);
+
+/***/ },
+
+/***/ 76710
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   X4: () => (/* binding */ round2),
+/* harmony export */   bZ: () => (/* binding */ computeClientBankFee),
+/* harmony export */   iH: () => (/* binding */ safePosNum),
+/* harmony export */   qL: () => (/* binding */ formatFeeRuleLabel),
+/* harmony export */   vA: () => (/* binding */ formatSupportedCurrenciesLabel)
+/* harmony export */ });
+/**
+ * Shared Client-Side Bank & Mobile Money Fee Helpers (Rule 154)
+ * Mirrors server/utils/bankFeeUtils.js so previews match backend calculations to the cent.
+ */
+
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+function safePosNum(v) {
+  var n = parseFloat(v);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+function computeClientBankFee(account) {
+  var direction = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'deposit';
+  var grossUSD = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+  var grossFC = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 0;
+  var gUSD = safePosNum(grossUSD);
+  var gFC = safePosNum(grossFC);
+  if (!account || typeof account !== 'object') {
+    return {
+      feeUSD: 0,
+      feeFC: 0,
+      snapshot: null
+    };
+  }
+  var isDeposit = String(direction).toLowerCase() === 'deposit';
+  var feeType = String(isDeposit ? account.depositFeeType : account.withdrawalFeeType || 'NONE').toUpperCase();
+  var flatUSD = safePosNum(isDeposit ? account.depositFeeFlatUSD : account.withdrawalFeeFlatUSD);
+  var flatFC = safePosNum(isDeposit ? account.depositFeeFlatFC : account.withdrawalFeeFlatFC);
+  var pct = safePosNum(isDeposit ? account.depositFeePercent : account.withdrawalFeePercent);
+  var feeUSD = 0;
+  var feeFC = 0;
+  if (feeType === 'FLAT' || feeType === 'BOTH') {
+    if (gUSD > 0) feeUSD += flatUSD;
+    if (gFC > 0) feeFC += flatFC;
+  }
+  if (feeType === 'PERCENT' || feeType === 'BOTH') {
+    if (gUSD > 0 && pct > 0) feeUSD += gUSD * pct / 100;
+    if (gFC > 0 && pct > 0) feeFC += gFC * pct / 100;
+  }
+  feeUSD = round2(feeUSD);
+  feeFC = round2(feeFC);
+  return {
+    feeUSD,
+    feeFC,
+    snapshot: {
+      accountId: account._id ? String(account._id) : '',
+      accountName: String(account.name || '').trim().toUpperCase(),
+      direction: isDeposit ? 'deposit' : 'withdrawal',
+      feeType,
+      flatUSD,
+      flatFC,
+      percent: pct,
+      calculatedUSD: feeUSD,
+      calculatedFC: feeFC,
+      capturedAt: new Date().toISOString()
+    }
+  };
+}
+function formatFeeRuleLabel(account) {
+  var direction = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'deposit';
+  if (!account) return 'None';
+  var isDeposit = direction === 'deposit';
+  var type = String(isDeposit ? account.depositFeeType : account.withdrawalFeeType || 'NONE').toUpperCase();
+  if (type === 'NONE') return 'No Fee';
+  var flatUSD = safePosNum(isDeposit ? account.depositFeeFlatUSD : account.withdrawalFeeFlatUSD);
+  var flatFC = safePosNum(isDeposit ? account.depositFeeFlatFC : account.withdrawalFeeFlatFC);
+  var pct = safePosNum(isDeposit ? account.depositFeePercent : account.withdrawalFeePercent);
+  var parts = [];
+  if (type === 'FLAT' || type === 'BOTH') {
+    if (flatUSD > 0) parts.push("$".concat(flatUSD.toFixed(2)));
+    if (flatFC > 0) parts.push("FC ".concat(flatFC.toLocaleString()));
+  }
+  if ((type === 'PERCENT' || type === 'BOTH') && pct > 0) {
+    parts.push("".concat(pct, "%"));
+  }
+  return parts.length > 0 ? parts.join(' + ') : 'No Fee';
+}
+function formatSupportedCurrenciesLabel(code) {
+  if (code === 'USD') return 'USD Only';
+  if (code === 'FC') return 'FC Only';
+  return 'USD & FC';
+}
+
+/***/ }
+
+}]);

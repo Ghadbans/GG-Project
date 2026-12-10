@@ -8,6 +8,7 @@ function branchFilter(req) {
 }
 const { authenticate } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
+const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -378,6 +379,26 @@ Route.route("/create-expense").post(async (req, res, next) => {
       }
     }
 
+    if (result && !result.isAutoBankFee && (Number(result.bankFeeUSD || 0) > 0 || Number(result.bankFeeFC || 0) > 0)) {
+      const feeExpId = await syncLinkedBankFeeExpense({
+        sourceType: 'expense',
+        sourceId: result._id,
+        sourceNumber: `D-${String(result.expenseNumber || '').padStart(6, '0')}`,
+        date: result.expenseDate,
+        branchId: result.branchId || branchId || 'HQ',
+        accountId: result.paidFromAccountId || '',
+        accountName: result.paidFromAccountName || '',
+        feeUSD: result.bankFeeUSD || 0,
+        feeFC: result.bankFeeFC || 0,
+        rate: result.rate || 2300,
+        direction: 'withdrawal',
+        actorName: req.user?.employeeName || result.Create?.person || 'Admin',
+      }).catch((e) => { console.error('[bankFee] create-expense sync error:', e.message); return null; });
+      if (feeExpId) {
+        result = await expenseSchema.findByIdAndUpdate(result._id, { $set: { linkedFeeExpenseId: feeExpId } }, { new: true });
+      }
+    }
+
     res.json({
       data: result,
       message: "Data successfully added.",
@@ -410,9 +431,30 @@ Route.route("/update-expense/:id").put(async (req, res, next) => {
     if (updateData.expenseDate) {
       updateData.expenseDate = parseSafeDate(updateData.expenseDate);
     }
-    const result = await expenseSchema.findByIdAndUpdate(req.params.id, {
+    const beforeExp = await expenseSchema.findById(req.params.id).lean();
+    let result = await expenseSchema.findByIdAndUpdate(req.params.id, {
       $set: updateData,
-    });
+    }, { new: true });
+    if (result && !result.isAutoBankFee && (beforeExp?.linkedFeeExpenseId || Number(result.bankFeeUSD || 0) > 0 || Number(result.bankFeeFC || 0) > 0)) {
+      const feeExpId = await syncLinkedBankFeeExpense({
+        sourceType: 'expense',
+        sourceId: result._id,
+        sourceNumber: `D-${String(result.expenseNumber || '').padStart(6, '0')}`,
+        date: result.expenseDate,
+        branchId: result.branchId || 'HQ',
+        accountId: result.paidFromAccountId || '',
+        accountName: result.paidFromAccountName || '',
+        feeUSD: result.bankFeeUSD || 0,
+        feeFC: result.bankFeeFC || 0,
+        rate: result.rate || 2300,
+        direction: 'withdrawal',
+        actorName: req.user?.employeeName || 'Admin',
+        existingExpenseId: beforeExp?.linkedFeeExpenseId || result.linkedFeeExpenseId || null,
+      }).catch((e) => { console.error('[bankFee] update-expense sync error:', e.message); return result.linkedFeeExpenseId || null; });
+      if ((feeExpId || '') !== (result.linkedFeeExpenseId || '')) {
+        result = await expenseSchema.findByIdAndUpdate(req.params.id, { $set: { linkedFeeExpenseId: feeExpId || '' } }, { new: true });
+      }
+    }
     res.json({
       data: result,
       msg: "Data successfully updated.",
@@ -422,17 +464,28 @@ Route.route("/update-expense/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-expense/:id").delete(async (req, res) => {
-  await expenseSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
+Route.route("/delete-expense/:id").delete(async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ message: "Invalid expense ID", status: 400 });
+    const beforeExp = await expenseSchema.findById(safeId).lean();
+    if (beforeExp?.isAutoBankFee) {
+      const refNum = beforeExp?.sourceRef?.number || beforeExp?.sourceRef?.type || 'its source transaction';
+      return res.status(409).json({
+        status: 409,
+        message: `This BANK FEES expense is managed automatically by ${refNum}. Edit or delete the source transaction instead.`,
       });
-    })
-    .catch((err) => {
-      return next(err);
+    }
+    if (beforeExp?.linkedFeeExpenseId) {
+      await deleteLinkedBankFeeExpense(beforeExp.linkedFeeExpenseId);
+    }
+    await expenseSchema.findByIdAndRemove(safeId);
+    res.json({
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/remove-expense").delete(async (req, res) => {
@@ -504,18 +557,30 @@ Route.route("/migrate-home-to-receivables").all(async (req, res, next) => {
 });
 
 Route.route("/create-expensesCategory").post(async (req, res, next) => {
-  await dailyExpensesCategorySchema
-    .create(req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
+  try {
+    const cleanName = String(req.body.expensesCategory || '').trim();
+    if (!cleanName) {
+      return res.status(400).json({ message: "Category name is required.", status: 400 });
+    }
+    const escaped = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const existing = await dailyExpensesCategorySchema
+      .findOne({ expensesCategory: new RegExp(`^${escaped}$`, 'i') })
+      .lean();
+    if (existing) {
+      return res.status(409).json({
+        message: `Category "${existing.expensesCategory}" already exists.`,
+        status: 409,
       });
-    })
-    .catch((err) => {
-      return next(err);
+    }
+    const result = await dailyExpensesCategorySchema.create({ ...req.body, expensesCategory: cleanName });
+    res.json({
+      data: result,
+      message: "Data successfully added.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/get-expensesCategory/:id").get(async (req, res, next) => {
@@ -600,17 +665,37 @@ Route.route("/update-expensesCategory/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-expensesCategory/:id").delete(async (req, res) => {
-  await dailyExpensesCategorySchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
+Route.route("/delete-expensesCategory/:id").delete(async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ message: "Invalid category ID", status: 400 });
+    const cat = await dailyExpensesCategorySchema.findById(safeId).lean();
+    if (!cat) return res.status(404).json({ message: "Category not found", status: 404 });
+
+    const idStr = String(cat._id);
+    const orChecks = [
+      { 'expenseCategory._id': idStr },
+      { 'expenseCategory._id': safeId },
+    ];
+    if (cat.expensesCategory) {
+      const escaped = String(cat.expensesCategory).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      orChecks.push({ 'expenseCategory.expensesCategory': new RegExp(`^${escaped}$`, 'i') });
+      orChecks.push({ expenseCategory: new RegExp(`^${escaped}$`, 'i') });
+    }
+    const inUse = await expenseSchema.findOne({ $or: orChecks }).lean();
+    if (inUse) {
+      return res.status(409).json({
+        status: 409,
+        message: `Category "${cat.expensesCategory}" is linked to existing expenses and cannot be deleted.`,
       });
-    })
-    .catch((err) => {
-      return next(err);
+    }
+    await dailyExpensesCategorySchema.findByIdAndRemove(safeId);
+    res.json({
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/remove-expensesCategory").delete(async (req, res) => {
@@ -650,12 +735,18 @@ Route.route("/expense-Information").get(async (req, res) => {
     // Build the query object dynamically based on the filters
     const query = branchFilter(req);
     if (search) {
-      const escapedSearch = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const trimmed = search.trim();
+      const escapedSearch = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(escapedSearch, 'i');
-      const isNum = !isNaN(Number(search)) && search.trim() !== '';
+      const isNum = !isNaN(Number(trimmed)) && trimmed !== '';
+      // Support voucher prefixes like "D-016996", "D-16996", "d16996"
+      const voucherMatch = trimmed.match(/^d-?0*(\d+)$/i);
+      const parsedVoucherNum = voucherMatch ? Number(voucherMatch[1]) : null;
+
       query.$or = [
         { description: regex },
         { accountName: regex },
+        { paidFromAccountName: regex },
         { employeeName: regex },
         { 'employeeName.employee': regex },
         { expenseCategory: regex },
@@ -663,21 +754,36 @@ Route.route("/expense-Information").get(async (req, res) => {
         { accountNameInfo: regex },
         { 'accountNameInfo.name': regex },
       ];
+      if (parsedVoucherNum !== null && !isNaN(parsedVoucherNum)) {
+        query.$or.push({ expenseNumber: parsedVoucherNum });
+      }
       if (isNum) {
-          query.$or.push(...(!isNaN(Number(search)) ? [{ expenseNumber: Number(search) }] : []));
-          query.$or.push(...(!isNaN(Number(search)) ? [{ amount: Number(search) }] : []));
-          query.$or.push(...(!isNaN(Number(search)) ? [{ total: Number(search) }] : []));
+        const nVal = Number(trimmed);
+        query.$or.push({ expenseNumber: nVal });
+        query.$or.push({ amount: nVal });
+        query.$or.push({ total: nVal });
       }
     }
     if (filterField && filterValue) {
-      query[`employeeName.${filterField}`] = new RegExp(filterValue, 'i');
+      const escapedVal = String(filterValue).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const fRegex = new RegExp(escapedVal, 'i');
+      const fieldMap = {
+        category: 'expenseCategory.expensesCategory',
+        name: 'accountNameInfo.name',
+        employee: 'employeeName.employee',
+        description: 'description',
+        accountName: 'accountName',
+        paidFromAccountName: 'paidFromAccountName',
+      };
+      const targetKey = fieldMap[filterField] || filterField;
+      query[targetKey] = fRegex;
     }
     const itemI = await expenseSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await expenseSchema.countDocuments(query);
 
     res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)) });
   } catch (error) {
-    console.error("Error fetching itemOut-Information:", error); // Log the error for debugging
+    console.error("Error fetching expense-Information:", error);
     res.status(500).json({ message: error.message });
   }
 });

@@ -125,6 +125,12 @@ const paymentSchema = new Schema({
       default: 0
     },Create: {
     },
+    bankAccountId: { type: String, default: '' },
+    bankAccountName: { type: String, trim: true, default: '' },
+    bankFeeUSD: { type: Number, default: 0 },
+    bankFeeFC: { type: Number, default: 0 },
+    bankFeeSnapshot: { type: Schema.Types.Mixed, default: null },
+    linkedFeeExpenseId: { type: String, default: '' },
     branchId: { type: String, default: 'HQ' },
 }
   ,

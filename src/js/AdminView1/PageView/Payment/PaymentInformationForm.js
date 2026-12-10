@@ -35,6 +35,7 @@ import { logOut, selectCurrentUser, setUser } from '../../../features/auth/authS
 import Logout from '../../../component/NetworkLogoutIcon';
 import Close from '@mui/icons-material/Close';
 import MessageAdminView from '../../MessageAdminView';
+import BankAccountFeeSelector from '../../../component/BankAccountFeeSelector';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile } from '../../../utils/isMobile';
 import { Button, Card } from '@mui/material';
@@ -166,6 +167,7 @@ function PaymentInformationForm() {
     billingCity: null
   });
   const [bankCharge, setBankCharge] = useState(0);
+  const [bankMeta, setBankMeta] = useState({ bankAccountId: '', bankAccountName: '', bankFeeUSD: 0, bankFeeFC: 0, bankFeeSnapshot: null });
   const [modes, setModes] = useState(isMobile ? 'Cash' : '');
   const [reason, setReason] = useState(isMobile ? 'Invoice' : '');
   const [paymentDate, setPaymentDate] = useState(() => {
@@ -626,6 +628,11 @@ function PaymentInformationForm() {
       customerName,
       amount,
       bankCharge,
+      bankAccountId: modes === 'Bank Transfer' ? bankMeta.bankAccountId : '',
+      bankAccountName: modes === 'Bank Transfer' ? bankMeta.bankAccountName : (modes === 'Cash' ? 'Physical Cash Box' : ''),
+      bankFeeUSD: modes === 'Bank Transfer' ? (Number(bankMeta.bankFeeUSD) || 0) : 0,
+      bankFeeFC: modes === 'Bank Transfer' ? (Number(bankMeta.bankFeeFC) || 0) : 0,
+      bankFeeSnapshot: modes === 'Bank Transfer' ? bankMeta.bankFeeSnapshot : null,
       modes,
       paymentDate: paymentDate && dayjs.isDayjs(paymentDate) ? paymentDate.toDate() : (paymentDate ? new Date(paymentDate) : new Date()),
       TotalAmount,
@@ -1250,18 +1257,22 @@ function PaymentInformationForm() {
                             </div>
                           </Grid>
                           {modes === 'Bank Transfer' && (
-                            <Grid item xs={5}>
-                              <FormControl>
-                                <InputLabel htmlFor='bankCharge'>Bank Charge</InputLabel>
-                                <OutlinedInput
-                                  type='number'
-                                  id='bankCharge'
-                                  onChange={(e) => setBankCharge(e.target.value)}
-                                  startAdornment={<InputAdornment position="start">USD</InputAdornment>}
-                                  label="Bank Charge"
-                                  placeholder='Bank Charge If Any: Optional'
-                                />
-                              </FormControl>
+                            <Grid item xs={12}>
+                              <BankAccountFeeSelector
+                                direction="deposit"
+                                allowCashDefault={false}
+                                label="Target Bank / Mobile Money Account"
+                                grossUSD={parseFloat(PaymentReceivedUSD || amount || 0)}
+                                grossFC={parseFloat(PaymentReceivedFC || 0)}
+                                selectedAccountId={bankMeta.bankAccountId}
+                                selectedAccountName={bankMeta.bankAccountName}
+                                bankFeeUSD={bankMeta.bankFeeUSD}
+                                bankFeeFC={bankMeta.bankFeeFC}
+                                onChange={(next) => {
+                                  setBankMeta(next);
+                                  setBankCharge(next.bankFeeUSD || 0);
+                                }}
+                              />
                             </Grid>
                           )}
                           <Grid item xs={12}>

@@ -330,6 +330,42 @@ async function runTests() {
   assert(adminViewSrc153.includes('daily-section-table') && adminViewSrc153.includes("docRow.status === 'Close'"), 'VIEW PER DAY uses 6-table A4 print layout and preserves status === Close contract');
   assert(routesJsSrc152.includes('status(409)') && routesJsSrc152.includes('{ new: true }'), 'POST /create-cash duplicate-date guard (409) & PUT /update-cash/:id { new: true } enforced');
 
+  // 2h. Editable Bank & Mobile Money Accounts & Auto-Posted BANK FEES (Rule 154)
+  console.log('\n[Group 2h: Bank & Mobile Money Accounts & Auto-Posted BANK FEES (Rule 154)]');
+  const { calculateBankFee } = require('../server/utils/bankFeeUtils');
+  const sofiMock = {
+    _id: '507f1f77bcf86cd799439011',
+    name: 'SOFI',
+    depositFeeType: 'FLAT',
+    depositFeeFlatUSD: 10,
+    depositFeeFlatFC: 0,
+    depositFeePercent: 0,
+    withdrawalFeeType: 'PERCENT',
+    withdrawalFeeFlatUSD: 0,
+    withdrawalFeeFlatFC: 0,
+    withdrawalFeePercent: 1.6,
+  };
+  const sofiIn = calculateBankFee(sofiMock, 'deposit', 1000, 0);
+  const sofiOut = calculateBankFee(sofiMock, 'withdrawal', 1000, 0);
+  assert(sofiIn.feeUSD === 10 && sofiIn.feeFC === 0 && sofiIn.snapshot?.accountName === 'SOFI', 'SOFI deposit fee: $10.00 flat + immutable snapshot');
+  assert(sofiOut.feeUSD === 16 && sofiOut.feeFC === 0, 'SOFI withdrawal fee: 1.6% on $1,000 = $16.00');
+  const combinedMock = { name: 'CUSTOM', depositFeeType: 'BOTH', depositFeeFlatUSD: 5, depositFeeFlatFC: 2500, depositFeePercent: 1 };
+  const combinedRes = calculateBankFee(combinedMock, 'deposit', 500, 100000);
+  assert(combinedRes.feeUSD === 10 && combinedRes.feeFC === 3500, 'Combined Flat + % fee computes USD ($10) and FC (FC 3,500) strictly separately');
+  const bankRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/bankAccountRoutes.js'), 'utf8');
+  assert(bankRoutesSrc.includes('status(409)') && bankRoutesSrc.includes('delete-bank-account/:id'), 'bankAccountRoutes enforces safe-delete 409 guard when historical transactions exist');
+  const rateViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/RateViewAdmin.js'), 'utf8');
+  assert(rateViewSrc.includes('BankAccountsManager'), 'RateViewAdmin embeds editable BankAccountsManager');
+  const expRoutesSrc154 = fs.readFileSync(path.join(__dirname, '../server/routes/expenseRoutes.js'), 'utf8');
+  assert(expRoutesSrc154.includes('syncLinkedBankFeeExpense') && routesJsSrc152.includes('syncLinkedBankFeeExpense') && itemRoutesSrc.includes('syncLinkedBankFeeExpense'), 'Auto-posted BANK FEES wired across Payment, Expense, and ItemPurchase routes');
+  assert(expRoutesSrc154.includes('beforeExp?.isAutoBankFee') && expRoutesSrc154.includes('status(409)'), 'DELETE /delete-expense/:id blocks manual deletion of auto-posted BANK FEES (409)');
+  assert(expRoutesSrc154.includes('parsedVoucherNum') && expRoutesSrc154.includes('paidFromAccountName: regex'), 'GET /expense-Information parses D-016996 prefixes and searches paidFromAccountName');
+  assert(expRoutesSrc154.includes('already exists') && expRoutesSrc154.includes('linked to existing expenses'), 'Category create/delete enforce duplicate-name & orphan 409 guards');
+  const expUpdateSrc154 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseUpdate.js'), 'utf8');
+  assert(expUpdateSrc154.includes('isAutoBankFee') && expUpdateSrc154.includes("filterCash === 'Close'") && expUpdateSrc154.includes('/paymentRate'), 'DailyExpenseUpdate enforces auto-fee lock, closed-day lock, and Employee PayRate');
+  const catViewSrc154 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/CategoryViewDailyExpenses.js'), 'utf8');
+  assert(catViewSrc154.includes('cachedGet') && catViewSrc154.includes('expenses={expenses}') && !catViewSrc154.includes('.reverse()'), 'CategoryViewDailyExpenses uses cachedGet once, passes expenses prop to CategoryChart, and keeps newest-first order');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

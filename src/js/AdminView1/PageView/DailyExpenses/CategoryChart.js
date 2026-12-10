@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import React, { useEffect, useState, useMemo } from 'react';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { cachedGet } from '../../../utils/apiCache';
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
 import { LineChart } from '@mui/x-charts/LineChart';
-import { Card, CardContent, Grid, Typography, Button, Box, Paper, Chip } from '@mui/material';
+import { Grid, Typography, Button, Box, Paper, Chip } from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 
@@ -15,67 +14,80 @@ const MONTH_NAMES = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
-function CategoryChart({ onChangeId, onSelectMonth }) {
-  const [expenses, setExpenses] = useState([]);
+function CategoryChart({ onChangeId, onSelectMonth, expenses: propExpenses = null, categoryName = '' }) {
+  const [fetchedExpenses, setFetchedExpenses] = useState([]);
   const [yearExpensesTotal, setYearExpensesTotal] = useState(() => dayjs().format('YYYY'));
 
+  // Only fetch if parent did not pass expenses prop (eliminates duplicate 15,594-row download!)
   useEffect(() => {
+    if (Array.isArray(propExpenses)) return;
+    let mounted = true;
     const fetchData = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/expense?summary=true`);
-        setExpenses(res.data.data || []);
+        const res = await cachedGet(`${ENDPOINT_URL}/expense?summary=true`);
+        if (mounted) setFetchedExpenses(res.data?.data || []);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     };
     fetchData();
-  }, []);
+    return () => { mounted = false; };
+  }, [propExpenses]);
 
+  const expenses = Array.isArray(propExpenses) ? propExpenses : fetchedExpenses;
   const selectedYear = typeof yearExpensesTotal === 'string' ? yearExpensesTotal : dayjs(yearExpensesTotal).format('YYYY');
 
-  // Filter expenses by category
-  const filteredCategoryExpenses = expenses.filter((row) => row.expenseCategory?._id === onChangeId);
-
-  // Group by month for the selected year
-  const monthlyStats = MONTH_NAMES.map((monthName, index) => {
-    const monthExpenses = filteredCategoryExpenses.filter((row) => {
-      const rowDate = dayjs(row.expenseDate);
-      return rowDate.format('YYYY') === selectedYear && rowDate.month() === index;
+  const filteredCategoryExpenses = useMemo(() => {
+    const catLower = String(categoryName || '').trim().toLowerCase();
+    return expenses.filter((row) => {
+      if (row?.expenseCategory?._id && String(row.expenseCategory._id) === String(onChangeId)) return true;
+      if (catLower) {
+        const rowCatName = typeof row?.expenseCategory === 'string'
+          ? row.expenseCategory
+          : (row?.expenseCategory?.expensesCategory || row?.expenseCategory?.name || '');
+        return String(rowCatName).trim().toLowerCase() === catLower;
+      }
+      return false;
     });
+  }, [expenses, onChangeId, categoryName]);
 
-    const total = monthExpenses.reduce((sum, item) => sum + parseFloat(item.total || 0), 0);
-    return {
-      month: monthName,
-      monthIndex: index,
-      year: selectedYear,
-      count: monthExpenses.length,
-      total: Math.round(total * 100) / 100
-    };
-  });
+  const monthlyStats = useMemo(() => {
+    return MONTH_NAMES.map((monthName, index) => {
+      const monthExpenses = filteredCategoryExpenses.filter((row) => {
+        const rowDate = dayjs(row.expenseDate);
+        return rowDate.format('YYYY') === selectedYear && rowDate.month() === index;
+      });
+      const total = monthExpenses.reduce((sum, item) => sum + (parseFloat(item.total) || 0), 0);
+      return {
+        month: monthName,
+        monthIndex: index,
+        year: selectedYear,
+        count: monthExpenses.length,
+        total: Math.round(total * 100) / 100
+      };
+    });
+  }, [filteredCategoryExpenses, selectedYear]);
 
-  // Data for chart (only months with data or non-zero, or all 12 months)
-  const chartData = monthlyStats.map(m => ({
-    month: m.month.slice(0, 3), // Jan, Feb, etc.
+  const chartData = useMemo(() => monthlyStats.map(m => ({
+    month: m.month.slice(0, 3),
     total: m.total
-  }));
+  })), [monthlyStats]);
 
-  const yearlyTotal = monthlyStats.reduce((sum, m) => sum + m.total, 0);
+  const yearlyTotal = useMemo(() => Math.round(monthlyStats.reduce((sum, m) => sum + m.total, 0) * 100) / 100, [monthlyStats]);
 
   return (
     <div>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 2 }}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
-          <DemoContainer components={['DatePicker']}>
-            <DatePicker
-              views={['year']}
-              label='Select Year'
-              value={dayjs(selectedYear, 'YYYY')}
-              onChange={(date) => {
-                if (date) setYearExpensesTotal(dayjs(date).format('YYYY'));
-              }}
-              sx={{ width: 160 }}
-            />
-          </DemoContainer>
+          <DatePicker
+            views={['year']}
+            label='Select Year'
+            value={dayjs(selectedYear, 'YYYY')}
+            onChange={(date) => {
+              if (date) setYearExpensesTotal(dayjs(date).format('YYYY'));
+            }}
+            slotProps={{ textField: { size: 'small', sx: { width: 145 } } }}
+          />
         </LocalizationProvider>
 
         <Box sx={{ textAlign: 'right' }}>
@@ -92,7 +104,7 @@ function CategoryChart({ onChangeId, onSelectMonth }) {
       <Box sx={{ width: '100%', my: 2 }}>
         <LineChart
           dataset={chartData}
-          xAxis={[{ scaleType: 'point', dataKey: 'month' }]}
+          xAxis={[{ scaleType: 'point', dataKey: 'month', tickLabelInterval: () => true }]}
           series={[{
             dataKey: 'total',
             area: true,

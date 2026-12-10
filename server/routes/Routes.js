@@ -4,6 +4,7 @@ const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange } = require("../utils/cashUtils");
+const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const cors = require("cors");
@@ -835,6 +836,37 @@ Route.route("/create-payment").post(async (req, res, next) => {
       });
     }
 
+    if (createdResult && (Number(req.body.bankFeeUSD || 0) > 0 || Number(req.body.bankFeeFC || 0) > 0 || req.body.bankAccountId || req.body.bankAccountName)) {
+      const feeExpId = await syncLinkedBankFeeExpense({
+        sourceType: 'payment',
+        sourceId: createdResult._id,
+        sourceNumber: `PAY-${String(createdResult.paymentNumber || '').padStart(6, '0')}`,
+        date: createdResult.paymentDate,
+        branchId: createdResult.branchId || branchId || 'HQ',
+        accountId: req.body.bankAccountId || '',
+        accountName: req.body.bankAccountName || '',
+        feeUSD: req.body.bankFeeUSD || 0,
+        feeFC: req.body.bankFeeFC || 0,
+        rate: req.body.rate || 2300,
+        direction: 'deposit',
+        actorName: req.user?.employeeName || createdResult.Create?.person || 'Admin',
+      }).catch((e) => { console.error('[bankFee] create-payment sync error:', e.message); return null; });
+      createdResult = await paymentSchema.findByIdAndUpdate(
+        createdResult._id,
+        {
+          $set: {
+            bankAccountId: req.body.bankAccountId || '',
+            bankAccountName: req.body.bankAccountName || '',
+            bankFeeUSD: Number(req.body.bankFeeUSD || 0),
+            bankFeeFC: Number(req.body.bankFeeFC || 0),
+            bankFeeSnapshot: req.body.bankFeeSnapshot || null,
+            linkedFeeExpenseId: feeExpId || '',
+          },
+        },
+        { new: true }
+      );
+    }
+
     if (createdResult && Array.isArray(TotalAmount)) {
       const invIds = TotalAmount.map(item => item?.id).filter(Boolean);
       if (invIds.length > 0) {
@@ -899,9 +931,31 @@ Route.route("/update-payment/:id").put(async (req, res, next) => {
     const safeId = toSafeObjectId(req.params.id);
     if (!safeId) return res.status(400).json({ msg: "Invalid payment ID" });
     const paymentBefore = await paymentSchema.findById(safeId);
-    const result = await paymentSchema.findByIdAndUpdate(safeId, {
+    let result = await paymentSchema.findByIdAndUpdate(safeId, {
       $set: req.body,
     }, { new: true });
+
+    if (result) {
+      const isVoidedNow = String(result.status || '').toLowerCase() === 'voided';
+      const feeExpId = await syncLinkedBankFeeExpense({
+        sourceType: 'payment',
+        sourceId: result._id,
+        sourceNumber: `PAY-${String(result.paymentNumber || '').padStart(6, '0')}`,
+        date: result.paymentDate,
+        branchId: result.branchId || 'HQ',
+        accountId: result.bankAccountId || '',
+        accountName: result.bankAccountName || '',
+        feeUSD: isVoidedNow ? 0 : (result.bankFeeUSD || 0),
+        feeFC: isVoidedNow ? 0 : (result.bankFeeFC || 0),
+        rate: req.body.rate || 2300,
+        direction: 'deposit',
+        actorName: req.user?.employeeName || 'Admin',
+        existingExpenseId: paymentBefore?.linkedFeeExpenseId || result.linkedFeeExpenseId || null,
+      }).catch((e) => { console.error('[bankFee] update-payment sync error:', e.message); return result.linkedFeeExpenseId || null; });
+      if ((feeExpId || '') !== (result.linkedFeeExpenseId || '')) {
+        result = await paymentSchema.findByIdAndUpdate(safeId, { $set: { linkedFeeExpenseId: feeExpId || '' } }, { new: true });
+      }
+    }
 
     const allIds = Array.from(new Set([
       ...collectPaymentInvoiceIds(paymentBefore),
@@ -938,6 +992,9 @@ Route.route("/delete-payment/:id").delete(async (req, res, next) => {
     const safeId = toSafeObjectId(req.params.id);
     if (!safeId) return res.status(400).json({ msg: "Invalid payment ID" });
     const paymentBefore = await paymentSchema.findById(safeId);
+    if (paymentBefore?.linkedFeeExpenseId) {
+      await deleteLinkedBankFeeExpense(paymentBefore.linkedFeeExpenseId);
+    }
     await paymentSchema.findByIdAndRemove(safeId);
 
     const invIds = collectPaymentInvoiceIds(paymentBefore);

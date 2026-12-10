@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useMemo } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
 import '../Chartview.css';
@@ -20,6 +20,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { cachedGet } from '../../../utils/apiCache';
 import { Add, ArrowUpwardOutlined, ExitToApp, LocalPrintshop, RestartAlt } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import { useNavigate, NavLink, Link } from 'react-router-dom';
@@ -178,16 +179,18 @@ function CategoryViewDailyExpenses() {
     dispatch(logOut());
     navigate('/')
   }
+  const [categories, setCategories] = useState([]);
+  const [expenses, setExpenses] = useState([]);
+  const [expensesId, setExpensesID] = useState('');
+  const currentCategoryObj = useMemo(() => categories.find((row) => row._id === expensesId), [categories, expensesId]);
+  const newCategory = currentCategoryObj ? currentCategoryObj.expensesCategory : '';
+
   const printStatementRef = useRef();
   const handlePrintStatement = useReactToPrint({
     content: () => printStatementRef.current,
     documentTitle: `Category_Expenses_Statement_${newCategory || 'Category'}`,
     pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
   });
-
-  const [categories, setCategories] = useState([]);
-  const [expenses, setExpenses] = useState([]);
-  const [expensesId, setExpensesID] = useState('');
 
   // Date Filters
   const [startDate, setStartDate] = useState(null);
@@ -207,10 +210,11 @@ function CategoryViewDailyExpenses() {
     const fetchCategory = async () => {
       try {
         const [expenseResponse, categoryResponse] = await Promise.all([
-          axios.get(`${ENDPOINT_URL}/expense?summary=true`),
-          axios.get(`${ENDPOINT_URL}/expensesCategory`)
+          cachedGet(`${ENDPOINT_URL}/expense?summary=true`),
+          cachedGet(`${ENDPOINT_URL}/expensesCategory`)
         ]);
-        setExpenses((expenseResponse.data?.data || []).reverse());
+        // Backend already returns newest-first (_id: -1); do NOT reverse to oldest-first
+        setExpenses(expenseResponse.data?.data || []);
         const cats = categoryResponse.data?.data || [];
         setCategories(cats);
 
@@ -227,16 +231,23 @@ function CategoryViewDailyExpenses() {
     fetchCategory();
   }, []);
 
-  const currentCategoryObj = categories.find((row) => row._id === expensesId);
-  const newCategory = currentCategoryObj ? currentCategoryObj.expensesCategory : '';
+  const expensesFiltered = useMemo(() => {
+    const catLower = String(newCategory || '').trim().toLowerCase();
+    return expenses.filter((row) => {
+      if (row?.expenseCategory?._id && String(row.expenseCategory._id) === String(expensesId)) return true;
+      if (catLower) {
+        const nm = typeof row?.expenseCategory === 'string'
+          ? row.expenseCategory
+          : (row?.expenseCategory?.expensesCategory || row?.expenseCategory?.name || '');
+        return String(nm).trim().toLowerCase() === catLower;
+      }
+      return false;
+    });
+  }, [expenses, expensesId, newCategory]);
 
-  const expensesFiltered = expenses.filter((row) => row.expenseCategory?._id === expensesId);
-
-  const [totalAmount, setTotalAmount] = useState(0);
-  useEffect(() => {
-    const totalAmount1 = expensesFiltered ? expensesFiltered.reduce((sum, row) => sum + parseFloat(row.total || 0), 0) : 0;
-    const result = Math.round(totalAmount1 * 100) / 100;
-    setTotalAmount(result);
+  const totalAmount = useMemo(() => {
+    const sum = expensesFiltered.reduce((acc, row) => acc + (parseFloat(row?.total) || 0), 0);
+    return Math.round(sum * 100) / 100;
   }, [expensesFiltered]);
 
   const [show3, setShow3] = useState(1);
@@ -291,8 +302,8 @@ function CategoryViewDailyExpenses() {
 
   const [search, setSearch] = useState('');
 
-  // Comprehensive Filter: Search + Date Range
-  const newArray = expensesFiltered.filter((row) => {
+  // Comprehensive Filter: Search + Date Range (memoized for 15k+ rows)
+  const newArray = useMemo(() => expensesFiltered.filter((row) => {
     const searchLower = search.toLowerCase();
     const expNumStr = `D-0${row.expenseNumber || ''} D-${String(row.expenseNumber || '').padStart(6, '0')}`;
     const matchesSearch = !search ? true : (
@@ -311,17 +322,11 @@ function CategoryViewDailyExpenses() {
     const matchesEndDate = !endDate ? true : (rowDate.isBefore(dayjs(endDate).endOf('day')) || rowDate.isSame(dayjs(endDate).endOf('day'), 'day'));
 
     return matchesSearch && matchesStartDate && matchesEndDate;
-  });
+  }), [expensesFiltered, search, startDate, endDate]);
 
-  const [newTotal, setNewTotal] = useState(0);
-  useEffect(() => {
-    let total = 0;
-    newArray.forEach((item) => {
-      if (item.total) {
-        total += parseFloat(item.total);
-      }
-    });
-    setNewTotal(Math.round(total * 100) / 100);
+  const newTotal = useMemo(() => {
+    const sum = newArray.reduce((acc, item) => acc + (parseFloat(item?.total) || 0), 0);
+    return Math.round(sum * 100) / 100;
   }, [newArray]);
 
   const [value3, setValue3] = React.useState(() => {
@@ -631,7 +636,7 @@ function CategoryViewDailyExpenses() {
 
                                         <Card sx={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
                                           <CardContent>
-                                            <CategoryChart onChangeId={expensesId} onSelectMonth={handleSelectMonth} />
+                                            <CategoryChart onChangeId={expensesId} onSelectMonth={handleSelectMonth} expenses={expenses} categoryName={newCategory} />
                                           </CardContent>
                                         </Card>
                                       </div>

@@ -241,6 +241,7 @@ function DailyCashModal({
   const [existingSameDayDoc, setExistingSameDayDoc] = useState(null);
   const [cashList, setCashList] = useState([]);
   const [computedPrevClosing, setComputedPrevClosing] = useState(null);
+  const [dynamicBankAccounts, setDynamicBankAccounts] = useState([]);
 
   // Sync mode/id/date when modal opens
   useEffect(() => {
@@ -285,6 +286,14 @@ function DailyCashModal({
           } catch (_) {}
         }
         if (mounted) setCashList(docs);
+
+        // 2b. Load active Bank & Mobile Money accounts dynamically from Rate -> BankAccountsManager
+        try {
+          const resBanks = await cachedGet(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`);
+          if (mounted && Array.isArray(resBanks?.data?.data)) {
+            setDynamicBankAccounts(resBanks.data.data);
+          }
+        } catch (_) {}
 
         // 3. Edit mode: fetch authoritative fresh document by ID
         if (activeMode === 'edit' && activeCashId) {
@@ -541,6 +550,32 @@ function DailyCashModal({
     };
   }, [effectiveYesterday, summary]);
 
+  const effectivePresets = useMemo(() => {
+    const base = [
+      { label: '+ Physical Cash', accountType: 'Physical Cash', note: '' },
+      { label: '+ POS Float', accountType: 'POS', note: 'POS' },
+    ];
+    if (Array.isArray(dynamicBankAccounts) && dynamicBankAccounts.length > 0) {
+      dynamicBankAccounts.forEach((acct) => {
+        const nm = String(acct?.name || '').trim().toUpperCase();
+        if (nm) {
+          base.push({
+            label: `+ ${nm}`,
+            accountType: 'Bank / Mobile Money',
+            note: nm,
+            bankAccountId: String(acct._id || ''),
+          });
+        }
+      });
+    } else {
+      ['WHISH', 'TMB', 'SOFI', 'RAWBANK'].forEach((nm) => {
+        base.push({ label: `+ ${nm}`, accountType: 'Bank / Mobile Money', note: nm });
+      });
+    }
+    base.push({ label: '+ JUNIOR', accountType: 'Physical Cash', note: 'JUNIOR' });
+    return base;
+  }, [dynamicBankAccounts]);
+
   const addPresetRow = useCallback(
     (preset) => {
       setRows((prev) => [
@@ -548,6 +583,7 @@ function DailyCashModal({
         {
           idRow: v4(),
           accountType: preset.accountType,
+          bankAccountId: preset.bankAccountId || '',
           amountFC: '',
           amountUsd: '',
           rate: rate || 2300,
@@ -926,7 +962,7 @@ function DailyCashModal({
               >
                 Quick Add:
               </Typography>
-              {QUICK_PRESETS.map((preset) => (
+              {effectivePresets.map((preset) => (
                 <Chip
                   key={preset.label}
                   label={preset.label}

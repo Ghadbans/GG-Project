@@ -37,6 +37,7 @@ import { logOut, selectCurrentUser, setUser } from '../features/auth/authSlice';
 import Logout from '../component/NetworkLogoutIcon';
 import Image1 from '../img/images.png'
 import MessageAdminView from './MessageAdminView';
+import BankAccountFeeSelector from '../component/BankAccountFeeSelector';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import { useReactToPrint } from 'react-to-print';
 import PrintHeader from '../component/PrintHeader';
@@ -661,6 +662,7 @@ function ItemPurchaseViewAdmin() {
 
       // Clear cache so Expenses Daily Information will fetch fresh data
       invalidateCache('/itemPurchase');
+      invalidateCache('/expense');
 
       // 2. Update Local State
       setItemPurchase(prev => prev.map(item => item._id === selectedPurchase._id ? { ...item, status: newStatus, payments: updatedPayments } : item));
@@ -1172,13 +1174,29 @@ function ItemPurchaseViewAdmin() {
               <Grid item xs={12}>
                 <FormControl fullWidth>
                   <InputLabel>Payment Mode</InputLabel>
-                  <Select value={paymentForm.mode} label="Payment Mode" onChange={(e) => setPaymentForm({ ...paymentForm, mode: e.target.value })}>
+                  <Select value={paymentForm.mode} label="Payment Mode" onChange={(e) => setPaymentForm({ ...paymentForm, mode: e.target.value, ...(e.target.value !== 'Bank Transfer' ? { bankAccountId: '', bankAccountName: 'Physical Cash Box', bankFeeUSD: 0, bankFeeFC: 0, bankFeeSnapshot: null } : {}) })}>
                     <MenuItem value="Cash">Cash</MenuItem>
                     <MenuItem value="Bank Transfer">Bank Transfer</MenuItem>
                     <MenuItem value="Check">Check</MenuItem>
                   </Select>
                 </FormControl>
               </Grid>
+              {paymentForm.mode === 'Bank Transfer' && (
+                <Grid item xs={12}>
+                  <BankAccountFeeSelector
+                    direction="withdrawal"
+                    allowCashDefault={false}
+                    label="Paid From Bank / Mobile Money Account"
+                    grossUSD={parseFloat(paymentForm.amount || 0)}
+                    grossFC={parseFloat(paymentForm.amountFC || 0)}
+                    selectedAccountId={paymentForm.bankAccountId || ''}
+                    selectedAccountName={paymentForm.bankAccountName || ''}
+                    bankFeeUSD={paymentForm.bankFeeUSD || 0}
+                    bankFeeFC={paymentForm.bankFeeFC || 0}
+                    onChange={(next) => setPaymentForm((prev) => ({ ...prev, bankAccountId: next.bankAccountId, bankAccountName: next.bankAccountName, bankFeeUSD: next.bankFeeUSD, bankFeeFC: next.bankFeeFC, bankFeeSnapshot: next.bankFeeSnapshot }))}
+                  />
+                </Grid>
+              )}
               <Grid item xs={12}>
                 <TextField fullWidth label="Reference / Check #" value={paymentForm.reference} onChange={(e) => setPaymentForm({ ...paymentForm, reference: e.target.value })} />
               </Grid>

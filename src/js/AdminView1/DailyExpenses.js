@@ -9,7 +9,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { NavLink, useNavigate } from 'react-router-dom';
-import {  Table, Modal, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Box, Autocomplete, TextField, Backdrop, Grid, Pagination  } from '@mui/material';
+import {  Table, Modal, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Box, Autocomplete, TextField, Backdrop, Grid, Pagination, Chip  } from '@mui/material';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -24,7 +24,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
-import { cachedGet } from '../utils/apiCache';
+import { cachedGet, invalidateCache } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
 import { Add, Close, DragIndicatorRounded, MailOutline } from '@mui/icons-material';
@@ -294,30 +294,7 @@ function DailyExpenses() {
     setPage(newPage); // Update page state (convert to 0-based index)
   };
 
-  useEffect(() => {
-    const fetchCash = async () => {
-      try {
-        const resCash = await axios.get(ENDPOINT_URL + '/cash')
-        resCash.data?.data?.filter((row) => dayjs(row.cashDate).format('DD/MM/YYYY') === dayjs(cashDate).format('DD/MM/YYYY'))
-          .map((row) => setRelatedDate(row.cashDate))
-      } catch (error) {
-        console.error('Connection error:', error);
-      }
-    }
-    fetchCash()
-  }, [cashDate])
-  useEffect(() => {
-    const fetchNumber = async () => {
-      try {
-        const res = await axios.get(ENDPOINT_URL + '/get-last-saved-cash')
-        const num = res.data && res.data.cashNumber ? (parseInt(res.data?.data?.cashNumber || res.data?.cashNumber || 0)) : 0;
-        setCashNumber(num + 1)
-      } catch (error) {
-        console.error('Error fetching data:', error);
-      }
-    }
-    fetchNumber()
-  }, [cashDate])
+  // Redundant mount /cash fetches removed (DailyCashModal loads fresh cash context lazily when opened)
   const Create = {
     person: user.data.userName,
     cashNumber: "C-00" + cashNumber,
@@ -423,13 +400,9 @@ function DailyExpenses() {
     setOpen(false);
   };
   const handleCloseModal = () => {
-    window.location.reload();
     setModalOpenLoading(false);
-    // Assuming setLoadingOpenModal is a state setter for a loading modal
-    // If it doesn't exist, this line will cause an error.
-    // I'm adding it based on the provided snippet, assuming it's defined elsewhere.
-    // If not, it should be removed.
-    // setLoadingOpenModal(false);
+    setSaving('');
+    setExpensesCategory('');
     setOpen1(false);
     setOpen2(false);
     setOpen(false);
@@ -446,13 +419,13 @@ function DailyExpenses() {
     try {
       const res = await axios.post(ENDPOINT_URL + '/create-expensesCategory', data);
       if (res) {
+        invalidateCache('/expensesCategory');
+        toast.success('Category created successfully.');
         handleOpenModal();
       }
     } catch (error) {
-      if (error) {
-        setSaving('')
-        handleError()
-      }
+      setSaving('');
+      toast.error(error?.response?.data?.message || 'Failed to create category.');
     }
   }
   const handleCreateNotification1 = async (ReferenceInfo, ReferenceInfoNumber) => {
@@ -530,6 +503,7 @@ function DailyExpenses() {
     try {
       const res = await axios.delete(`${ENDPOINT_URL}/delete-expense/${DeleteId}`);
       if (res) {
+        invalidateCache('/expense');
         // Optimistic UI: Remove from local state immediately
         setExpenses(prev => prev.filter(item => item._id !== DeleteId));
         setOpen(false);
@@ -537,19 +511,33 @@ function DailyExpenses() {
         handleOpenModal();
       }
     } catch (error) {
-      toast.error('Delete failed. Please try again.');
+      setOpen(false);
+      toast.error(error?.response?.data?.message || 'Delete failed. Please try again.');
     }
   };
    const handleDeleteMany = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    const deletePromises = selectedRows.map(async (idToDelete) => {
+    const autoFeeIds = new Set((expenses || []).filter(item => item.isAutoBankFee).map(item => item._id));
+    const deletableIds = selectedRows.filter(id => !autoFeeIds.has(id));
+    if (deletableIds.length === 0) {
+      toast.warning('Auto-posted BANK FEES expenses cannot be deleted manually. Edit or delete their source transaction instead.');
+      handleCloseReasonDelete();
+      handleCloseAll();
+      handleCloseMultiple();
+      return;
+    }
+    if (deletableIds.length < selectedRows.length) {
+      toast.info('Skipped auto-posted BANK FEES row(s) — managed by their source transactions.');
+    }
+    const deletePromises = deletableIds.map(async (idToDelete) => {
       return axios.delete(`${ENDPOINT_URL}/delete-expense/${idToDelete}`);
     });
     try {
       const res = await Promise.all(deletePromises);
       if (res) {
-        // Optimistic UI: Remove all selected rows from state
-        setExpenses(prev => prev.filter(item => !selectedRows.includes(item._id)));
+        invalidateCache('/expense');
+        // Optimistic UI: Remove deleted rows from state
+        setExpenses(prev => prev.filter(item => !deletableIds.includes(item._id)));
         handleCreateNotification();
         handleCloseReasonDelete();
         handleCloseAll();
@@ -560,7 +548,7 @@ function DailyExpenses() {
       }
     } catch (error) {
       console.error('Delete Many error:', error);
-      toast.error('Delete failed.');
+      toast.error(error?.response?.data?.message || 'Delete failed.');
     }
   };
   {/** search start */ }
@@ -647,7 +635,38 @@ function DailyExpenses() {
   const columns = [
     { field: 'expenseNumber', headerName: 'E-Number', width: 140, renderCell: (params) => ' D-' + String(params.row.expenseNumber).padStart(6, '0') },
     { field: 'dataField', headerName: 'Date', width: 80 },
-    { field: 'category', headerName: 'Category', width: 60 },
+    { field: 'category', headerName: 'Category', width: 150 },
+    {
+      field: 'paidFromAccountName',
+      headerName: 'Paid From',
+      width: 135,
+      renderCell: (params) => {
+        if (params.row.isAutoBankFee) {
+          return (
+            <Chip
+              size="small"
+              label={`AUTO FEE · ${params.row.paidFromAccountName || 'BANK'}`}
+              sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 700, fontSize: '10.5px', height: 22 }}
+            />
+          );
+        }
+        const acct = String(params.row.paidFromAccountName || '').trim();
+        const isBank = acct && acct.toLowerCase() !== 'physical cash box' && acct.toLowerCase() !== 'cash';
+        return (
+          <Chip
+            size="small"
+            label={isBank ? acct.toUpperCase() : 'Cash Box'}
+            sx={{
+              bgcolor: isBank ? '#ede9fe' : '#f1f5f9',
+              color: isBank ? '#5b21b6' : '#475569',
+              fontWeight: 600,
+              fontSize: '11px',
+              height: 22,
+            }}
+          />
+        );
+      },
+    },
     { field: 'description', headerName: 'Description', width: sideBar ? 120 : 150 },
     { field: 'name', headerName: 'Project Name', width: sideBar ? 230 : 300 },
     { field: 'employee', headerName: 'Employee Name', width: sideBar ? 200 : 250 },
@@ -680,10 +699,11 @@ function DailyExpenses() {
     },
     {
       field: 'Delete', headerName: 'Delete', width: 50, renderCell: (params) => (
-        <DeleteTooltip title="Delete">
-          <span>                  <IconButton onClick={() => handleOpen(params.row._id)} disabled={DailyEInfoD.length === 0} >
-            <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
-          </IconButton>
+        <DeleteTooltip title={params.row.isAutoBankFee ? 'Auto-posted BANK FEES — edit or delete the source transaction instead' : 'Delete'}>
+          <span>
+            <IconButton onClick={() => handleOpen(params.row._id)} disabled={DailyEInfoD.length === 0 || Boolean(params.row.isAutoBankFee)} >
+              <DeleteIcon style={{ cursor: params.row.isAutoBankFee ? 'not-allowed' : 'pointer', color: params.row.isAutoBankFee ? '#cbd5e1' : 'red' }} />
+            </IconButton>
           </span>
         </DeleteTooltip>)
     },
@@ -1179,6 +1199,16 @@ function DailyExpenses() {
                                         <TableCell colSpan={3}>{expensesView.description}</TableCell>
                                       </TableRow>
                                       <TableRow>
+                                        <TableCell sx={{ fontWeight: 'bold' }}>Paid From</TableCell>
+                                        <TableCell>{expensesView.paidFromAccountName || 'Physical Cash Box'}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold' }}>Bank Fee</TableCell>
+                                        <TableCell>
+                                          {(Number(expensesView.bankFeeUSD || 0) > 0 || Number(expensesView.bankFeeFC || 0) > 0)
+                                            ? `${Number(expensesView.bankFeeUSD || 0) > 0 ? `$${Number(expensesView.bankFeeUSD).toFixed(2)}` : ''}${Number(expensesView.bankFeeFC || 0) > 0 ? ` FC ${Number(expensesView.bankFeeFC).toLocaleString()}` : ''}`
+                                            : '$0.00'}
+                                        </TableCell>
+                                      </TableRow>
+                                      <TableRow>
                                         <TableCell sx={{ fontWeight: 'bold' }}>TVA (16%)</TableCell>
                                         <TableCell>{hasTvaValue(expensesView) ? 'Yes' : 'No'}</TableCell>
                                         <TableCell sx={{ fontWeight: 'bold' }}>Tax</TableCell>
@@ -1204,6 +1234,16 @@ function DailyExpenses() {
                                       <TableRow>
                                         <TableCell sx={{ fontWeight: 'bold' }}>Description</TableCell>
                                         <TableCell colSpan={3}>{expensesView.description}</TableCell>
+                                      </TableRow>
+                                      <TableRow>
+                                        <TableCell sx={{ fontWeight: 'bold' }}>Paid From</TableCell>
+                                        <TableCell>{expensesView.paidFromAccountName || 'Physical Cash Box'}</TableCell>
+                                        <TableCell sx={{ fontWeight: 'bold' }}>Bank Fee</TableCell>
+                                        <TableCell>
+                                          {(Number(expensesView.bankFeeUSD || 0) > 0 || Number(expensesView.bankFeeFC || 0) > 0)
+                                            ? `${Number(expensesView.bankFeeUSD || 0) > 0 ? `$${Number(expensesView.bankFeeUSD).toFixed(2)}` : ''}${Number(expensesView.bankFeeFC || 0) > 0 ? ` FC ${Number(expensesView.bankFeeFC).toLocaleString()}` : ''}`
+                                            : '$0.00'}
+                                        </TableCell>
                                       </TableRow>
                                       <TableRow>
                                         <TableCell sx={{ fontWeight: 'bold' }}>Project / Maintenance</TableCell>

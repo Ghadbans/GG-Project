@@ -36,6 +36,7 @@ import { logOut, selectCurrentUser, setUser } from '../../../features/auth/authS
 import Logout from '../../../component/NetworkLogoutIcon';
 import Close from '@mui/icons-material/Close';
 import MessageAdminView from '../../MessageAdminView';
+import BankAccountFeeSelector from '../../../component/BankAccountFeeSelector';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import { Button, Card, Chip } from '@mui/material';
@@ -167,6 +168,7 @@ function PaymentInformationUpdate() {
     billingCity: null
   });
   const [bankCharge, setBankCharge] = useState(0);
+  const [bankMeta, setBankMeta] = useState({ bankAccountId: '', bankAccountName: '', bankFeeUSD: 0, bankFeeFC: 0, bankFeeSnapshot: null });
   const [modes, setModes] = useState('');
   const [paymentDate, setPaymentDate] = useState(() => {
     const date = new Date()
@@ -206,6 +208,7 @@ function PaymentInformationUpdate() {
         setCustomerId(res.data.data.customerName._id);
         setAmount(res.data.data.amount);
         setBankCharge(res.data.data.bankCharge);
+        setBankMeta({ bankAccountId: res.data.data.bankAccountId || '', bankAccountName: res.data.data.bankAccountName || '', bankFeeUSD: res.data.data.bankFeeUSD || 0, bankFeeFC: res.data.data.bankFeeFC || 0, bankFeeSnapshot: res.data.data.bankFeeSnapshot || null });
         setModes(res.data.data.modes);
         setPaymentDate(res.data.data.paymentDate);
         setDescription(res.data.data.description);
@@ -622,6 +625,11 @@ function PaymentInformationUpdate() {
       ...(customerName && customerName._id ? { customerName } : {}),
       amount,
       bankCharge,
+      bankAccountId: modes === 'Bank Transfer' ? bankMeta.bankAccountId : '',
+      bankAccountName: modes === 'Bank Transfer' ? bankMeta.bankAccountName : (modes === 'Cash' ? 'Physical Cash Box' : ''),
+      bankFeeUSD: modes === 'Bank Transfer' ? (Number(bankMeta.bankFeeUSD) || 0) : 0,
+      bankFeeFC: modes === 'Bank Transfer' ? (Number(bankMeta.bankFeeFC) || 0) : 0,
+      bankFeeSnapshot: modes === 'Bank Transfer' ? bankMeta.bankFeeSnapshot : null,
       modes,
       paymentDate,
       TotalAmount,
@@ -1157,20 +1165,22 @@ function PaymentInformationUpdate() {
                       </FormControl>
                     </div>
                   </Grid>
-                  <Grid item xs={5}>
-                    <FormControl>
-                      <InputLabel htmlFor='bankCharge'>Bank Charge</InputLabel>
-                      <OutlinedInput
-                        type='number'
-                        id='bankCharge'
-                        value={bankCharge}
-                        onChange={(e) => setBankCharge(e.target.value)}
-                        startAdornment={<InputAdornment position="start">USD</InputAdornment>}
-                        label="Bank Charge"
-                        placeholder='Bank Charge If Any: Optional'
+                  {modes === 'Bank Transfer' && (
+                    <Grid item xs={12}>
+                      <BankAccountFeeSelector
+                        direction="deposit"
+                        allowCashDefault={false}
+                        label="Target Bank / Mobile Money Account"
+                        grossUSD={parseFloat(PaymentReceivedUSD || amount || 0)}
+                        grossFC={parseFloat(PaymentReceivedFC || 0)}
+                        selectedAccountId={bankMeta.bankAccountId}
+                        selectedAccountName={bankMeta.bankAccountName}
+                        bankFeeUSD={bankMeta.bankFeeUSD}
+                        bankFeeFC={bankMeta.bankFeeFC}
+                        onChange={(next) => { setBankMeta(next); setBankCharge(next.bankFeeUSD || 0); }}
                       />
-                    </FormControl>
-                  </Grid>
+                    </Grid>
+                  )}
                   <Grid item xs={12}>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DemoContainer components={['DatePicker']}>

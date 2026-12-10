@@ -43,6 +43,8 @@ import Close from '@mui/icons-material/Close';
 import ProjectFormView from '../ProjectView/ProjectFormView';
 import ProjectFormView2 from '../ProjectView/ProjectFormView2';
 import MessageAdminView from '../../MessageAdminView';
+import BankAccountFeeSelector from '../../../component/BankAccountFeeSelector';
+import { Alert } from '@mui/material';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import { Button, Card } from '@mui/material';
@@ -177,6 +179,9 @@ function DailyExpenseUpdate() {
   const [accountName, setAccountName] = useState('');
   const [amount, setAmount] = useState(0);
   const [rate, setRate] = useState(0);
+  const [PayRate, setPayRate] = useState(0);
+  const [isAutoBankFee, setIsAutoBankFee] = useState(false);
+  const [sourceRef, setSourceRef] = useState(null);
   const [total, setTotal] = useState(0);
   const [reason1, setReason1] = useState('');
   const [expenseNumber, setExpenseNumber] = useState(0);
@@ -184,6 +189,7 @@ function DailyExpenseUpdate() {
   const [projectName, setProjectName] = useState({});
   const [inputValueProject, setInputValueProject] = React.useState('');
   const [CheckTvA, setCheckTvA] = useState(false);
+  const [paidFromMeta, setPaidFromMeta] = useState({ bankAccountId: '', bankAccountName: 'Physical Cash Box', bankFeeUSD: 0, bankFeeFC: 0, bankFeeSnapshot: null });
   const [tax, setTax] = useState(0);
   const [cash, setCash] = useState([]);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
@@ -218,6 +224,9 @@ function DailyExpenseUpdate() {
         setReason1(normalizedReason);
         const hasTva = res.data.data.CheckTvA || res.data.data.checkTvA || res.data.data.CheckTva || res.data.data.hasTVA || res.data.data.tva || false;
         setCheckTvA(hasTva);
+        setIsAutoBankFee(Boolean(res.data.data.isAutoBankFee));
+        setSourceRef(res.data.data.sourceRef || null);
+        setPaidFromMeta({ bankAccountId: res.data.data.paidFromAccountId || '', bankAccountName: res.data.data.paidFromAccountName || 'Physical Cash Box', bankFeeUSD: res.data.data.bankFeeUSD || 0, bankFeeFC: res.data.data.bankFeeFC || 0, bankFeeSnapshot: res.data.data.bankFeeSnapshot || null });
         setTax(res.data.data.tax || (hasTva ? (Number(res.data?.data?.total || res.data?.total || 0)) * 0.16 : 0));
         setIsDataLoaded(true);
       } catch (error) {
@@ -277,7 +286,20 @@ function DailyExpenseUpdate() {
     }
     fetchData()
   }, [expenseDate]);
-  const filterCash = cash.map((row) => row).toString()
+  const filterCash = cash.map((row) => row).toString();
+  useEffect(() => {
+    const fetchPayRate = async () => {
+      try {
+        const res = await axios.get(`${ENDPOINT_URL}/paymentRate`);
+        (res.data?.data || []).forEach((row) => {
+          if (row?.paymentRate) setPayRate(parseFloat(row.paymentRate) || 0);
+        });
+      } catch (err) {
+        console.error('Error fetching paymentRate:', err);
+      }
+    };
+    fetchPayRate();
+  }, []);
   const handleOpenOpenAutocomplete2 = (e) => {
     e.stopPropagation()
     setOpenAutocomplete2(true);
@@ -298,7 +320,7 @@ function DailyExpenseUpdate() {
       employee: "",
       description: "",
       amount: 0,
-      rate: rate,
+      rate: PayRate || rate,
       total: 0,
     }]);
   }
@@ -306,10 +328,11 @@ function DailyExpenseUpdate() {
     const { name, value } = e.target;
     const list = [...(Array.isArray(employeeName) ? employeeName : [])];
     list[i][name] = value;
+    const effectiveEmpRate = PayRate || rate || 1;
     if (!list[i]['rate'] || parseFloat(list[i]['rate']) === 0) {
-      list[i]['rate'] = rate;
+      list[i]['rate'] = effectiveEmpRate;
     }
-    const currentRate = parseFloat(list[i]['rate'] || rate || 1);
+    const currentRate = parseFloat(list[i]['rate'] || effectiveEmpRate);
     const currentAmount = parseFloat(list[i]['amount'] || 0);
     list[i]['total'] = (currentRate > 0) ? Math.round((currentAmount / currentRate) * 100) / 100 : 0;
     setEmployeeName(list)
@@ -506,6 +529,11 @@ function DailyExpenseUpdate() {
       amount,
       employeeName,
       CheckTvA,
+      paidFromAccountId: paidFromMeta.bankAccountId || '',
+      paidFromAccountName: paidFromMeta.bankAccountName || 'Physical Cash Box',
+      bankFeeUSD: Number(paidFromMeta.bankFeeUSD) || 0,
+      bankFeeFC: Number(paidFromMeta.bankFeeFC) || 0,
+      bankFeeSnapshot: paidFromMeta.bankFeeSnapshot || null,
       checkTvA: CheckTvA,
       CheckTva: CheckTvA,
       hasTVA: CheckTvA,
@@ -1423,8 +1451,39 @@ function DailyExpenseUpdate() {
                       )
                   }
                   <Grid item xs={12}>
-                    <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button>
+                    <BankAccountFeeSelector
+                      direction="withdrawal"
+                      allowCashDefault={true}
+                      label="Paid From Account (Optional - defaults to Physical Cash Box)"
+                      grossUSD={parseFloat(amount || 0) === 0 ? parseFloat(total || 0) : 0}
+                      grossFC={parseFloat(amount || 0)}
+                      selectedAccountId={paidFromMeta.bankAccountId}
+                      selectedAccountName={paidFromMeta.bankAccountName}
+                      bankFeeUSD={paidFromMeta.bankFeeUSD}
+                      bankFeeFC={paidFromMeta.bankFeeFC}
+                      onChange={setPaidFromMeta}
+                    />
                   </Grid>
+                  {isAutoBankFee && (
+                    <Grid item xs={12}>
+                      <Alert severity="warning">
+                        <strong>Auto-Posted BANK FEES Expense (Read-Only):</strong> This record is managed automatically by{' '}
+                        <strong>{sourceRef?.number || sourceRef?.type || 'its source transaction'}</strong>. Edit or delete the source transaction instead to keep bank balances reconciled.
+                      </Alert>
+                    </Grid>
+                  )}
+                  {!isAutoBankFee && filterCash === 'Close' && (
+                    <Grid item xs={12}>
+                      <Alert severity="info">
+                        <strong>Cash Day Closed:</strong> Daily Cash for {dayjs(expenseDate).format('DD/MM/YYYY')} is closed (<code>Close</code>). Editing expenses on a closed day is locked.
+                      </Alert>
+                    </Grid>
+                  )}
+                  {!isAutoBankFee && filterCash !== 'Close' && (
+                    <Grid item xs={12}>
+                      <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button>
+                    </Grid>
+                  )}
                 </Grid>
               </form>
             </div>

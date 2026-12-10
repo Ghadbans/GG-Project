@@ -23444,6 +23444,298 @@ SvgIcon.muiName = 'SvgIcon';
 
 /***/ },
 
+/***/ 72205
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _babel_runtime_helpers_esm_objectWithoutPropertiesLoose__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(98587);
+/* harmony import */ var _babel_runtime_helpers_esm_extends__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58168);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
+/* harmony import */ var clsx__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(34164);
+/* harmony import */ var _mui_utils_composeClasses__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(75659);
+/* harmony import */ var _mui_system_colorManipulator__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(771);
+/* harmony import */ var _utils_capitalize__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(28466);
+/* harmony import */ var _internal_SwitchBase__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(55860);
+/* harmony import */ var _zero_styled__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(11848);
+/* harmony import */ var _DefaultPropsProvider__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(25669);
+/* harmony import */ var _switchClasses__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(96869);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(74848);
+'use client';
+
+// @inheritedComponent IconButton
+
+
+const _excluded = ["className", "color", "edge", "size", "sx"];
+
+
+
+
+
+
+
+
+
+
+
+
+
+const useUtilityClasses = ownerState => {
+  const {
+    classes,
+    edge,
+    size,
+    color,
+    checked,
+    disabled
+  } = ownerState;
+  const slots = {
+    root: ['root', edge && `edge${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(edge)}`, `size${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(size)}`],
+    switchBase: ['switchBase', `color${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(color)}`, checked && 'checked', disabled && 'disabled'],
+    thumb: ['thumb'],
+    track: ['track'],
+    input: ['input']
+  };
+  const composedClasses = (0,_mui_utils_composeClasses__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A)(slots, _switchClasses__WEBPACK_IMPORTED_MODULE_10__/* .getSwitchUtilityClass */ .n, classes);
+  return (0,_babel_runtime_helpers_esm_extends__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)({}, classes, composedClasses);
+};
+const SwitchRoot = (0,_zero_styled__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay)('span', {
+  name: 'MuiSwitch',
+  slot: 'Root',
+  overridesResolver: (props, styles) => {
+    const {
+      ownerState
+    } = props;
+    return [styles.root, ownerState.edge && styles[`edge${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(ownerState.edge)}`], styles[`size${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(ownerState.size)}`]];
+  }
+})({
+  display: 'inline-flex',
+  width: 34 + 12 * 2,
+  height: 14 + 12 * 2,
+  overflow: 'hidden',
+  padding: 12,
+  boxSizing: 'border-box',
+  position: 'relative',
+  flexShrink: 0,
+  zIndex: 0,
+  // Reset the stacking context.
+  verticalAlign: 'middle',
+  // For correct alignment with the text.
+  '@media print': {
+    colorAdjust: 'exact'
+  },
+  variants: [{
+    props: {
+      edge: 'start'
+    },
+    style: {
+      marginLeft: -8
+    }
+  }, {
+    props: {
+      edge: 'end'
+    },
+    style: {
+      marginRight: -8
+    }
+  }, {
+    props: {
+      size: 'small'
+    },
+    style: {
+      width: 40,
+      height: 24,
+      padding: 7,
+      [`& .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.thumb}`]: {
+        width: 16,
+        height: 16
+      },
+      [`& .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.switchBase}`]: {
+        padding: 4,
+        [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.checked}`]: {
+          transform: 'translateX(16px)'
+        }
+      }
+    }
+  }]
+});
+const SwitchSwitchBase = (0,_zero_styled__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay)(_internal_SwitchBase__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  name: 'MuiSwitch',
+  slot: 'SwitchBase',
+  overridesResolver: (props, styles) => {
+    const {
+      ownerState
+    } = props;
+    return [styles.switchBase, {
+      [`& .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.input}`]: styles.input
+    }, ownerState.color !== 'default' && styles[`color${(0,_utils_capitalize__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A)(ownerState.color)}`]];
+  }
+})(({
+  theme
+}) => ({
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  zIndex: 1,
+  // Render above the focus ripple.
+  color: theme.vars ? theme.vars.palette.Switch.defaultColor : `${theme.palette.mode === 'light' ? theme.palette.common.white : theme.palette.grey[300]}`,
+  transition: theme.transitions.create(['left', 'transform'], {
+    duration: theme.transitions.duration.shortest
+  }),
+  [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.checked}`]: {
+    transform: 'translateX(20px)'
+  },
+  [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.disabled}`]: {
+    color: theme.vars ? theme.vars.palette.Switch.defaultDisabledColor : `${theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[600]}`
+  },
+  [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.checked} + .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.track}`]: {
+    opacity: 0.5
+  },
+  [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.disabled} + .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.track}`]: {
+    opacity: theme.vars ? theme.vars.opacity.switchTrackDisabled : `${theme.palette.mode === 'light' ? 0.12 : 0.2}`
+  },
+  [`& .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.input}`]: {
+    left: '-100%',
+    width: '300%'
+  }
+}), ({
+  theme
+}) => ({
+  '&:hover': {
+    backgroundColor: theme.vars ? `rgba(${theme.vars.palette.action.activeChannel} / ${theme.vars.palette.action.hoverOpacity})` : (0,_mui_system_colorManipulator__WEBPACK_IMPORTED_MODULE_5__/* .alpha */ .X4)(theme.palette.action.active, theme.palette.action.hoverOpacity),
+    // Reset on touch devices, it doesn't add specificity
+    '@media (hover: none)': {
+      backgroundColor: 'transparent'
+    }
+  },
+  variants: [...Object.entries(theme.palette).filter(([, value]) => value.main && value.light) // check all the used fields in the style below
+  .map(([color]) => ({
+    props: {
+      color
+    },
+    style: {
+      [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.checked}`]: {
+        color: (theme.vars || theme).palette[color].main,
+        '&:hover': {
+          backgroundColor: theme.vars ? `rgba(${theme.vars.palette[color].mainChannel} / ${theme.vars.palette.action.hoverOpacity})` : (0,_mui_system_colorManipulator__WEBPACK_IMPORTED_MODULE_5__/* .alpha */ .X4)(theme.palette[color].main, theme.palette.action.hoverOpacity),
+          '@media (hover: none)': {
+            backgroundColor: 'transparent'
+          }
+        },
+        [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.disabled}`]: {
+          color: theme.vars ? theme.vars.palette.Switch[`${color}DisabledColor`] : `${theme.palette.mode === 'light' ? (0,_mui_system_colorManipulator__WEBPACK_IMPORTED_MODULE_5__/* .lighten */ .a)(theme.palette[color].main, 0.62) : (0,_mui_system_colorManipulator__WEBPACK_IMPORTED_MODULE_5__/* .darken */ .e$)(theme.palette[color].main, 0.55)}`
+        }
+      },
+      [`&.${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.checked} + .${_switchClasses__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A.track}`]: {
+        backgroundColor: (theme.vars || theme).palette[color].main
+      }
+    }
+  }))]
+}));
+const SwitchTrack = (0,_zero_styled__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay)('span', {
+  name: 'MuiSwitch',
+  slot: 'Track',
+  overridesResolver: (props, styles) => styles.track
+})(({
+  theme
+}) => ({
+  height: '100%',
+  width: '100%',
+  borderRadius: 14 / 2,
+  zIndex: -1,
+  transition: theme.transitions.create(['opacity', 'background-color'], {
+    duration: theme.transitions.duration.shortest
+  }),
+  backgroundColor: theme.vars ? theme.vars.palette.common.onBackground : `${theme.palette.mode === 'light' ? theme.palette.common.black : theme.palette.common.white}`,
+  opacity: theme.vars ? theme.vars.opacity.switchTrack : `${theme.palette.mode === 'light' ? 0.38 : 0.3}`
+}));
+const SwitchThumb = (0,_zero_styled__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay)('span', {
+  name: 'MuiSwitch',
+  slot: 'Thumb',
+  overridesResolver: (props, styles) => styles.thumb
+})(({
+  theme
+}) => ({
+  boxShadow: (theme.vars || theme).shadows[1],
+  backgroundColor: 'currentColor',
+  width: 20,
+  height: 20,
+  borderRadius: '50%'
+}));
+const Switch = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.forwardRef(function Switch(inProps, ref) {
+  const props = (0,_DefaultPropsProvider__WEBPACK_IMPORTED_MODULE_9__/* .useDefaultProps */ .b)({
+    props: inProps,
+    name: 'MuiSwitch'
+  });
+  const {
+      className,
+      color = 'primary',
+      edge = false,
+      size = 'medium',
+      sx
+    } = props,
+    other = (0,_babel_runtime_helpers_esm_objectWithoutPropertiesLoose__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)(props, _excluded);
+  const ownerState = (0,_babel_runtime_helpers_esm_extends__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)({}, props, {
+    color,
+    edge,
+    size
+  });
+  const classes = useUtilityClasses(ownerState);
+  const icon = /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(SwitchThumb, {
+    className: classes.thumb,
+    ownerState: ownerState
+  });
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsxs)(SwitchRoot, {
+    className: (0,clsx__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A)(classes.root, className),
+    sx: sx,
+    ownerState: ownerState,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(SwitchSwitchBase, (0,_babel_runtime_helpers_esm_extends__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)({
+      type: "checkbox",
+      icon: icon,
+      checkedIcon: icon,
+      ref: ref,
+      ownerState: ownerState
+    }, other, {
+      classes: (0,_babel_runtime_helpers_esm_extends__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)({}, classes, {
+        root: classes.switchBase
+      })
+    })), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_11__.jsx)(SwitchTrack, {
+      className: classes.track,
+      ownerState: ownerState
+    })]
+  });
+});
+ false ? 0 : void 0;
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Switch);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 96869
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   n: () => (/* binding */ getSwitchUtilityClass)
+/* harmony export */ });
+/* harmony import */ var _mui_utils_generateUtilityClasses__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38413);
+/* harmony import */ var _mui_utils_generateUtilityClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(31609);
+
+
+function getSwitchUtilityClass(slot) {
+  return (0,_mui_utils_generateUtilityClass__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay)('MuiSwitch', slot);
+}
+const switchClasses = (0,_mui_utils_generateUtilityClasses__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)('MuiSwitch', ['root', 'edgeStart', 'edgeEnd', 'switchBase', 'colorPrimary', 'colorSecondary', 'sizeSmall', 'sizeMedium', 'checked', 'disabled', 'input', 'thumb', 'track']);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (switchClasses);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 10423
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -44256,7 +44548,7 @@ const useStringInterpolator = path => {
 
 /***/ },
 
-/***/ 1835
+/***/ 45663
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -57473,14 +57765,8 @@ const GridFilterPanel = /*#__PURE__*/react.forwardRef(function GridFilterPanel(p
 
 // EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
 var IconButton = __webpack_require__(11641);
-;// ./node_modules/@mui/material/Switch/switchClasses.js
-
-
-function getSwitchUtilityClass(slot) {
-  return (0,generateUtilityClass/* default */.Ay)('MuiSwitch', slot);
-}
-const switchClasses = (0,generateUtilityClasses/* default */.A)('MuiSwitch', ['root', 'edgeStart', 'edgeEnd', 'switchBase', 'colorPrimary', 'colorSecondary', 'sizeSmall', 'sizeMedium', 'checked', 'disabled', 'input', 'thumb', 'track']);
-/* harmony default export */ const Switch_switchClasses = (switchClasses);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Switch/switchClasses.js
+var switchClasses = __webpack_require__(96869);
 // EXTERNAL MODULE: ./node_modules/@mui/material/FormControlLabel/FormControlLabel.js + 1 modules
 var FormControlLabel = __webpack_require__(68864);
 ;// ./node_modules/@mui/x-data-grid/components/panel/GridPanelHeader.js
@@ -57577,7 +57863,7 @@ const GridColumnsPanelRowRoot = (0,styled/* default */.Ay)('div', {
   display: 'flex',
   justifyContent: 'space-between',
   padding: '1px 8px 1px 7px',
-  [`& .${Switch_switchClasses.root}`]: {
+  [`& .${switchClasses/* default */.A.root}`]: {
     marginRight: theme.spacing(0.5)
   }
 }));
@@ -61059,259 +61345,8 @@ var TextField = __webpack_require__(844);
 var FormControl = __webpack_require__(50779);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
 var Select = __webpack_require__(2071);
-// EXTERNAL MODULE: ./node_modules/@mui/system/colorManipulator.js
-var system_colorManipulator = __webpack_require__(771);
-// EXTERNAL MODULE: ./node_modules/@mui/material/utils/capitalize.js
-var utils_capitalize = __webpack_require__(28466);
-// EXTERNAL MODULE: ./node_modules/@mui/material/internal/SwitchBase.js + 1 modules
-var SwitchBase = __webpack_require__(55860);
-;// ./node_modules/@mui/material/Switch/Switch.js
-'use client';
-
-// @inheritedComponent IconButton
-
-
-const Switch_excluded = ["className", "color", "edge", "size", "sx"];
-
-
-
-
-
-
-
-
-
-
-
-
-
-const Switch_useUtilityClasses = ownerState => {
-  const {
-    classes,
-    edge,
-    size,
-    color,
-    checked,
-    disabled
-  } = ownerState;
-  const slots = {
-    root: ['root', edge && `edge${(0,utils_capitalize/* default */.A)(edge)}`, `size${(0,utils_capitalize/* default */.A)(size)}`],
-    switchBase: ['switchBase', `color${(0,utils_capitalize/* default */.A)(color)}`, checked && 'checked', disabled && 'disabled'],
-    thumb: ['thumb'],
-    track: ['track'],
-    input: ['input']
-  };
-  const composedClasses = (0,composeClasses/* default */.A)(slots, getSwitchUtilityClass, classes);
-  return (0,esm_extends/* default */.A)({}, classes, composedClasses);
-};
-const SwitchRoot = (0,styled/* default */.Ay)('span', {
-  name: 'MuiSwitch',
-  slot: 'Root',
-  overridesResolver: (props, styles) => {
-    const {
-      ownerState
-    } = props;
-    return [styles.root, ownerState.edge && styles[`edge${(0,utils_capitalize/* default */.A)(ownerState.edge)}`], styles[`size${(0,utils_capitalize/* default */.A)(ownerState.size)}`]];
-  }
-})({
-  display: 'inline-flex',
-  width: 34 + 12 * 2,
-  height: 14 + 12 * 2,
-  overflow: 'hidden',
-  padding: 12,
-  boxSizing: 'border-box',
-  position: 'relative',
-  flexShrink: 0,
-  zIndex: 0,
-  // Reset the stacking context.
-  verticalAlign: 'middle',
-  // For correct alignment with the text.
-  '@media print': {
-    colorAdjust: 'exact'
-  },
-  variants: [{
-    props: {
-      edge: 'start'
-    },
-    style: {
-      marginLeft: -8
-    }
-  }, {
-    props: {
-      edge: 'end'
-    },
-    style: {
-      marginRight: -8
-    }
-  }, {
-    props: {
-      size: 'small'
-    },
-    style: {
-      width: 40,
-      height: 24,
-      padding: 7,
-      [`& .${Switch_switchClasses.thumb}`]: {
-        width: 16,
-        height: 16
-      },
-      [`& .${Switch_switchClasses.switchBase}`]: {
-        padding: 4,
-        [`&.${Switch_switchClasses.checked}`]: {
-          transform: 'translateX(16px)'
-        }
-      }
-    }
-  }]
-});
-const SwitchSwitchBase = (0,styled/* default */.Ay)(SwitchBase/* default */.A, {
-  name: 'MuiSwitch',
-  slot: 'SwitchBase',
-  overridesResolver: (props, styles) => {
-    const {
-      ownerState
-    } = props;
-    return [styles.switchBase, {
-      [`& .${Switch_switchClasses.input}`]: styles.input
-    }, ownerState.color !== 'default' && styles[`color${(0,utils_capitalize/* default */.A)(ownerState.color)}`]];
-  }
-})(({
-  theme
-}) => ({
-  position: 'absolute',
-  top: 0,
-  left: 0,
-  zIndex: 1,
-  // Render above the focus ripple.
-  color: theme.vars ? theme.vars.palette.Switch.defaultColor : `${theme.palette.mode === 'light' ? theme.palette.common.white : theme.palette.grey[300]}`,
-  transition: theme.transitions.create(['left', 'transform'], {
-    duration: theme.transitions.duration.shortest
-  }),
-  [`&.${Switch_switchClasses.checked}`]: {
-    transform: 'translateX(20px)'
-  },
-  [`&.${Switch_switchClasses.disabled}`]: {
-    color: theme.vars ? theme.vars.palette.Switch.defaultDisabledColor : `${theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[600]}`
-  },
-  [`&.${Switch_switchClasses.checked} + .${Switch_switchClasses.track}`]: {
-    opacity: 0.5
-  },
-  [`&.${Switch_switchClasses.disabled} + .${Switch_switchClasses.track}`]: {
-    opacity: theme.vars ? theme.vars.opacity.switchTrackDisabled : `${theme.palette.mode === 'light' ? 0.12 : 0.2}`
-  },
-  [`& .${Switch_switchClasses.input}`]: {
-    left: '-100%',
-    width: '300%'
-  }
-}), ({
-  theme
-}) => ({
-  '&:hover': {
-    backgroundColor: theme.vars ? `rgba(${theme.vars.palette.action.activeChannel} / ${theme.vars.palette.action.hoverOpacity})` : (0,system_colorManipulator/* alpha */.X4)(theme.palette.action.active, theme.palette.action.hoverOpacity),
-    // Reset on touch devices, it doesn't add specificity
-    '@media (hover: none)': {
-      backgroundColor: 'transparent'
-    }
-  },
-  variants: [...Object.entries(theme.palette).filter(([, value]) => value.main && value.light) // check all the used fields in the style below
-  .map(([color]) => ({
-    props: {
-      color
-    },
-    style: {
-      [`&.${Switch_switchClasses.checked}`]: {
-        color: (theme.vars || theme).palette[color].main,
-        '&:hover': {
-          backgroundColor: theme.vars ? `rgba(${theme.vars.palette[color].mainChannel} / ${theme.vars.palette.action.hoverOpacity})` : (0,system_colorManipulator/* alpha */.X4)(theme.palette[color].main, theme.palette.action.hoverOpacity),
-          '@media (hover: none)': {
-            backgroundColor: 'transparent'
-          }
-        },
-        [`&.${Switch_switchClasses.disabled}`]: {
-          color: theme.vars ? theme.vars.palette.Switch[`${color}DisabledColor`] : `${theme.palette.mode === 'light' ? (0,system_colorManipulator/* lighten */.a)(theme.palette[color].main, 0.62) : (0,system_colorManipulator/* darken */.e$)(theme.palette[color].main, 0.55)}`
-        }
-      },
-      [`&.${Switch_switchClasses.checked} + .${Switch_switchClasses.track}`]: {
-        backgroundColor: (theme.vars || theme).palette[color].main
-      }
-    }
-  }))]
-}));
-const SwitchTrack = (0,styled/* default */.Ay)('span', {
-  name: 'MuiSwitch',
-  slot: 'Track',
-  overridesResolver: (props, styles) => styles.track
-})(({
-  theme
-}) => ({
-  height: '100%',
-  width: '100%',
-  borderRadius: 14 / 2,
-  zIndex: -1,
-  transition: theme.transitions.create(['opacity', 'background-color'], {
-    duration: theme.transitions.duration.shortest
-  }),
-  backgroundColor: theme.vars ? theme.vars.palette.common.onBackground : `${theme.palette.mode === 'light' ? theme.palette.common.black : theme.palette.common.white}`,
-  opacity: theme.vars ? theme.vars.opacity.switchTrack : `${theme.palette.mode === 'light' ? 0.38 : 0.3}`
-}));
-const SwitchThumb = (0,styled/* default */.Ay)('span', {
-  name: 'MuiSwitch',
-  slot: 'Thumb',
-  overridesResolver: (props, styles) => styles.thumb
-})(({
-  theme
-}) => ({
-  boxShadow: (theme.vars || theme).shadows[1],
-  backgroundColor: 'currentColor',
-  width: 20,
-  height: 20,
-  borderRadius: '50%'
-}));
-const Switch = /*#__PURE__*/react.forwardRef(function Switch(inProps, ref) {
-  const props = (0,DefaultPropsProvider/* useDefaultProps */.b)({
-    props: inProps,
-    name: 'MuiSwitch'
-  });
-  const {
-      className,
-      color = 'primary',
-      edge = false,
-      size = 'medium',
-      sx
-    } = props,
-    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, Switch_excluded);
-  const ownerState = (0,esm_extends/* default */.A)({}, props, {
-    color,
-    edge,
-    size
-  });
-  const classes = Switch_useUtilityClasses(ownerState);
-  const icon = /*#__PURE__*/(0,jsx_runtime.jsx)(SwitchThumb, {
-    className: classes.thumb,
-    ownerState: ownerState
-  });
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)(SwitchRoot, {
-    className: (0,clsx/* default */.A)(classes.root, className),
-    sx: sx,
-    ownerState: ownerState,
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(SwitchSwitchBase, (0,esm_extends/* default */.A)({
-      type: "checkbox",
-      icon: icon,
-      checkedIcon: icon,
-      ref: ref,
-      ownerState: ownerState
-    }, other, {
-      classes: (0,esm_extends/* default */.A)({}, classes, {
-        root: classes.switchBase
-      })
-    })), /*#__PURE__*/(0,jsx_runtime.jsx)(SwitchTrack, {
-      className: classes.track,
-      ownerState: ownerState
-    })]
-  });
-});
- false ? 0 : void 0;
-/* harmony default export */ const Switch_Switch = (Switch);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Switch/Switch.js
+var Switch = __webpack_require__(72205);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
 var Button = __webpack_require__(86990);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
@@ -61507,7 +61542,7 @@ const materialSlots = (0,esm_extends/* default */.A)({}, iconSlots, {
   BaseTextField: TextField/* default */.A,
   BaseFormControl: FormControl/* default */.A,
   BaseSelect: Select/* default */.A,
-  BaseSwitch: Switch_Switch,
+  BaseSwitch: Switch/* default */.A,
   BaseButton: Button/* default */.A,
   BaseIconButton: IconButton/* default */.A,
   BaseInputAdornment: InputAdornment/* default */.A,
@@ -126751,7 +126786,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.57"};
+module.exports = {"rE":"3.7.58"};
 
 /***/ },
 
@@ -126883,7 +126918,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"e39f65fcf1305fba7bca","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"0867f2bab74a7a8c9abe","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"f59a186f965cd0ac39aa","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"07dd82a8115728b70844","3741":"f25d632c89802b21ef26","3808":"99aca6dfc8c491c9666f","3970":"f83441e0aa811064e9cb","3976":"99cd53dd7a474ff0e4b1","4001":"b4cb2fff74fed0664532","4006":"cc3e534791d9429284c0","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","4841":"c328a30afd075e4737b3","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"04b4fbec382ddea2319e","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5754":"118ae67f8624ed9aa09d","5824":"86328f820f315dbda72b","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"abdc2c0f7866d306c35e","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"211ec1373d91a3c4407d","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"b042530f4e6fcbcf490b","7757":"77dbbd31b132c5e2e9e4","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"b8274ef92ff8643148c1","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"f83e948844a933a8d706","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"e39f65fcf1305fba7bca","100":"137cd0265526e6d95f03","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"7898a2667dac3052809f","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","712":"9f1171c9568ac3bbf742","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"0e56592f046c2f205a42","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"69bed27f2bf46e36aa3a","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"1309dde3aa9a37f455b2","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"173d4dd224ed9d0d35e4","2572":"021aae70bcbcd4f31bf2","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"0867f2bab74a7a8c9abe","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"2d4d13b8280ac3e99689","3058":"ccf410d3146636dfe870","3094":"ebdf07f5b32dbb0ad796","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"a4603b77c4a5e9c459e5","3970":"c32517ee7f96773971e2","3976":"99cd53dd7a474ff0e4b1","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"bdc222966914ee206cab","4315":"2322f7904c139185a7bb","4444":"3f4d6d2a203fdc6525d9","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","4841":"046d6fae48093a522558","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"3d37f20ff504ddd660d6","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5754":"118ae67f8624ed9aa09d","5824":"beb99287eb1031f5e902","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"abdc2c0f7866d306c35e","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"211ec1373d91a3c4407d","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"50acb011224e4cfa2523","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"b042530f4e6fcbcf490b","7757":"77dbbd31b132c5e2e9e4","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"e1bf9c4ad4e33a157567","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"b8274ef92ff8643148c1","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"773d9931703ce64daaed","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"ad725e58f52ec71d9216","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"f55747511c1be107e488","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"50de28f11eaad5f800e7","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"ffa901171456c135b4dd"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -133208,8 +133243,8 @@ var PieChart = __webpack_require__(17925);
 var Store = __webpack_require__(10420);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Payment.js
 var Payment = __webpack_require__(2291);
-// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/DataGrid/DataGrid.js + 185 modules
-var DataGrid = __webpack_require__(1835);
+// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/DataGrid/DataGrid.js + 183 modules
+var DataGrid = __webpack_require__(45663);
 // EXTERNAL MODULE: ./node_modules/clsx/dist/clsx.mjs
 var clsx = __webpack_require__(34164);
 // EXTERNAL MODULE: ./node_modules/@mui/utils/esm/composeClasses/composeClasses.js
@@ -144919,7 +144954,7 @@ var PurchasesViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* 
 var TewmViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9773).then(__webpack_require__.bind(__webpack_require__, 59773)));
 var PayRollViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3009).then(__webpack_require__.bind(__webpack_require__, 3009)));
 var ExpensesViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9575).then(__webpack_require__.bind(__webpack_require__, 79575)));
-var RateViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 614).then(__webpack_require__.bind(__webpack_require__, 70614)));
+var RateViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4315).then(__webpack_require__.bind(__webpack_require__, 44315)));
 var MarketingViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8083).then(__webpack_require__.bind(__webpack_require__, 58083)));
 var InspectionReportView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8979).then(__webpack_require__.bind(__webpack_require__, 28979)));
 var InspectionReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2400).then(__webpack_require__.bind(__webpack_require__, 52400)));
