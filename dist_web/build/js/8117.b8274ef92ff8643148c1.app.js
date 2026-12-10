@@ -480,16 +480,16 @@ function ReportPos() {
   var totalPosFC = totalGrossPosFC - totalRefundPosFC;
   var totalPosUSD = totalGrossPosUSD - totalRefundPosUSD;
   var totalCashFC = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => {
-    return acc + row.amount.filter(rows => {
+    return acc + (Array.isArray(row.amount) ? row.amount : []).filter(rows => {
       var _rows$note;
-      return ((_rows$note = rows.note) === null || _rows$note === void 0 ? void 0 : _rows$note.toLowerCase()) === "pos";
-    }).reduce((sum, item) => sum + parseFloat(item.amountFC), 0);
+      return (rows === null || rows === void 0 || (_rows$note = rows.note) === null || _rows$note === void 0 ? void 0 : _rows$note.trim().toLowerCase()) === "pos";
+    }).reduce((sum, item) => sum + (parseFloat(item === null || item === void 0 ? void 0 : item.amountFC) || 0), 0);
   }, 0) : 0;
   var totalCashUSD = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => {
-    return acc + row.amount.filter(rows => {
+    return acc + (Array.isArray(row.amount) ? row.amount : []).filter(rows => {
       var _rows$note2;
-      return ((_rows$note2 = rows.note) === null || _rows$note2 === void 0 ? void 0 : _rows$note2.toLowerCase()) === "pos";
-    }).reduce((sum, item) => sum + parseFloat(item.amountUsd), 0);
+      return (rows === null || rows === void 0 || (_rows$note2 = rows.note) === null || _rows$note2 === void 0 ? void 0 : _rows$note2.trim().toLowerCase()) === "pos";
+    }).reduce((sum, item) => sum + (parseFloat(item === null || item === void 0 ? void 0 : item.amountUsd) || 0), 0);
   }, 0) : 0;
   var returnFC = Number(totalCashFC) + Number(totalPosFC);
   var returnUSD = Number(totalCashUSD) + Number(totalPosUSD);
@@ -765,9 +765,9 @@ function ReportPos() {
       textAlign: 'center'
     },
     colSpan: 7
-  }, "Cash In"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, row.amount.filter(rows => {
+  }, "Cash In"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, (Array.isArray(row.amount) ? row.amount : []).filter(rows => {
     var _rows$note3;
-    return ((_rows$note3 = rows.note) === null || _rows$note3 === void 0 ? void 0 : _rows$note3.toLowerCase()) === "pos";
+    return (rows === null || rows === void 0 || (_rows$note3 = rows.note) === null || _rows$note3 === void 0 ? void 0 : _rows$note3.trim().toLowerCase()) === "pos";
   }).map(rows => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
     key: rows.idRow,
     style: {

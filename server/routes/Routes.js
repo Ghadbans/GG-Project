@@ -3,6 +3,7 @@ const Route = express.Router();
 const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO } = require("../Middleware/auth");
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
+const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange } = require("../utils/cashUtils");
 const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const cors = require("cors");
@@ -2099,71 +2100,132 @@ Route.route("/get-last-saved-cash").get(async(req,res, next)=>{
     next(error);
   }
 })
-// Create cash
+// Create cash (with per-branch calendar-day duplicate guard & strict FC/USD normalization)
 Route.route("/create-cash").post(async (req, res, next) => {
-  await cashSchema
-    .create(req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const branchId = req.body.branchId || req.query.branchId || "HQ";
+    const parsedDate = req.body.cashDate ? new Date(req.body.cashDate) : new Date();
+    const safeDate = isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+
+    const dayRange = getUtcDayRange(safeDate);
+    if (dayRange) {
+      const existing = await cashSchema
+        .findOne({
+          branchId,
+          cashDate: { $gte: dayRange.start, $lt: dayRange.end },
+        })
+        .lean();
+      if (existing) {
+        return res.status(409).json({
+          message: "Today's cash already exists for this date.",
+          existingId: existing._id,
+          existingCashNumber: existing.cashNumber,
+          status: 409,
+        });
+      }
+    }
+
+    let targetNum = Number(req.body.cashNumber);
+    if (!targetNum || isNaN(targetNum)) {
+      const last = await cashSchema.findOne({ branchId }).sort({ cashNumber: -1 }).lean();
+      targetNum = (Number(last?.cashNumber) || 0) + 1;
+    }
+
+    const normalizedAmount = normalizeCashAmountRows(req.body.amount, req.body.rate);
+    const dual = computeCashDualTotals(normalizedAmount);
+
+    const payload = {
+      ...req.body,
+      branchId,
+      cashDate: safeDate,
+      cashNumber: targetNum,
+      amount: normalizedAmount,
+      totalCashFC: dual.totalCashFC,
+      totalCashUSD: dual.totalCashUSD,
+      totalCash: dual.totalCashUSD,
+    };
+    delete payload._id;
+
+    const result = await cashSchema.create(payload);
+    res.json({
+      data: result,
+      message: "Data successfully added.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 
 // Get single cash
 
 Route.route("/get-cash/:id").get(async (req, res, next) => {
-  await cashSchema
-    .findById(req.params.id, req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully retrieved.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid cash ID", status: 400 });
+    }
+    const result = await cashSchema.findById(safeId);
+    res.json({
+      data: result,
+      message: "Data successfully retrieved.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // Update single cash
 
 Route.route("/update-cash/:id").put(async (req, res, next) => {
-  await cashSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
-    .then((result) => {
-      res.json({
-        data: result,
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid cash ID", status: 400 });
+    }
+    const updatePayload = { ...req.body };
+    delete updatePayload._id;
+
+    if (Array.isArray(updatePayload.amount)) {
+      const normalizedAmount = normalizeCashAmountRows(updatePayload.amount, updatePayload.rate);
+      const dual = computeCashDualTotals(normalizedAmount);
+      updatePayload.amount = normalizedAmount;
+      updatePayload.totalCashFC = dual.totalCashFC;
+      updatePayload.totalCashUSD = dual.totalCashUSD;
+      updatePayload.totalCash = dual.totalCashUSD;
+    }
+
+    const result = await cashSchema.findByIdAndUpdate(
+      safeId,
+      { $set: updatePayload },
+      { new: true }
+    );
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // Delete single cash
 
-Route.route("/delete-cash/:id").delete(async (req, res) => {
-  await cashSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+Route.route("/delete-cash/:id").delete(async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid cash ID", status: 400 });
+    }
+    await cashSchema.findByIdAndRemove(safeId);
+    res.json({
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 

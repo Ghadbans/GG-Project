@@ -4638,6 +4638,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 46952
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M4 10h3v7H4zm6.5 0h3v7h-3zM2 19h20v3H2zm15-9h3v7h-3zm-5-9L2 6v2h20V6z"
+}), 'AccountBalance'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 79725
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -126731,7 +126751,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.56"};
+module.exports = {"rE":"3.7.57"};
 
 /***/ },
 
@@ -126863,7 +126883,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"0867f2bab74a7a8c9abe","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"f59a186f965cd0ac39aa","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"07dd82a8115728b70844","3741":"f25d632c89802b21ef26","3808":"c9fbdb049618444ab4a6","3970":"f83441e0aa811064e9cb","3976":"99cd53dd7a474ff0e4b1","4001":"b4cb2fff74fed0664532","4006":"cc3e534791d9429284c0","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"04b4fbec382ddea2319e","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5669":"bf50f8431129d4c7e9d7","5754":"118ae67f8624ed9aa09d","5824":"86328f820f315dbda72b","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"abdc2c0f7866d306c35e","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"211ec1373d91a3c4407d","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"b042530f4e6fcbcf490b","7757":"77dbbd31b132c5e2e9e4","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"4832ff25f85ae904340c","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"c7606bf4d295477fc3e0","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9419":"1239f46ff93aa85afd3a","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"e39f65fcf1305fba7bca","100":"137cd0265526e6d95f03","116":"136bba93ceb8842a736a","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"cbcdeb8508118569a88c","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","614":"6fe1d0b23953a4d0fdc2","712":"d82ef45216ada5434e21","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"d8f9837e52815ccdfd4d","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"ff119bbaf7ee67bb816c","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"cf48ef21b5c8144b8531","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"d24c6f7f0128273db5b7","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"f6d63ffa6a6609ae4fbe","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"7d885aa5bf5022e1673a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"b4b97d60807faa0669b4","2533":"173d4dd224ed9d0d35e4","2572":"c0f21511c9f9508811cf","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"0867f2bab74a7a8c9abe","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"ba89e06c7d53ceaab458","3058":"ae94a0aa21a90f98327c","3094":"f59a186f965cd0ac39aa","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"aa965b3361e4a0832992","3697":"07dd82a8115728b70844","3741":"f25d632c89802b21ef26","3808":"99aca6dfc8c491c9666f","3970":"f83441e0aa811064e9cb","3976":"99cd53dd7a474ff0e4b1","4001":"b4cb2fff74fed0664532","4006":"cc3e534791d9429284c0","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"42d239eebbab395ba771","4444":"0b8487bdbd8f14eedc62","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","4841":"c328a30afd075e4737b3","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"04b4fbec382ddea2319e","5394":"b6da59dea886d3b648f6","5646":"d1a60b7366648b1e2b3a","5754":"118ae67f8624ed9aa09d","5824":"86328f820f315dbda72b","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"6f571366e67349d8b2fa","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"abdc2c0f7866d306c35e","6619":"acf2e7f325e122071238","6671":"1cef05d7b8f040615497","6685":"a55b32a597eb739e0ff6","6725":"51f090c27a731f3b6063","6744":"ff225ba988d0420e0593","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"211ec1373d91a3c4407d","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"94d2572c42562be14c04","7539":"af0d2ea0ce594b618483","7592":"6bc5dcb7799f1b30d28b","7612":"98124c09fde163ed7489","7645":"b042530f4e6fcbcf490b","7757":"77dbbd31b132c5e2e9e4","7801":"b5e1f29a690162e23c1b","7897":"c574fd0790fbcb455cf7","7941":"eff0e6c637793c0917bb","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"a31e7f1baabe037a3541","8060":"cc6fe8e0dec19cd1bfb2","8083":"2b16dc66ec40f9555df5","8117":"b8274ef92ff8643148c1","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"b49b7e1a46da29e6c2e0","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"f83e948844a933a8d706","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"c0f240c46a16c347ddf3","9575":"19e252df34e7b2892759","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"25b94ac5ee535aeb23f6","9846":"9a84f0a7f6c4ffe26568","9971":"63405883ad2ede8101de","9998":"555218186eefe99360fa"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -133106,14 +133126,8 @@ var ShoppingBagOutlined = __webpack_require__(24457);
 /* harmony default export */ const ShoppingCart = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2M1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2"
 }), 'ShoppingCart'));
-;// ./node_modules/@mui/icons-material/esm/AccountBalance.js
-"use client";
-
-
-
-/* harmony default export */ const AccountBalance = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M4 10h3v7H4zm6.5 0h3v7h-3zM2 19h20v3H2zm15-9h3v7h-3zm-5-9L2 6v2h20V6z"
-}), 'AccountBalance'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/AccountBalance.js
+var AccountBalance = __webpack_require__(46952);
 ;// ./node_modules/@mui/icons-material/esm/Person2Sharp.js
 "use client";
 
@@ -133182,8 +133196,6 @@ var LocalizationProvider = __webpack_require__(75737);
 var DatePicker = __webpack_require__(48484);
 // EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/AdapterDayjs/AdapterDayjs.js
 var AdapterDayjs = __webpack_require__(601);
-// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/internals/demo/DemoContainer.js
-var DemoContainer = __webpack_require__(61087);
 // EXTERNAL MODULE: ./node_modules/@mui/x-charts/LineChart/LineChart.js + 22 modules
 var LineChart = __webpack_require__(75937);
 // EXTERNAL MODULE: ./node_modules/@mui/x-charts/LineChart/LineElement.js + 1 modules
@@ -133758,6 +133770,8 @@ var Web = __webpack_require__(67415);
 var Email = __webpack_require__(41845);
 // EXTERNAL MODULE: ./src/js/img/images.png
 var img_images = __webpack_require__(72761);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/internals/demo/DemoContainer.js
+var DemoContainer = __webpack_require__(61087);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/LocalPrintshop.js
 var LocalPrintshop = __webpack_require__(8659);
 // EXTERNAL MODULE: ./node_modules/exceljs/dist/exceljs.min.js
@@ -140270,8 +140284,6 @@ function AdminHome() {
     }
   }, "Executive Summary"), /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
     dateAdapter: AdapterDayjs/* AdapterDayjs */.R
-  }, /*#__PURE__*/react.createElement(DemoContainer/* DemoContainer */.j, {
-    components: ['DatePicker']
   }, /*#__PURE__*/react.createElement(DatePicker/* DatePicker */.l, {
     required: true,
     name: "date",
@@ -140284,11 +140296,11 @@ function AdminHome() {
       textField: {
         size: 'small',
         sx: {
-          width: 130
+          width: 138
         }
       }
     }
-  })))), /*#__PURE__*/react.createElement("div", {
+  }))), /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
       justifyContent: 'center',
@@ -140644,7 +140656,7 @@ function AdminHome() {
       marginTop: '8px',
       marginBottom: '4px'
     }
-  }, /*#__PURE__*/react.createElement(AccountBalance, {
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
     sx: {
       color: '#0f172a',
       fontSize: '24px'
@@ -140735,7 +140747,7 @@ function AdminHome() {
       marginTop: '12px',
       marginBottom: '8px'
     }
-  }, /*#__PURE__*/react.createElement(AccountBalance, {
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
     sx: {
       color: '#0f172a',
       fontSize: '26px'
@@ -140788,7 +140800,7 @@ function AdminHome() {
       alignItems: 'center',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement(AccountBalance, {
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
     sx: {
       color: '#ffffff',
       fontSize: '26px'
@@ -144887,7 +144899,7 @@ function AppLayoutWrapper(_ref) {
 // --- CORE ADMIN VIEWS ---
 var CustomerViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4444).then(__webpack_require__.bind(__webpack_require__, 34444)));
 var ItemViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 1645).then(__webpack_require__.bind(__webpack_require__, 81645)));
-var InvoiceViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9419).then(__webpack_require__.bind(__webpack_require__, 69419)));
+var InvoiceViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4841).then(__webpack_require__.bind(__webpack_require__, 64841)));
 var ItemOutViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2529).then(__webpack_require__.bind(__webpack_require__, 32529)));
 var DeliveryNoteViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2572).then(__webpack_require__.bind(__webpack_require__, 12572)));
 var DeliveryNoteForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3636).then(__webpack_require__.bind(__webpack_require__, 93636)));
@@ -144913,7 +144925,7 @@ var InspectionReportView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/
 var InspectionReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2400).then(__webpack_require__.bind(__webpack_require__, 52400)));
 var InspectionReportPrintView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5934).then(__webpack_require__.bind(__webpack_require__, 85934)));
 var SettingsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2120).then(__webpack_require__.bind(__webpack_require__, 12120)));
-var ReportsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5669).then(__webpack_require__.bind(__webpack_require__, 75669)));
+var ReportsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 98).then(__webpack_require__.bind(__webpack_require__, 70098)));
 var PaymentView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5391).then(__webpack_require__.bind(__webpack_require__, 85391)));
 var PointOfSale = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6744).then(__webpack_require__.bind(__webpack_require__, 86744)));
 var StoreItemDisplay = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5754).then(__webpack_require__.bind(__webpack_require__, 85754)));

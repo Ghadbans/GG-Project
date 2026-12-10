@@ -263,8 +263,8 @@ function ReportPos() {
   const totalPosFC = totalGrossPosFC - totalRefundPosFC;
   const totalPosUSD = totalGrossPosUSD - totalRefundPosUSD;
 
-  const totalCashFC = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + row.amount.filter((rows) => rows.note?.toLowerCase() === "pos").reduce((sum, item) => sum + parseFloat(item.amountFC), 0) }, 0) : 0;
-  const totalCashUSD = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + row.amount.filter((rows) => rows.note?.toLowerCase() === "pos").reduce((sum, item) => sum + parseFloat(item.amountUsd), 0) }, 0) : 0;
+  const totalCashFC = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").reduce((sum, item) => sum + (parseFloat(item?.amountFC) || 0), 0) }, 0) : 0;
+  const totalCashUSD = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").reduce((sum, item) => sum + (parseFloat(item?.amountUsd) || 0), 0) }, 0) : 0;
 
   const returnFC = Number(totalCashFC) + Number(totalPosFC);
   const returnUSD = Number(totalCashUSD) + Number(totalPosUSD);
@@ -510,7 +510,7 @@ function ReportPos() {
                                         </TableHead>
                                         <TableBody>
                                           {
-                                            row.amount.filter((rows) => rows.note?.toLowerCase() === "pos").map((rows) => (
+                                            (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").map((rows) => (
                                               <TableRow key={rows.idRow} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
                                                 <TableCell> FC {rows.amountFC}</TableCell>
                                                 <TableCell>{rows.rate}</TableCell>

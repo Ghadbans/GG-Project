@@ -49,6 +49,7 @@ import { useReactToPrint } from 'react-to-print';
 import PrintHeader from '../component/PrintHeader';
 import PrintFooter from '../component/PrintFooter';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
+import DailyCashModal from './PageView/DailyExpenses/DailyCashModal';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -1283,139 +1284,18 @@ function DailyExpenses() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <DailyCashModal
         open={open2}
         onClose={handleCloseCash}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box sx={{ ...style, width: 1000 }}>
-          <ViewTooltip title="Close" placement='left'>
-            <IconButton onClick={handleCloseCash} style={{ position: 'relative', float: 'right' }}>
-              <Close style={{ color: '#202a5a' }} />
-            </IconButton>
-          </ViewTooltip>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            Today's Cash
-          </Typography>
-          <form onSubmit={handleSubmitCash}>
-            <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2}>
-              <Grid item xs={12}>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DatePicker']}>
-                    <DatePicker
-                      name='cashDate'
-                      label='Date'
-                      value={dayjs(cashDate)}
-                      onChange={(date) => setCashDate(date)}
-                      format='DD/MM/YYYY'
-                      sx={{ width: '100%', backgroundColor: 'white' }}
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Grid>
-              <Grid item xs={11}>
-                <TableContainer sx={{ height: 200, width: '100%', padding: '10px', overflowX: 'hidden' }}>
-                  <table className='tableInfo10'>
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Amount FC</th>
-                        <th>Rate</th>
-                        <th>Total $</th>
-                        <th>Note</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {
-                        amount ?
-                          amount.map((row, i) => (
-                            <tr key={row.idRow}>
-                              <td><DragIndicatorRounded /></td>
-                              <td>
-                                <TextField
-                                  required
-                                  name='amountFC' id='amountFC'
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '130px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <TextField
-                                  disabled
-                                  name='rate' id='rate'
-                                  value={row.rate}
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <TextField
-                                  required
-                                  name='amountUsd' id='amountUsd'
-                                  value={row.amountUsd}
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td hidden id='amountTotalInvoice'>{row.total}</td>
-                              <td>
-                                <TextField
-                                  name='note' id='note'
-                                  value={row.note}
-                                  required
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  placeholder='Please write ""POS"" for all cash in related to POS '
-                                  sx={{ width: '300px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <LightTooltip title="Delete">
-                                  <IconButton onClick={() => deleteItem(row.idRow)} >
-                                    <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
-                                  </IconButton>
-                                </LightTooltip>
-                              </td>
-                            </tr>
-                          ))
-                          : ''
-                      }
-                      <tr>
-                        <td colSpan={3}>
-                          Total
-                        </td>
-                        <td><span>$</span>{totalCash}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </TableContainer>
-
-              </Grid>
-              <Grid item xs={1}>
-                <ViewTooltip title="Add" placement="bottom">
-                  <IconButton onClick={addItem} >
-                    <Add className='btn1' style={{ fontSize: '40px' }} />
-                  </IconButton>
-                </ViewTooltip>
-              </Grid>
-              <br />
-              {
-                dayjs(relatedDate).format('DD/MM/YYYY') === dayjs(cashDate).format('DD/MM/YYYY') ? '' :
-                  <Grid item xs={12}>
-                    {
-                      saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>
-                    }
-                  </Grid>
-              }
-            </Grid>
-          </form>
-        </Box>
-      </Modal>
+        mode="create"
+        initialDate={cashDate}
+        dailyRate={rate}
+        userName={user?.data?.userName || ''}
+        onSaved={() => {
+          fetchItems(page, searchTerm, filterField, filterValue);
+          fetchAndSaveData();
+        }}
+      />
       <Modal
         open={loadingOpenModal}
         onClose={handleCloseModal}

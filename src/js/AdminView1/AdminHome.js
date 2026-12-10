@@ -1625,18 +1625,16 @@ function AdminHome() {
                                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                                     <Typography sx={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#0f172a' }}>Executive Summary</Typography>
                                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                      <DemoContainer components={['DatePicker']}>
-                                        <DatePicker
-                                          required
-                                          name='date'
-                                          value={dayjs(date)}
-                                          onChange={(date) => setDate(date)}
-                                          format='YYYY'
-                                          label='Select Year'
-                                          views={['year']}
-                                          slotProps={{ textField: { size: 'small', sx: { width: 130 } } }}
-                                        />
-                                      </DemoContainer>
+                                      <DatePicker
+                                        required
+                                        name='date'
+                                        value={dayjs(date)}
+                                        onChange={(date) => setDate(date)}
+                                        format='YYYY'
+                                        label='Select Year'
+                                        views={['year']}
+                                        slotProps={{ textField: { size: 'small', sx: { width: 138 } } }}
+                                      />
                                     </LocalizationProvider>
                                   </div>
                                   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', my: 0.5 }}>

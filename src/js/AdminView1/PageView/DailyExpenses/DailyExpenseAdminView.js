@@ -5,7 +5,7 @@ import '../Chartview.css'
 import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
-import { Collapse, Grid, IconButton, styled, Table, TableHead, TableRow, TableCell, TableBody, FormControl, InputLabel, OutlinedInput, InputAdornment, Modal, Backdrop, Box, TextField, Paper, TableContainer, Card, CardContent, Divider, Tab } from '@mui/material';
+import { Collapse, Grid, IconButton, styled, Table, TableHead, TableRow, TableCell, TableBody, FormControl, InputLabel, OutlinedInput, InputAdornment, Modal, Backdrop, Box, TextField, Paper, TableContainer, Card, CardContent, Divider, Tab, Chip, Button, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
@@ -32,6 +32,9 @@ import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import DailyExpensesMonthlyChartView from './DailyExpensesMonthlyChartView';
+import DailyCashModal, { computeDualCashSummary, inferCashAccountType, formatFC, formatUSD, parseCleanNumber } from './DailyCashModal';
+import PrintHeader from '../../../component/PrintHeader';
+import PrintFooter from '../../../component/PrintFooter';
 import { Add, Close, Diversity1Rounded, DragIndicatorRounded, LocalPrintshop, VisibilityOutlined } from '@mui/icons-material';
 import { DataGrid } from '@mui/x-data-grid';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -197,6 +200,8 @@ function DailyExpenseAdminView() {
   const [returnUSD, setReturnUSD] = useState(0);
   const [totalCashInfo, setTotalCashInfo] = useState(0);
   const [amount, setAmount] = useState([]);
+  // Payment-method scope filter for VIEW PER DAY (default: All Liquid Funds = Cash + Bank/Mobile Money)
+  const [cashScope, setCashScope] = useState('ALL');
 
   const fetchCashData = async () => {
     try {
@@ -351,27 +356,34 @@ function DailyExpenseAdminView() {
     itemPurchaseInfo.forEach((item) => {
       let paymentUSD = 0;
       let paymentFC = 0;
+      const modesSet = new Set();
       if (item.payments && Array.isArray(item.payments) && item.payments.length > 0) {
         // Sum only the payments whose date matches the selected date (string comparison, timezone-safe)
         item.payments.forEach((pmt) => {
           if (dayjs(pmt.date).format('YYYY-MM-DD') === tgtStr) {
-            paymentUSD += parseFloat(pmt.amount ?? 0);
-            paymentFC  += parseFloat(pmt.amountFC ?? 0);
+            const pmtMode = String(pmt.mode || pmt.paymentMethod || 'Cash').trim();
+            const isBankPmt = pmtMode.toLowerCase().includes('bank') || pmtMode.toLowerCase().includes('transfer');
+            if (cashScope === 'CASH' && isBankPmt) return;
+            if (cashScope === 'BANK' && !isBankPmt) return;
+            modesSet.add(pmtMode);
+            paymentUSD += parseFloat(pmt.amount ?? 0) || 0;
+            paymentFC  += parseFloat(pmt.amountFC ?? 0) || 0;
           }
         });
       } else {
-        // Fallback: item has no payments array — use item totals if created on target date
-        if (dayjs(item.itemPurchaseDate).format('YYYY-MM-DD') === tgtStr) {
-          paymentUSD = parseFloat(item.totalUSD ?? item.total ?? 0);
-          paymentFC  = parseFloat(item.totalFC ?? 0);
+        // Fallback: item has no payments array — only count if explicitly paid and in cash scope
+        if (cashScope !== 'BANK' && (item.isPaid || item.status === 'Paid') && dayjs(item.itemPurchaseDate).format('YYYY-MM-DD') === tgtStr) {
+          paymentUSD = parseFloat(item.totalUSD ?? item.total ?? 0) || 0;
+          paymentFC  = parseFloat(item.totalFC ?? 0) || 0;
+          modesSet.add('Cash');
         }
       }
       if (paymentUSD > 0 || paymentFC > 0) {
-        results.push({ ...item, paymentId: item._id, paymentUSD, paymentFC, paymentDate: item.itemPurchaseDate });
+        results.push({ ...item, paymentId: item._id, paymentUSD, paymentFC, paymentModes: Array.from(modesSet).join(', '), paymentDate: item.itemPurchaseDate });
       }
     });
     return results;
-  }, [startDate, itemPurchaseInfo]);
+  }, [startDate, itemPurchaseInfo, cashScope]);
   // Pay Roll Filter
   useEffect(() => {
     const sDate = dayjs(startDate).format('YYYY-MM-DD');
@@ -411,6 +423,7 @@ function DailyExpenseAdminView() {
   };
   const handleCloseView = () => {
     setOpen(false);
+    setViewId(null);
   };
   const handleOpenViewOption = (id) => {
     setOpenOption(true);
@@ -490,14 +503,15 @@ function DailyExpenseAdminView() {
       setLoading(false);
     }, 500)
   }
-  //close loading modal
+  //close loading modal (in-place state refresh — no jarring full page reload)
   const handleClose = () => {
     setLoadingOpenModal(false);
-    window.location.reload();
     setOpen(false);
+    setViewId(null);
     setOpenOption(false);
     setOpenStatus(false);
     setOpenNextDay(false);
+    invalidateCache('/cash');
     fetchCashData(); // Refresh data explicitly
   }
   const handleCloseError = () => {
@@ -544,12 +558,42 @@ function DailyExpenseAdminView() {
     setFilterTotalPayment(totalExpenses)
   }, [startDate, endDate, payment])
 
-    const totalDay = (expensesFiltered || []).reduce((sum, row) => {
+  // Scoped views respecting Payment-Method Scope Filter ('ALL' | 'CASH' | 'BANK')
+  const scopedExpensesFiltered = useMemo(() => {
+    return cashScope === 'BANK' ? [] : (expensesFiltered || []);
+  }, [expensesFiltered, cashScope]);
+
+  const scopedPayRollFiltered = useMemo(() => {
+    return cashScope === 'BANK' ? [] : (payRollFiltered || []);
+  }, [payRollFiltered, cashScope]);
+
+  const scopedPosFiltered = useMemo(() => {
+    return cashScope === 'BANK' ? [] : (posFiltered || []);
+  }, [posFiltered, cashScope]);
+
+  const scopedFilterTotalPayment = useMemo(() => {
+    return (filterTotalPayment || []).filter((row) => {
+      const m = String(row?.modes || '').toLowerCase();
+      const isBank = m.includes('bank') || m.includes('transfer');
+      if (cashScope === 'CASH') return !isBank;
+      if (cashScope === 'BANK') return isBank;
+      return true;
+    });
+  }, [filterTotalPayment, cashScope]);
+
+  const filterCashRowByScope = (item) => {
+    const acctType = inferCashAccountType(item);
+    if (cashScope === 'CASH') return acctType !== 'Bank / Mobile Money';
+    if (cashScope === 'BANK') return acctType === 'Bank / Mobile Money';
+    return true;
+  };
+
+  const totalDay = (scopedExpensesFiltered || []).reduce((sum, row) => {
     const amt = parseFloat(row?.amount) || 0;
     const tot = parseFloat(row?.total) || 0;
     return amt === 0 ? Math.round((sum + tot) * 100) / 100 : sum;
   }, 0);
-  const totalDayFC = (expensesFiltered || []).reduce((sum, row) => {
+  const totalDayFC = (scopedExpensesFiltered || []).reduce((sum, row) => {
     const amt = parseFloat(row?.amount) || 0;
     return amt > 0 ? Math.round((sum + amt) * 100) / 100 : sum;
   }, 0);
@@ -664,20 +708,20 @@ function DailyExpenseAdminView() {
     };
   };
 
-  const totalGrossPaymentFC = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).grossFC, 0) : 0
-  const totalGrossPaymentUSD = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).grossUSD, 0) : 0
+  const totalGrossPaymentFC = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).grossFC, 0) : 0
+  const totalGrossPaymentUSD = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).grossUSD, 0) : 0
 
-  const totalReturnPaymentFC = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnFC, 0) : 0
-  const totalReturnPaymentUSD = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnUSD, 0) : 0
+  const totalReturnPaymentFC = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnFC, 0) : 0
+  const totalReturnPaymentUSD = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).returnUSD, 0) : 0
 
-  const totalPaymentFC1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netFC, 0) : 0
-  const totalPaymentUSD1 = filterTotalPayment.length > 0 ? filterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netUSD, 0) : 0
+  const totalPaymentFC1 = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netFC, 0) : 0
+  const totalPaymentUSD1 = scopedFilterTotalPayment.length > 0 ? scopedFilterTotalPayment.reduce((acc, row) => acc + getPaymentRowValues(row).netUSD, 0) : 0
   const totalPaymentUSDTotal = totalPaymentUSD1
 
-  const totalGrossPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalFc) || 0), 0) : 0
-  const totalGrossPosUSD = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalUsd) || 0), 0) : 0
-  const totalRefundPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.refundFC) || 0), 0) : 0
-  const totalRefundPosUSD = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.refundUSD) || 0), 0) : 0
+  const totalGrossPosFC = scopedPosFiltered.length > 0 ? scopedPosFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalFc) || 0), 0) : 0
+  const totalGrossPosUSD = scopedPosFiltered.length > 0 ? scopedPosFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalUsd) || 0), 0) : 0
+  const totalRefundPosFC = scopedPosFiltered.length > 0 ? scopedPosFiltered.reduce((acc, row) => acc + (parseFloat(row.refundFC) || 0), 0) : 0
+  const totalRefundPosUSD = scopedPosFiltered.length > 0 ? scopedPosFiltered.reduce((acc, row) => acc + (parseFloat(row.refundUSD) || 0), 0) : 0
 
   const totalPosFC = totalGrossPosFC - totalRefundPosFC
   const totalPosUSD = totalGrossPosUSD - totalRefundPosUSD
@@ -685,18 +729,25 @@ function DailyExpenseAdminView() {
   const totalPaymentFC = totalPaymentFC1 + totalPosFC
   const totalPaymentUSD = totalPaymentUSD1 + totalPosUSD
 
+  // Strict dual-currency Opening Cash totals (never drops USD on mixed rows, never merges FC/rate into USD)
+  const openingCashSummary = useMemo(() => {
+    const scopedRows = [];
+    (filterTotal2 || []).forEach((doc) => {
+      if (Array.isArray(doc.amount)) {
+        doc.amount.forEach((item) => {
+          if (filterCashRowByScope(item)) scopedRows.push(item);
+        });
+      }
+    });
+    return computeDualCashSummary(scopedRows);
+  }, [filterTotal2, cashScope]);
 
-
-  const totalCashUSD = filterTotal2.length > 0 ? filterTotal2.reduce((acc, row) => {
-    return acc + (Array.isArray(row.amount) ? row.amount : []).filter(item => parseFloat(item.amountFC) === 0).reduce((sum, item) => Math.round((sum + parseFloat(item.total)) * 100) / 100, 0)
-  }, 0) : 0
-  const totalCashFC = filterTotal2.length > 0 ? filterTotal2.reduce((acc, row) => {
-    return acc + (Array.isArray(row.amount) ? row.amount : []).filter(item => parseFloat(item.amountFC) !== 0).reduce((sum, item) => Math.round((sum + parseFloat(item.amountFC)) * 100) / 100, 0)
-  }, 0) : 0
+  const totalCashUSD = openingCashSummary.totalUSD;
+  const totalCashFC = openingCashSummary.totalFC;
   const totalItemPurchase = itemPurchaseFiltered.length > 0 ? itemPurchaseFiltered.reduce((sum, row) => sum + (parseFloat(row.paymentUSD) || 0), 0) : 0
   const totalItemPurchaseFC = itemPurchaseFiltered.length > 0 ? itemPurchaseFiltered.reduce((sum, row) => sum + (parseFloat(row.paymentFC) || 0), 0) : 0
-  const totalPayRollDaily = payRollFiltered.length > 0 ? payRollFiltered.reduce((sum, row) => Math.round((sum + parseFloat(row.amountPayUSD)) * 100) / 100, 0) : 0
-  const totalPayRollDailyFC = payRollFiltered.length > 0 ? payRollFiltered.reduce((sum, row) => Math.round((sum + parseFloat(row.amountPayFC)) * 100) / 100, 0) : 0
+  const totalPayRollDaily = scopedPayRollFiltered.length > 0 ? scopedPayRollFiltered.reduce((sum, row) => Math.round((sum + (parseFloat(row.amountPayUSD) || 0)) * 100) / 100, 0) : 0
+  const totalPayRollDailyFC = scopedPayRollFiltered.length > 0 ? scopedPayRollFiltered.reduce((sum, row) => Math.round((sum + (parseFloat(row.amountPayFC) || 0)) * 100) / 100, 0) : 0
   const totalExpensesFC = Number(totalDayFC) + Number(totalItemPurchaseFC) + Number(totalPayRollDailyFC)
 
   const totalEnterFc = isNaN(totalPaymentFC) ? 0 : totalPaymentFC
@@ -816,68 +867,101 @@ function DailyExpenseAdminView() {
 //     localStorage.setItem('QuickFilterDailyExpensesAdminView', value)
   }
 
-  const newArrayCash = useMemo(() => debouncedSearch2 !== '' ? cash.filter((row) =>
-    Array.isArray(row.amount) && row.amount.some((Item) => Item?.note && String(Item.note).toLowerCase().includes(debouncedSearch2.toLowerCase())) ||
-    dayjs(row.cashDate).format('DD/MM/YYYY').includes(debouncedSearch2)
-  ) : cash, [cash, debouncedSearch2])
+  const newArrayCash = useMemo(() => {
+    const base = debouncedSearch2 !== '' ? cash.filter((row) =>
+      (Array.isArray(row.amount) && row.amount.some((Item) => Item?.note && String(Item.note).toLowerCase().includes(debouncedSearch2.toLowerCase()))) ||
+      dayjs(row.cashDate).format('DD/MM/YYYY').includes(debouncedSearch2)
+    ) : cash;
+    return [...(base || [])].sort((a, b) => new Date(b.cashDate) - new Date(a.cashDate));
+  }, [cash, debouncedSearch2])
 
-  const newArray = debouncedSearch !== '' ? expensesFiltered.filter((row) =>
+  const newArray = debouncedSearch !== '' ? scopedExpensesFiltered.filter((row) =>
     (row.expenseNumber ? String(row.expenseNumber).includes(debouncedSearch) : false) || (row.accountName ? String(row.accountName).toLowerCase().includes(debouncedSearch.toLowerCase()) : false) || ((row.expenseCategory?.expensesCategory || (typeof row.expenseCategory === 'string' ? row.expenseCategory : '')) ? String(row.expenseCategory?.expensesCategory || row.expenseCategory).toLowerCase().includes(debouncedSearch.toLowerCase()) : false) || (row.accountNameInfo?.name ? String(row.accountNameInfo.name).toLowerCase().includes(debouncedSearch.toLowerCase()) : false) || (Array.isArray(row.employeeName) ? row.employeeName.some((Item) => Item?.employee && String(Item.employee).toLowerCase().includes(debouncedSearch.toLowerCase())) : false)
-  ) : expensesFiltered
+  ) : scopedExpensesFiltered
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    documentTitle: `Daily_Cash_Report_${dayjs(startDate).format('YYYY-MM-DD')}`,
+    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .no-print { display: none !important; } .print-only { display: block !important; } .daily-section-table { page-break-inside: auto; width: 100%; border-collapse: collapse; margin-bottom: 10px; } .daily-section-table thead { display: table-header-group; } .daily-section-table tr { page-break-inside: avoid; break-inside: avoid; } .daily-summary-card { page-break-inside: avoid !important; break-inside: avoid !important; } }`,
   });
   const RowCash = (props) => {
     const { row } = props;
-    const [open, setOpen] = useState(true);
+    const [openRow, setOpenRow] = useState(false);
+    const dual = computeDualCashSummary(row.amount);
     return (
       <>
-        <TableRow sx={{ '& > *': { borderBottom: 'unset' } }}>
-          <TableCell sx={{ padding: '1px' }}>
+        <TableRow sx={{ '& > *': { borderBottom: 'unset' } }} hover>
+          <TableCell sx={{ padding: '4px' }}>
             <IconButton
               aria-label="expand row"
               size="small"
-              onClick={() => setOpen(!open)}
+              onClick={() => setOpenRow(!openRow)}
             >
-              {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
+              {openRow ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
             </IconButton>
           </TableCell>
-          <TableCell sx={{ padding: '1px' }} component="th" scope="row">
+          <TableCell sx={{ padding: '6px', fontWeight: 600 }} component="th" scope="row">
             {dayjs(row.cashDate).format('DD/MM/YYYY')}
           </TableCell>
-          <TableCell>
-            {row.Create.person}
+          <TableCell sx={{ padding: '6px' }}>
+            {row.Create?.person || ''}
           </TableCell>
-          <TableCell>
-            {(parseFloat(row.totalCash) || 0).toFixed(2)}.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+          <TableCell sx={{ padding: '6px', fontWeight: 700, color: '#1e3a8a' }}>
+            {formatFC(dual.totalFC)}
+          </TableCell>
+          <TableCell sx={{ padding: '6px', fontWeight: 700, color: '#15803d' }}>
+            {formatUSD(dual.totalUSD)}
+          </TableCell>
+          <TableCell sx={{ padding: '6px' }}>
+            <Chip
+              size="small"
+              label={row.status === 'Close' ? 'Closed' : (row.status || 'Open')}
+              sx={{
+                fontWeight: 700,
+                fontSize: '11px',
+                bgcolor: row.status === 'Close' ? '#dcfce7' : (row.status === 'Pending' ? '#fef3c7' : '#e0f2fe'),
+                color: row.status === 'Close' ? '#166534' : (row.status === 'Pending' ? '#92400e' : '#0369a1'),
+              }}
+            />
+          </TableCell>
+          <TableCell sx={{ padding: '4px' }} align="center">
+            <EditTooltip title="Edit Today's Cash">
+              <IconButton size="small" onClick={() => handleOpenView(row._id)}>
+                <Edit fontSize="small" />
+              </IconButton>
+            </EditTooltip>
           </TableCell>
         </TableRow>
         <TableRow>
-          <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
-            <Collapse in={open} timeout="auto">
+          <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={7}>
+            <Collapse in={openRow} timeout="auto" unmountOnExit>
               <Box sx={{ margin: 1 }}>
-                <table>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px' }}>
                   <thead>
-                    <tr>
-                      <th style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>Amount Fc</th>
-                      <th style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>Rate</th>
-                      <th style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>Amount Usd</th>
-                      <th style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>Note</th>
+                    <tr style={{ backgroundColor: '#f1f5f9' }}>
+                      <th style={{ textAlign: 'left', padding: '5px 8px', border: '1px solid #cbd5e1' }}>Bucket</th>
+                      <th style={{ textAlign: 'right', padding: '5px 8px', border: '1px solid #cbd5e1' }}>Amount (FC)</th>
+                      <th style={{ textAlign: 'right', padding: '5px 8px', border: '1px solid #cbd5e1' }}>Amount ($)</th>
+                      <th style={{ textAlign: 'left', padding: '5px 8px', border: '1px solid #cbd5e1' }}>Note</th>
                     </tr>
                   </thead>
                   <tbody>
                     {
-                      row.amount?.map((row1, i) => (
-                        <tr key={row1.idRow}>
-                          <td style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}> FC {row1.amountFC}</td>
-                          <td style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>{row1.rate}</td>
-                          <td style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}>$ {row1.total}</td>
-                          <td style={{ textAlign: 'left', fontSize: '13px', border: '1px solid black' }}> {row1.note}</td>
-                        </tr>
-                      ))
+                      (Array.isArray(row.amount) ? row.amount : []).map((row1, idx) => {
+                        const rowFc = parseCleanNumber(row1?.amountFC);
+                        const rowUsd = (row1?.amountUsd !== undefined && row1?.amountUsd !== null && row1?.amountUsd !== '')
+                          ? parseCleanNumber(row1.amountUsd)
+                          : (rowFc === 0 ? parseCleanNumber(row1?.total) : 0);
+                        return (
+                          <tr key={row1.idRow || idx}>
+                            <td style={{ textAlign: 'left', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{inferCashAccountType(row1)}</td>
+                            <td style={{ textAlign: 'right', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{formatFC(rowFc)}</td>
+                            <td style={{ textAlign: 'right', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{formatUSD(rowUsd)}</td>
+                            <td style={{ textAlign: 'left', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{String(row1.note || '').toUpperCase()}</td>
+                          </tr>
+                        );
+                      })
                     }
                   </tbody>
                 </table>
@@ -891,6 +975,14 @@ function DailyExpenseAdminView() {
   const Row = (props) => {
     const { row } = props;
     const [open, setOpen] = useState(true);
+    const rowIsoDate = dayjs(row).format('YYYY-MM-DD');
+    const scopeLabel =
+      cashScope === 'CASH'
+        ? 'Physical Cash Only'
+        : cashScope === 'BANK'
+        ? 'Bank / Mobile Money Only'
+        : 'All Liquid Funds (Physical Cash + Bank / Mobile Money)';
+    const cellStyle = { border: '1px solid #94a3b8', padding: '4px 6px', fontSize: '12px' };
 
     return (
       <>
@@ -904,7 +996,7 @@ function DailyExpenseAdminView() {
               {open ? <KeyboardArrowUpIcon /> : <KeyboardArrowDownIcon />}
             </IconButton>
           </TableCell>
-          <TableCell sx={{ padding: '1px' }} component="th" scope="row">
+          <TableCell sx={{ padding: '1px', fontWeight: 700 }} component="th" scope="row">
             {dayjs(row).format('DD/MM/YYYY')}
           </TableCell>
         </TableRow>
@@ -914,389 +1006,405 @@ function DailyExpenseAdminView() {
               <Box sx={{ margin: 1 }}>
 
                 <div ref={componentRef}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse', color: 'gray' }} size="small" aria-label="purchases">
+                  {/* Print-Only Header & Date Banner */}
+                  <div className="print-only" style={{ display: 'none', marginBottom: '10px' }}>
+                    <PrintHeader branchId={filterTotal2[0]?.branchId || 'HQ'} />
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '2px solid #1e3a8a', borderBottom: '1px solid #cbd5e1', padding: '6px 4px', marginTop: '6px', marginBottom: '10px' }}>
+                      <strong style={{ fontSize: '14px', color: '#1e3a8a' }}>
+                        DAILY CASH &amp; EXPENSES REPORT — {dayjs(row).format('DD/MM/YYYY')}
+                      </strong>
+                      <span style={{ fontSize: '11.5px', color: '#475569' }}>
+                        Scope: {scopeLabel}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* SECTION 1: CASH (Independent Table — eliminates repeated Cash header on page breaks) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="cash">
                     <thead>
                       <tr>
-                        <th style={{ border: '1px solid gray', textAlign: 'center', backgroundColor: '#0276aa', color: 'white' }} colSpan={7}>Cash</th>
+                        <th style={{ border: '1px solid #94a3b8', textAlign: 'center', backgroundColor: '#0276aa', color: 'white', padding: '5px' }} colSpan={7}>Cash ({scopeLabel})</th>
                       </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }} colSpan={4}>Description</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
-                      </tr>
-                    </thead>
-                    {
-                      filterTotal2.map((row2) => (
-                        <tbody key={row2._id}>
-                          {
-                            dayjs(row2.cashDate).format('DD/MM') === dayjs(row).format('DD/MM') ?
-                              <>
-                                {
-                                  row2.amount?.map((Item, i) => (
-                                    <tr key={Item.idRow}>
-                                      <td style={{ border: '1px solid gray', width: '100px' }}>{i + 1}</td>
-                                      <td style={{ border: '1px solid gray', width: '100px', textTransform: 'uppercase' }} colSpan={4}>{Item.note !== undefined ? String(Item.note).toUpperCase() : ''}</td>
-                                      {
-                                        parseFloat(Item.amountFC) !== 0 ?
-                                          <>
-                                            <td style={{ border: '1px solid gray', width: '100px' }}>FC {Item.amountFC?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                            <td style={{ border: '1px solid gray', width: '100px' }}>$ 0</td>
-                                          </>
-                                          :
-                                          <>
-                                            <td style={{ border: '1px solid gray', width: '100px' }}>FC 0</td>
-                                            <td style={{ border: '1px solid gray', width: '100px' }}>$ {Item.total?.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                          </>
-                                      }
-                                    </tr>
-                                  ))
-                                }
-                              </>
-                              : null
-                          }
-                        </tbody>))
-                    }
-                    <tbody>
-                      <tr>
-                        <td style={{ border: '1px solid gray', width: '100px' }} colSpan={4}> Daily Cash Total</td>
-                        <td style={{ border: '1px solid gray', width: '120px' }} colSpan={2}>FC {totalCashFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                        <td style={{ border: '1px solid gray', width: '120px' }}>$ {totalCashUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                      </tr>
-                    </tbody>
-                    <thead>
-                      <tr>
-                        <th style={{ border: '1px solid gray', backgroundColor: '#ff5722', color: 'white', textAlign: 'center' }} colSpan={7}>Expenses</th>
-                      </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }}>Category</th>
-                        <th style={{ border: '1px solid gray' }}>Account</th>
-                        <th style={{ border: '1px solid gray' }}>Account Name</th>
-                        <th style={{ border: '1px solid gray' }}>Description</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={{ ...cellStyle, width: '60px' }}>#</th>
+                        <th style={{ ...cellStyle, width: '140px' }}>Bucket</th>
+                        <th style={cellStyle} colSpan={3}>Description</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
                       </tr>
                     </thead>
                     <tbody>
                       {
-                        newArray.map((item) =>
-                          <tr key={item._id}>
-                            {
-                              dayjs(item.expenseDate).format('DD/MM') === dayjs(row).format('DD/MM') ? (
-                                <>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    D-{String(item.expenseNumber).padStart(6, '0')}
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    {typeof item.expenseCategory === 'object' ? (item.expenseCategory?.expensesCategory || item.expenseCategory?.name || '') : (item.expenseCategory || '')}
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    {item.accountName}
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    {
-                                      ['project', 'maintenance'].includes(String(item.accountName || '').toLowerCase()) && (
-                                        item.accountNameInfo?.name
-                                      )
-                                    }
-                                    {
-                                      String(item.accountName || '').toLowerCase() === 'employee' && (
-                                        Array.isArray(item.employeeName) && item.employeeName.length > 0 ? (
-                                          <section>
-                                            {
-                                              item.employeeName.map((Item, idx) => (
-                                                <p key={Item.idRow || Item.idInfo || idx}>
-                                                  <span>{Item.employee || Item.name || ''} </span> <span> $ {Item.total || 0}</span>
-                                                </p>
-                                              ))
-                                            }
-                                          </section>
-                                        ) : (
-                                          item.accountNameInfo?.name || (Array.isArray(item.employee) ? item.employee.join(', ') : item.employee) || ''
-                                        )
-                                      )
-                                    }
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    {item.description}
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    <span>FC </span>{(parseFloat(item.amount) || 0) > 0 ? (parseFloat(item.amount) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '0.00'}
-                                  </td>
-                                  <td style={{ border: '1px solid gray' }}>
-                                    <span>$ </span>{(parseFloat(item.amount) || 0) === 0 ? (parseFloat(item.total) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '0.00'}
-                                  </td>
-                                </>
-                              )
-                                : null
-                            }
-                          </tr>
-                        )
+                        filterTotal2.map((row2) => (
+                          dayjs(row2.cashDate).format('YYYY-MM-DD') === rowIsoDate ? (
+                            (Array.isArray(row2.amount) ? row2.amount : [])
+                              .filter(filterCashRowByScope)
+                              .map((Item, i) => {
+                                const rowFc = parseCleanNumber(Item?.amountFC);
+                                const rowUsd = (Item?.amountUsd !== undefined && Item?.amountUsd !== null && Item?.amountUsd !== '')
+                                  ? parseCleanNumber(Item.amountUsd)
+                                  : (rowFc === 0 ? parseCleanNumber(Item?.total) : 0);
+                                return (
+                                  <tr key={`${row2._id}-${Item.idRow || i}`}>
+                                    <td style={cellStyle}>{i + 1}</td>
+                                    <td style={cellStyle}>{inferCashAccountType(Item)}</td>
+                                    <td style={{ ...cellStyle, textTransform: 'uppercase' }} colSpan={3}>
+                                      {Item.note !== undefined ? String(Item.note).toUpperCase() : ''}
+                                    </td>
+                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(rowFc)}</td>
+                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(rowUsd)}</td>
+                                  </tr>
+                                );
+                              })
+                          ) : null
+                        ))
                       }
-                      <tr>
-                        <td style={{ border: '1px solid gray' }} colSpan={4}>Daily Expenses Total</td>
-                        <td style={{ border: '1px solid gray', width: '100px' }} colSpan={2}><span>FC </span><span >{totalDayFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                        <td style={{ border: '1px solid gray', width: '100px' }}><span>$ </span><span >{totalDay.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                      <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
+                        <td style={cellStyle} colSpan={5}>Daily Cash Total</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalCashFC)}</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalCashUSD)}</td>
                       </tr>
                     </tbody>
+                  </table>
+
+                  {/* SECTION 2: EXPENSES (Independent Table) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="expenses">
                     <thead>
                       <tr>
-                        <th style={{ border: '1px solid gray', backgroundColor: '#6573c3', color: 'white', textAlign: 'center' }} colSpan={7}>Item Purchase</th>
+                        <th style={{ border: '1px solid #94a3b8', backgroundColor: '#ff5722', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>Expenses</th>
                       </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }} colSpan={3}>Description</th>
-                        <th style={{ border: '1px solid gray' }}>Reference</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={cellStyle}>#</th>
+                        <th style={cellStyle}>Category</th>
+                        <th style={cellStyle}>Account</th>
+                        <th style={cellStyle}>Account Name</th>
+                        <th style={cellStyle}>Description</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
                       </tr>
                     </thead>
                     <tbody>
                       {
-                        itemPurchaseFiltered.map((item) =>
+                        newArray.map((item) => (
+                          dayjs(item.expenseDate).format('YYYY-MM-DD') === rowIsoDate ? (
+                            <tr key={item._id}>
+                              <td style={cellStyle}>
+                                D-{String(item.expenseNumber).padStart(6, '0')}
+                              </td>
+                              <td style={cellStyle}>
+                                {typeof item.expenseCategory === 'object' ? (item.expenseCategory?.expensesCategory || item.expenseCategory?.name || '') : (item.expenseCategory || '')}
+                              </td>
+                              <td style={cellStyle}>
+                                {item.accountName}
+                              </td>
+                              <td style={cellStyle}>
+                                {
+                                  ['project', 'maintenance'].includes(String(item.accountName || '').toLowerCase()) && (
+                                    item.accountNameInfo?.name
+                                  )
+                                }
+                                {
+                                  String(item.accountName || '').toLowerCase() === 'employee' && (
+                                    Array.isArray(item.employeeName) && item.employeeName.length > 0 ? (
+                                      <section>
+                                        {
+                                          item.employeeName.map((Item, idx) => (
+                                            <p key={Item.idRow || Item.idInfo || idx} style={{ margin: 0 }}>
+                                              <span>{Item.employee || Item.name || ''} </span> <span> $ {Item.total || 0}</span>
+                                            </p>
+                                          ))
+                                        }
+                                      </section>
+                                    ) : (
+                                      item.accountNameInfo?.name || (Array.isArray(item.employee) ? item.employee.join(', ') : item.employee) || ''
+                                    )
+                                  )
+                                }
+                              </td>
+                              <td style={cellStyle}>
+                                {item.description}
+                              </td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                {(parseFloat(item.amount) || 0) > 0 ? formatFC(item.amount) : formatFC(0)}
+                              </td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                {(parseFloat(item.amount) || 0) === 0 ? formatUSD(item.total) : formatUSD(0)}
+                              </td>
+                            </tr>
+                          ) : null
+                        ))
+                      }
+                      <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
+                        <td style={cellStyle} colSpan={5}>Daily Expenses Total</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalDayFC)}</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalDay)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  {/* SECTION 3: ITEM PURCHASE (Independent Table) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="item-purchase">
+                    <thead>
+                      <tr>
+                        <th style={{ border: '1px solid #94a3b8', backgroundColor: '#6573c3', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>Item Purchase</th>
+                      </tr>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={cellStyle}>#</th>
+                        <th style={cellStyle} colSpan={3}>Description</th>
+                        <th style={cellStyle}>Reference</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        itemPurchaseFiltered.map((item) => (
                           <tr key={item.paymentId}>
-                            <td style={{ border: '1px solid gray' }}>
-                               IP-{String(item.itemPurchaseNumber).padStart(6, '0')}
+                            <td style={cellStyle}>
+                              IP-{String(item.itemPurchaseNumber).padStart(6, '0')}
+                              {item.paymentModes && item.paymentModes.toLowerCase().includes('bank') && (
+                                <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '5px' }}>
+                                  BANK
+                                </span>
+                              )}
                             </td>
-                            <td style={{ border: '1px solid gray' }} colSpan={3}>
+                            <td style={cellStyle} colSpan={3}>
                               {item.projectName !== undefined ? item.projectName?.name : item.description}
                             </td>
-                            <td style={{ border: '1px solid gray' }}>
-                              {item.manufacturer + ' / ' + item.manufacturerNumber}
+                            <td style={cellStyle}>
+                              {(item.manufacturer || '') + ' / ' + (item.manufacturerNumber || '')}
                             </td>
-                            <td style={{ border: '1px solid gray' }}>
-                              <span>FC </span> {item.paymentFC !== undefined ? parseFloat(item.paymentFC).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>
+                              {formatFC(item.paymentFC)}
                             </td>
-                            <td style={{ border: '1px solid gray' }}>
-                              <span>$ </span>{item.paymentUSD !== undefined ? parseFloat(item.paymentUSD).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>
+                              {formatUSD(item.paymentUSD)}
                             </td>
                           </tr>
-                        )
+                        ))
                       }
-                      <tr>
-                        <td style={{ border: '1px solid gray' }} colSpan={4}>Daily Item Purchase Total</td>
-                        <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center' }} colSpan={2}><span>FC </span>{totalItemPurchaseFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                        <td style={{ border: '1px solid gray', width: '100px' }}><span>$ </span><span >{totalItemPurchase.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                      <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
+                        <td style={cellStyle} colSpan={5}>Daily Item Purchase Total</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalItemPurchaseFC)}</td>
+                        <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalItemPurchase)}</td>
                       </tr>
                     </tbody>
-                    <thead>
-                      <tr>
-                        <th style={{ border: '1px solid gray', backgroundColor: '#ab003c', color: 'white', textAlign: 'center' }} colSpan={7}>PayRoll</th>
-                      </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }} colSpan={3}>EmployeeName</th>
-                        <th style={{ border: '1px solid gray' }}>Month</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
-                      </tr>
-                    </thead>
-                    {
-                      user.data.role === 'CEO' && (
-                        <tbody>
-                          {
-                            payRollFiltered.map((item) =>
-                              <tr key={item._id}>
-                                {
-                                  dayjs(item.payDate).format('DD/MM') === dayjs(row).format('DD/MM') ? (
-                                    <>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        P-{String(item.payNumber).padStart(6, '0')}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }} colSpan={3}>
-                                        {item.employeeName !== undefined ? item.employeeName.name : ''}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        {dayjs(item.month).format('MMMM/YYYY')}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        <span>FC </span>{item.amountPayFC !== undefined ? item.amountPayFC.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        <span>$ </span>{item.amountPayUSD !== undefined ? item.amountPayUSD.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}
-                                      </td>
-                                    </>
-                                  )
-                                    : null
-                                }
-                              </tr>
-                            )
-                          }
-                          <tr>
-                            <td style={{ border: '1px solid gray' }} colSpan={4}>Daily PayRoll Total</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center' }} colSpan={2}><span>FC </span><span >{totalPayRollDailyFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px' }}><span>$ </span><span >{totalPayRollDaily.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                          </tr>
-                        </tbody>
-                      )
-                    }
+                  </table>
 
+                  {/* SECTION 4: PAYROLL (Independent Table) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="payroll">
                     <thead>
                       <tr>
-                        <th style={{ border: '1px solid gray', backgroundColor: 'black', color: 'white', textAlign: 'center' }} colSpan={7}>POS</th>
+                        <th style={{ border: '1px solid #94a3b8', backgroundColor: '#ab003c', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>PayRoll</th>
                       </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }} colSpan={4}>Customer</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={cellStyle}>#</th>
+                        <th style={cellStyle} colSpan={3}>EmployeeName</th>
+                        <th style={cellStyle}>Month</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
                       </tr>
                     </thead>
                     {
                       user.data.role === 'CEO' && (
                         <tbody>
                           {
-                            posFiltered.map((item) =>
-                              <tr key={item._id}>
-                                {
-                                  dayjs(item.invoiceDate).format('DD/MM') === dayjs(row).format('DD/MM') ? (
-                                    <>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        S-{String(item.factureNumber).padStart(6, '0')}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }} colSpan={4}>
-                                        {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
-                                        {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
-                                          <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
-                                            ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
-                                          </span>
-                                        )}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        <span>FC </span>{item.amountTotalFc !== undefined ? (parseFloat(item.amountTotalFc) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}
-                                      </td>
-                                      <td style={{ border: '1px solid gray' }}>
-                                        <span>$ </span>{item.amountTotalUsd !== undefined ? (parseFloat(item.amountTotalUsd) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : (parseFloat(item.amount) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                      </td>
-                                    </>
-                                  )
-                                    : null
-                                }
-                              </tr>
-                            )
+                            scopedPayRollFiltered.map((item) => (
+                              dayjs(item.payDate).format('YYYY-MM-DD') === rowIsoDate ? (
+                                <tr key={item._id}>
+                                  <td style={cellStyle}>
+                                    P-{String(item.payNumber).padStart(6, '0')}
+                                  </td>
+                                  <td style={cellStyle} colSpan={3}>
+                                    {item.employeeName !== undefined ? item.employeeName.name : ''}
+                                  </td>
+                                  <td style={cellStyle}>
+                                    {dayjs(item.month).format('MMMM/YYYY')}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                    {formatFC(item.amountPayFC)}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                    {formatUSD(item.amountPayUSD)}
+                                  </td>
+                                </tr>
+                              ) : null
+                            ))
                           }
-                          <tr style={{ backgroundColor: '#fcfcfc' }}>
-                            <td style={{ border: '1px solid gray', fontWeight: 'bold' }} colSpan={5}>POS Gross Sales Total</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', fontWeight: 'bold' }}><span>FC </span><span>{isNaN(totalGrossPosFC) ? '0.00' : totalGrossPosFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', fontWeight: 'bold' }}><span>$ </span><span>{isNaN(totalGrossPosUSD) ? '0.00' : totalGrossPosUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                          </tr>
-                          <tr style={{ backgroundColor: '#fff5f5' }}>
-                            <td style={{ border: '1px solid gray', color: '#d32f2f', fontWeight: 'bold' }} colSpan={5}>POS Refund Total (Cash Returned)</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', color: '#d32f2f', fontWeight: 'bold' }}><span>-FC </span><span>{isNaN(totalRefundPosFC) ? '0.00' : totalRefundPosFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', color: '#d32f2f', fontWeight: 'bold' }}><span>-$ </span><span>{isNaN(totalRefundPosUSD) ? '0.00' : totalRefundPosUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                          </tr>
-                          <tr style={{ backgroundColor: '#f0f7ff' }}>
-                            <td style={{ border: '1px solid gray', fontWeight: 'bold' }} colSpan={5}>POS Received Total (Net Cash in Hand)</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', fontWeight: 'bold', color: '#1565c0' }}><span>FC </span><span>{isNaN(totalPosFC) ? '0.00' : totalPosFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', fontWeight: 'bold', color: '#1565c0' }}><span>$ </span><span>{isNaN(totalPosUSD) ? '0.00' : totalPosUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                          <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
+                            <td style={cellStyle} colSpan={5}>Daily PayRoll Total</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalPayRollDailyFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalPayRollDaily)}</td>
                           </tr>
                         </tbody>
                       )
                     }
+                  </table>
+
+                  {/* SECTION 5: POS (Independent Table) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="pos">
                     <thead>
                       <tr>
-                        <th style={{ border: '1px solid gray', backgroundColor: '#202a5a', color: 'white', textAlign: 'center' }} colSpan={7}>Payment Received</th>
+                        <th style={{ border: '1px solid #94a3b8', backgroundColor: 'black', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>POS</th>
                       </tr>
-                      <tr>
-                        <th style={{ border: '1px solid gray' }}>#</th>
-                        <th style={{ border: '1px solid gray' }}>Customer</th>
-                        <th style={{ border: '1px solid gray' }}>Description</th>
-                        <th style={{ border: '1px solid gray' }}>Reference</th>
-                        <th style={{ border: '1px solid gray' }}>Total FC</th>
-                        <th style={{ border: '1px solid gray' }}>Total $</th>
-                        <th style={{ border: '1px solid gray' }}>Credit</th>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={cellStyle}>#</th>
+                        <th style={cellStyle} colSpan={4}>Customer</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
                       </tr>
                     </thead>
                     {
                       user.data.role === 'CEO' && (
                         <tbody>
                           {
-                            filterTotalPayment.map((item) =>
-                              <tr key={item._id}>
-                                {
-                                  dayjs(item.paymentDate).format('DD/MM') === dayjs(row).format('DD/MM') ? (
-                                    <>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        PAY-{String(item.paymentNumber).padStart(6, '0')}
-                                        {item.transactionType === 'Refund' && (
-                                          <span style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
-                                            REFUND
-                                          </span>
-                                        )}
-                                        {item.status === 'Voided' && (
-                                          <span style={{ backgroundColor: '#f1f5f9', color: '#64748b', textDecoration: 'line-through', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
-                                            VOIDED
-                                          </span>
-                                        )}
-                                        {item.status === 'Pending' && (
-                                          <span style={{ backgroundColor: '#fef3c7', color: '#92400e', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
-                                            PENDING
-                                          </span>
-                                        )}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        {item.modes !== undefined ? item.modes.toUpperCase() : ''}  {' | ' + (item.description || '')}
-                                        {item.transactionType !== 'Refund' && item.status !== 'Voided' && (item.returnUSD > 0 || item.returnFC > 0) && (
-                                          <div style={{ fontSize: '11px', color: '#c62828', fontWeight: 'bold' }}>
-                                            Return Change: {item.returnUSD > 0 ? `${(parseFloat(item.returnUSD) || 0).toFixed(2)} ` : ''}{item.returnFC > 0 ? `FC ${item.returnFC.toLocaleString()}` : ''}
-                                          </div>
-                                        )}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        {item.TotalAmount?.map((Item, i) => (
-                                          <p key={i}>
-                                            <span>{Item.prefix || (item.reason === "Project" ? "P-" : "INV-")}{String(Item.Ref).padStart(6, '0')}:  {item.transactionType === 'Refund' ? '-' : ''}${Item.total !== undefined ? Item.total : 0}</span>
-                                          </p>
-                                        ))}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        {item.status === 'Voided' ? (
-                                          <span style={{ color: '#94a3b8', textDecoration: 'line-through' }}>FC 0.00</span>
-                                        ) : item.transactionType === 'Refund' && getPaymentRowValues(item).grossFC < 0 ? (
-                                          <span style={{ color: '#b91c1c', fontWeight: 'bold' }}>-FC {Math.abs(getPaymentRowValues(item).grossFC).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
-                                        ) : (
-                                          <><span>FC </span>{getPaymentRowValues(item).grossFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</>
-                                        )}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        {item.status === 'Voided' ? (
-                                          <span style={{ color: '#94a3b8', textDecoration: 'line-through' }}>$ 0.00</span>
-                                        ) : item.transactionType === 'Refund' ? (
-                                          <span style={{ color: '#b91c1c', fontWeight: 'bold' }}>-$ {Math.abs(getPaymentRowValues(item).grossUSD).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
-                                        ) : item.modes === 'Credit-Account' ? (
-                                          <span style={{ color: '#3730a3', fontWeight: 'bold' }}>$ {(parseFloat(item.PaymentReceivedUSD || item.amount || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
-                                        ) : (
-                                          <><span>$ </span>{getPaymentRowValues(item).grossUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</>
-                                        )}
-                                      </td>
-                                      <td style={{ border: '1px solid gray', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                        <span>$ </span>{getPaymentRowValues(item).credit.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
-                                      </td>
-                                    </>
-                                  )
-                                    : null
-                                }
-                              </tr>
-                            )
+                            scopedPosFiltered.map((item) => (
+                              dayjs(item.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? (
+                                <tr key={item._id}>
+                                  <td style={cellStyle}>
+                                    S-{String(item.factureNumber).padStart(6, '0')}
+                                  </td>
+                                  <td style={cellStyle} colSpan={4}>
+                                    {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
+                                    {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
+                                      <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
+                                        ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                    {formatFC(item.amountTotalFc)}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                    {formatUSD(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)}
+                                  </td>
+                                </tr>
+                              ) : null
+                            ))
                           }
-                          <tr style={{ backgroundColor: '#fcfcfc' }}>
-                            <td style={{ border: '1px solid gray', fontWeight: 'bold' }} colSpan={4}>Payment Received Gross Total</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', fontWeight: 'bold' }}><span>FC </span><span>{isNaN(totalGrossPaymentFC) ? '0.00' : totalGrossPaymentFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', fontWeight: 'bold' }} colSpan={2}><span>$ </span><span>{isNaN(totalGrossPaymentUSD) ? '0.00' : totalGrossPaymentUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                          <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
+                            <td style={cellStyle} colSpan={5}>POS Gross Sales Total</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalGrossPosFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalGrossPosUSD)}</td>
                           </tr>
-                          <tr style={{ backgroundColor: '#fff5f5' }}>
-                            <td style={{ border: '1px solid gray', color: '#d32f2f', fontWeight: 'bold' }} colSpan={4}>Payment Return Change Total (Cash Returned)</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', color: '#d32f2f', fontWeight: 'bold' }}><span>-FC </span><span>{isNaN(totalReturnPaymentFC) ? '0.00' : totalReturnPaymentFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', color: '#d32f2f', fontWeight: 'bold' }} colSpan={2}><span>-$ </span><span>{isNaN(totalReturnPaymentUSD) ? '0.00' : totalReturnPaymentUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                          <tr style={{ backgroundColor: '#fff5f5', fontWeight: 'bold', color: '#d32f2f' }}>
+                            <td style={cellStyle} colSpan={5}>POS Refund Total (Cash Returned)</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(-totalRefundPosFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(-totalRefundPosUSD)}</td>
                           </tr>
-                          <tr style={{ backgroundColor: '#f0f7ff' }}>
-                            <td style={{ border: '1px solid gray', fontWeight: 'bold' }} colSpan={4}>Daily Payment Received Total (Net Cash in Hand)</td>
-                            <td style={{ border: '1px solid gray', width: '100px', textAlign: 'center', fontWeight: 'bold', color: '#1565c0' }}><span>{totalPaymentFC1 < 0 ? '-FC ' + Math.abs(totalPaymentFC1).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 'FC ' + totalPaymentFC1.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            <td style={{ border: '1px solid gray', width: '100px', fontWeight: 'bold', color: '#1565c0' }} colSpan={2}><span>{totalPaymentUSD1 < 0 ? '-$ ' + Math.abs(totalPaymentUSD1).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '$ ' + totalPaymentUSD1.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                          <tr style={{ backgroundColor: '#f0f7ff', fontWeight: 'bold', color: '#1565c0' }}>
+                            <td style={cellStyle} colSpan={5}>POS Received Total (Net Cash in Hand)</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalPosFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalPosUSD)}</td>
+                          </tr>
+                        </tbody>
+                      )
+                    }
+                  </table>
+
+                  {/* SECTION 6: PAYMENT RECEIVED (Independent Table) */}
+                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '12px' }} aria-label="payment-received">
+                    <thead>
+                      <tr>
+                        <th style={{ border: '1px solid #94a3b8', backgroundColor: '#202a5a', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>Payment Received</th>
+                      </tr>
+                      <tr style={{ backgroundColor: '#f1f5f9' }}>
+                        <th style={cellStyle}>#</th>
+                        <th style={cellStyle}>Customer</th>
+                        <th style={cellStyle}>Description</th>
+                        <th style={cellStyle}>Reference</th>
+                        <th style={{ ...cellStyle, width: '120px', textAlign: 'right' }}>Total FC</th>
+                        <th style={{ ...cellStyle, width: '120px', textAlign: 'right' }}>Total $</th>
+                        <th style={{ ...cellStyle, width: '100px', textAlign: 'right' }}>Credit</th>
+                      </tr>
+                    </thead>
+                    {
+                      user.data.role === 'CEO' && (
+                        <tbody>
+                          {
+                            scopedFilterTotalPayment.map((item) => (
+                              dayjs(item.paymentDate).format('YYYY-MM-DD') === rowIsoDate ? (
+                                <tr key={item._id}>
+                                  <td style={{ ...cellStyle, opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    PAY-{String(item.paymentNumber).padStart(6, '0')}
+                                    {String(item.modes || '').toLowerCase().includes('bank') && (
+                                      <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '5px' }}>
+                                        BANK
+                                      </span>
+                                    )}
+                                    {item.transactionType === 'Refund' && (
+                                      <span style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
+                                        REFUND
+                                      </span>
+                                    )}
+                                    {item.status === 'Voided' && (
+                                      <span style={{ backgroundColor: '#f1f5f9', color: '#64748b', textDecoration: 'line-through', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
+                                        VOIDED
+                                      </span>
+                                    )}
+                                    {item.status === 'Pending' && (
+                                      <span style={{ backgroundColor: '#fef3c7', color: '#92400e', padding: '2px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
+                                        PENDING
+                                      </span>
+                                    )}
+                                  </td>
+                                  <td style={{ ...cellStyle, opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
+                                  </td>
+                                  <td style={{ ...cellStyle, opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {item.modes !== undefined ? item.modes.toUpperCase() : ''}  {' | ' + (item.description || '')}
+                                    {item.transactionType !== 'Refund' && item.status !== 'Voided' && (item.returnUSD > 0 || item.returnFC > 0) && (
+                                      <div style={{ fontSize: '11px', color: '#c62828', fontWeight: 'bold' }}>
+                                        Return Change: {item.returnUSD > 0 ? `${formatUSD(item.returnUSD)} ` : ''}{item.returnFC > 0 ? formatFC(item.returnFC) : ''}
+                                      </div>
+                                    )}
+                                  </td>
+                                  <td style={{ ...cellStyle, opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {item.TotalAmount?.map((Item, i) => (
+                                      <p key={i} style={{ margin: 0 }}>
+                                        <span>{Item.prefix || (item.reason === "Project" ? "P-" : "INV-")}{String(Item.Ref).padStart(6, '0')}:  {item.transactionType === 'Refund' ? '-' : ''}${Item.total !== undefined ? Item.total : 0}</span>
+                                      </p>
+                                    ))}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {item.status === 'Voided' ? (
+                                      <span style={{ color: '#94a3b8', textDecoration: 'line-through' }}>FC 0.00</span>
+                                    ) : item.transactionType === 'Refund' && getPaymentRowValues(item).grossFC < 0 ? (
+                                      <span style={{ color: '#b91c1c', fontWeight: 'bold' }}>{formatFC(getPaymentRowValues(item).grossFC)}</span>
+                                    ) : (
+                                      formatFC(getPaymentRowValues(item).grossFC)
+                                    )}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {item.status === 'Voided' ? (
+                                      <span style={{ color: '#94a3b8', textDecoration: 'line-through' }}>$ 0.00</span>
+                                    ) : item.transactionType === 'Refund' ? (
+                                      <span style={{ color: '#b91c1c', fontWeight: 'bold' }}>{formatUSD(getPaymentRowValues(item).grossUSD)}</span>
+                                    ) : (
+                                      formatUSD(getPaymentRowValues(item).grossUSD)
+                                    )}
+                                  </td>
+                                  <td style={{ ...cellStyle, textAlign: 'right', opacity: item.status === 'Voided' ? 0.6 : 1 }}>
+                                    {formatUSD(getPaymentRowValues(item).credit)}
+                                  </td>
+                                </tr>
+                              ) : null
+                            ))
+                          }
+                          <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
+                            <td style={cellStyle} colSpan={4}>Payment Received Gross Total</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalGrossPaymentFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }} colSpan={2}>{formatUSD(totalGrossPaymentUSD)}</td>
+                          </tr>
+                          <tr style={{ backgroundColor: '#fff5f5', fontWeight: 'bold', color: '#d32f2f' }}>
+                            <td style={cellStyle} colSpan={4}>Payment Return Change Total (Cash Returned)</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(-totalReturnPaymentFC)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }} colSpan={2}>{formatUSD(-totalReturnPaymentUSD)}</td>
+                          </tr>
+                          <tr style={{ backgroundColor: '#f0f7ff', fontWeight: 'bold', color: '#1565c0' }}>
+                            <td style={cellStyle} colSpan={4}>Daily Payment Received Total (Net Collections)</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalPaymentFC1)}</td>
+                            <td style={{ ...cellStyle, textAlign: 'right' }} colSpan={2}>{formatUSD(totalPaymentUSD1)}</td>
                           </tr>
                         </tbody>
                       )
@@ -1304,101 +1412,104 @@ function DailyExpenseAdminView() {
                   </table>
                   {
                     user.data.role === 'CEO' && (
-                      <section style={{ position: 'relative', float: 'right', marginBottom: '5px' }}>
-                        <Card sx={{ width: '600px', color: 'gray', marginBottom: '5px' }}>
+                      <section className="daily-summary-card" style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '10px', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
+                        <Card sx={{ width: '600px', color: '#1e293b', marginBottom: '5px', border: '1px solid #94a3b8' }}>
                           <CardContent sx={{ justifyContent: 'center' }}>
                             <table style={{ marginBottom: '5px', borderCollapse: 'collapse', width: '100%' }}>
                               <thead>
                                 <tr>
-                                  <th colSpan={3} style={{ textAlign: 'center', fontSize: '20px' }}>Summary</th>
+                                  <th colSpan={3} style={{ textAlign: 'center', fontSize: '18px', padding: '6px', backgroundColor: '#1e3a8a', color: '#ffffff' }}>
+                                    Summary — {dayjs(row).format('DD/MM/YYYY')}
+                                  </th>
                                 </tr>
-                                <tr>
-                                  <th></th>
-                                  <th style={{ border: '1px solid black' }}>Total (FC)</th>
-                                  <th style={{ border: '1px solid black' }}>Total ($)</th>
+                                <tr style={{ backgroundColor: '#f1f5f9' }}>
+                                  <th style={{ border: '1px solid #334155', padding: '5px' }}></th>
+                                  <th style={{ border: '1px solid #334155', padding: '5px', textAlign: 'right' }}>Total (FC)</th>
+                                  <th style={{ border: '1px solid #334155', padding: '5px', textAlign: 'right' }}>Total ($)</th>
                                 </tr>
                               </thead>
                               <tbody>
                                 <tr>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Cash</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span><span>{totalCashFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span><span>{totalCashUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                  <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Cash</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(totalCashFC)}</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(totalCashUSD)}</td>
                                 </tr>
                                 <tr>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Total Expense</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span>{totalDayFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span>{totalDay.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                                  <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Total Expense</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(totalDayFC)}</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(totalDay)}</td>
                                 </tr>
                                 <tr>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Total Item Purchase</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span>{totalItemPurchaseFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span>{totalItemPurchase.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                                  <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Total Item Purchase</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(totalItemPurchaseFC)}</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(totalItemPurchase)}</td>
                                 </tr>
                                 <tr>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Total PayRoll</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span>{totalPayRollDailyFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span>{totalPayRollDaily.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                                  <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Total PayRoll</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(totalPayRollDailyFC)}</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(totalPayRollDaily)}</td>
                                 </tr>
                                 <tr>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Total Payment Received</td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>{totalEnterFc < 0 ? '-FC ' + Math.abs(totalEnterFc).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 'FC ' + totalEnterFc.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                  <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>{totalEnter < 0 ? '-$ ' + Math.abs(totalEnter).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '$ ' + totalEnter.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                  <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Total Payment Received</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(totalEnterFc)}</td>
+                                  <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(totalEnter)}</td>
                                 </tr>
                               </tbody>
                               {
-                                filterTotal2.map((row) => (
-                                  <tbody key={row._id}>
+                                filterTotal2.map((docRow) => (
+                                  <tbody key={docRow._id}>
                                     {
-                                      row.status !== undefined || row.status === 'Closed' ?
-                                        <tr>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Amount Return</td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span>{row.returnAmountFC !== undefined ? (parseFloat(row.returnAmountFC) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span>{row.returnAmountUSD !== undefined ? (parseFloat(row.returnAmountUSD) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
+                                      docRow.status === 'Close' ? (
+                                        <>
+                                          <tr>
+                                            <td style={{ textAlign: 'left', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>Amount Return</td>
+                                            <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatFC(docRow.returnAmountFC)}</td>
+                                            <td style={{ textAlign: 'right', fontSize: '16px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(docRow.returnAmountUSD)}</td>
+                                          </tr>
+                                          <tr style={{ backgroundColor: '#f0fdf4', fontWeight: 'bold' }}>
+                                            <td style={{ textAlign: 'left', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>Remaining (Closed)</td>
+                                            <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatFC(docRow.RemainingAmountFC)}</td>
+                                            <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(docRow.RemainingAmountUSD)}</td>
+                                          </tr>
+                                        </>
+                                      ) : (
+                                        <tr style={{ backgroundColor: '#eff6ff', fontWeight: 'bold' }}>
+                                          <td style={{ textAlign: 'left', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>Remaining</td>
+                                          <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatFC(RemainingFC)}</td>
+                                          <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(RemainingUSD)}</td>
                                         </tr>
-                                        : null
+                                      )
                                     }
                                   </tbody>
                                 ))
                               }
-                              {
-                                filterTotal2.map((row) => (
-                                  <tbody key={row._id}>
-                                    {
-                                      row.status !== undefined || row.status === 'Closed' ?
-                                        <tr>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Remaining</td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>FC </span>{row.RemainingAmountFC !== undefined ? (parseFloat(row.RemainingAmountFC) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>$ </span>{row.RemainingAmountUSD !== undefined ? (parseFloat(row.RemainingAmountUSD) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                        </tr>
-                                        :
-                                        <tr>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}>Remaining</td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>{RemainingFC < 0 ? '-FC ' + Math.abs(RemainingFC).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 'FC ' + RemainingFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                          <td style={{ textAlign: 'left', fontSize: '20px', border: '1px solid black' }}><span>{RemainingUSD < 0 ? '-$ ' + Math.abs(RemainingUSD).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '$ ' + RemainingUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                        </tr>
-                                    }
-                                  </tbody>
-                                ))
-                              }
-                              <tbody>
+                              {filterTotal2.length === 0 && (
+                                <tbody>
+                                  <tr style={{ backgroundColor: '#eff6ff', fontWeight: 'bold' }}>
+                                    <td style={{ textAlign: 'left', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>Remaining</td>
+                                    <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatFC(RemainingFC)}</td>
+                                    <td style={{ textAlign: 'right', fontSize: '17px', padding: '6px', border: '1px solid #334155' }}>{formatUSD(RemainingUSD)}</td>
+                                  </tr>
+                                </tbody>
+                              )}
+                              <tbody className="no-print">
                                 {
-                                  filterTotal2.map((row) => (
-                                    <tr key={row._id}>
-                                      <td colSpan={3}>
+                                  filterTotal2.map((docRow) => (
+                                    <tr key={docRow._id}>
+                                      <td colSpan={3} style={{ paddingTop: '8px' }}>
                                         {
-                                          row.status !== undefined ?
-                                            <>
-                                              {
-                                                row.status !== 'Close' ?
-                                                  <button onClick={() => handleOpenViewStatus(row._id)} className='btnCustomer' style={{ width: '100%' }}>Edit</button>
-                                                  :
-                                                  <p style={{ width: '100%', textAlign: 'center' }}>Closed</p>
-                                              }
-                                            </>
-                                            :
-                                            <>
-                                              <button onClick={() => handleOpenViewStatus(row._id)} className='btnCustomer' style={{ width: '100%' }}>Cash Out</button>
-                                            </>
+                                          docRow.status === 'Close' ? (
+                                            <p style={{ width: '100%', textAlign: 'center', margin: 0, fontWeight: 'bold', color: '#166534' }}>Closed</p>
+                                          ) : (
+                                            <div style={{ display: 'flex', gap: '8px' }}>
+                                              <button onClick={() => handleOpenViewStatus(docRow._id)} className='btnCustomer' style={{ width: '50%' }}>
+                                                {docRow.status ? 'Edit Close-Out' : 'Cash Out'}
+                                              </button>
+                                              <button onClick={handleOpenViewNextDay} className='btnCustomer' style={{ width: '50%', backgroundColor: '#1e3a8a' }}>
+                                                Carry Forward to Next Day
+                                              </button>
+                                            </div>
+                                          )
                                         }
                                       </td>
                                     </tr>
@@ -1411,6 +1522,10 @@ function DailyExpenseAdminView() {
                       </section>
                     )}
 
+                  {/* Print-Only Footer */}
+                  <div className="print-only" style={{ display: 'none', marginTop: '12px' }}>
+                    <PrintFooter branchId={filterTotal2[0]?.branchId || 'HQ'} />
+                  </div>
                 </div>
               </Box>
             </Collapse>
@@ -1581,25 +1696,28 @@ function DailyExpenseAdminView() {
                     />
                   </section>
                   <div style={{ width: '100%', marginTop: '10px', height: 'calc(100vh - 270px)', overflow: 'hidden', overflowY: "auto" }}>
-                    <Table aria-label="collapsible table">
+                    <Table aria-label="collapsible table" size="small">
                       <TableHead>
-                        <TableRow>
-                          <TableCell sx={{ padding: '1px' }}>#</TableCell>
-                          <TableCell sx={{ padding: '1px' }}>Date</TableCell>
-                          <TableCell sx={{ padding: '1px' }}>Created By</TableCell>
-                          <TableCell sx={{ padding: '1px' }}>Total</TableCell>
+                        <TableRow sx={{ backgroundColor: '#f8fafc' }}>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700, width: 48 }}>#</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }}>Date</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }}>Created By</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }}>Opening (FC)</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }}>Opening ($)</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }}>Status</TableCell>
+                          <TableCell sx={{ padding: '6px', fontWeight: 700 }} align="center">Edit</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         {newArrayCash.map((row, i) => (
-                          <RowCash key={i} row={row} />
+                          <RowCash key={row._id || i} row={row} />
                         ))}
                       </TableBody>
                     </Table>
                   </div>
                 </TabPanel>
                 <TabPanel value="3" sx={{ backgroundColor: 'white' }}>
-                  <div style={{ marginBottom: '5px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0px' }}>
+                  <div style={{ marginBottom: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
 
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                       <DemoContainer components={['DatePicker', 'DatePicker']}>
@@ -1613,7 +1731,26 @@ function DailyExpenseAdminView() {
                         />
                       </DemoContainer>
                     </LocalizationProvider>
-                    <PrintTooltip title="Print">
+
+                    <ToggleButtonGroup
+                      size="small"
+                      exclusive
+                      value={cashScope}
+                      onChange={(e, val) => { if (val) setCashScope(val); }}
+                      aria-label="Payment method scope"
+                    >
+                      <ToggleButton value="ALL" sx={{ textTransform: 'none', fontWeight: 700, px: 1.5 }}>
+                        All Liquid Funds
+                      </ToggleButton>
+                      <ToggleButton value="CASH" sx={{ textTransform: 'none', fontWeight: 700, px: 1.5 }}>
+                        Physical Cash Only
+                      </ToggleButton>
+                      <ToggleButton value="BANK" sx={{ textTransform: 'none', fontWeight: 700, px: 1.5 }}>
+                        Bank / Mobile Money
+                      </ToggleButton>
+                    </ToggleButtonGroup>
+
+                    <PrintTooltip title="Print A4 Daily Cash Report">
                       <IconButton onClick={handlePrint}>
                         <LocalPrintshop />
                       </IconButton>
@@ -1626,10 +1763,10 @@ function DailyExpenseAdminView() {
                           filterTotal2.map((row2) => (
                             <div key={row2._id}>
                               {
-                                dayjs(row2.cashDate).format('DD/MM') === dayjs(row).format('DD/MM') ?
+                                dayjs(row2.cashDate).format('YYYY-MM-DD') === dayjs(row).format('YYYY-MM-DD') ?
                                   <div style={{ display: 'flex', alignItems: 'center', textAlign: 'center', justifyContent: 'right' }}>
-                                    <Typography><span style={{ color: 'gray', fontSize: '20px' }}>Today's cash </span></Typography>
-                                    <EditTooltip title="Edit" placement='right'>
+                                    <Typography><span style={{ color: '#1e3a8a', fontSize: '17px', fontWeight: 700 }}>Today&apos;s cash </span></Typography>
+                                    <EditTooltip title="Edit Today's Cash" placement='right'>
                                       <span style={{ color: 'gray', fontSize: '20px' }}>
                                         <IconButton onClick={() => handleOpenView(row2._id)}  >
                                           <Edit />
@@ -1725,145 +1862,20 @@ function DailyExpenseAdminView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <DailyCashModal
         open={open}
         onClose={handleCloseView}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box sx={{ ...style, width: 1000 }}>
-          <ViewTooltip title="Close" placement='left'>
-            <IconButton onClick={handleCloseView} style={{ position: 'relative', float: 'right' }}>
-              <Close style={{ color: '#202a5a' }} />
-            </IconButton>
-          </ViewTooltip>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            Today's Cash
-          </Typography>
-          <form onSubmit={handleSubmitUpdate}>
-            <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2}>
-              <Grid item xs={12}>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DatePicker']}>
-                    <DatePicker
-                      name='cashDate'
-                      label='Date'
-                      value={dayjs(cashDate)}
-                      onChange={(date) => setCashDate(date)}
-                      sx={{ width: '100%', backgroundColor: 'white' }}
-                      format='DD/MM/YYYY'
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Grid>
-              <Grid item xs={11}>
-                <TableContainer sx={{ height: 200, width: '100%', padding: '10px', overflowX: 'hidden' }}>
-                  <table className='tableInfo10'>
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Amount FC</th>
-                        <th>Rate</th>
-                        <th>Total $</th>
-                        <th>Note</th>
-                        <th></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {
-                        amount ?
-                          amount.map((row, i) => (
-                            <tr key={row.idRow}>
-                              <td><DragIndicatorRounded /></td>
-                              <td>
-                                {
-                                  row.amountFC !== 0 && row.total !== 0 ?
-                                    (
-                                      <TextField
-                                        required={row.amountFC === 0 && row.total === 0}
-                                        name='amountFC' id='amountFC'
-                                        onChange={(e) => handleChangeAmount(e, i)}
-                                        value={row.amountFC}
-                                        size="small"
-                                        sx={{ width: '130px', backgroundColor: 'white' }}
-                                      />
-                                    )
-                                    : (
-                                      <TextField
-                                        required
-                                        name='amountFC' id='amountFC'
-                                        onChange={(e) => handleChangeAmount(e, i)}
-                                        size="small"
-                                        sx={{ width: '130px', backgroundColor: 'white' }}
-                                      />
-                                    )
-                                }
-                              </td>
-                              <td>
-                                <TextField
-                                  disabled
-                                  name='rate' id='rate'
-                                  value={row.rate}
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <TextField
-                                  required
-                                  name='amountUsd' id='amountUsd'
-                                  value={row.amountUsd}
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td hidden id='amountTotalInvoice'>{row.total}</td>
-                              <td>
-                                <TextField
-                                  name='note' id='note'
-                                  value={row.note !== undefined ? row.note : ''}
-                                  onChange={(e) => handleChangeAmount(e, i)}
-                                  size="small"
-                                  sx={{ width: '300px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <LightTooltip title="Delete">
-                                  <IconButton onClick={() => deleteItem(row.idRow)} >
-                                    <Delete style={{ cursor: 'pointer', color: 'red' }} />
-                                  </IconButton>
-                                </LightTooltip>
-                              </td>
-                            </tr>
-                          ))
-                          : ''
-                      }
-                      <tr>
-                        <td colSpan={3}>Total</td>
-                        <td>{totalCashInfo}</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </TableContainer>
-
-              </Grid>
-              <Grid item xs={1}>
-                <ViewTooltip title="Add" placement="bottom">
-                  <IconButton onClick={addItem} >
-                    <Add className='btn1' style={{ fontSize: '40px' }} />
-                  </IconButton>
-                </ViewTooltip>
-              </Grid>
-              <br />
-              <Grid item xs={12}>
-                <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button>
-              </Grid>
-            </Grid>
-          </form>
-        </Box>
-      </Modal>
+        mode="edit"
+        cashId={viewId}
+        initialDate={startDate}
+        dailyRate={rate}
+        userName={user?.data?.userName || ''}
+        allCashDocs={cash}
+        onSaved={async () => {
+          invalidateCache('/cash');
+          await fetchCashData();
+        }}
+      />
       <Modal
         open={openOption}
         onClose={handleCloseViewOption}
@@ -2094,133 +2106,29 @@ function DailyExpenseAdminView() {
 
         </Box>
       </Modal>
-      <Modal
+      <DailyCashModal
         open={openNextDay}
         onClose={handleCloseViewNextDay}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
-      >
-        <Box sx={{ ...style, width: 1000 }}>
-          <ViewTooltip title="Close" placement='left'>
-            <IconButton onClick={handleCloseViewNextDay} style={{ position: 'relative', float: 'right' }}>
-              <Close style={{ color: '#202a5a' }} />
-            </IconButton>
-          </ViewTooltip>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            Today's Cash
-          </Typography>
-          <form>
-            <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2}>
-              <Grid item xs={12}>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DatePicker']}>
-                    <DatePicker
-                      name='cashDate'
-                      label='Date'
-                      value={dayjs(cashDate)}
-                      onChange={(date) => setCashDate(date)}
-                      sx={{ width: '100%', backgroundColor: 'white' }}
-                      format='DD/MM/YYYY'
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
-              </Grid>
-              <Grid item xs={11}>
-                <TableContainer sx={{ height: 200, width: '100%', padding: '10px', overflowX: 'hidden' }}>
-                  <table className='tableInfo10'>
-                    <thead>
-                      <tr>
-                        <th>#</th>
-                        <th>Amount FC</th>
-                        <th>Rate</th>
-                        <th>Total $</th>
-                        <th>Note</th>
-                        <th>Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {
-                        amount1 ?
-                          amount1.map((row, i) => (
-                            <tr key={row.idRow}>
-                              <td><DragIndicatorRounded /></td>
-                              <td>
-                                <TextField
-                                  required
-                                  name='amountFC' id='amountFC'
-                                  value={row.amountFC}
-                                  onChange={(e) => handleChangeAmount1(e, i)}
-                                  size="small"
-                                  sx={{ width: '130px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <TextField
-                                  disabled
-                                  name='rate' id='rate'
-                                  value={row.rate}
-                                  onChange={(e) => handleChangeAmount1(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <TextField
-                                  required
-                                  name='amountUsd' id='amountUsd'
-                                  value={row.amountUsd}
-                                  onChange={(e) => handleChangeAmount1(e, i)}
-                                  size="small"
-                                  sx={{ width: '100px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td hidden id='amountTotalInvoice'>{row.total}</td>
-                              <td>
-                                <TextField
-                                  name='note' id='note'
-                                  value={row.note}
-                                  onChange={(e) => handleChangeAmount1(e, i)}
-                                  size="small"
-                                  sx={{ width: '300px', backgroundColor: 'white' }}
-                                />
-                              </td>
-                              <td>
-                                <LightTooltip title="Delete">
-                                  <IconButton onClick={() => deleteItem1(row.idRow)} >
-                                    <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
-                                  </IconButton>
-                                </LightTooltip>
-                              </td>
-                            </tr>
-                          ))
-                          : ''
-                      }
-                      <tr>
-                        <td colSpan={3}>
-                          Total
-                        </td>
-                        <td><span>$</span></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </TableContainer>
-
-              </Grid>
-              <Grid item xs={1}>
-                <ViewTooltip title="Add" placement="bottom">
-                  <IconButton onClick={addItem1} >
-                    <Add className='btn1' style={{ fontSize: '40px' }} />
-                  </IconButton>
-                </ViewTooltip>
-              </Grid>
-              <br />
-              <Grid item xs={12}>
-                <button className='btnCustomer6' style={{ width: '100%' }}>Save</button>
-              </Grid>
-            </Grid>
-          </form>
-        </Box>
-      </Modal>
+        mode="create"
+        initialDate={dayjs(startDate).add(1, 'day').toDate()}
+        dailyRate={rate}
+        userName={user?.data?.userName || ''}
+        allCashDocs={cash}
+        yesterdayRemaining={{
+          fc: RemainingFC,
+          usd: RemainingUSD,
+          dateLabel: dayjs(startDate).format('DD/MM/YYYY'),
+          source: 'Closing Remaining',
+        }}
+        onSaved={async () => {
+          invalidateCache('/cash');
+          await fetchCashData();
+        }}
+        onSwitchToEdit={(existingId) => {
+          setOpenNextDay(false);
+          handleOpenView(existingId);
+        }}
+      />
     </div>
   )
 }

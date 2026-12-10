@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9419],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[4841],{
 
 /***/ 40530
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -431,6 +431,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 51365
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+}), 'History'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 62430
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -444,6 +464,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"
 }), 'HourglassEmpty'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 47922
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2m-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m13-6v11c0 1.1-.9 2-2 2H4v-2h17V7z"
+}), 'Payments'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -1718,7 +1758,7 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 69419
+/***/ 64841
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -1861,14 +1901,8 @@ var PersonOffRounded = __webpack_require__(79030);
 var Person2Outlined = __webpack_require__(7078);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Assignment.js
 var Assignment = __webpack_require__(17332);
-;// ./node_modules/@mui/icons-material/esm/Payments.js
-"use client";
-
-
-
-/* harmony default export */ const Payments = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2m-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m13-6v11c0 1.1-.9 2-2 2H4v-2h17V7z"
-}), 'Payments'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Payments.js
+var Payments = __webpack_require__(47922);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/EditNote.js
 var EditNote = __webpack_require__(81757);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Send.js
@@ -1889,14 +1923,8 @@ var Cancel = __webpack_require__(8047);
 var Add = __webpack_require__(99682);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Close.js
 var Close = __webpack_require__(17809);
-;// ./node_modules/@mui/icons-material/esm/History.js
-"use client";
-
-
-
-/* harmony default export */ const History = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
-}), 'History'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/History.js
+var History = __webpack_require__(51365);
 ;// ./node_modules/@mui/icons-material/esm/Save.js
 "use client";
 
@@ -3696,7 +3724,7 @@ function InvoiceViewAdmin() {
     count: statusCounts.partiallyPaid,
     color: '#d97706',
     bgLight: '#fef3c7',
-    icon: /*#__PURE__*/react.createElement(Payments, {
+    icon: /*#__PURE__*/react.createElement(Payments/* default */.A, {
       sx: {
         fontSize: 15,
         color: '#d97706'
@@ -4369,7 +4397,7 @@ function InvoiceViewAdmin() {
       fontWeight: 700
     }
   }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    icon: /*#__PURE__*/react.createElement(History, {
+    icon: /*#__PURE__*/react.createElement(History/* default */.A, {
       sx: {
         fontSize: 18
       }
@@ -4712,7 +4740,7 @@ function InvoiceViewAdmin() {
       title: "Previously sent on ".concat(dayjs_min_default()(prevSent.sentAt).format('DD/MM/YYYY HH:mm'), " by ").concat(prevSent.sentBy || 'GG')
     }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
       size: "small",
-      icon: /*#__PURE__*/react.createElement(History, {
+      icon: /*#__PURE__*/react.createElement(History/* default */.A, {
         sx: {
           fontSize: '12px !important'
         }

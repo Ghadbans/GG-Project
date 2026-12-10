@@ -371,7 +371,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 33541
+/***/ 67110
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -382,8 +382,68 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M11 18c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2m-2-8c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0-6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m6 4c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
-}), 'DragIndicatorRounded'));
+  d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"
+}), 'Delete'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 51365
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+}), 'History'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 47922
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 14V6c0-1.1-.9-2-2-2H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2m-9-1c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m13-6v11c0 1.1-.9 2-2 2H4v-2h17V7z"
+}), 'Payments'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 19201
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M17 2H7c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 4H7V4h10zm3 16H4c-1.1 0-2-.9-2-2v-1h20v1c0 1.1-.9 2-2 2m-1.47-11.81C18.21 9.47 17.49 9 16.7 9H7.3c-.79 0-1.51.47-1.83 1.19L2 18h20zM9.5 16h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5"
+}), 'PointOfSale'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -1645,33 +1705,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(80099);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(99682);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(17809);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(33541);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(32005);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(20889);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(40301);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_48___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_48__);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(20453);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_49___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_49__);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(1835);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(53071);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(48484);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(61087);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(601);
-/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(33829);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(82299);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(95236);
-/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(2650);
-/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(353);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_62___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_62__);
-/* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(77438);
-/* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(61296);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(8659);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(32005);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(20889);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(40301);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_47__);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_48___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_48__);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(1835);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(53071);
+/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(33829);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(82299);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(95236);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(2650);
+/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(353);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_57___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_57__);
+/* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(77438);
+/* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(61296);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(8659);
+/* harmony import */ var _PageView_DailyExpenses_DailyCashModal__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(19017);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -1693,6 +1749,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -1881,11 +1938,11 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .Ay
   };
 });
 function DailyExpenses() {
-  var _expensesView$Create, _expensesView$account, _expensesView$expense, _expensesView$expense2, _expensesView$expense3, _expensesView$expense4, _expensesView$expense5, _expensesView$expense6, _expensesView$account2, _expensesView$Create2;
+  var _expensesView$Create, _expensesView$account, _expensesView$expense, _expensesView$expense2, _expensesView$expense3, _expensesView$expense4, _expensesView$expense5, _expensesView$expense6, _expensesView$account2, _expensesView$Create2, _user$data;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_9__/* .useNavigate */ .Zp)();
-  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_60__/* .useIsMobile */ .al)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_43__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_43__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_44__/* .selectCurrentUser */ .xu);
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .useIsMobile */ .al)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_42__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_42__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .selectCurrentUser */ .xu);
   var hasTvaValue = item => {
     return !!(item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA);
   };
@@ -1906,7 +1963,7 @@ function DailyExpenses() {
             var res = yield axios__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_44__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -1927,7 +1984,7 @@ function DailyExpenses() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_44__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
@@ -2055,7 +2112,7 @@ function DailyExpenses() {
           var _item$expenseCategory, _item$accountNameInfo, _item$accountNameInfo2;
           return _objectSpread(_objectSpread({}, item), {}, {
             id: item._id,
-            dataField: dayjs__WEBPACK_IMPORTED_MODULE_48___default()(item.expenseDate).format('DD/MM/YYYY'),
+            dataField: dayjs__WEBPACK_IMPORTED_MODULE_47___default()(item.expenseDate).format('DD/MM/YYYY'),
             category: ((_item$expenseCategory = item.expenseCategory) === null || _item$expenseCategory === void 0 ? void 0 : _item$expenseCategory.expensesCategory) || item.expenseCategory || '',
             name: ((_item$accountNameInfo = item.accountNameInfo) === null || _item$accountNameInfo === void 0 ? void 0 : _item$accountNameInfo.name) || '',
             employee: Array.isArray(item.employeeName) && item.employeeName.length > 0 ? item.employeeName.map(row => row.employee || row.name || (typeof row === 'string' ? row : '')).filter(Boolean).join(', ') : typeof item.employee === 'string' ? item.employee : ((_item$accountNameInfo2 = item.accountNameInfo) === null || _item$accountNameInfo2 === void 0 ? void 0 : _item$accountNameInfo2.name) || ''
@@ -2105,7 +2162,7 @@ function DailyExpenses() {
         try {
           var _resCash$data;
           var resCash = yield axios__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A.get(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m + '/cash');
-          (_resCash$data = resCash.data) === null || _resCash$data === void 0 || (_resCash$data = _resCash$data.data) === null || _resCash$data === void 0 || _resCash$data.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.cashDate).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_48___default()(cashDate).format('DD/MM/YYYY')).map(row => setRelatedDate(row.cashDate));
+          (_resCash$data = resCash.data) === null || _resCash$data === void 0 || (_resCash$data = _resCash$data.data) === null || _resCash$data === void 0 || _resCash$data.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_47___default()(row.cashDate).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_47___default()(cashDate).format('DD/MM/YYYY')).map(row => setRelatedDate(row.cashDate));
         } catch (error) {
           console.error('Connection error:', error);
         }
@@ -2137,12 +2194,12 @@ function DailyExpenses() {
   var Create = {
     person: user.data.userName,
     cashNumber: "C-00" + cashNumber,
-    dateComment: dayjs__WEBPACK_IMPORTED_MODULE_48___default()(cashDate).format('DD/MM/YYYY')
+    dateComment: dayjs__WEBPACK_IMPORTED_MODULE_47___default()(cashDate).format('DD/MM/YYYY')
   };
   {/** Cash start */}
   var addItem = () => {
     setAmount([...amount, {
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A)(),
+      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A)(),
       amountFC: 0,
       amountUsd: 0,
       rate: 0,
@@ -2525,7 +2582,7 @@ function DailyExpenses() {
     expensesView = _useState64[0],
     setExpensesView = _useState64[1];
   var printExpenseRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
-  var handlePrintExpense = (0,react_to_print__WEBPACK_IMPORTED_MODULE_62__.useReactToPrint)({
+  var handlePrintExpense = (0,react_to_print__WEBPACK_IMPORTED_MODULE_57__.useReactToPrint)({
     content: () => printExpenseRef.current,
     documentTitle: "Expense_D-".concat(String((expensesView === null || expensesView === void 0 ? void 0 : expensesView.expenseNumber) || 0).padStart(6, '0')),
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .no-print { display: none !important; } }"
@@ -2650,12 +2707,12 @@ function DailyExpenses() {
         top: '120px',
         textAlign: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
       sx: {
         width: '100%',
         py: 1
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       type: "expenses",
       data: expenses,
       searchPlaceholder: "Search expenses by category, note, amount...",
@@ -2701,13 +2758,13 @@ function DailyExpenses() {
     sx: {
       flexGrow: 1
     }
-  }, "Daily Expenses"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
+  }, "Daily Expenses"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -2748,7 +2805,7 @@ function DailyExpenses() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
     style: {
       position: 'absolute',
       right: '10px',
@@ -2812,10 +2869,10 @@ function DailyExpenses() {
     className: "btnCustomer"
   }, " View by Category"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     sx: {
-      height: (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_60__/* .isNativeMobile */ .g1)() ? 'auto' : 600,
+      height: (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .isNativeMobile */ .g1)() ? 'auto' : 600,
       width: '100%'
     }
-  }, (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_60__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
     type: "expenses",
     data: expenses,
     searchPlaceholder: "Search expenses by category, note, amount...",
@@ -2825,7 +2882,7 @@ function DailyExpenses() {
     totalCount: totalItemCount,
     onPageChange: setPage,
     loading: loadingData
-  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_50__/* .DataGrid */ .zh, {
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_49__/* .DataGrid */ .zh, {
     paginationMode: "server",
     rowCount: totalItemCount,
     paginationModel: {
@@ -2836,7 +2893,7 @@ function DailyExpenses() {
     rows: expenses,
     columns: columns,
     slots: {
-      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_51__/* .GridToolbar */ .O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_50__/* .GridToolbar */ .O
     },
     onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
     slotProps: {
@@ -2990,12 +3047,12 @@ function DailyExpenses() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3124,7 +3181,7 @@ function DailyExpenses() {
     style: {
       zIndex: 1000
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3153,7 +3210,7 @@ function DailyExpenses() {
         marginBottom: '20px'
       }
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintHeader__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintHeader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
     branchId: expensesView.branchId || ""
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     sx: {
@@ -3224,7 +3281,7 @@ function DailyExpenses() {
     }
   }, "Expense Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
     colSpan: 3
-  }, dayjs__WEBPACK_IMPORTED_MODULE_48___default()(expensesView.expenseDate).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+  }, dayjs__WEBPACK_IMPORTED_MODULE_47___default()(expensesView.expenseDate).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
     sx: {
       fontWeight: 'bold'
     }
@@ -3325,7 +3382,7 @@ function DailyExpenses() {
     }
   }, "Expense Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
     colSpan: 3
-  }, dayjs__WEBPACK_IMPORTED_MODULE_48___default()(expensesView.expenseDate).format('DD/MM/YYYY')))), expensesView.accountName === 'Office' || expensesView.accountName === 'Home' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
+  }, dayjs__WEBPACK_IMPORTED_MODULE_47___default()(expensesView.expenseDate).format('DD/MM/YYYY')))), expensesView.accountName === 'Office' || expensesView.accountName === 'Home' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
     sx: {
       fontWeight: 'bold'
     }
@@ -3501,7 +3558,7 @@ function DailyExpenses() {
         marginTop: '20px'
       }
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
     branchId: expensesView.branchId || ""
   }))) : null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
     open: ErrorOpenModal,
@@ -3517,12 +3574,12 @@ function DailyExpenses() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -3542,159 +3599,18 @@ function DailyExpenses() {
   }, "Today's cash already being given")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseError
-  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_PageView_DailyExpenses_DailyCashModal__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .Ay, {
     open: open2,
     onClose: handleCloseCash,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 1000
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-    title: "Close",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    onClick: handleCloseCash,
-    style: {
-      position: 'relative',
-      float: 'right'
+    mode: "create",
+    initialDate: cashDate,
+    dailyRate: rate,
+    userName: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '',
+    onSaved: () => {
+      fetchItems(page, searchTerm, filterField, filterValue);
+      fetchAndSaveData();
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Today's Cash"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleSubmitCash
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
-    container: true,
-    style: {
-      alignItems: 'center',
-      padding: '15px'
-    },
-    spacing: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_52__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_55__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_54__/* .DemoContainer */ .j, {
-    components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_53__/* .DatePicker */ .l, {
-    name: "cashDate",
-    label: "Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_48___default()(cashDate),
-    onChange: date => setCashDate(date),
-    format: "DD/MM/YYYY",
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 11
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-    sx: {
-      height: 200,
-      width: '100%',
-      padding: '10px',
-      overflowX: 'hidden'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
-    className: "tableInfo10"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Amount FC"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Rate"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Total $"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Note"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", null, "Action"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, amount ? amount.map((row, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
-    key: row.idRow
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    required: true,
-    name: "amountFC",
-    id: "amountFC",
-    onChange: e => handleChangeAmount(e, i),
-    size: "small",
-    sx: {
-      width: '130px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disabled: true,
-    name: "rate",
-    id: "rate",
-    value: row.rate,
-    onChange: e => handleChangeAmount(e, i),
-    size: "small",
-    sx: {
-      width: '100px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    required: true,
-    name: "amountUsd",
-    id: "amountUsd",
-    value: row.amountUsd,
-    onChange: e => handleChangeAmount(e, i),
-    size: "small",
-    sx: {
-      width: '100px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-    hidden: true,
-    id: "amountTotalInvoice"
-  }, row.total), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    name: "note",
-    id: "note",
-    value: row.note,
-    required: true,
-    onChange: e => handleChangeAmount(e, i),
-    size: "small",
-    placeholder: "Please write \"\"POS\"\" for all cash in related to POS ",
-    sx: {
-      width: '300px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(LightTooltip, {
-    title: "Delete"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    onClick: () => deleteItem(row.idRow)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    style: {
-      cursor: 'pointer',
-      color: 'red'
-    }
-  })))))) : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-    colSpan: 3
-  }, "Total"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "$"), totalCash)))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 1
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-    title: "Add",
-    placement: "bottom"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    onClick: addItem
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    className: "btn1",
-    style: {
-      fontSize: '40px'
-    }
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), dayjs__WEBPACK_IMPORTED_MODULE_48___default()(relatedDate).format('DD/MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_48___default()(cashDate).format('DD/MM/YYYY') ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    type: "submit",
-    className: "btnCustomer6",
-    style: {
-      width: '100%'
-    }
-  }, "Save") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-    className: "btnCustomer6",
-    style: {
-      width: '100%',
-      textAlign: 'center'
-    }
-  }, "Saving...")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
     open: loadingOpenModal,
     onClose: handleCloseModal,
     closeAfterTransition: true,
@@ -3708,12 +3624,12 @@ function DailyExpenses() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3796,6 +3712,1354 @@ function DailyExpenses() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 19017
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  lc: () => (/* binding */ computeDualCashSummary),
+  Ay: () => (/* binding */ DailyExpenses_DailyCashModal),
+  xy: () => (/* binding */ formatFC),
+  az: () => (/* binding */ formatUSD),
+  ht: () => (/* binding */ inferCashAccountType),
+  mw: () => (/* binding */ parseCleanNumber)
+});
+
+// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, QUICK_PRESETS, round2
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
+var Modal = __webpack_require__(35406);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
+var Grid = __webpack_require__(8239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Alert/Alert.js + 5 modules
+var Alert = __webpack_require__(36632);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
+var TableContainer = __webpack_require__(33198);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
+var Select = __webpack_require__(2071);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
+var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
+var Tooltip = __webpack_require__(56655);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
+var createSvgIcon = __webpack_require__(20561);
+// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(74848);
+;// ./node_modules/@mui/icons-material/esm/CheckCircle.js
+"use client";
+
+
+
+/* harmony default export */ const CheckCircle = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"
+}), 'CheckCircle'));
+;// ./node_modules/@mui/icons-material/esm/WarningAmber.js
+"use client";
+
+
+
+/* harmony default export */ const WarningAmber = ((0,createSvgIcon/* default */.A)([/*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+}, "0"), /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M13 16h-2v2h2zm0-6h-2v5h2z"
+}, "1")], 'WarningAmber'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Close.js
+var Close = __webpack_require__(17809);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/History.js
+var History = __webpack_require__(51365);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PointOfSale.js
+var PointOfSale = __webpack_require__(19201);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Delete.js
+var Delete = __webpack_require__(67110);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Payments.js
+var Payments = __webpack_require__(47922);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/AccountBalance.js
+var AccountBalance = __webpack_require__(46952);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Add.js
+var Add = __webpack_require__(99682);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/LocalizationProvider/LocalizationProvider.js
+var LocalizationProvider = __webpack_require__(75737);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/DatePicker/DatePicker.js + 61 modules
+var DatePicker = __webpack_require__(48484);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/AdapterDayjs/AdapterDayjs.js
+var AdapterDayjs = __webpack_require__(601);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./node_modules/uuid/dist/esm-browser/v4.js + 3 modules
+var v4 = __webpack_require__(33829);
+// EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
+var react_toastify_esm = __webpack_require__(99571);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/utils/apiCache.js
+var apiCache = __webpack_require__(46986);
+;// ./src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+
+var BANK_ACCOUNT_KEYWORDS = ['WHISH', 'TMB', 'SOFI', 'RAWBANK', 'BANK', 'EQUITY', 'ILLICOCASH', 'MPESA', 'AIRTEL', 'ORANGE'];
+var ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+var QUICK_PRESETS = [{
+  label: '+ Physical Cash',
+  accountType: 'Physical Cash',
+  note: ''
+}, {
+  label: '+ POS Float',
+  accountType: 'POS',
+  note: 'POS'
+}, {
+  label: '+ WHISH',
+  accountType: 'Bank / Mobile Money',
+  note: 'WHISH'
+}, {
+  label: '+ TMB',
+  accountType: 'Bank / Mobile Money',
+  note: 'TMB'
+}, {
+  label: '+ SOFI',
+  accountType: 'Bank / Mobile Money',
+  note: 'SOFI'
+}, {
+  label: '+ RAWBANK',
+  accountType: 'Bank / Mobile Money',
+  note: 'RAWBANK'
+}, {
+  label: '+ JUNIOR',
+  accountType: 'Physical Cash',
+  note: 'JUNIOR'
+}];
+function parseCleanNumber(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+  var cleaned = String(val).replace(/,/g, '').trim();
+  if (!cleaned) return 0;
+  var n = parseFloat(cleaned);
+  return Number.isFinite(n) ? n : 0;
+}
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+function formatUSD(val) {
+  var n = parseCleanNumber(val);
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-$ ".concat(abs) : "$ ".concat(abs);
+}
+function formatFC(val) {
+  var n = parseCleanNumber(val);
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-FC ".concat(abs) : "FC ".concat(abs);
+}
+function inferCashAccountType(row) {
+  if (!row || typeof row !== 'object') return 'Physical Cash';
+  var explicit = String(row.accountType || '').trim();
+  if (ACCOUNT_TYPES.includes(explicit)) return explicit;
+  var noteUpper = String(row.note || '').trim().toUpperCase();
+  if (noteUpper === 'POS') return 'POS';
+  if (BANK_ACCOUNT_KEYWORDS.some(kw => noteUpper === kw || noteUpper.startsWith("".concat(kw, " ")) || noteUpper.includes(kw))) {
+    return 'Bank / Mobile Money';
+  }
+  return 'Physical Cash';
+}
+function computeDualCashSummary(rows) {
+  var list = Array.isArray(rows) ? rows : [];
+  var totalFC = 0;
+  var totalUSD = 0;
+  var buckets = {
+    physicalCash: {
+      fc: 0,
+      usd: 0
+    },
+    posFloat: {
+      fc: 0,
+      usd: 0
+    },
+    bankMobile: {
+      fc: 0,
+      usd: 0
+    }
+  };
+  list.forEach(row => {
+    var fc = parseCleanNumber(row === null || row === void 0 ? void 0 : row.amountFC);
+    var hasExplicitUsd = (row === null || row === void 0 ? void 0 : row.amountUsd) !== undefined && (row === null || row === void 0 ? void 0 : row.amountUsd) !== null && (row === null || row === void 0 ? void 0 : row.amountUsd) !== '';
+    var usd = hasExplicitUsd ? parseCleanNumber(row.amountUsd) : fc === 0 ? parseCleanNumber(row === null || row === void 0 ? void 0 : row.total) : 0;
+    totalFC += fc;
+    totalUSD += usd;
+    var type = inferCashAccountType(row);
+    if (type === 'POS') {
+      buckets.posFloat.fc += fc;
+      buckets.posFloat.usd += usd;
+    } else if (type === 'Bank / Mobile Money') {
+      buckets.bankMobile.fc += fc;
+      buckets.bankMobile.usd += usd;
+    } else {
+      buckets.physicalCash.fc += fc;
+      buckets.physicalCash.usd += usd;
+    }
+  });
+  return {
+    totalFC: round2(totalFC),
+    totalUSD: round2(totalUSD),
+    buckets: {
+      physicalCash: {
+        fc: round2(buckets.physicalCash.fc),
+        usd: round2(buckets.physicalCash.usd)
+      },
+      posFloat: {
+        fc: round2(buckets.posFloat.fc),
+        usd: round2(buckets.posFloat.usd)
+      },
+      bankMobile: {
+        fc: round2(buckets.bankMobile.fc),
+        usd: round2(buckets.bankMobile.usd)
+      }
+    }
+  };
+}
+function hydrateRowsForEdit(rawAmount) {
+  if (!Array.isArray(rawAmount)) return [];
+  return rawAmount.map(item => {
+    var fc = parseCleanNumber(item === null || item === void 0 ? void 0 : item.amountFC);
+    var hasExplicitUsd = (item === null || item === void 0 ? void 0 : item.amountUsd) !== undefined && (item === null || item === void 0 ? void 0 : item.amountUsd) !== null && (item === null || item === void 0 ? void 0 : item.amountUsd) !== '';
+    var usd = hasExplicitUsd ? parseCleanNumber(item.amountUsd) : fc === 0 ? parseCleanNumber(item === null || item === void 0 ? void 0 : item.total) : 0;
+    var accountType = inferCashAccountType(item);
+    var note = accountType === 'POS' ? 'POS' : String((item === null || item === void 0 ? void 0 : item.note) !== undefined && (item === null || item === void 0 ? void 0 : item.note) !== null ? item.note : '').trim().toUpperCase();
+    return {
+      idRow: (item === null || item === void 0 ? void 0 : item.idRow) || (0,v4/* default */.A)(),
+      accountType,
+      amountFC: fc === 0 ? '' : String(fc),
+      amountUsd: usd === 0 ? '' : String(usd),
+      rate: parseCleanNumber(item === null || item === void 0 ? void 0 : item.rate),
+      note
+    };
+  });
+}
+var modalBoxStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: {
+    xs: '96vw',
+    md: 1040
+  },
+  maxHeight: '92vh',
+  overflowY: 'auto',
+  bgcolor: '#ffffff',
+  borderRadius: '12px',
+  boxShadow: '0 20px 50px rgba(15, 23, 42, 0.28)',
+  p: 3,
+  outline: 'none'
+};
+function DailyCashModal(_ref) {
+  var open = _ref.open,
+    onClose = _ref.onClose,
+    _ref$mode = _ref.mode,
+    mode = _ref$mode === void 0 ? 'create' : _ref$mode,
+    _ref$cashId = _ref.cashId,
+    cashId = _ref$cashId === void 0 ? null : _ref$cashId,
+    _ref$initialDate = _ref.initialDate,
+    initialDate = _ref$initialDate === void 0 ? null : _ref$initialDate,
+    _ref$dailyRate = _ref.dailyRate,
+    dailyRate = _ref$dailyRate === void 0 ? 0 : _ref$dailyRate,
+    _ref$userName = _ref.userName,
+    userName = _ref$userName === void 0 ? '' : _ref$userName,
+    _ref$allCashDocs = _ref.allCashDocs,
+    allCashDocs = _ref$allCashDocs === void 0 ? [] : _ref$allCashDocs,
+    _ref$yesterdayRemaini = _ref.yesterdayRemaining,
+    yesterdayRemaining = _ref$yesterdayRemaini === void 0 ? null : _ref$yesterdayRemaini,
+    onSaved = _ref.onSaved,
+    onSwitchToEdit = _ref.onSwitchToEdit;
+  var _useState = (0,react.useState)(mode),
+    _useState2 = _slicedToArray(_useState, 2),
+    activeMode = _useState2[0],
+    setActiveMode = _useState2[1];
+  var _useState3 = (0,react.useState)(cashId),
+    _useState4 = _slicedToArray(_useState3, 2),
+    activeCashId = _useState4[0],
+    setActiveCashId = _useState4[1];
+  var _useState5 = (0,react.useState)(() => initialDate ? dayjs_min_default()(initialDate) : dayjs_min_default()()),
+    _useState6 = _slicedToArray(_useState5, 2),
+    cashDate = _useState6[0],
+    setCashDate = _useState6[1];
+  var _useState7 = (0,react.useState)(1),
+    _useState8 = _slicedToArray(_useState7, 2),
+    cashNumber = _useState8[0],
+    setCashNumber = _useState8[1];
+  var _useState9 = (0,react.useState)(parseCleanNumber(dailyRate)),
+    _useState0 = _slicedToArray(_useState9, 2),
+    rate = _useState0[0],
+    setRate = _useState0[1];
+  var _useState1 = (0,react.useState)([]),
+    _useState10 = _slicedToArray(_useState1, 2),
+    rows = _useState10[0],
+    setRows = _useState10[1];
+  var _useState11 = (0,react.useState)(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    loadingDoc = _useState12[0],
+    setLoadingDoc = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    saving = _useState14[0],
+    setSaving = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    existingSameDayDoc = _useState16[0],
+    setExistingSameDayDoc = _useState16[1];
+  var _useState17 = (0,react.useState)([]),
+    _useState18 = _slicedToArray(_useState17, 2),
+    cashList = _useState18[0],
+    setCashList = _useState18[1];
+  var _useState19 = (0,react.useState)(null),
+    _useState20 = _slicedToArray(_useState19, 2),
+    computedPrevClosing = _useState20[0],
+    setComputedPrevClosing = _useState20[1];
+
+  // Sync mode/id/date when modal opens
+  (0,react.useEffect)(() => {
+    if (!open) {
+      setRows([]);
+      setExistingSameDayDoc(null);
+      setSaving(false);
+      return;
+    }
+    setActiveMode(mode);
+    setActiveCashId(cashId);
+    setCashDate(initialDate ? dayjs_min_default()(initialDate) : dayjs_min_default()());
+  }, [open, mode, cashId, initialDate]);
+
+  // Load daily rate + cash list + target edit document whenever modal opens
+  (0,react.useEffect)(() => {
+    if (!open) return;
+    var mounted = true;
+    var loadContext = /*#__PURE__*/function () {
+      var _ref2 = _asyncToGenerator(function* () {
+        setLoadingDoc(true);
+        try {
+          // 1. Daily rate (quietly preserved for ReportPos.js compatibility)
+          var resolvedRate = parseCleanNumber(dailyRate);
+          if (!resolvedRate) {
+            try {
+              var _resRate$data;
+              var resRate = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate"));
+              var rateList = ((_resRate$data = resRate.data) === null || _resRate$data === void 0 ? void 0 : _resRate$data.data) || [];
+              if (rateList.length > 0) {
+                var _rateList;
+                resolvedRate = parseCleanNumber((_rateList = rateList[rateList.length - 1]) === null || _rateList === void 0 ? void 0 : _rateList.rate);
+              }
+            } catch (_) {}
+          }
+          if (mounted) setRate(resolvedRate || 2300);
+
+          // 2. Fresh cash list for duplicate-date guard & carry-forward
+          var docs = Array.isArray(allCashDocs) && allCashDocs.length > 0 ? allCashDocs : [];
+          if (docs.length === 0) {
+            try {
+              var _resCash$data;
+              var resCash = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/cash"));
+              docs = ((_resCash$data = resCash.data) === null || _resCash$data === void 0 ? void 0 : _resCash$data.data) || [];
+            } catch (_) {}
+          }
+          if (mounted) setCashList(docs);
+
+          // 3. Edit mode: fetch authoritative fresh document by ID
+          if (activeMode === 'edit' && activeCashId) {
+            var _resDoc$data;
+            var resDoc = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-cash/").concat(activeCashId));
+            var doc = (_resDoc$data = resDoc.data) === null || _resDoc$data === void 0 ? void 0 : _resDoc$data.data;
+            if (mounted && doc) {
+              setCashDate(dayjs_min_default()(doc.cashDate));
+              setCashNumber(doc.cashNumber || 1);
+              setRows(hydrateRowsForEdit(doc.amount));
+            }
+          } else {
+            // Create mode: fetch next cashNumber
+            try {
+              var _resLast$data, _resLast$data2;
+              var resLast = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-last-saved-cash"));
+              var lastNum = parseInt(((_resLast$data = resLast.data) === null || _resLast$data === void 0 || (_resLast$data = _resLast$data.data) === null || _resLast$data === void 0 ? void 0 : _resLast$data.cashNumber) || ((_resLast$data2 = resLast.data) === null || _resLast$data2 === void 0 ? void 0 : _resLast$data2.cashNumber) || 0, 10);
+              if (mounted) setCashNumber((isNaN(lastNum) ? 0 : lastNum) + 1);
+            } catch (_) {
+              if (mounted) setCashNumber(1);
+            }
+            if (mounted) {
+              setRows([{
+                idRow: (0,v4/* default */.A)(),
+                accountType: 'Physical Cash',
+                amountFC: '',
+                amountUsd: '',
+                rate: resolvedRate || 2300,
+                note: ''
+              }]);
+            }
+          }
+        } catch (err) {
+          console.error('DailyCashModal load error:', err);
+          react_toastify_esm/* toast */.oR.error('Failed to load cash record.');
+        } finally {
+          if (mounted) setLoadingDoc(false);
+        }
+      });
+      return function loadContext() {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    loadContext();
+    return () => {
+      mounted = false;
+    };
+  }, [open, activeMode, activeCashId, dailyRate]);
+
+  // Duplicate-date detection in create mode (always resets when date changes)
+  (0,react.useEffect)(() => {
+    if (!open || activeMode !== 'create') {
+      setExistingSameDayDoc(null);
+      return;
+    }
+    var targetDay = dayjs_min_default()(cashDate).format('YYYY-MM-DD');
+    var found = (cashList || []).find(c => dayjs_min_default()(c.cashDate).format('YYYY-MM-DD') === targetDay);
+    setExistingSameDayDoc(found || null);
+  }, [open, activeMode, cashDate, cashList]);
+
+  // Find most recent prior cash document (< selected cashDate) for carry-forward
+  var previousCashDoc = (0,react.useMemo)(() => {
+    var targetDay = dayjs_min_default()(cashDate).format('YYYY-MM-DD');
+    var prior = (cashList || []).filter(c => {
+      var d = dayjs_min_default()(c.cashDate).format('YYYY-MM-DD');
+      return d < targetDay && String(c._id) !== String(activeCashId || '');
+    }).sort((a, b) => new Date(b.cashDate) - new Date(a.cashDate));
+    return prior.length > 0 ? prior[0] : null;
+  }, [cashList, cashDate, activeCashId]);
+
+  // Compute yesterday's exact live Closing REMAINING (Opening + Payments + POS - Expenses - Item Purchases - Payroll)
+  (0,react.useEffect)(() => {
+    if (!open || !previousCashDoc || yesterdayRemaining) {
+      setComputedPrevClosing(null);
+      return;
+    }
+    if (previousCashDoc.status === 'Close' && (previousCashDoc.RemainingAmountFC !== undefined || previousCashDoc.RemainingAmountUSD !== undefined)) {
+      setComputedPrevClosing({
+        fc: parseCleanNumber(previousCashDoc.RemainingAmountFC),
+        usd: parseCleanNumber(previousCashDoc.RemainingAmountUSD),
+        dateLabel: dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY'),
+        source: 'Closing Remaining'
+      });
+      return;
+    }
+    var mounted = true;
+    var prevIso = dayjs_min_default()(previousCashDoc.cashDate).format('YYYY-MM-DD');
+    var prevOpening = computeDualCashSummary(previousCashDoc.amount);
+    var computePrevDayClosing = /*#__PURE__*/function () {
+      var _ref3 = _asyncToGenerator(function* () {
+        try {
+          var _expRes$data, _payRes$data, _posRes$data, _prRes$data, _ipRes$data;
+          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?targetDate=").concat(prevIso))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 5),
+            expRes = _yield$Promise$all2[0],
+            payRes = _yield$Promise$all2[1],
+            posRes = _yield$Promise$all2[2],
+            prRes = _yield$Promise$all2[3],
+            ipRes = _yield$Promise$all2[4];
+          if (!mounted) return;
+
+          // 1. Expenses on prevIso
+          var expFC = 0;
+          var expUSD = 0;
+          ((expRes === null || expRes === void 0 || (_expRes$data = expRes.data) === null || _expRes$data === void 0 ? void 0 : _expRes$data.data) || []).forEach(e => {
+            if (dayjs_min_default()(e === null || e === void 0 ? void 0 : e.expenseDate).format('YYYY-MM-DD') !== prevIso) return;
+            var amt = parseFloat(e === null || e === void 0 ? void 0 : e.amount) || 0;
+            var tot = parseFloat(e === null || e === void 0 ? void 0 : e.total) || 0;
+            if (amt > 0) expFC += amt;else expUSD += tot;
+          });
+
+          // 2. Payments on prevIso (exclude Credit-Account & Voided; exact same logic as VIEW PER DAY)
+          var payNetFC = 0;
+          var payNetUSD = 0;
+          ((payRes === null || payRes === void 0 || (_payRes$data = payRes.data) === null || _payRes$data === void 0 ? void 0 : _payRes$data.data) || []).forEach(row => {
+            if ((row === null || row === void 0 ? void 0 : row.modes) === 'Credit-Account' || (row === null || row === void 0 ? void 0 : row.status) === 'Voided') return;
+            if (dayjs_min_default()(row === null || row === void 0 ? void 0 : row.paymentDate).format('YYYY-MM-DD') !== prevIso) return;
+            var pFC = parseFloat(row === null || row === void 0 ? void 0 : row.PaymentReceivedFC) || 0;
+            var pUSD = parseFloat(row === null || row === void 0 ? void 0 : row.PaymentReceivedUSD) || 0;
+            var rFC = parseFloat(row === null || row === void 0 ? void 0 : row.returnFC) || 0;
+            var rUSD = parseFloat(row === null || row === void 0 ? void 0 : row.returnUSD) || 0;
+            var rem = parseFloat(row === null || row === void 0 ? void 0 : row.remaining) || 0;
+            var amt = parseFloat(row === null || row === void 0 ? void 0 : row.amount) || 0;
+            if ((row === null || row === void 0 ? void 0 : row.transactionType) === 'Refund') {
+              payNetUSD -= pUSD > 0 ? pUSD : amt > 0 ? amt : 0;
+              payNetFC -= pFC > 0 ? pFC : 0;
+              return;
+            }
+            var gUSD = pUSD;
+            var gFC = pFC;
+            var extraUSD = 0;
+            if ((row === null || row === void 0 ? void 0 : row.excessAction) === 'Return') {
+              if ((row === null || row === void 0 ? void 0 : row.modes) === 'Cash' && amt > 0) {
+                gUSD = Math.max(pUSD + rUSD, amt);
+              } else {
+                gUSD = pUSD + rUSD;
+                gFC = pFC + rFC;
+              }
+            } else if ((row === null || row === void 0 ? void 0 : row.reason) === 'Customer Credit') {
+              if (pUSD === 0 && pFC === 0) gUSD = rem > 0 ? rem : amt;
+            } else {
+              if (gUSD === 0 && gFC === 0 && amt > 0) gUSD = amt;
+              if (rem > 0) extraUSD = rem;
+            }
+            payNetFC += gFC - rFC;
+            payNetUSD += gUSD + extraUSD - rUSD;
+          });
+
+          // 3. POS Net on prevIso
+          var posNetFC = 0;
+          var posNetUSD = 0;
+          ((posRes === null || posRes === void 0 || (_posRes$data = posRes.data) === null || _posRes$data === void 0 ? void 0 : _posRes$data.data) || []).forEach(row => {
+            if (dayjs_min_default()(row === null || row === void 0 ? void 0 : row.invoiceDate).format('YYYY-MM-DD') !== prevIso) return;
+            var gFC = (parseFloat(row === null || row === void 0 ? void 0 : row.totalFC) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditFC) || 0);
+            var gUSD = (parseFloat(row === null || row === void 0 ? void 0 : row.totalUSD) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditUsd) || 0);
+            var refFC = parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashFC) || 0;
+            var refUSD = parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashUSD) || 0;
+            posNetFC += gFC - refFC;
+            posNetUSD += gUSD - refUSD;
+          });
+
+          // 4. Payroll Paid on prevIso
+          var prFC = 0;
+          var prUSD = 0;
+          ((prRes === null || prRes === void 0 || (_prRes$data = prRes.data) === null || _prRes$data === void 0 ? void 0 : _prRes$data.data) || []).forEach(row => {
+            if ((row === null || row === void 0 ? void 0 : row.status) !== 'Paid') return;
+            if (dayjs_min_default()(row === null || row === void 0 ? void 0 : row.payDate).format('YYYY-MM-DD') !== prevIso) return;
+            prFC += parseFloat(row === null || row === void 0 ? void 0 : row.amountPayFC) || 0;
+            prUSD += parseFloat(row === null || row === void 0 ? void 0 : row.amountPayUSD) || 0;
+          });
+
+          // 5. Item Purchase payments on prevIso
+          var ipFC = 0;
+          var ipUSD = 0;
+          ((ipRes === null || ipRes === void 0 || (_ipRes$data = ipRes.data) === null || _ipRes$data === void 0 ? void 0 : _ipRes$data.data) || []).forEach(item => {
+            if (Array.isArray(item === null || item === void 0 ? void 0 : item.payments) && item.payments.length > 0) {
+              item.payments.forEach(pmt => {
+                if (dayjs_min_default()(pmt === null || pmt === void 0 ? void 0 : pmt.date).format('YYYY-MM-DD') === prevIso) {
+                  ipUSD += parseFloat(pmt === null || pmt === void 0 ? void 0 : pmt.amount) || 0;
+                  ipFC += parseFloat(pmt === null || pmt === void 0 ? void 0 : pmt.amountFC) || 0;
+                }
+              });
+            } else if ((item !== null && item !== void 0 && item.isPaid || (item === null || item === void 0 ? void 0 : item.status) === 'Paid') && dayjs_min_default()(item === null || item === void 0 ? void 0 : item.itemPurchaseDate).format('YYYY-MM-DD') === prevIso) {
+              var _ref4, _item$totalUSD, _item$totalFC;
+              ipUSD += parseFloat((_ref4 = (_item$totalUSD = item === null || item === void 0 ? void 0 : item.totalUSD) !== null && _item$totalUSD !== void 0 ? _item$totalUSD : item === null || item === void 0 ? void 0 : item.total) !== null && _ref4 !== void 0 ? _ref4 : 0) || 0;
+              ipFC += parseFloat((_item$totalFC = item === null || item === void 0 ? void 0 : item.totalFC) !== null && _item$totalFC !== void 0 ? _item$totalFC : 0) || 0;
+            }
+          });
+          var remFC = round2(prevOpening.totalFC + payNetFC + posNetFC - expFC - ipFC - prFC);
+          var remUSD = round2(prevOpening.totalUSD + payNetUSD + posNetUSD - expUSD - ipUSD - prUSD);
+          if (mounted) {
+            setComputedPrevClosing({
+              fc: remFC,
+              usd: remUSD,
+              dateLabel: dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY'),
+              source: 'Closing Remaining'
+            });
+          }
+        } catch (err) {
+          console.error('Error computing previous day closing remaining:', err);
+        }
+      });
+      return function computePrevDayClosing() {
+        return _ref3.apply(this, arguments);
+      };
+    }();
+    computePrevDayClosing();
+    return () => {
+      mounted = false;
+    };
+  }, [open, previousCashDoc, yesterdayRemaining]);
+  var effectiveYesterday = (0,react.useMemo)(() => {
+    if (yesterdayRemaining && (yesterdayRemaining.fc !== undefined || yesterdayRemaining.usd !== undefined)) {
+      return yesterdayRemaining;
+    }
+    if (computedPrevClosing) return computedPrevClosing;
+    if (!previousCashDoc) return null;
+    if (previousCashDoc.status === 'Close' && (previousCashDoc.RemainingAmountFC !== undefined || previousCashDoc.RemainingAmountUSD !== undefined)) {
+      return {
+        fc: parseCleanNumber(previousCashDoc.RemainingAmountFC),
+        usd: parseCleanNumber(previousCashDoc.RemainingAmountUSD),
+        dateLabel: dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY'),
+        source: 'Closing Remaining'
+      };
+    }
+    return null;
+  }, [yesterdayRemaining, computedPrevClosing, previousCashDoc]);
+  var summary = (0,react.useMemo)(() => computeDualCashSummary(rows), [rows]);
+  var variance = (0,react.useMemo)(() => {
+    if (!effectiveYesterday) return null;
+    return {
+      fc: round2(summary.totalFC - parseCleanNumber(effectiveYesterday.fc)),
+      usd: round2(summary.totalUSD - parseCleanNumber(effectiveYesterday.usd))
+    };
+  }, [effectiveYesterday, summary]);
+  var addPresetRow = (0,react.useCallback)(preset => {
+    setRows(prev => [...prev, {
+      idRow: (0,v4/* default */.A)(),
+      accountType: preset.accountType,
+      amountFC: '',
+      amountUsd: '',
+      rate: rate || 2300,
+      note: preset.accountType === 'POS' ? 'POS' : preset.note
+    }]);
+  }, [rate]);
+  var handleCarryForwardRows = (0,react.useCallback)(() => {
+    if (!previousCashDoc || !Array.isArray(previousCashDoc.amount)) {
+      react_toastify_esm/* toast */.oR.info('No previous day cash entries found to carry forward.');
+      return;
+    }
+    var carried = hydrateRowsForEdit(previousCashDoc.amount).map(r => _objectSpread(_objectSpread({}, r), {}, {
+      idRow: (0,v4/* default */.A)(),
+      rate: rate || 2300
+    }));
+    setRows(carried);
+    react_toastify_esm/* toast */.oR.success("Loaded ".concat(carried.length, " account row(s) from ").concat(dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY'), ". Update physical counts and save."));
+  }, [previousCashDoc, rate]);
+  var handleRowChange = (index, field, rawValue) => {
+    setRows(prev => {
+      var next = [...prev];
+      var current = _objectSpread({}, next[index]);
+      if (field === 'amountFC' || field === 'amountUsd') {
+        // Allow digits, single decimal point, and strip commas/spaces
+        var cleaned = String(rawValue).replace(/,/g, '').replace(/[^0-9.]/g, '');
+        current[field] = cleaned;
+      } else if (field === 'accountType') {
+        current.accountType = rawValue;
+        // CRITICAL (ReportPos.js): POS bucket MUST set exact note === "POS"
+        if (rawValue === 'POS') {
+          current.note = 'POS';
+        } else if (current.note === 'POS') {
+          current.note = '';
+        }
+      } else if (field === 'note') {
+        var upper = String(rawValue || '').toUpperCase();
+        current.note = upper;
+        // Auto-sync bucket if user types POS or a bank name directly
+        var trimmed = upper.trim();
+        if (trimmed === 'POS') {
+          current.accountType = 'POS';
+        } else if (BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
+          current.accountType = 'Bank / Mobile Money';
+        }
+      }
+      current.rate = rate || 2300;
+      next[index] = current;
+      return next;
+    });
+  };
+  var handleDeleteRow = idRow => {
+    setRows(prev => prev.filter(r => r.idRow !== idRow));
+  };
+  var handleSubmit = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (rows.length === 0) {
+        react_toastify_esm/* toast */.oR.warning('Please add at least one cash or account row.');
+        return;
+      }
+      if (activeMode === 'create' && existingSameDayDoc) {
+        react_toastify_esm/* toast */.oR.warning("A cash sheet already exists for ".concat(dayjs_min_default()(cashDate).format('DD/MM/YYYY'), ". Click \"Edit Existing Sheet\" instead."));
+        return;
+      }
+      setSaving(true);
+      var normalizedAmount = rows.map(r => {
+        var fc = round2(parseCleanNumber(r.amountFC));
+        var usd = round2(parseCleanNumber(r.amountUsd));
+        var acctType = inferCashAccountType(r);
+        var note = acctType === 'POS' ? 'POS' : String(r.note || '').trim().toUpperCase();
+        return {
+          idRow: r.idRow || (0,v4/* default */.A)(),
+          accountType: acctType,
+          amountFC: fc,
+          amountUsd: usd,
+          rate: rate || 2300,
+          // Strictly USD on row total — NEVER convert FC/rate into USD
+          total: usd,
+          note
+        };
+      });
+      var finalTotals = computeDualCashSummary(normalizedAmount);
+      try {
+        var savedDoc = null;
+        if (activeMode === 'edit' && activeCashId) {
+          var _res$data;
+          var payload = {
+            cashDate: dayjs_min_default()(cashDate).toDate(),
+            rate: rate || 2300,
+            totalCashFC: finalTotals.totalFC,
+            totalCashUSD: finalTotals.totalUSD,
+            totalCash: finalTotals.totalUSD,
+            amount: normalizedAmount,
+            updateS: false
+          };
+          var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-cash/").concat(activeCashId), payload);
+          savedDoc = ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || _objectSpread({
+            _id: activeCashId
+          }, payload);
+          react_toastify_esm/* toast */.oR.success("Today's Cash updated (".concat(formatFC(finalTotals.totalFC), " | ").concat(formatUSD(finalTotals.totalUSD), ")"));
+        } else {
+          var _res$data2, _savedDoc;
+          var createMeta = {
+            person: userName || 'Admin',
+            cashNumber: 'C-00' + cashNumber,
+            dateComment: dayjs_min_default()(cashDate).format('DD/MM/YYYY')
+          };
+          var _payload = {
+            cashDate: dayjs_min_default()(cashDate).toDate(),
+            cashNumber,
+            rate: rate || 2300,
+            totalCashFC: finalTotals.totalFC,
+            totalCashUSD: finalTotals.totalUSD,
+            totalCash: finalTotals.totalUSD,
+            amount: normalizedAmount,
+            Create: createMeta,
+            synced: false
+          };
+          var _res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-cash"), _payload);
+          savedDoc = (_res$data2 = _res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data;
+          if ((_savedDoc = savedDoc) !== null && _savedDoc !== void 0 && _savedDoc._id) {
+            try {
+              yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification"), {
+                idInfo: savedDoc._id,
+                person: "".concat(userName || 'Admin', " Created "),
+                reason: "Todays Cash / Cash-".concat(savedDoc.cashNumber || cashNumber),
+                dateNotification: new Date()
+              });
+            } catch (_) {}
+          }
+          react_toastify_esm/* toast */.oR.success("Today's Cash saved (".concat(formatFC(finalTotals.totalFC), " | ").concat(formatUSD(finalTotals.totalUSD), ")"));
+        }
+        ;(0,apiCache/* invalidateCache */.gm)('/cash');
+        if (onSaved) yield onSaved(savedDoc);
+        onClose();
+      } catch (err) {
+        var _err$response, _err$response2;
+        if ((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 ? void 0 : _err$response.status) === 409 && err !== null && err !== void 0 && (_err$response2 = err.response) !== null && _err$response2 !== void 0 && (_err$response2 = _err$response2.data) !== null && _err$response2 !== void 0 && _err$response2.existingId) {
+          react_toastify_esm/* toast */.oR.warning("Today's cash already exists for this date. Opening existing record...");
+          setActiveMode('edit');
+          setActiveCashId(err.response.data.existingId);
+        } else {
+          var _err$response3;
+          console.error('DailyCashModal save error:', err);
+          react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to save Today\'s Cash.');
+        }
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleSubmit(_x) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  var renderVarianceChip = (label, val, formatter) => {
+    var isExact = Math.abs(val) < 0.01;
+    var isOver = val > 0;
+    return /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      icon: isExact ? /*#__PURE__*/react.createElement(CheckCircle, null) : /*#__PURE__*/react.createElement(WarningAmber, null),
+      label: isExact ? "".concat(label, ": Exact Match") : "".concat(label, ": ").concat(isOver ? '+' : '').concat(formatter(val), " (").concat(isOver ? 'Over' : 'Short', ")"),
+      sx: {
+        fontWeight: 700,
+        fontSize: '12px',
+        bgcolor: isExact ? '#dcfce7' : isOver ? '#dbeafe' : '#fee2e2',
+        color: isExact ? '#166534' : isOver ? '#1e40af' : '#991b1b'
+      }
+    });
+  };
+  return /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: open,
+    onClose: onClose,
+    "aria-labelledby": "daily-cash-modal-title"
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: modalBoxStyle
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      pb: 1.5,
+      mb: 2,
+      borderBottom: '2px solid #1e3a8a'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    id: "daily-cash-modal-title",
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#1e3a8a',
+      lineHeight: 1.2
+    }
+  }, activeMode === 'edit' ? "Edit Today's Cash" : "Create Today's Cash"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b'
+    }
+  }, "FC and USD are tracked strictly separately \u2014 never converted or merged. Use bucket ", /*#__PURE__*/react.createElement("strong", null, "POS"), " (note ", /*#__PURE__*/react.createElement("code", null, "POS"), ") to feed POS Daily Report.")), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: onClose,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    sx: {
+      color: '#1e3a8a'
+    }
+  }))), loadingDoc ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'center',
+      py: 6
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, null)) : /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSubmit
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2,
+    alignItems: "center",
+    sx: {
+      mb: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
+    dateAdapter: AdapterDayjs/* AdapterDayjs */.R
+  }, /*#__PURE__*/react.createElement(DatePicker/* DatePicker */.l, {
+    label: "Cash Date",
+    value: dayjs_min_default()(cashDate),
+    onChange: newDate => setCashDate(newDate),
+    format: "DD/MM/YYYY",
+    slotProps: {
+      textField: {
+        size: 'small',
+        fullWidth: true
+      }
+    }
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 8,
+    sx: {
+      display: 'flex',
+      justifyContent: {
+        xs: 'flex-start',
+        sm: 'flex-end'
+      },
+      gap: 1,
+      flexWrap: 'wrap'
+    }
+  }, previousCashDoc && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(History/* default */.A, null),
+    onClick: handleCarryForwardRows,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 600,
+      borderColor: '#1e3a8a',
+      color: '#1e3a8a'
+    }
+  }, "Carry Forward Accounts (", dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM'), ")"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "".concat(rows.length, " row").concat(rows.length === 1 ? '' : 's'),
+    sx: {
+      fontWeight: 700,
+      bgcolor: '#f1f5f9',
+      color: '#334155'
+    }
+  }))), activeMode === 'create' && existingSameDayDoc && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "warning",
+    sx: {
+      mb: 1.5
+    },
+    action: /*#__PURE__*/react.createElement(Button/* default */.A, {
+      color: "inherit",
+      size: "small",
+      variant: "outlined",
+      onClick: () => {
+        if (onSwitchToEdit) {
+          onSwitchToEdit(existingSameDayDoc._id);
+        } else {
+          setActiveMode('edit');
+          setActiveCashId(existingSameDayDoc._id);
+        }
+      }
+    }, "Edit Existing Sheet")
+  }, "A Today's Cash sheet (C-00", existingSameDayDoc.cashNumber, ") already exists for", ' ', /*#__PURE__*/react.createElement("strong", null, dayjs_min_default()(cashDate).format('DD/MM/YYYY')), ". Edit the existing sheet instead of creating a duplicate."), effectiveYesterday && variance && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mb: 1.5,
+      p: 1.25,
+      borderRadius: '8px',
+      bgcolor: '#f8fafc',
+      border: '1px solid #cbd5e1',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      color: '#334155'
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Prior (", effectiveYesterday.dateLabel, effectiveYesterday.source ? " \xB7 ".concat(effectiveYesterday.source) : '', "):"), ' ', formatFC(effectiveYesterday.fc), " \xA0|\xA0", ' ', formatUSD(effectiveYesterday.usd)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1,
+      flexWrap: 'wrap'
+    }
+  }, renderVarianceChip('FC Variance', variance.fc, formatFC), renderVarianceChip('USD Variance', variance.usd, formatUSD))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.75,
+      flexWrap: 'wrap',
+      mb: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#475569',
+      mr: 0.5
+    }
+  }, "Quick Add:"), QUICK_PRESETS.map(preset => /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    key: preset.label,
+    label: preset.label,
+    size: "small",
+    clickable: true,
+    onClick: () => addPresetRow(preset),
+    sx: {
+      fontWeight: 600,
+      fontSize: '11.5px',
+      bgcolor: preset.accountType === 'POS' ? '#dcfce7' : preset.accountType === 'Bank / Mobile Money' ? '#ede9fe' : '#e0f2fe',
+      color: preset.accountType === 'POS' ? '#166534' : preset.accountType === 'Bank / Mobile Money' ? '#5b21b6' : '#0369a1',
+      '&:hover': {
+        opacity: 0.85
+      }
+    }
+  }))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    sx: {
+      minHeight: 240,
+      maxHeight: 400,
+      overflowY: 'auto',
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px',
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      fontSize: '13px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
+    style: {
+      backgroundColor: '#1e3a8a',
+      color: '#ffffff',
+      position: 'sticky',
+      top: 0,
+      zIndex: 2
+    }
+  }, /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 6px',
+      width: 38,
+      textAlign: 'center'
+    }
+  }, "#"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 8px',
+      width: 185,
+      textAlign: 'left'
+    }
+  }, "Bucket / Account"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 8px',
+      width: 155,
+      textAlign: 'left'
+    }
+  }, "Amount (FC)"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 8px',
+      width: 155,
+      textAlign: 'left'
+    }
+  }, "Amount ($)"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 8px',
+      textAlign: 'left'
+    }
+  }, "Description / Note"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      padding: '8px 6px',
+      width: 46,
+      textAlign: 'center'
+    }
+  }, "Del"))), /*#__PURE__*/react.createElement("tbody", null, rows.map((row, i) => {
+    var isPos = row.accountType === 'POS';
+    return /*#__PURE__*/react.createElement("tr", {
+      key: row.idRow,
+      style: {
+        borderBottom: '1px solid #e2e8f0',
+        backgroundColor: isPos ? '#f0fdf4' : row.accountType === 'Bank / Mobile Money' ? '#faf5ff' : '#ffffff'
+      }
+    }, /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px',
+        textAlign: 'center',
+        fontWeight: 700,
+        color: '#64748b'
+      }
+    }, i + 1), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px'
+      }
+    }, /*#__PURE__*/react.createElement(Select/* default */.A, {
+      size: "small",
+      fullWidth: true,
+      value: row.accountType,
+      onChange: e => handleRowChange(i, 'accountType', e.target.value),
+      sx: {
+        bgcolor: '#fff',
+        fontSize: '12.5px'
+      }
+    }, ACCOUNT_TYPES.map(t => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+      key: t,
+      value: t,
+      sx: {
+        fontSize: '12.5px'
+      }
+    }, t)))), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px'
+      }
+    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      size: "small",
+      fullWidth: true,
+      name: "amountFC",
+      value: row.amountFC,
+      placeholder: "0.00",
+      onChange: e => handleRowChange(i, 'amountFC', e.target.value),
+      sx: {
+        bgcolor: '#fff'
+      },
+      inputProps: {
+        style: {
+          textAlign: 'right'
+        }
+      }
+    })), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px'
+      }
+    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      size: "small",
+      fullWidth: true,
+      name: "amountUsd",
+      value: row.amountUsd,
+      placeholder: "0.00",
+      onChange: e => handleRowChange(i, 'amountUsd', e.target.value),
+      sx: {
+        bgcolor: '#fff'
+      },
+      inputProps: {
+        style: {
+          textAlign: 'right'
+        }
+      }
+    })), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1
+      }
+    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      size: "small",
+      fullWidth: true,
+      required: true,
+      name: "note",
+      value: isPos ? 'POS' : row.note,
+      disabled: isPos,
+      placeholder: "e.g. $8210, WHISH, TMB, SOFI, RAWBANK, JUNIOR",
+      onChange: e => handleRowChange(i, 'note', e.target.value),
+      sx: {
+        bgcolor: isPos ? '#dcfce7' : '#fff'
+      }
+    }), isPos && /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Exact note 'POS' automatically feeds POS Report -> DAILY REPORT"
+    }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      icon: /*#__PURE__*/react.createElement(PointOfSale/* default */.A, {
+        sx: {
+          fontSize: 14
+        }
+      }),
+      label: "POS Linked",
+      sx: {
+        bgcolor: '#16a34a',
+        color: '#fff',
+        fontWeight: 700,
+        fontSize: '10.5px',
+        flexShrink: 0
+      }
+    })))), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '6px',
+        textAlign: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Remove row"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleDeleteRow(row.idRow)
+    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      sx: {
+        color: '#dc2626',
+        fontSize: 19
+      }
+    })))));
+  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 2,
+      borderRadius: '10px',
+      bgcolor: '#f8fafc',
+      border: '1px solid #cbd5e1',
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2,
+    alignItems: "center"
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 4
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Payments/* default */.A, {
+    sx: {
+      color: '#0369a1',
+      fontSize: 20
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b',
+      fontWeight: 700
+    }
+  }, "PHYSICAL CASH BOX"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      fontWeight: 700,
+      color: '#0f172a'
+    }
+  }, formatFC(summary.buckets.physicalCash.fc), " \xA0|\xA0", ' ', formatUSD(summary.buckets.physicalCash.usd))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 4
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(PointOfSale/* default */.A, {
+    sx: {
+      color: '#15803d',
+      fontSize: 20
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b',
+      fontWeight: 700
+    }
+  }, "POS OPENING FLOAT"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      fontWeight: 700,
+      color: '#166534'
+    }
+  }, formatFC(summary.buckets.posFloat.fc), " \xA0|\xA0", ' ', formatUSD(summary.buckets.posFloat.usd))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 4
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
+    sx: {
+      color: '#6d28d9',
+      fontSize: 20
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b',
+      fontWeight: 700
+    }
+  }, "BANK & MOBILE MONEY"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      fontWeight: 700,
+      color: '#5b21b6'
+    }
+  }, formatFC(summary.buckets.bankMobile.fc), " \xA0|\xA0", ' ', formatUSD(summary.buckets.bankMobile.usd)))))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 1.5
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 2
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    sx: {
+      fontWeight: 800,
+      color: '#1e3a8a'
+    }
+  }, "GRAND OPENING TOTALS (STRICTLY SEPARATE)"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 2,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "TOTAL FC: ".concat(formatFC(summary.totalFC)),
+    sx: {
+      bgcolor: '#1e3a8a',
+      color: '#ffffff',
+      fontWeight: 800,
+      fontSize: '14px',
+      height: 34,
+      px: 1
+    }
+  }), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "TOTAL $: ".concat(formatUSD(summary.totalUSD)),
+    sx: {
+      bgcolor: '#15803d',
+      color: '#ffffff',
+      fontWeight: 800,
+      fontSize: '14px',
+      height: 34,
+      px: 1
+    }
+  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: 2
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react.createElement(Add/* default */.A, null),
+    onClick: () => addPresetRow({
+      label: '+ Row',
+      accountType: 'Physical Cash',
+      note: ''
+    }),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 600
+    }
+  }, "Add Empty Row"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    color: "inherit",
+    onClick: onClose,
+    sx: {
+      textTransform: 'none'
+    }
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: saving || activeMode === 'create' && !!existingSameDayDoc,
+    sx: {
+      bgcolor: '#1e3a8a',
+      '&:hover': {
+        bgcolor: '#172554'
+      },
+      textTransform: 'none',
+      fontWeight: 700,
+      px: 4
+    }
+  }, saving ? 'Saving...' : activeMode === 'edit' ? "Save Changes" : "Save Today's Cash"))))));
+}
+/* harmony default export */ const DailyExpenses_DailyCashModal = (DailyCashModal);
 
 /***/ },
 

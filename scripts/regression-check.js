@@ -293,6 +293,43 @@ async function runTests() {
   const payUpdateSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/Payment/PaymentInformationUpdate.js'), 'utf8');
   assert(!payUpdateSrc.includes('handleUpdateInvoice();\r\n        handleUpdateCredit();') && !payUpdateSrc.includes('handleUpdateInvoice();\n        handleUpdateCredit();'), 'PaymentInformationUpdate no longer double-counts invoice totals from client');
 
+  // 2g. Daily Cash Dual-Currency, POS Float Linkage, Duplicate Guard & 12-Month Overview (Rule 153)
+  console.log('\n[Group 2g: Daily Cash Dual-Currency, POS Linkage & 12-Month Overview (Rule 153)]');
+  const { normalizeCashAmountRows, computeCashDualTotals } = require('../server/utils/cashUtils');
+  const dec10Sample = normalizeCashAmountRows([
+    { amountFC: '0', amountUsd: '8210', note: '$8210' },
+    { amountFC: '0', amountUsd: '1717.84', note: 'whish' },
+    { amountFC: '0', amountUsd: '246.20', note: 'tmb' },
+    { amountFC: '0', amountUsd: '2498.5', note: 'sofi' },
+    { amountFC: '432500', amountUsd: 0, note: 'FC581,000-77,500-71,000' },
+    { amountFC: '77500', amountUsd: 0, note: 'junior' },
+    { amountFC: '71000', amountUsd: 0, accountType: 'POS', note: 'pos float' },
+  ], 2300);
+  const dec10Dual = computeCashDualTotals(dec10Sample);
+  assert(
+    dec10Dual.totalCashFC === 581000 && dec10Dual.totalCashUSD === 12672.54,
+    `Strict FC/USD separation (no FC/rate merged into USD): FC=${dec10Dual.totalCashFC}, USD=${dec10Dual.totalCashUSD}`
+  );
+  assert(
+    dec10Dual.buckets.bankMobile.usd === 4462.54 && dec10Dual.buckets.physicalCash.usd === 8210 && dec10Dual.buckets.posFloat.fc === 71000,
+    `3-bucket sub-totals accurate: Physical=$${dec10Dual.buckets.physicalCash.usd}, Bank=$${dec10Dual.buckets.bankMobile.usd}, POS=FC ${dec10Dual.buckets.posFloat.fc}`
+  );
+  assert(
+    dec10Sample[6].note === 'POS' && dec10Sample[6].rate === 2300,
+    'POS bucket forces exact note === "POS" and preserves daily rate for ReportPos.js'
+  );
+  const mixedRowDual = computeCashDualTotals(normalizeCashAmountRows([{ amountFC: '266000', amountUsd: '90', note: 'MIXED' }], 2250));
+  assert(
+    mixedRowDual.totalCashFC === 266000 && mixedRowDual.totalCashUSD === 90,
+    'Mixed FC+USD row preserves both FC and USD without dropping USD'
+  );
+  const overviewChartSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpensesMonthlyChartView.js'), 'utf8');
+  assert(overviewChartSrc.includes("'July'") && overviewChartSrc.includes('/dashboard/financial-summary'), 'OVERVIEW chart includes July in 12-month array and reconciles Dashboard OpEx');
+  const adminViewSrc153 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+  assert(!adminViewSrc153.includes('.toFixed(2)}.replace('), 'CASH IN tab broken .replace() JSX syntax removed');
+  assert(adminViewSrc153.includes('daily-section-table') && adminViewSrc153.includes("docRow.status === 'Close'"), 'VIEW PER DAY uses 6-table A4 print layout and preserves status === Close contract');
+  assert(routesJsSrc152.includes('status(409)') && routesJsSrc152.includes('{ new: true }'), 'POST /create-cash duplicate-date guard (409) & PUT /update-cash/:id { new: true } enforced');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
