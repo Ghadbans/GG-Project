@@ -28,6 +28,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import EmployeeFormView from './EmployeeFormView';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
+import { cachedGet } from '../../../utils/apiCache';
+import { computeWorkerFactorySummary, parseFactoryDate } from '../../../utils/blockFactoryCalc';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { useNavigate, NavLink, Link } from 'react-router-dom';
 import dayjs from 'dayjs';
@@ -186,6 +188,7 @@ function EmployeeViewAdminAll() {
   const [payRoll, setPayRoll] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [planing, setPlaning] = useState([])
+  const [factorySummary, setFactorySummary] = useState({ earned: 0, damageDeduction: 0, runs: [], damages: [] });
   const [rate, setRate] = useState(0);
   const [loadingData, setLoadingData] = useState(true);
   const apiUrl = `${ENDPOINT_URL}/employee`;
@@ -224,17 +227,25 @@ function EmployeeViewAdminAll() {
       if (!id) return;
       try {
         const res = await axios.get(`${ENDPOINT_URL}/get-employee/${id}`)
-        setEmployeeName(res.data?.data?.employeeName || null)
-        const resPayRoll = await axios.get(`${ENDPOINT_URL}/payRoll`)
+        const empNameStr = res.data?.data?.employeeName || null;
+        setEmployeeName(empNameStr)
+        const [resPayRoll, resPlaning, resDE, resItemOut, resRuns, resDamages, resMixer, resConfig] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/payRoll`),
+          cachedGet(`${ENDPOINT_URL}/planing`),
+          cachedGet(`${ENDPOINT_URL}/expense?summary=true`),
+          cachedGet(`${ENDPOINT_URL}/itemOut`),
+          cachedGet(`${ENDPOINT_URL}/block-production`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/block-damage`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/block-mixer`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/block-config`).catch(() => ({ data: { data: [] } })),
+        ]);
         const payRollData = Array.isArray(resPayRoll.data?.data) ? resPayRoll.data.data : [];
         setPayRoll(payRollData.filter((row) => row.employeeName?.id === id))
-        const resPlaning = await axios.get(`${ENDPOINT_URL}/planing`)
         const planningData = Array.isArray(resPlaning.data?.data) ? resPlaning.data.data : [];
         setPlaning(planningData.filter((row) => row.employeeID === id).map((row) => ({
           ...row,
           totalWorkDay: parseFloat((row.dayPayUSd || 0) * (row.workNumber || 0)).toFixed(2)
         })));
-        const resDE = await axios.get(`${ENDPOINT_URL}/expense?summary=true`)
         const expenseData = Array.isArray(resDE.data?.data) ? resDE.data.data : [];
         setExpenses(expenseData.filter((row) => row.accountName === 'Employee' && Array.isArray(row.employeeName) && row.employeeName.find((Item) => Item.idRow === id))
           .map((row) => ({
@@ -242,10 +253,24 @@ function EmployeeViewAdminAll() {
             amountFC: row.employeeName?.filter((Item) => Item.idRow === id).reduce((sum, acc) => sum + parseFloat(acc.amount || 0), 0),
             amountUSD: row.employeeName?.filter((Item) => Item.idRow === id).reduce((sum, acc) => sum + parseFloat(acc.total || 0), 0),
           })))
-        const resItemOut = await axios.get(`${ENDPOINT_URL}/itemOut`)
         const itemOutData = Array.isArray(resItemOut.data?.data) ? resItemOut.data.data : [];
         const formatDate1 = itemOutData.filter((row) => row.reference?._id === id)
         setItemOut(formatDate1.reverse());
+        const cfgArr = resConfig.data?.data || [];
+        const cfg = cfgArr.find((c) => c.blockType === 'GLOBAL') || cfgArr[0] || null;
+        if (empNameStr) {
+          setFactorySummary(computeWorkerFactorySummary({
+            targetName: empNameStr,
+            fromD: null,
+            toD: null,
+            allRuns: resRuns.data?.data || [],
+            allDamages: resDamages.data?.data || [],
+            allMixer: resMixer.data?.data || [],
+            config: cfg,
+          }));
+        } else {
+          setFactorySummary({ earned: 0, damageDeduction: 0, runs: [], damages: [] });
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
         setLoadingData(false)
@@ -1168,6 +1193,22 @@ function EmployeeViewAdminAll() {
                                         }
                                       }}
                                     />
+                                    <Tab
+                                      label={`Block Factory (${factorySummary.runs.length})`}
+                                      value="7"
+                                      sx={{
+                                        '&.Mui-selected': {
+                                          color: 'white',
+                                          backgroundColor: 'gray',
+                                          borderRadius: '10px'
+                                        }, '&:hover': {
+                                          color: 'gray',
+                                          bgcolor: 'white',
+                                          border: '1px solid gray',
+                                          borderRadius: '10px'
+                                        }
+                                      }}
+                                    />
                                   </TabList>
                                 </Box>
                                 <TabPanel value="1" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
@@ -1555,6 +1596,93 @@ function EmployeeViewAdminAll() {
                                           }
                                         </tbody>
                                       </table>
+                                    </CardContent>
+                                  </Card>
+                                </TabPanel>
+                                <TabPanel value="7" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
+                                  <Card>
+                                    <CardContent>
+                                      <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+                                        <Paper sx={{ p: 1.5, bgcolor: '#e8f5e9', borderLeft: '4px solid #2e7d32', minWidth: 160 }}>
+                                          <Typography variant="caption" color="textSecondary">Total Factory Earned</Typography>
+                                          <Typography variant="subtitle1" fontWeight="bold" color="success.main">
+                                            FC {Math.round(factorySummary.earned || 0).toLocaleString()}
+                                          </Typography>
+                                        </Paper>
+                                        <Paper sx={{ p: 1.5, bgcolor: '#ffebee', borderLeft: '4px solid #c62828', minWidth: 160 }}>
+                                          <Typography variant="caption" color="textSecondary">Total Damage Penalties</Typography>
+                                          <Typography variant="subtitle1" fontWeight="bold" color="error.main">
+                                            FC {Math.round(factorySummary.damageDeduction || 0).toLocaleString()}
+                                          </Typography>
+                                        </Paper>
+                                        <Paper sx={{ p: 1.5, bgcolor: '#e3f2fd', borderLeft: '4px solid #1565c0', minWidth: 160 }}>
+                                          <Typography variant="caption" color="textSecondary">Net Factory Labor</Typography>
+                                          <Typography variant="subtitle1" fontWeight="bold" color="primary.main">
+                                            FC {Math.round((factorySummary.earned || 0) - (factorySummary.damageDeduction || 0)).toLocaleString()}
+                                          </Typography>
+                                        </Paper>
+                                      </Box>
+                                      {factorySummary.runs.length === 0 ? (
+                                        <Typography variant="body2" color="textSecondary">No Block Factory production or mixer runs found for this employee.</Typography>
+                                      ) : (
+                                        <table className="secondTable" style={{ fontSize: '82%', marginBottom: '12px', border: '1px solid #DDD', width: '100%' }}>
+                                          <thead>
+                                            <tr>
+                                              <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Date</th>
+                                              <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Machine / Role</th>
+                                              <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Block Type</th>
+                                              <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Sacks</th>
+                                              <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#e8f7fe', textAlign: 'right' }}>Earned (FC)</th>
+                                            </tr>
+                                          </thead>
+                                          <tbody>
+                                            {[...factorySummary.runs]
+                                              .sort((a, b) => parseFactoryDate(b.date).valueOf() - parseFactoryDate(a.date).valueOf())
+                                              .map((r, idx) => (
+                                                <tr key={idx}>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{parseFactoryDate(r.date).format('DD/MM/YYYY')}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{r.isMixer ? r.machineNo : `M${r.machineNo}`}{r.isHalfDay ? ' (1/2 Day)' : ''}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{r.blockType}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{r.sacksUsed || 0}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE', textAlign: 'right', fontWeight: 700, color: '#2e7d32' }}>
+                                                    +{Math.round(r.share || 0).toLocaleString()} FC
+                                                  </td>
+                                                </tr>
+                                              ))}
+                                          </tbody>
+                                        </table>
+                                      )}
+                                      {factorySummary.damages.length > 0 && (
+                                        <>
+                                          <Typography variant="subtitle2" fontWeight="bold" color="error.main" sx={{ mt: 2, mb: 1 }}>
+                                            Damage Penalties ({factorySummary.damages.length})
+                                          </Typography>
+                                          <table className="secondTable" style={{ fontSize: '82%', border: '1px solid #DDD', width: '100%' }}>
+                                            <thead>
+                                              <tr>
+                                                <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#ffebee' }}>Date</th>
+                                                <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#ffebee' }}>Machine</th>
+                                                <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#ffebee' }}>Block Type</th>
+                                                <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#ffebee' }}>Damaged Blocks</th>
+                                                <th style={{ padding: '8px', border: '1px solid #DDD', backgroundColor: '#ffebee', textAlign: 'right' }}>Worker Share (FC)</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              {factorySummary.damages.map((d, idx) => (
+                                                <tr key={idx}>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{parseFactoryDate(d.productionDate || d.date).format('DD/MM/YYYY')}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>M{d.machineNo}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{d.blockType}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE' }}>{d.damagedBlocks}</td>
+                                                  <td style={{ padding: '6px', borderBottom: '1px solid #EEE', textAlign: 'right', fontWeight: 700, color: '#c62828' }}>
+                                                    -{Math.round(d.share || 0).toLocaleString()} FC
+                                                  </td>
+                                                </tr>
+                                              ))}
+                                            </tbody>
+                                          </table>
+                                        </>
+                                      )}
                                     </CardContent>
                                   </Card>
                                 </TabPanel>

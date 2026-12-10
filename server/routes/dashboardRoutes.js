@@ -226,7 +226,7 @@ async function computeFinancialModel(year, rawBranchId) {
     }).lean(),
     payRollSchema.find(branchFilter, {
       payNumber: 1, payDate: 1, month: 1, employeeName: 1, employeeDepartment: 1,
-      status: 1, totalPaidDollars: 1, totalNet: 1, rate: 1, branchId: 1
+      status: 1, totalPaidDollars: 1, totalNet: 1, amountPayUSD: 1, amountPayFC: 1, rate: 1, branchId: 1
     }).lean(),
     customerSchema.find(branchFilter, {
       Customer: 1, customerName: 1, customerFullName: 1, companyName: 1, credit: 1, branchId: 1
@@ -647,16 +647,29 @@ async function computeFinancialModel(year, rawBranchId) {
     }
   }
 
-  // 5. Payroll (Accrual by `month` + Cash Out by `payDate || month`)
+  // 5. Payroll (Accrual by `month` + Actual Cash Out by `payDate || month` excluding UnPaid)
   for (const pr of payRolls) {
     const prNum = 'PR-' + String(pr.payNumber || '').padStart(6, '0');
     const empName = typeof pr.employeeName === 'string'
       ? pr.employeeName
       : (pr.employeeName?.name || pr.employeeName?.employeeName || 'Employee');
-    const paidUSD = safeNum(pr.totalPaidDollars);
-    const accruedUSD = paidUSD > 0
-      ? paidUSD
-      : (safeNum(pr.totalNet) > 0 ? safeNum(pr.totalNet) / resolveRate(pr.rate, branchRate) : 0);
+    const effRate = resolveRate(pr.rate, branchRate);
+    const netUSD = safeNum(pr.totalPaidDollars);
+    const accruedUSD = netUSD > 0
+      ? netUSD
+      : (safeNum(pr.totalNet) > 0 ? safeNum(pr.totalNet) / effRate : 0);
+
+    const statusStr = String(pr.status || '').trim();
+    const rawPayUSD = safeNum(pr.amountPayUSD);
+    const rawPayFC = safeNum(pr.amountPayFC);
+    let cashPaidUSD = 0;
+    if (statusStr !== 'UnPaid') {
+      if (rawPayUSD > 0 || rawPayFC > 0) {
+        cashPaidUSD = round2(rawPayUSD + (rawPayFC / effRate));
+      } else if (statusStr === 'Paid') {
+        cashPaidUSD = accruedUSD;
+      }
+    }
 
     const accrualDate = parseDate(pr.month) || parseDate(pr.payDate);
     if (accrualDate && matchesTargetYear(accrualDate, year) && accruedUSD > 0) {
@@ -669,17 +682,17 @@ async function computeFinancialModel(year, rawBranchId) {
         reference: prNum,
         party: empName,
         category: pr.employeeDepartment || 'Payroll',
-        status: pr.status || 'Paid',
+        status: statusStr || 'Paid',
         amount: round2(accruedUSD),
-        subAmount: round2(paidUSD),
+        subAmount: round2(cashPaidUSD),
         detailRoute: `/PayRollViewInformation/${pr._id}`
       });
     }
 
     const cashDate = parseDate(pr.payDate) || parseDate(pr.month);
-    if (cashDate && matchesTargetYear(cashDate, year) && paidUSD > 0) {
+    if (cashDate && matchesTargetYear(cashDate, year) && cashPaidUSD > 0) {
       const mIdx = cashDate.getMonth();
-      mPayrollCash[mIdx] += paidUSD;
+      mPayrollCash[mIdx] += cashPaidUSD;
       records.payrollCash.push({
         _id: String(pr._id),
         date: cashDate,
@@ -687,8 +700,8 @@ async function computeFinancialModel(year, rawBranchId) {
         reference: prNum,
         party: empName,
         category: pr.employeeDepartment || 'Payroll Disbursement',
-        status: pr.status || 'Paid',
-        amount: round2(paidUSD),
+        status: statusStr || 'Paid',
+        amount: round2(cashPaidUSD),
         subAmount: round2(accruedUSD),
         detailRoute: `/PayRollViewInformation/${pr._id}`
       });

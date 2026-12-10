@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2153,8520,9846],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2153,6619,8520],{
 
 /***/ 29719
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -3328,11 +3328,12 @@ function ItemUpdateView2(_ref5) {
 
 /***/ },
 
-/***/ 39846
+/***/ 86619
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* unused harmony import specifier */ var dayjs;
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SidebarDashE3__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(42600);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(68525);
@@ -3343,8 +3344,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(71543);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(8239);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(60538);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(844);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(86531);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(86531);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(844);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(47419);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(35406);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(11848);
@@ -3359,32 +3360,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(62274);
 /* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(8451);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(86701);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(29719);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(47767);
-/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(99571);
-/* harmony import */ var react_toastify_dist_ReactToastify_css__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(12717);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(71510);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(61087);
-/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(48484);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_35___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_35__);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(82299);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(65821);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(40301);
-/* harmony import */ var _CustomerVIew_CustomerFormView2__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(17330);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(39781);
-/* harmony import */ var _ItemView_ItemFormView2__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(88520);
-/* harmony import */ var _ItemView_ItemUpdateView2__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(32153);
-/* harmony import */ var number_to_words__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(15381);
-/* harmony import */ var number_to_words__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(number_to_words__WEBPACK_IMPORTED_MODULE_47__);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(95236);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(71510);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(46986);
+/* harmony import */ var _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(91396);
+/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(33829);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(47767);
+/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(99571);
+/* harmony import */ var react_toastify_dist_ReactToastify_css__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(12717);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(61087);
+/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(48484);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_37__);
+/* harmony import */ var dayjs_plugin_isBetween__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(37872);
+/* harmony import */ var dayjs_plugin_isBetween__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_isBetween__WEBPACK_IMPORTED_MODULE_38__);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(90445);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39__);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(82299);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(65821);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(40301);
+/* harmony import */ var _CustomerVIew_CustomerFormView2__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(17330);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(39781);
+/* harmony import */ var _ItemView_ItemFormView2__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(88520);
+/* harmony import */ var _ItemView_ItemUpdateView2__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(32153);
+/* harmony import */ var number_to_words__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(15381);
+/* harmony import */ var number_to_words__WEBPACK_IMPORTED_MODULE_51___default = /*#__PURE__*/__webpack_require__.n(number_to_words__WEBPACK_IMPORTED_MODULE_51__);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(95236);
 var _excluded = ["className"],
   _excluded2 = ["className"];
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -3440,16 +3447,20 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
+dayjs__WEBPACK_IMPORTED_MODULE_37___default().extend((dayjs_plugin_isBetween__WEBPACK_IMPORTED_MODULE_38___default()));
+dayjs__WEBPACK_IMPORTED_MODULE_37___default().extend((dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39___default()));
 
-
-
-
-
-
-
-
-
-
+// Global helper to parse dates robustly across formats
+var parseDate = d => {
+  if (!d) return dayjs(null);
+  if (typeof d === 'string') {
+    var formats = ['YYYY-MM-DD', 'DD/MM/YYYY', 'D/M/YYYY', 'DD-MM-YYYY', 'DD/MM/YY', 'D/M/YY', 'YYYY-MM-DDTHH:mm:ss.SSSZ'];
+    var parsed = dayjs(d, formats, true);
+    if (!parsed.isValid()) parsed = dayjs(d); // Fallback to native
+    return parsed;
+  }
+  return dayjs(d);
+};
 var uniqueById = arr => {
   var seen = new Set();
   return arr.filter(it => {
@@ -3460,6 +3471,20 @@ var uniqueById = arr => {
     return true;
   });
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var LightTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
@@ -3571,27 +3596,25 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay
     })
   };
 });
-function PayRollUpdateFormView() {
-  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_27__/* .useParams */ .g)(),
-    id = _useParams.id;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_27__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_40__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_40__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_41__/* .selectCurrentUser */ .xu);
+function PayRollFormView() {
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_30__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_44__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_44__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref7 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_41__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .setUser */ .gV)({
               userName: Name,
               role: Role
             }));
           } catch (error) {
-            react_toastify__WEBPACK_IMPORTED_MODULE_28__/* .toast */ .oR.error('Error fetching user data.');
+            console.error('Error fetching data:', error);
           }
         } else {
           navigate('/');
@@ -3605,7 +3628,7 @@ function PayRollUpdateFormView() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_41__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .logOut */ .je)());
     navigate('/');
   };
   var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
@@ -3630,11 +3653,17 @@ function PayRollUpdateFormView() {
     _useState4 = _slicedToArray(_useState3, 2),
     payNumber = _useState4[0],
     setPayNumber = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
     _useState6 = _slicedToArray(_useState5, 2),
     payDate = _useState6[0],
     setPayDate = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var date = new Date();
+      return date;
+    }),
     _useState8 = _slicedToArray(_useState7, 2),
     month = _useState8[0],
     setMonth = _useState8[1];
@@ -3762,89 +3791,58 @@ function PayRollUpdateFormView() {
     _useState68 = _slicedToArray(_useState67, 2),
     words = _useState68[0],
     setTotalW = _useState68[1];
-  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState70 = _slicedToArray(_useState69, 2),
-    reason = _useState70[0],
-    setReason = _useState70[1];
+    factoryEarned = _useState70[0],
+    setFactoryEarned = _useState70[1];
   var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState72 = _slicedToArray(_useState71, 2),
-    factoryEarned = _useState72[0],
-    setFactoryEarned = _useState72[1];
-  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    factoryDamage = _useState72[0],
+    setFactoryDamage = _useState72[1];
+  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState74 = _slicedToArray(_useState73, 2),
-    factoryDamage = _useState74[0],
-    setFactoryDamage = _useState74[1];
+    weekFrom = _useState74[0],
+    setWeekFrom = _useState74[1];
   var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState76 = _slicedToArray(_useState75, 2),
-    weekFrom = _useState76[0],
-    setWeekFrom = _useState76[1];
-  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    weekTo = _useState76[0],
+    setWeekTo = _useState76[1];
+  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState78 = _slicedToArray(_useState77, 2),
-    weekTo = _useState78[0],
-    setWeekTo = _useState78[1];
+    serverErrorMsg = _useState78[0],
+    setServerErrorMsg = _useState78[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchData = /*#__PURE__*/function () {
+    var fetchlastNumber = /*#__PURE__*/function () {
       var _ref8 = _asyncToGenerator(function* () {
         try {
           var _res$data, _res$data2;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/get-payRoll/").concat(id));
-          setPayNumber(Number(((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.payNumber) || ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.payNumber) || 0));
-          setPayDate(res.data.data.payDate);
-          setMonth(res.data.data.month);
-          setDaysW(res.data.data.daysW);
-          setDaysOpen(res.data.data.daysOpen);
-          setLops(res.data.data.Lops);
-          setEmployeeName(res.data.data.employeeName);
-          setBasicSalary(res.data.data.basicSalary !== undefined ? res.data.data.basicSalary : 0);
-          setEarningSalary(res.data.data.earningSalary);
-          setAdvancedSalary(res.data.data.advancedSalary);
-          setBasicTransport(res.data.data.basicTransport !== undefined ? res.data.data.basicTransport : 0);
-          setTransportEarning(res.data.data.transportEarning);
-          setTransportDeduction(res.data.data.transportDeduction);
-          setFoodBasic(res.data.data.foodBasic !== undefined ? res.data.data.foodBasic : 0);
-          setFoodEarning(res.data.data.foodEarning);
-          setItemLost(res.data.data.itemLost);
-          setFoodDeduction(res.data.data.foodDeduction);
-          setBounceAllowances(res.data.data.bounceAllowances !== undefined ? res.data.data.bounceAllowances : 0);
-          setBounceAllowancesEarning(res.data.data.bounceAllowancesEarning);
-          setOther(res.data.data.other);
-          setOtherEarning(res.data.data.otherEarning);
-          setLoan(res.data.data.loan);
-          setBonus(res.data.data.bonus);
-          setRate(res.data.data.rate);
-          setAmountPayFC(res.data.data.amountPayFC != null ? res.data.data.amountPayFC : 0);
-          setAmountPayUSD(res.data.data.amountPayUSD != null ? res.data.data.amountPayUSD : 0);
-          // Load Factory Data
-          if (res.data.data.factoryEarned !== undefined) setFactoryEarned(res.data.data.factoryEarned);
-          if (res.data.data.factoryDamage !== undefined) setFactoryDamage(res.data.data.factoryDamage);
-          if (res.data.data.weekFrom) setWeekFrom(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(res.data.data.weekFrom).format('YYYY-MM-DD'));
-          if (res.data.data.weekTo) setWeekTo(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(res.data.data.weekTo).format('YYYY-MM-DD'));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/get-last-saved-payRoll"));
+          var num = res.data && res.data.payNumber ? parseInt(((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.payNumber) || ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.payNumber) || 0) : 0;
+          setPayNumber(num + 1);
+          setPayDate(res.data.payDate);
+          setMonth(res.data.month);
         } catch (error) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_28__/* .toast */ .oR.error('Error fetching payroll data.');
+          console.error('Error fetching data:', error);
         }
       });
-      return function fetchData() {
+      return function fetchlastNumber() {
         return _ref8.apply(this, arguments);
       };
     }();
-    fetchData();
+    fetchlastNumber();
   }, []);
   // Add Other And Bonus.
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var handleFetch = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
         try {
-          var _res$data3, _resPRate$data, _res$data4, _res$data5, _res$data6, _res$data7;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/employee"));
-          setEmployee((_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.filter(row => row.status === 'Employed' || row.status === 'Resign'));
-          var resPRate = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/paymentRate"));
+          var _resEmployee$data, _resPRate$data;
+          var resEmployee = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/employee"));
+          setEmployee((_resEmployee$data = resEmployee.data) === null || _resEmployee$data === void 0 || (_resEmployee$data = _resEmployee$data.data) === null || _resEmployee$data === void 0 ? void 0 : _resEmployee$data.filter(row => row.status === 'Employed' || row.status === 'Resign'));
+          var resPRate = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/paymentRate"));
           (((_resPRate$data = resPRate.data) === null || _resPRate$data === void 0 ? void 0 : _resPRate$data.data) || []).map(row => setRate(row.paymentRate));
-          (_res$data4 = res.data) === null || _res$data4 === void 0 || (_res$data4 = _res$data4.data) === null || _res$data4 === void 0 || _res$data4.filter(row => row._id === employeeName.id).map(row => setEmployeeId(row.employeeId));
-          (_res$data5 = res.data) === null || _res$data5 === void 0 || (_res$data5 = _res$data5.data) === null || _res$data5 === void 0 || _res$data5.filter(row => row._id === employeeName.id).map(row => setEmployeeRole(row.employeeRole));
-          (_res$data6 = res.data) === null || _res$data6 === void 0 || (_res$data6 = _res$data6.data) === null || _res$data6 === void 0 || _res$data6.filter(row => row._id === employeeName.id).map(row => setEmployeeDepartment(row.department));
-          (_res$data7 = res.data) === null || _res$data7 === void 0 || (_res$data7 = _res$data7.data) === null || _res$data7 === void 0 || _res$data7.filter(row => row._id === employeeName.id).map(row => setEmployeePhone(row.employeePhone));
         } catch (error) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_28__/* .toast */ .oR.error('Error fetching employee or rate data.');
+          console.error('Error fetching data:', error);
         }
       });
       return function handleFetch() {
@@ -3852,171 +3850,95 @@ function PayRollUpdateFormView() {
       };
     }();
     handleFetch();
-  }, [employeeName]);
+  }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchExpense = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
-        setLoading(true);
+        if (!employeeName.id) return;
         try {
-          var inRange = dStr => {
-            if (!dStr) return false;
-            var d = dayjs__WEBPACK_IMPORTED_MODULE_35___default()(dStr);
-            if (weekFrom && weekTo) {
-              return (d.isSame(weekFrom, 'day') || d.isAfter(weekFrom)) && (d.isSame(weekTo, 'day') || d.isBefore(weekTo));
+          var _resExpense$data, _resAttendance$data;
+          setLoading(true);
+          // Step 1: Fetch Shared Data (Expenses and Attendance) once per change
+          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/expense?summary=true")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/employeeattendance"))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
+            resExpense = _yield$Promise$all2[0],
+            resAttendance = _yield$Promise$all2[1];
+          var allExpenses = ((_resExpense$data = resExpense.data) === null || _resExpense$data === void 0 ? void 0 : _resExpense$data.data) || [];
+          var allAttendance = ((_resAttendance$data = resAttendance.data) === null || _resAttendance$data === void 0 ? void 0 : _resAttendance$data.data) || [];
+          var fromD = weekFrom ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).startOf('day') : null;
+          var toD = weekTo ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).endOf('day') : null;
+          var inRange = dateStr => {
+            var d = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_28__/* .parseFactoryDate */ .uX)(dateStr);
+            if (!d.isValid()) return false;
+            if (fromD && toD) {
+              return (d.isSame(fromD, 'day') || d.isAfter(fromD)) && (d.isSame(toD, 'day') || d.isBefore(toD));
             }
-            return d.format('MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_35___default()(month).format('MM/YYYY');
+            return d.format('MM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_37___default()(month).format('MM/YYYY');
           };
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/expense?summary=true"));
-          var allExpenses = res.data.data || [];
-          var getSum = categories => {
-            var searchTerms = Array.isArray(categories) ? categories.map(c => c.toUpperCase()) : [categories.toUpperCase()];
-            return allExpenses.filter(row => {
-              var _row$expenseCategory;
-              var cat = ((_row$expenseCategory = row.expenseCategory) === null || _row$expenseCategory === void 0 || (_row$expenseCategory = _row$expenseCategory.expensesCategory) === null || _row$expenseCategory === void 0 ? void 0 : _row$expenseCategory.toUpperCase()) || "";
-              var matchCat = searchTerms.some(term => cat.includes(term));
-              return row.accountName === 'Employee' && matchCat && inRange(row.expenseDate);
-            }).map(row => ({
-              emp: row.employeeName.filter(item => item.idRow === employeeName.id)
-            })).filter(item => item.emp.length > 0).reduce((acc, row) => acc + row.emp.reduce((s, it) => s + parseFloat(it.amount || 0), 0), 0);
+
+          // Shared Category Classification + Skip Already-Deducted Expenses
+          var sums = {
+            transport: 0,
+            food: 0,
+            advances: 0,
+            loan: 0,
+            lost: 0,
+            bonus: 0
           };
-          setTransportDeduction(getSum(['TRANSPORT']));
-          setFoodDeduction(getSum(['FOOD']));
-          setAdvancedSalary(getSum(['ADVANCED', 'ACCOMPTE', 'AVANCE']));
-          setLoan(getSum(['LOAN', 'PRET']));
-          setItemLost(getSum(['ITEM LOST', 'PERDU', 'DEDUCTION']));
-          setBonus(getSum(['BONUS']));
+          allExpenses.forEach(row => {
+            var _row$expenseCategory;
+            if (row.accountName !== 'Employee') return;
+            if (row.deductedInPayrollId) return; // Already deducted in another PaySlip
+            if (!inRange(row.expenseDate)) return;
+            var bucket = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_28__/* .classifyEmployeeExpenseCategory */ .VE)(((_row$expenseCategory = row.expenseCategory) === null || _row$expenseCategory === void 0 ? void 0 : _row$expenseCategory.expensesCategory) || row.expenseCategory);
+            if (!bucket) return;
+            var matchedRows = Array.isArray(row.employeeName) ? row.employeeName.filter(item => item.idRow === employeeName.id) : [];
+            if (matchedRows.length === 0) return;
+            sums[bucket] += matchedRows.reduce((s, it) => s + (parseFloat(it.amount) || 0), 0);
+          });
+          setTransportDeduction(sums.transport);
+          setFoodDeduction(sums.food);
+          setAdvancedSalary(sums.advances);
+          setLoan(sums.loan);
+          setItemLost(sums.lost);
+          setBonus(sums.bonus);
 
-          // FACTORY CALCULATIONS
-          var isRangeMode = weekFrom && weekTo && weekFrom.isBefore(weekTo.add(1, 'day'));
-          if (isRangeMode && employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY')) {
-            var _configRes$data, _prodRes$data, _damRes$data, _resMixer$data;
-            // Only recalculate if explicitly asked or if data is missing, 
-            // but for consistency with FormView, we recalculate here.
-            var configRes = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/block-config"));
-            var config = (_configRes$data = configRes.data) === null || _configRes$data === void 0 || (_configRes$data = _configRes$data.data) === null || _configRes$data === void 0 ? void 0 : _configRes$data[0];
-            var rates = (config === null || config === void 0 ? void 0 : config.laborRates) || {
-              rate50_33: {
-                perSack: 10000
-              },
-              rate20: {
-                t1_sacks: 6,
-                t1_rate: 9000,
-                t2_sacks: 7,
-                t2_rate: 16500,
-                t3_rate: 19000
-              },
-              rate15: {
-                t1_sacks: 5,
-                t1_rate: 9000,
-                t2_sacks: 6,
-                t2_rate: 16500,
-                t3_rate: 19000
-              },
-              rate10_14_12: {
-                t1_sacks: 6,
-                t1_rate: 9000,
-                t2_sacks: 7,
-                t2_rate: 17000,
-                t3_rate: 19500
-              }
-            };
-            var prodRes = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/block-production"));
-            var damRes = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/block-damage"));
-            var allRuns = ((_prodRes$data = prodRes.data) === null || _prodRes$data === void 0 ? void 0 : _prodRes$data.data) || [];
-            var runs = uniqueById(allRuns).filter(r => inRange(r.date));
-            var damages = ((_damRes$data = damRes.data) === null || _damRes$data === void 0 || (_damRes$data = _damRes$data.data) === null || _damRes$data === void 0 ? void 0 : _damRes$data.filter(d => inRange(d.productionDate || d.date))) || [];
-            var normalize = n => (n === null || n === void 0 ? void 0 : n.toString().trim().toUpperCase().replace(/\s+/g, ' ')) || '';
-            var targetName = normalize(employeeName.name);
-            var calculateWorkerShare = (typeStr, s, e, half) => {
-              if (typeStr.includes("50") || typeStr.includes("33")) return half ? s * 10000 / 2 : s * 10000 / e;
-              var r = typeStr.includes("20") ? rates.rate20 : typeStr.includes("15") ? rates.rate15 : rates.rate10_14_12;
-              if (!r) return 0;
-              var sacks = parseInt(s) || 0;
-              var rate = 0;
-              if (half) rate = sacks <= r.t1_sacks ? r.t1_rate * sacks / 2 : r.t2_rate / 2;else {
-                if (sacks <= r.t1_sacks) rate = r.t1_rate * sacks;else if (sacks <= r.t2_sacks) rate = r.t2_rate;else rate = r.t3_rate || r.t5_rate || 24500;
-              }
-              return rate;
-            };
-            var resMixer = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/block-mixer"));
-            var mixerRecords = ((_resMixer$data = resMixer.data) === null || _resMixer$data === void 0 ? void 0 : _resMixer$data.data) || [];
-            var standardSpots = 3;
-            var earned = 0;
+          // Attendance Filtering
+          var attArray = allAttendance.filter(row => row.id === employeeName.id && inRange(row.timeIn));
+          var nbreOfDay = attArray.filter(item => item.observation === 'P' || item.observation === 'H').reduce((sum, item) => sum + (item.daysWN || 0), 0);
+          setDaysW(nbreOfDay);
 
-            // Calculate direct machine earnings and populate mixer pool
-            runs.forEach(run => {
-              var workers = [{
-                n: run.operatorName,
-                h: run.halfDayOperator
-              }, {
-                n: run.helper1,
-                h: run.halfDayHelper1
-              }, {
-                n: run.helper2,
-                h: run.halfDayHelper2
-              }, {
-                n: run.helper3,
-                h: run.halfDayHelper3
-              }].filter(w => w.n);
-              var weightedCrewCount = workers.reduce((sum, w) => sum + (w.h ? 0.5 : 1), 0);
-              var unitShare = 0;
-              if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
-                var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-                var oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
-                var newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
-                if (newSchemaDiff <= oldSchemaDiff) {
-                  unitShare = Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
-                } else {
-                  unitShare = Number(run.laborPot) / (weightedCrewCount + 1);
-                }
-              } else {
-                unitShare = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-              }
-              var me = workers.find(w => normalize(w.n) === targetName);
-              if (me) {
-                earned += me.h ? unitShare / 2 : unitShare;
-              }
-            });
+          // Determine calculation mode: Prioritize range if both dates are chosen
+          var isRangeMode = fromD && toD && fromD.isBefore(toD.add(1, 'day'));
 
-            // Calculate and Distribute Mixer Shares (Preserving historical rate snapshots)
-            var mixerDays = [...new Set(mixerRecords.filter(m => inRange(m.date)).map(m => m.date))];
-            mixerDays.forEach(dateStr => {
-              var dateFormatted = dayjs__WEBPACK_IMPORTED_MODULE_35___default()(dateStr).format('YYYY-MM-DD');
-              var runsOnDate = allRuns.filter(r => dayjs__WEBPACK_IMPORTED_MODULE_35___default()(r.date).format('YYYY-MM-DD') === dateFormatted);
-              var totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed) || 0), 0);
-              var mixersOnDate = mixerRecords.filter(m => m.date === dateStr);
-              if (mixersOnDate.length === 0) return;
-              mixersOnDate.forEach(w => {
-                if (w.workerName && normalize(w.workerName) === targetName) {
-                  var mixerRate = 1000;
-                  if (w.mixerRatePerSack !== undefined && w.mixerRatePerSack !== null && Number(w.mixerRatePerSack) > 0) {
-                    mixerRate = Number(w.mixerRatePerSack);
-                  } else {
-                    var rDate = parseDate(dateStr);
-                    mixerRate = rDate.isValid() && rDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_35___default()('2026-09-01')) ? 300 : 1000;
-                  }
-                  var basePayout = totalSacksOnDate * mixerRate;
-                  var share = w.halfDay ? basePayout * 0.5 : basePayout;
-                  earned += share;
-                }
-              });
+          // FACTORY/RANGE SPECIFIC COMPUTATIONS (Shared Block Factory Engine)
+          if (isRangeMode) {
+            var _resConfig$data, _resRuns$data, _resDamages$data, _resMixer$data;
+            var _yield$Promise$all3 = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/block-production")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/block-damage")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/block-config")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/block-mixer"))]),
+              _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 4),
+              resRuns = _yield$Promise$all4[0],
+              resDamages = _yield$Promise$all4[1],
+              resConfig = _yield$Promise$all4[2],
+              resMixer = _yield$Promise$all4[3];
+            var configArr = ((_resConfig$data = resConfig.data) === null || _resConfig$data === void 0 ? void 0 : _resConfig$data.data) || [];
+            var config = configArr.find(c => c.blockType === 'GLOBAL') || configArr[0] || null;
+            var summary = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_28__/* .computeWorkerFactorySummary */ .EY)({
+              targetName: employeeName.name,
+              fromD,
+              toD,
+              allRuns: ((_resRuns$data = resRuns.data) === null || _resRuns$data === void 0 ? void 0 : _resRuns$data.data) || [],
+              allDamages: ((_resDamages$data = resDamages.data) === null || _resDamages$data === void 0 ? void 0 : _resDamages$data.data) || [],
+              allMixer: ((_resMixer$data = resMixer.data) === null || _resMixer$data === void 0 ? void 0 : _resMixer$data.data) || [],
+              config
             });
-            var damage = 0;
-            damages.forEach(d => {
-              var match = allRuns.find(r => r.machineNo === d.machineNo && r.blockType === d.blockType && dayjs__WEBPACK_IMPORTED_MODULE_35___default()(r.date).isSame(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(d.productionDate || d.date), 'day'));
-              if (match) {
-                var workers = [match.operatorName, match.helper1, match.helper2, match.helper3].filter(n => n);
-                if (workers.map(n => normalize(n)).includes(targetName)) {
-                  var penaltyRate = d.damageRate !== undefined && d.damageRate !== null ? Number(d.damageRate) : (config === null || config === void 0 ? void 0 : config.damageRate) !== undefined ? config.damageRate : 3000;
-                  damage += d.damagedBlocks * penaltyRate / workers.length;
-                }
-              }
-            });
-            setFactoryEarned(earned);
-            setFactoryDamage(damage);
+            setFactoryEarned(summary.earned);
+            setFactoryDamage(summary.damageDeduction);
+          } else {
+            setFactoryEarned(0);
+            setFactoryDamage(0);
           }
         } catch (error) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_28__/* .toast */ .oR.error('Error fetching expense or factory data.');
+          react_toastify__WEBPACK_IMPORTED_MODULE_31__/* .toast */ .oR.error('Error fetching expenses or factory data.');
         } finally {
           setLoading(false);
         }
@@ -4031,17 +3953,11 @@ function PayRollUpdateFormView() {
     if (totalNet) {
       var wholePart = Math.floor(totalNet);
       var fractionalPart = (totalNet % 1).toFixed(2).split('.')[1];
-      var wholeWords = number_to_words__WEBPACK_IMPORTED_MODULE_47___default().toWords(wholePart);
-      var fractionalWords = number_to_words__WEBPACK_IMPORTED_MODULE_47___default().toWords(fractionalPart);
+      var wholeWords = number_to_words__WEBPACK_IMPORTED_MODULE_51___default().toWords(wholePart);
+      var fractionalWords = number_to_words__WEBPACK_IMPORTED_MODULE_51___default().toWords(fractionalPart);
       setTotalW("".concat(wholeWords, " and ").concat(fractionalWords, " cents"));
     }
   }, [totalNet]);
-  var handleClearEmployee = () => {
-    setEmployeeName({
-      id: "",
-      name: ""
-    });
-  };
   var handleChange = newValue => {
     var selectedOptions = employee.find(option => option === newValue);
     setEmployeeName({
@@ -4067,9 +3983,14 @@ function PayRollUpdateFormView() {
     setLops(LO);
   }, []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var dividedSalary = basicSalary / daysOpen;
-    var totalEarningSalary = isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary);
-    setEarningSalary(totalEarningSalary);
+    var hasRange = weekFrom && weekTo;
+    if (hasRange || employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY')) {
+      setEarningSalary(0); // Ignore basic wage for anyone with a period range or factory dept
+    } else {
+      var dividedSalary = basicSalary / daysOpen;
+      var totalEarningSalary = isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary);
+      setEarningSalary(totalEarningSalary);
+    }
     var dividedTransport = basicTransport / daysOpen;
     var totalEarningTransport = isNaN(daysW * dividedTransport) ? 0 : parseFloat(daysW * dividedTransport);
     setTransportEarning(totalEarningTransport);
@@ -4082,13 +4003,14 @@ function PayRollUpdateFormView() {
     var dividedOther = other / daysOpen;
     var totalEarningOther = isNaN(daysW * dividedOther) ? 0 : parseFloat(daysW * dividedOther);
     setOtherEarning(totalEarningOther);
-  }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen]);
-  var totalActualSalary = parseFloat(basicSalary) + parseFloat(basicTransport) + parseFloat(foodBasic) + parseFloat(bounceAllowances) + parseFloat(other) + parseFloat(factoryEarned);
-  var totalActualEarning = parseFloat(earningSalary) + parseFloat(transportEarning) + parseFloat(foodEarning) + parseFloat(bounceAllowancesEarning) + parseFloat(otherEarning) + parseFloat(factoryEarned);
-  var totalActualDeduction = parseFloat(advancedSalary) + parseFloat(transportDeduction) + parseFloat(foodDeduction) + parseFloat(loan) + parseFloat(itemLost) + parseFloat(factoryDamage);
-  var totalNet = totalActualEarning !== 0 ? totalActualEarning - totalActualDeduction : 0;
-  var totalPaid = totalNet + bonus + totalActualDeduction;
-  var totalPaidDollars = rate !== 0 ? Math.min(totalNet / rate * 100) / 100 : 0;
+  }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen, employeeDepartment, weekFrom, weekTo]);
+  var totalActualSalary = parseFloat(basicSalary || 0) + parseFloat(basicTransport || 0) + parseFloat(foodBasic || 0) + parseFloat(bounceAllowances || 0) + parseFloat(other || 0) + parseFloat(factoryEarned || 0);
+  var totalActualEarning = parseFloat(earningSalary || 0) + parseFloat(transportEarning || 0) + parseFloat(foodEarning || 0) + parseFloat(bounceAllowancesEarning || 0) + parseFloat(otherEarning || 0) + parseFloat(factoryEarned || 0);
+  var totalActualDeduction = parseFloat(advancedSalary || 0) + parseFloat(transportDeduction || 0) + parseFloat(foodDeduction || 0) + parseFloat(loan || 0) + parseFloat(itemLost || 0) + parseFloat(factoryDamage || 0);
+  var safeBonus = parseFloat(bonus || 0);
+  var totalNet = totalActualEarning + safeBonus !== 0 ? totalActualEarning + safeBonus - totalActualDeduction : 0;
+  var totalPaid = totalNet + totalActualDeduction;
+  var totalPaidDollars = rate !== 0 ? Math.round(totalNet / rate * 100) / 100 : 0;
   var safeAmountPayFC = amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '' ? parseFloat(amountPayFC) || 0 : 0;
   var safeAmountPayUSD = amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '' ? parseFloat(amountPayUSD) || 0 : 0;
   var dividedAmountPaidFc = rate !== 0 ? parseFloat(safeAmountPayFC / rate).toFixed(2) : '0.00';
@@ -4118,31 +4040,20 @@ function PayRollUpdateFormView() {
   {/** loading Start */}
   var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState80 = _slicedToArray(_useState79, 2),
-    open2 = _useState80[0],
-    setOpen2 = _useState80[1];
-  var handleOpenUpdateReason = e => {
-    e.preventDefault();
-    setOpen2(true);
-  };
-  var handleCloseUpdateReason = () => {
-    setOpen2(false);
-  };
+    loading = _useState80[0],
+    setLoading = _useState80[1];
   var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState82 = _slicedToArray(_useState81, 2),
-    loading = _useState82[0],
-    setLoading = _useState82[1];
+    loadingOpenModal = _useState82[0],
+    setLoadingOpenModal = _useState82[1];
   var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState84 = _slicedToArray(_useState83, 2),
-    loadingOpenModal = _useState84[0],
-    setLoadingOpenModal = _useState84[1];
+    loadingOpenModalUpdate = _useState84[0],
+    setLoadingOpenModalUpdate = _useState84[1];
   var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState86 = _slicedToArray(_useState85, 2),
-    loadingOpenModalUpdate = _useState86[0],
-    setLoadingOpenModalUpdate = _useState86[1];
-  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState88 = _slicedToArray(_useState87, 2),
-    ErrorOpenModal = _useState88[0],
-    setErrorOpenModal = _useState88[1];
+    ErrorOpenModal = _useState86[0],
+    setErrorOpenModal = _useState86[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -4157,7 +4068,8 @@ function PayRollUpdateFormView() {
       setLoading(false);
     }, 500);
   };
-  var handleError = () => {
+  var handleError = msg => {
+    setServerErrorMsg(msg || "");
     setErrorOpenModal(true);
     setLoading(true);
     setTimeout(() => {
@@ -4167,7 +4079,41 @@ function PayRollUpdateFormView() {
   var handleClose = () => {
     setLoadingOpenModal(false);
     window.location.reload();
-    navigate(-1);
+    setPayNumber(prev => (prev || 0) + 1); // Increment pay number for next
+    setPayDate(new Date());
+    setEmployeeId('');
+    setDaysW(0);
+    // setDaysOpen(0); // Keep daysOpen as it usually stays the same for the month
+    // setLops(0); // Keep Lops as it usually stays the same for the month
+    setEmployeeName({
+      id: '',
+      name: ''
+    });
+    setEmployeeRole('');
+    setEmployeeDepartment('');
+    setEmployeePhone('');
+    setBankName('');
+    setBankNo('');
+    setBasicSalary(0);
+    setEarningSalary(0);
+    setAdvancedSalary(0);
+    setBasicTransport(0);
+    setTransportEarning(0);
+    setTransportDeduction(0);
+    setFoodBasic(0);
+    setFoodEarning(0);
+    setItemLost(0);
+    setFoodDeduction(0);
+    setBounceAllowances(0);
+    setBounceAllowancesEarning(0);
+    setOther(0);
+    setOtherEarning(0);
+    setLoan(0);
+    setBonus(0);
+    setFactoryEarned(0);
+    setFactoryDamage(0);
+    setSaving('');
+    // fetchData(); // fetchData doesn't seem to exist in this scope, removed
   };
   var handleCloseUpdate = () => {
     setLoadingOpenModalUpdate(false);
@@ -4184,51 +4130,79 @@ function PayRollUpdateFormView() {
     }
   };
   {/** loading End */}
-  var handleCreateComment = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* () {
+  var relatedMonth = employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY') && weekFrom && weekTo ? "".concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).format('DD/MM/YY'), " to ").concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).format('DD/MM/YY')) : dayjs__WEBPACK_IMPORTED_MODULE_37___default()(month).format('MMMM/YYYY');
+  var handleCreateNotification = /*#__PURE__*/function () {
+    var _ref1 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
       var data = {
-        idInfo: id,
-        person: user.data.userName + ' Modify PAYROLL ' + ' PR-' + String(payNumber).padStart(6, '0'),
-        reason,
+        idInfo: ReferenceInfo,
+        person: user.data.userName + ' Created PAYROLL ',
+        reason: relatedMonth + ' PaySlip For ' + employeeName.name + ' / PR-' + String(ReferenceInfoNumber).padStart(6, '0'),
         dateNotification: new Date()
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/create-notification/"), data);
-        if (res) {
-          setReason("");
-        }
+        yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
       } catch (error) {
-        if (error) {
-          handleError();
-        }
+        react_toastify__WEBPACK_IMPORTED_MODULE_31__/* .toast */ .oR.error('Error creating notification.');
       }
     });
-    return function handleCreateComment() {
+    return function handleCreateNotification(_x, _x2) {
       return _ref1.apply(this, arguments);
     };
   }();
-  var cleanPaidUSD = amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '' ? parseFloat(amountPayUSD) || 0 : 0;
-  var cleanPaidFC = amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '' ? parseFloat(amountPayFC) || 0 : 0;
-  var cleanCreditUSD = CreditUSD !== null && CreditUSD !== undefined ? parseFloat(CreditUSD) || 0 : 0;
-  var cleanCreditFC = CreditFC !== null && CreditFC !== undefined ? parseFloat(CreditFC) || 0 : 0;
-  var status = '';
-  if (cleanPaidUSD <= 0 && cleanPaidFC <= 0) {
-    status = 'UnPaid';
-  } else if (cleanCreditUSD <= 0.05 && cleanCreditFC <= 10) {
-    status = 'Paid';
-  } else {
-    status = 'Partially-Paid';
-  }
+  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState88 = _slicedToArray(_useState87, 2),
+    saving = _useState88[0],
+    setSaving = _useState88[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref10 = _asyncToGenerator(function* (e) {
       e.preventDefault();
+      setSaving('true');
       if (employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY')) {
         if (!weekFrom || !weekTo) {
           alert("Please select the Work Period (From/To) for this Factory employee.");
+          setSaving('');
           return;
         }
+
+        // Check for overlapping periods
+        try {
+          var _resPayrolls$data;
+          var resPayrolls = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/payRoll"));
+          var existingPayrolls = (_resPayrolls$data = resPayrolls.data) === null || _resPayrolls$data === void 0 || (_resPayrolls$data = _resPayrolls$data.data) === null || _resPayrolls$data === void 0 ? void 0 : _resPayrolls$data.filter(p => p.employeeName.id === employeeName.id);
+          var newFrom = dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom);
+          var newTo = dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo);
+          var overlap = existingPayrolls.find(p => {
+            if (!p.weekFrom || !p.weekTo) return false;
+            var exFrom = dayjs__WEBPACK_IMPORTED_MODULE_37___default()(p.weekFrom);
+            var exTo = dayjs__WEBPACK_IMPORTED_MODULE_37___default()(p.weekTo);
+
+            // Overlap logic: (StartA <= EndB) and (EndA >= StartB)
+            return (newFrom.isSame(exTo) || newFrom.isBefore(exTo)) && (newTo.isSame(exFrom) || newTo.isAfter(exFrom));
+          });
+          if (overlap) {
+            alert("This employee has already been paid for the period: ".concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(overlap.weekFrom).format('DD/MM/YYYY'), " to ").concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(overlap.weekTo).format('DD/MM/YYYY'), ". Please choose a different range."));
+            setSaving('');
+            return;
+          }
+        } catch (err) {
+          react_toastify__WEBPACK_IMPORTED_MODULE_31__/* .toast */ .oR.error('Error checking for overlapping payroll periods.');
+        }
+      }
+      var cleanPaidUSD = amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '' ? parseFloat(amountPayUSD) || 0 : 0;
+      var cleanPaidFC = amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '' ? parseFloat(amountPayFC) || 0 : 0;
+      var cleanCreditUSD = CreditUSD !== null && CreditUSD !== undefined ? parseFloat(CreditUSD) || 0 : 0;
+      var cleanCreditFC = CreditFC !== null && CreditFC !== undefined ? parseFloat(CreditFC) || 0 : 0;
+      var status = '';
+      if (cleanPaidUSD <= 0 && cleanPaidFC <= 0) {
+        status = 'UnPaid';
+      } else if (cleanCreditUSD <= 0.05 && cleanCreditFC <= 10) {
+        status = 'Paid';
+      } else {
+        status = 'Partially-Paid';
       }
       var data = {
+        _id: (0,uuid__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A)(),
+        payNumber,
         payDate,
         month,
         daysW,
@@ -4264,29 +4238,78 @@ function PayRollUpdateFormView() {
         amountPayFC: cleanPaidFC,
         CreditFC: cleanCreditFC,
         CreditUSD: cleanCreditUSD,
-        updateS: false,
-        employeeDepartment,
-        // Explicitly send department
+        synced: false,
         // Metadata
         factoryEarned,
         factoryDamage,
-        weekFrom: weekFrom && dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekFrom).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekFrom).format('YYYY-MM-DD') : null,
-        weekTo: weekTo && dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekTo).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekTo).format('YYYY-MM-DD') : null
+        weekFrom: weekFrom && dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).format('YYYY-MM-DD') : null,
+        weekTo: weekTo && dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).format('YYYY-MM-DD') : null
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/update-payRoll/").concat(id), data);
+        var finalMonth = employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY') && weekFrom ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).toISOString() : month;
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/create-payRoll"), {
+          payNumber,
+          payDate,
+          month: finalMonth,
+          daysW,
+          status,
+          daysOpen,
+          Lops,
+          basicSalary,
+          earningSalary,
+          advancedSalary,
+          basicTransport,
+          transportEarning,
+          transportDeduction,
+          foodBasic,
+          foodEarning,
+          itemLost,
+          foodDeduction,
+          bounceAllowances,
+          bounceAllowancesEarning,
+          other,
+          otherEarning,
+          loan,
+          bonus,
+          totalActualSalary,
+          totalActualEarning,
+          totalActualDeduction,
+          totalNet,
+          totalPaid,
+          rate,
+          totalPaidDollars,
+          words,
+          employeeName,
+          amountPayUSD: cleanPaidUSD,
+          amountPayFC: cleanPaidFC,
+          CreditFC: cleanCreditFC,
+          CreditUSD: cleanCreditUSD,
+          employeeDepartment,
+          // Explicitly send department for server logic
+          // FACTORY METADATA
+          factoryEarned,
+          factoryDamage,
+          weekFrom: weekFrom && dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).format('YYYY-MM-DD') : null,
+          weekTo: weekTo && dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).format('YYYY-MM-DD') : null
+        });
         if (res) {
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .invalidateCache */ .gm)('/payRoll');
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_27__/* .invalidateCache */ .gm)('/expense');
           // Open Loading View
-          handleCreateComment();
+          var ReferenceInfo = res.data.data._id;
+          var ReferenceInfoNumber = res.data.data.payNumber;
+          handleCreateNotification(ReferenceInfo, ReferenceInfoNumber);
           handleOpen();
         }
       } catch (error) {
         if (error) {
-          handleError();
+          setSaving('');
+          var msg = error.response && error.response.data && error.response.data.message ? error.response.data.message : error.message;
+          handleError(msg);
         }
       }
     });
-    return function handleSubmit(_x) {
+    return function handleSubmit(_x3) {
       return _ref10.apply(this, arguments);
     };
   }();
@@ -4326,11 +4349,11 @@ function PayRollUpdateFormView() {
     }
   }, "Make new Payment"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     onClick: handleOpenBack
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
@@ -4341,7 +4364,7 @@ function PayRollUpdateFormView() {
   }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -4378,7 +4401,7 @@ function PayRollUpdateFormView() {
       mt: 4
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleOpenUpdateReason
+    onSubmit: handleSubmit
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     container: true,
     style: {
@@ -4390,107 +4413,49 @@ function PayRollUpdateFormView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_32__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_33__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_34__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_35__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_33__/* .DemoContainer */ .j, {
     components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_34__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_36__/* .DatePicker */ .l, {
     required: true,
     name: "payDate",
     label: "Date",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_35___default()(payDate),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_37___default()(payDate),
     onChange: date => setPayDate(date),
     sx: {
       width: '100%',
       backgroundColor: 'white'
-    }
+    },
+    format: "DD/MM/YYYY"
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_32__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_33__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_34__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_35__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_33__/* .DemoContainer */ .j, {
     components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_34__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_36__/* .DatePicker */ .l, {
     required: true,
     name: "month",
     label: "Month of Payment",
-    value: dayjs__WEBPACK_IMPORTED_MODULE_35___default()(month),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_37___default()(month),
     views: ['month', 'year'],
     onChange: date => setMonth(date),
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })))), employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY') && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_32__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_33__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
-    components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_34__/* .DatePicker */ .l, {
-    label: "Pay Period - FROM",
-    value: weekFrom ? dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekFrom) : null,
-    onChange: val => setWeekFrom(val && val.isValid() ? val.format('YYYY-MM-DD') : null),
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    },
-    format: "DD/MM/YYYY"
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
-    xs: 6
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_32__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_33__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_31__/* .DemoContainer */ .j, {
-    components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_34__/* .DatePicker */ .l, {
-    label: "Pay Period - TO",
-    value: weekTo ? dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekTo) : null,
-    onChange: val => setWeekTo(val && val.isValid() ? val.format('YYYY-MM-DD') : null),
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    },
-    format: "DD/MM/YYYY"
-  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 10
-  }, employeeName.name !== '' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '10px'
-    }
+    xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    disabled: true,
-    id: "employeeName",
-    name: "employeeName",
-    label: "Employee Name",
-    value: employeeName.name ? employeeName.name : '',
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "right"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    onClick: handleClearEmployee,
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableClearable: true,
     options: employee,
-    getOptionLabel: option => option.employeeName,
+    getOptionLabel: option => option.employeeName || "",
+    value: employee.find(e => e._id === employeeName.id) || null,
     renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, props, option.employeeName),
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, params, {
+    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, _extends({}, params, {
       label: "Employee Name",
       required: true
     })),
@@ -4500,21 +4465,39 @@ function PayRollUpdateFormView() {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
+  })), employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY') && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
-    xs: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    id: "employeeId",
-    name: "employeeId",
-    label: "Id",
-    value: employeeId !== undefined ? employeeId : '',
-    onChange: e => setEmployeeId(e.target.value),
-    size: "small",
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_34__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_35__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_36__/* .DatePicker */ .l, {
+    label: "Pay Period \u2014 From",
+    value: weekFrom ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom) : null,
+    onChange: newValue => setWeekFrom(newValue && newValue.isValid() ? newValue.format('YYYY-MM-DD') : null),
+    format: "DD/MM/YYYY",
+    slotProps: {
+      textField: {
+        fullWidth: true,
+        helperText: "Start date of this factory pay week"
+      }
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_34__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_35__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_36__/* .DatePicker */ .l, {
+    label: "Pay Period \u2014 To",
+    value: weekTo ? dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo) : null,
+    onChange: newValue => setWeekTo(newValue && newValue.isValid() ? newValue.format('YYYY-MM-DD') : null),
+    format: "DD/MM/YYYY",
+    slotProps: {
+      textField: {
+        fullWidth: true,
+        helperText: "End date of this factory pay week"
+      }
+    }
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
     sx: {
@@ -4548,7 +4531,7 @@ function PayRollUpdateFormView() {
       backgroundColor: '#e8f7fe'
     },
     colSpan: 5
-  }, weekFrom && weekTo ? "Salary Slip for Period: ".concat(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekFrom).format('DD/MM/YYYY'), " to ").concat(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(weekTo).format('DD/MM/YYYY')) : "Salary Slip for the month Of: ".concat(dayjs__WEBPACK_IMPORTED_MODULE_35___default()(month).format('MMMM-YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+  }, weekFrom && weekTo ? "Salary Slip for Period: ".concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekFrom).format('DD/MM/YYYY'), " to ").concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(weekTo).format('DD/MM/YYYY')) : "Salary Slip for the month Of: ".concat(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(month).format('MMMM-YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
     style: {
       width: '200px',
       border: '1px solid #DDD'
@@ -4569,7 +4552,7 @@ function PayRollUpdateFormView() {
       width: '200px',
       border: '1px solid #DDD'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     size: "small",
     id: "daysOpen",
     name: "daysOpen",
@@ -4600,7 +4583,7 @@ function PayRollUpdateFormView() {
       width: '200px',
       border: '1px solid #DDD'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     size: "small",
     id: "Lops",
     name: "Lops",
@@ -4631,7 +4614,7 @@ function PayRollUpdateFormView() {
       width: '200px',
       border: '1px solid #DDD'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     size: "small",
     required: true,
     id: "daysW",
@@ -4674,7 +4657,7 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD'
     },
     colSpan: 2
-  }, dayjs__WEBPACK_IMPORTED_MODULE_35___default()(payDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+  }, dayjs__WEBPACK_IMPORTED_MODULE_37___default()(payDate).format('DD-MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
     style: {
       width: '200px',
       border: '1px solid #DDD'
@@ -4969,7 +4952,8 @@ function PayRollUpdateFormView() {
   }, "Net payable"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
     style: {
       width: '200px',
-      border: '1px solid #DDD'
+      border: '1px solid #DDD',
+      lineHeight: '1.2'
     },
     colSpan: 4
   }, "FC ", totalNet.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", totalPaidDollars.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
@@ -5030,7 +5014,7 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     required: true,
     size: "small",
     id: "rate",
@@ -5065,11 +5049,10 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD'
     },
     colSpan: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     size: "small",
     placeholder: "Paying Amount FC",
     name: "amountPayFC",
-    value: amountPayFC != null ? amountPayFC : 0,
     onChange: e => setAmountPayFC(e.target.value),
     style: {
       width: '200px',
@@ -5081,7 +5064,7 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     required: true,
     size: "small",
     id: "rate",
@@ -5104,10 +5087,9 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     size: "small",
     name: "amountPayUSD",
-    value: amountPayUSD != null ? amountPayUSD : 0,
     placeholder: "Paying Amount USD",
     onChange: e => setAmountPayUSD(e.target.value),
     style: {
@@ -5132,7 +5114,7 @@ function PayRollUpdateFormView() {
       border: '1px solid #DDD',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     required: true,
     size: "small",
     id: "rate",
@@ -5169,13 +5151,19 @@ function PayRollUpdateFormView() {
   }, words, " Franc Congolais."))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+  }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer6",
     style: {
       width: '100%'
     }
-  }, "Save")))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+  }, "Save") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    className: "btnCustomer6",
+    style: {
+      width: '100%',
+      textAlign: 'center'
+    }
+  }, "Saving...")))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     open: open1,
     onClose: handleCloseBack,
     "aria-labelledby": "modal-modal-title",
@@ -5193,7 +5181,7 @@ function PayRollUpdateFormView() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -5251,12 +5239,12 @@ function PayRollUpdateFormView() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -5269,6 +5257,9 @@ function PayRollUpdateFormView() {
       justifyContent: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: () => handleDecision('stay'),
+    className: "btnCustomer"
+  }, "Add New"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     onClick: () => handleDecision('previous'),
     className: "btnCustomer"
   }, "Go Back"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
@@ -5285,12 +5276,12 @@ function PayRollUpdateFormView() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -5300,72 +5291,17 @@ function PayRollUpdateFormView() {
     style: {
       color: 'red'
     }
-  }, "Saving Failed"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+  }, "Saving Failed"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      color: '#666',
+      marginBottom: '20px'
+    }
+  }, serverErrorMsg || "Something went wrong. Please check your connection and try again."), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseError
-  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    open: open2,
-    onClose: handleCloseUpdateReason,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Close",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    onClick: handleCloseUpdateReason,
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Reason Of Updating"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleSubmit
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
-    container: true,
-    style: {
-      alignItems: 'center',
-      padding: '15px'
-    },
-    spacing: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    required: true,
-    id: "comments",
-    name: "comments",
-    multiline: true,
-    rows: 4,
-    value: reason,
-    onChange: e => setReason(e.target.value),
-    label: "Comments",
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    type: "submit",
-    className: "btnCustomer",
-    style: {
-      width: '100%'
-    }
-  }, "Save")))))));
+  }, "Try Again")))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PayRollUpdateFormView);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PayRollFormView);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -5466,6 +5402,340 @@ function SidebarDashE3() {
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 91396
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EY: () => (/* binding */ computeWorkerFactorySummary),
+/* harmony export */   Ow: () => (/* binding */ computeRunUnitShare),
+/* harmony export */   V$: () => (/* binding */ DEFAULT_LABOR_RATES),
+/* harmony export */   VE: () => (/* binding */ classifyEmployeeExpenseCategory),
+/* harmony export */   Vi: () => (/* binding */ resolveDamagePenaltyRate),
+/* harmony export */   Yr: () => (/* binding */ computeActualPayrollPaidFC),
+/* harmony export */   hw: () => (/* binding */ normalizeWorkerName),
+/* harmony export */   oK: () => (/* binding */ resolveMixerRate),
+/* harmony export */   qy: () => (/* binding */ uniqueFactoryById),
+/* harmony export */   uX: () => (/* binding */ parseFactoryDate)
+/* harmony export */ });
+/* unused harmony exports isDateInRange, calculateWorkerShare */
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(90445);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
+
+dayjs__WEBPACK_IMPORTED_MODULE_0___default().extend((dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default()));
+var DEFAULT_LABOR_RATES = {
+  rate50_33: {
+    perSack: 10000
+  },
+  rate20: {
+    t1_sacks: 6,
+    t1_rate: 2500,
+    t2_sacks: 7,
+    t2_rate: 17000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 13,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate15: {
+    t1_sacks: 5,
+    t1_rate: 2500,
+    t2_sacks: 6,
+    t2_rate: 17000,
+    t3_sacks: 7,
+    t3_rate: 20500,
+    t4_sacks: 11,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate14: {
+    t1_sacks: 6,
+    t1_rate: 1500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate12: {
+    t1_sacks: 6,
+    t1_rate: 1500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate10: {
+    t1_sacks: 6,
+    t1_rate: 2500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate10_14_12: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 17000,
+    t3_sacks: 8,
+    t3_rate: 19500,
+    t4_sacks: 9,
+    t4_rate: 22000,
+    t5_rate: 24500
+  }
+};
+function parseFactoryDate(d) {
+  if (!d) return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(null);
+  if (typeof d === 'string') {
+    var formats = ['YYYY-MM-DD', 'DD/MM/YYYY', 'D/M/YYYY', 'DD-MM-YYYY', 'DD/MM/YY', 'D/M/YY', 'YYYY-MM-DDTHH:mm:ss.SSSZ'];
+    var parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d, formats, true);
+    if (!parsed.isValid()) parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+    return parsed;
+  }
+  return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+}
+function normalizeWorkerName(n) {
+  if (!n) return '';
+  var s = n.toString().trim().toUpperCase();
+  if (s.endsWith(' FC')) s = s.substring(0, s.length - 3).trim();
+  return s.replace(/\s+/g, ' ');
+}
+function uniqueFactoryById(arr) {
+  if (!Array.isArray(arr)) return [];
+  var seen = new Set();
+  return arr.filter(it => {
+    if (!it) return false;
+    var id = it._id || it.id || (it.payNumber ? "PAY_".concat(it.payNumber) : null) || (it.expenseNumber ? "EXP_".concat(it.expenseNumber) : null) || (it.idInfo ? "INF_".concat(it.idInfo) : null) || (it.projectNumber ? "PRJ_".concat(it.projectNumber) : null) || (it.invoiceNumber ? "INV_".concat(it.invoiceNumber) : null) || (it.factureNumber ? "FAC_".concat(it.factureNumber) : null) || (it.paymentNumber ? "PMT_".concat(it.paymentNumber) : null) || (it.employeeId ? "EMP_".concat(it.employeeId) : null) || "".concat(it.date, "_").concat(it.machineNo, "_").concat(it.blockType, "_").concat(it.workerName || it.operatorName || '');
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+function isDateInRange(dateStr, fromD, toD) {
+  var d = parseFactoryDate(dateStr);
+  if (!d.isValid() || !fromD || !toD) return false;
+  var start = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(fromD).startOf('day');
+  var end = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(toD).endOf('day');
+  if (!start.isValid() || !end.isValid() || start.isAfter(end)) return false;
+  return (d.isSame(start, 'day') || d.isAfter(start)) && (d.isSame(end, 'day') || d.isBefore(end));
+}
+function calculateWorkerShare(typeStr, sacksUsed) {
+  var standardSpots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 3;
+  var isHalfDay = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  var laborRates = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : DEFAULT_LABOR_RATES;
+  var rates = laborRates || DEFAULT_LABOR_RATES;
+  var t = String(typeStr || '');
+  if (t.includes('50') || t.includes('33')) {
+    var r50 = rates.rate50_33 || {
+      perSack: 10000
+    };
+    var _sacks = Number(sacksUsed) || 0;
+    return isHalfDay ? _sacks * r50.perSack / 2 : _sacks * r50.perSack / (standardSpots || 3);
+  }
+  var r = null;
+  if (t.includes('20')) r = rates.rate20;else if (t.includes('15')) r = rates.rate15;else if (t.includes('14')) r = rates.rate14 || rates.rate10_14_12;else if (t.includes('12')) r = rates.rate12 || rates.rate10_14_12;else if (t.includes('10')) r = rates.rate10 || rates.rate10_14_12;else r = rates.rate10_14_12 || rates.rate10;
+  if (!r) return 0;
+  var sacks = parseInt(sacksUsed, 10) || 0;
+  if (isHalfDay) {
+    var effectiveSacks = Math.min(sacks, r.t2_sacks || 0);
+    if (effectiveSacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks / 2;
+    return (r.t2_rate || 0) / 2;
+  }
+  if (sacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks;
+  if (sacks <= (r.t2_sacks || 0)) return r.t2_rate || 0;
+  if (sacks === (r.t3_sacks || 0)) return r.t3_rate || 0;
+  if (sacks <= (r.t4_sacks || 0)) return r.t4_rate || 0;
+  return r.t5_rate || 0;
+}
+function computeRunUnitShare(run, weightedCrewCount) {
+  var laborRates = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_LABOR_RATES;
+  var standardSpots = 3;
+  if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
+    var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+    var oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
+    var newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
+    if (newSchemaDiff <= oldSchemaDiff) {
+      return Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
+    }
+    return Number(run.laborPot) / (weightedCrewCount + 1);
+  }
+  return calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+}
+function resolveMixerRate(mixerRecord, dateStr, config) {
+  if ((mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== undefined && (mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== null && Number(mixerRecord.mixerRatePerSack) > 0) {
+    return Number(mixerRecord.mixerRatePerSack);
+  }
+  var rDate = parseFactoryDate(dateStr);
+  if (rDate.isValid() && rDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_0___default()('2026-09-01'))) {
+    return 300;
+  }
+  if ((config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== undefined && (config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== null && Number(config.mixerRatePerSack) > 0) {
+    return Number(config.mixerRatePerSack);
+  }
+  return 600;
+}
+function resolveDamagePenaltyRate(damageRecord, config) {
+  if ((damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== undefined && (damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== null) {
+    return Number(damageRecord.damageRate);
+  }
+  if ((config === null || config === void 0 ? void 0 : config.damageRate) !== undefined && (config === null || config === void 0 ? void 0 : config.damageRate) !== null) {
+    return Number(config.damageRate);
+  }
+  return 3000;
+}
+function classifyEmployeeExpenseCategory(catStr) {
+  var cat = String(catStr || '').toUpperCase();
+  if (!cat) return null;
+  if (cat.includes('FOOD') || cat.includes('NOURRITURE')) return 'food';
+  if (cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE')) return 'advances';
+  if (cat.includes('TRANSPORT')) return 'transport';
+  if (cat.includes('LOAN') || cat.includes('PRET')) return 'loan';
+  if (cat.includes('ITEM LOST') || cat.includes('LOST') || cat.includes('PERDU') || cat.includes('DEDUCTION')) return 'lost';
+  if (cat.includes('BONUS') || cat.includes('PRIME') || cat.includes('RECOMPENSE')) return 'bonus';
+  return null;
+}
+function computeActualPayrollPaidFC(pr) {
+  if (!pr) return 0;
+  var status = String(pr.status || '').trim();
+  if (status === 'UnPaid') return 0;
+  var rate = Number(pr.rate) > 0 ? Number(pr.rate) : 2150;
+  var payFC = Number(pr.amountPayFC) || 0;
+  var payUSD = Number(pr.amountPayUSD) || 0;
+  if (payFC > 0 || payUSD > 0) {
+    return payFC + payUSD * rate;
+  }
+  // Legacy Paid records created before amountPayFC/amountPayUSD existed
+  if (status === 'Paid') {
+    return Number(pr.totalNet || pr.totalPaid || 0);
+  }
+  return 0;
+}
+function computeWorkerFactorySummary(_ref) {
+  var targetName = _ref.targetName,
+    fromD = _ref.fromD,
+    toD = _ref.toD,
+    _ref$allRuns = _ref.allRuns,
+    allRuns = _ref$allRuns === void 0 ? [] : _ref$allRuns,
+    _ref$allDamages = _ref.allDamages,
+    allDamages = _ref$allDamages === void 0 ? [] : _ref$allDamages,
+    _ref$allMixer = _ref.allMixer,
+    allMixer = _ref$allMixer === void 0 ? [] : _ref$allMixer,
+    _ref$config = _ref.config,
+    config = _ref$config === void 0 ? null : _ref$config;
+  var normTarget = normalizeWorkerName(targetName);
+  if (!normTarget) return {
+    earned: 0,
+    damageDeduction: 0,
+    runs: [],
+    damages: []
+  };
+  var rates = (config === null || config === void 0 ? void 0 : config.laborRates) || DEFAULT_LABOR_RATES;
+  var uniqRunsAll = uniqueFactoryById(allRuns);
+  var hasRange = Boolean(fromD && toD);
+  var runsInRange = hasRange ? uniqRunsAll.filter(r => isDateInRange(r.date, fromD, toD)) : uniqRunsAll;
+  var damagesInRange = uniqueFactoryById(allDamages).filter(d => hasRange ? isDateInRange(d.productionDate || d.date, fromD, toD) : true);
+  var mixersInRange = (Array.isArray(allMixer) ? allMixer : []).filter(m => hasRange ? isDateInRange(m.date, fromD, toD) : true);
+  var earned = 0;
+  var workerRuns = [];
+  runsInRange.forEach(run => {
+    var workersList = [{
+      name: run.operatorName,
+      half: Boolean(run.halfDayOperator)
+    }, {
+      name: run.helper1,
+      half: Boolean(run.halfDayHelper1)
+    }, {
+      name: run.helper2,
+      half: Boolean(run.halfDayHelper2)
+    }, {
+      name: run.helper3,
+      half: Boolean(run.halfDayHelper3)
+    }].filter(w => w.name);
+    var weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
+    var unitShare = computeRunUnitShare(run, weightedCrewCount, rates);
+    var myMatch = workersList.find(w => normalizeWorkerName(w.name) === normTarget);
+    if (myMatch) {
+      var share = myMatch.half ? unitShare / 2 : unitShare;
+      earned += share;
+      workerRuns.push(_objectSpread(_objectSpread({}, run), {}, {
+        share,
+        isHalfDay: myMatch.half,
+        isMixer: false
+      }));
+    }
+  });
+
+  // Mixer shares
+  var mixerDays = [...new Set(mixersInRange.map(m => m.date))];
+  mixerDays.forEach(dateStr => {
+    var dateFormatted = parseFactoryDate(dateStr).format('YYYY-MM-DD');
+    var runsOnDate = uniqRunsAll.filter(r => parseFactoryDate(r.date).format('YYYY-MM-DD') === dateFormatted);
+    var totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed, 10) || 0), 0);
+    var mixersOnDate = mixersInRange.filter(m => m.date === dateStr);
+    mixersOnDate.forEach(w => {
+      if (w.workerName && normalizeWorkerName(w.workerName) === normTarget) {
+        var mixerRate = resolveMixerRate(w, dateStr, config);
+        var basePayout = totalSacksOnDate * mixerRate;
+        var share = w.halfDay ? basePayout * 0.5 : basePayout;
+        earned += share;
+        workerRuns.push({
+          date: dateStr,
+          blockType: 'MIXER SHARE',
+          machineNo: "Mixer Team (".concat(totalSacksOnDate, " sks)"),
+          sacksUsed: totalSacksOnDate,
+          share,
+          isMixer: true,
+          isHalfDay: Boolean(w.halfDay)
+        });
+      }
+    });
+  });
+
+  // Damage deductions
+  var damageDeduction = 0;
+  var workerDamages = [];
+  damagesInRange.forEach(d => {
+    var matchRun = uniqRunsAll.find(r => String(r.machineNo || '').trim() === String(d.machineNo || '').trim() && String(r.blockType || '').trim().toUpperCase() === String(d.blockType || '').trim().toUpperCase() && parseFactoryDate(r.date).isSame(parseFactoryDate(d.productionDate || d.date), 'day'));
+    if (matchRun) {
+      var workers = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(Boolean);
+      if (workers.map(n => normalizeWorkerName(n)).includes(normTarget)) {
+        var penaltyRate = resolveDamagePenaltyRate(d, config);
+        var share = (Number(d.damagedBlocks) || 0) * penaltyRate / workers.length;
+        damageDeduction += share;
+        workerDamages.push(_objectSpread(_objectSpread({}, d), {}, {
+          share
+        }));
+      }
+    }
+  });
+  return {
+    earned,
+    damageDeduction,
+    runs: workerRuns,
+    damages: workerDamages
+  };
+}
 
 /***/ },
 

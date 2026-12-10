@@ -1717,56 +1717,64 @@ function DailyExpenseUpdate() {
     _useState34 = _slicedToArray(_useState33, 2),
     sourceRef = _useState34[0],
     setSourceRef = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState36 = _slicedToArray(_useState35, 2),
-    total = _useState36[0],
-    setTotal = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    deductedInPayrollId = _useState36[0],
+    setDeductedInPayrollId = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
     _useState38 = _slicedToArray(_useState37, 2),
-    reason1 = _useState38[0],
-    setReason1 = _useState38[1];
+    deductedInPayrollNumber = _useState38[0],
+    setDeductedInPayrollNumber = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState40 = _slicedToArray(_useState39, 2),
-    expenseNumber = _useState40[0],
-    setExpenseNumber = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    total = _useState40[0],
+    setTotal = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState42 = _slicedToArray(_useState41, 2),
-    employeeName = _useState42[0],
-    setEmployeeName = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({}),
+    reason1 = _useState42[0],
+    setReason1 = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState44 = _slicedToArray(_useState43, 2),
-    projectName = _useState44[0],
-    setProjectName = _useState44[1];
+    expenseNumber = _useState44[0],
+    setExpenseNumber = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState46 = _slicedToArray(_useState45, 2),
+    employeeName = _useState46[0],
+    setEmployeeName = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({}),
+    _useState48 = _slicedToArray(_useState47, 2),
+    projectName = _useState48[0],
+    setProjectName = _useState48[1];
   var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_2__.useState(''),
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     inputValueProject = _React$useState4[0],
     setInputValueProject = _React$useState4[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState46 = _slicedToArray(_useState45, 2),
-    CheckTvA = _useState46[0],
-    setCheckTvA = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState50 = _slicedToArray(_useState49, 2),
+    CheckTvA = _useState50[0],
+    setCheckTvA = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({
       bankAccountId: '',
       bankAccountName: 'Physical Cash Box',
       bankFeeUSD: 0,
       bankFeeFC: 0,
       bankFeeSnapshot: null
     }),
-    _useState48 = _slicedToArray(_useState47, 2),
-    paidFromMeta = _useState48[0],
-    setPaidFromMeta = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
-    _useState50 = _slicedToArray(_useState49, 2),
-    tax = _useState50[0],
-    setTax = _useState50[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState52 = _slicedToArray(_useState51, 2),
-    cash = _useState52[0],
-    setCash = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    paidFromMeta = _useState52[0],
+    setPaidFromMeta = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState54 = _slicedToArray(_useState53, 2),
-    isDataLoaded = _useState54[0],
-    setIsDataLoaded = _useState54[1];
+    tax = _useState54[0],
+    setTax = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState56 = _slicedToArray(_useState55, 2),
+    cash = _useState56[0],
+    setCash = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    isDataLoaded = _useState58[0],
+    setIsDataLoaded = _useState58[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref8 = _asyncToGenerator(function* () {
@@ -1792,6 +1800,8 @@ function DailyExpenseUpdate() {
           setCheckTvA(hasTva);
           setIsAutoBankFee(Boolean(res.data.data.isAutoBankFee));
           setSourceRef(res.data.data.sourceRef || null);
+          setDeductedInPayrollId(res.data.data.deductedInPayrollId || '');
+          setDeductedInPayrollNumber(res.data.data.deductedInPayrollNumber || null);
           setPaidFromMeta({
             bankAccountId: res.data.data.paidFromAccountId || '',
             bankAccountName: res.data.data.paidFromAccountName || 'Physical Cash Box',
@@ -2030,10 +2040,10 @@ function DailyExpenseUpdate() {
   };
   {/** account info end */}
   {/** Reason Modal start */}
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState56 = _slicedToArray(_useState55, 2),
-    open2 = _useState56[0],
-    setOpen2 = _useState56[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState60 = _slicedToArray(_useState59, 2),
+    open2 = _useState60[0],
+    setOpen2 = _useState60[1];
   var handleOpenUpdateReason = e => {
     e.preventDefault();
     setOpen2(true);
@@ -2041,17 +2051,17 @@ function DailyExpenseUpdate() {
   var handleCloseUpdateReason = () => {
     setOpen2(false);
   };
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
-    _useState58 = _slicedToArray(_useState57, 2),
-    reason = _useState58[0],
-    setReason = _useState58[1];
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
+    _useState62 = _slicedToArray(_useState61, 2),
+    reason = _useState62[0],
+    setReason = _useState62[1];
   var dateComment = new Date();
   {/** Reason Modal end */}
   {/** Loading Start */}
-  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState60 = _slicedToArray(_useState59, 2),
-    openBack = _useState60[0],
-    setOpenBack = _useState60[1];
+  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    openBack = _useState64[0],
+    setOpenBack = _useState64[1];
   var handleOpenBack = e => {
     e.preventDefault();
     setOpenBack(true);
@@ -2059,18 +2069,18 @@ function DailyExpenseUpdate() {
   var handleCloseBack = () => {
     setOpenBack(false);
   };
-  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState62 = _slicedToArray(_useState61, 2),
-    loading = _useState62[0],
-    setLoading = _useState62[1];
-  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState64 = _slicedToArray(_useState63, 2),
-    loadingOpenModal = _useState64[0],
-    setLoadingOpenModal = _useState64[1];
   var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState66 = _slicedToArray(_useState65, 2),
-    ErrorOpenModal = _useState66[0],
-    setErrorOpenModal = _useState66[1];
+    loading = _useState66[0],
+    setLoading = _useState66[1];
+  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState68 = _slicedToArray(_useState67, 2),
+    loadingOpenModal = _useState68[0],
+    setLoadingOpenModal = _useState68[1];
+  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState70 = _slicedToArray(_useState69, 2),
+    ErrorOpenModal = _useState70[0],
+    setErrorOpenModal = _useState70[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -2101,10 +2111,10 @@ function DailyExpenseUpdate() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState68 = _slicedToArray(_useState67, 2),
-    hideBack = _useState68[0],
-    setHideBack = _useState68[1];
+  var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState72 = _slicedToArray(_useState71, 2),
+    hideBack = _useState72[0],
+    setHideBack = _useState72[1];
   var handleCreateComment = /*#__PURE__*/function () {
     var _ref10 = _asyncToGenerator(function* () {
       var data = {
@@ -2510,7 +2520,20 @@ function DailyExpenseUpdate() {
     },
     spacing: 2,
     component: _mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, deductedInPayrollId && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    sx: {
+      p: 1.5,
+      borderRadius: 2,
+      bgcolor: '#fff7ed',
+      border: '1px solid #fdba74',
+      color: '#9a3412',
+      fontSize: '13px',
+      fontWeight: 600
+    }
+  }, "Payroll Deduction Lock: This employee expense was already deducted in PaySlip PR-", String(deductedInPayrollNumber || '').padStart(6, '0'), ". Modifying its amount may cause a mismatch with that PaySlip unless you also recalculate the PaySlip.")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, expenseCategory.expensesCategory !== '' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {

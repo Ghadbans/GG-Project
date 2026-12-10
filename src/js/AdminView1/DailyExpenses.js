@@ -698,14 +698,25 @@ function DailyExpenses() {
       )
     },
     {
-      field: 'Delete', headerName: 'Delete', width: 50, renderCell: (params) => (
-        <DeleteTooltip title={params.row.isAutoBankFee ? 'Auto-posted BANK FEES — edit or delete the source transaction instead' : 'Delete'}>
-          <span>
-            <IconButton onClick={() => handleOpen(params.row._id)} disabled={DailyEInfoD.length === 0 || Boolean(params.row.isAutoBankFee)} >
-              <DeleteIcon style={{ cursor: params.row.isAutoBankFee ? 'not-allowed' : 'pointer', color: params.row.isAutoBankFee ? '#cbd5e1' : 'red' }} />
-            </IconButton>
-          </span>
-        </DeleteTooltip>)
+      field: 'Delete', headerName: 'Delete', width: 50, renderCell: (params) => {
+        const isLockedByBankFee = Boolean(params.row.isAutoBankFee);
+        const isLockedByPayroll = Boolean(params.row.deductedInPayrollId);
+        const isLocked = isLockedByBankFee || isLockedByPayroll;
+        const lockTitle = isLockedByBankFee
+          ? 'Auto-posted BANK FEES — edit or delete the source transaction instead'
+          : isLockedByPayroll
+            ? `Already deducted in PaySlip PR-${String(params.row.deductedInPayrollNumber || '').padStart(6, '0')} — delete PaySlip first`
+            : 'Delete';
+        return (
+          <DeleteTooltip title={lockTitle}>
+            <span>
+              <IconButton onClick={() => handleOpen(params.row._id)} disabled={DailyEInfoD.length === 0 || isLocked}>
+                <DeleteIcon style={{ cursor: isLocked ? 'not-allowed' : 'pointer', color: isLocked ? '#cbd5e1' : 'red' }} />
+              </IconButton>
+            </span>
+          </DeleteTooltip>
+        );
+      }
     },
   ]
   if (isMobile) {

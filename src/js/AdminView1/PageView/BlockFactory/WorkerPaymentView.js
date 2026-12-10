@@ -33,6 +33,17 @@ import isBetween from 'dayjs/plugin/isBetween';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import {
+    parseFactoryDate as parseDate,
+    normalizeWorkerName as normalizeStr,
+    uniqueFactoryById as uniqueById,
+    DEFAULT_LABOR_RATES,
+    computeRunUnitShare,
+    resolveMixerRate,
+    resolveDamagePenaltyRate,
+    classifyEmployeeExpenseCategory,
+    computeActualPayrollPaidFC,
+} from '../../../utils/blockFactoryCalc';
 
 import PaymentsIcon from '@mui/icons-material/Payments';
 import MoneyOffIcon from '@mui/icons-material/MoneyOff';
@@ -49,55 +60,6 @@ import { saveAs } from 'file-saver';
 
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
-
-// Global helper to parse dates robustly across formats
-const parseDate = (d) => {
-    if (!d) return dayjs(null);
-    if (typeof d === 'string') {
-        const formats = [
-            'YYYY-MM-DD',
-            'DD/MM/YYYY',
-            'D/M/YYYY',
-            'DD-MM-YYYY',
-            'DD/MM/YY',
-            'D/M/YY',
-            'YYYY-MM-DDTHH:mm:ss.SSSZ'
-        ];
-        let parsed = dayjs(d, formats, true);
-        if (!parsed.isValid()) parsed = dayjs(d); // Fallback to native
-        return parsed;
-    }
-    return dayjs(d);
-};
-
-const normalizeStr = (n) => {
-    if (!n) return "";
-    let s = n.toString().trim().toUpperCase();
-    if (s.endsWith(" FC")) s = s.substring(0, s.length - 3).trim();
-    return s.replace(/\s+/g, " ");
-};
-
-const uniqueById = (arr) => {
-    const seen = new Set();
-    return arr.filter(it => {
-        if (!it) return false;
-        // Prioritize specific record IDs to prevent collisions (e.g. between multiple payrolls for one employee)
-        const id = it._id || it.id || 
-                  (it.payNumber ? `PAY_${it.payNumber}` : null) || 
-                  (it.expenseNumber ? `EXP_${it.expenseNumber}` : null) || 
-                  (it.idInfo ? `INF_${it.idInfo}` : null) || 
-                  (it.projectNumber ? `PRJ_${it.projectNumber}` : null) ||
-                  (it.invoiceNumber ? `INV_${it.invoiceNumber}` : null) ||
-                  (it.factureNumber ? `FAC_${it.factureNumber}` : null) ||
-                  (it.paymentNumber ? `PMT_${it.paymentNumber}` : null) ||
-                  (it.employeeId ? `EMP_${it.employeeId}` : null) ||
-                  (`${it.date}_${it.machineNo}_${it.blockType}_${it.workerName || it.operatorName || ''}`);
-        
-        if (seen.has(id)) return false;
-        seen.add(id);
-        return true;
-    });
-};
 
 const drawerWidth = 240;
 
@@ -434,10 +396,9 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             const empRes = await axios.get(`${ENDPOINT_URL}/employee`);
             if (empRes.data.data) setAllEmployees(empRes.data.data);
 
-            // Fetch Expenses
-            const expRes = await axios.get(`${ENDPOINT_URL}/expense-Information?limit=1000`);
-            if (expRes.data.itemI) setAllExpenses(expRes.data.itemI);
-            else if (expRes.data.data) setAllExpenses(expRes.data.data);
+            // Fetch All Expenses (summary=true avoids the 1000-row truncation cutoff)
+            const expRes = await axios.get(`${ENDPOINT_URL}/expense?summary=true`);
+            if (expRes.data?.data) setAllExpenses(expRes.data.data);
 
             // Fetch Payroll
             const payRes = await axios.get(`${ENDPOINT_URL}/payRoll`);
@@ -485,10 +446,9 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
                 const empRes = await axios.get(`${ENDPOINT_URL}/employee`);
                 if (empRes.data.data) setAllEmployees(empRes.data.data);
 
-                // Fetch Expenses - Corrected endpoint to match DailyExpenses.js (v2.7.5-STABLE)
-                const expRes = await axios.get(`${ENDPOINT_URL}/expense-Information?limit=1000`);
-                if (expRes.data.itemI) setAllExpenses(expRes.data.itemI);
-                else if (expRes.data.data) setAllExpenses(expRes.data.data);
+                // Fetch All Expenses (cached summary=true so historical periods keep 100% of OTHER EXP)
+                const expRes = await cachedGet(`${ENDPOINT_URL}/expense?summary=true`);
+                if (expRes.data?.data) setAllExpenses(expRes.data.data);
 
                 // Fetch Payroll
                 const payRes = await axios.get(`${ENDPOINT_URL}/payRoll`);
@@ -576,13 +536,25 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
                 .map(e => normalizeStr(e.employeeName))
         );
 
+        // Identify Active Workers (production runs + mixer team in this period)
+        const activeWorkersInPeriod = new Set();
+        uniqRuns.forEach(r => {
+            if (r.operatorName) activeWorkersInPeriod.add(normalizeStr(r.operatorName));
+            if (r.helper1) activeWorkersInPeriod.add(normalizeStr(r.helper1));
+            if (r.helper2) activeWorkersInPeriod.add(normalizeStr(r.helper2));
+            if (r.helper3) activeWorkersInPeriod.add(normalizeStr(r.helper3));
+        });
+        uniqMixer.forEach(m => {
+            if (m.workerName) activeWorkersInPeriod.add(normalizeStr(m.workerName));
+        });
+
         const periodPayroll = uniqPayroll.filter(p => {
             const prRawName = p.employeeName?.name || p.employeeName?.employeeName || p.employeeName || "";
             if (!prRawName) return false;
             
             const normName = normalizeStr(prRawName);
-            // STRICT: Only include if explicitly a Factory worker
-            if (!factoryEmployees.has(normName)) return false;
+            // Include Factory department workers AND any worker active in Block Factory runs/mixers this period
+            if (!factoryEmployees.has(normName) && !activeWorkersInPeriod.has(normName)) return false;
 
             // 1. Check working period (Week From / Week To) - highest priority
             if (p.weekFrom && p.weekTo) {
@@ -609,15 +581,6 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             return false;
         });
 
-        // Identify Active Workers
-        const activeWorkersInPeriod = new Set();
-        uniqRuns.forEach(r => {
-            if (r.operatorName) activeWorkersInPeriod.add(normalizeStr(r.operatorName));
-            if (r.helper1) activeWorkersInPeriod.add(normalizeStr(r.helper1));
-            if (r.helper2) activeWorkersInPeriod.add(normalizeStr(r.helper2));
-            if (r.helper3) activeWorkersInPeriod.add(normalizeStr(r.helper3));
-        });
-
         const getWorkerObj = (w) => {
             const norm = normalizeStr(w);
             if (!norm || (!factoryEmployees.has(norm) && !activeWorkersInPeriod.has(norm))) return null;
@@ -638,42 +601,7 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             return paymentsMap[norm];
         };
 
-        const rates = config?.laborRates || {
-            rate50_33: { perSack: 10000 },
-            rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_sacks: 8, t3_rate: 19000, t4_sacks: 12, t4_rate: 21500, t5_rate: 24500 },
-            rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_sacks: 7, t3_rate: 19000, t4_sacks: 10, t4_rate: 21500, t5_rate: 24500 },
-            rate10_14_12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 }
-        };
-
-        const calculateWorkerShare = (typeStr, s, e, half) => {
-            if (typeStr.includes("50") || typeStr.includes("33")) {
-                const r50 = rates.rate50_33 || { perSack: 10000 };
-                return half ? (s * r50.perSack) / 2 : (s * r50.perSack) / e;
-            }
-            let r = null;
-            if (typeStr.includes("20")) r = rates.rate20;
-            else if (typeStr.includes("15")) r = rates.rate15;
-            else if (typeStr.includes("14")) r = rates.rate14 || rates.rate10_14_12; // Block 14
-            else if (typeStr.includes("12")) r = rates.rate12 || rates.rate10_14_12; // Block 12
-            else if (typeStr.includes("10")) r = rates.rate10 || rates.rate10_14_12; // Block 10 — must use rate10!
-            else r = rates.rate10_14_12 || rates.rate10;                              // generic fallback
-
-            if (!r) return 0;
-            const sacks = parseInt(s) || 0;
-            let rate = 0;
-            if (half) {
-                const effectiveSacks = Math.min(sacks, r.t2_sacks || 0);
-                if (effectiveSacks <= (r.t1_sacks || 0)) rate = ((r.t1_rate || 0) * sacks) / 2;
-                else rate = (r.t2_rate || 0) / 2;
-            } else {
-                if (sacks <= (r.t1_sacks || 0)) rate = (r.t1_rate || 0) * sacks;
-                else if (sacks <= (r.t2_sacks || 0)) rate = r.t2_rate || 0;
-                else if (sacks === (r.t3_sacks || 0)) rate = r.t3_rate || 0;
-                else if (sacks <= (r.t4_sacks || 0)) rate = r.t4_rate || 0;
-                else rate = r.t5_rate || 0;
-            }
-            return rate;
-        };
+        const rates = config?.laborRates || DEFAULT_LABOR_RATES;
 
         uniqRuns.forEach(run => {
             const workersList = [
@@ -683,24 +611,8 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
                 { name: run.helper3, half: run.halfDayHelper3 || false },
             ].filter(w => w.name);
 
-            // Calculate the rate based on this run's sacks/type
-            // Priority: Use saved laborPot to derive unitShare (for historical accuracy)
             const weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
-            let unitShare = 0;
-            if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
-                const calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, 3, false);
-                const oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
-                const newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
-                if (newSchemaDiff <= oldSchemaDiff) {
-                    // New schema: laborPot is crew-only.
-                    unitShare = Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
-                } else {
-                    // Old schema: laborPot includes mixer.
-                    unitShare = Number(run.laborPot) / (weightedCrewCount + 1);
-                }
-            } else {
-                unitShare = calculateWorkerShare(run.blockType, run.sacksUsed, 3, false);
-            }
+            const unitShare = computeRunUnitShare(run, weightedCrewCount, rates);
             
             // 1. Pay Machine Crew
             workersList.forEach(({ name, half }) => {
@@ -714,7 +626,7 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
 
         }); // end uniqRuns.forEach
 
-        // Calculate and Distribute Mixer Shares (Preserving historical rate snapshots)
+        // Calculate and Distribute Mixer Shares (Shared Engine)
         const mixerDays = [...new Set(uniqMixer.map(m => m.date))];
         mixerDays.forEach(dateStr => {
             const dateFormatted = parseDate(dateStr).format('YYYY-MM-DD');
@@ -724,17 +636,10 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             const mixersOnDate = uniqMixer.filter(m => m.date === dateStr);
             if (mixersOnDate.length === 0) return;
 
-            // Distribute to individual mixer workers using per-record snapshot or historical date fallback
             mixersOnDate.forEach(w => {
                 const obj = getWorkerObj(w.workerName);
                 if (obj) {
-                    let mixerRate = 1000;
-                    if (w.mixerRatePerSack !== undefined && w.mixerRatePerSack !== null && Number(w.mixerRatePerSack) > 0) {
-                        mixerRate = Number(w.mixerRatePerSack);
-                    } else {
-                        const rDate = parseDate(dateStr);
-                        mixerRate = (rDate.isValid() && rDate.isBefore(dayjs('2026-09-01'))) ? 300 : 1000;
-                    }
+                    const mixerRate = resolveMixerRate(w, dateStr, config);
                     const basePayout = totalSacksOnDate * mixerRate;
                     const share = w.halfDay ? basePayout * 0.5 : basePayout;
                     obj.earned += share;
@@ -760,9 +665,7 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
 
             const workersList = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
             if (workersList.length === 0) return;
-            const penaltyRate = (d.damageRate !== undefined && d.damageRate !== null)
-                ? Number(d.damageRate)
-                : (config?.damageRate !== undefined ? config.damageRate : 3000);
+            const penaltyRate = resolveDamagePenaltyRate(d, config);
             const share = ((d.damagedBlocks || 0) * penaltyRate) / workersList.length;
             workersList.forEach(w => {
                 const obj = getWorkerObj(w);
@@ -777,12 +680,13 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             const wName = pr.employeeName?.name || pr.employeeName?.employeeName || pr.employeeName || "";
             if (!wName) return;
             
-            // Re-use strict worker object getter (ensures factory check)
             const obj = getWorkerObj(wName);
             if (obj) {
-                const amount = parseFloat(pr.totalNet || pr.totalPaid || pr.amountPayFC || 0);
-                obj.payrollPaid += amount;
-                obj.payrollDetails.push({ date: pr.payDate, amount, weekFrom: pr.weekFrom, weekTo: pr.weekTo });
+                const amount = computeActualPayrollPaidFC(pr);
+                if (amount > 0) {
+                    obj.payrollPaid += amount;
+                    obj.payrollDetails.push({ date: pr.payDate, amount, weekFrom: pr.weekFrom, weekTo: pr.weekTo, status: pr.status });
+                }
             }
         });
 
@@ -798,13 +702,11 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
                     const obj = getWorkerObj(wName);
                     if (obj) {
                         const cat = (ex.expenseCategory?.expensesCategory || ex.expenseCategory || "").toString().toUpperCase();
+                        const bucket = classifyEmployeeExpenseCategory(cat);
                         const amt = parseFloat(item.amount) || 0;
-                        if (cat.includes('FOOD') || cat.includes('NOURRITURE')) obj.expenses.food += amt;
-                        else if (cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE')) obj.expenses.advances += amt;
-                        else if (cat.includes('TRANSPORT')) obj.expenses.transport += amt;
-                        else if (cat.includes('LOAN') || cat.includes('PRET')) obj.expenses.loan += amt;
-                        else if (cat.includes('LOST') || cat.includes('PERDU')) obj.expenses.lost += amt;
-                        else if (cat.includes('PRIME') || cat.includes('BONUS') || cat.includes('RECOMPENSE')) obj.expenses.bonus += amt;
+                        if (bucket && obj.expenses[bucket] !== undefined) {
+                            obj.expenses[bucket] += amt;
+                        }
                         obj.expenseDetails.push({ date: ex.expenseDate, amt, cat });
                     }
                 });

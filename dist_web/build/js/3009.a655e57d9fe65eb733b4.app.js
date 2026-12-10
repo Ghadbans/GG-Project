@@ -980,6 +980,7 @@ function PayRollViewAdmin() {
         }));
         setCustomer(formatDate);
         SetTotalPage(res.data.totalPages);
+        setTotalItemCount(res.data.totalItem || 0);
         setLoadingData(false);
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -1108,6 +1109,8 @@ function PayRollViewAdmin() {
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/delete-payRoll/").concat(DeleteId));
         if (res) {
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_29__/* .invalidateCache */ .gm)('/payRoll');
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_29__/* .invalidateCache */ .gm)('/expense');
           handleOpenModal();
         }
       } catch (error) {
@@ -1181,6 +1184,8 @@ function PayRollViewAdmin() {
       try {
         var res = yield Promise.all(deletePromises);
         if (res) {
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_29__/* .invalidateCache */ .gm)('/payRoll');
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_29__/* .invalidateCache */ .gm)('/expense');
           handleCreateNotification();
           handleOpenModal();
         }
@@ -1325,13 +1330,23 @@ function PayRollViewAdmin() {
       color: params.row.status === "UnPaid" ? "blue" : params.row.status === "Paid" ? "#4caf50" : "black"
     }, params.row.status !== undefined ? params.row.status : 'Undefined')
   }, {
-    field: 'payDay',
+    field: 'payDate',
     headerName: 'Pay Date',
-    width: 100
+    width: 110,
+    valueGetter: params => {
+      var raw = params.row.payDate || params.row.payDay;
+      return raw && dayjs__WEBPACK_IMPORTED_MODULE_34___default()(raw).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_34___default()(raw).format('DD/MM/YYYY') : raw || '';
+    }
   }, {
     field: 'month',
-    headerName: 'Month',
-    width: 100
+    headerName: 'Month / Period',
+    width: 145,
+    valueGetter: params => {
+      if (params.row.weekFrom && params.row.weekTo) {
+        return "".concat(dayjs__WEBPACK_IMPORTED_MODULE_34___default()(params.row.weekFrom).format('DD/MM'), " - ").concat(dayjs__WEBPACK_IMPORTED_MODULE_34___default()(params.row.weekTo).format('DD/MM/YY'));
+      }
+      return params.row.month && dayjs__WEBPACK_IMPORTED_MODULE_34___default()(params.row.month).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_34___default()(params.row.month).format('MMMM/YYYY') : params.row.month || '';
+    }
   }, {
     field: 'daysW',
     headerName: 'Days Work',
@@ -1390,8 +1405,8 @@ function PayRollViewAdmin() {
     width: 50,
     renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                                ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      onClick: handleOpenAll,
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      onClick: () => handleOpen(params.row._id),
       disabled: PRollInfoD.length === 0
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       style: {

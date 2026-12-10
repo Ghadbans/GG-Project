@@ -2794,36 +2794,38 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _EmployeeFormView__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(53502);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(47767);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(86701);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(71510);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(84976);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_51___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_51__);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(5733);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(38339);
-/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(38354);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(40301);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(39781);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(29719);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(82299);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(9483);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(95236);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(48484);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(61087);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_71___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_71__);
-/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(2650);
-/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(353);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(67415);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(41845);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(46986);
+/* harmony import */ var _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(91396);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(71510);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(84976);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_53___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_53__);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(5733);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(38339);
+/* harmony import */ var _mui_lab__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(38354);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(40301);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(39781);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(29719);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(82299);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(9483);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(95236);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_69__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_70__ = __webpack_require__(48484);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_71__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_72__ = __webpack_require__(61087);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_73__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_73___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_73__);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_74__ = __webpack_require__(2650);
+/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_75__ = __webpack_require__(353);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_76__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_77__ = __webpack_require__(67415);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_78__ = __webpack_require__(41845);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -2845,6 +2847,8 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
+
 
 
 
@@ -3043,19 +3047,19 @@ function EmployeeViewAdminAll() {
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_47__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_47__/* .useNavigate */ .Zp)();
-  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_72__/* .useIsMobile */ .al)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_55__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_55__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_56__/* .selectCurrentUser */ .xu);
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_74__/* .useIsMobile */ .al)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_57__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_57__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_56__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -3075,7 +3079,7 @@ function EmployeeViewAdminAll() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_56__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_58__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
@@ -3094,22 +3098,31 @@ function EmployeeViewAdminAll() {
     _useState8 = _slicedToArray(_useState7, 2),
     planing = _useState8[0],
     setPlaning = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)({
+      earned: 0,
+      damageDeduction: 0,
+      runs: [],
+      damages: []
+    }),
     _useState0 = _slicedToArray(_useState9, 2),
-    rate = _useState0[0],
-    setRate = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(true),
+    factorySummary = _useState0[0],
+    setFactorySummary = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState10 = _slicedToArray(_useState1, 2),
-    loadingData = _useState10[0],
-    setLoadingData = _useState10[1];
-  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/employee");
+    rate = _useState10[0],
+    setRate = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(true),
+    _useState12 = _slicedToArray(_useState11, 2),
+    loadingData = _useState12[0],
+    setLoadingData = _useState12[1];
+  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/employee");
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var fetchE = /*#__PURE__*/function () {
       var _ref10 = _asyncToGenerator(function* () {
         try {
           var _resPRate$data;
           var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get(apiUrl);
-          var resPRate = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/paymentRate"));
+          var resPRate = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/paymentRate"));
           (((_resPRate$data = resPRate.data) === null || _resPRate$data === void 0 ? void 0 : _resPRate$data.data) || []).map(row => setRate(row.paymentRate));
           if (res) {
             var _res$data;
@@ -3127,18 +3140,18 @@ function EmployeeViewAdminAll() {
     }();
     fetchE();
   }, []);
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
-    _useState12 = _slicedToArray(_useState11, 2),
-    employeeName = _useState12[0],
-    setEmployeeName = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
+    _useState14 = _slicedToArray(_useState13, 2),
+    employeeName = _useState14[0],
+    setEmployeeName = _useState14[1];
   var _React$useState = react__WEBPACK_IMPORTED_MODULE_2__.useState(null),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     anchorEl = _React$useState2[0],
     setAnchorEl = _React$useState2[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
-    _useState14 = _slicedToArray(_useState13, 2),
-    itemOut = _useState14[0],
-    setItemOut = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState16 = _slicedToArray(_useState15, 2),
+    itemOut = _useState16[0],
+    setItemOut = _useState16[1];
   var open = Boolean(anchorEl);
   var handleClick = event => {
     setAnchorEl(event.currentTarget);
@@ -3151,21 +3164,45 @@ function EmployeeViewAdminAll() {
       var _ref11 = _asyncToGenerator(function* () {
         if (!id) return;
         try {
-          var _res$data2, _resPayRoll$data, _resPlaning$data, _resDE$data, _resItemOut$data;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-employee/").concat(id));
-          setEmployeeName(((_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.employeeName) || null);
-          var resPayRoll = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/payRoll"));
+          var _res$data2, _resPayRoll$data, _resPlaning$data, _resDE$data, _resItemOut$data, _resConfig$data;
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/get-employee/").concat(id));
+          var empNameStr = ((_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.employeeName) || null;
+          setEmployeeName(empNameStr);
+          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/payRoll")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/planing")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/expense?summary=true")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/itemOut")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/block-production")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/block-damage")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/block-mixer")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_49__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/block-config")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 8),
+            resPayRoll = _yield$Promise$all2[0],
+            resPlaning = _yield$Promise$all2[1],
+            resDE = _yield$Promise$all2[2],
+            resItemOut = _yield$Promise$all2[3],
+            resRuns = _yield$Promise$all2[4],
+            resDamages = _yield$Promise$all2[5],
+            resMixer = _yield$Promise$all2[6],
+            resConfig = _yield$Promise$all2[7];
           var payRollData = Array.isArray((_resPayRoll$data = resPayRoll.data) === null || _resPayRoll$data === void 0 ? void 0 : _resPayRoll$data.data) ? resPayRoll.data.data : [];
           setPayRoll(payRollData.filter(row => {
             var _row$employeeName;
             return ((_row$employeeName = row.employeeName) === null || _row$employeeName === void 0 ? void 0 : _row$employeeName.id) === id;
           }));
-          var resPlaning = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/planing"));
           var planningData = Array.isArray((_resPlaning$data = resPlaning.data) === null || _resPlaning$data === void 0 ? void 0 : _resPlaning$data.data) ? resPlaning.data.data : [];
           setPlaning(planningData.filter(row => row.employeeID === id).map(row => _objectSpread(_objectSpread({}, row), {}, {
             totalWorkDay: parseFloat((row.dayPayUSd || 0) * (row.workNumber || 0)).toFixed(2)
           })));
-          var resDE = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/expense?summary=true"));
           var expenseData = Array.isArray((_resDE$data = resDE.data) === null || _resDE$data === void 0 ? void 0 : _resDE$data.data) ? resDE.data.data : [];
           setExpenses(expenseData.filter(row => row.accountName === 'Employee' && Array.isArray(row.employeeName) && row.employeeName.find(Item => Item.idRow === id)).map(row => {
             var _row$employeeName2, _row$employeeName3;
@@ -3174,13 +3211,33 @@ function EmployeeViewAdminAll() {
               amountUSD: (_row$employeeName3 = row.employeeName) === null || _row$employeeName3 === void 0 ? void 0 : _row$employeeName3.filter(Item => Item.idRow === id).reduce((sum, acc) => sum + parseFloat(acc.total || 0), 0)
             });
           }));
-          var resItemOut = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/itemOut"));
           var itemOutData = Array.isArray((_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.data) ? resItemOut.data.data : [];
           var formatDate1 = itemOutData.filter(row => {
             var _row$reference;
             return ((_row$reference = row.reference) === null || _row$reference === void 0 ? void 0 : _row$reference._id) === id;
           });
           setItemOut(formatDate1.reverse());
+          var cfgArr = ((_resConfig$data = resConfig.data) === null || _resConfig$data === void 0 ? void 0 : _resConfig$data.data) || [];
+          var cfg = cfgArr.find(c => c.blockType === 'GLOBAL') || cfgArr[0] || null;
+          if (empNameStr) {
+            var _resRuns$data, _resDamages$data, _resMixer$data;
+            setFactorySummary((0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__/* .computeWorkerFactorySummary */ .EY)({
+              targetName: empNameStr,
+              fromD: null,
+              toD: null,
+              allRuns: ((_resRuns$data = resRuns.data) === null || _resRuns$data === void 0 ? void 0 : _resRuns$data.data) || [],
+              allDamages: ((_resDamages$data = resDamages.data) === null || _resDamages$data === void 0 ? void 0 : _resDamages$data.data) || [],
+              allMixer: ((_resMixer$data = resMixer.data) === null || _resMixer$data === void 0 ? void 0 : _resMixer$data.data) || [],
+              config: cfg
+            }));
+          } else {
+            setFactorySummary({
+              earned: 0,
+              damageDeduction: 0,
+              runs: [],
+              damages: []
+            });
+          }
         } catch (error) {
           console.error('Error fetching data:', error);
           setLoadingData(false);
@@ -3213,20 +3270,20 @@ function EmployeeViewAdminAll() {
     return acc;
   }, {}) : {};
   var planingArray = planingObject ? Object.keys(planingObject).map(row => planingObject[row]) : [];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
-    _useState16 = _slicedToArray(_useState15, 2),
-    images = _useState16[0],
-    setImages = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(null),
     _useState18 = _slicedToArray(_useState17, 2),
-    imagesURL = _useState18[0],
-    setImagesURL = _useState18[1];
+    images = _useState18[0],
+    setImages = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    imagesURL = _useState20[0],
+    setImagesURL = _useState20[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var fetchImages = /*#__PURE__*/function () {
       var _ref12 = _asyncToGenerator(function* () {
         if (employeeName !== null) {
           try {
-            var resp = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-image/").concat(employeeName));
+            var resp = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/get-image/").concat(employeeName));
             if (resp && resp.data) {
               var _resp$data, _resp$data2, _resp$data3;
               setImages((_resp$data = resp.data) === null || _resp$data === void 0 ? void 0 : _resp$data.data);
@@ -3254,10 +3311,10 @@ function EmployeeViewAdminAll() {
     }();
     fetchImages();
   }, [employeeName]);
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
-    _useState20 = _slicedToArray(_useState19, 2),
-    show = _useState20[0],
-    setShow = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
+    _useState22 = _slicedToArray(_useState21, 2),
+    show = _useState22[0],
+    setShow = _useState22[1];
   var handleShow = e => {
     setShow(e);
   };
@@ -3269,22 +3326,22 @@ function EmployeeViewAdminAll() {
     setExpanded(isExpanded ? panel : false);
   };
   {/** Filter VIew Start */}
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
-    _useState22 = _slicedToArray(_useState21, 2),
-    show2 = _useState22[0],
-    setShow2 = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
+    _useState24 = _slicedToArray(_useState23, 2),
+    show2 = _useState24[0],
+    setShow2 = _useState24[1];
   var handleShow2 = e => {
     setShow2(e);
   };
   {/** search && Tab */}
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
-    _useState24 = _slicedToArray(_useState23, 2),
-    value = _useState24[0],
-    setValue = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
     _useState26 = _slicedToArray(_useState25, 2),
-    value2 = _useState26[0],
-    setValue2 = _useState26[1];
+    value = _useState26[0],
+    setValue = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+    _useState28 = _slicedToArray(_useState27, 2),
+    value2 = _useState28[0],
+    setValue2 = _useState28[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var selectedIndex = employee.findIndex(row => row._id === id);
     if (selectedIndex !== -1) {
@@ -3297,10 +3354,10 @@ function EmployeeViewAdminAll() {
   var handleChange2 = (e, newValue) => {
     setValue2(newValue);
   };
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState28 = _slicedToArray(_useState27, 2),
-    search = _useState28[0],
-    setSearch = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState30 = _slicedToArray(_useState29, 2),
+    search = _useState30[0],
+    setSearch = _useState30[1];
   var handleSearch = e => {
     var value = e.target.value;
     setSearch(value);
@@ -3324,36 +3381,36 @@ function EmployeeViewAdminAll() {
   {/** search && Tab End */}
   {/** Filter VIew End */}
   {/** Comments starts */}
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
-    _useState30 = _slicedToArray(_useState29, 2),
-    show1 = _useState30[0],
-    setShow1 = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(1),
+    _useState32 = _slicedToArray(_useState31, 2),
+    show1 = _useState32[0],
+    setShow1 = _useState32[1];
   var handleShow1 = e => {
     setShow1(e);
     setAnchorEl(null);
   };
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
-    _useState32 = _slicedToArray(_useState31, 2),
-    reason = _useState32[0],
-    setReason = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(""),
     _useState34 = _slicedToArray(_useState33, 2),
-    Comments1 = _useState34[0],
-    setComments = _useState34[1];
+    reason = _useState34[0],
+    setReason = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
     _useState36 = _slicedToArray(_useState35, 2),
-    notification = _useState36[0],
-    setNotification = _useState36[1];
+    Comments1 = _useState36[0],
+    setComments = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState38 = _slicedToArray(_useState37, 2),
+    notification = _useState38[0],
+    setNotification = _useState38[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref13 = _asyncToGenerator(function* () {
         try {
           var _res$data3, _resNotification$data;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/comment"));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/comment"));
           var resp = (_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp.reverse());
           var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
-          var resNotification = safeId ? yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
+          var resNotification = safeId ? yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
             data: {
               data: []
             }
@@ -3375,26 +3432,26 @@ function EmployeeViewAdminAll() {
     reason
   };
   {/** Loading Start */}
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState38 = _slicedToArray(_useState37, 2),
-    loading = _useState38[0],
-    setLoading = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState40 = _slicedToArray(_useState39, 2),
-    loadingOpenModal = _useState40[0],
-    setLoadingOpenModal = _useState40[1];
+    loading = _useState40[0],
+    setLoading = _useState40[1];
   var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState42 = _slicedToArray(_useState41, 2),
-    loadingOpenModalPicture = _useState42[0],
-    setLoadingOpenModalPicture = _useState42[1];
+    loadingOpenModal = _useState42[0],
+    setLoadingOpenModal = _useState42[1];
   var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState44 = _slicedToArray(_useState43, 2),
-    loadingOpenModalDelete = _useState44[0],
-    setLoadingOpenModalDelete = _useState44[1];
+    loadingOpenModalPicture = _useState44[0],
+    setLoadingOpenModalPicture = _useState44[1];
   var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState46 = _slicedToArray(_useState45, 2),
-    ErrorOpenModal = _useState46[0],
-    setErrorOpenModal = _useState46[1];
+    loadingOpenModalDelete = _useState46[0],
+    setLoadingOpenModalDelete = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState48 = _slicedToArray(_useState47, 2),
+    ErrorOpenModal = _useState48[0],
+    setErrorOpenModal = _useState48[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -3433,14 +3490,14 @@ function EmployeeViewAdminAll() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState48 = _slicedToArray(_useState47, 2),
-    uploadedImage = _useState48[0],
-    setUploadedImage = _useState48[1];
   var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState50 = _slicedToArray(_useState49, 2),
-    uploadedImageURL = _useState50[0],
-    setUploadedImageURL = _useState50[1];
+    uploadedImage = _useState50[0],
+    setUploadedImage = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState52 = _slicedToArray(_useState51, 2),
+    uploadedImageURL = _useState52[0],
+    setUploadedImageURL = _useState52[1];
   function handleBase64(e) {
     var reader = new FileReader();
     reader.readAsDataURL(e.target.files[0]);
@@ -3462,7 +3519,7 @@ function EmployeeViewAdminAll() {
       formData.append('image', uploadedImageURL);
       formData.append('employeeName', employeeName);
       try {
-        yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/upload-image"), formData, {
+        yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/upload-image"), formData, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
@@ -3481,7 +3538,7 @@ function EmployeeViewAdminAll() {
       e.preventDefault();
       if (images !== null) {
         try {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/delete-image/").concat(images._id));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/delete-image/").concat(images._id));
           if (res) {
             handleOpenDelete();
           }
@@ -3494,7 +3551,7 @@ function EmployeeViewAdminAll() {
       return _ref15.apply(this, arguments);
     };
   }();
-  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_51___default()(Date.now());
+  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_53___default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
     var _ref16 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -3503,7 +3560,7 @@ function EmployeeViewAdminAll() {
         dateComment
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_51__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
         if (res) {
           setReason("");
           handleOpen();
@@ -3544,23 +3601,23 @@ function EmployeeViewAdminAll() {
       amountUSD: row.amountUSD || 0
     });
   });
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState52 = _slicedToArray(_useState51, 2),
-    selectOptions = _useState52[0],
-    setSelectOptions = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState54 = _slicedToArray(_useState53, 2),
+    selectOptions = _useState54[0],
+    setSelectOptions = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState54 = _slicedToArray(_useState53, 2),
-    startDate = _useState54[0],
-    setStartDate = _useState54[1];
+    _useState56 = _slicedToArray(_useState55, 2),
+    startDate = _useState56[0],
+    setStartDate = _useState56[1];
   var totalFC = 0;
   var totalUSD = 0;
-  var filterTransanction = allTransaction === null || allTransaction === void 0 ? void 0 : allTransaction.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.month).format('MMMM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_51___default()(startDate).format('MMMM/YYYY'));
+  var filterTransanction = allTransaction === null || allTransaction === void 0 ? void 0 : allTransaction.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.month).format('MMMM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_53___default()(startDate).format('MMMM/YYYY'));
   var totalGFC = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + parseFloat(row.amountFC), 0) : 0;
   var totalGUSD = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + parseFloat(row.amountUSD), 0) : 0;
-  var monthRow = allTransaction.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.month).format('MMMM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_51___default()(startDate).format('MMMM/YYYY')).sort((a, b) => new Date(a.date) - new Date(b.date)).map((row, i) => {
+  var monthRow = allTransaction.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.month).format('MMMM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_53___default()(startDate).format('MMMM/YYYY')).sort((a, b) => new Date(a.date) - new Date(b.date)).map((row, i) => {
     if (row.type === 'PaySlip') {
       totalFC += parseFloat(row.amountFC);
       totalUSD += parseFloat(row.amountUSD);
@@ -3575,7 +3632,7 @@ function EmployeeViewAdminAll() {
         textAlign: 'left',
         borderBottom: '1px solid #DDD'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         textAlign: 'left',
         borderBottom: '1px solid #DDD'
@@ -3602,15 +3659,15 @@ function EmployeeViewAdminAll() {
       }
     }, "FC ".concat(parseFloat(totalFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + " ($".concat(parseFloat(totalUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")));
   });
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState56 = _slicedToArray(_useState55, 2),
-    search3 = _useState56[0],
-    setSearch3 = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState58 = _slicedToArray(_useState57, 2),
+    search3 = _useState58[0],
+    setSearch3 = _useState58[1];
   var handleSearch3 = e => {
     var value = e.target.value;
     setSearch3(value);
   };
-  var newArray3 = search3 !== '' ? itemOut.filter(row => row.reason.toLowerCase().includes(search3.toLowerCase()) || row.reference.referenceName.toLowerCase().includes(search3.toLowerCase()) || row.itemsQtyArray.some(Item => Item.itemName.itemName.toLowerCase().includes(search3.toLowerCase())) || row.itemsQtyArray.some(Item => Item.itemDescription.toLowerCase().includes(search3.toLowerCase())) || dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.itemOutDate).format('DD/MM/YYYY').includes(search3)) : itemOut;
+  var newArray3 = search3 !== '' ? itemOut.filter(row => row.reason.toLowerCase().includes(search3.toLowerCase()) || row.reference.referenceName.toLowerCase().includes(search3.toLowerCase()) || row.itemsQtyArray.some(Item => Item.itemName.itemName.toLowerCase().includes(search3.toLowerCase())) || row.itemsQtyArray.some(Item => Item.itemDescription.toLowerCase().includes(search3.toLowerCase())) || dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.itemOutDate).format('DD/MM/YYYY').includes(search3)) : itemOut;
   var totalReturnTotal = newArray3.length > 0 ? newArray3.reduce((acc, row) => {
     return acc + row.itemsQtyArray.reduce((sum, item) => sum + parseFloat(item.newItemOut), 0);
   }, 0) : 0;
@@ -3641,7 +3698,7 @@ function EmployeeViewAdminAll() {
     }, open ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       component: "th",
       scope: "row"
-    }, "Salary Slip for the month Of: ", dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.month).format('MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, "Salary Slip for the month Of: ", dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.month).format('MMMM-YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "right"
     }, row.daysW, " Days"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       align: "right"
@@ -4016,7 +4073,7 @@ function EmployeeViewAdminAll() {
       style: {
         border: '1px solid gray'
       }
-    }, " ", dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row1.planingDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, " ", dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row1.planingDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         border: '1px solid gray'
       }
@@ -4037,12 +4094,12 @@ function EmployeeViewAdminAll() {
         top: '120px',
         textAlign: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       sx: {
         width: '100%',
         py: 1
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_73__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A, {
       type: "employees",
       data: employee,
       searchPlaceholder: "Search employees by name, role, department...",
@@ -4085,11 +4142,11 @@ function EmployeeViewAdminAll() {
     }
   }, "Employee Information"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     onClick: () => navigate('/TewmViewAdmin')
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_68__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
@@ -4100,7 +4157,7 @@ function EmployeeViewAdminAll() {
   }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -4139,7 +4196,7 @@ function EmployeeViewAdminAll() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null))) : (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_72__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_73__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null))) : (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_74__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A, {
     type: "employees",
     data: employee,
     searchPlaceholder: "Search employees by name, role, department...",
@@ -4197,7 +4254,7 @@ function EmployeeViewAdminAll() {
   }, employee === null || employee === void 0 ? void 0 : employee.map((row, index) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
     key: index,
     label: row.employeeName ? row.employeeName : '',
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_50__/* .Link */ .N_,
+    component: react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .Link */ .N_,
     to: "/EmployeeViewAdminAll/".concat(row._id),
     sx: {
       '&.Mui-selected': {
@@ -4236,7 +4293,7 @@ function EmployeeViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
     style: {
       color: '#30368a'
     }
@@ -4259,7 +4316,7 @@ function EmployeeViewAdminAll() {
   }, newArray === null || newArray === void 0 ? void 0 : newArray.map((row, index) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
     key: index,
     label: row.employeeName ? row.employeeName : '',
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_50__/* .Link */ .N_,
+    component: react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .Link */ .N_,
     to: "/EmployeeViewAdminAll/".concat(row._id),
     sx: {
       '&.Mui-selected': {
@@ -4297,7 +4354,7 @@ function EmployeeViewAdminAll() {
       variant: "contained",
       disableElevation: true,
       onClick: handleClick,
-      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, null),
+      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .A, null),
       sx: {
         bgcolor: 'gray',
         '&:hover': {
@@ -4319,7 +4376,7 @@ function EmployeeViewAdminAll() {
       sx: {
         width: '100%'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_50__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_52__/* .NavLink */ .k2, {
       to: "/EmployeeUpdateView/".concat(row._id),
       className: "LinkName",
       style: {
@@ -4340,14 +4397,14 @@ function EmployeeViewAdminAll() {
       style: {
         color: 'gray'
       }
-    }, "History"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .Ay, {
+    }, "History"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .Ay, {
       value: value3
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       sx: {
         borderBottom: 1,
         borderColor: 'divider'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
       onChange: handleChange4,
       "aria-label": "lab API tabs example",
       sx: {
@@ -4452,7 +4509,23 @@ function EmployeeViewAdminAll() {
           borderRadius: '10px'
         }
       }
-    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+      label: "Block Factory (".concat(factorySummary.runs.length, ")"),
+      value: "7",
+      sx: {
+        '&.Mui-selected': {
+          color: 'white',
+          backgroundColor: 'gray',
+          borderRadius: '10px'
+        },
+        '&:hover': {
+          color: 'gray',
+          bgcolor: 'white',
+          border: '1px solid gray',
+          borderRadius: '10px'
+        }
+      }
+    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "1",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4464,7 +4537,7 @@ function EmployeeViewAdminAll() {
         width: '100%',
         fontSize: '20px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, (row.employeeName || "").toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Join Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.joinDate).format('DD/MMMM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, (row.employeeName || "").toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Join Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.joinDate).format('DD/MMMM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
       color: row.status === "Resign" ? "#801313" : row.status === "Suspended" ? "#fb8c00" : row.status === "Fired" ? "red" : row.status === "Employed" ? "blue" : "black"
     }, row.status !== undefined ? row.status : 'Undefined', row.reason1 !== undefined ? ': ' + row.reason1 : '')))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       colSpan: 2,
@@ -4495,7 +4568,7 @@ function EmployeeViewAdminAll() {
         color: 'black',
         fontSize: '15px'
       }
-    }, row.description))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }, row.description))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "2",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4512,7 +4585,7 @@ function EmployeeViewAdminAll() {
       style: {
         textAlign: 'center'
       }
-    }, "Personal Information"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Date of Birth"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.dateOfBirth).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Gender"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.Gender)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.statusMarital))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Id"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.identifier)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Id N"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.identifierNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "EXP Id Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.expireDate).format('DD/MM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+    }, "Personal Information"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Date of Birth"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.dateOfBirth).format('DD/MM/YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Gender"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.Gender)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.statusMarital))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Id"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.identifier)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "Id N"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, row.identifierNumber)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, "EXP Id Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.expireDate).format('DD/MM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
       className: "customerDetails1"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
       style: {
@@ -4554,7 +4627,7 @@ function EmployeeViewAdminAll() {
         position: 'relative',
         float: 'right'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -4573,7 +4646,7 @@ function EmployeeViewAdminAll() {
         marginLeft: '14%',
         width: '60%'
       }
-    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "5",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4596,7 +4669,7 @@ function EmployeeViewAdminAll() {
       key: row.id,
       row: row,
       index: i
-    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "3",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4614,7 +4687,7 @@ function EmployeeViewAdminAll() {
     }, "Total Paid"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, null, payRoll === null || payRoll === void 0 ? void 0 : payRoll.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row, {
       key: row._id,
       row: row
-    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "4",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4629,14 +4702,14 @@ function EmployeeViewAdminAll() {
         alignItems: 'center',
         marginBottom: '0px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_67__/* .LocalizationProvider */ .$, {
-      dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_69__/* .AdapterDayjs */ .R
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_70__/* .DemoContainer */ .j, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_69__/* .LocalizationProvider */ .$, {
+      dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_71__/* .AdapterDayjs */ .R
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_72__/* .DemoContainer */ .j, {
       components: ['DatePicker', 'DatePicker']
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_68__/* .DatePicker */ .l, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_x_date_pickers__WEBPACK_IMPORTED_MODULE_70__/* .DatePicker */ .l, {
       required: true,
       name: "startDate",
-      value: dayjs__WEBPACK_IMPORTED_MODULE_51___default()(startDate),
+      value: dayjs__WEBPACK_IMPORTED_MODULE_53___default()(startDate),
       onChange: date => setStartDate(date),
       format: "MMMM/YYYY",
       label: '"month" "&" "year"',
@@ -4695,7 +4768,7 @@ function EmployeeViewAdminAll() {
         borderBottom: '1px solid black',
         textAlign: 'right'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", dayjs__WEBPACK_IMPORTED_MODULE_51___default()(startDate).format('MMMM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "For ", dayjs__WEBPACK_IMPORTED_MODULE_53___default()(startDate).format('MMMM/YYYY'))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       colSpan: 2,
       style: {
         backgroundColor: '#e8f7fe',
@@ -4776,19 +4849,19 @@ function EmployeeViewAdminAll() {
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_76__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_78__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_74__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_76__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_75__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_77__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
       value: "6",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4859,7 +4932,7 @@ function EmployeeViewAdminAll() {
           width: '30px',
           borderLeft: '1px solid #DDD'
         }
-      }, dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.itemOutDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      }, dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.itemOutDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
         style: {
           textAlign: 'left',
           width: '100px',
@@ -4882,7 +4955,211 @@ function EmployeeViewAdminAll() {
       }, (_row$itemsQtyArray2 = row.itemsQtyArray) === null || _row$itemsQtyArray2 === void 0 ? void 0 : _row$itemsQtyArray2.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
         key: i
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, Item.newItemOut)))));
-    })))))))));
+    })))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
+      value: "7",
+      sx: {
+        height: 'calc(100vh - 230px)',
+        overflow: 'hidden',
+        overflowY: 'auto'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      sx: {
+        display: 'flex',
+        gap: 2,
+        mb: 2,
+        flexWrap: 'wrap'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      sx: {
+        p: 1.5,
+        bgcolor: '#e8f5e9',
+        borderLeft: '4px solid #2e7d32',
+        minWidth: 160
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "caption",
+      color: "textSecondary"
+    }, "Total Factory Earned"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      fontWeight: "bold",
+      color: "success.main"
+    }, "FC ", Math.round(factorySummary.earned || 0).toLocaleString())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      sx: {
+        p: 1.5,
+        bgcolor: '#ffebee',
+        borderLeft: '4px solid #c62828',
+        minWidth: 160
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "caption",
+      color: "textSecondary"
+    }, "Total Damage Penalties"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      fontWeight: "bold",
+      color: "error.main"
+    }, "FC ", Math.round(factorySummary.damageDeduction || 0).toLocaleString())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      sx: {
+        p: 1.5,
+        bgcolor: '#e3f2fd',
+        borderLeft: '4px solid #1565c0',
+        minWidth: 160
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "caption",
+      color: "textSecondary"
+    }, "Net Factory Labor"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      fontWeight: "bold",
+      color: "primary.main"
+    }, "FC ", Math.round((factorySummary.earned || 0) - (factorySummary.damageDeduction || 0)).toLocaleString()))), factorySummary.runs.length === 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "body2",
+      color: "textSecondary"
+    }, "No Block Factory production or mixer runs found for this employee.") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", {
+      className: "secondTable",
+      style: {
+        fontSize: '82%',
+        marginBottom: '12px',
+        border: '1px solid #DDD',
+        width: '100%'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#e8f7fe'
+      }
+    }, "Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#e8f7fe'
+      }
+    }, "Machine / Role"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#e8f7fe'
+      }
+    }, "Block Type"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#e8f7fe'
+      }
+    }, "Sacks"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#e8f7fe',
+        textAlign: 'right'
+      }
+    }, "Earned (FC)"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, [...factorySummary.runs].sort((a, b) => (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__/* .parseFactoryDate */ .uX)(b.date).valueOf() - (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__/* .parseFactoryDate */ .uX)(a.date).valueOf()).map((r, idx) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      key: idx
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__/* .parseFactoryDate */ .uX)(r.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, r.isMixer ? r.machineNo : "M".concat(r.machineNo), r.isHalfDay ? ' (1/2 Day)' : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, r.blockType), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, r.sacksUsed || 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE',
+        textAlign: 'right',
+        fontWeight: 700,
+        color: '#2e7d32'
+      }
+    }, "+", Math.round(r.share || 0).toLocaleString(), " FC"))))), factorySummary.damages.length > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "subtitle2",
+      fontWeight: "bold",
+      color: "error.main",
+      sx: {
+        mt: 2,
+        mb: 1
+      }
+    }, "Damage Penalties (", factorySummary.damages.length, ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", {
+      className: "secondTable",
+      style: {
+        fontSize: '82%',
+        border: '1px solid #DDD',
+        width: '100%'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#ffebee'
+      }
+    }, "Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#ffebee'
+      }
+    }, "Machine"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#ffebee'
+      }
+    }, "Block Type"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#ffebee'
+      }
+    }, "Damaged Blocks"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", {
+      style: {
+        padding: '8px',
+        border: '1px solid #DDD',
+        backgroundColor: '#ffebee',
+        textAlign: 'right'
+      }
+    }, "Worker Share (FC)"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, factorySummary.damages.map((d, idx) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      key: idx
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_50__/* .parseFactoryDate */ .uX)(d.productionDate || d.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, "M", d.machineNo), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, d.blockType), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE'
+      }
+    }, d.damagedBlocks), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '6px',
+        borderBottom: '1px solid #EEE',
+        textAlign: 'right',
+        fontWeight: 700,
+        color: '#c62828'
+      }
+    }, "-", Math.round(d.share || 0).toLocaleString(), " FC"))))))))))));
   }))), show1 === 2 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
@@ -4908,7 +5185,7 @@ function EmployeeViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -4986,7 +5263,7 @@ function EmployeeViewAdminAll() {
       width: '100%',
       borderBottom: '1px solid black'
     }
-  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_51___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
+  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_53___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
@@ -5011,7 +5288,7 @@ function EmployeeViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -5028,7 +5305,7 @@ function EmployeeViewAdminAll() {
     }
   }, notification.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
     key: row._id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_51___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_53___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
     open: loadingOpenModal,
     onClose: handleClose,
     closeAfterTransition: true,
@@ -5042,12 +5319,12 @@ function EmployeeViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -5077,12 +5354,12 @@ function EmployeeViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -5111,12 +5388,12 @@ function EmployeeViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -5145,12 +5422,12 @@ function EmployeeViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -12156,6 +12433,339 @@ function SmartTextInput(_ref) {
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 91396
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EY: () => (/* binding */ computeWorkerFactorySummary),
+/* harmony export */   Ow: () => (/* binding */ computeRunUnitShare),
+/* harmony export */   V$: () => (/* binding */ DEFAULT_LABOR_RATES),
+/* harmony export */   VE: () => (/* binding */ classifyEmployeeExpenseCategory),
+/* harmony export */   Vi: () => (/* binding */ resolveDamagePenaltyRate),
+/* harmony export */   Yr: () => (/* binding */ computeActualPayrollPaidFC),
+/* harmony export */   hw: () => (/* binding */ normalizeWorkerName),
+/* harmony export */   oK: () => (/* binding */ resolveMixerRate),
+/* harmony export */   qy: () => (/* binding */ uniqueFactoryById),
+/* harmony export */   uX: () => (/* binding */ parseFactoryDate)
+/* harmony export */ });
+/* unused harmony exports isDateInRange, calculateWorkerShare */
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(90445);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
+
+dayjs__WEBPACK_IMPORTED_MODULE_0___default().extend((dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default()));
+var DEFAULT_LABOR_RATES = {
+  rate50_33: {
+    perSack: 10000
+  },
+  rate20: {
+    t1_sacks: 6,
+    t1_rate: 2500,
+    t2_sacks: 7,
+    t2_rate: 17000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 13,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate15: {
+    t1_sacks: 5,
+    t1_rate: 2500,
+    t2_sacks: 6,
+    t2_rate: 17000,
+    t3_sacks: 7,
+    t3_rate: 20500,
+    t4_sacks: 11,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate14: {
+    t1_sacks: 6,
+    t1_rate: 1500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate12: {
+    t1_sacks: 6,
+    t1_rate: 1500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate10: {
+    t1_sacks: 6,
+    t1_rate: 2500,
+    t2_sacks: 7,
+    t2_rate: 18000,
+    t3_sacks: 8,
+    t3_rate: 20500,
+    t4_sacks: 9,
+    t4_rate: 23000,
+    t5_rate: 24500
+  },
+  rate10_14_12: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 17000,
+    t3_sacks: 8,
+    t3_rate: 19500,
+    t4_sacks: 9,
+    t4_rate: 22000,
+    t5_rate: 24500
+  }
+};
+function parseFactoryDate(d) {
+  if (!d) return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(null);
+  if (typeof d === 'string') {
+    var formats = ['YYYY-MM-DD', 'DD/MM/YYYY', 'D/M/YYYY', 'DD-MM-YYYY', 'DD/MM/YY', 'D/M/YY', 'YYYY-MM-DDTHH:mm:ss.SSSZ'];
+    var parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d, formats, true);
+    if (!parsed.isValid()) parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+    return parsed;
+  }
+  return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+}
+function normalizeWorkerName(n) {
+  if (!n) return '';
+  var s = n.toString().trim().toUpperCase();
+  if (s.endsWith(' FC')) s = s.substring(0, s.length - 3).trim();
+  return s.replace(/\s+/g, ' ');
+}
+function uniqueFactoryById(arr) {
+  if (!Array.isArray(arr)) return [];
+  var seen = new Set();
+  return arr.filter(it => {
+    if (!it) return false;
+    var id = it._id || it.id || (it.payNumber ? "PAY_".concat(it.payNumber) : null) || (it.expenseNumber ? "EXP_".concat(it.expenseNumber) : null) || (it.idInfo ? "INF_".concat(it.idInfo) : null) || (it.projectNumber ? "PRJ_".concat(it.projectNumber) : null) || (it.invoiceNumber ? "INV_".concat(it.invoiceNumber) : null) || (it.factureNumber ? "FAC_".concat(it.factureNumber) : null) || (it.paymentNumber ? "PMT_".concat(it.paymentNumber) : null) || (it.employeeId ? "EMP_".concat(it.employeeId) : null) || "".concat(it.date, "_").concat(it.machineNo, "_").concat(it.blockType, "_").concat(it.workerName || it.operatorName || '');
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+function isDateInRange(dateStr, fromD, toD) {
+  var d = parseFactoryDate(dateStr);
+  if (!d.isValid() || !fromD || !toD) return false;
+  var start = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(fromD).startOf('day');
+  var end = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(toD).endOf('day');
+  if (!start.isValid() || !end.isValid() || start.isAfter(end)) return false;
+  return (d.isSame(start, 'day') || d.isAfter(start)) && (d.isSame(end, 'day') || d.isBefore(end));
+}
+function calculateWorkerShare(typeStr, sacksUsed) {
+  var standardSpots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 3;
+  var isHalfDay = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  var laborRates = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : DEFAULT_LABOR_RATES;
+  var rates = laborRates || DEFAULT_LABOR_RATES;
+  var t = String(typeStr || '');
+  if (t.includes('50') || t.includes('33')) {
+    var r50 = rates.rate50_33 || {
+      perSack: 10000
+    };
+    var _sacks = Number(sacksUsed) || 0;
+    return isHalfDay ? _sacks * r50.perSack / 2 : _sacks * r50.perSack / (standardSpots || 3);
+  }
+  var r = null;
+  if (t.includes('20')) r = rates.rate20;else if (t.includes('15')) r = rates.rate15;else if (t.includes('14')) r = rates.rate14 || rates.rate10_14_12;else if (t.includes('12')) r = rates.rate12 || rates.rate10_14_12;else if (t.includes('10')) r = rates.rate10 || rates.rate10_14_12;else r = rates.rate10_14_12 || rates.rate10;
+  if (!r) return 0;
+  var sacks = parseInt(sacksUsed, 10) || 0;
+  if (isHalfDay) {
+    var effectiveSacks = Math.min(sacks, r.t2_sacks || 0);
+    if (effectiveSacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks / 2;
+    return (r.t2_rate || 0) / 2;
+  }
+  if (sacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks;
+  if (sacks <= (r.t2_sacks || 0)) return r.t2_rate || 0;
+  if (sacks === (r.t3_sacks || 0)) return r.t3_rate || 0;
+  if (sacks <= (r.t4_sacks || 0)) return r.t4_rate || 0;
+  return r.t5_rate || 0;
+}
+function computeRunUnitShare(run, weightedCrewCount) {
+  var laborRates = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_LABOR_RATES;
+  var standardSpots = 3;
+  if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
+    var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+    var oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
+    var newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
+    if (newSchemaDiff <= oldSchemaDiff) {
+      return Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
+    }
+    return Number(run.laborPot) / (weightedCrewCount + 1);
+  }
+  return calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+}
+function resolveMixerRate(mixerRecord, dateStr, config) {
+  if ((mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== undefined && (mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== null && Number(mixerRecord.mixerRatePerSack) > 0) {
+    return Number(mixerRecord.mixerRatePerSack);
+  }
+  var rDate = parseFactoryDate(dateStr);
+  if (rDate.isValid() && rDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_0___default()('2026-09-01'))) {
+    return 300;
+  }
+  if ((config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== undefined && (config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== null && Number(config.mixerRatePerSack) > 0) {
+    return Number(config.mixerRatePerSack);
+  }
+  return 600;
+}
+function resolveDamagePenaltyRate(damageRecord, config) {
+  if ((damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== undefined && (damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== null) {
+    return Number(damageRecord.damageRate);
+  }
+  if ((config === null || config === void 0 ? void 0 : config.damageRate) !== undefined && (config === null || config === void 0 ? void 0 : config.damageRate) !== null) {
+    return Number(config.damageRate);
+  }
+  return 3000;
+}
+function classifyEmployeeExpenseCategory(catStr) {
+  var cat = String(catStr || '').toUpperCase();
+  if (!cat) return null;
+  if (cat.includes('FOOD') || cat.includes('NOURRITURE')) return 'food';
+  if (cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE')) return 'advances';
+  if (cat.includes('TRANSPORT')) return 'transport';
+  if (cat.includes('LOAN') || cat.includes('PRET')) return 'loan';
+  if (cat.includes('ITEM LOST') || cat.includes('LOST') || cat.includes('PERDU') || cat.includes('DEDUCTION')) return 'lost';
+  if (cat.includes('BONUS') || cat.includes('PRIME') || cat.includes('RECOMPENSE')) return 'bonus';
+  return null;
+}
+function computeActualPayrollPaidFC(pr) {
+  if (!pr) return 0;
+  var status = String(pr.status || '').trim();
+  if (status === 'UnPaid') return 0;
+  var rate = Number(pr.rate) > 0 ? Number(pr.rate) : 2150;
+  var payFC = Number(pr.amountPayFC) || 0;
+  var payUSD = Number(pr.amountPayUSD) || 0;
+  if (payFC > 0 || payUSD > 0) {
+    return payFC + payUSD * rate;
+  }
+  // Legacy Paid records created before amountPayFC/amountPayUSD existed
+  if (status === 'Paid') {
+    return Number(pr.totalNet || pr.totalPaid || 0);
+  }
+  return 0;
+}
+function computeWorkerFactorySummary(_ref) {
+  var targetName = _ref.targetName,
+    fromD = _ref.fromD,
+    toD = _ref.toD,
+    _ref$allRuns = _ref.allRuns,
+    allRuns = _ref$allRuns === void 0 ? [] : _ref$allRuns,
+    _ref$allDamages = _ref.allDamages,
+    allDamages = _ref$allDamages === void 0 ? [] : _ref$allDamages,
+    _ref$allMixer = _ref.allMixer,
+    allMixer = _ref$allMixer === void 0 ? [] : _ref$allMixer,
+    _ref$config = _ref.config,
+    config = _ref$config === void 0 ? null : _ref$config;
+  var normTarget = normalizeWorkerName(targetName);
+  if (!normTarget) return {
+    earned: 0,
+    damageDeduction: 0,
+    runs: [],
+    damages: []
+  };
+  var rates = (config === null || config === void 0 ? void 0 : config.laborRates) || DEFAULT_LABOR_RATES;
+  var uniqRunsAll = uniqueFactoryById(allRuns);
+  var hasRange = Boolean(fromD && toD);
+  var runsInRange = hasRange ? uniqRunsAll.filter(r => isDateInRange(r.date, fromD, toD)) : uniqRunsAll;
+  var damagesInRange = uniqueFactoryById(allDamages).filter(d => hasRange ? isDateInRange(d.productionDate || d.date, fromD, toD) : true);
+  var mixersInRange = (Array.isArray(allMixer) ? allMixer : []).filter(m => hasRange ? isDateInRange(m.date, fromD, toD) : true);
+  var earned = 0;
+  var workerRuns = [];
+  runsInRange.forEach(run => {
+    var workersList = [{
+      name: run.operatorName,
+      half: Boolean(run.halfDayOperator)
+    }, {
+      name: run.helper1,
+      half: Boolean(run.halfDayHelper1)
+    }, {
+      name: run.helper2,
+      half: Boolean(run.halfDayHelper2)
+    }, {
+      name: run.helper3,
+      half: Boolean(run.halfDayHelper3)
+    }].filter(w => w.name);
+    var weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
+    var unitShare = computeRunUnitShare(run, weightedCrewCount, rates);
+    var myMatch = workersList.find(w => normalizeWorkerName(w.name) === normTarget);
+    if (myMatch) {
+      var share = myMatch.half ? unitShare / 2 : unitShare;
+      earned += share;
+      workerRuns.push(_objectSpread(_objectSpread({}, run), {}, {
+        share,
+        isHalfDay: myMatch.half,
+        isMixer: false
+      }));
+    }
+  });
+
+  // Mixer shares
+  var mixerDays = [...new Set(mixersInRange.map(m => m.date))];
+  mixerDays.forEach(dateStr => {
+    var dateFormatted = parseFactoryDate(dateStr).format('YYYY-MM-DD');
+    var runsOnDate = uniqRunsAll.filter(r => parseFactoryDate(r.date).format('YYYY-MM-DD') === dateFormatted);
+    var totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed, 10) || 0), 0);
+    var mixersOnDate = mixersInRange.filter(m => m.date === dateStr);
+    mixersOnDate.forEach(w => {
+      if (w.workerName && normalizeWorkerName(w.workerName) === normTarget) {
+        var mixerRate = resolveMixerRate(w, dateStr, config);
+        var basePayout = totalSacksOnDate * mixerRate;
+        var share = w.halfDay ? basePayout * 0.5 : basePayout;
+        earned += share;
+        workerRuns.push({
+          date: dateStr,
+          blockType: 'MIXER SHARE',
+          machineNo: "Mixer Team (".concat(totalSacksOnDate, " sks)"),
+          sacksUsed: totalSacksOnDate,
+          share,
+          isMixer: true,
+          isHalfDay: Boolean(w.halfDay)
+        });
+      }
+    });
+  });
+
+  // Damage deductions
+  var damageDeduction = 0;
+  var workerDamages = [];
+  damagesInRange.forEach(d => {
+    var matchRun = uniqRunsAll.find(r => String(r.machineNo || '').trim() === String(d.machineNo || '').trim() && String(r.blockType || '').trim().toUpperCase() === String(d.blockType || '').trim().toUpperCase() && parseFactoryDate(r.date).isSame(parseFactoryDate(d.productionDate || d.date), 'day'));
+    if (matchRun) {
+      var workers = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(Boolean);
+      if (workers.map(n => normalizeWorkerName(n)).includes(normTarget)) {
+        var penaltyRate = resolveDamagePenaltyRate(d, config);
+        var share = (Number(d.damagedBlocks) || 0) * penaltyRate / workers.length;
+        damageDeduction += share;
+        workerDamages.push(_objectSpread(_objectSpread({}, d), {}, {
+          share
+        }));
+      }
+    }
+  });
+  return {
+    earned,
+    damageDeduction,
+    runs: workerRuns,
+    damages: workerDamages
+  };
+}
 
 /***/ },
 

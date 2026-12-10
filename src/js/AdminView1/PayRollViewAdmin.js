@@ -23,7 +23,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
-import { cachedGet } from '../utils/apiCache';
+import { cachedGet, invalidateCache } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
 import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded } from '@mui/icons-material';
@@ -220,6 +220,7 @@ function PayRollViewAdmin() {
       }));
       setCustomer(formatDate);
       SetTotalPage(res.data.totalPages);
+      setTotalItemCount(res.data.totalItem || 0);
       setLoadingData(false);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -324,6 +325,8 @@ function PayRollViewAdmin() {
     try {
       const res = await axios.delete(`${ENDPOINT_URL}/delete-payRoll/${DeleteId}`);
       if (res) {
+        invalidateCache('/payRoll');
+        invalidateCache('/expense');
         handleOpenModal();
       }
     } catch (error) {
@@ -369,6 +372,8 @@ function PayRollViewAdmin() {
     try {
       const res = await Promise.all(deletePromises);
       if (res) {
+        invalidateCache('/payRoll');
+        invalidateCache('/expense');
         handleCreateNotification()
         handleOpenModal();
       }
@@ -485,8 +490,28 @@ function PayRollViewAdmin() {
           {params.row.status !== undefined ? params.row.status : 'Undefined'}
         </Typography>
     },
-    { field: 'payDay', headerName: 'Pay Date', width: 100 },
-    { field: 'month', headerName: 'Month', width: 100 },
+    {
+      field: 'payDate',
+      headerName: 'Pay Date',
+      width: 110,
+      valueGetter: (params) => {
+        const raw = params.row.payDate || params.row.payDay;
+        return raw && dayjs(raw).isValid() ? dayjs(raw).format('DD/MM/YYYY') : (raw || '');
+      },
+    },
+    {
+      field: 'month',
+      headerName: 'Month / Period',
+      width: 145,
+      valueGetter: (params) => {
+        if (params.row.weekFrom && params.row.weekTo) {
+          return `${dayjs(params.row.weekFrom).format('DD/MM')} - ${dayjs(params.row.weekTo).format('DD/MM/YY')}`;
+        }
+        return params.row.month && dayjs(params.row.month).isValid()
+          ? dayjs(params.row.month).format('MMMM/YYYY')
+          : (params.row.month || '');
+      },
+    },
     { field: 'daysW', headerName: 'Days Work', width: open1 ? 100 : 100 },
     { field: 'totalPaidDollars', headerName: 'Net Pay ($)', width: open1 ? 150 : 150, renderCell: (params) => `$${params.row.totalPaidDollars?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
     { field: 'totalNet', headerName: 'Net Pay (FC)', width: open1 ? 160 : 180, renderCell: (params) => `FC${params.row.totalNet?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
@@ -520,9 +545,10 @@ function PayRollViewAdmin() {
     {
       field: 'Delete', headerName: 'Delete', width: 50, renderCell: (params) => (
         <DeleteTooltip title="Delete">
-          <span>                                <IconButton onClick={handleOpenAll} disabled={PRollInfoD.length === 0}>
-            <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
-          </IconButton>
+          <span>
+            <IconButton onClick={() => handleOpen(params.row._id)} disabled={PRollInfoD.length === 0}>
+              <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
+            </IconButton>
           </span>
         </DeleteTooltip>
       )

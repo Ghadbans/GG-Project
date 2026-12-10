@@ -2702,17 +2702,23 @@ function DailyExpenses() {
     field: 'Delete',
     headerName: 'Delete',
     width: 50,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
-      title: params.row.isAutoBankFee ? 'Auto-posted BANK FEES — edit or delete the source transaction instead' : 'Delete'
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      onClick: () => handleOpen(params.row._id),
-      disabled: DailyEInfoD.length === 0 || Boolean(params.row.isAutoBankFee)
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-      style: {
-        cursor: params.row.isAutoBankFee ? 'not-allowed' : 'pointer',
-        color: params.row.isAutoBankFee ? '#cbd5e1' : 'red'
-      }
-    }))))
+    renderCell: params => {
+      var isLockedByBankFee = Boolean(params.row.isAutoBankFee);
+      var isLockedByPayroll = Boolean(params.row.deductedInPayrollId);
+      var isLocked = isLockedByBankFee || isLockedByPayroll;
+      var lockTitle = isLockedByBankFee ? 'Auto-posted BANK FEES — edit or delete the source transaction instead' : isLockedByPayroll ? "Already deducted in PaySlip PR-".concat(String(params.row.deductedInPayrollNumber || '').padStart(6, '0'), " \u2014 delete PaySlip first") : 'Delete';
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
+        title: lockTitle
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+        onClick: () => handleOpen(params.row._id),
+        disabled: DailyEInfoD.length === 0 || isLocked
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+        style: {
+          cursor: isLocked ? 'not-allowed' : 'pointer',
+          color: isLocked ? '#cbd5e1' : 'red'
+        }
+      }))));
+    }
   }];
   if (isMobile) {
     return loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {

@@ -100,6 +100,8 @@ const expenseSchema = new Schema(
     linkedFeeExpenseId: { type: String, default: '' },
     isAutoBankFee: { type: Boolean, default: false },
     sourceRef: { type: Schema.Types.Mixed, default: null },
+    deductedInPayrollId: { type: String, default: '' },
+    deductedInPayrollNumber: { type: Number, default: null },
     checkTvA: {
       type: Boolean,
       default: false,

@@ -6,7 +6,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, styled, Box, Autocomplete, Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment, Divider } from '@mui/material'
+import { MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, styled, Box, Autocomplete, Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment, Divider, Button } from '@mui/material'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -25,6 +25,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
+import {
+  parseFactoryDate,
+  classifyEmployeeExpenseCategory,
+  computeWorkerFactorySummary,
+} from '../../../utils/blockFactoryCalc';
 
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
@@ -241,226 +247,150 @@ function PayRollUpdateFormView() {
   const [factoryDamage, setFactoryDamage] = useState(0);
   const [weekFrom, setWeekFrom] = useState(null);
   const [weekTo, setWeekTo] = useState(null);
+  const [initialLoaded, setInitialLoaded] = useState(false);
+  const [recalculating, setRecalculating] = useState(false);
   useEffect(() => {
     const fetchData = async () => {
       try {
         const res = await axios.get(`${ENDPOINT_URL}/get-payRoll/${id}`)
-        setPayNumber(Number(res.data?.data?.payNumber || res.data?.payNumber || 0));
-        setPayDate(res.data.data.payDate);
-        setMonth(res.data.data.month);
-        setDaysW(res.data.data.daysW);
-        setDaysOpen(res.data.data.daysOpen);
-        setLops(res.data.data.Lops);
-        setEmployeeName(res.data.data.employeeName);
-        setBasicSalary(res.data.data.basicSalary !== undefined ? res.data.data.basicSalary : 0);
-        setEarningSalary(res.data.data.earningSalary);
-        setAdvancedSalary(res.data.data.advancedSalary);
-        setBasicTransport(res.data.data.basicTransport !== undefined ? res.data.data.basicTransport : 0);
-        setTransportEarning(res.data.data.transportEarning);
-        setTransportDeduction(res.data.data.transportDeduction);
-        setFoodBasic(res.data.data.foodBasic !== undefined ? res.data.data.foodBasic : 0);
-        setFoodEarning(res.data.data.foodEarning);
-        setItemLost(res.data.data.itemLost);
-        setFoodDeduction(res.data.data.foodDeduction);
-        setBounceAllowances(res.data.data.bounceAllowances !== undefined ? res.data.data.bounceAllowances : 0);
-        setBounceAllowancesEarning(res.data.data.bounceAllowancesEarning);
-        setOther(res.data.data.other);
-        setOtherEarning(res.data.data.otherEarning);
-        setLoan(res.data.data.loan);
-        setBonus(res.data.data.bonus);
-        setRate(res.data.data.rate);
-        setAmountPayFC(res.data.data.amountPayFC != null ? res.data.data.amountPayFC : 0);
-        setAmountPayUSD(res.data.data.amountPayUSD != null ? res.data.data.amountPayUSD : 0);
+        const d = res.data?.data || {};
+        setPayNumber(Number(d.payNumber || res.data?.payNumber || 0));
+        setPayDate(d.payDate);
+        setMonth(d.month);
+        setDaysW(d.daysW);
+        setDaysOpen(d.daysOpen !== undefined && d.daysOpen !== null ? d.daysOpen : 26);
+        setLops(d.Lops !== undefined && d.Lops !== null ? d.Lops : 4);
+        setEmployeeName(d.employeeName || {});
+        if (d.employeeDepartment) setEmployeeDepartment(d.employeeDepartment);
+        setBasicSalary(d.basicSalary !== undefined ? d.basicSalary : 0);
+        setEarningSalary(d.earningSalary);
+        setAdvancedSalary(d.advancedSalary);
+        setBasicTransport(d.basicTransport !== undefined ? d.basicTransport : 0);
+        setTransportEarning(d.transportEarning);
+        setTransportDeduction(d.transportDeduction);
+        setFoodBasic(d.foodBasic !== undefined ? d.foodBasic : 0);
+        setFoodEarning(d.foodEarning);
+        setItemLost(d.itemLost);
+        setFoodDeduction(d.foodDeduction);
+        setBounceAllowances(d.bounceAllowances !== undefined ? d.bounceAllowances : 0);
+        setBounceAllowancesEarning(d.bounceAllowancesEarning);
+        setOther(d.other);
+        setOtherEarning(d.otherEarning);
+        setLoan(d.loan);
+        setBonus(d.bonus);
+        if (Number(d.rate) > 0) setRate(Number(d.rate));
+        setAmountPayFC(d.amountPayFC != null ? d.amountPayFC : 0);
+        setAmountPayUSD(d.amountPayUSD != null ? d.amountPayUSD : 0);
         // Load Factory Data
-        if (res.data.data.factoryEarned !== undefined) setFactoryEarned(res.data.data.factoryEarned);
-        if (res.data.data.factoryDamage !== undefined) setFactoryDamage(res.data.data.factoryDamage);
-        if (res.data.data.weekFrom) setWeekFrom(dayjs(res.data.data.weekFrom).format('YYYY-MM-DD'));
-        if (res.data.data.weekTo) setWeekTo(dayjs(res.data.data.weekTo).format('YYYY-MM-DD'));
+        if (d.factoryEarned !== undefined) setFactoryEarned(d.factoryEarned);
+        if (d.factoryDamage !== undefined) setFactoryDamage(d.factoryDamage);
+        if (d.weekFrom) setWeekFrom(parseFactoryDate(d.weekFrom).format('YYYY-MM-DD'));
+        if (d.weekTo) setWeekTo(parseFactoryDate(d.weekTo).format('YYYY-MM-DD'));
+        setInitialLoaded(true);
       } catch (error) {
         toast.error('Error fetching payroll data.');
       }
     }
     fetchData()
-  }, [])
-  // Add Other And Bonus.
+  }, [id])
+  // Fetch employee list + fallback paymentRate only if slip has no saved rate
   useEffect(() => {
     const handleFetch = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(res.data?.data?.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
-        const resPRate = await axios.get(`${ENDPOINT_URL}/paymentRate`);
-        (resPRate.data?.data || []).map((row) => setRate(row.paymentRate));
-        res.data?.data?.filter((row) => row._id === employeeName.id).map((row) => setEmployeeId(row.employeeId))
-        res.data?.data?.filter((row) => row._id === employeeName.id).map((row) => setEmployeeRole(row.employeeRole))
-        res.data?.data?.filter((row) => row._id === employeeName.id).map((row) => setEmployeeDepartment(row.department))
-        res.data?.data?.filter((row) => row._id === employeeName.id).map((row) => setEmployeePhone(row.employeePhone))
+        const res = await cachedGet(`${ENDPOINT_URL}/employee`)
+        const empList = res.data?.data || [];
+        setEmployee(empList.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
+        if (!rate || Number(rate) <= 0) {
+          const resPRate = await cachedGet(`${ENDPOINT_URL}/paymentRate`);
+          (resPRate.data?.data || []).forEach((row) => {
+            if (Number(row.paymentRate) > 0) setRate((prev) => (Number(prev) > 0 ? prev : Number(row.paymentRate)));
+          });
+        }
+        const matchedEmp = empList.find((row) => row._id === employeeName?.id);
+        if (matchedEmp) {
+          setEmployeeId(matchedEmp.employeeId);
+          setEmployeeRole(matchedEmp.employeeRole);
+          setEmployeeDepartment((prev) => prev || matchedEmp.department || '');
+          setEmployeePhone(matchedEmp.employeePhone);
+        }
       } catch (error) {
         toast.error('Error fetching employee or rate data.');
       }
     }
     handleFetch()
-  }, [employeeName])
-  useEffect(() => {
-    const fetchExpense = async () => {
-      setLoading(true);
-      try {
-        const inRange = (dStr) => {
-          if (!dStr) return false;
-          const d = dayjs(dStr);
-          if (weekFrom && weekTo) {
-            return (d.isSame(weekFrom, 'day') || d.isAfter(weekFrom)) && (d.isSame(weekTo, 'day') || d.isBefore(weekTo));
-          }
-          return d.format('MM/YYYY') === dayjs(month).format('MM/YYYY');
-        };
+  }, [employeeName?.id])
 
-        const res = await axios.get(`${ENDPOINT_URL}/expense?summary=true`);
-        const allExpenses = res.data.data || [];
-
-        const getSum = (categories) => {
-          const searchTerms = Array.isArray(categories) ? categories.map(c => c.toUpperCase()) : [categories.toUpperCase()];
-          return allExpenses
-            .filter(row => {
-              const cat = row.expenseCategory?.expensesCategory?.toUpperCase() || "";
-              const matchCat = searchTerms.some(term => cat.includes(term));
-              return row.accountName === 'Employee' && matchCat && inRange(row.expenseDate);
-            })
-            .map(row => ({ emp: row.employeeName.filter(item => item.idRow === employeeName.id) }))
-            .filter(item => item.emp.length > 0)
-            .reduce((acc, row) => acc + row.emp.reduce((s, it) => s + parseFloat(it.amount || 0), 0), 0);
-        };
-
-        setTransportDeduction(getSum(['TRANSPORT']));
-        setFoodDeduction(getSum(['FOOD']));
-        setAdvancedSalary(getSum(['ADVANCED', 'ACCOMPTE', 'AVANCE']));
-        setLoan(getSum(['LOAN', 'PRET']));
-        setItemLost(getSum(['ITEM LOST', 'PERDU', 'DEDUCTION']));
-        setBonus(getSum(['BONUS']));
-
-        // FACTORY CALCULATIONS
-        const isRangeMode = weekFrom && weekTo && weekFrom.isBefore(weekTo.add(1, 'day'));
-        if (isRangeMode && employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY')) {
-          // Only recalculate if explicitly asked or if data is missing, 
-          // but for consistency with FormView, we recalculate here.
-          const configRes = await axios.get(`${ENDPOINT_URL}/block-config`);
-          const config = configRes.data?.data?.[0];
-          const rates = config?.laborRates || {
-            rate50_33: { perSack: 10000 },
-            rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_rate: 19000 },
-            rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_rate: 19000 },
-            rate10_14_12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_rate: 19500 }
-          };
-
-          const prodRes = await axios.get(`${ENDPOINT_URL}/block-production`);
-          const damRes = await axios.get(`${ENDPOINT_URL}/block-damage`);
-          const allRuns = prodRes.data?.data || [];
-          const runs = uniqueById(allRuns).filter(r => inRange(r.date));
-          const damages = damRes.data?.data?.filter(d => inRange(d.productionDate || d.date)) || [];
-
-          const normalize = (n) => n?.toString().trim().toUpperCase().replace(/\s+/g, ' ') || '';
-          const targetName = normalize(employeeName.name);
-
-          const calculateWorkerShare = (typeStr, s, e, half) => {
-            if (typeStr.includes("50") || typeStr.includes("33")) return half ? (s * 10000) / 2 : (s * 10000) / e;
-            let r = typeStr.includes("20") ? rates.rate20 : (typeStr.includes("15") ? rates.rate15 : rates.rate10_14_12);
-            if (!r) return 0;
-            const sacks = parseInt(s) || 0;
-            let rate = 0;
-            if (half) rate = sacks <= r.t1_sacks ? (r.t1_rate * sacks) / 2 : r.t2_rate / 2;
-            else {
-              if (sacks <= r.t1_sacks) rate = r.t1_rate * sacks;
-              else if (sacks <= r.t2_sacks) rate = r.t2_rate;
-              else rate = r.t3_rate || r.t5_rate || 24500;
-            }
-            return rate;
-          };
-
-          const resMixer = await axios.get(`${ENDPOINT_URL}/block-mixer`);
-          const mixerRecords = resMixer.data?.data || [];
-          const standardSpots = 3;
-          let earned = 0;
-
-          // Calculate direct machine earnings and populate mixer pool
-          runs.forEach(run => {
-            const workers = [
-              { n: run.operatorName, h: run.halfDayOperator },
-              { n: run.helper1, h: run.halfDayHelper1 },
-              { n: run.helper2, h: run.halfDayHelper2 },
-              { n: run.helper3, h: run.halfDayHelper3 }
-            ].filter(w => w.n);
-
-            const weightedCrewCount = workers.reduce((sum, w) => sum + (w.h ? 0.5 : 1), 0);
-            let unitShare = 0;
-            if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
-              const calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-              const oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
-              const newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
-              if (newSchemaDiff <= oldSchemaDiff) {
-                  unitShare = Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
-              } else {
-                  unitShare = Number(run.laborPot) / (weightedCrewCount + 1);
-              }
-            } else {
-              unitShare = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-            }
-
-            const me = workers.find(w => normalize(w.n) === targetName);
-            if (me) {
-              earned += me.h ? unitShare / 2 : unitShare;
-            }
-          });
-
-            // Calculate and Distribute Mixer Shares (Preserving historical rate snapshots)
-            const mixerDays = [...new Set(mixerRecords.filter(m => inRange(m.date)).map(m => m.date))];
-            
-            mixerDays.forEach(dateStr => {
-                const dateFormatted = dayjs(dateStr).format('YYYY-MM-DD');
-                const runsOnDate = allRuns.filter(r => dayjs(r.date).format('YYYY-MM-DD') === dateFormatted);
-                const totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed) || 0), 0);
-    
-                const mixersOnDate = mixerRecords.filter(m => m.date === dateStr);
-                if (mixersOnDate.length === 0) return;
-    
-                mixersOnDate.forEach(w => {
-                    if (w.workerName && normalize(w.workerName) === targetName) {
-                        let mixerRate = 1000;
-                        if (w.mixerRatePerSack !== undefined && w.mixerRatePerSack !== null && Number(w.mixerRatePerSack) > 0) {
-                            mixerRate = Number(w.mixerRatePerSack);
-                        } else {
-                            const rDate = parseDate(dateStr);
-                            mixerRate = (rDate.isValid() && rDate.isBefore(dayjs('2026-09-01'))) ? 300 : 1000;
-                        }
-                        const basePayout = totalSacksOnDate * mixerRate;
-                        const share = w.halfDay ? basePayout * 0.5 : basePayout;
-                        earned += share;
-                    }
-                });
-            });
-
-          let damage = 0;
-          damages.forEach(d => {
-            const match = allRuns.find(r => r.machineNo === d.machineNo && r.blockType === d.blockType && dayjs(r.date).isSame(dayjs(d.productionDate || d.date), 'day'));
-            if (match) {
-              const workers = [match.operatorName, match.helper1, match.helper2, match.helper3].filter(n => n);
-              if (workers.map(n => normalize(n)).includes(targetName)) {
-                const penaltyRate = (d.damageRate !== undefined && d.damageRate !== null)
-                    ? Number(d.damageRate)
-                    : (config?.damageRate !== undefined ? config.damageRate : 3000);
-                damage += ((d.damagedBlocks * penaltyRate) / workers.length);
-              }
-            }
-          });
-
-          setFactoryEarned(earned);
-          setFactoryDamage(damage);
+  // Explicit on-demand recalculation (preserves historical saved values on open!)
+  const handleRecalculateFromSources = async () => {
+    if (!employeeName?.id) return;
+    setRecalculating(true);
+    try {
+      const fromD = weekFrom ? parseFactoryDate(weekFrom).startOf('day') : null;
+      const toD = weekTo ? parseFactoryDate(weekTo).endOf('day') : null;
+      const inRange = (dStr) => {
+        if (!dStr) return false;
+        const d = parseFactoryDate(dStr);
+        if (!d.isValid()) return false;
+        if (fromD && toD && fromD.isValid() && toD.isValid()) {
+          return (d.isSame(fromD, 'day') || d.isAfter(fromD)) && (d.isSame(toD, 'day') || d.isBefore(toD));
         }
-      } catch (error) {
-        toast.error('Error fetching expense or factory data.');
-      } finally {
-        setLoading(false);
+        return d.format('MM/YYYY') === dayjs(month).format('MM/YYYY');
+      };
+
+      const res = await cachedGet(`${ENDPOINT_URL}/expense?summary=true`);
+      const allExpenses = res.data?.data || [];
+
+      const sums = { transport: 0, food: 0, advances: 0, loan: 0, lost: 0, bonus: 0 };
+      allExpenses.forEach((row) => {
+        if (row.accountName !== 'Employee') return;
+        // Include expenses that are either un-stamped or stamped by THIS payroll slip
+        if (row.deductedInPayrollId && String(row.deductedInPayrollId) !== String(id)) return;
+        if (!inRange(row.expenseDate)) return;
+        const bucket = classifyEmployeeExpenseCategory(row.expenseCategory?.expensesCategory || row.expenseCategory);
+        if (!bucket) return;
+        const matchedRows = Array.isArray(row.employeeName)
+          ? row.employeeName.filter((item) => item.idRow === employeeName.id)
+          : [];
+        if (matchedRows.length === 0) return;
+        sums[bucket] += matchedRows.reduce((s, it) => s + (parseFloat(it.amount) || 0), 0);
+      });
+
+      setTransportDeduction(sums.transport);
+      setFoodDeduction(sums.food);
+      setAdvancedSalary(sums.advances);
+      setLoan(sums.loan);
+      setItemLost(sums.lost);
+      setBonus(sums.bonus);
+
+      const isRangeMode = fromD && toD && fromD.isValid() && toD.isValid() && fromD.isBefore(toD.add(1, 'day'));
+      if (isRangeMode) {
+        const [prodRes, damRes, configRes, mixRes] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/block-production`),
+          cachedGet(`${ENDPOINT_URL}/block-damage`),
+          cachedGet(`${ENDPOINT_URL}/block-config`),
+          cachedGet(`${ENDPOINT_URL}/block-mixer`),
+        ]);
+        const configArr = configRes.data?.data || [];
+        const config = configArr.find((c) => c.blockType === 'GLOBAL') || configArr[0] || null;
+        const summary = computeWorkerFactorySummary({
+          targetName: employeeName.name,
+          fromD,
+          toD,
+          allRuns: prodRes.data?.data || [],
+          allDamages: damRes.data?.data || [],
+          allMixer: mixRes.data?.data || [],
+          config,
+        });
+        setFactoryEarned(summary.earned);
+        setFactoryDamage(summary.damageDeduction);
       }
-    };
-    fetchExpense();
-  }, [month, employeeName, weekFrom, weekTo, employeeDepartment]);
+      toast.success('Recalculated deductions and factory earnings from live records.');
+    } catch (error) {
+      toast.error('Error recalculating expense or factory data.');
+    } finally {
+      setRecalculating(false);
+    }
+  };
   useEffect(() => {
     if (totalNet) {
       const wholePart = Math.floor(totalNet)
@@ -495,35 +425,36 @@ function PayRollUpdateFormView() {
     setBankNo(selectedOptions?.bankAccountNumber)
   }
   useEffect(() => {
-    const DayO = 26;
-    const LO = 4;
-    setDaysOpen(DayO);
-    setLops(LO);
-  }, [])
-  useEffect(() => {
-    const dividedSalary = basicSalary / daysOpen
-    const totalEarningSalary = isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary)
-    setEarningSalary(totalEarningSalary)
-    const dividedTransport = basicTransport / daysOpen
+    if (!initialLoaded) return;
+    const hasRange = Boolean(weekFrom && weekTo);
+    if (hasRange || (employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY'))) {
+      setEarningSalary(0);
+    } else {
+      const dividedSalary = basicSalary / (daysOpen || 26);
+      const totalEarningSalary = isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary);
+      setEarningSalary(totalEarningSalary);
+    }
+    const dividedTransport = basicTransport / (daysOpen || 26)
     const totalEarningTransport = isNaN(daysW * dividedTransport) ? 0 : parseFloat(daysW * dividedTransport)
     setTransportEarning(totalEarningTransport)
-    const dividedFood = foodBasic / daysOpen
+    const dividedFood = foodBasic / (daysOpen || 26)
     const totalEarningFood = isNaN(daysW * dividedFood) ? 0 : parseFloat(daysW * dividedFood)
     setFoodEarning(totalEarningFood)
-    const dividedBounce = bounceAllowances / daysOpen
+    const dividedBounce = bounceAllowances / (daysOpen || 26)
     const totalEarningBOunce = isNaN(daysW * dividedBounce) ? 0 : parseFloat(daysW * dividedBounce)
     setBounceAllowancesEarning(totalEarningBOunce)
-    const dividedOther = other / daysOpen
+    const dividedOther = other / (daysOpen || 26)
     const totalEarningOther = isNaN(daysW * dividedOther) ? 0 : parseFloat(daysW * dividedOther)
     setOtherEarning(totalEarningOther)
-  }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen])
+  }, [initialLoaded, basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen, employeeDepartment, weekFrom, weekTo])
 
-  const totalActualSalary = parseFloat(basicSalary) + parseFloat(basicTransport) + parseFloat(foodBasic) + parseFloat(bounceAllowances) + parseFloat(other) + parseFloat(factoryEarned);
-  const totalActualEarning = parseFloat(earningSalary) + parseFloat(transportEarning) + parseFloat(foodEarning) + parseFloat(bounceAllowancesEarning) + parseFloat(otherEarning) + parseFloat(factoryEarned);
-  const totalActualDeduction = parseFloat(advancedSalary) + parseFloat(transportDeduction) + parseFloat(foodDeduction) + parseFloat(loan) + parseFloat(itemLost) + parseFloat(factoryDamage);
-  const totalNet = totalActualEarning !== 0 ? totalActualEarning - totalActualDeduction : 0
-  const totalPaid = totalNet + bonus + totalActualDeduction
-  const totalPaidDollars = rate !== 0 ? Math.min((totalNet / rate) * 100) / 100 : 0
+  const totalActualSalary = parseFloat(basicSalary || 0) + parseFloat(basicTransport || 0) + parseFloat(foodBasic || 0) + parseFloat(bounceAllowances || 0) + parseFloat(other || 0) + parseFloat(factoryEarned || 0);
+  const totalActualEarning = parseFloat(earningSalary || 0) + parseFloat(transportEarning || 0) + parseFloat(foodEarning || 0) + parseFloat(bounceAllowancesEarning || 0) + parseFloat(otherEarning || 0) + parseFloat(factoryEarned || 0);
+  const totalActualDeduction = parseFloat(advancedSalary || 0) + parseFloat(transportDeduction || 0) + parseFloat(foodDeduction || 0) + parseFloat(loan || 0) + parseFloat(itemLost || 0) + parseFloat(factoryDamage || 0);
+  const safeBonus = parseFloat(bonus || 0);
+  const totalNet = (totalActualEarning + safeBonus) !== 0 ? (totalActualEarning + safeBonus - totalActualDeduction) : 0;
+  const totalPaid = totalNet + totalActualDeduction;
+  const totalPaidDollars = rate !== 0 ? Math.round((totalNet / rate) * 100) / 100 : 0;
   const safeAmountPayFC = (amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '') ? (parseFloat(amountPayFC) || 0) : 0;
   const safeAmountPayUSD = (amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '') ? (parseFloat(amountPayUSD) || 0) : 0;
   let dividedAmountPaidFc = rate !== 0 ? parseFloat(safeAmountPayFC / rate).toFixed(2) : '0.00'
@@ -666,6 +597,8 @@ function PayRollUpdateFormView() {
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-payRoll/${id}`, data);
       if (res) {
+        invalidateCache('/payRoll');
+        invalidateCache('/expense');
         // Open Loading View
         handleCreateComment()
         handleOpen();
@@ -815,6 +748,20 @@ function PayRollUpdateFormView() {
                       </Grid>
                     </>
                   )}
+                  <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+                    <Typography variant="caption" sx={{ color: '#475569' }}>
+                      Saved historical rate ({rate} FC/$) &amp; manual deductions are preserved on edit.
+                    </Typography>
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      disabled={recalculating || !employeeName?.id}
+                      onClick={handleRecalculateFromSources}
+                      sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                    >
+                      {recalculating ? 'Recalculating...' : 'Recalculate from Expenses & Factory'}
+                    </Button>
+                  </Grid>
                   <Grid item xs={10}>
                     {
                       employeeName.name !== '' ? (

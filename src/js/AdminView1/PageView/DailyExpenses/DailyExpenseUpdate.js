@@ -182,6 +182,8 @@ function DailyExpenseUpdate() {
   const [PayRate, setPayRate] = useState(0);
   const [isAutoBankFee, setIsAutoBankFee] = useState(false);
   const [sourceRef, setSourceRef] = useState(null);
+  const [deductedInPayrollId, setDeductedInPayrollId] = useState('');
+  const [deductedInPayrollNumber, setDeductedInPayrollNumber] = useState(null);
   const [total, setTotal] = useState(0);
   const [reason1, setReason1] = useState('');
   const [expenseNumber, setExpenseNumber] = useState(0);
@@ -226,6 +228,8 @@ function DailyExpenseUpdate() {
         setCheckTvA(hasTva);
         setIsAutoBankFee(Boolean(res.data.data.isAutoBankFee));
         setSourceRef(res.data.data.sourceRef || null);
+        setDeductedInPayrollId(res.data.data.deductedInPayrollId || '');
+        setDeductedInPayrollNumber(res.data.data.deductedInPayrollNumber || null);
         setPaidFromMeta({ bankAccountId: res.data.data.paidFromAccountId || '', bankAccountName: res.data.data.paidFromAccountName || 'Physical Cash Box', bankFeeUSD: res.data.data.bankFeeUSD || 0, bankFeeFC: res.data.data.bankFeeFC || 0, bankFeeSnapshot: res.data.data.bankFeeSnapshot || null });
         setTax(res.data.data.tax || (hasTva ? (Number(res.data?.data?.total || res.data?.total || 0)) * 0.16 : 0));
         setIsDataLoaded(true);
@@ -803,6 +807,13 @@ function DailyExpenseUpdate() {
             <div>
               <form onSubmit={handleOpenUpdateReason}>
                 <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2} component={Paper}>
+                  {deductedInPayrollId && (
+                    <Grid item xs={12}>
+                      <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: '#fff7ed', border: '1px solid #fdba74', color: '#9a3412', fontSize: '13px', fontWeight: 600 }}>
+                        Payroll Deduction Lock: This employee expense was already deducted in PaySlip PR-{String(deductedInPayrollNumber || '').padStart(6, '0')}. Modifying its amount may cause a mismatch with that PaySlip unless you also recalculate the PaySlip.
+                      </Box>
+                    </Grid>
+                  )}
                   <Grid item xs={12}>
                     {
                       expenseCategory.expensesCategory !== '' ?

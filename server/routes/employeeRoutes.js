@@ -236,28 +236,38 @@ Route.route("/get-employee/:id").get(getEmployeeByIdHandler);
 Route.route("/employee/:id").get(getEmployeeByIdHandler);
 
 Route.route("/update-employee/:id").put(async (req, res, next) => {
-  const id = req.params.id
-  const {employeeName} = req.body
+  const id = req.params.id;
+  const safeId = toSafeObjectId(id);
+  if (!safeId) {
+    return res.status(400).json({ message: "Invalid employee ID", status: 400 });
+  }
+  const { employeeName } = req.body;
   try {
-    await Promise.all([
-      employeeSchema.findByIdAndUpdate(req.params.id, {
-        $set: req.body,
-      }).then((result) => {res.json({ data: result,
-          msg: "Data successfully updated.",
-        });
-      }).catch((err) => {
-        return next(err);
-      }),
-      expenseSchema.updateMany({'employeeName.idRow': id},{$set:{'employeeName.$.employee':employeeName}}),
-      payRollSchema.updateMany({'employeeName.id': id},{$set:{'employeeName.name':employeeName}}),
-      itemOutSchema.updateMany({'reference._id': id},{$set:{'reference.referenceName':employeeName}}),
-      itemReturnSchema.updateMany({'reference._id': id},{$set:{'reference.referenceName':employeeName}}),
-      employeeAttendanceShema.updateMany({'id': id},{$set:{'name':employeeName}}),
-    ])
+    const result = await employeeSchema.findByIdAndUpdate(
+      safeId,
+      { $set: req.body },
+      { new: true }
+    );
+    if (employeeName) {
+      await Promise.all([
+        expenseSchema.updateMany(
+          { 'employeeName.idRow': id },
+          { $set: { 'employeeName.$[elem].employee': employeeName } },
+          { arrayFilters: [{ 'elem.idRow': id }] }
+        ),
+        payRollSchema.updateMany({ 'employeeName.id': id }, { $set: { 'employeeName.name': employeeName } }),
+        itemOutSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
+        itemReturnSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
+        employeeAttendanceShema.updateMany({ id }, { $set: { name: employeeName } }),
+      ]);
+    }
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
+    });
   } catch (error) {
     return next(error);
   }
-
 });
 
 Route.route("/delete-employee/:id").delete(async (req, res) => {

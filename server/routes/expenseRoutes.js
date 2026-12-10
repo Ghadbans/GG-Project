@@ -476,6 +476,15 @@ Route.route("/delete-expense/:id").delete(async (req, res, next) => {
         message: `This BANK FEES expense is managed automatically by ${refNum}. Edit or delete the source transaction instead.`,
       });
     }
+    if (beforeExp?.deductedInPayrollId && req.query?.force !== 'true') {
+      const prLabel = beforeExp?.deductedInPayrollNumber
+        ? `PR-${String(beforeExp.deductedInPayrollNumber).padStart(6, '0')}`
+        : beforeExp.deductedInPayrollId;
+      return res.status(409).json({
+        status: 409,
+        message: `This employee expense has already been deducted in PaySlip ${prLabel}. Delete or adjust the PaySlip first.`,
+      });
+    }
     if (beforeExp?.linkedFeeExpenseId) {
       await deleteLinkedBankFeeExpense(beforeExp.linkedFeeExpenseId);
     }

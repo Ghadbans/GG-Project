@@ -21,6 +21,12 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
+import {
+  parseFactoryDate,
+  classifyEmployeeExpenseCategory,
+  computeWorkerFactorySummary,
+} from '../../../utils/blockFactoryCalc';
 import { v4 } from 'uuid';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
@@ -307,51 +313,46 @@ function PayRollFormView() {
         setLoading(true);
         // Step 1: Fetch Shared Data (Expenses and Attendance) once per change
         const [resExpense, resAttendance] = await Promise.all([
-          axios.get(`${ENDPOINT_URL}/expense?summary=true`),
-          axios.get(`${ENDPOINT_URL}/employeeattendance`)
+          cachedGet(`${ENDPOINT_URL}/expense?summary=true`),
+          cachedGet(`${ENDPOINT_URL}/employeeattendance`)
         ]);
 
         const allExpenses = resExpense.data?.data || [];
         const allAttendance = resAttendance.data?.data || [];
 
-        const isFactory = employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY');
         const fromD = weekFrom ? dayjs(weekFrom).startOf('day') : null;
         const toD = weekTo ? dayjs(weekTo).endOf('day') : null;
 
         const inRange = (dateStr) => {
-          const d = parseDate(dateStr);
+          const d = parseFactoryDate(dateStr);
           if (!d.isValid()) return false;
-
-          // Prioritize range if both dates are selected
           if (fromD && toD) {
             return (d.isSame(fromD, 'day') || d.isAfter(fromD)) && (d.isSame(toD, 'day') || d.isBefore(toD));
           }
-
-          // Fallback to monthly filter
           return d.format('MM/YYYY') === dayjs(month).format('MM/YYYY');
         };
 
-        // Standard Filter Helper - Robust Matching for Deductions
-        const getSum = (categories) => {
-          const searchTerms = Array.isArray(categories) ? categories.map(c => c.toUpperCase()) : [categories.toUpperCase()];
-          return allExpenses
-            .filter(row => {
-              const cat = row.expenseCategory?.expensesCategory?.toUpperCase() || "";
-              const matchCat = searchTerms.some(term => cat.includes(term));
-              return row.accountName === 'Employee' && matchCat && inRange(row.expenseDate);
-            })
-            .map(row => ({ emp: row.employeeName.filter(item => item.idRow === employeeName.id) }))
-            .filter(item => item.emp.length > 0)
-            .reduce((acc, row) => acc + row.emp.reduce((s, it) => s + parseFloat(it.amount || 0), 0), 0);
-        };
+        // Shared Category Classification + Skip Already-Deducted Expenses
+        const sums = { transport: 0, food: 0, advances: 0, loan: 0, lost: 0, bonus: 0 };
+        allExpenses.forEach((row) => {
+          if (row.accountName !== 'Employee') return;
+          if (row.deductedInPayrollId) return; // Already deducted in another PaySlip
+          if (!inRange(row.expenseDate)) return;
+          const bucket = classifyEmployeeExpenseCategory(row.expenseCategory?.expensesCategory || row.expenseCategory);
+          if (!bucket) return;
+          const matchedRows = Array.isArray(row.employeeName)
+            ? row.employeeName.filter((item) => item.idRow === employeeName.id)
+            : [];
+          if (matchedRows.length === 0) return;
+          sums[bucket] += matchedRows.reduce((s, it) => s + (parseFloat(it.amount) || 0), 0);
+        });
 
-        // Apply Deductions (Respects Range & Variations)
-        setTransportDeduction(getSum(['TRANSPORT']));
-        setFoodDeduction(getSum(['FOOD']));
-        setAdvancedSalary(getSum(['ADVANCED', 'ACCOMPTE', 'AVANCE']));
-        setLoan(getSum(['LOAN', 'PRET']));
-        setItemLost(getSum(['ITEM LOST', 'PERDU', 'DEDUCTION']));
-        setBonus(getSum(['BONUS']));
+        setTransportDeduction(sums.transport);
+        setFoodDeduction(sums.food);
+        setAdvancedSalary(sums.advances);
+        setLoan(sums.loan);
+        setItemLost(sums.lost);
+        setBonus(sums.bonus);
 
         // Attendance Filtering
         const attArray = allAttendance.filter(row => row.id === employeeName.id && inRange(row.timeIn));
@@ -361,143 +362,27 @@ function PayRollFormView() {
         // Determine calculation mode: Prioritize range if both dates are chosen
         const isRangeMode = fromD && toD && fromD.isBefore(toD.add(1, 'day'));
 
-        // FACTORY/RANGE SPECIFIC COMPUTATIONS (Earnings & Damages)
+        // FACTORY/RANGE SPECIFIC COMPUTATIONS (Shared Block Factory Engine)
         if (isRangeMode) {
-          const [resRuns, resDamages, resConfig] = await Promise.all([
-            axios.get(`${ENDPOINT_URL}/block-production`),
-            axios.get(`${ENDPOINT_URL}/block-damage`),
-            axios.get(`${ENDPOINT_URL}/block-config`)
+          const [resRuns, resDamages, resConfig, resMixer] = await Promise.all([
+            cachedGet(`${ENDPOINT_URL}/block-production`),
+            cachedGet(`${ENDPOINT_URL}/block-damage`),
+            cachedGet(`${ENDPOINT_URL}/block-config`),
+            cachedGet(`${ENDPOINT_URL}/block-mixer`),
           ]);
-          const allRuns = resRuns.data?.data || [];
-          const allDamages = resDamages.data?.data || [];
-          const config = resConfig.data?.data?.[0];
-          const rates = config?.laborRates || {
-            rate50_33: { perSack: 10000 },
-            rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_sacks: 8, t3_rate: 19000, t4_sacks: 12, t4_rate: 21500, t5_rate: 24500 },
-            rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_sacks: 7, t3_rate: 19000, t4_sacks: 10, t4_rate: 21500, t5_rate: 24500 },
-            rate10_14_12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 }
-          };
-
-          const runs = uniqueById(allRuns).filter(r => inRange(r.date));
-          const damages = uniqueById(allDamages).filter(d => inRange(d.productionDate || d.date));
-
-          const normalize = (n) => {
-            if (!n) return "";
-            let s = n.toString().trim().toUpperCase();
-            if (s.endsWith(" FC")) s = s.substring(0, s.length - 3).trim();
-            return s.replace(/\s+/g, " ");
-          };
-          const targetName = normalize(employeeName.name);
-
-          const calculateWorkerShare = (typeStr, s, e, half) => {
-            if (typeStr.includes("50") || typeStr.includes("33")) {
-              const r50 = rates.rate50_33 || { perSack: 10000 };
-              return half ? (s * r50.perSack) / 2 : (s * r50.perSack) / e;
-            }
-            let r = null;
-            if (typeStr.includes("20")) r = rates.rate20;
-            else if (typeStr.includes("15")) r = rates.rate15;
-            else r = rates.rate10_14_12 || rates.rate14 || rates.rate12 || rates.rate10;
-
-            if (!r) return 0;
-            const sacks = parseInt(s) || 0;
-            let rate = 0;
-            if (half) {
-              const effectiveSacks = Math.min(sacks, r.t2_sacks || 0);
-              if (effectiveSacks <= (r.t1_sacks || 0)) rate = ((r.t1_rate || 0) * sacks) / 2;
-              else rate = (r.t2_rate || 0) / 2;
-            } else {
-              if (sacks <= (r.t1_sacks || 0)) rate = (r.t1_rate || 0) * sacks;
-              else if (sacks <= (r.t2_sacks || 0)) rate = r.t2_rate || 0;
-              else if (sacks === (r.t3_sacks || 0)) rate = r.t3_rate || 0;
-              else if (sacks <= (r.t4_sacks || 0)) rate = r.t4_rate || 0;
-              else rate = r.t5_rate || 0;
-            }
-            return rate;
-          };
-
-          const resMixer = await axios.get(`${ENDPOINT_URL}/block-mixer`);
-
-          const mixerRecords = resMixer.data?.data || [];
-
-          const standardSpots = 3;
-          let myEarned = 0;
-
-          // Calculate direct machine earnings and populate mixer pool
-          runs.forEach(run => {
-            const workersList = [
-              { name: run.operatorName, half: run.halfDayOperator || false },
-              { name: run.helper1, half: run.halfDayHelper1 || false },
-              { name: run.helper2, half: run.halfDayHelper2 || false },
-              { name: run.helper3, half: run.halfDayHelper3 || false },
-            ].filter(w => w.name);
-
-            const weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
-            let unitShare = 0;
-            if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
-              const calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-              const oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
-              const newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
-              if (newSchemaDiff <= oldSchemaDiff) {
-                  unitShare = Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
-              } else {
-                  unitShare = Number(run.laborPot) / (weightedCrewCount + 1);
-              }
-            } else {
-              unitShare = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false);
-            }
-
-            // Direct machine work
-            const myMatch = workersList.find(w => normalize(w.name) === targetName);
-            if (myMatch) {
-              myEarned += myMatch.half ? unitShare / 2 : unitShare;
-            }
+          const configArr = resConfig.data?.data || [];
+          const config = configArr.find((c) => c.blockType === 'GLOBAL') || configArr[0] || null;
+          const summary = computeWorkerFactorySummary({
+            targetName: employeeName.name,
+            fromD,
+            toD,
+            allRuns: resRuns.data?.data || [],
+            allDamages: resDamages.data?.data || [],
+            allMixer: resMixer.data?.data || [],
+            config,
           });
-
-            // Calculate and Distribute Mixer Shares (Preserving historical rate snapshots)
-            const mixerDays = [...new Set(mixerRecords.filter(m => inRange(m.date)).map(m => m.date))];
-            
-            mixerDays.forEach(dateStr => {
-                const dateFormatted = parseDate(dateStr).format('YYYY-MM-DD');
-                const runsOnDate = allRuns.filter(r => parseDate(r.date).format('YYYY-MM-DD') === dateFormatted);
-                const totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed) || 0), 0);
-    
-                const mixersOnDate = mixerRecords.filter(m => m.date === dateStr);
-                if (mixersOnDate.length === 0) return;
-    
-                mixersOnDate.forEach(w => {
-                    if (w.workerName && normalize(w.workerName) === targetName) {
-                        let mixerRate = 1000;
-                        if (w.mixerRatePerSack !== undefined && w.mixerRatePerSack !== null && Number(w.mixerRatePerSack) > 0) {
-                            mixerRate = Number(w.mixerRatePerSack);
-                        } else {
-                            const rDate = parseDate(dateStr);
-                            mixerRate = (rDate.isValid() && rDate.isBefore(dayjs('2026-09-01'))) ? 300 : 1000;
-                        }
-                        const basePayout = totalSacksOnDate * mixerRate;
-                        const share = w.halfDay ? basePayout * 0.5 : basePayout;
-                        myEarned += share;
-                    }
-                });
-            });
-
-          let myDamageDeduction = 0;
-          damages.forEach(d => {
-            const matchRun = allRuns.find(r =>
-              r.machineNo.toString().trim() === d.machineNo.toString().trim() &&
-              r.blockType.toString().trim().toUpperCase() === d.blockType.toString().trim().toUpperCase() &&
-              parseDate(r.date).isSame(parseDate(d.productionDate || d.date), 'day')
-            );
-            if (matchRun) {
-              const workers = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
-              if (workers.map(n => normalize(n)).includes(targetName)) {
-                myDamageDeduction += ((d.damagedBlocks * (d.damageRate || 3000)) / workers.length);
-              }
-            }
-          });
-
-          setFactoryEarned(myEarned);
-          setFactoryDamage(myDamageDeduction);
+          setFactoryEarned(summary.earned);
+          setFactoryDamage(summary.damageDeduction);
         } else {
           setFactoryEarned(0);
           setFactoryDamage(0);
@@ -564,14 +449,15 @@ function PayRollFormView() {
     const dividedOther = other / daysOpen
     const totalEarningOther = isNaN(daysW * dividedOther) ? 0 : parseFloat(daysW * dividedOther)
     setOtherEarning(totalEarningOther)
-  }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen, employeeDepartment])
+  }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen, employeeDepartment, weekFrom, weekTo])
 
-  const totalActualSalary = parseFloat(basicSalary) + parseFloat(basicTransport) + parseFloat(foodBasic) + parseFloat(bounceAllowances) + parseFloat(other) + parseFloat(factoryEarned);
-  const totalActualEarning = parseFloat(earningSalary) + parseFloat(transportEarning) + parseFloat(foodEarning) + parseFloat(bounceAllowancesEarning) + parseFloat(otherEarning) + parseFloat(factoryEarned);
-  const totalActualDeduction = parseFloat(advancedSalary) + parseFloat(transportDeduction) + parseFloat(foodDeduction) + parseFloat(loan) + parseFloat(itemLost) + parseFloat(factoryDamage);
-  const totalNet = totalActualEarning !== 0 ? totalActualEarning - totalActualDeduction : 0
-  const totalPaid = totalNet + bonus + totalActualDeduction
-  const totalPaidDollars = rate !== 0 ? Math.min((totalNet / rate) * 100) / 100 : 0
+  const totalActualSalary = parseFloat(basicSalary || 0) + parseFloat(basicTransport || 0) + parseFloat(foodBasic || 0) + parseFloat(bounceAllowances || 0) + parseFloat(other || 0) + parseFloat(factoryEarned || 0);
+  const totalActualEarning = parseFloat(earningSalary || 0) + parseFloat(transportEarning || 0) + parseFloat(foodEarning || 0) + parseFloat(bounceAllowancesEarning || 0) + parseFloat(otherEarning || 0) + parseFloat(factoryEarned || 0);
+  const totalActualDeduction = parseFloat(advancedSalary || 0) + parseFloat(transportDeduction || 0) + parseFloat(foodDeduction || 0) + parseFloat(loan || 0) + parseFloat(itemLost || 0) + parseFloat(factoryDamage || 0);
+  const safeBonus = parseFloat(bonus || 0);
+  const totalNet = (totalActualEarning + safeBonus) !== 0 ? (totalActualEarning + safeBonus - totalActualDeduction) : 0;
+  const totalPaid = totalNet + totalActualDeduction;
+  const totalPaidDollars = rate !== 0 ? Math.round((totalNet / rate) * 100) / 100 : 0;
   const safeAmountPayFC = (amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '') ? (parseFloat(amountPayFC) || 0) : 0;
   const safeAmountPayUSD = (amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '') ? (parseFloat(amountPayUSD) || 0) : 0;
   let dividedAmountPaidFc = rate !== 0 ? parseFloat(safeAmountPayFC / rate).toFixed(2) : '0.00'
@@ -775,6 +661,8 @@ function PayRollFormView() {
         weekTo: weekTo && dayjs(weekTo).isValid() ? dayjs(weekTo).format('YYYY-MM-DD') : null
       });
       if (res) {
+        invalidateCache('/payRoll');
+        invalidateCache('/expense');
         // Open Loading View
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.payNumber

@@ -366,6 +366,27 @@ async function runTests() {
   const catViewSrc154 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/CategoryViewDailyExpenses.js'), 'utf8');
   assert(catViewSrc154.includes('cachedGet') && catViewSrc154.includes('expenses={expenses}') && !catViewSrc154.includes('.reverse()'), 'CategoryViewDailyExpenses uses cachedGet once, passes expenses prop to CategoryChart, and keeps newest-first order');
 
+  // 2i. Employees, PayRoll & Block Factory Integrity (Rule 155 / v3.7.59)
+  console.log('\n[Group 2i: Employees, PayRoll & Block Factory Integrity (Rule 155)]');
+  const prRouteSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/payrollRoutes.js'), 'utf8');
+  assert(prRouteSrc155.includes('res.status(409)') && prRouteSrc155.includes('findOverlappingPayroll') && prRouteSrc155.includes('stampDeductedExpenses'), 'payrollRoutes.js enforces 409 Conflict overlap guard and stamps deductedInPayrollId on Employee expenses');
+  assert(prRouteSrc155.includes('prPrefixMatch') && prRouteSrc155.includes('filterField'), 'GET /payRoll-Information parses PR- prefix search and supports filterField/filterValue');
+  assert(expRoutesSrc154.includes('beforeExp?.deductedInPayrollId') && expRoutesSrc154.includes('status(409)'), 'DELETE /delete-expense/:id blocks deleting payroll-deducted expenses with 409 Conflict');
+  const empRouteSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+  assert(empRouteSrc155.includes('arrayFilters') && !empRouteSrc155.includes('employeeName.$.employee'), 'employeeRoutes.js awaits rename cascades and uses arrayFilters for all matching employee rows');
+  const dashSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
+  assert(dashSrc155.includes("statusStr !== 'UnPaid'") && dashSrc155.includes('amountPayUSD: 1, amountPayFC: 1'), 'dashboardRoutes.js excludes UnPaid payroll slips from True Cash Out (mPayrollCash)');
+  const bfCalcSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'), 'utf8');
+  assert(bfCalcSrc155.includes('computeWorkerFactorySummary') && bfCalcSrc155.includes('computeActualPayrollPaidFC') && bfCalcSrc155.includes("cat.includes('DEDUCTION')"), 'Shared blockFactoryCalc.js unifies labor tiers, DEDUCTION category, and actual paid FC calculation');
+  const prFormSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollFormView.js'), 'utf8');
+  assert(prFormSrc155.includes('totalActualEarning + safeBonus - totalActualDeduction') && prFormSrc155.includes('Math.round((totalNet / rate) * 100) / 100'), 'PayRollFormView includes bonus in totalNet and fixes Math.round totalPaidDollars');
+  const prUpdSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollUpdateFormView.js'), 'utf8');
+  assert(prUpdSrc155.includes('handleRecalculateFromSources') && prUpdSrc155.includes('parseFactoryDate') && !prUpdSrc155.includes('weekTo.add('), 'PayRollUpdateFormView fixes Factory edit crashes and preserves saved historical rate/deductions');
+  const wpvSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/WorkerPaymentView.js'), 'utf8');
+  assert(!wpvSrc155.includes('expense-Information?limit=1000') && wpvSrc155.includes('computeActualPayrollPaidFC') && wpvSrc155.includes('activeWorkersInPeriod.has(normName)'), 'WorkerPaymentView eliminates ?limit=1000 truncation, excludes UnPaid slips from Paid, and includes active non-FACTORY workers');
+  const prListSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PayRollViewAdmin.js'), 'utf8');
+  assert(prListSrc155.includes('setTotalItemCount(res.data.totalItem || 0)') && prListSrc155.includes("field: 'payDate'") && prListSrc155.includes('handleOpen(params.row._id)'), 'PayRollViewAdmin fixes server pagination totalItemCount, payDate column, and single-row Delete');
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
@@ -454,6 +475,36 @@ async function runTests() {
     try { json = JSON.parse(res.body); } catch (_) {}
     const hasArray = Boolean(json && (Array.isArray(json[chk.key]) || Array.isArray(json.data) || Array.isArray(json.itemI)));
     assert(res.statusCode === 200 && hasArray, `${chk.name}: 200 OK & valid array shape (got ${res.statusCode})`);
+  }
+
+  // 6. PayRoll PR- Search, 409 Overlap Guard & Expense Deduction Lock (v3.7.59)
+  console.log('\n[Group 5: PayRoll Overlap 409 Guard, Expense Lock & PR- Search (v3.7.59)]');
+  {
+    const prSearchRes = await request({
+      path: '/endpoint/payRoll-Information?page=1&limit=5&search=PR-000001&filterField=status&filterValue=Paid&branchId=HQ',
+      method: 'GET',
+      headers: authHeaders
+    });
+    let prSearchJson = null;
+    try { prSearchJson = JSON.parse(prSearchRes.body); } catch (_) {}
+    assert(
+      prSearchRes.statusCode === 200 && prSearchJson && Array.isArray(prSearchJson.itemI) && typeof prSearchJson.totalItem === 'number',
+      `PayRoll PR- prefix search & filterField/filterValue returns 200 OK with totalItem (got ${prSearchRes.statusCode})`
+    );
+
+    // Static verification of v3.7.59 payrollRoutes & blockFactoryCalc integrity
+    const prRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/payrollRoutes.js'), 'utf8');
+    assert(
+      prRouteSrc.includes('res.status(409)') && prRouteSrc.includes('findOverlappingPayroll') && prRouteSrc.includes('stampDeductedExpenses'),
+      'payrollRoutes.js enforces 409 Conflict overlap guard and stamps deductedInPayrollId on Employee expenses'
+    );
+    const expRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/expenseRoutes.js'), 'utf8');
+    assert(
+      expRouteSrc.includes('deductedInPayrollId') && expRouteSrc.includes('res.status(409)'),
+      'expenseRoutes.js blocks deleting payroll-deducted Employee expenses with 409 Conflict'
+    );
+    const bfCalcExists = fs.existsSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'));
+    assert(bfCalcExists, 'Shared Block Factory labor utility src/js/utils/blockFactoryCalc.js exists');
   }
 
   console.log('\n==========================================================');
