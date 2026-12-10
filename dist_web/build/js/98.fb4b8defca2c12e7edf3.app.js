@@ -3507,11 +3507,8 @@ function ReportsViewAdmin() {
   (0,react.useEffect)(() => {
     var active = true;
     var yearParam = selectedYear === 'All' ? 'ALL' : selectedYear;
-    axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/financial-summary"), {
-      params: {
-        year: yearParam
-      }
-    }).then(res => {
+    var branchId = localStorage.getItem('selectedBranch') || 'HQ';
+    (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/financial-summary?year=").concat(encodeURIComponent(yearParam), "&branchId=").concat(encodeURIComponent(branchId))).then(res => {
       var _res$data;
       if (active && res !== null && res !== void 0 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.data) {
         setFinancialSummary(res.data.data);
@@ -3640,16 +3637,38 @@ function ReportsViewAdmin() {
             resPurchases = _yield$Promise$all2[12];
           var rawInvoices = ((_resInvoices$data = resInvoices.data) === null || _resInvoices$data === void 0 ? void 0 : _resInvoices$data.data) || [];
           var rawExpenses = ((_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.data) || [];
+
+          // Pre-index maps for O(N) enrichment instead of O(P * E) / O(PU * I) nested scans
+          var invoiceByRef2 = new Map();
+          for (var inv of rawInvoices) {
+            if (inv && inv.ReferenceName2 && !invoiceByRef2.has(String(inv.ReferenceName2))) {
+              invoiceByRef2.set(String(inv.ReferenceName2), inv);
+            }
+          }
+          var expensesByProjectId = new Map();
+          for (var e of rawExpenses) {
+            var _e$accountNameInfo;
+            var pid = e !== null && e !== void 0 && (_e$accountNameInfo = e.accountNameInfo) !== null && _e$accountNameInfo !== void 0 && _e$accountNameInfo._id ? String(e.accountNameInfo._id) : '';
+            if (!pid) continue;
+            if (!expensesByProjectId.has(pid)) expensesByProjectId.set(pid, []);
+            expensesByProjectId.get(pid).push(e);
+          }
           var rawPurchases = (((_resPurchases$data = resPurchases.data) === null || _resPurchases$data === void 0 ? void 0 : _resPurchases$data.data) || []).map(row => ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
             infoCost: (row.items || []).reduce((sum, it) => sum + (parseFloat(it === null || it === void 0 ? void 0 : it.itemOut) || 0) * (parseFloat(it === null || it === void 0 ? void 0 : it.itemCost) || 0), 0),
-            RelatedInvoice: rawInvoices.find(inv => inv.ReferenceName2 === row._id)
+            RelatedInvoice: invoiceByRef2.get(String(row._id))
           }));
+          var purchasesByProjectId = new Map();
+          for (var p of rawPurchases) {
+            var _p$projectName;
+            var _pid = p !== null && p !== void 0 && (_p$projectName = p.projectName) !== null && _p$projectName !== void 0 && _p$projectName._id ? String(p.projectName._id) : typeof (p === null || p === void 0 ? void 0 : p.projectName) === 'string' ? p.projectName : '';
+            if (!_pid) continue;
+            if (!purchasesByProjectId.has(_pid)) purchasesByProjectId.set(_pid, []);
+            purchasesByProjectId.get(_pid).push(p);
+          }
           var enrichedProjects = (((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) || []).map(row => {
-            var relatedExpenses = rawExpenses.filter(e => e.accountNameInfo && e.accountNameInfo._id === row._id);
-            var relatedPurchase = rawPurchases.filter(p => {
-              var _p$projectName;
-              return ((_p$projectName = p.projectName) === null || _p$projectName === void 0 ? void 0 : _p$projectName._id) === row._id || p.projectName === row._id;
-            });
+            var pid = String(row._id);
+            var relatedExpenses = expensesByProjectId.get(pid) || [];
+            var relatedPurchase = purchasesByProjectId.get(pid) || [];
             return ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
               id: row._id,
               expenses: relatedExpenses,

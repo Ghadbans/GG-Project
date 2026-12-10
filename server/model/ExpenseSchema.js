@@ -148,5 +148,8 @@ const expenseSchema = new Schema(
 expenseSchema.index({ branchId: 1, expenseNumber: 1 }, { unique: true });
 expenseSchema.index({ expenseDate: -1 });
 expenseSchema.index({ expenseNumber: -1 });
+expenseSchema.index({ branchId: 1, expenseDate: -1 });
+expenseSchema.index({ branchId: 1, _id: -1 });
+expenseSchema.index({ branchId: 1, deductedInPayrollId: 1 });
 
 module.exports = mongoose.model("expenseSchema", expenseSchema);

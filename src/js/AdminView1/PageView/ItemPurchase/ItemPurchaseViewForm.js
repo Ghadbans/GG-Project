@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import SideMaintenance2 from '../../../component/SideMaintenance2';
 import '../../view.css';
 import '../Chartview.css';
@@ -6,7 +6,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {MenuItem,Grid, IconButton,Paper,TextField, FormControl, InputLabel, Select, Typography,styled, Box, Autocomplete,Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment,Divider, Card, CardMedia, CardContent, Pagination, Avatar, Checkbox, FormControlLabel} from '@mui/material'
+import {MenuItem,Grid, IconButton,Paper,TextField, FormControl, InputLabel, Select, Typography,styled, Box, Autocomplete,Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment,Divider, Card, CardMedia, CardContent, Pagination, Avatar, Checkbox, FormControlLabel, Alert, Chip} from '@mui/material'
 import Tooltip,{tooltipClasses} from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -21,7 +21,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Refresh, RemoveCircleOutline} from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
-import { invalidateCache } from '../../../utils/apiCache';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { Drawer as SideDrawer, Button } from '@mui/material';
 import { v4 } from 'uuid';
@@ -46,6 +46,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import SupplierForm2 from '../Supplier/SupplierForm2';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import { findMatchingPurchaseLine, resolvePurchaseLineUnitCostUSD } from '../../../utils/cogsUtils';
+import { evaluatePurchaseLinePriceGuard } from '../../../utils/purchasePriceGuard';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -229,43 +230,46 @@ function ItemPurchaseViewForm() {
       useEffect(()=>{
         const handleFetch = async () => {
           try {
-            const resItemOut = await axios.get(`${ENDPOINT_URL}/get-last-saved-itemPurchase`)
+            const [resItemOut, resSupplier, resItem, resProject, resMaintenance, resRate, resPurchase, resInvoice] = await Promise.all([
+              axios.get(`${ENDPOINT_URL}/get-last-saved-itemPurchase`),
+              cachedGet(`${ENDPOINT_URL}/Supplier`),
+              cachedGet(`${ENDPOINT_URL}/item-Information?summary=true&limit=10000`),
+              cachedGet(`${ENDPOINT_URL}/projects`),
+              cachedGet(`${ENDPOINT_URL}/maintenance?summary=true`),
+              cachedGet(`${ENDPOINT_URL}/rate`),
+              cachedGet(`${ENDPOINT_URL}/purchase?summary=true`),
+              cachedGet(`${ENDPOINT_URL}/invoice?summary=true`)
+            ]);
+
             const num = resItemOut.data && resItemOut.data.itemPurchaseNumber ? (parseInt(resItemOut.data?.data?.itemPurchaseNumber || resItemOut.data?.itemPurchaseNumber || 0)) : 0;
-            setItemPurchaseNumber(num + 1)
+            setItemPurchaseNumber(num + 1);
 
-            const resSupplier = await axios.get(`${ENDPOINT_URL}/Supplier`)
             const supplierData = Array.isArray(resSupplier?.data?.data) ? [...resSupplier.data.data].reverse() : [];
-            setSupplier(supplierData)
+            setSupplier(supplierData);
 
-            const resItem = await axios.get(`${ENDPOINT_URL}/item-Information?summary=true&limit=10000`)
             const itemInfo = Array.isArray(resItem?.data?.itemI) ? [...resItem.data.itemI].reverse() : [];
-            setItemInformation(itemInfo)
+            setItemInformation(itemInfo);
 
-            const resProject = await axios.get(`${ENDPOINT_URL}/projects`)
             const projectData = Array.isArray(resProject?.data?.data) ? [...resProject.data.data].reverse() : [];
             setProject(projectData);
 
-            const resMaintenance = await axios.get(`${ENDPOINT_URL}/maintenance?summary=true`)
-            const maintenanceDataAll = Array.isArray(resMaintenance?.data?.data) ? [...resMaintenance.data.data].reverse() : [];
-            setMaintenance(maintenanceDataAll);
+            const maintenanceData = Array.isArray(resMaintenance?.data?.data) ? resMaintenance.data.data : [];
+            setMaintenance([...maintenanceData].reverse());
 
-            const resRate = await axios.get(`${ENDPOINT_URL}/rate`)
             if (Array.isArray(resRate?.data?.data)) {
-              resRate.data.data.forEach((row) => setRate(row.rate))
+              resRate.data.data.forEach((row) => setRate(row.rate));
             }
-
-            const resPurchase = await axios.get(`${ENDPOINT_URL}/purchase?summary=true`)
-            const resInvoice = await axios.get(`${ENDPOINT_URL}/invoice?summary=true`)
 
             const purchaseData = Array.isArray(resPurchase?.data?.data) ? resPurchase.data.data : [];
             const invoiceData = Array.isArray(resInvoice?.data?.data) ? resInvoice.data.data : [];
-            const maintenanceData = Array.isArray(resMaintenance?.data?.data) ? resMaintenance.data.data : [];
+            const purchaseIdSet = new Set(purchaseData.map(p => String(p._id)));
+            const maintPairSet = new Set(maintenanceData.map(m => `${String(m._id)}::${String(m.ReferenceName || '')}`));
 
             const newData = invoiceData.filter((row) =>
-              !purchaseData.some((Item) => Item._id === row.ReferenceName2) &&
-              !maintenanceData.some((Item2) => Item2.ReferenceName === row._id && Item2._id === row.ReferenceName)
-            )
-            setInvoice(newData)
+              !purchaseIdSet.has(String(row.ReferenceName2 || '')) &&
+              !maintPairSet.has(`${String(row.ReferenceName || '')}::${String(row._id)}`)
+            );
+            setInvoice(newData);
           } catch (error) {
             console.error('Error fetching data:', error);
           }
@@ -912,10 +916,96 @@ const handleQty = async () => {
     console.log(error)
   }
 }
+  const itemMasterById = useMemo(() => {
+    const map = new Map();
+    (ItemInformation || []).forEach(it => { if (it && it._id) map.set(String(it._id), it); });
+    (autocompleteOptions || []).forEach(it => { if (it && it._id && !map.has(String(it._id))) map.set(String(it._id), it); });
+    return map;
+  }, [ItemInformation, autocompleteOptions]);
+
+  const getLinePriceGuard = (line) => {
+    const rawId = line?.itemName && typeof line.itemName === 'object' ? line.itemName._id : '';
+    const masterItem = rawId ? itemMasterById.get(String(rawId)) : null;
+    return evaluatePurchaseLinePriceGuard(line, masterItem);
+  };
+
+  const handleNewSellingPriceChange = (idRow, val) => {
+    setItems(prev => prev.map(it => it.idRow === idRow ? { ...it, newSellingPrice: val } : it));
+  };
+
+  const blockedPriceViolations = useMemo(() => {
+    const activeLines = reason !== 'Other' ? (arrayItemRelated || []) : (items || []);
+    return activeLines
+      .map(line => ({ idRow: line.idRow, ...getLinePriceGuard(line) }))
+      .filter(pg => pg.guarded && pg.blocked);
+  }, [items, arrayItemRelated, reason, itemMasterById]);
+
+  const renderPriceGuardControls = (Item, pg) => {
+    if (!pg || !pg.guarded) return null;
+    if (pg.blocked) {
+      return (
+        <Box sx={{ mt: 0.75, p: 0.75, borderRadius: 1, backgroundColor: '#fee2e2', border: '1px solid #ef4444', maxWidth: 220 }}>
+          <Typography variant="caption" sx={{ color: '#b91c1c', fontWeight: 700, display: 'block', lineHeight: 1.25 }}>
+            {pg.message}
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center', mt: 0.75 }}>
+            <TextField
+              size="small"
+              type="number"
+              inputProps={{ step: '0.01', min: 0 }}
+              label="New Selling Price ($)"
+              value={Item.newSellingPrice !== undefined ? Item.newSellingPrice : ''}
+              onChange={(e) => handleNewSellingPriceChange(Item.idRow, e.target.value)}
+              sx={{ width: 125, backgroundColor: 'white', '& .MuiInputBase-input': { fontSize: '0.78rem', py: 0.6 } }}
+            />
+            {pg.suggestedSellingPrice > 0 && (
+              <Button
+                type="button"
+                size="small"
+                variant="contained"
+                color="error"
+                onClick={() => handleNewSellingPriceChange(Item.idRow, String(pg.suggestedSellingPrice))}
+                sx={{ minWidth: 'auto', px: 0.75, py: 0.5, fontSize: '0.68rem', textTransform: 'none', whiteSpace: 'nowrap' }}
+              >
+                Set ${pg.suggestedSellingPrice.toFixed(2)}
+              </Button>
+            )}
+          </Box>
+        </Box>
+      );
+    }
+    return (
+      <Box sx={{ mt: 0.5, display: 'flex', flexDirection: 'column', gap: 0.5, maxWidth: 210 }}>
+        {pg.hasValidNewSelling && (
+          <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}>
+            <TextField
+              size="small"
+              type="number"
+              inputProps={{ step: '0.01', min: 0 }}
+              label="New Selling Price ($)"
+              value={Item.newSellingPrice !== undefined ? Item.newSellingPrice : ''}
+              onChange={(e) => handleNewSellingPriceChange(Item.idRow, e.target.value)}
+              sx={{ width: 130, backgroundColor: '#f0fdf4', '& .MuiInputBase-input': { fontSize: '0.78rem', py: 0.5 } }}
+            />
+            <Chip size="small" label={`Sell $${pg.newSellingPrice.toFixed(2)}`} color="success" sx={{ height: 20, fontSize: '0.68rem', fontWeight: 700 }} />
+          </Box>
+        )}
+        {pg.lowMargin && (
+          <Chip
+            size="small"
+            label={pg.message}
+            sx={{ backgroundColor: '#fef3c7', color: '#92400e', border: '1px solid #f59e0b', fontWeight: 700, fontSize: '0.7rem', height: 22, width: 'fit-content' }}
+          />
+        )}
+      </Box>
+    );
+  };
+
   {/** loading End */}
   const [saving,setSaving] = useState('')
   const handleSubmit = async (e)=>{
     e.preventDefault();
+    if (blockedPriceViolations.length > 0) return;
     if (saving === 'true') return;
     setSaving('true')
     const itemsWithoutData = arrayItemRelated.map(({ data, contentType, _id, ...rest }) => {
@@ -989,6 +1079,7 @@ const handleQty = async () => {
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-itemPurchase`, data);
       if (res) {
+        invalidateCache('/item');
         invalidateCache('/itemPurchase');
         // Open Loading View
         const ReferenceInfo = res.data.data._id
@@ -1052,8 +1143,9 @@ const handleQty = async () => {
     const tableRows = reason !== 'Other' ? newArray2.map((Item, i) => {
       const related = itemArray.find((row) => row.idRow === Item.idRow);
       const displayName = getItemDisplayName(Item);
+      const pg = getLinePriceGuard(Item);
       return (
-        <tr key={Item.idRow}>
+        <tr key={Item.idRow} style={{ backgroundColor: pg.blocked ? '#fef2f2' : pg.lowMargin ? '#fffbeb' : undefined }}>
           <td ><DragIndicatorRounded /></td>
           <td  >
             {
@@ -1154,11 +1246,13 @@ const handleQty = async () => {
             name='itemRate' id='itemRate'
             label='Price$'
             value={Item.itemRate}
+            error={pg.blocked}
             helperText={'Purchase Cost: $' + Item.cost}
             onChange={(e) => handleChange(e, Item.idRow)}
             size="small"
             sx={{ width: '100px', backgroundColor: 'white' }}
           />
+          {renderPriceGuardControls(Item, pg)}
         </td>
         <td style={{ textAlign: 'center' }}>
           <span style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -1198,8 +1292,9 @@ const handleQty = async () => {
   }) : null
   const tableRows2 = newArray2.map((Item, i) => {
     const displayName = getItemDisplayName(Item);
+    const pg = getLinePriceGuard(Item);
     return (
-      <tr key={Item.idRow}>
+      <tr key={Item.idRow} style={{ backgroundColor: pg.blocked ? '#fef2f2' : pg.lowMargin ? '#fffbeb' : undefined }}>
         <td ><DragIndicatorRounded /></td>
         <td  >
           {
@@ -1289,11 +1384,13 @@ const handleQty = async () => {
               name='itemRate' id='itemRate'
               label='Price$'
               value={Item.itemRate}
+              error={pg.blocked}
               helperText={'Purchase Cost: $' + Item.cost}
               onChange={(e) => handleChange(e, Item.idRow)}
               size="small"
               sx={{ width: '100px', backgroundColor: 'white' }}
             />
+            {renderPriceGuardControls(Item, pg)}
           </td>
           <td style={{ textAlign: 'center' }}>
             <span style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -1936,8 +2033,22 @@ const handleQty = async () => {
               />
     </Grid>
               <Grid item xs={12}>
+                {blockedPriceViolations.length > 0 && (
+                  <Alert severity="error" sx={{ mb: 1.5, fontWeight: 600 }}>
+                    Cannot save: {blockedPriceViolations.map(v => v.message).join(' | ')}. Adjust the purchase cost or enter a New Selling Price ($) above cost.
+                  </Alert>
+                )}
               {
-        saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{width:'100%'}}>Save</button> : <p className='btnCustomer6' style={{width:'100%', textAlign:'center'}}>Saving...</p>
+        saving !== 'true' ? (
+          <button
+            type='submit'
+            className='btnCustomer6'
+            disabled={blockedPriceViolations.length > 0}
+            style={{ width: '100%', opacity: blockedPriceViolations.length > 0 ? 0.5 : 1, cursor: blockedPriceViolations.length > 0 ? 'not-allowed' : 'pointer' }}
+          >
+            Save
+          </button>
+        ) : <p className='btnCustomer6' style={{width:'100%', textAlign:'center'}}>Saving...</p>
       }
     </Grid>
     </Grid> 

@@ -373,7 +373,7 @@ function AdminHome() {
         const fetchRateWithRetry = async (retries = 3) => {
           for (let i = 0; i < retries; i++) {
             try {
-              const res = await axios.get(`${ENDPOINT_URL}/rate`);
+              const res = await cachedGet(`${ENDPOINT_URL}/rate`);
               if (res.data && res.data.data && res.data.data.length > 0) {
                 return res.data.data;
               }
@@ -403,10 +403,10 @@ function AdminHome() {
       if (user.data.role !== 'CEO') {
         try {
           const [resEmployee, resAttendance] = await Promise.all([
-            axios.get(`${ENDPOINT_URL}/employee`),
-            axios.get(`${ENDPOINT_URL}/employeeattendance`)
+            cachedGet(`${ENDPOINT_URL}/employee`),
+            cachedGet(`${ENDPOINT_URL}/employeeattendance`)
           ]);
-          setEmployee(resEmployee.data.data.reverse());
+          setEmployee([...(resEmployee.data?.data || [])].reverse());
           const todayISO = dayjs().format('YYYY-MM-DD');
           setAttendance(resAttendance.data?.data?.filter((row) => dayjs(row.timeIn).format('YYYY-MM-DD') === todayISO && (row.observation === 'P' || row.observation === 'S' || row.observation === 'A' || row.observation === 'H')));
           return;
@@ -418,7 +418,8 @@ function AdminHome() {
 
       try {
         const targetYear = dayjs(date).format('YYYY');
-        axios.get(`${ENDPOINT_URL}/dashboard/financial-summary`, { params: { year: targetYear } })
+        const activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
+        cachedGet(`${ENDPOINT_URL}/dashboard/financial-summary?year=${encodeURIComponent(targetYear)}&branchId=${encodeURIComponent(activeBranch)}`)
           .then(resFin => {
             if (resFin?.data?.data) {
               setFinancialSummary(resFin.data.data);
@@ -492,7 +493,14 @@ function AdminHome() {
           safeGet(`${ENDPOINT_URL}/invoice?summary=true`),
           safeGet(`${ENDPOINT_URL}/purchase?summary=true`)
         ]).then(([resInvoice, resPurchase]) => {
-          const processedInvoices = (resInvoice?.data?.data || []).map(row => ({
+          const rawInvoicesList = resInvoice?.data?.data || [];
+          const invoiceByRef2 = new Map();
+          for (const inv of rawInvoicesList) {
+            if (inv && inv.ReferenceName2 && !invoiceByRef2.has(String(inv.ReferenceName2))) {
+              invoiceByRef2.set(String(inv.ReferenceName2), inv);
+            }
+          }
+          const processedInvoices = rawInvoicesList.map(row => ({
             ...row,
             id: row._id,
             invoiceNumber: 'INV-' + (row.invoiceNumber || "").toString().padStart(6, '0'),
@@ -506,7 +514,7 @@ function AdminHome() {
           setPurchase((resPurchase?.data?.data || []).map(row => ({
             ...row,
             infoCost: (row.items || []).reduce((sum, ITem) => sum + ((ITem?.itemOut || 0) * (ITem?.itemCost || 0)), 0),
-            RelatedInvoice: resInvoice.data?.data?.find(inv => inv.ReferenceName2 === row._id)
+            RelatedInvoice: invoiceByRef2.get(String(row._id))
           })));
         });
 
@@ -557,8 +565,9 @@ function AdminHome() {
   const fetchValue = async (scopeOverride) => {
     try {
       const effectiveScope = scopeOverride || opsScope;
-      const params = effectiveScope === 'year' ? { year: dayjs(date).format('YYYY') } : {};
-      const resItemOutItemReturn = await axios.get(`${ENDPOINT_URL}/item-usage`, { params });
+      const activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
+      const yearPart = effectiveScope === 'year' ? `&year=${encodeURIComponent(dayjs(date).format('YYYY'))}` : '';
+      const resItemOutItemReturn = await cachedGet(`${ENDPOINT_URL}/item-usage?branchId=${encodeURIComponent(activeBranch)}${yearPart}`);
       setItemValue((resItemOutItemReturn.data || []).map((item) => {
         const qty = Number(item.balanceQty) || 0;
         const sell = Number(item.Sell) || 0;

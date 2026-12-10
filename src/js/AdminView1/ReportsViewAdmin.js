@@ -214,7 +214,8 @@ function ReportsViewAdmin() {
   useEffect(() => {
     let active = true;
     const yearParam = selectedYear === 'All' ? 'ALL' : selectedYear;
-    axios.get(`${ENDPOINT_URL}/dashboard/financial-summary`, { params: { year: yearParam } })
+    const branchId = localStorage.getItem('selectedBranch') || 'HQ';
+    cachedGet(`${ENDPOINT_URL}/dashboard/financial-summary?year=${encodeURIComponent(yearParam)}&branchId=${encodeURIComponent(branchId)}`)
       .then(res => {
         if (active && res?.data?.data) {
           setFinancialSummary(res.data.data);
@@ -322,14 +323,37 @@ function ReportsViewAdmin() {
 
         const rawInvoices = resInvoices.data?.data || [];
         const rawExpenses = resExpenses.data?.data || [];
+
+        // Pre-index maps for O(N) enrichment instead of O(P * E) / O(PU * I) nested scans
+        const invoiceByRef2 = new Map();
+        for (const inv of rawInvoices) {
+          if (inv && inv.ReferenceName2 && !invoiceByRef2.has(String(inv.ReferenceName2))) {
+            invoiceByRef2.set(String(inv.ReferenceName2), inv);
+          }
+        }
+        const expensesByProjectId = new Map();
+        for (const e of rawExpenses) {
+          const pid = e?.accountNameInfo?._id ? String(e.accountNameInfo._id) : '';
+          if (!pid) continue;
+          if (!expensesByProjectId.has(pid)) expensesByProjectId.set(pid, []);
+          expensesByProjectId.get(pid).push(e);
+        }
         const rawPurchases = (resPurchases.data?.data || []).map(row => ({
           ...row,
           infoCost: (row.items || []).reduce((sum, it) => sum + ((parseFloat(it?.itemOut) || 0) * (parseFloat(it?.itemCost) || 0)), 0),
-          RelatedInvoice: rawInvoices.find(inv => inv.ReferenceName2 === row._id)
+          RelatedInvoice: invoiceByRef2.get(String(row._id))
         }));
+        const purchasesByProjectId = new Map();
+        for (const p of rawPurchases) {
+          const pid = p?.projectName?._id ? String(p.projectName._id) : (typeof p?.projectName === 'string' ? p.projectName : '');
+          if (!pid) continue;
+          if (!purchasesByProjectId.has(pid)) purchasesByProjectId.set(pid, []);
+          purchasesByProjectId.get(pid).push(p);
+        }
         const enrichedProjects = (resProjects.data?.data || []).map(row => {
-          const relatedExpenses = rawExpenses.filter(e => e.accountNameInfo && e.accountNameInfo._id === row._id);
-          const relatedPurchase = rawPurchases.filter(p => p.projectName?._id === row._id || p.projectName === row._id);
+          const pid = String(row._id);
+          const relatedExpenses = expensesByProjectId.get(pid) || [];
+          const relatedPurchase = purchasesByProjectId.get(pid) || [];
           return {
             ...row,
             id: row._id,

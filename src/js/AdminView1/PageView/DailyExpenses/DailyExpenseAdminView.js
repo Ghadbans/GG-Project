@@ -212,27 +212,31 @@ function DailyExpenseAdminView() {
     }
   }
 
-  // Fetch static data once on mount (expenses, payroll, POS, rates, etc.)
+  // Fetch static data in parallel using cachedGet + ?summary=true (Rule 157 perf upgrade)
   useEffect(() => {
     const fetchStaticData = async () => {
       try {
-        const resPO = await cachedGet(`${ENDPOINT_URL}/purchaseOrder`)
-        setPurchaseOrder(resPO.data?.data?.filter((row) => row.status && row.status === 'Purchase'));
-        const expenseResponse = await cachedGet(`${ENDPOINT_URL}/expense`)
-        setExpenses(expenseResponse.data.data);
-        await fetchCashData();
-        const rateResponse = await cachedGet(`${ENDPOINT_URL}/rate`)
-        rateResponse.data.data.map((row) => setRate(row.rate))
-        const resPayRoll = await cachedGet(`${ENDPOINT_URL}/payRoll`)
-        setPayRoll(resPayRoll.data?.data?.filter((row) => row.status !== undefined ? row.status === 'Paid' : null))
-        const resPos = await cachedGet(`${ENDPOINT_URL}/pos`)
-        setPos(resPos.data.data.map((row) => ({
+        const [resPO, expenseResponse, cashResponse, rateResponse, resPayRoll, resPos] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/purchaseOrder`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/expense?summary=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/cash`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/rate`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/payRoll`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/pos?summary=true`).catch(() => ({ data: { data: [] } }))
+        ]);
+
+        setPurchaseOrder((resPO.data?.data || []).filter((row) => row.status && row.status === 'Purchase'));
+        setExpenses(expenseResponse.data?.data || []);
+        setCash(cashResponse.data?.data || []);
+        (rateResponse.data?.data || []).forEach((row) => setRate(row.rate));
+        setPayRoll((resPayRoll.data?.data || []).filter((row) => row.status !== undefined ? row.status === 'Paid' : null));
+        setPos((resPos.data?.data || []).map((row) => ({
           ...row,
           amountTotalFc: row.totalFC - row.creditFC,
           amountTotalUsd: row.totalUSD - row.creditUsd,
           refundFC: parseFloat(row.refundedCashFC) || 0,
           refundUSD: parseFloat(row.refundedCashUSD) || 0
-        })))
+        })));
       } catch (error) {
         console.error('Error fetching static data:', error);
       }

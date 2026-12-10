@@ -1,5 +1,5 @@
 import { useDocumentLock } from '../../../hooks/useDocumentLock';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import SideMaintenance2 from '../../../component/SideMaintenance2';
 import '../../view.css';
 import '../Chartview.css';
@@ -7,7 +7,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, styled, Box, Autocomplete, Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment, Divider } from '@mui/material'
+import { MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, styled, Box, Autocomplete, Modal, Backdrop, TableContainer, OutlinedInput, InputAdornment, Divider, Alert, Chip } from '@mui/material'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -44,6 +44,8 @@ import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import SupplierForm2 from '../Supplier/SupplierForm2';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { evaluatePurchaseLinePriceGuard } from '../../../utils/purchasePriceGuard';
+import { invalidateCache } from '../../../utils/apiCache';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -1221,8 +1223,93 @@ function ItemPurchaseUpdateForm() {
     return '';
   };
 
+  const itemMasterById = useMemo(() => {
+    const map = new Map();
+    (ItemInformation || []).forEach(it => { if (it && it._id) map.set(String(it._id), it); });
+    (autocompleteOptions || []).forEach(it => { if (it && it._id && !map.has(String(it._id))) map.set(String(it._id), it); });
+    return map;
+  }, [ItemInformation, autocompleteOptions]);
+
+  const getLinePriceGuard = (line) => {
+    const rawId = line?.itemName && typeof line.itemName === 'object' ? line.itemName._id : '';
+    const masterItem = rawId ? itemMasterById.get(String(rawId)) : null;
+    return evaluatePurchaseLinePriceGuard(line, masterItem);
+  };
+
+  const handleNewSellingPriceChange = (idRow, val) => {
+    setItems(prev => prev.map(it => it.idRow === idRow ? { ...it, newSellingPrice: val } : it));
+  };
+
+  const blockedPriceViolations = useMemo(() => {
+    return (items || [])
+      .map(line => ({ idRow: line.idRow, ...getLinePriceGuard(line) }))
+      .filter(pg => pg.guarded && pg.blocked);
+  }, [items, itemMasterById]);
+
+  const renderPriceGuardControls = (Item, pg) => {
+    if (!pg || !pg.guarded) return null;
+    if (pg.blocked) {
+      return (
+        <Box sx={{ mt: 0.75, p: 0.75, borderRadius: 1, backgroundColor: '#fee2e2', border: '1px solid #ef4444', maxWidth: 220 }}>
+          <Typography variant="caption" sx={{ color: '#b91c1c', fontWeight: 700, display: 'block', lineHeight: 1.25 }}>
+            {pg.message}
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center', mt: 0.75 }}>
+            <TextField
+              size="small"
+              type="number"
+              inputProps={{ step: '0.01', min: 0 }}
+              label="New Selling Price ($)"
+              value={Item.newSellingPrice !== undefined ? Item.newSellingPrice : ''}
+              onChange={(e) => handleNewSellingPriceChange(Item.idRow, e.target.value)}
+              sx={{ width: 125, backgroundColor: 'white', '& .MuiInputBase-input': { fontSize: '0.78rem', py: 0.6 } }}
+            />
+            {pg.suggestedSellingPrice > 0 && (
+              <Button
+                type="button"
+                size="small"
+                variant="contained"
+                color="error"
+                onClick={() => handleNewSellingPriceChange(Item.idRow, String(pg.suggestedSellingPrice))}
+                sx={{ minWidth: 'auto', px: 0.75, py: 0.5, fontSize: '0.68rem', textTransform: 'none', whiteSpace: 'nowrap' }}
+              >
+                Set ${pg.suggestedSellingPrice.toFixed(2)}
+              </Button>
+            )}
+          </Box>
+        </Box>
+      );
+    }
+    return (
+      <Box sx={{ mt: 0.5, display: 'flex', flexDirection: 'column', gap: 0.5, maxWidth: 210 }}>
+        {pg.hasValidNewSelling && (
+          <Box sx={{ display: 'flex', gap: 0.5, alignItems: 'center' }}>
+            <TextField
+              size="small"
+              type="number"
+              inputProps={{ step: '0.01', min: 0 }}
+              label="New Selling Price ($)"
+              value={Item.newSellingPrice !== undefined ? Item.newSellingPrice : ''}
+              onChange={(e) => handleNewSellingPriceChange(Item.idRow, e.target.value)}
+              sx={{ width: 130, backgroundColor: '#f0fdf4', '& .MuiInputBase-input': { fontSize: '0.78rem', py: 0.5 } }}
+            />
+            <Chip size="small" label={`Sell $${pg.newSellingPrice.toFixed(2)}`} color="success" sx={{ height: 20, fontSize: '0.68rem', fontWeight: 700 }} />
+          </Box>
+        )}
+        {pg.lowMargin && (
+          <Chip
+            size="small"
+            label={pg.message}
+            sx={{ backgroundColor: '#fef3c7', color: '#92400e', border: '1px solid #f59e0b', fontWeight: 700, fontSize: '0.7rem', height: 22, width: 'fit-content' }}
+          />
+        )}
+      </Box>
+    );
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (blockedPriceViolations.length > 0) return;
     const itemsWithoutData = items.map(({ data, contentType, _id, ...rest }) => {
       const item = { ...rest };
       if (_id && _id !== '') {
@@ -1268,6 +1355,8 @@ function ItemPurchaseUpdateForm() {
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-itemPurchase/${id}`, data, lockConfig)
       if (res) {
+        invalidateCache('/item');
+        invalidateCache('/itemPurchase');
         // Open Loading View
         //Update Item Qty
         //handleUpdateQty();
@@ -1303,8 +1392,9 @@ function ItemPurchaseUpdateForm() {
 
   const tableRows = reason === 'Project' || reason === 'Maintenance' || reason === 'Invoice' ? newArray2.map((Item, i) => {
     const displayName = getItemDisplayName(Item);
+    const pg = getLinePriceGuard(Item);
     return (
-      <tr key={Item.idRow}>
+      <tr key={Item.idRow} style={{ backgroundColor: pg.blocked ? '#fef2f2' : pg.lowMargin ? '#fffbeb' : undefined }}>
         <td ><DragIndicatorRounded /></td>
         <td  >
           {
@@ -1395,11 +1485,13 @@ function ItemPurchaseUpdateForm() {
             name='itemRate' id='itemRate'
             label='Price$'
             value={Item.itemRate}
+            error={pg.blocked}
             helperText={'Purchase Cost: $' + Item.cost}
             onChange={(e) => handleChange(e, Item.idRow)}
             size="small"
             sx={{ width: '100px', backgroundColor: 'white', marginTop: '22px' }}
           />
+          {renderPriceGuardControls(Item, pg)}
         </td>
         <td style={{ textAlign: 'center' }}>
           <span style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -1440,8 +1532,9 @@ function ItemPurchaseUpdateForm() {
 
   const tableRows2 = newArray2.map((Item, i) => {
     const displayName = getItemDisplayName(Item);
+    const pg = getLinePriceGuard(Item);
     return (
-      <tr key={Item.idRow}>
+      <tr key={Item.idRow} style={{ backgroundColor: pg.blocked ? '#fef2f2' : pg.lowMargin ? '#fffbeb' : undefined }}>
         <td ><DragIndicatorRounded /></td>
         <td  >
           {
@@ -1533,11 +1626,13 @@ function ItemPurchaseUpdateForm() {
             name='itemRate' id='itemRate'
             label='Price$'
             value={Item.itemRate}
+            error={pg.blocked}
             helperText={'Purchase Cost: $' + Item.cost}
             onChange={(e) => handleChange(e, Item.idRow)}
             size="small"
             sx={{ width: '100px', backgroundColor: 'white', marginTop: '22px' }}
           />
+          {renderPriceGuardControls(Item, pg)}
         </td>
         <td style={{ textAlign: 'center' }}>
           <span style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -2094,7 +2189,19 @@ function ItemPurchaseUpdateForm() {
                     />
                   </Grid>
                   <Grid item xs={12}>
-                    <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button>
+                    {blockedPriceViolations.length > 0 && (
+                      <Alert severity="error" sx={{ mb: 1.5, fontWeight: 600 }}>
+                        Cannot save: {blockedPriceViolations.map(v => v.message).join(' | ')}. Adjust the purchase cost or enter a New Selling Price ($) above cost.
+                      </Alert>
+                    )}
+                    <button
+                      type='submit'
+                      className='btnCustomer6'
+                      disabled={blockedPriceViolations.length > 0}
+                      style={{ width: '100%', opacity: blockedPriceViolations.length > 0 ? 0.5 : 1, cursor: blockedPriceViolations.length > 0 ? 'not-allowed' : 'pointer' }}
+                    >
+                      Save
+                    </button>
                   </Grid>
                 </Grid>
               </form>

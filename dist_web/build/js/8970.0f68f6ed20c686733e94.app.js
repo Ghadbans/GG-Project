@@ -2974,23 +2974,50 @@ function DailyExpenseAdminView() {
     };
   }();
 
-  // Fetch static data once on mount (expenses, payroll, POS, rates, etc.)
+  // Fetch static data in parallel using cachedGet + ?summary=true (Rule 157 perf upgrade)
   (0,react.useEffect)(() => {
     var fetchStaticData = /*#__PURE__*/function () {
       var _ref11 = DailyExpenseAdminView_asyncToGenerator(function* () {
         try {
-          var _resPO$data, _resPayRoll$data;
-          var resPO = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchaseOrder"));
-          setPurchaseOrder((_resPO$data = resPO.data) === null || _resPO$data === void 0 || (_resPO$data = _resPO$data.data) === null || _resPO$data === void 0 ? void 0 : _resPO$data.filter(row => row.status && row.status === 'Purchase'));
-          var expenseResponse = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense"));
-          setExpenses(expenseResponse.data.data);
-          yield fetchCashData();
-          var rateResponse = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate"));
-          rateResponse.data.data.map(row => setRate(row.rate));
-          var resPayRoll = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll"));
-          setPayRoll((_resPayRoll$data = resPayRoll.data) === null || _resPayRoll$data === void 0 || (_resPayRoll$data = _resPayRoll$data.data) === null || _resPayRoll$data === void 0 ? void 0 : _resPayRoll$data.filter(row => row.status !== undefined ? row.status === 'Paid' : null));
-          var resPos = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos"));
-          setPos(resPos.data.data.map(row => DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, row), {}, {
+          var _resPO$data, _expenseResponse$data, _cashResponse$data, _rateResponse$data, _resPayRoll$data, _resPos$data;
+          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchaseOrder")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense?summary=true")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/cash")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = DailyExpenseAdminView_slicedToArray(_yield$Promise$all, 6),
+            resPO = _yield$Promise$all2[0],
+            expenseResponse = _yield$Promise$all2[1],
+            cashResponse = _yield$Promise$all2[2],
+            rateResponse = _yield$Promise$all2[3],
+            resPayRoll = _yield$Promise$all2[4],
+            resPos = _yield$Promise$all2[5];
+          setPurchaseOrder((((_resPO$data = resPO.data) === null || _resPO$data === void 0 ? void 0 : _resPO$data.data) || []).filter(row => row.status && row.status === 'Purchase'));
+          setExpenses(((_expenseResponse$data = expenseResponse.data) === null || _expenseResponse$data === void 0 ? void 0 : _expenseResponse$data.data) || []);
+          setCash(((_cashResponse$data = cashResponse.data) === null || _cashResponse$data === void 0 ? void 0 : _cashResponse$data.data) || []);
+          (((_rateResponse$data = rateResponse.data) === null || _rateResponse$data === void 0 ? void 0 : _rateResponse$data.data) || []).forEach(row => setRate(row.rate));
+          setPayRoll((((_resPayRoll$data = resPayRoll.data) === null || _resPayRoll$data === void 0 ? void 0 : _resPayRoll$data.data) || []).filter(row => row.status !== undefined ? row.status === 'Paid' : null));
+          setPos((((_resPos$data = resPos.data) === null || _resPos$data === void 0 ? void 0 : _resPos$data.data) || []).map(row => DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, row), {}, {
             amountTotalFc: row.totalFC - row.creditFC,
             amountTotalUsd: row.totalUSD - row.creditUsd,
             refundFC: parseFloat(row.refundedCashFC) || 0,

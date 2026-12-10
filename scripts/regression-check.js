@@ -426,6 +426,48 @@ async function runTests() {
     'ARAgingReport.js formats all aging buckets and grand totals to exact 2 decimals'
   );
 
+  // 2k. Item Purchase Cost-vs-Selling-Price Guardrail & System Performance (Rule 157 / v3.7.61)
+  console.log('\n[Group 2k: Item Purchase Cost-vs-Selling-Price Guardrail & Performance (Rule 157)]');
+  const { evaluatePurchaseLinePriceGuard } = require('../server/utils/purchasePriceGuard');
+  const goodsItem = { _id: '507f1f77bcf86cd799439011', itemName: 'CABLE 2.5MM', typeItem: 'Goods', isUsed: false, itemCostPrice: 10, itemSellingPrice: 15 };
+  const usedItem = { _id: '507f1f77bcf86cd799439012', itemName: 'MCB 2P Ⓤ', typeItem: 'Goods', isUsed: true, condition: 'Used', itemCostPrice: 8, itemSellingPrice: 12 };
+  const serviceItem = { _id: '507f1f77bcf86cd799439013', itemName: 'TRANSPORT', typeItem: 'Services', isUsed: false, itemCostPrice: 0, itemSellingPrice: 10 };
+
+  const gBlocked = evaluatePurchaseLinePriceGuard({ itemRate: 15, itemQty: 2 }, goodsItem);
+  assert(gBlocked.guarded && gBlocked.blocked, 'Goods item with unitCost ($15) >= sellingPrice ($15) is blocked');
+  const uBlocked = evaluatePurchaseLinePriceGuard({ itemRate: 0, itemQty: 2, totalAmountFC: 69000, Taux: 2300 }, usedItem);
+  assert(uBlocked.guarded && uBlocked.blocked && Math.abs(uBlocked.unitCost - 15) < 0.01, 'Used Item with FC-converted unitCost ($15) >= sellingPrice ($12) is blocked');
+  const sAllowed = evaluatePurchaseLinePriceGuard({ itemRate: 500, itemQty: 1 }, serviceItem);
+  assert(!sAllowed.guarded && !sAllowed.blocked, 'Services item is completely skipped even when unitCost ($500) >= sellingPrice ($10)');
+  const adhocAllowed = evaluatePurchaseLinePriceGuard({ itemRate: 500, itemQty: 1 }, null);
+  assert(!adhocAllowed.guarded && !adhocAllowed.blocked, 'Non-registered ad-hoc line is completely skipped');
+  const gAdjusted = evaluatePurchaseLinePriceGuard({ itemRate: 16, itemQty: 2, newSellingPrice: 24 }, goodsItem);
+  assert(gAdjusted.guarded && !gAdjusted.blocked && gAdjusted.hasValidNewSelling && gAdjusted.newSellingPrice === 24, 'Goods item with newSellingPrice ($24) > unitCost ($16) is allowed and ready for atomic update');
+  const gLowMargin = evaluatePurchaseLinePriceGuard({ itemRate: 14, itemQty: 1 }, goodsItem);
+  assert(gLowMargin.guarded && !gLowMargin.blocked && gLowMargin.lowMargin && gLowMargin.marginPct > 0 && gLowMargin.marginPct < 10, 'Goods item with 0% < margin < 10% triggers non-blocking Low Margin amber warning');
+
+  const itemRoutesSrc157 = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+  assert(
+    itemRoutesSrc157.includes('validateGoodsPurchasePrices') &&
+    itemRoutesSrc157.includes("code: 'COST_EXCEEDS_SELLING_PRICE'") &&
+    itemRoutesSrc157.includes('setFields.itemSellingPrice = validNewSelling'),
+    'itemRoutes.js enforces 400 Bad Request price guard and atomically updates itemCostPrice + itemSellingPrice'
+  );
+  const ipFormSrc157 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemPurchase/ItemPurchaseViewForm.js'), 'utf8');
+  const ipUpdSrc157 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemPurchase/ItemPurchaseUpdateForm.js'), 'utf8');
+  assert(
+    ipFormSrc157.includes('evaluatePurchaseLinePriceGuard') && ipFormSrc157.includes('disabled={blockedPriceViolations.length > 0}') &&
+    ipUpdSrc157.includes('evaluatePurchaseLinePriceGuard') && ipUpdSrc157.includes('disabled={blockedPriceViolations.length > 0}'),
+    'ItemPurchaseViewForm & ItemPurchaseUpdateForm wire inline price guard, New Selling Price input, and disable Save on violation'
+  );
+  const dailyExpAdmSrc157 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+  const adminHomeSrc157 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/AdminHome.js'), 'utf8');
+  assert(
+    dailyExpAdmSrc157.includes('Promise.all([') && dailyExpAdmSrc157.includes('/expense?summary=true') && dailyExpAdmSrc157.includes('/pos?summary=true') &&
+    adminHomeSrc157.includes('invoiceByRef2') && reportsSrc156.includes('expensesByProjectId'),
+    'Performance upgrades verified: DailyExpenseAdminView parallel summary fetches and O(1) Map indexing in AdminHome & ReportsViewAdmin'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

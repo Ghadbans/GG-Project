@@ -2,6 +2,7 @@ const express = require("express");
 const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter, isMasterOrCEO } = require("../Middleware/auth");
+const { resolveNormalizedUnitCostUSD, evaluatePurchaseLinePriceGuard } = require("../utils/purchasePriceGuard");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -1288,9 +1289,80 @@ async function sanitizeAndEnrichPurchaseItems(items) {
   }
 })();
 
-// Rule 150: Safe master itemCostPrice synchronization for Goods / Used Items ONLY.
+// Rule 157: Cost-vs-Selling-Price Guardrail for registered Goods & Used Items ONLY.
+// Completely skips Services (`typeItem === 'Services'`) and non-registered ad-hoc lines.
+async function validateGoodsPurchasePrices(items, { isUpdate = false, existingDoc = null } = {}) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return { valid: true, violations: [] };
+  }
+
+  const existingByRowId = new Map();
+  const existingByItemId = new Map();
+  if (isUpdate && existingDoc && Array.isArray(existingDoc.items)) {
+    for (const oldIt of existingDoc.items) {
+      if (!oldIt) continue;
+      if (oldIt.idRow) existingByRowId.set(String(oldIt.idRow), oldIt);
+      const oldItemId = oldIt.itemName && oldIt.itemName._id ? String(oldIt.itemName._id).trim() : '';
+      if (oldItemId) existingByItemId.set(oldItemId, oldIt);
+    }
+  }
+
+  const idSet = new Set();
+  for (const line of items) {
+    const itemId = line && line.itemName && line.itemName._id ? String(line.itemName._id).trim() : '';
+    if (itemId && mongoose.Types.ObjectId.isValid(itemId)) {
+      idSet.add(itemId);
+    }
+  }
+  if (idSet.size === 0) return { valid: true, violations: [] };
+
+  const masterItems = await itemSchema.find({
+    _id: { $in: Array.from(idSet).map(id => new mongoose.Types.ObjectId(id)) }
+  }).select('_id itemName typeItem isUsed condition itemCostPrice itemSellingPrice').lean();
+
+  const masterById = new Map();
+  for (const m of (masterItems || [])) {
+    masterById.set(String(m._id), m);
+  }
+
+  const violations = [];
+  for (const line of items) {
+    const itemId = line && line.itemName && line.itemName._id ? String(line.itemName._id).trim() : '';
+    if (!itemId || !masterById.has(itemId)) continue;
+    const masterItem = masterById.get(itemId);
+
+    const newUnitCost = resolveNormalizedUnitCostUSD(line);
+    const hasExplicitNewSelling = line.newSellingPrice !== undefined && line.newSellingPrice !== null && String(line.newSellingPrice).trim() !== '';
+
+    if (isUpdate) {
+      const oldLine = (line.idRow && existingByRowId.get(String(line.idRow))) || existingByItemId.get(itemId);
+      const oldUnitCost = oldLine ? resolveNormalizedUnitCostUSD(oldLine) : 0;
+      // Preserve Rule 150: do not block unrelated payment/status/note edits when line unit cost did not change
+      if (oldLine && !hasExplicitNewSelling && Math.abs(newUnitCost - oldUnitCost) < 0.0001) {
+        continue;
+      }
+    }
+
+    const result = evaluatePurchaseLinePriceGuard(line, masterItem);
+    if (result.guarded && result.blocked) {
+      violations.push({
+        itemId,
+        itemName: result.itemName,
+        unitCost: result.unitCost,
+        sellingPrice: result.sellingPrice,
+        suggestedSellingPrice: result.suggestedSellingPrice,
+        message: result.message
+      });
+    }
+  }
+
+  return { valid: violations.length === 0, violations };
+}
+
+// Rule 150 & Rule 157: Safe master itemCostPrice (& optional atomic itemSellingPrice) synchronization
+// for Goods / Used Items ONLY.
 // - Never overwrites itemCostPrice on `Services` (`typeItem === 'Services'`).
-// - On PUT /update-itemPurchase/:id, skips cost sync completely when no line's `itemRate` changed
+// - On PUT /update-itemPurchase/:id, skips cost sync completely when no line's unit cost changed
 //   (e.g. recording a supplier payment in `payments[]` or updating status/notes), and only updates
 //   master cost when the edited IP is the latest Item Purchase for that item.
 async function syncGoodsMasterCostFromPurchase(items, { isUpdate = false, existingDoc = null, currentIpId = null } = {}) {
@@ -1312,18 +1384,25 @@ async function syncGoodsMasterCostFromPurchase(items, { isUpdate = false, existi
     if (!purchaseItem || !purchaseItem.itemName || !purchaseItem.itemName._id) continue;
     const itemId = String(purchaseItem.itemName._id).trim();
     if (!mongoose.Types.ObjectId.isValid(itemId)) continue;
-    const newRate = parseFloat(purchaseItem.itemRate || 0);
+    const newRate = resolveNormalizedUnitCostUSD(purchaseItem);
+    const rawNewSelling = (purchaseItem.newSellingPrice !== undefined && purchaseItem.newSellingPrice !== null && String(purchaseItem.newSellingPrice).trim() !== '')
+      ? parseFloat(purchaseItem.newSellingPrice)
+      : null;
+    const validNewSelling = (Number.isFinite(rawNewSelling) && rawNewSelling > newRate && newRate > 0)
+      ? Math.round(rawNewSelling * 100) / 100
+      : null;
+
     if (!Number.isFinite(newRate) || newRate <= 0) continue;
 
-    if (isUpdate) {
+    if (isUpdate && validNewSelling === null) {
       const oldLine = (purchaseItem.idRow && existingByRowId.get(String(purchaseItem.idRow)))
         || existingByItemId.get(itemId);
-      const oldRate = oldLine ? parseFloat(oldLine.itemRate || 0) : 0;
+      const oldRate = oldLine ? resolveNormalizedUnitCostUSD(oldLine) : 0;
       // Skip if rate did not actually change (e.g. payment recorded or status/note edited)
       if (oldLine && Math.abs(newRate - oldRate) < 0.0001) continue;
     }
 
-    candidates.push({ itemId, newRate });
+    candidates.push({ itemId, newRate, validNewSelling });
   }
 
   if (candidates.length === 0) return;
@@ -1341,10 +1420,10 @@ async function syncGoodsMasterCostFromPurchase(items, { isUpdate = false, existi
     }
   }
 
-  for (const { itemId, newRate } of candidates) {
+  for (const { itemId, newRate, validNewSelling } of candidates) {
     if (!goodsIdSet.has(itemId)) continue; // Protect Services items
 
-    if (isUpdate && currentIpId) {
+    if (isUpdate && currentIpId && validNewSelling === null) {
       // Only update master cost if this IP is the latest purchase for this Goods item
       const idObj = new mongoose.Types.ObjectId(itemId);
       const latestIp = await itemPurchaseSchema.findOne({
@@ -1358,7 +1437,11 @@ async function syncGoodsMasterCostFromPurchase(items, { isUpdate = false, existi
       }
     }
 
-    await itemSchema.updateOne({ _id: itemId }, { $set: { itemCostPrice: newRate } });
+    const setFields = { itemCostPrice: newRate };
+    if (validNewSelling !== null) {
+      setFields.itemSellingPrice = validNewSelling;
+    }
+    await itemSchema.updateOne({ _id: itemId }, { $set: setFields });
   }
 }
 
@@ -1382,6 +1465,15 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
 
     if (Array.isArray(items)) {
       req.body.items = await sanitizeAndEnrichPurchaseItems(items);
+      const priceCheck = await validateGoodsPurchasePrices(req.body.items, { isUpdate: false });
+      if (!priceCheck.valid) {
+        return res.status(400).json({
+          status: 400,
+          code: 'COST_EXCEEDS_SELLING_PRICE',
+          message: priceCheck.violations[0].message,
+          violations: priceCheck.violations
+        });
+      }
       await syncGoodsMasterCostFromPurchase(req.body.items, { isUpdate: false });
     }
     if (req.body.totalUSD !== undefined) req.body.totalUSD = Number(req.body.totalUSD || 0);
@@ -1433,6 +1525,18 @@ Route.route("/update-itemPurchase/:id").put(async (req, res, next) => {
     delete updatePayload.__v;
     if (Array.isArray(items)){
       updatePayload.items = await sanitizeAndEnrichPurchaseItems(items);
+      const priceCheck = await validateGoodsPurchasePrices(updatePayload.items, {
+        isUpdate: true,
+        existingDoc
+      });
+      if (!priceCheck.valid) {
+        return res.status(400).json({
+          status: 400,
+          code: 'COST_EXCEEDS_SELLING_PRICE',
+          message: priceCheck.violations[0].message,
+          violations: priceCheck.violations
+        });
+      }
       await syncGoodsMasterCostFromPurchase(updatePayload.items, {
         isUpdate: true,
         existingDoc,
