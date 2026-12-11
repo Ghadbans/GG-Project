@@ -8,16 +8,17 @@ import PaymentsIcon from '@mui/icons-material/Payments';
 import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
 import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import EngineeringIcon from '@mui/icons-material/Engineering';
+import CategoryIcon from '@mui/icons-material/Category';
 
 function SideBlockFactory({ grantAccess = [], user = { data: {} } }) {
     const location = useLocation();
-    const isActive = (path) => location.pathname === path;
+    const isActive = (paths) => (Array.isArray(paths) ? paths.includes(location.pathname) : location.pathname === paths);
 
-    const blockAccess = grantAccess.find(m => m.moduleName === 'Block-Factory')?.access || {
+    const blockAccess = grantAccess.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')?.access || {
         readM: false, createM: false, viewM: false, editM: false, deleteM: false
     };
 
-    const isGG = user.data.userName === 'GG';
+    const isGG = user?.data?.userName === 'GG';
 
     const canConfigure = isGG || blockAccess.editM;
     const canProduce = isGG || blockAccess.createM;
@@ -26,9 +27,18 @@ function SideBlockFactory({ grantAccess = [], user = { data: {} } }) {
     return (
         <div>
             <ListItemButton
+                disabled={!canRead}
+                component={NavLink} to="/FactoryProductsView"
+                style={isActive('/FactoryProductsView') ? { backgroundColor: '#30368a', color: 'white' } : { color: 'gray' }}
+            >
+                <ListItemIcon sx={{ color: 'inherit' }}><CategoryIcon /></ListItemIcon>
+                <ListItemText primary="Products & Recipes" />
+            </ListItemButton>
+
+            <ListItemButton
                 disabled={!canConfigure}
                 component={NavLink} to="/BlockConfigView"
-                style={isActive('/BlockConfigView') ? { backgroundColor: '#30368a', color: 'white' } : { color: 'gray' }}
+                style={isActive(['/BlockConfigView', '/FactoryConfigView']) ? { backgroundColor: '#30368a', color: 'white' } : { color: 'gray' }}
             >
                 <ListItemIcon sx={{ color: 'inherit' }}><SettingsSuggestIcon /></ListItemIcon>
                 <ListItemText primary="Configuration" />

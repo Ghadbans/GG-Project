@@ -9,6 +9,9 @@ const blockMixerSchema = new Schema({
     branchId: { type: String, default: 'HQ' },
 }, { strict: false, collection: "blockMixer" });
 
+blockMixerSchema.index({ branchId: 1, date: -1 });
+blockMixerSchema.index({ branchId: 1, workerName: 1, date: 1 });
+
 if (mongoose.models && mongoose.models.blockMixerSchema) {
   delete mongoose.models.blockMixerSchema;
 }

@@ -268,7 +268,8 @@ const BranchManagement = React.lazy(() => import('./AdminView1/PageView/Settings
 const ShopPosForm = React.lazy(() => import('./AdminView1/PageView/ShopPos/ShopPosForm'))
 const ShopPosUpdateForm = React.lazy(() => import('./AdminView1/PageView/ShopPos/ShopPosUpdateForm'))
 
-// Block Factory
+// FACTORY (Legacy Block Factory routes kept as 100% backward-compatible aliases)
+const FactoryProductsView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/FactoryProductsView'))
 const BlockProductionView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockProductionView'))
 const BlockSalesView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockSalesView'))
 const BlockTrackingView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockTrackingView'))
@@ -502,8 +503,16 @@ function App() {
             <Route path='ItemPurchaseViewForm/:id' element={<ItemPurchaseViewForm />}></Route>
             <Route path='ItemPurchaseUpdateForm/:id' element={<ItemPurchaseUpdateForm />}></Route>
 
-            {/** Block Factory Routes */}
+            {/** FACTORY Routes (with legacy /Block*View aliases preserved) */}
             <Route element={<BlockFactoryLayout />}>
+              <Route path='FactoryProductsView' element={<FactoryProductsView />}></Route>
+              <Route path='FactoryProductionView' element={<BlockProductionView />}></Route>
+              <Route path='FactorySalesView' element={<BlockSalesView />}></Route>
+              <Route path='FactoryTrackingView' element={<BlockTrackingView />}></Route>
+              <Route path='FactoryConfigView' element={<BlockConfigView />}></Route>
+              <Route path='FactoryWorkerPaymentView' element={<WorkerPaymentView />}></Route>
+              <Route path='FactoryDamageView' element={<BlockDamageView />}></Route>
+              <Route path='FactoryMixerView' element={<BlockMixerView />}></Route>
               <Route path='BlockProductionView' element={<BlockProductionView />}></Route>
               <Route path='BlockSalesView' element={<BlockSalesView />}></Route>
               <Route path='BlockTrackingView' element={<BlockTrackingView />}></Route>

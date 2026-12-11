@@ -367,15 +367,22 @@ function BlockDamageView() {
   var handleSaveDamage = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
       if (isSubmitting) return;
-      if (!damageData.productionId || damageData.damagedBlocks <= 0) {
+      if (!damageData.productionId || Number(damageData.damagedBlocks) <= 0) {
         react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.warning('Please select a production run and enter damage quantity.');
+        return;
+      }
+      if (selectedProd && Number(damageData.damagedBlocks) > Number(selectedProd.totalBlocks || 0)) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.warning("Damaged quantity (".concat(damageData.damagedBlocks, ") cannot exceed produced quantity (").concat(selectedProd.totalBlocks, ")."));
         return;
       }
       setIsSubmitting(true);
       try {
+        var effectiveRate = editId && Number(damageData.damageRate) > 0 ? Number(damageData.damageRate) : currentRate || 3000;
+        var totalCost = Number(damageData.damagedBlocks) * effectiveRate;
         var record = _objectSpread(_objectSpread({}, damageData), {}, {
-          date: damageData.productionDate,
-          damageRate: currentRate,
+          date: damageData.productionDate || damageData.date,
+          damageRate: effectiveRate,
+          totalCost,
           synced: true,
           updateS: true
         });
@@ -384,9 +391,7 @@ function BlockDamageView() {
         delete payload.id;
         if (editId) {
           var targetId = damageData._id || editId;
-          yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_43__/* .ENDPOINT_URL */ .m, "/update-block-damage"), _objectSpread({
-            id: targetId
-          }, payload));
+          yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_43__/* .ENDPOINT_URL */ .m, "/update-block-damage/").concat(targetId), payload);
           react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.success('Damage record updated!');
           setEditId(null);
         } else {
@@ -399,12 +404,12 @@ function BlockDamageView() {
         if (updatedDamageRes.data.data) setRawDamages(updatedDamageRes.data.data);
         setSelectedProd(null);
         setDamageData(_objectSpread(_objectSpread({}, damageData), {}, {
-          // Keep the date and metadata
           productionId: '',
           damagedBlocks: 0
         }));
       } catch (error) {
-        react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.error('Error saving damage record');
+        var _error$response;
+        react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.error((error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || 'Error saving damage record');
       } finally {
         setIsSubmitting(false);
       }
@@ -456,7 +461,7 @@ function BlockDamageView() {
     sx: {
       flexGrow: 1
     }
-  }, "Block Damage Recording"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
+  }, "FACTORY \u2014 Damage Recording"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
@@ -890,7 +895,7 @@ function BlockDamageView() {
   }, "Actions"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, null, filteredDamages.length > 0 ? filteredDamages.map(d => {
     var rate = d.damageRate || currentRate;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-      key: d.id
+      key: d._id || d.id
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, d.productionDate ? dayjs__WEBPACK_IMPORTED_MODULE_45___default()(d.productionDate).format('DD/MM/YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_45___default()(d.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, "M", d.machineNo), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, d.blockType), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
       align: "right"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
@@ -919,6 +924,7 @@ function BlockDamageView() {
       onClick: /*#__PURE__*/_asyncToGenerator(function* () {
         if (window.confirm('Delete this damage record?')) {
           var serverId = d._id || d.id;
+          var backup = [...rawDamages];
           try {
             setRawDamages(prev => prev.filter(item => (item._id || item.id) !== serverId));
             yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_43__/* .ENDPOINT_URL */ .m, "/delete-block-damage"), {
@@ -926,8 +932,10 @@ function BlockDamageView() {
             });
             react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.success("Damage record deleted.");
           } catch (err) {
+            var _err$response;
             console.error("Backend delete failed", err);
-            react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.error("Failed to delete record");
+            setRawDamages(backup);
+            react_toastify__WEBPACK_IMPORTED_MODULE_44__/* .toast */ .oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || "Failed to delete record");
           }
         }
       })

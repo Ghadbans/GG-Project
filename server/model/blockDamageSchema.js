@@ -5,10 +5,16 @@ const blockDamageSchema = new Schema({
     date: String,
     machineNo: String,
     blockType: String,
+    productId: String,
+    productionId: String,
     damagedBlocks: Number,
+    damageRate: Number,
     totalCost: Number,
     branchId: { type: String, default: 'HQ' },
 }, { strict: false, collection: "blockDamage" });
+
+blockDamageSchema.index({ branchId: 1, date: -1 });
+blockDamageSchema.index({ branchId: 1, productionId: 1 });
 
 if (mongoose.models && mongoose.models.blockDamageSchema) {
   delete mongoose.models.blockDamageSchema;

@@ -202,6 +202,7 @@ function DailyExpenseAdminView() {
   const [amount, setAmount] = useState([]);
   // Payment-method scope filter for VIEW PER DAY (default: All Liquid Funds = Cash + Bank/Mobile Money)
   const [cashScope, setCashScope] = useState('ALL');
+  const [factorySales, setFactorySales] = useState([]);
 
   const fetchCashData = async () => {
     try {
@@ -216,14 +217,17 @@ function DailyExpenseAdminView() {
   useEffect(() => {
     const fetchStaticData = async () => {
       try {
-        const [resPO, expenseResponse, cashResponse, rateResponse, resPayRoll, resPos] = await Promise.all([
+        const [resPO, expenseResponse, cashResponse, rateResponse, resPayRoll, resPos, resFactorySales] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/purchaseOrder`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/expense?summary=true`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/cash`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/rate`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/payRoll`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/pos?summary=true`).catch(() => ({ data: { data: [] } }))
+          cachedGet(`${ENDPOINT_URL}/pos?summary=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/block-sales`).catch(() => ({ data: { data: [] } }))
         ]);
+
+        setFactorySales(Array.isArray(resFactorySales.data?.data) ? resFactorySales.data.data : []);
 
         setPurchaseOrder((resPO.data?.data || []).filter((row) => row.status && row.status === 'Purchase'));
         setExpenses(expenseResponse.data?.data || []);
@@ -1825,6 +1829,40 @@ function DailyExpenseAdminView() {
                     <div>
                     </div>
                   </div>
+                  {(() => {
+                    const dayKey = dayjs(startDate).format('YYYY-MM-DD');
+                    const daySales = (factorySales || []).filter((s) => dayjs(s.date).format('YYYY-MM-DD') === dayKey);
+                    if (daySales.length === 0) return null;
+                    const byAcc = {};
+                    let paidTotal = 0;
+                    let unpaidTotal = 0;
+                    daySales.forEach((s) => {
+                      const amt = parseFloat(s.totalAmount) || 0;
+                      if (s.paymentStatus === 'Unpaid') {
+                        unpaidTotal += amt;
+                      } else {
+                        paidTotal += amt;
+                        const method = s.paymentMethod || 'Cash';
+                        const acc = s.accountName || (method === 'Cash' ? 'Physical Cash' : method);
+                        const label = `${method} (${acc})`;
+                        byAcc[label] = (byAcc[label] || 0) + amt;
+                      }
+                    });
+                    return (
+                      <div style={{ background: '#f3e5f5', border: '1px solid #ce93d8', borderRadius: 6, padding: '8px 12px', marginBottom: 8, display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                        <strong style={{ color: '#6a1b9a', fontSize: 13 }}>FACTORY Sales Cash Summary ({dayjs(startDate).format('DD/MM/YYYY')}, Reference Only):</strong>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: '#2e7d32' }}>Paid: ${paidTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        {unpaidTotal > 0 && (
+                          <span style={{ fontSize: 12, fontWeight: 700, color: '#ed6c02' }}>Unpaid: ${unpaidTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                        )}
+                        {Object.entries(byAcc).map(([k, v]) => (
+                          <span key={k} style={{ fontSize: 12, background: '#fff', border: '1px solid #ce93d8', borderRadius: 12, padding: '2px 8px', fontWeight: 600 }}>
+                            {k}: ${v.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </span>
+                        ))}
+                      </div>
+                    );
+                  })()}
                   <Box sx={{ height: 'calc(100vh - 270px)', width: '100%', overflow: 'hidden' }}>
                     <TableContainer sx={{ maxHeight: 'calc(100vh - 270px)' }} >
                       {

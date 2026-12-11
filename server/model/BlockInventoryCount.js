@@ -2,8 +2,7 @@ const mongoose = require('mongoose');
 const blockInventoryCountSchema = mongoose.Schema({
     blockType: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
     physicalCount: {
         type: Number,
@@ -22,4 +21,7 @@ const blockInventoryCountSchema = mongoose.Schema({
     },
     branchId: { type: String, default: 'HQ' }
 }, { timestamps: true });
-module.exports = mongoose.model("BlockInventoryCount", blockInventoryCountSchema);
+
+blockInventoryCountSchema.index({ branchId: 1, blockType: 1 }, { unique: true });
+
+module.exports = mongoose.models.BlockInventoryCount || mongoose.model("BlockInventoryCount", blockInventoryCountSchema);

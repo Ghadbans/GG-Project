@@ -162,37 +162,63 @@ function BlockSalesView() {
     _useState4 = _slicedToArray(_useState3, 2),
     configs = _useState4[0],
     setConfigs = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    factoryProducts = _useState6[0],
+    setFactoryProducts = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState8 = _slicedToArray(_useState7, 2),
+    bankAccounts = _useState8[0],
+    setBankAccounts = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState0 = _slicedToArray(_useState9, 2),
+    canCreate = _useState0[0],
+    setCanCreate = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState10 = _slicedToArray(_useState1, 2),
+    canDelete = _useState10[0],
+    setCanDelete = _useState10[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref2 = _asyncToGenerator(function* () {
         try {
-          var _accRes$data;
+          var _accRes$data, _configRes$data, _salesRes$data, _prodRes$data, _bankRes$data;
           // Fetch Access
           var accRes = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_6__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userAccess = (_accRes$data = accRes.data) === null || _accRes$data === void 0 || (_accRes$data = _accRes$data.data) === null || _accRes$data === void 0 ? void 0 : _accRes$data.find(row => row.userID === user.data.id);
           var isGG = user.data.userName === 'GG';
           if (userAccess) {
             var _userAccess$modules$f;
-            var blockAccess = (_userAccess$modules$f = userAccess.modules.find(m => m.moduleName === 'Block-Factory')) === null || _userAccess$modules$f === void 0 ? void 0 : _userAccess$modules$f.access;
+            var blockAccess = (_userAccess$modules$f = userAccess.modules.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')) === null || _userAccess$modules$f === void 0 ? void 0 : _userAccess$modules$f.access;
             if (!isGG && !(blockAccess !== null && blockAccess !== void 0 && blockAccess.readM)) {
-              react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("You don't have permission to access Block Sales.");
+              react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("You don't have permission to access Factory Sales.");
               navigate('/AdminHome');
+              return;
             }
+            setCanCreate(isGG || Boolean(blockAccess === null || blockAccess === void 0 ? void 0 : blockAccess.createM));
+            setCanDelete(isGG || Boolean(blockAccess === null || blockAccess === void 0 ? void 0 : blockAccess.deleteM));
           } else if (!isGG) {
             navigate('/AdminHome');
+            return;
           }
-
-          // Fetch Configs
-          var configRes = yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-config"));
-          if (configRes.data && configRes.data.data && Array.isArray(configRes.data.data)) {
+          var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-config")), axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-sales")), axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/factory-products")), axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/bank-accounts?activeOnly=true")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
+            configRes = _yield$Promise$all2[0],
+            salesRes = _yield$Promise$all2[1],
+            prodRes = _yield$Promise$all2[2],
+            bankRes = _yield$Promise$all2[3];
+          if (Array.isArray((_configRes$data = configRes.data) === null || _configRes$data === void 0 ? void 0 : _configRes$data.data)) {
             var configArr = configRes.data.data;
             var config = configArr.find(c => c.blockType === "GLOBAL") || configArr[0];
             setConfigs(config);
           }
-
-          // Fetch Sales
-          var salesRes = yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-sales"));
-          if (salesRes.data.data) setRecentSales(salesRes.data.data);
+          if (Array.isArray((_salesRes$data = salesRes.data) === null || _salesRes$data === void 0 ? void 0 : _salesRes$data.data)) setRecentSales(salesRes.data.data);
+          if (Array.isArray((_prodRes$data = prodRes.data) === null || _prodRes$data === void 0 ? void 0 : _prodRes$data.data)) setFactoryProducts(prodRes.data.data);
+          if (Array.isArray((_bankRes$data = bankRes.data) === null || _bankRes$data === void 0 ? void 0 : _bankRes$data.data)) setBankAccounts(bankRes.data.data);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -203,42 +229,46 @@ function BlockSalesView() {
     }();
     if (user.data.id) fetchData();
   }, [user, navigate]);
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       date: dayjs__WEBPACK_IMPORTED_MODULE_41___default()().format('YYYY-MM-DD'),
       clientName: "",
       blockType: "",
+      productId: "",
       quantitySold: 0,
       pricePerUnit: 0,
-      totalAmount: 0
+      totalAmount: 0,
+      paymentStatus: "Paid",
+      paymentMethod: "Cash",
+      accountName: "Physical Cash"
     }),
-    _useState6 = _slicedToArray(_useState5, 2),
-    salesData = _useState6[0],
-    setSalesData = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState8 = _slicedToArray(_useState7, 2),
-    recentSales = _useState8[0],
-    setRecentSales = _useState8[1];
-  // Unified Date range for sales logs - Start empty as requested
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState0 = _slicedToArray(_useState9, 2),
-    fromDate = _useState0[0],
-    setFromDate = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState10 = _slicedToArray(_useState1, 2),
-    toDate = _useState10[0],
-    setToDate = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState12 = _slicedToArray(_useState11, 2),
-    editId = _useState12[0],
-    setEditId = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    salesData = _useState12[0],
+    setSalesData = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
-    isSubmitting = _useState14[0],
-    setIsSubmitting = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    recentSales = _useState14[0],
+    setRecentSales = _useState14[1];
+  // Unified Date range for sales logs - Start empty as requested
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
-    searchTerm = _useState16[0],
-    setSearchTerm = _useState16[1];
+    fromDate = _useState16[0],
+    setFromDate = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    toDate = _useState18[0],
+    setToDate = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState20 = _slicedToArray(_useState19, 2),
+    editId = _useState20[0],
+    setEditId = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    isSubmitting = _useState22[0],
+    setIsSubmitting = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState24 = _slicedToArray(_useState23, 2),
+    searchTerm = _useState24[0],
+    setSearchTerm = _useState24[1];
   var filteredSales = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var baseList = recentSales;
 
@@ -275,17 +305,71 @@ function BlockSalesView() {
     var updatedData = _objectSpread(_objectSpread({}, salesData), {}, {
       [field]: value
     });
-    if (field === 'quantitySold' || field === 'pricePerUnit') {
-      updatedData.totalAmount = parseFloat(updatedData.quantitySold) * parseFloat(updatedData.pricePerUnit);
+    if (field === 'blockType') {
+      var matched = factoryProducts.find(p => p.name === value);
+      if (matched) {
+        updatedData.productId = matched._id || '';
+        if (Number(matched.sellingPriceUSD) > 0 && (!editId || Number(updatedData.pricePerUnit) === 0)) {
+          updatedData.pricePerUnit = Number(matched.sellingPriceUSD);
+        }
+      } else {
+        updatedData.productId = '';
+      }
+    }
+    if (field === 'paymentMethod') {
+      if (value === 'Cash') updatedData.accountName = 'Physical Cash';else if (updatedData.accountName === 'Physical Cash') updatedData.accountName = '';
+    }
+    if (field === 'paymentStatus' && value === 'Unpaid') {
+      updatedData.accountName = '';
+    }
+    if (field === 'quantitySold' || field === 'pricePerUnit' || field === 'blockType') {
+      var qty = Number(updatedData.quantitySold) || 0;
+      var ppu = Number(updatedData.pricePerUnit) || 0;
+      updatedData.totalAmount = Number((qty * ppu).toFixed(2));
     }
     setSalesData(updatedData);
   };
   var handleSave = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       if (isSubmitting) return;
+      if (!canCreate) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("You don't have permission to create or edit Factory Sales.");
+        return;
+      }
+      if (!String(salesData.clientName || '').trim()) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.warning("Client name is required.");
+        return;
+      }
+      if (!String(salesData.blockType || '').trim()) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.warning("Please select a product.");
+        return;
+      }
+      var qty = Number(salesData.quantitySold);
+      var ppu = Number(salesData.pricePerUnit);
+      if (!Number.isFinite(qty) || qty <= 0) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.warning("Quantity sold must be greater than 0.");
+        return;
+      }
+      if (!Number.isFinite(ppu) || ppu < 0) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.warning("Price per unit must be a valid non-negative number.");
+        return;
+      }
+      if (salesData.paymentStatus === 'Paid' && salesData.paymentMethod !== 'Cash' && !String(salesData.accountName || '').trim()) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.warning("Please select a Bank / Mobile Money account for this paid sale.");
+        return;
+      }
       setIsSubmitting(true);
       try {
+        var totalAmount = Number((qty * ppu).toFixed(2));
         var record = _objectSpread(_objectSpread({}, salesData), {}, {
+          clientName: String(salesData.clientName).trim(),
+          quantity: qty,
+          quantitySold: qty,
+          pricePerUnit: ppu,
+          totalAmount,
+          paymentStatus: salesData.paymentStatus || 'Paid',
+          paymentMethod: salesData.paymentStatus === 'Paid' ? salesData.paymentMethod || 'Cash' : '',
+          accountName: salesData.paymentStatus === 'Paid' ? salesData.accountName || (salesData.paymentMethod === 'Cash' ? 'Physical Cash' : '') : '',
           synced: true,
           updateS: true
         });
@@ -294,9 +378,7 @@ function BlockSalesView() {
         delete payload.id;
         if (editId) {
           var targetId = salesData._id || editId;
-          yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/update-block-sales"), _objectSpread({
-            id: targetId
-          }, payload));
+          yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/update-block-sales/").concat(targetId), payload);
           react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.success("Sales record updated!");
         } else {
           yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/create-block-sales"), payload);
@@ -307,16 +389,20 @@ function BlockSalesView() {
         var salesRes = yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-sales"));
         if (salesRes.data.data) setRecentSales(salesRes.data.data);
         setSalesData(_objectSpread(_objectSpread({}, salesData), {}, {
-          // Keep the date and meta
           clientName: "",
           blockType: "",
+          productId: "",
           quantitySold: 0,
           pricePerUnit: 0,
-          totalAmount: 0
+          totalAmount: 0,
+          paymentStatus: "Paid",
+          paymentMethod: "Cash",
+          accountName: "Physical Cash"
         }));
         setEditId(null);
       } catch (error) {
-        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("Error saving record");
+        var _error$response;
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error((error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || "Error saving record");
       } finally {
         setIsSubmitting(false);
       }
@@ -326,34 +412,39 @@ function BlockSalesView() {
     };
   }();
   var handleEdit = record => {
-    setSalesData(record);
+    var _ref4, _record$quantitySold;
+    setSalesData(_objectSpread(_objectSpread({}, record), {}, {
+      quantitySold: (_ref4 = (_record$quantitySold = record.quantitySold) !== null && _record$quantitySold !== void 0 ? _record$quantitySold : record.quantity) !== null && _ref4 !== void 0 ? _ref4 : 0,
+      paymentStatus: record.paymentStatus || 'Paid',
+      paymentMethod: record.paymentMethod || 'Cash',
+      accountName: record.accountName || (record.paymentMethod === 'Cash' || !record.paymentMethod ? 'Physical Cash' : '')
+    }));
     setEditId(record._id || record.id);
     react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.info("Editing sales record.");
   };
   var handleDelete = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (r) {
+    var _ref5 = _asyncToGenerator(function* (r) {
+      if (!canDelete) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("You don't have permission to delete Factory Sales.");
+        return;
+      }
       if (window.confirm("Are you sure you want to delete this sales record?")) {
         var serverId = r._id || r.id;
         try {
-          if (typeof serverId === 'string' && serverId.length > 10) {
-            try {
-              yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/delete-block-sales"), {
-                id: serverId
-              });
-            } catch (err) {
-              console.error("Backend delete failed", err);
-            }
-          }
+          yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/delete-block-sales"), {
+            id: serverId
+          });
           var salesRes = yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-sales"));
           if (salesRes.data.data) setRecentSales(salesRes.data.data);
           react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.success("Sales record deleted!");
         } catch (error) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error("Error deleting record.");
+          var _error$response2;
+          react_toastify__WEBPACK_IMPORTED_MODULE_40__/* .toast */ .oR.error((error === null || error === void 0 || (_error$response2 = error.response) === null || _error$response2 === void 0 || (_error$response2 = _error$response2.data) === null || _error$response2 === void 0 ? void 0 : _error$response2.message) || "Error deleting record.");
         }
       }
     });
     return function handleDelete(_x) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
@@ -383,7 +474,7 @@ function BlockSalesView() {
     sx: {
       flexGrow: 1
     }
-  }, "Block Sales Tracking"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
+  }, "FACTORY \u2014 Sales Tracking"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
@@ -479,10 +570,10 @@ function BlockSalesView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
     fullWidth: true,
     select: true,
-    label: "Block Type",
+    label: "Product",
     value: salesData.blockType,
     onChange: e => handleInputChange('blockType', e.target.value)
-  }, ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"].map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, (factoryProducts.length > 0 ? factoryProducts.filter(p => p.isActive !== false || p.name === salesData.blockType).map(p => p.name) : ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]).map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     key: b,
     value: b
   }, b)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
@@ -519,7 +610,52 @@ function BlockSalesView() {
     sx: {
       backgroundColor: '#f9f9f9'
     }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    fullWidth: true,
+    select: true,
+    label: "Payment Status",
+    value: salesData.paymentStatus || 'Paid',
+    onChange: e => handleInputChange('paymentStatus', e.target.value)
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Paid"
+  }, "Paid"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Unpaid"
+  }, "Unpaid"))), salesData.paymentStatus !== 'Unpaid' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    fullWidth: true,
+    select: true,
+    label: "Payment Method",
+    value: salesData.paymentMethod || 'Cash',
+    onChange: e => handleInputChange('paymentMethod', e.target.value)
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Cash"
+  }, "Cash"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Bank"
+  }, "Bank Transfer"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Mobile Money"
+  }, "Mobile Money"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    fullWidth: true,
+    select: true,
+    label: "Account",
+    value: salesData.accountName || '',
+    onChange: e => handleInputChange('accountName', e.target.value)
+  }, salesData.paymentMethod === 'Cash' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    value: "Physical Cash"
+  }, "Physical Cash") : bankAccounts.map(acc => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    key: acc._id || acc.name,
+    value: acc.name
+  }, acc.name, " (", acc.type, ")")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     fullWidth: true,
     variant: "contained",
     sx: {
@@ -648,7 +784,7 @@ function BlockSalesView() {
     sx: {
       fontWeight: 'bold'
     }
-  }, "Block"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+  }, "Product"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
     align: "right",
     sx: {
       fontWeight: 'bold'
@@ -659,31 +795,38 @@ function BlockSalesView() {
       fontWeight: 'bold'
     }
   }, "Amount"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+    sx: {
+      fontWeight: 'bold'
+    }
+  }, "Payment"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
     align: "center",
     sx: {
       fontWeight: 'bold'
     }
-  }, "Actions"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, filteredSales.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
-    key: row.id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_41___default()(row.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, row.clientName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, row.blockType), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-    align: "right"
-  }, row.quantitySold), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-    align: "right"
-  }, (row.totalAmount || 0).toLocaleString(), " $"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-    align: "center"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    color: "primary",
-    size: "small",
-    onClick: () => handleEdit(row)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    color: "error",
-    size: "small",
-    onClick: () => handleDelete(row)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
-    fontSize: "small"
-  }))))))))))))));
+  }, "Actions"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, filteredSales.map(row => {
+    var _ref6, _row$quantitySold;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+      key: row._id || row.id
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, dayjs__WEBPACK_IMPORTED_MODULE_41___default()(row.date).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, row.clientName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, row.blockType), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      align: "right"
+    }, (_ref6 = (_row$quantitySold = row.quantitySold) !== null && _row$quantitySold !== void 0 ? _row$quantitySold : row.quantity) !== null && _ref6 !== void 0 ? _ref6 : 0), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      align: "right"
+    }, (row.totalAmount || 0).toLocaleString(), " $"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, row.paymentStatus === 'Unpaid' ? 'Unpaid' : "".concat(row.paymentMethod || 'Cash').concat(row.accountName ? " (".concat(row.accountName, ")") : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      align: "center"
+    }, canCreate && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      color: "primary",
+      size: "small",
+      onClick: () => handleEdit(row)
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+      fontSize: "small"
+    })), canDelete && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      color: "error",
+      size: "small",
+      onClick: () => handleDelete(row)
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
+      fontSize: "small"
+    }))));
+  }))))))))));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BlockSalesView);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [

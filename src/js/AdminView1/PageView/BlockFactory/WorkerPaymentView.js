@@ -278,6 +278,8 @@ function WorkerPaymentView() {
     const [searchTerm, setSearchTerm] = useState("");
     const [syncing, setSyncing] = useState(false);
     const [isPrinting, setIsPrinting] = useState(false);
+    const [payFrom, setPayFrom] = useState(null);
+    const [payTo, setPayTo] = useState(null);
     const componentRef = useRef();
 
 
@@ -442,26 +444,23 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
                 const dmgRes = await axios.get(`${ENDPOINT_URL}/block-damage`);
                 if (dmgRes.data.data) setAllDamages(dmgRes.data.data);
 
-                // Fetch Employees
-                const empRes = await axios.get(`${ENDPOINT_URL}/employee`);
-                if (empRes.data.data) setAllEmployees(empRes.data.data);
+                const [empRes, expRes, payRes, confRes, mixRes] = await Promise.all([
+                    axios.get(`${ENDPOINT_URL}/employee`),
+                    cachedGet(`${ENDPOINT_URL}/expense?summary=true`),
+                    axios.get(`${ENDPOINT_URL}/payRoll`),
+                    axios.get(`${ENDPOINT_URL}/block-config`),
+                    axios.get(`${ENDPOINT_URL}/block-mixer`),
+                ]);
 
-                // Fetch All Expenses (cached summary=true so historical periods keep 100% of OTHER EXP)
-                const expRes = await cachedGet(`${ENDPOINT_URL}/expense?summary=true`);
+                if (empRes.data?.data) setAllEmployees(empRes.data.data);
                 if (expRes.data?.data) setAllExpenses(expRes.data.data);
-
-                // Fetch Payroll
-                const payRes = await axios.get(`${ENDPOINT_URL}/payRoll`);
-                if (payRes.data.data) setAllPayroll(payRes.data.data);
-
-                // Fetch Config
-                const confRes = await axios.get(`${ENDPOINT_URL}/block-config`);
-                if (confRes.data && confRes.data.data && confRes.data.data.length > 0) setConfig(confRes.data?.data?.[0]);
-                else if (confRes.data && Array.isArray(confRes.data)) setConfig(confRes.data[0]);
-
-                // Fetch Mixer
-                const mixRes = await axios.get(`${ENDPOINT_URL}/block-mixer`);
-                if (mixRes.data.data) setMixerRecords(mixRes.data.data);
+                if (payRes.data?.data) setAllPayroll(payRes.data.data);
+                if (Array.isArray(confRes.data?.data) && confRes.data.data.length > 0) {
+                    setConfig(confRes.data.data.find(c => c.blockType === 'GLOBAL') || confRes.data.data[0]);
+                } else if (Array.isArray(confRes.data) && confRes.data.length > 0) {
+                    setConfig(confRes.data[0]);
+                }
+                if (mixRes.data?.data) setMixerRecords(mixRes.data.data);
 
             } catch (error) {
                 console.error('Error fetching initial data:', error);
@@ -469,10 +468,6 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
         };
         if (user.data.id) fetchInitialData();
     }, [user, navigate]);
-
-    // Date range for payroll period - Start empty as requested
-    const [payFrom, setPayFrom] = useState(null);
-    const [payTo, setPayTo] = useState(null);
 
     const [allRuns, setAllRuns] = useState([]);
     const [allDamages, setAllDamages] = useState([]);
@@ -655,12 +650,18 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             });
         });
 
+        const runsById = new Map();
+        uniqRunsAll.forEach(r => { if (r._id) runsById.set(String(r._id), r); });
+
         uniqDamages.forEach(d => {
             const dDate = parseDate(d.productionDate || d.date).format('YYYY-MM-DD');
-            const machine = d.machineNo.toString().trim();
-            const bType = d.blockType.toString().trim().toUpperCase();
-            
-            const matchRun = (runsMap[machine]?.[dDate] || []).find(r => r.blockType.toString().trim().toUpperCase() === bType);
+            const machine = String(d.machineNo || '').trim();
+            const bType = String(d.blockType || '').trim().toUpperCase();
+
+            let matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+            if (!matchRun) {
+                matchRun = (runsMap[machine]?.[dDate] || []).find(r => String(r.blockType || '').trim().toUpperCase() === bType);
+            }
             if (!matchRun) return;
 
             const workersList = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
@@ -731,16 +732,17 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
         const dmgSummary = [];
         uniqDamages.forEach(d => {
             const dDate = parseDate(d.productionDate || d.date).format('YYYY-MM-DD');
-            const machine = d.machineNo.toString().trim();
-            const bType = d.blockType.toString().trim().toUpperCase();
-            
-            const matchRun = (runsMap[machine]?.[dDate] || []).find(r => r.blockType.toString().trim().toUpperCase() === bType);
+            const machine = String(d.machineNo || '').trim();
+            const bType = String(d.blockType || '').trim().toUpperCase();
+
+            let matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+            if (!matchRun) {
+                matchRun = (runsMap[machine]?.[dDate] || []).find(r => String(r.blockType || '').trim().toUpperCase() === bType);
+            }
             if (matchRun) {
                 const workersList = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
                 if (workersList.length > 0) {
-                    const penaltyRate = (d.damageRate !== undefined && d.damageRate !== null)
-                        ? Number(d.damageRate)
-                        : (config?.damageRate !== undefined ? config.damageRate : 3000);
+                    const penaltyRate = resolveDamagePenaltyRate(d, config);
                     dmgSummary.push({
                         ...d,
                         workers: workersList,
@@ -764,7 +766,7 @@ saveAs(blob, `Detailed_Payroll_${dayjs().format('YYYY-MM-DD')}.xlsx`);
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Worker Payment Dashboard</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Worker Payment Dashboard</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>

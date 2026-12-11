@@ -1194,7 +1194,7 @@ function EmployeeViewAdminAll() {
                                       }}
                                     />
                                     <Tab
-                                      label={`Block Factory (${factorySummary.runs.length})`}
+                                      label={`FACTORY (${factorySummary.runs.length})`}
                                       value="7"
                                       sx={{
                                         '&.Mui-selected': {

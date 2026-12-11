@@ -1,6 +1,6 @@
 const express = require("express");
 const Route = express.Router();
-const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO } = require("../Middleware/auth");
+const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange } = require("../utils/cashUtils");
@@ -2515,7 +2515,7 @@ Route.route("/delete-image/:id").delete(async (req, res) => {
 
 
 // =====================================================================
-// BLOCK FACTORY ROUTES
+// FACTORY ROUTES (Legacy /block-* paths preserved 100% backward-compatible)
 // =====================================================================
 const BlockConfig = require("../model/blockConfigSchema");
 const BlockProduction = require("../model/blockProductionSchema");
@@ -2523,10 +2523,70 @@ const BlockDamage = require("../model/blockDamageSchema");
 const BlockSales = require("../model/blockSalesSchema");
 const BlockMixer = require("../model/blockMixerSchema");
 
-// Helper: build branchId filter
-function branchFilter(req) {
-  const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+function buildHqAwareBranchScope(branchId) {
+  if (!branchId || branchId === 'ALL') return {};
+  if (branchId === 'HQ') {
+    return {
+      $or: [
+        { branchId: 'HQ' },
+        { branchId: '' },
+        { branchId: null },
+        { branchId: { $exists: false } },
+      ],
+    };
+  }
+  return { branchId };
+}
+
+// Helper: build authorized branchId + optional date range filter
+function branchFilter(req, includeDateRange = false) {
+  const authScope = getAuthorizedBranchFilter(req, req.query.branchId);
+  let filter = {};
+  if (authScope && authScope.branchId) {
+    filter = buildHqAwareBranchScope(authScope.branchId);
+  } else if (authScope && Object.keys(authScope).length > 0) {
+    filter = { ...authScope };
+  }
+  if (includeDateRange) {
+    const { fromDate, toDate } = req.query;
+    if (fromDate || toDate) {
+      filter.date = {};
+      if (fromDate) filter.date.$gte = String(fromDate).slice(0, 10);
+      if (toDate) filter.date.$lte = String(toDate).slice(0, 10);
+    }
+  }
+  return filter;
+}
+
+function resolveFactoryWriteBranchId(req) {
+  const raw = req.body?.branchId || req.query?.branchId;
+  if (raw && raw !== 'ALL') return String(raw).trim();
+  const userBranch = req.user?.branchId;
+  if (userBranch && userBranch !== 'ALL') return String(userBranch).trim();
+  return 'HQ';
+}
+
+function stripUnsafeFactoryUpdate(body) {
+  const clean = { ...(body || {}) };
+  delete clean._id;
+  delete clean.id;
+  delete clean.branchId;
+  return clean;
+}
+
+async function computeAvailableFactoryStock(branchId, blockType, excludeSaleId = null) {
+  const scope = buildHqAwareBranchScope(branchId);
+  const [prods, dmgs, sales] = await Promise.all([
+    BlockProduction.find({ ...scope, blockType }).select('totalBlocks').lean(),
+    BlockDamage.find({ ...scope, blockType }).select('damagedBlocks').lean(),
+    BlockSales.find({ ...scope, blockType }).select('_id quantity quantitySold').lean(),
+  ]);
+  const produced = prods.reduce((s, p) => s + (Number(p.totalBlocks) || 0), 0);
+  const damaged = dmgs.reduce((s, d) => s + (Number(d.damagedBlocks) || 0), 0);
+  const sold = sales
+    .filter((x) => !excludeSaleId || String(x._id) !== String(excludeSaleId))
+    .reduce((s, x) => s + (Number(x.quantitySold ?? x.quantity) || 0), 0);
+  return { produced, damaged, sold, available: produced - damaged - sold };
 }
 
 // ---------- block-config ----------
@@ -2534,41 +2594,46 @@ function branchFilter(req) {
 Route.route("/block-config").get(async (req, res, next) => {
   try {
     const filter = branchFilter(req);
-    const data = await BlockConfig.find(filter).sort({ lastUpdated: -1 });
+    const data = await BlockConfig.find(filter).sort({ lastUpdated: -1 }).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/block-config2").get(async (req, res, next) => {
   try {
     const filter = branchFilter(req);
-    const data = await BlockConfig.find(filter).sort({ lastUpdated: -1 });
+    const data = await BlockConfig.find(filter).sort({ lastUpdated: -1 }).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/upsert-block-config").post(async (req, res, next) => {
   try {
-    const { blockType, branchId, ...rest } = req.body;
-    const filter = blockType ? { blockType, branchId: branchId || 'HQ' } : { branchId: branchId || 'HQ' };
+    const targetBranch = resolveFactoryWriteBranchId(req);
+    const blockType = req.body.blockType || 'GLOBAL';
+    const payload = stripUnsafeFactoryUpdate(req.body);
+    const filter = { blockType, branchId: targetBranch };
     const doc = await BlockConfig.findOneAndUpdate(
       filter,
-      { $set: { ...req.body, lastUpdated: new Date() } },
+      { $set: { ...payload, blockType, branchId: targetBranch, lastUpdated: new Date() } },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+    if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 
 // Alias: frontend calls create-block-config to save pricing config
-
 Route.route("/create-block-config").post(async (req, res, next) => {
   try {
-    const { blockType, branchId } = req.body;
-    const filter = blockType ? { blockType, branchId: branchId || 'HQ' } : { branchId: branchId || 'HQ' };
+    const targetBranch = resolveFactoryWriteBranchId(req);
+    const blockType = req.body.blockType || 'GLOBAL';
+    const payload = stripUnsafeFactoryUpdate(req.body);
+    const filter = { blockType, branchId: targetBranch };
     const doc = await BlockConfig.findOneAndUpdate(
       filter,
-      { $set: { ...req.body, lastUpdated: new Date() } },
+      { $set: { ...payload, blockType, branchId: targetBranch, lastUpdated: new Date() } },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
+    if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200, message: "Config saved successfully" });
   } catch (err) { next(err); }
 });
@@ -2578,48 +2643,97 @@ Route.route("/create-block-config").post(async (req, res, next) => {
 
 Route.route("/block-production").get(async (req, res, next) => {
   try {
-    const data = await BlockProduction.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockProduction.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/block-production2").get(async (req, res, next) => {
   try {
-    const data = await BlockProduction.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockProduction.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/create-block-production").post(async (req, res, next) => {
   try {
-    const branchId = req.body.branchId;
-    const doc = await BlockProduction.create(req.body);
+    const targetBranch = resolveFactoryWriteBranchId(req);
+    const { allowDuplicate, ...rest } = req.body || {};
+    const dateStr = String(rest.date || '').trim();
+    const blockType = String(rest.blockType || '').trim();
+    const machineNo = String(rest.machineNo || '').trim();
+    if (!dateStr || !blockType) {
+      return res.status(400).json({ status: 400, message: "Date and product type are required." });
+    }
+    const sacksUsed = Number(rest.sacksUsed);
+    const totalBlocks = Number(rest.totalBlocks);
+    if (!Number.isFinite(sacksUsed) || sacksUsed < 0 || !Number.isFinite(totalBlocks) || totalBlocks < 0) {
+      return res.status(400).json({ status: 400, message: "Sacks used and total produced must be valid non-negative numbers." });
+    }
+    if (!allowDuplicate && machineNo) {
+      const dup = await BlockProduction.findOne({
+        ...buildHqAwareBranchScope(targetBranch),
+        date: dateStr,
+        machineNo,
+        blockType,
+      }).lean();
+      if (dup) {
+        return res.status(409).json({
+          status: 409,
+          message: `A production run for ${blockType} on Machine ${machineNo} (${dateStr}) already exists. Edit the existing run instead.`,
+        });
+      }
+    }
+    const doc = await BlockProduction.create({ ...rest, branchId: targetBranch });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200, message: "Saved successfully" });
   } catch (err) { next(err); }
 });
 Route.route("/update-block-production/:id").put(async (req, res, next) => {
   try {
-    const doc = await BlockProduction.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid production ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    const doc = await BlockProduction.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Production record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 
-// POST alias â€” frontend may POST with id in body
-
+// POST alias — frontend may POST with id in body
 Route.route("/update-block-production").post(async (req, res, next) => {
   try {
-    const { id, _id, ...rest } = req.body;
-    const docId = id || _id;
-    const doc = await BlockProduction.findByIdAndUpdate(docId, { $set: rest }, { new: true });
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid production ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    const doc = await BlockProduction.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Production record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/delete-block-production").post(async (req, res, next) => {
   try {
-    const { id } = req.body;
-    if (!id || id.length < 10) return res.json({ status: 200, message: "Invalid ID, skipping server delete" });
-    await BlockProduction.findByIdAndDelete(id);
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid production ID." });
+    const scope = branchFilter(req);
+    const existing = await BlockProduction.findOne({ _id: safeId, ...scope }).lean();
+    if (!existing) return res.status(404).json({ status: 404, message: "Production record not found." });
+    const linkedDamages = await BlockDamage.countDocuments({ productionId: String(safeId) });
+    if (linkedDamages > 0) {
+      return res.status(409).json({
+        status: 409,
+        message: `Cannot delete this production run because ${linkedDamages} damage record(s) reference it. Delete the linked damage record(s) first.`,
+      });
+    }
+    await BlockProduction.findOneAndDelete({ _id: safeId, ...scope });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ status: 200, message: "Deleted successfully" });
   } catch (err) { res.status(500).json({ status: 500, message: err.message }); }
@@ -2630,48 +2744,93 @@ Route.route("/delete-block-production").post(async (req, res, next) => {
 
 Route.route("/block-damage").get(async (req, res, next) => {
   try {
-    const data = await BlockDamage.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockDamage.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/block-damage2").get(async (req, res, next) => {
   try {
-    const data = await BlockDamage.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockDamage.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/create-block-damage").post(async (req, res, next) => {
   try {
-    const branchId = req.body.branchId;
-    const doc = await BlockDamage.create(req.body);
+    const targetBranch = resolveFactoryWriteBranchId(req);
+    const damagedBlocks = Number(req.body?.damagedBlocks);
+    if (!Number.isFinite(damagedBlocks) || damagedBlocks <= 0) {
+      return res.status(400).json({ status: 400, message: "Damaged quantity must be greater than 0." });
+    }
+    if (req.body?.productionId) {
+      const prodId = toSafeObjectId(req.body.productionId);
+      if (prodId) {
+        const prod = await BlockProduction.findById(prodId).select('totalBlocks').lean();
+        if (prod && damagedBlocks > (Number(prod.totalBlocks) || 0)) {
+          return res.status(400).json({
+            status: 400,
+            message: `Damaged quantity (${damagedBlocks}) cannot exceed produced quantity (${prod.totalBlocks}).`,
+          });
+        }
+      }
+    }
+    const damageRate = req.body?.damageRate !== undefined ? Math.max(0, Number(req.body.damageRate) || 0) : 3000;
+    const totalCost = req.body?.totalCost !== undefined ? Number(req.body.totalCost) : damagedBlocks * damageRate;
+    const doc = await BlockDamage.create({
+      ...req.body,
+      damagedBlocks,
+      damageRate,
+      totalCost,
+      branchId: targetBranch,
+    });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200, message: "Saved successfully" });
   } catch (err) { next(err); }
 });
 Route.route("/update-block-damage/:id").put(async (req, res, next) => {
   try {
-    const doc = await BlockDamage.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid damage ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    if (updates.damagedBlocks !== undefined) {
+      const dmgQty = Number(updates.damagedBlocks);
+      if (!Number.isFinite(dmgQty) || dmgQty <= 0) {
+        return res.status(400).json({ status: 400, message: "Damaged quantity must be greater than 0." });
+      }
+      updates.damagedBlocks = dmgQty;
+    }
+    const doc = await BlockDamage.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Damage record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 
 // POST alias
-
 Route.route("/update-block-damage").post(async (req, res, next) => {
   try {
-    const { id, _id, ...rest } = req.body;
-    const docId = id || _id;
-    const doc = await BlockDamage.findByIdAndUpdate(docId, { $set: rest }, { new: true });
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid damage ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    const doc = await BlockDamage.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Damage record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/delete-block-damage").post(async (req, res, next) => {
   try {
-    const { id } = req.body;
-    if (!id || id.length < 10) return res.json({ status: 200, message: "Invalid ID, skipping server delete" });
-    await BlockDamage.findByIdAndDelete(id);
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid damage ID." });
+    const deleted = await BlockDamage.findOneAndDelete({ _id: safeId, ...branchFilter(req) });
+    if (!deleted) return res.status(404).json({ status: 404, message: "Damage record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ status: 200, message: "Deleted successfully" });
   } catch (err) { res.status(500).json({ status: 500, message: err.message }); }
@@ -2682,48 +2841,145 @@ Route.route("/delete-block-damage").post(async (req, res, next) => {
 
 Route.route("/block-sales").get(async (req, res, next) => {
   try {
-    const data = await BlockSales.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockSales.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/block-sales2").get(async (req, res, next) => {
   try {
-    const data = await BlockSales.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockSales.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/create-block-sales").post(async (req, res, next) => {
   try {
-    const branchId = req.body.branchId;
-    const doc = await BlockSales.create(req.body);
+    const targetBranch = resolveFactoryWriteBranchId(req);
+    const { skipStockCheck, ...rest } = req.body || {};
+    const clientName = String(rest.clientName || '').trim();
+    const blockType = String(rest.blockType || '').trim();
+    const qty = Number(rest.quantitySold ?? rest.quantity);
+    const pricePerUnit = Number(rest.pricePerUnit);
+    if (!clientName || !blockType) {
+      return res.status(400).json({ status: 400, message: "Client name and product are required." });
+    }
+    if (!Number.isFinite(qty) || qty <= 0) {
+      return res.status(400).json({ status: 400, message: "Quantity sold must be greater than 0." });
+    }
+    if (!Number.isFinite(pricePerUnit) || pricePerUnit < 0) {
+      return res.status(400).json({ status: 400, message: "Price per unit must be a valid non-negative number." });
+    }
+    if (!skipStockCheck) {
+      const stockInfo = await computeAvailableFactoryStock(targetBranch, blockType);
+      if (stockInfo.produced > 0 && qty > stockInfo.available) {
+        return res.status(400).json({
+          status: 400,
+          message: `Insufficient finished stock for "${blockType}". Available: ${Math.max(0, stockInfo.available)}, Requested: ${qty}.`,
+        });
+      }
+    }
+    const totalAmount = Number.isFinite(Number(rest.totalAmount)) && Number(rest.totalAmount) >= 0
+      ? Number(rest.totalAmount)
+      : Number((qty * pricePerUnit).toFixed(2));
+    const paymentStatus = rest.paymentStatus || 'Unpaid';
+    const paymentMethod = paymentStatus === 'Paid' ? (rest.paymentMethod || 'Cash') : (rest.paymentMethod || '');
+    const accountName = paymentStatus === 'Paid' ? String(rest.accountName || '').trim() : '';
+
+    const doc = await BlockSales.create({
+      ...rest,
+      clientName,
+      blockType,
+      quantity: qty,
+      quantitySold: qty,
+      pricePerUnit,
+      totalAmount,
+      paymentStatus,
+      paymentMethod,
+      accountName,
+      branchId: targetBranch,
+    });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200, message: "Saved successfully" });
   } catch (err) { next(err); }
 });
 Route.route("/update-block-sales/:id").put(async (req, res, next) => {
   try {
-    const doc = await BlockSales.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid sales ID." });
+    const scope = branchFilter(req);
+    const existing = await BlockSales.findOne({ _id: safeId, ...scope }).lean();
+    if (!existing) return res.status(404).json({ status: 404, message: "Sales record not found." });
+
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    if (updates.quantitySold !== undefined || updates.quantity !== undefined) {
+      const qty = Number(updates.quantitySold ?? updates.quantity);
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return res.status(400).json({ status: 400, message: "Quantity sold must be greater than 0." });
+      }
+      updates.quantity = qty;
+      updates.quantitySold = qty;
+      const targetType = updates.blockType || existing.blockType;
+      const stockInfo = await computeAvailableFactoryStock(existing.branchId || 'HQ', targetType, safeId);
+      if (stockInfo.produced > 0 && qty > stockInfo.available) {
+        return res.status(400).json({
+          status: 400,
+          message: `Insufficient finished stock for "${targetType}". Available: ${Math.max(0, stockInfo.available)}, Requested: ${qty}.`,
+        });
+      }
+    }
+    if (updates.pricePerUnit !== undefined) {
+      const ppu = Number(updates.pricePerUnit);
+      if (!Number.isFinite(ppu) || ppu < 0) {
+        return res.status(400).json({ status: 400, message: "Price per unit must be non-negative." });
+      }
+      updates.pricePerUnit = ppu;
+    }
+    const finalQty = updates.quantitySold ?? existing.quantitySold ?? existing.quantity ?? 0;
+    const finalPpu = updates.pricePerUnit ?? existing.pricePerUnit ?? 0;
+    if (updates.totalAmount === undefined || !Number.isFinite(Number(updates.totalAmount))) {
+      updates.totalAmount = Number((finalQty * finalPpu).toFixed(2));
+    }
+
+    const doc = await BlockSales.findOneAndUpdate(
+      { _id: safeId, ...scope },
+      { $set: updates },
+      { new: true }
+    );
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 
 // POST alias
-
 Route.route("/update-block-sales").post(async (req, res, next) => {
   try {
-    const { id, _id, ...rest } = req.body;
-    const docId = id || _id;
-    const doc = await BlockSales.findByIdAndUpdate(docId, { $set: rest }, { new: true });
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid sales ID." });
+    const scope = branchFilter(req);
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    if (updates.quantitySold !== undefined || updates.quantity !== undefined) {
+      const qty = Number(updates.quantitySold ?? updates.quantity);
+      if (!Number.isFinite(qty) || qty <= 0) {
+        return res.status(400).json({ status: 400, message: "Quantity sold must be greater than 0." });
+      }
+      updates.quantity = qty;
+      updates.quantitySold = qty;
+    }
+    const doc = await BlockSales.findOneAndUpdate(
+      { _id: safeId, ...scope },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Sales record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/delete-block-sales").post(async (req, res, next) => {
   try {
-    const { id } = req.body;
-    if (!id || id.length < 10) return res.json({ status: 200, message: "Invalid ID, skipping server delete" });
-    await BlockSales.findByIdAndDelete(id);
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid sales ID." });
+    const deleted = await BlockSales.findOneAndDelete({ _id: safeId, ...branchFilter(req) });
+    if (!deleted) return res.status(404).json({ status: 404, message: "Sales record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ status: 200, message: "Deleted successfully" });
   } catch (err) { res.status(500).json({ status: 500, message: err.message }); }
@@ -2734,53 +2990,67 @@ Route.route("/delete-block-sales").post(async (req, res, next) => {
 
 Route.route("/block-mixer").get(async (req, res, next) => {
   try {
-    const data = await BlockMixer.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockMixer.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/block-mixer2").get(async (req, res, next) => {
   try {
-    const data = await BlockMixer.find(branchFilter(req)).sort({ date: -1 }).allowDiskUse(true).lean();
+    const data = await BlockMixer.find(branchFilter(req, true)).sort({ date: -1 }).allowDiskUse(true).lean();
     res.json({ data, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/create-block-mixer").post(async (req, res, next) => {
   try {
-    const branchId = req.body.branchId || 'HQ';
+    const branchId = resolveFactoryWriteBranchId(req);
     let mixerRatePerSack = req.body.mixerRatePerSack;
-    if (mixerRatePerSack === undefined || mixerRatePerSack === null) {
-      const config = await BlockConfig.findOne({ branchId }).sort({ lastUpdated: -1 }).lean();
-      mixerRatePerSack = config?.mixerRatePerSack !== undefined ? config.mixerRatePerSack : 1000;
+    if (mixerRatePerSack === undefined || mixerRatePerSack === null || mixerRatePerSack === '') {
+      const config = await BlockConfig.findOne(buildHqAwareBranchScope(branchId)).sort({ lastUpdated: -1 }).lean();
+      mixerRatePerSack = config?.mixerRatePerSack !== undefined ? Number(config.mixerRatePerSack) : 300;
     }
-    const doc = await BlockMixer.create({ ...req.body, mixerRatePerSack });
+    const doc = await BlockMixer.create({ ...req.body, branchId, mixerRatePerSack: Number(mixerRatePerSack) || 300 });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200, message: "Saved successfully" });
   } catch (err) { next(err); }
 });
 Route.route("/update-block-mixer/:id").put(async (req, res, next) => {
   try {
-    const doc = await BlockMixer.findByIdAndUpdate(req.params.id, { $set: req.body }, { new: true });
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid mixer ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    const doc = await BlockMixer.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Mixer record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 
 // POST alias
-
 Route.route("/update-block-mixer").post(async (req, res, next) => {
   try {
-    const { id, _id, ...rest } = req.body;
-    const docId = id || _id;
-    const doc = await BlockMixer.findByIdAndUpdate(docId, { $set: rest }, { new: true });
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid mixer ID." });
+    const updates = stripUnsafeFactoryUpdate(req.body);
+    const doc = await BlockMixer.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updates },
+      { new: true }
+    );
+    if (!doc) return res.status(404).json({ status: 404, message: "Mixer record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ data: doc, status: 200 });
   } catch (err) { next(err); }
 });
 Route.route("/delete-block-mixer").post(async (req, res, next) => {
   try {
-    const { id } = req.body;
-    if (!id || id.length < 10) return res.json({ status: 200, message: "Invalid ID, skipping server delete" });
-    await BlockMixer.findByIdAndDelete(id);
+    const safeId = toSafeObjectId(req.body?.id || req.body?._id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid mixer ID." });
+    const deleted = await BlockMixer.findOneAndDelete({ _id: safeId, ...branchFilter(req) });
+    if (!deleted) return res.status(404).json({ status: 404, message: "Mixer record not found." });
     if (req.io) req.io.emit('blockDataChanged');
     res.json({ status: 200, message: "Deleted successfully" });
   } catch (err) { res.status(500).json({ status: 500, message: err.message }); }

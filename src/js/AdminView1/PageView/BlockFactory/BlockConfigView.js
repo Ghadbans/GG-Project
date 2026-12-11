@@ -21,6 +21,7 @@ import { useDispatch } from 'react-redux';
 import SaveIcon from '@mui/icons-material/Save';
 import { styled } from '@mui/material/styles';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { pickActiveBlockConfig, DEFAULT_LABOR_RATES } from '../../../utils/blockFactoryCalc';
 
 import { toast } from 'react-toastify';
 import ExcelJS from 'exceljs';
@@ -126,14 +127,11 @@ function BlockConfigView() {
                 // Fetch Config
                 const configRes = await axios.get(`${ENDPOINT_URL}/block-config`);
                 if (configRes.data?.data && configRes.data.data.length > 0) {
-                    const config = configRes.data?.data?.[0];
+                    const config = pickActiveBlockConfig(configRes.data.data);
                     if (!config.laborRates) {
-                        config.laborRates = {
-                            rate50_33: { perSack: 10000 },
-                            rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_sacks: 8, t3_rate: 19000, t4_sacks: 12, t4_rate: 21500, t5_rate: 24500 },
-                            rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_sacks: 7, t3_rate: 19000, t4_sacks: 10, t4_rate: 21500, t5_rate: 24500 },
-                            rate10_14_12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 }
-                        };
+                        config.laborRates = { ...DEFAULT_LABOR_RATES };
+                    } else {
+                        config.laborRates = { ...DEFAULT_LABOR_RATES, ...config.laborRates };
                     }
                     if (!config.mixerCapUnder4) config.mixerCapUnder4 = 13500;
                     if (config.mixerRatePerSack === undefined) config.mixerRatePerSack = 300;
@@ -312,7 +310,7 @@ function BlockConfigView() {
                                 machineNo: String(machine),
                                 blockType: String(bType || "Block 20"),
                                 damagedBlocks: qty,
-                                damageRate: 0,
+                                damageRate: Number(globalConfig?.damageRate) || 3000,
                                 synced: false,
                                 updateS: true
                             });
@@ -365,7 +363,7 @@ function BlockConfigView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Block Factory Pricing & Overheads</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Pricing & Overheads</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>

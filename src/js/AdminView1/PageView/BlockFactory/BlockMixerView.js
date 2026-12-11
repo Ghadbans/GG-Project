@@ -68,50 +68,63 @@ function BlockMixerView() {
     const [halfDay, setHalfDay] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
-    // Fetch Access
+    // Online States
+    const [allMixers, setAllMixers] = useState([]);
+    const [allRuns, setAllRuns] = useState([]);
+    const [globalConfig, setGlobalConfig] = useState(null);
+
+    const mixerWorkers = useMemo(
+        () => allMixers.filter(mw => mw.date === selectedDate),
+        [allMixers, selectedDate]
+    );
+
     const fetchMixerWorkers = async () => {
         try {
             const mixerRes = await axios.get(`${ENDPOINT_URL}/block-mixer`);
-            if (mixerRes.data.data) {
-                setMixerWorkers(mixerRes.data?.data?.filter(mw => mw.date === selectedDate));
+            if (Array.isArray(mixerRes.data?.data)) {
+                setAllMixers(mixerRes.data.data);
             }
         } catch (err) {
             console.error('Error fetching mixer workers:', err);
         }
     };
 
-    // Online States
-    const [mixerWorkers, setMixerWorkers] = useState([]);
-    const [allRuns, setAllRuns] = useState([]);
-    const [globalConfig, setGlobalConfig] = useState(null);
-
-    // Fetch Initial Data
+    // Fetch Initial Data once (no re-fetch on date change)
     useEffect(() => {
         const fetchInitialData = async () => {
             try {
                 // Fetch Access
                 const accRes = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
                 const userAccess = accRes.data?.data?.find(row => row.userID === user.data.id);
+                const isGG = user.data.userName === 'GG';
                 if (userAccess) {
-                    const blockAccess = userAccess.modules.find(m => m.moduleName === 'Block-Mixer')?.access;
-                    if (user.data.userName !== 'GG' && (!blockAccess || !blockAccess.createM)) {
-                        alert('You do not have permission to manage the Mixer Team.');
-                        navigate('/SideBlockFactory');
+                    const factoryAccess = userAccess.modules.find(m =>
+                        m.moduleName === 'Block-Factory' || m.moduleName === 'Factory' || m.moduleName === 'Block-Mixer'
+                    )?.access;
+                    if (!isGG && (!factoryAccess || (!factoryAccess.createM && !factoryAccess.readM))) {
+                        toast.error('You do not have permission to manage the Mixer Team.');
+                        navigate('/AdminHome');
                         return;
                     }
+                } else if (!isGG) {
+                    navigate('/AdminHome');
+                    return;
                 }
 
-                // Fetch Config
-                const configRes = await axios.get(`${ENDPOINT_URL}/block-config`);
-                if (configRes.data && configRes.data.data && Array.isArray(configRes.data.data)) {
+                const [configRes, empRes, prodRes, mixerRes] = await Promise.all([
+                    axios.get(`${ENDPOINT_URL}/block-config`),
+                    axios.get(`${ENDPOINT_URL}/employee`),
+                    axios.get(`${ENDPOINT_URL}/block-production`),
+                    axios.get(`${ENDPOINT_URL}/block-mixer`),
+                ]);
+
+                if (Array.isArray(configRes.data?.data)) {
                     const configArr = configRes.data.data;
                     const config = configArr.find(c => c.blockType === "GLOBAL") || configArr[0];
                     setGlobalConfig(config);
                 }
 
-                // Fetch Employees
-                const empRes = await axios.get(`${ENDPOINT_URL}/employee`);
-                const allEmployees = empRes.data.data;
+                const allEmployees = empRes.data?.data || [];
                 const factoryEmployees = allEmployees.filter(e => {
                     const isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
                     const isActive = e.status !== 'Fired' && e.status !== 'Resign';
@@ -119,19 +132,15 @@ function BlockMixerView() {
                 });
                 setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
 
-                // Fetch Productions (for worker availability check)
-                const prodRes = await axios.get(`${ENDPOINT_URL}/block-production`);
-                if (prodRes.data.data) setAllRuns(prodRes.data.data);
-
-                // Fetch Mixer Workers
-                await fetchMixerWorkers();
+                if (Array.isArray(prodRes.data?.data)) setAllRuns(prodRes.data.data);
+                if (Array.isArray(mixerRes.data?.data)) setAllMixers(mixerRes.data.data);
 
             } catch (err) {
                 console.error('Error fetching initial data:', err);
             }
         };
         if (user.data.id) fetchInitialData();
-    }, [user, navigate, selectedDate]);
+    }, [user, navigate]);
 
     const productionWorkersOnDate = useMemo(() => {
         const runsOnDate = allRuns.filter(r => dayjs(r.date).isSame(dayjs(selectedDate), 'day'));
@@ -198,8 +207,7 @@ function BlockMixerView() {
             if (serverId) {
                 await axios.post(`${ENDPOINT_URL}/delete-block-mixer`, { id: serverId });
             }
-            const res = await axios.get(`${ENDPOINT_URL}/block-mixer`);
-            if (res.data.data) setMixerWorkers(res.data?.data?.filter(mw => mw.date === selectedDate));
+            await fetchMixerWorkers();
             toast.success("Worker removed.");
         } catch (err) {
             toast.error("Error removing worker.");
@@ -212,7 +220,7 @@ function BlockMixerView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Mixer Team Management</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Mixer Team Management</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
@@ -302,7 +310,7 @@ function BlockMixerView() {
                                             </TableHead>
                                             <TableBody>
                                                 {mixerWorkers.map((w) => (
-                                                    <TableRow key={w.id}>
+                                                    <TableRow key={w._id || w.id}>
                                                         <TableCell>{w.workerName}</TableCell>
                                                         <TableCell>
                                                             <Chip
@@ -326,9 +334,8 @@ function BlockMixerView() {
                             </Paper>
 
                             <Box sx={{ mt: 3 }}>
-                                <Alert severity="warning" sx={{ border: '1px solid #ffcc80' }}>
-                                    <b>How it works:</b> Mixer workers are paid from a pool generated by machines with fewer than 3 workers.
-                                    Each 'missing' spot on a machine contributes one full worker share of that production run to this team.
+                                <Alert severity="info" sx={{ border: '1px solid #90caf9' }}>
+                                    <b>How it works:</b> Each active mixer worker is paid <b>Total Daily Sacks × {(globalConfig?.mixerRatePerSack ?? 300).toLocaleString()} FC/sack</b> (or 50% for Half Share).
                                 </Alert>
                             </Box>
                         </Grid>

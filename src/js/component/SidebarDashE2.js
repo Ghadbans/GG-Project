@@ -220,9 +220,9 @@ function SidebarDashE2({ onView, isSubmenu }) {
           </ListItemButton>
           <Divider />
           <ListSubheader component="div" inset>
-            Block Factory Menu
+            FACTORY Menu
           </ListSubheader>
-          <SideBlockFactory />
+          <SideBlockFactory grantAccess={grantAccess} user={user} />
         </div>
         : null}
     </>

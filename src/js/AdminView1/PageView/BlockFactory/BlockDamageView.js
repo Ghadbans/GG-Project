@@ -210,39 +210,54 @@ function BlockDamageView() {
 
     const handleSaveDamage = async () => {
         if (isSubmitting) return;
-        if (!damageData.productionId || damageData.damagedBlocks <= 0) {
+        if (!damageData.productionId || Number(damageData.damagedBlocks) <= 0) {
             toast.warning('Please select a production run and enter damage quantity.');
+            return;
+        }
+        if (selectedProd && Number(damageData.damagedBlocks) > Number(selectedProd.totalBlocks || 0)) {
+            toast.warning(`Damaged quantity (${damageData.damagedBlocks}) cannot exceed produced quantity (${selectedProd.totalBlocks}).`);
             return;
         }
         setIsSubmitting(true);
         try {
-            const record = { ...damageData, date: damageData.productionDate, damageRate: currentRate, synced: true, updateS: true };
+            const effectiveRate = editId && Number(damageData.damageRate) > 0
+                ? Number(damageData.damageRate)
+                : (currentRate || 3000);
+            const totalCost = Number(damageData.damagedBlocks) * effectiveRate;
+            const record = {
+                ...damageData,
+                date: damageData.productionDate || damageData.date,
+                damageRate: effectiveRate,
+                totalCost,
+                synced: true,
+                updateS: true
+            };
             const payload = { ...record };
             delete payload._id;
             delete payload.id;
 
             if (editId) {
                 const targetId = damageData._id || editId;
-                await axios.post(`${ENDPOINT_URL}/update-block-damage`, { id: targetId, ...payload });
+                await axios.put(`${ENDPOINT_URL}/update-block-damage/${targetId}`, payload);
                 toast.success('Damage record updated!');
                 setEditId(null);
             } else {
                 await axios.post(`${ENDPOINT_URL}/create-block-damage`, payload);
                 toast.success('Damage recorded!');
             }
-            
+
             // Refresh state without reload
             const updatedDamageRes = await axios.get(`${ENDPOINT_URL}/block-damage`);
             if (updatedDamageRes.data.data) setRawDamages(updatedDamageRes.data.data);
 
             setSelectedProd(null);
-            setDamageData({ 
-                ...damageData, // Keep the date and metadata
-                productionId: '', 
-                damagedBlocks: 0 
+            setDamageData({
+                ...damageData,
+                productionId: '',
+                damagedBlocks: 0
             });
         } catch (error) {
-            toast.error('Error saving damage record');
+            toast.error(error?.response?.data?.message || 'Error saving damage record');
         } finally {
             setIsSubmitting(false);
         }
@@ -274,7 +289,7 @@ function BlockDamageView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Block Damage Recording</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Damage Recording</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
@@ -514,7 +529,7 @@ function BlockDamageView() {
                                             {filteredDamages.length > 0 ? filteredDamages.map(d => {
                                                 const rate = d.damageRate || currentRate;
                                                 return (
-                                                    <TableRow key={d.id}>
+                                                    <TableRow key={d._id || d.id}>
                                                         <TableCell>{d.productionDate ? dayjs(d.productionDate).format('DD/MM/YYYY') : dayjs(d.date).format('DD/MM/YYYY')}</TableCell>
                                                         <TableCell>M{d.machineNo}</TableCell>
                                                         <TableCell>{d.blockType}</TableCell>
@@ -532,13 +547,15 @@ function BlockDamageView() {
                                                             <IconButton size="small" color="error" onClick={async () => {
                                                                 if (window.confirm('Delete this damage record?')) {
                                                                     const serverId = d._id || d.id;
+                                                                    const backup = [...rawDamages];
                                                                     try {
                                                                         setRawDamages(prev => prev.filter(item => (item._id || item.id) !== serverId));
                                                                         await axios.post(`${ENDPOINT_URL}/delete-block-damage`, { id: serverId });
                                                                         toast.success("Damage record deleted.");
                                                                     } catch (err) {
                                                                         console.error("Backend delete failed", err);
-                                                                        toast.error("Failed to delete record");
+                                                                        setRawDamages(backup);
+                                                                        toast.error(err?.response?.data?.message || "Failed to delete record");
                                                                     }
                                                                 }
                                                             }}>

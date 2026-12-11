@@ -86,6 +86,10 @@ function BlockSalesView() {
     };
 
     const [configs, setConfigs] = useState([]);
+    const [factoryProducts, setFactoryProducts] = useState([]);
+    const [bankAccounts, setBankAccounts] = useState([]);
+    const [canCreate, setCanCreate] = useState(true);
+    const [canDelete, setCanDelete] = useState(true);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -95,26 +99,34 @@ function BlockSalesView() {
                 const userAccess = accRes.data?.data?.find(row => row.userID === user.data.id);
                 const isGG = user.data.userName === 'GG';
                 if (userAccess) {
-                    const blockAccess = userAccess.modules.find(m => m.moduleName === 'Block-Factory')?.access;
+                    const blockAccess = userAccess.modules.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')?.access;
                     if (!isGG && !blockAccess?.readM) {
-                        toast.error("You don't have permission to access Block Sales.");
+                        toast.error("You don't have permission to access Factory Sales.");
                         navigate('/AdminHome');
+                        return;
                     }
+                    setCanCreate(isGG || Boolean(blockAccess?.createM));
+                    setCanDelete(isGG || Boolean(blockAccess?.deleteM));
                 } else if (!isGG) {
                     navigate('/AdminHome');
+                    return;
                 }
 
-                // Fetch Configs
-                const configRes = await axios.get(`${ENDPOINT_URL}/block-config`);
-                if (configRes.data && configRes.data.data && Array.isArray(configRes.data.data)) {
+                const [configRes, salesRes, prodRes, bankRes] = await Promise.all([
+                    axios.get(`${ENDPOINT_URL}/block-config`),
+                    axios.get(`${ENDPOINT_URL}/block-sales`),
+                    axios.get(`${ENDPOINT_URL}/factory-products`),
+                    axios.get(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`).catch(() => ({ data: { data: [] } })),
+                ]);
+
+                if (Array.isArray(configRes.data?.data)) {
                     const configArr = configRes.data.data;
                     const config = configArr.find(c => c.blockType === "GLOBAL") || configArr[0];
                     setConfigs(config);
                 }
-
-                // Fetch Sales
-                const salesRes = await axios.get(`${ENDPOINT_URL}/block-sales`);
-                if (salesRes.data.data) setRecentSales(salesRes.data.data);
+                if (Array.isArray(salesRes.data?.data)) setRecentSales(salesRes.data.data);
+                if (Array.isArray(prodRes.data?.data)) setFactoryProducts(prodRes.data.data);
+                if (Array.isArray(bankRes.data?.data)) setBankAccounts(bankRes.data.data);
 
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -127,9 +139,13 @@ function BlockSalesView() {
         date: dayjs().format('YYYY-MM-DD'),
         clientName: "",
         blockType: "",
+        productId: "",
         quantitySold: 0,
         pricePerUnit: 0,
-        totalAmount: 0
+        totalAmount: 0,
+        paymentStatus: "Paid",
+        paymentMethod: "Cash",
+        accountName: "Physical Cash"
     });
     const [recentSales, setRecentSales] = useState([]);
     // Unified Date range for sales logs - Start empty as requested
@@ -183,24 +199,83 @@ function BlockSalesView() {
 
     const handleInputChange = (field, value) => {
         const updatedData = { ...salesData, [field]: value };
-        if (field === 'quantitySold' || field === 'pricePerUnit') {
-            updatedData.totalAmount = parseFloat(updatedData.quantitySold) * parseFloat(updatedData.pricePerUnit);
+        if (field === 'blockType') {
+            const matched = factoryProducts.find(p => p.name === value);
+            if (matched) {
+                updatedData.productId = matched._id || '';
+                if (Number(matched.sellingPriceUSD) > 0 && (!editId || Number(updatedData.pricePerUnit) === 0)) {
+                    updatedData.pricePerUnit = Number(matched.sellingPriceUSD);
+                }
+            } else {
+                updatedData.productId = '';
+            }
+        }
+        if (field === 'paymentMethod') {
+            if (value === 'Cash') updatedData.accountName = 'Physical Cash';
+            else if (updatedData.accountName === 'Physical Cash') updatedData.accountName = '';
+        }
+        if (field === 'paymentStatus' && value === 'Unpaid') {
+            updatedData.accountName = '';
+        }
+        if (field === 'quantitySold' || field === 'pricePerUnit' || field === 'blockType') {
+            const qty = Number(updatedData.quantitySold) || 0;
+            const ppu = Number(updatedData.pricePerUnit) || 0;
+            updatedData.totalAmount = Number((qty * ppu).toFixed(2));
         }
         setSalesData(updatedData);
     };
 
     const handleSave = async () => {
         if (isSubmitting) return;
+        if (!canCreate) {
+            toast.error("You don't have permission to create or edit Factory Sales.");
+            return;
+        }
+        if (!String(salesData.clientName || '').trim()) {
+            toast.warning("Client name is required.");
+            return;
+        }
+        if (!String(salesData.blockType || '').trim()) {
+            toast.warning("Please select a product.");
+            return;
+        }
+        const qty = Number(salesData.quantitySold);
+        const ppu = Number(salesData.pricePerUnit);
+        if (!Number.isFinite(qty) || qty <= 0) {
+            toast.warning("Quantity sold must be greater than 0.");
+            return;
+        }
+        if (!Number.isFinite(ppu) || ppu < 0) {
+            toast.warning("Price per unit must be a valid non-negative number.");
+            return;
+        }
+        if (salesData.paymentStatus === 'Paid' && salesData.paymentMethod !== 'Cash' && !String(salesData.accountName || '').trim()) {
+            toast.warning("Please select a Bank / Mobile Money account for this paid sale.");
+            return;
+        }
         setIsSubmitting(true);
         try {
-            const record = { ...salesData, synced: true, updateS: true };
+            const totalAmount = Number((qty * ppu).toFixed(2));
+            const record = {
+                ...salesData,
+                clientName: String(salesData.clientName).trim(),
+                quantity: qty,
+                quantitySold: qty,
+                pricePerUnit: ppu,
+                totalAmount,
+                paymentStatus: salesData.paymentStatus || 'Paid',
+                paymentMethod: salesData.paymentStatus === 'Paid' ? (salesData.paymentMethod || 'Cash') : '',
+                accountName: salesData.paymentStatus === 'Paid' ? (salesData.accountName || (salesData.paymentMethod === 'Cash' ? 'Physical Cash' : '')) : '',
+                synced: true,
+                updateS: true
+            };
             const payload = { ...record };
             delete payload._id;
             delete payload.id;
 
             if (editId) {
                 const targetId = salesData._id || editId;
-                await axios.post(`${ENDPOINT_URL}/update-block-sales`, { id: targetId, ...payload });
+                await axios.put(`${ENDPOINT_URL}/update-block-sales/${targetId}`, payload);
                 toast.success("Sales record updated!");
             } else {
                 await axios.post(`${ENDPOINT_URL}/create-block-sales`, payload);
@@ -212,43 +287,51 @@ function BlockSalesView() {
             if (salesRes.data.data) setRecentSales(salesRes.data.data);
 
             setSalesData({
-                ...salesData, // Keep the date and meta
+                ...salesData,
                 clientName: "",
                 blockType: "",
+                productId: "",
                 quantitySold: 0,
                 pricePerUnit: 0,
-                totalAmount: 0
+                totalAmount: 0,
+                paymentStatus: "Paid",
+                paymentMethod: "Cash",
+                accountName: "Physical Cash"
             });
             setEditId(null);
         } catch (error) {
-            toast.error("Error saving record");
+            toast.error(error?.response?.data?.message || "Error saving record");
         } finally {
             setIsSubmitting(false);
         }
     };
 
     const handleEdit = (record) => {
-        setSalesData(record);
+        setSalesData({
+            ...record,
+            quantitySold: record.quantitySold ?? record.quantity ?? 0,
+            paymentStatus: record.paymentStatus || 'Paid',
+            paymentMethod: record.paymentMethod || 'Cash',
+            accountName: record.accountName || (record.paymentMethod === 'Cash' || !record.paymentMethod ? 'Physical Cash' : ''),
+        });
         setEditId(record._id || record.id);
         toast.info("Editing sales record.");
     };
 
     const handleDelete = async (r) => {
+        if (!canDelete) {
+            toast.error("You don't have permission to delete Factory Sales.");
+            return;
+        }
         if (window.confirm("Are you sure you want to delete this sales record?")) {
             const serverId = r._id || r.id;
             try {
-                if (typeof serverId === 'string' && serverId.length > 10) {
-                    try {
-                        await axios.post(`${ENDPOINT_URL}/delete-block-sales`, { id: serverId });
-                    } catch (err) {
-                        console.error("Backend delete failed", err);
-                    }
-                }
+                await axios.post(`${ENDPOINT_URL}/delete-block-sales`, { id: serverId });
                 const salesRes = await axios.get(`${ENDPOINT_URL}/block-sales`);
                 if (salesRes.data.data) setRecentSales(salesRes.data.data);
                 toast.success("Sales record deleted!");
             } catch (error) {
-                toast.error("Error deleting record.");
+                toast.error(error?.response?.data?.message || "Error deleting record.");
             }
         }
     };
@@ -259,7 +342,7 @@ function BlockSalesView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>Block Sales Tracking</Typography>
+                    <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>FACTORY — Sales Tracking</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
@@ -299,8 +382,11 @@ function BlockSalesView() {
                                         <TextField fullWidth label="Client Name" value={salesData.clientName} onChange={(e) => handleInputChange('clientName', e.target.value)} />
                                     </Grid>
                                     <Grid item xs={12} sm={4}>
-                                        <TextField fullWidth select label="Block Type" value={salesData.blockType} onChange={(e) => handleInputChange('blockType', e.target.value)}>
-                                            {["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"].map(b => (
+                                        <TextField fullWidth select label="Product" value={salesData.blockType} onChange={(e) => handleInputChange('blockType', e.target.value)}>
+                                            {(factoryProducts.length > 0
+                                                ? factoryProducts.filter(p => p.isActive !== false || p.name === salesData.blockType).map(p => p.name)
+                                                : ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]
+                                            ).map(b => (
                                                 <MenuItem key={b} value={b}>{b}</MenuItem>
                                             ))}
                                         </TextField>
@@ -314,6 +400,36 @@ function BlockSalesView() {
                                     <Grid item xs={12} sm={4}>
                                         <TextField fullWidth label="Total Amount ($)" value={salesData.totalAmount} InputProps={{ readOnly: true }} sx={{ backgroundColor: '#f9f9f9' }} />
                                     </Grid>
+                                    <Grid item xs={12} sm={4}>
+                                        <TextField fullWidth select label="Payment Status" value={salesData.paymentStatus || 'Paid'} onChange={(e) => handleInputChange('paymentStatus', e.target.value)}>
+                                            <MenuItem value="Paid">Paid</MenuItem>
+                                            <MenuItem value="Unpaid">Unpaid</MenuItem>
+                                        </TextField>
+                                    </Grid>
+                                    {salesData.paymentStatus !== 'Unpaid' && (
+                                        <>
+                                            <Grid item xs={12} sm={4}>
+                                                <TextField fullWidth select label="Payment Method" value={salesData.paymentMethod || 'Cash'} onChange={(e) => handleInputChange('paymentMethod', e.target.value)}>
+                                                    <MenuItem value="Cash">Cash</MenuItem>
+                                                    <MenuItem value="Bank">Bank Transfer</MenuItem>
+                                                    <MenuItem value="Mobile Money">Mobile Money</MenuItem>
+                                                </TextField>
+                                            </Grid>
+                                            <Grid item xs={12} sm={4}>
+                                                <TextField fullWidth select label="Account" value={salesData.accountName || ''} onChange={(e) => handleInputChange('accountName', e.target.value)}>
+                                                    {salesData.paymentMethod === 'Cash' ? (
+                                                        <MenuItem value="Physical Cash">Physical Cash</MenuItem>
+                                                    ) : (
+                                                        bankAccounts.map((acc) => (
+                                                            <MenuItem key={acc._id || acc.name} value={acc.name}>
+                                                                {acc.name} ({acc.type})
+                                                            </MenuItem>
+                                                        ))
+                                                    )}
+                                                </TextField>
+                                            </Grid>
+                                        </>
+                                    )}
                                 </Grid>
                                 <Button
                                     fullWidth
@@ -382,23 +498,29 @@ function BlockSalesView() {
                                                 <TableRow>
                                                     <TableCell sx={{ fontWeight: 'bold' }}>Date</TableCell>
                                                     <TableCell sx={{ fontWeight: 'bold' }}>Client</TableCell>
-                                                    <TableCell sx={{ fontWeight: 'bold' }}>Block</TableCell>
+                                                    <TableCell sx={{ fontWeight: 'bold' }}>Product</TableCell>
                                                     <TableCell align="right" sx={{ fontWeight: 'bold' }}>Qty</TableCell>
                                                     <TableCell align="right" sx={{ fontWeight: 'bold' }}>Amount</TableCell>
+                                                    <TableCell sx={{ fontWeight: 'bold' }}>Payment</TableCell>
                                                     <TableCell align="center" sx={{ fontWeight: 'bold' }}>Actions</TableCell>
                                                 </TableRow>
                                             </TableHead>
                                             <TableBody>
                                                 {filteredSales.map((row) => (
-                                                    <TableRow key={row.id}>
+                                                    <TableRow key={row._id || row.id}>
                                                         <TableCell>{dayjs(row.date).format('DD/MM/YYYY')}</TableCell>
                                                         <TableCell>{row.clientName}</TableCell>
                                                         <TableCell>{row.blockType}</TableCell>
-                                                        <TableCell align="right">{row.quantitySold}</TableCell>
+                                                        <TableCell align="right">{row.quantitySold ?? row.quantity ?? 0}</TableCell>
                                                         <TableCell align="right">{(row.totalAmount || 0).toLocaleString()} $</TableCell>
+                                                        <TableCell>
+                                                            {row.paymentStatus === 'Unpaid'
+                                                                ? 'Unpaid'
+                                                                : `${row.paymentMethod || 'Cash'}${row.accountName ? ` (${row.accountName})` : ''}`}
+                                                        </TableCell>
                                                         <TableCell align="center">
-                                                            <IconButton color="primary" size="small" onClick={() => handleEdit(row)}><EditIcon fontSize="small" /></IconButton>
-                                                            <IconButton color="error" size="small" onClick={() => handleDelete(row)}><DeleteIcon fontSize="small" /></IconButton>
+                                                            {canCreate && <IconButton color="primary" size="small" onClick={() => handleEdit(row)}><EditIcon fontSize="small" /></IconButton>}
+                                                            {canDelete && <IconButton color="error" size="small" onClick={() => handleDelete(row)}><DeleteIcon fontSize="small" /></IconButton>}
                                                         </TableCell>
                                                     </TableRow>
                                                 ))}

@@ -729,6 +729,46 @@ async function runTests() {
     'Technician Store renamed to Parts Catalog (Read-Only) with Technician price hiding and null-safe brand/description'
   );
 
+  // 2q. Generic FACTORY Module, Dynamic Products & Recipes, Sales Cash Tagging & Formula Hardening (Rule 163 / v3.7.67)
+  console.log('\n[Group 2q: Generic FACTORY Module, Dynamic Products & Formula Hardening (Rule 163)]');
+  const fpSchemaSrc163 = fs.readFileSync(path.join(__dirname, '../server/model/factoryProductSchema.js'), 'utf8');
+  assert(
+    fpSchemaSrc163.includes('expectedYieldMin') && fpSchemaSrc163.includes('recipe:') && fpSchemaSrc163.includes("enum: ['tiered', 'per_sack', 'per_unit']"),
+    'factoryProductSchema.js defines expectedYieldMin/Max, recipe[], and dynamic laborPricingMode'
+  );
+  const fpRouteSrc163 = fs.readFileSync(path.join(__dirname, '../server/routes/factoryProductRoutes.js'), 'utf8');
+  assert(
+    fpRouteSrc163.includes('delete-factory-product/:id') && fpRouteSrc163.includes('res.status(409)') && fpRouteSrc163.includes('seed-default-factory-products'),
+    'factoryProductRoutes.js enforces 409 safe-delete guard and idempotent default block seeding'
+  );
+  const routesSrc163 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(
+    routesSrc163.includes('computeAvailableFactoryStock') && routesSrc163.includes('buildHqAwareBranchScope') && routesSrc163.includes('stripUnsafeFactoryUpdate'),
+    'Routes.js hardens Factory routes with HQ-aware branchFilter, stock validation on sales, and safe updates'
+  );
+  const calcSrc163 = fs.readFileSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'), 'utf8');
+  assert(
+    calcSrc163.includes('const fullShare = (sacks * (Number(r50.perSack) || 0)) / spots;') &&
+    calcSrc163.includes('return isHalfDay ? fullShare / 2 : fullShare;') &&
+    calcSrc163.includes('d.productionId ? runsById.get(String(d.productionId))'),
+    'blockFactoryCalc.js fixes half-day 1.5x bug and prioritizes productionId damage matching'
+  );
+  const salesViewSrc163 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/BlockSalesView.js'), 'utf8');
+  const dailyExpSrc163 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+  const mobileDrawerSrc163 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+  assert(
+    salesViewSrc163.includes('paymentMethod') && salesViewSrc163.includes('accountName') && salesViewSrc163.includes('/factory-products'),
+    'BlockSalesView.js loads dynamic factory-products and tags paymentMethod/accountName'
+  );
+  assert(
+    dailyExpSrc163.includes('FACTORY Sales Cash Summary') && mobileDrawerSrc163.includes('/FactoryProductsView'),
+    'DailyExpenseAdminView displays non-double-counted FACTORY Sales Cash Summary and MobileDrawer exposes FACTORY menu'
+  );
+  assert(
+    fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/FactoryProductsView.js')),
+    'FactoryProductsView.js (Dynamic Products & Recipes Manager) exists'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
@@ -847,6 +887,61 @@ async function runTests() {
     );
     const bfCalcExists = fs.existsSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'));
     assert(bfCalcExists, 'Shared Block Factory labor utility src/js/utils/blockFactoryCalc.js exists');
+  }
+
+  // 7. Generic FACTORY Module, Dynamic Products & Recipes, Sales Cash Tagging & Formula Hardening (v3.7.67)
+  console.log('\n[Group 6: Generic FACTORY Module, Dynamic Products & Formula Hardening (v3.7.67)]');
+  {
+    const fpRes = await request({ path: '/endpoint/factory-products?branchId=HQ&autoSeed=false', method: 'GET', headers: authHeaders });
+    let fpJson = null;
+    try { fpJson = JSON.parse(fpRes.body); } catch (_) {}
+    assert(fpRes.statusCode === 200 && fpJson && Array.isArray(fpJson.data), `GET /endpoint/factory-products returns 200 OK & array (got ${fpRes.statusCode})`);
+
+    const icRes = await request({ path: '/endpoint/factory-inventory-counts?branchId=HQ', method: 'GET', headers: authHeaders });
+    let icJson = null;
+    try { icJson = JSON.parse(icRes.body); } catch (_) {}
+    assert(icRes.statusCode === 200 && icJson && Array.isArray(icJson.data), `GET /endpoint/factory-inventory-counts returns 200 OK & array (got ${icRes.statusCode})`);
+
+    const fpSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/factoryProductSchema.js'), 'utf8');
+    assert(
+      fpSchemaSrc.includes('expectedYieldMin') && fpSchemaSrc.includes('recipe:') && fpSchemaSrc.includes("enum: ['tiered', 'per_sack', 'per_unit']"),
+      'factoryProductSchema.js defines expectedYieldMin/Max, recipe[], and dynamic laborPricingMode'
+    );
+
+    const fpRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/factoryProductRoutes.js'), 'utf8');
+    assert(
+      fpRouteSrc.includes('delete-factory-product/:id') && fpRouteSrc.includes('res.status(409)') && fpRouteSrc.includes('seed-default-factory-products'),
+      'factoryProductRoutes.js enforces 409 safe-delete guard and idempotent default block seeding'
+    );
+
+    const routesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    assert(
+      routesSrc.includes('computeAvailableFactoryStock') && routesSrc.includes('buildHqAwareBranchScope') && routesSrc.includes('stripUnsafeFactoryUpdate'),
+      'Routes.js hardens Factory routes with HQ-aware branchFilter, stock validation on sales, and safe updates'
+    );
+
+    const calcSrc = fs.readFileSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'), 'utf8');
+    assert(
+      calcSrc.includes('const fullShare = (sacks * (Number(r50.perSack) || 0)) / spots;') &&
+      calcSrc.includes('return isHalfDay ? fullShare / 2 : fullShare;') &&
+      calcSrc.includes('d.productionId ? runsById.get(String(d.productionId))'),
+      'blockFactoryCalc.js fixes half-day 1.5x bug and prioritizes productionId damage matching'
+    );
+
+    const salesViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/BlockSalesView.js'), 'utf8');
+    assert(
+      salesViewSrc.includes('paymentMethod') && salesViewSrc.includes('accountName') && salesViewSrc.includes('/factory-products'),
+      'BlockSalesView.js loads dynamic factory-products and tags paymentMethod/accountName'
+    );
+
+    const dailyExpSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+    assert(
+      dailyExpSrc.includes('FACTORY Sales Cash Summary'),
+      'DailyExpenseAdminView.js displays non-double-counted FACTORY Sales Cash Summary in VIEW PER DAY'
+    );
+
+    const fpViewExists = fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/FactoryProductsView.js'));
+    assert(fpViewExists, 'FactoryProductsView.js (Dynamic Products & Recipes Manager) exists');
   }
 
   console.log('\n==========================================================');

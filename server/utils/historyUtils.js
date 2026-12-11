@@ -150,7 +150,7 @@ const MODULE_PATH_MAP = [
   { regex: /item|transfer-item/i, label: 'ITEM' },
   { regex: /expense/i, label: 'EXPENSE' },
   { regex: /\bpos\b|shop-pos/i, label: 'POS' },
-  { regex: /block/i, label: 'BLOCK FACTORY' },
+  { regex: /block|factory/i, label: 'FACTORY' },
   { regex: /payroll/i, label: 'PAYROLL' },
   { regex: /fleet/i, label: 'FLEET' },
   { regex: /inspection-report/i, label: 'INSPECTION REPORT' },

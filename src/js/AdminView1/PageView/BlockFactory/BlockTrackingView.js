@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { pickActiveBlockConfig, DEFAULT_POS_RATE } from '../../../utils/blockFactoryCalc';
 import { toast } from 'react-toastify';
 import {
     Container, Typography, Paper, Grid, Table, TableBody, TableCell,
@@ -66,6 +67,20 @@ function BlockTrackingView() {
         setActualCounts(prev => ({ ...prev, [type]: value }));
     };
 
+    const handleCountBlur = async (type, value) => {
+        if (value === '' || value === undefined || value === null) return;
+        const num = Math.max(0, parseInt(value, 10) || 0);
+        try {
+            await axios.post(`${ENDPOINT_URL}/upsert-factory-inventory-count`, {
+                blockType: type,
+                physicalCount: num,
+                dateUpdated: dayjs().format('YYYY-MM-DD')
+            });
+        } catch (err) {
+            console.error('Failed to persist physical count:', err);
+        }
+    };
+
     const toggleDrawer = () => setSideBar(prev => !prev);
 
     useEffect(() => {
@@ -94,26 +109,33 @@ function BlockTrackingView() {
     const [allSales, setAllSales] = useState([]);
     const [allDamages, setAllDamages] = useState([]);
     const [config, setConfig] = useState(null);
-    const [posRate, setPosRate] = useState(1);
+    const [posRate, setPosRate] = useState(DEFAULT_POS_RATE);
 
     const fetchAllData = async () => {
         try {
-            const [runs, sales, dmgs, cfg, rates] = await Promise.all([
+            const [runs, sales, dmgs, cfg, rates, countsRes] = await Promise.all([
                 axios.get(`${ENDPOINT_URL}/block-production`),
                 axios.get(`${ENDPOINT_URL}/block-sales`),
                 axios.get(`${ENDPOINT_URL}/block-damage`),
                 axios.get(`${ENDPOINT_URL}/block-config`),
-                axios.get(`${ENDPOINT_URL}/rateReturn`)
+                axios.get(`${ENDPOINT_URL}/rateReturn`),
+                axios.get(`${ENDPOINT_URL}/factory-inventory-counts`).catch(() => ({ data: { data: [] } })),
             ]);
 
             setRawRecentProductions(runs.data.data || []);
             setAllSales(sales.data.data || []);
             setAllDamages(dmgs.data.data || []);
-            if (cfg.data.data && cfg.data.data.length > 0) {
-                setConfig(cfg.data.data[cfg.data.data.length - 1]);
+            if (Array.isArray(cfg.data?.data) && cfg.data.data.length > 0) {
+                setConfig(pickActiveBlockConfig(cfg.data.data));
             }
-            if (rates.data.data && rates.data.data.length > 0) {
-                setPosRate(rates.data?.data?.[0]?.rateR || 1);
+            const parsedRate = parseFloat(rates.data?.data?.[0]?.rateR);
+            setPosRate(Number.isFinite(parsedRate) && parsedRate > 100 ? parsedRate : DEFAULT_POS_RATE);
+            if (Array.isArray(countsRes.data?.data)) {
+                const countMap = {};
+                countsRes.data.data.forEach((c) => {
+                    if (c.blockType) countMap[c.blockType] = c.physicalCount;
+                });
+                setActualCounts(countMap);
             }
         } catch (err) {
             console.error("Error fetching live data:", err);
@@ -303,11 +325,38 @@ function BlockTrackingView() {
         });
 
         const totalProducedInPeriod = productionsFiltered.reduce((s, p) => s + (p.totalBlocks || 0), 0);
-        const totalSoldInPeriod = salesFiltered.reduce((s, sl) => s + (parseInt(sl.quantitySold) || 0), 0);
+        const totalSoldInPeriod = salesFiltered.reduce((s, sl) => s + (parseInt(sl.quantitySold ?? sl.quantity) || 0), 0);
         const totalDamagedInPeriod = damagesFiltered.reduce((s, d) => s + (parseInt(d.damagedBlocks) || 0), 0);
         const totalSacksInPeriod = productionsFiltered.reduce((s, p) => s + (parseInt(p.sacksUsed) || 0), 0);
         const totalRevenueInPeriod = salesFiltered.reduce((s, sl) => s + (parseFloat(sl.totalAmount) || 0), 0);
         const totalCostInPeriod = productionsFiltered.reduce((s, p) => s + parseFloat(p.totalCost || 0), 0);
+
+        // Factory Sales Cash Summary (Paid sales grouped by Cash / Bank / Mobile Money account)
+        const cashBreakdown = {};
+        let paidSalesTotal = 0;
+        let unpaidSalesTotal = 0;
+        salesFiltered.forEach((sl) => {
+            const amt = parseFloat(sl.totalAmount) || 0;
+            if (sl.paymentStatus === 'Unpaid') {
+                unpaidSalesTotal += amt;
+            } else {
+                paidSalesTotal += amt;
+                const method = sl.paymentMethod || 'Cash';
+                const acc = sl.accountName || (method === 'Cash' ? 'Physical Cash' : method);
+                const key = `${method} — ${acc}`;
+                cashBreakdown[key] = (cashBreakdown[key] || 0) + amt;
+            }
+        });
+
+        // COGS of Sold Units (using period avgCost or all-time avgCost)
+        const cogsOfSold = salesFiltered.reduce((sum, sl) => {
+            const type = sl.blockType || "Unknown";
+            const qty = parseInt(sl.quantitySold ?? sl.quantity) || 0;
+            const pProd = producedInPeriod[type] || 0;
+            const pCost = costInPeriod[type] || 0;
+            const unitCost = pProd > 0 ? (pCost / pProd) : (allTimeAvgCostMap[type] || 0);
+            return sum + qty * unitCost;
+        }, 0);
 
         const filteredHistory = searchTerm ? productionsFiltered.filter(p =>
             (p.blockType || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -322,6 +371,11 @@ function BlockTrackingView() {
                 efficiency: totalSacksInPeriod > 0 ? (totalProducedInPeriod / totalSacksInPeriod).toFixed(1) : 0,
                 totalRevenue: totalRevenueInPeriod,
                 totalCost: totalCostInPeriod,
+                cogsOfSold,
+                grossProfitUSD: (totalRevenueInPeriod - cogsOfSold).toFixed(2),
+                paidSalesTotal,
+                unpaidSalesTotal,
+                cashBreakdown,
                 variableCost: productionsFiltered.reduce((s, p) => s + parseFloat(p.baseCostUSD || 0), 0),
                 fixedOverhead: productionsFiltered.reduce((s, p) => s + parseFloat(p.totalOverheadShareUSD || 0), 0),
                 netProfitUSD: (totalRevenueInPeriod - totalCostInPeriod).toFixed(2)
@@ -367,7 +421,7 @@ function BlockTrackingView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Block Factory Inventory & Analytics</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Inventory & Analytics</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
@@ -465,28 +519,53 @@ function BlockTrackingView() {
                         <Grid item xs={12} sm={6}>
                             <Card sx={{ bgcolor: '#e0f2f1', boxShadow: 2, border: '2px solid #004d40' }}>
                                 <CardContent>
-                                    <Typography color="textSecondary" gutterBottom>Estimated Profit (Period)</Typography>
-                                    <Typography variant="h4" sx={{ fontWeight: 'bold', color: ((stats.totalRevenue || 0) - (stats.totalCost || 0)) >= 0 ? 'success.main' : 'error.main' }}>
-                                        ${((stats.totalRevenue || 0) - (stats.totalCost || 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                    <Typography color="textSecondary" gutterBottom>Gross Profit on Sold Units (Period)</Typography>
+                                    <Typography variant="h4" sx={{ fontWeight: 'bold', color: parseFloat(stats.grossProfitUSD || 0) >= 0 ? 'success.main' : 'error.main' }}>
+                                        ${parseFloat(stats.grossProfitUSD || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </Typography>
-                                    <Typography variant="caption">Revenue - (Variable + Fixed Costs)</Typography>
+                                    <Typography variant="caption" display="block">
+                                        Revenue (${(stats.totalRevenue || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}) − COGS of Sold (${(stats.cogsOfSold || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })})
+                                    </Typography>
                                 </CardContent>
                             </Card>
                         </Grid>
 
                         <Grid item xs={12}>
+                            <Paper sx={{ p: 2, borderRadius: 2, boxShadow: 2, bgcolor: '#f3e5f5', border: '1px solid #ce93d8' }}>
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, alignItems: 'center', mb: 1 }}>
+                                    <Typography variant="subtitle1" fontWeight="bold" color="#6a1b9a">
+                                        Factory Sales Cash Summary (Period — Non-Double-Counted Reference)
+                                    </Typography>
+                                    <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                                        <Chip label={`Paid: $${(stats.paidSalesTotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} color="success" size="small" />
+                                        <Chip label={`Unpaid: $${(stats.unpaidSalesTotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} color="warning" size="small" />
+                                    </Box>
+                                </Box>
+                                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                                    {Object.keys(stats.cashBreakdown || {}).length === 0 ? (
+                                        <Typography variant="caption" color="textSecondary">No paid factory sales in this period.</Typography>
+                                    ) : (
+                                        Object.entries(stats.cashBreakdown).map(([label, amt]) => (
+                                            <Chip key={label} label={`${label}: $${amt.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} size="small" variant="outlined" sx={{ bgcolor: '#fff', fontWeight: 600 }} />
+                                        ))
+                                    )}
+                                </Box>
+                            </Paper>
+                        </Grid>
+
+                        <Grid item xs={12}>
                             <Paper sx={{ p: 2, borderRadius: 2, boxShadow: 3 }}>
-                                <Typography variant="h6" gutterBottom>Inventory by Block Type</Typography>
+                                <Typography variant="h6" gutterBottom>Inventory by Factory Product</Typography>
                                 <TableContainer>
                                     <Table>
                                         <TableHead sx={{ bgcolor: '#eee' }}>
                                             <TableRow>
-                                                <TableCell>Block Type</TableCell>
-                                                <TableCell align="right">Average Cost/Block ($)</TableCell>
-                                                <TableCell align="right">Produced</TableCell>
-                                                <TableCell align="right">Sold</TableCell>
-                                                <TableCell align="right">Damaged</TableCell>
-                                                <TableCell align="right" sx={{ fontWeight: 'bold' }}>In Stock</TableCell>
+                                                <TableCell>Product</TableCell>
+                                                <TableCell align="right">Avg Cost/Unit ($)</TableCell>
+                                                <TableCell align="right">Produced (Period)</TableCell>
+                                                <TableCell align="right">Sold (Period)</TableCell>
+                                                <TableCell align="right">Damaged (Period)</TableCell>
+                                                <TableCell align="right" sx={{ fontWeight: 'bold' }}>In Stock (All-Time)</TableCell>
                                                 <TableCell align="center" sx={{ fontWeight: 'bold', minWidth: 120 }}>Physical Count</TableCell>
                                                 <TableCell align="right" sx={{ fontWeight: 'bold' }}>Variance (Rest)</TableCell>
                                             </TableRow>
@@ -515,6 +594,7 @@ function BlockTrackingView() {
                                                             placeholder="Count"
                                                             value={actualCounts[row.type] !== undefined ? actualCounts[row.type] : ''}
                                                             onChange={(e) => handleCountChange(row.type, e.target.value)}
+                                                            onBlur={(e) => handleCountBlur(row.type, e.target.value)}
                                                             sx={{ width: '100px', bgcolor: '#fff', borderRadius: 1 }}
                                                         />
                                                     </TableCell>

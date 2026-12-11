@@ -3063,6 +3063,10 @@ function DailyExpenseAdminView() {
     _useState30 = DailyExpenseAdminView_slicedToArray(_useState29, 2),
     cashScope = _useState30[0],
     setCashScope = _useState30[1];
+  var _useState31 = (0,react.useState)([]),
+    _useState32 = DailyExpenseAdminView_slicedToArray(_useState31, 2),
+    factorySales = _useState32[0],
+    setFactorySales = _useState32[1];
   var fetchCashData = /*#__PURE__*/function () {
     var _ref10 = DailyExpenseAdminView_asyncToGenerator(function* () {
       try {
@@ -3082,7 +3086,7 @@ function DailyExpenseAdminView() {
     var fetchStaticData = /*#__PURE__*/function () {
       var _ref11 = DailyExpenseAdminView_asyncToGenerator(function* () {
         try {
-          var _resPO$data, _expenseResponse$data, _cashResponse$data, _rateResponse$data, _resPayRoll$data, _resPos$data;
+          var _resFactorySales$data, _resPO$data, _expenseResponse$data, _cashResponse$data, _rateResponse$data, _resPayRoll$data, _resPos$data;
           var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchaseOrder")).catch(() => ({
               data: {
                 data: []
@@ -3107,14 +3111,20 @@ function DailyExpenseAdminView() {
               data: {
                 data: []
               }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/block-sales")).catch(() => ({
+              data: {
+                data: []
+              }
             }))]),
-            _yield$Promise$all2 = DailyExpenseAdminView_slicedToArray(_yield$Promise$all, 6),
+            _yield$Promise$all2 = DailyExpenseAdminView_slicedToArray(_yield$Promise$all, 7),
             resPO = _yield$Promise$all2[0],
             expenseResponse = _yield$Promise$all2[1],
             cashResponse = _yield$Promise$all2[2],
             rateResponse = _yield$Promise$all2[3],
             resPayRoll = _yield$Promise$all2[4],
-            resPos = _yield$Promise$all2[5];
+            resPos = _yield$Promise$all2[5],
+            resFactorySales = _yield$Promise$all2[6];
+          setFactorySales(Array.isArray((_resFactorySales$data = resFactorySales.data) === null || _resFactorySales$data === void 0 ? void 0 : _resFactorySales$data.data) ? resFactorySales.data.data : []);
           setPurchaseOrder((((_resPO$data = resPO.data) === null || _resPO$data === void 0 ? void 0 : _resPO$data.data) || []).filter(row => row.status && row.status === 'Purchase'));
           setExpenses(((_expenseResponse$data = expenseResponse.data) === null || _expenseResponse$data === void 0 ? void 0 : _expenseResponse$data.data) || []);
           setCash(((_cashResponse$data = cashResponse.data) === null || _cashResponse$data === void 0 ? void 0 : _cashResponse$data.data) || []);
@@ -3234,20 +3244,20 @@ function DailyExpenseAdminView() {
     }
     setFilteredData(headers);
   }, [startDate, endDate]);
-  var _useState31 = (0,react.useState)([]),
-    _useState32 = DailyExpenseAdminView_slicedToArray(_useState31, 2),
-    expensesFiltered = _useState32[0],
-    setExpensesFiltered = _useState32[1];
-  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
-  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState33 = (0,react.useState)([]),
     _useState34 = DailyExpenseAdminView_slicedToArray(_useState33, 2),
-    payRollFiltered = _useState34[0],
-    setPayRollFiltered = _useState34[1];
+    expensesFiltered = _useState34[0],
+    setExpensesFiltered = _useState34[1];
+  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
+  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState35 = (0,react.useState)([]),
     _useState36 = DailyExpenseAdminView_slicedToArray(_useState35, 2),
-    posFiltered = _useState36[0],
-    setPosFiltered = _useState36[1];
+    payRollFiltered = _useState36[0],
+    setPayRollFiltered = _useState36[1];
+  var _useState37 = (0,react.useState)([]),
+    _useState38 = DailyExpenseAdminView_slicedToArray(_useState37, 2),
+    posFiltered = _useState38[0],
+    setPosFiltered = _useState38[1];
   // Expenses Filter
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
@@ -3347,42 +3357,42 @@ function DailyExpenseAdminView() {
     });
     setPosFiltered(totalExpenses);
   }, [startDate, endDate, posInfo]);
-  var _useState37 = (0,react.useState)(false),
-    _useState38 = DailyExpenseAdminView_slicedToArray(_useState37, 2),
-    open = _useState38[0],
-    setOpen = _useState38[1];
   var _useState39 = (0,react.useState)(false),
     _useState40 = DailyExpenseAdminView_slicedToArray(_useState39, 2),
-    openStatus = _useState40[0],
-    setOpenStatus = _useState40[1];
+    open = _useState40[0],
+    setOpen = _useState40[1];
   var _useState41 = (0,react.useState)(false),
     _useState42 = DailyExpenseAdminView_slicedToArray(_useState41, 2),
-    openOption = _useState42[0],
-    setOpenOption = _useState42[1];
+    openStatus = _useState42[0],
+    setOpenStatus = _useState42[1];
   var _useState43 = (0,react.useState)(false),
     _useState44 = DailyExpenseAdminView_slicedToArray(_useState43, 2),
-    openNextDay = _useState44[0],
-    setOpenNextDay = _useState44[1];
-  var _useState45 = (0,react.useState)(null),
+    openOption = _useState44[0],
+    setOpenOption = _useState44[1];
+  var _useState45 = (0,react.useState)(false),
     _useState46 = DailyExpenseAdminView_slicedToArray(_useState45, 2),
-    viewId = _useState46[0],
-    setViewId = _useState46[1];
+    openNextDay = _useState46[0],
+    setOpenNextDay = _useState46[1];
   var _useState47 = (0,react.useState)(null),
     _useState48 = DailyExpenseAdminView_slicedToArray(_useState47, 2),
-    viewIdStatus = _useState48[0],
-    setViewIdStatus = _useState48[1];
-  var _useState49 = (0,react.useState)(false),
+    viewId = _useState48[0],
+    setViewId = _useState48[1];
+  var _useState49 = (0,react.useState)(null),
     _useState50 = DailyExpenseAdminView_slicedToArray(_useState49, 2),
-    loading = _useState50[0],
-    setLoading = _useState50[1];
+    viewIdStatus = _useState50[0],
+    setViewIdStatus = _useState50[1];
   var _useState51 = (0,react.useState)(false),
     _useState52 = DailyExpenseAdminView_slicedToArray(_useState51, 2),
-    loadingOpenModal = _useState52[0],
-    setLoadingOpenModal = _useState52[1];
+    loading = _useState52[0],
+    setLoading = _useState52[1];
   var _useState53 = (0,react.useState)(false),
     _useState54 = DailyExpenseAdminView_slicedToArray(_useState53, 2),
-    ErrorOpenModal = _useState54[0],
-    setErrorOpenModal = _useState54[1];
+    loadingOpenModal = _useState54[0],
+    setLoadingOpenModal = _useState54[1];
+  var _useState55 = (0,react.useState)(false),
+    _useState56 = DailyExpenseAdminView_slicedToArray(_useState55, 2),
+    ErrorOpenModal = _useState56[0],
+    setErrorOpenModal = _useState56[1];
   var handleOpenView = id => {
     setOpen(true);
     setViewId(id);
@@ -3431,22 +3441,22 @@ function DailyExpenseAdminView() {
     }();
     fetchId();
   }, [viewId]);
-  var _useState55 = (0,react.useState)(''),
-    _useState56 = DailyExpenseAdminView_slicedToArray(_useState55, 2),
-    statusInfo = _useState56[0],
-    setStatusInfo = _useState56[1];
-  var _useState57 = (0,react.useState)(0),
+  var _useState57 = (0,react.useState)(''),
     _useState58 = DailyExpenseAdminView_slicedToArray(_useState57, 2),
-    restInfoFC = _useState58[0],
-    setRestInfoFc = _useState58[1];
+    statusInfo = _useState58[0],
+    setStatusInfo = _useState58[1];
   var _useState59 = (0,react.useState)(0),
     _useState60 = DailyExpenseAdminView_slicedToArray(_useState59, 2),
-    restInfoUSD = _useState60[0],
-    setRestInfoUSD = _useState60[1];
+    restInfoFC = _useState60[0],
+    setRestInfoFc = _useState60[1];
   var _useState61 = (0,react.useState)(0),
     _useState62 = DailyExpenseAdminView_slicedToArray(_useState61, 2),
-    indexId = _useState62[0],
-    setIndexId = _useState62[1];
+    restInfoUSD = _useState62[0],
+    setRestInfoUSD = _useState62[1];
+  var _useState63 = (0,react.useState)(0),
+    _useState64 = DailyExpenseAdminView_slicedToArray(_useState63, 2),
+    indexId = _useState64[0],
+    setIndexId = _useState64[1];
   (0,react.useEffect)(() => {
     var fetchId = /*#__PURE__*/function () {
       var _ref16 = DailyExpenseAdminView_asyncToGenerator(function* () {
@@ -3534,10 +3544,10 @@ function DailyExpenseAdminView() {
       return _ref17.apply(this, arguments);
     };
   }();
-  var _useState63 = (0,react.useState)([]),
-    _useState64 = DailyExpenseAdminView_slicedToArray(_useState63, 2),
-    filterTotal2 = _useState64[0],
-    setFilterTotal2 = _useState64[1];
+  var _useState65 = (0,react.useState)([]),
+    _useState66 = DailyExpenseAdminView_slicedToArray(_useState65, 2),
+    filterTotal2 = _useState66[0],
+    setFilterTotal2 = _useState66[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3547,10 +3557,10 @@ function DailyExpenseAdminView() {
     });
     setFilterTotal2(totalExpenses);
   }, [startDate, endDate, cash]);
-  var _useState65 = (0,react.useState)([]),
-    _useState66 = DailyExpenseAdminView_slicedToArray(_useState65, 2),
-    filterTotalPayment = _useState66[0],
-    setFilterTotalPayment = _useState66[1];
+  var _useState67 = (0,react.useState)([]),
+    _useState68 = DailyExpenseAdminView_slicedToArray(_useState67, 2),
+    filterTotalPayment = _useState68[0],
+    setFilterTotalPayment = _useState68[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3750,10 +3760,10 @@ function DailyExpenseAdminView() {
   var returnAmountUSD = Number(returnUSD) + Number(restInfoUSD);
   var restFC = RemainingFC - returnAmountFC;
   var restUSD = RemainingUSD - returnAmountUSD;
-  var _useState67 = (0,react.useState)([]),
-    _useState68 = DailyExpenseAdminView_slicedToArray(_useState67, 2),
-    amount1 = _useState68[0],
-    setAmount1 = _useState68[1];
+  var _useState69 = (0,react.useState)([]),
+    _useState70 = DailyExpenseAdminView_slicedToArray(_useState69, 2),
+    amount1 = _useState70[0],
+    setAmount1 = _useState70[1];
   var addItem1 = () => {
     setAmount1([...amount1, {
       idRow: (0,v4/* default */.A)(),
@@ -3842,22 +3852,22 @@ function DailyExpenseAdminView() {
     setValue3(changeValue);
     localStorage.setItem('TabViewExpensesMonthlyInfo', changeValue);
   };
-  var _useState69 = (0,react.useState)(''),
-    _useState70 = DailyExpenseAdminView_slicedToArray(_useState69, 2),
-    search = _useState70[0],
-    setSearch = _useState70[1];
   var _useState71 = (0,react.useState)(''),
     _useState72 = DailyExpenseAdminView_slicedToArray(_useState71, 2),
-    debouncedSearch = _useState72[0],
-    setDebouncedSearch = _useState72[1];
-  var _useState73 = (0,react.useState)(""),
+    search = _useState72[0],
+    setSearch = _useState72[1];
+  var _useState73 = (0,react.useState)(''),
     _useState74 = DailyExpenseAdminView_slicedToArray(_useState73, 2),
-    search2 = _useState74[0],
-    setSearch2 = _useState74[1];
-  var _useState75 = (0,react.useState)(''),
+    debouncedSearch = _useState74[0],
+    setDebouncedSearch = _useState74[1];
+  var _useState75 = (0,react.useState)(""),
     _useState76 = DailyExpenseAdminView_slicedToArray(_useState75, 2),
-    debouncedSearch2 = _useState76[0],
-    setDebouncedSearch2 = _useState76[1];
+    search2 = _useState76[0],
+    setSearch2 = _useState76[1];
+  var _useState77 = (0,react.useState)(''),
+    _useState78 = DailyExpenseAdminView_slicedToArray(_useState77, 2),
+    debouncedSearch2 = _useState78[0],
+    setDebouncedSearch2 = _useState78[1];
   (0,react.useEffect)(() => {
     var handler = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(handler);
@@ -3894,10 +3904,10 @@ function DailyExpenseAdminView() {
   var RowCash = props => {
     var _row$Create;
     var row = props.row;
-    var _useState77 = (0,react.useState)(false),
-      _useState78 = DailyExpenseAdminView_slicedToArray(_useState77, 2),
-      openRow = _useState78[0],
-      setOpenRow = _useState78[1];
+    var _useState79 = (0,react.useState)(false),
+      _useState80 = DailyExpenseAdminView_slicedToArray(_useState79, 2),
+      openRow = _useState80[0],
+      setOpenRow = _useState80[1];
     var dual = (0,DailyCashModal/* computeDualCashSummary */.lc)(row.amount);
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
       sx: {
@@ -4045,10 +4055,10 @@ function DailyExpenseAdminView() {
   var Row = props => {
     var _filterTotal2$, _filterTotal2$2;
     var row = props.row;
-    var _useState79 = (0,react.useState)(true),
-      _useState80 = DailyExpenseAdminView_slicedToArray(_useState79, 2),
-      open = _useState80[0],
-      setOpen = _useState80[1];
+    var _useState81 = (0,react.useState)(true),
+      _useState82 = DailyExpenseAdminView_slicedToArray(_useState81, 2),
+      open = _useState82[0],
+      setOpen = _useState82[1];
     var rowIsoDate = dayjs_min_default()(row).format('YYYY-MM-DD');
     var scopeLabel = cashScope === 'CASH' ? 'Physical Cash Only' : cashScope === 'BANK' ? 'Bank / Mobile Money Only' : 'All Liquid Funds (Physical Cash + Bank / Mobile Money)';
     var cellStyle = {
@@ -5397,7 +5407,80 @@ function DailyExpenseAdminView() {
     }
   }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     onClick: () => handleOpenView(row2._id)
-  }, /*#__PURE__*/react.createElement(Edit/* default */.A, null))))) : '')))), /*#__PURE__*/react.createElement("div", null)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react.createElement(Edit/* default */.A, null))))) : '')))), /*#__PURE__*/react.createElement("div", null)), (() => {
+    var dayKey = dayjs_min_default()(startDate).format('YYYY-MM-DD');
+    var daySales = (factorySales || []).filter(s => dayjs_min_default()(s.date).format('YYYY-MM-DD') === dayKey);
+    if (daySales.length === 0) return null;
+    var byAcc = {};
+    var paidTotal = 0;
+    var unpaidTotal = 0;
+    daySales.forEach(s => {
+      var amt = parseFloat(s.totalAmount) || 0;
+      if (s.paymentStatus === 'Unpaid') {
+        unpaidTotal += amt;
+      } else {
+        paidTotal += amt;
+        var method = s.paymentMethod || 'Cash';
+        var acc = s.accountName || (method === 'Cash' ? 'Physical Cash' : method);
+        var label = "".concat(method, " (").concat(acc, ")");
+        byAcc[label] = (byAcc[label] || 0) + amt;
+      }
+    });
+    return /*#__PURE__*/react.createElement("div", {
+      style: {
+        background: '#f3e5f5',
+        border: '1px solid #ce93d8',
+        borderRadius: 6,
+        padding: '8px 12px',
+        marginBottom: 8,
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 10,
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react.createElement("strong", {
+      style: {
+        color: '#6a1b9a',
+        fontSize: 13
+      }
+    }, "FACTORY Sales Cash Summary (", dayjs_min_default()(startDate).format('DD/MM/YYYY'), ", Reference Only):"), /*#__PURE__*/react.createElement("span", {
+      style: {
+        fontSize: 12,
+        fontWeight: 700,
+        color: '#2e7d32'
+      }
+    }, "Paid: $", paidTotal.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })), unpaidTotal > 0 && /*#__PURE__*/react.createElement("span", {
+      style: {
+        fontSize: 12,
+        fontWeight: 700,
+        color: '#ed6c02'
+      }
+    }, "Unpaid: $", unpaidTotal.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })), Object.entries(byAcc).map(_ref19 => {
+      var _ref20 = DailyExpenseAdminView_slicedToArray(_ref19, 2),
+        k = _ref20[0],
+        v = _ref20[1];
+      return /*#__PURE__*/react.createElement("span", {
+        key: k,
+        style: {
+          fontSize: 12,
+          background: '#fff',
+          border: '1px solid #ce93d8',
+          borderRadius: 12,
+          padding: '2px 8px',
+          fontWeight: 600
+        }
+      }, k, ": $", v.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }));
+    }));
+  })(), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       height: 'calc(100vh - 270px)',
       width: '100%',
@@ -5497,7 +5580,7 @@ function DailyExpenseAdminView() {
     userName: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '',
     allCashDocs: cash,
     onSaved: /*#__PURE__*/DailyExpenseAdminView_asyncToGenerator(function* () {
-      (0,apiCache/* invalidateCache */.gm)('/cash');
+      ;(0,apiCache/* invalidateCache */.gm)('/cash');
       yield fetchCashData();
     })
   }), /*#__PURE__*/react.createElement(Modal/* default */.A, {

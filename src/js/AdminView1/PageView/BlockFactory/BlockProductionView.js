@@ -30,6 +30,14 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import {
+    calculateWorkerShare as sharedCalculateWorkerShare,
+    pickActiveBlockConfig,
+    findProductForRecord,
+    computeExpectedYield,
+    DEFAULT_POS_RATE,
+    DEFAULT_MIXER_RATE,
+} from '../../../utils/blockFactoryCalc';
 
 dayjs.extend(customParseFormat);
 
@@ -115,10 +123,11 @@ function BlockProductionView() {
     const fetchPosRate = async () => {
         try {
             const res = await axios.get(`${ENDPOINT_URL}/rateReturn`);
-            return parseFloat(res.data.data[0]?.rateR) || 1;
+            const val = parseFloat(res.data?.data?.[0]?.rateR);
+            return Number.isFinite(val) && val > 100 ? val : DEFAULT_POS_RATE;
         } catch (err) {
             console.error('Error fetching rate:', err);
-            return 2800; // Fallback
+            return DEFAULT_POS_RATE;
         }
     };
     const [productionData, setProductionData] = useState({
@@ -148,7 +157,9 @@ function BlockProductionView() {
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     const [configs, setConfigs] = useState(null);
+    const [factoryProducts, setFactoryProducts] = useState([]);
     const [rawRecentProductions, setRawRecentProductions] = useState([]);
+    const [allMixerRecords, setAllMixerRecords] = useState([]);
     const [dailyProductions, setDailyProductions] = useState([]);
     const [dailyMixerWorkers, setDailyMixerWorkers] = useState([]);
 
@@ -159,20 +170,22 @@ function BlockProductionView() {
         const rate = await fetchPosRate();
         setPosRate(rate);
         try {
-            // Fetch Config
-            const configRes = await axios.get(`${ENDPOINT_URL}/block-config`);
-            if (configRes.data && configRes.data.data && Array.isArray(configRes.data.data)) {
-                const configArr = configRes.data.data;
-                const config = configArr.find(c => c.blockType === "GLOBAL") || configArr[0];
-                setConfigs(config);
+            const [configRes, prodRes, empRes, mixerRes, productsRes] = await Promise.all([
+                axios.get(`${ENDPOINT_URL}/block-config`),
+                axios.get(`${ENDPOINT_URL}/block-production`),
+                axios.get(`${ENDPOINT_URL}/employee`),
+                axios.get(`${ENDPOINT_URL}/block-mixer`).catch(() => ({ data: { data: [] } })),
+                axios.get(`${ENDPOINT_URL}/factory-products`).catch(() => ({ data: { data: [] } })),
+            ]);
+
+            if (Array.isArray(configRes.data?.data)) {
+                setConfigs(pickActiveBlockConfig(configRes.data.data));
             }
+            if (Array.isArray(prodRes.data?.data)) setRawRecentProductions(prodRes.data.data);
+            if (Array.isArray(mixerRes.data?.data)) setAllMixerRecords(mixerRes.data.data);
+            if (Array.isArray(productsRes.data?.data)) setFactoryProducts(productsRes.data.data);
 
-            // Fetch Recent Productions for Logs
-            const prodRes = await axios.get(`${ENDPOINT_URL}/block-production`);
-            if (prodRes.data.data) setRawRecentProductions(prodRes.data.data);
-
-            const res = await axios.get(`${ENDPOINT_URL}/employee`);
-            const allEmployees = res.data.data;
+            const allEmployees = empRes.data?.data || [];
             const uniqueNames = new Set();
             const factoryEmployees = allEmployees.filter(e => {
                 const isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
@@ -195,43 +208,14 @@ function BlockProductionView() {
 
     // Update Daily states when date or raw data changes
     useEffect(() => {
-        if (rawRecentProductions.length > 0) {
-            setDailyProductions(rawRecentProductions.filter(p => p.date === productionData.date));
-        }
-    }, [productionData.date, rawRecentProductions]);
+        setDailyProductions(rawRecentProductions.filter(p => p.date === productionData.date));
+        setDailyMixerWorkers(allMixerRecords.filter(m => m.date === productionData.date));
+    }, [productionData.date, rawRecentProductions, allMixerRecords]);
 
-    // Per-worker share calculator (mirrors WorkerPaymentView logic)
-    const calculateWorkerShare = (typeStr, s, e, half) => {
-        const rates = configs?.laborRates || {
-            rate50_33: { perSack: 10000 },
-            rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_sacks: 8, t3_rate: 19000, t4_sacks: 12, t4_rate: 21500, t5_rate: 24500 },
-            rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_sacks: 7, t3_rate: 19000, t4_sacks: 10, t4_rate: 21500, t5_rate: 24500 },
-            rate14: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 },
-            rate12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 },
-            rate10: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 }
-        };
-        if (!typeStr) return 0;
-        if (typeStr.includes('50') || typeStr.includes('33')) {
-            const tot = s * rates.rate50_33.perSack;
-            return half ? tot / 2 : tot / Math.max(e, 1);
-        }
-        let rt = null, limitSacks = 0;
-        if (typeStr.includes('20')) { rt = rates?.rate20 || {}; }
-        else if (typeStr.includes('15')) { rt = rates?.rate15 || {}; }
-        else if (typeStr.includes('14')) { rt = rates?.rate14 || rates?.rate10_14_12 || {}; }
-        else if (typeStr.includes('12')) { rt = rates?.rate12 || rates?.rate10_14_12 || {}; }
-        else if (typeStr.includes('10')) { rt = rates?.rate10 || rates?.rate10_14_12 || {}; }
-        else return 0;
-
-        limitSacks = rt.t2_sacks || 0;
-        const effectiveSacks = half ? Math.min(s, limitSacks) : s;
-        let rate = 0;
-        if (effectiveSacks <= (rt.t1_sacks || 0)) rate = (rt.t1_rate || 0) * s;
-        else if (effectiveSacks <= (rt.t2_sacks || 0)) rate = rt.t2_rate || 0;
-        else if (effectiveSacks === (rt.t3_sacks || 0)) rate = rt.t3_rate || 0;
-        else if (effectiveSacks <= (rt.t4_sacks || 0)) rate = rt.t4_rate || 0;
-        else rate = rt.t5_rate || 0;
-        return half ? rate / 2 : rate;
+    // Unified per-worker share calculator (supports dynamic FactoryProducts + legacy types)
+    const calculateWorkerShare = (typeStr, s, e, half, totalUnits = 0) => {
+        const prodDoc = findProductForRecord(factoryProducts, { blockType: typeStr });
+        return sharedCalculateWorkerShare(typeStr, s, e || prodDoc?.standardSpots || 3, half, configs?.laborRates, prodDoc, totalUnits);
     };
 
     const recentProductions = useMemo(() => {
@@ -274,9 +258,10 @@ function BlockProductionView() {
                 return { ...r, totalCost: parseFloat(r.totalCost).toFixed(2) };
             }
 
-            const cM3 = ((r.concasseWheelbarrows || 0) * (r.sacksUsed || 0)) / 15;
-            const gM3 = ((r.gravelWheelbarrows || 0) * (r.sacksUsed || 0)) / 15;
-            const sM3 = ((r.sandWheelbarrows || 0) * (r.sacksUsed || 0)) / 15;
+            const wbFactor = pricing?.wheelbarrowPerM3 || 15;
+            const cM3 = ((r.concasseWheelbarrows || 0) * (r.sacksUsed || 0)) / wbFactor;
+            const gM3 = ((r.gravelWheelbarrows || 0) * (r.sacksUsed || 0)) / wbFactor;
+            const sM3 = ((r.sandWheelbarrows || 0) * (r.sacksUsed || 0)) / wbFactor;
             
             // 1. Labor Calculation (Prioritize saved laborPot for historical accuracy)
             const opShare = r.operatorName ? calculateWorkerShare(r.blockType, r.sacksUsed, 3, !!r.halfDayOperator) : 0;
@@ -360,7 +345,9 @@ function BlockProductionView() {
 
     const alreadyAssigned = useMemo(() => {
         const names = new Set();
+        const editingId = productionData._id || productionData.id;
         dailyProductions.forEach(r => {
+            if (editingId && String(r._id || r.id) === String(editingId)) return;
             if (r.operatorName) names.add(r.operatorName);
             if (r.helper1) names.add(r.helper1);
             if (r.helper2) names.add(r.helper2);
@@ -370,7 +357,7 @@ function BlockProductionView() {
             if (mw.workerName) names.add(mw.workerName);
         });
         return names;
-    }, [dailyProductions, dailyMixerWorkers]);
+    }, [dailyProductions, dailyMixerWorkers, productionData._id, productionData.id]);
 
     const getAvailableEmployees = (currentField) => {
         const currentSelections = [
@@ -423,6 +410,21 @@ function BlockProductionView() {
 
     const handlePersonnelChange = (field, value) => {
         const updated = { ...productionData, [field]: value };
+        if (field === 'blockType') {
+            const matched = findProductForRecord(factoryProducts, { blockType: value });
+            if (matched) {
+                updated.productId = matched._id || '';
+                const recipe = Array.isArray(matched.recipe) ? matched.recipe : [];
+                const concasse = recipe.find(r => /concasse|crushed|aggregate|0-5/i.test(r.materialName || ''));
+                const gravel = recipe.find(r => /gravel|gravier/i.test(r.materialName || ''));
+                const sand = recipe.find(r => /sand|sable/i.test(r.materialName || ''));
+                if (concasse && Number(concasse.qtyPerBatch) > 0) updated.concasseWheelbarrows = Number(concasse.qtyPerBatch);
+                if (gravel) updated.gravelWheelbarrows = Number(gravel.qtyPerBatch) || 0;
+                if (sand) updated.sandWheelbarrows = Number(sand.qtyPerBatch) || 0;
+            } else {
+                updated.productId = '';
+            }
+        }
         updated.laborPot = computeActualPot(updated);
         setProductionData(updated);
     };
@@ -484,12 +486,15 @@ function BlockProductionView() {
 
             const posRate = await fetchPosRate();
             const actualLaborPot = computeActualPot(productionData); // crew-only
-            const mixerShare = (productionData.sacksUsed || 0) * (configs?.mixerRatePerSack || 300);
+            const mixerWorkersOnDay = allMixerRecords.filter(m => m.date === productionData.date);
+            const weightedMixerCount = mixerWorkersOnDay.length > 0
+                ? mixerWorkersOnDay.reduce((sum, m) => sum + (m.halfDay ? 0.5 : 1), 0)
+                : 1;
+            const mixerShare = (productionData.sacksUsed || 0) * (configs?.mixerRatePerSack || DEFAULT_MIXER_RATE) * weightedMixerCount;
             const totalLaborFC = actualLaborPot + mixerShare;
             const laborPotUSD = totalLaborFC / posRate;
 
-            // Overhead Calculation (v2.5.9-STABLE)
-            // Distribute total daily overhead across all machine runs for this specific date
+            // Overhead Calculation (v3.7.67 — include current machine so 2nd/3rd machine doesn't double-count)
             const dailyOverhead = configs ? (
                 (parseFloat(configs.rentPrice) || 0) +
                 (parseFloat(configs.taxesPrice) || 0) +
@@ -500,28 +505,40 @@ function BlockProductionView() {
                 (parseFloat(configs.staffWages) || 0)
             ) / 26 : 0;
 
-            // Stable Overhead Allocation (DIVIDE BY NUMBER OF MACHINES)
-            const machinesOnDateSnapshot = new Set(rawRecentProductions.filter(rec => rec.date === productionData.date).map(rec => rec.machineNo));
+            const machinesOnDateSnapshot = new Set(
+                rawRecentProductions.filter(rec => rec.date === productionData.date).map(rec => rec.machineNo)
+            );
+            if (productionData.machineNo) machinesOnDateSnapshot.add(productionData.machineNo);
             const totalMachinesOnDate = Math.max(machinesOnDateSnapshot.size, 1);
             const overheadShare = dailyOverhead / totalMachinesOnDate;
 
+            const matchedProduct = findProductForRecord(factoryProducts, productionData);
+            const expectedYield = computeExpectedYield(matchedProduct, productionData.sacksUsed);
+            const yieldVariance = expectedYield.min > 0 ? totalBlocks - expectedYield.min : 0;
+
             const serverId = productionData.id || productionData._id;
-            const payload = { 
-                ...productionData, 
-                totalBlocks, 
-                concasseM3, 
-                gravelM3, 
-                sandM3, 
-                laborPotUSD, 
+            const payload = {
+                ...productionData,
+                productId: matchedProduct?._id || productionData.productId || '',
+                recipeSnapshot: Array.isArray(matchedProduct?.recipe) ? matchedProduct.recipe : [],
+                expectedYieldMin: expectedYield.min,
+                expectedYieldMax: expectedYield.max,
+                yieldVariance,
+                totalBlocks,
+                concasseM3,
+                gravelM3,
+                sandM3,
+                laborPot: actualLaborPot,
+                laborPotUSD,
                 totalMatCost,
                 overheadSnapshot: overheadShare,
-                totalCost: (totalMatCost + laborPotUSD + overheadShare) // Persist the FULL cost
+                totalCost: (totalMatCost + laborPotUSD + overheadShare)
             };
-            
+
             if (serverId) {
                 payload.id = serverId;
                 payload._id = serverId;
-                await axios.post(`${ENDPOINT_URL}/update-block-production`, payload);
+                await axios.put(`${ENDPOINT_URL}/update-block-production/${serverId}`, payload);
                 toast.success("Production run updated successfully!");
             } else {
                 await axios.post(`${ENDPOINT_URL}/create-block-production`, payload);
@@ -530,9 +547,9 @@ function BlockProductionView() {
 
             // INSTANT UI SYNC - No reload
             await fetchMisc();
-            
+
             setProductionData({
-                ...productionData, // Keep the date and other contextual fields
+                ...productionData,
                 machineNo: "",
                 operatorName: "",
                 helper1: "",
@@ -543,17 +560,18 @@ function BlockProductionView() {
                 halfDayHelper2: false,
                 halfDayHelper3: false,
                 blockType: "",
+                productId: "",
                 sacksUsed: 0,
                 sackDetails: [],
-                concasseWheelbarrows: 1, 
-                gravelWheelbarrows: 0.5,
-                sandWheelbarrows: 0.5,
+                concasseWheelbarrows: 0,
+                gravelWheelbarrows: 0,
+                sandWheelbarrows: 0,
                 laborPot: 0,
                 id: null,
                 _id: null
             });
         } catch (error) {
-            toast.error("Error saving production run");
+            toast.error(error?.response?.data?.message || "Error saving production run");
         } finally {
             setIsSubmitting(false);
         }
@@ -565,7 +583,7 @@ function BlockProductionView() {
             <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, backgroundColor: '#30368a' }}>
                 <Toolbar>
                     <IconButton color="inherit" onClick={toggleDrawer} edge="start" sx={{ mr: 2 }}><MenuIcon /></IconButton>
-                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>Block Production Entry</Typography>
+                    <Typography variant="h6" noWrap sx={{ flexGrow: 1 }}>FACTORY — Production Entry</Typography>
                     <NotificationVIewInfo />
                     <MessageAdminView name={user.data.userName} role={user.data.role} />
                     <Typography sx={{ marginLeft: '10px', marginRight: '10px' }}>{user.data.userName}</Typography>
@@ -607,10 +625,16 @@ function BlockProductionView() {
                                     <Grid item xs={12} sm={4}>
                                         <Autocomplete
                                             fullWidth
-                                            options={["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]}
+                                            options={
+                                                factoryProducts.length > 0
+                                                    ? factoryProducts
+                                                        .filter(p => p.isActive !== false || p.name === productionData.blockType)
+                                                        .map(p => p.name)
+                                                    : ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]
+                                            }
                                             value={productionData.blockType || null}
                                             onChange={(e, newValue) => handlePersonnelChange('blockType', newValue || "")}
-                                            renderInput={(params) => <TextField {...params} label="Block Type" />}
+                                            renderInput={(params) => <TextField {...params} label="Product" />}
                                             isOptionEqualToValue={(option, value) => option === value}
                                         />
                                     </Grid>
@@ -814,7 +838,7 @@ function BlockProductionView() {
                                             </TableHead>
                                             <TableBody>
                                                 {recentProductions.map(r => (
-                                                    <TableRow key={r.id}>
+                                                    <TableRow key={r._id || r.id}>
                                                         <TableCell>{dayjs(r.date).format('DD/MM/YYYY')}</TableCell>
                                                         <TableCell>{r.machineNo}</TableCell>
                                                         <TableCell>{r.operatorName}</TableCell>
@@ -843,7 +867,7 @@ function BlockProductionView() {
                                                                         fetchMisc().catch(() => {});
                                                                     } catch (err) {
                                                                         console.error("Delete failed", err);
-                                                                        toast.error("Server update failed");
+                                                                        toast.error(err?.response?.data?.message || "Server update failed");
                                                                         // Rollback on failure
                                                                         setRawRecentProductions(backup);
                                                                     }
@@ -902,44 +926,17 @@ function BlockProductionView() {
 
                                             const workerCount = workersList.length;
 
-                                            const rates = configs?.laborRates || {
-                                                rate50_33: { perSack: 10000 },
-                                                rate20: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 16500, t3_sacks: 8, t3_rate: 19000, t4_sacks: 12, t4_rate: 21500, t5_rate: 24500 },
-                                                rate15: { t1_sacks: 5, t1_rate: 9000, t2_sacks: 6, t2_rate: 16500, t3_sacks: 7, t3_rate: 19000, t4_sacks: 10, t4_rate: 21500, t5_rate: 24500 },
-                                                rate14: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 },
-                                                rate12: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 },
-                                                rate10: { t1_sacks: 6, t1_rate: 9000, t2_sacks: 7, t2_rate: 17000, t3_sacks: 8, t3_rate: 19500, t4_sacks: 9, t4_rate: 22000, t5_rate: 24500 }
-                                            };
-
-                                            const calculateWorkerShare = (typeStr, s, e, half) => {
-                                                if (typeStr.includes("50") || typeStr.includes("33")) {
-                                                    return half ? (s * (rates?.rate50_33?.perSack || 0)) / 2 : (s * (rates?.rate50_33?.perSack || 0)) / Math.max(e, 1);
-                                                }
-
-                                                let rt = null, limitSacks = 0;
-                                                if (typeStr.includes("20")) { rt = rates?.rate20 || {}; }
-                                                else if (typeStr.includes("15")) { rt = rates?.rate15 || {}; }
-                                                else if (typeStr.includes("14")) { rt = rates?.rate14 || rates?.rate10_14_12 || {}; }
-                                                else if (typeStr.includes("12")) { rt = rates?.rate12 || rates?.rate10_14_12 || {}; }
-                                                else if (typeStr.includes("10")) { rt = rates?.rate10 || rates?.rate10_14_12 || {}; }
-                                                else return 0;
-
-                                                limitSacks = rt.t2_sacks || 0;
-
-                                                const effectiveSacks = half ? Math.min(s, limitSacks) : s;
-
-                                                let rate = 0;
-                                                if (effectiveSacks <= (rt.t1_sacks || 0)) rate = (rt.t1_rate || 0) * s;
-                                                else if (effectiveSacks <= (rt.t2_sacks || 0)) rate = rt.t2_rate || 0;
-                                                else if (effectiveSacks === (rt.t3_sacks || 0)) rate = rt.t3_rate || 0;
-                                                else if (effectiveSacks <= (rt.t4_sacks || 0)) rate = rt.t4_rate || 0;
-                                                else rate = rt.t5_rate || 0;
-
-                                                return half ? rate / 2 : rate;
-                                            };
-
-                                            const standardSpots = 3;
-                                            const unitShare = calculateWorkerShare(r.blockType, r.sacksUsed || 0, standardSpots, false);
+                                            const prodDoc = findProductForRecord(factoryProducts, r);
+                                            const standardSpots = Number(prodDoc?.standardSpots) || 3;
+                                            const unitShare = sharedCalculateWorkerShare(
+                                                r.blockType,
+                                                r.sacksUsed || 0,
+                                                standardSpots,
+                                                false,
+                                                configs?.laborRates,
+                                                prodDoc,
+                                                r.totalBlocks || 0
+                                            );
 
                                             const detailedWorkers = workersList.map(w => {
                                                 const share = w.half ? unitShare / 2 : unitShare;
@@ -950,15 +947,15 @@ function BlockProductionView() {
                                             const totalLaborPot = machinePayout;
 
                                             return (
-                                                <Grid item xs={12} md={6} key={r.id}>
+                                                <Grid item xs={12} md={6} key={r._id || r.id}>
                                                     <Paper sx={{ p: 2, border: '1px solid #aed581', borderRadius: 2 }}>
                                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                                                             <Box>
                                                                 <Typography variant="subtitle2" fontWeight="bold">Machine {r.machineNo} — {r.blockType}</Typography>
-                                                                <Typography variant="caption" color="textSecondary">{dayjs(r.date).format('DD/MM/YYYY')} · {r.sacksUsed} sacks · {r.totalBlocks} blocks</Typography>
+                                                                <Typography variant="caption" color="textSecondary">{dayjs(r.date).format('DD/MM/YYYY')} · {r.sacksUsed} sacks · {r.totalBlocks} units</Typography>
                                                             </Box>
                                                             <Box sx={{ textAlign: 'right' }}>
-                                                                <Typography variant="caption" color="textSecondary">Total Labor Pot (incl. Mixer)</Typography>
+                                                                <Typography variant="caption" color="textSecondary">Machine Crew Labor Pot (excl. Mixer)</Typography>
                                                                 <Typography variant="body1" fontWeight="bold" color="success.main">{Math.round(totalLaborPot || 0).toLocaleString()} FC</Typography>
                                                             </Box>
                                                         </Box>

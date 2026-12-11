@@ -93842,6 +93842,8 @@ var PrintHeader = _ref => {
 /* harmony import */ var _mui_icons_material_SettingsSuggest__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(63444);
 /* harmony import */ var _mui_icons_material_ReportProblem__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(58856);
 /* harmony import */ var _mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(72350);
+/* harmony import */ var _mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(64569);
+
 
 
 
@@ -93853,7 +93855,7 @@ var PrintHeader = _ref => {
 
 
 function SideBlockFactory(_ref) {
-  var _grantAccess$find;
+  var _grantAccess$find, _user$data;
   var _ref$grantAccess = _ref.grantAccess,
     grantAccess = _ref$grantAccess === void 0 ? [] : _ref$grantAccess,
     _ref$user = _ref.user,
@@ -93861,23 +93863,39 @@ function SideBlockFactory(_ref) {
       data: {}
     } : _ref$user;
   var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .useLocation */ .zy)();
-  var isActive = path => location.pathname === path;
-  var blockAccess = ((_grantAccess$find = grantAccess.find(m => m.moduleName === 'Block-Factory')) === null || _grantAccess$find === void 0 ? void 0 : _grantAccess$find.access) || {
+  var isActive = paths => Array.isArray(paths) ? paths.includes(location.pathname) : location.pathname === paths;
+  var blockAccess = ((_grantAccess$find = grantAccess.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')) === null || _grantAccess$find === void 0 ? void 0 : _grantAccess$find.access) || {
     readM: false,
     createM: false,
     viewM: false,
     editM: false,
     deleteM: false
   };
-  var isGG = user.data.userName === 'GG';
+  var isGG = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG';
   var canConfigure = isGG || blockAccess.editM;
   var canProduce = isGG || blockAccess.createM;
   var canRead = isGG || blockAccess.readM;
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    disabled: !canRead,
+    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
+    to: "/FactoryProductsView",
+    style: isActive('/FactoryProductsView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    primary: "Products & Recipes"
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     disabled: !canConfigure,
     component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
     to: "/BlockConfigView",
-    style: isActive('/BlockConfigView') ? {
+    style: isActive(['/BlockConfigView', '/FactoryConfigView']) ? {
       backgroundColor: '#30368a',
       color: 'white'
     } : {
@@ -95022,7 +95040,7 @@ function SidebarDash(_ref) {
     return location.pathname === path;
   };
   var isNestedSubmenu = Boolean(isSubmenu || onView2 || onView3 || onView4 || onView6);
-  var isBlockFactoryRoute = ['/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'].includes(location.pathname);
+  var isBlockFactoryRoute = ['/FactoryProductsView', '/FactoryConfigView', '/FactoryProductionView', '/FactoryMixerView', '/FactoryDamageView', '/FactorySalesView', '/FactoryTrackingView', '/FactoryWorkerPaymentView', '/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'].includes(location.pathname);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       if (onView2) return 2;
       if (onView3) return 3;
@@ -95143,7 +95161,7 @@ function SidebarDash(_ref) {
   var MaintenanceOrderInfo = grantAccess.filter(row => row.moduleName === "Maintenance-Order" && row.access.readM === true);
   var ReportsInfo = grantAccess.filter(row => row.moduleName === "Reports" && row.access.readM === true);
   var PRollInfo = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.readM === true);
-  var BlockFactoryInfo = grantAccess.filter(row => row.moduleName === "Block-Factory" && row.access.readM === true);
+  var BlockFactoryInfo = grantAccess.filter(row => (row.moduleName === "Block-Factory" || row.moduleName === "Factory") && row.access.readM === true);
   var POSInfo = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   var StoreInfo = grantAccess.filter(row => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
   var MoreInfo = grantAccess.filter(row => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing") && row.access.readM === true);
@@ -95226,7 +95244,7 @@ function SidebarDash(_ref) {
       color: 'gray'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "Block Factory"
+    primary: "FACTORY"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
     disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && estimationInfo.length === 0,
     sx: {
@@ -95492,7 +95510,7 @@ function SidebarDash(_ref) {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
     component: "div",
     inset: true
-  }, "Block Factory Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
+  }, "FACTORY Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
     grantAccess: grantAccess,
     user: user
   })) : null, show1 === 6 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
@@ -95967,7 +95985,10 @@ function SidebarDashE2(_ref) {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     component: "div",
     inset: true
-  }, "Block Factory Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null)) : null);
+  }, "FACTORY Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, {
+    grantAccess: grantAccess,
+    user: user
+  })) : null);
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SidebarDashE2);
 
@@ -97546,8 +97567,12 @@ var ROUTE_PERMISSION_MAP = [
   module: 'Reports',
   action: 'read'
 },
-// Block Factory & Mixer
+// FACTORY & Mixer (with legacy /Block*View aliases)
 {
+  pattern: /^\/factory/i,
+  module: 'Block-Factory',
+  action: 'read'
+}, {
   pattern: /^\/blockproduction/i,
   module: 'Block-Factory',
   action: 'read'
@@ -97573,7 +97598,7 @@ var ROUTE_PERMISSION_MAP = [
   action: 'read'
 }, {
   pattern: /^\/blockmixer/i,
-  module: 'Block-Mixer',
+  module: 'Block-Factory',
   action: 'read'
 }, {
   pattern: /^\/blockfactorylayout/i,
@@ -126819,7 +126844,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.66"};
+module.exports = {"rE":"3.7.67"};
 
 /***/ },
 
@@ -126951,7 +126976,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"a312f7a934532c45b6a6","100":"137cd0265526e6d95f03","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"7898a2667dac3052809f","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","712":"4bb6bee49c831aa537d6","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"07beaf91ddd9f3b95dd4","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"0e56592f046c2f205a42","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"421dc0d76c75e3e97000","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"69bed27f2bf46e36aa3a","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"52c3ed784c735ea15e3c","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"1309dde3aa9a37f455b2","2120":"fa850d0880b8085abb8a","2122":"c746ef73eb90eb859c73","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"deb509c222e5b93cc67a","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"173d4dd224ed9d0d35e4","2572":"021aae70bcbcd4f31bf2","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"129c296d46bdb00bbb3a","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"a655e57d9fe65eb733b4","3058":"ccf410d3146636dfe870","3094":"94f912b312ab57a43902","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"58b8f957f250abda043b","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"5ba2d41dfc16fcd83b61","3970":"c32517ee7f96773971e2","3976":"64d9d57ca1581dd3912a","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"54736b4293c814318bab","4237":"ae9e77c6d4f5a70c297a","4270":"bdc222966914ee206cab","4444":"3f4d6d2a203fdc6525d9","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","4841":"046d6fae48093a522558","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"3d37f20ff504ddd660d6","5394":"34c215961975dc8f30cb","5646":"d1a60b7366648b1e2b3a","5754":"e18aae4b71ccd8a53947","5824":"beb99287eb1031f5e902","5881":"0a7c6b9f15acecbc6d44","5910":"7d7b00c553e28a3b1863","5919":"3aa8fdbb8d26580c491e","5934":"093b3ced5260b1701ab6","6155":"61b12643602d5d124d69","6226":"17549ed93066a20e3ebc","6619":"33c3d1daa99b21c78980","6671":"4e0e486e5af4f6721773","6685":"e5582375d51ea02fb4ef","6725":"51f090c27a731f3b6063","6744":"e7be812f5c64ea98b03e","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"2b7627bfff525d09d93b","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"50acb011224e4cfa2523","7539":"af0d2ea0ce594b618483","7592":"0d7c2b12b9e608dd9184","7612":"156b977836cf659ddc7b","7645":"407619d9e428cd84cb0a","7757":"77dbbd31b132c5e2e9e4","7801":"a5064563031b2a8b0f68","7897":"e941f1ce97683d33d3a3","7941":"b705a4439e089cd10143","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"e1bf9c4ad4e33a157567","8060":"733874cb974e90bbd1f1","8083":"2b16dc66ec40f9555df5","8117":"91d884dfab0ea701b93a","8150":"9b06a1f75b4135fdde07","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"773d9931703ce64daaed","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"11f9d4627a1514f1b930","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"f55747511c1be107e488","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"50de28f11eaad5f800e7","9846":"60ed51b20d212961a6a3","9971":"63405883ad2ede8101de","9998":"ffa901171456c135b4dd"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"a312f7a934532c45b6a6","100":"137cd0265526e6d95f03","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"7898a2667dac3052809f","327":"3652c631ba8d0497d4de","441":"a47ad351776ef4cff587","457":"0ab5288b85029442b07e","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","712":"4bb6bee49c831aa537d6","742":"d4bac832c76beef30b6d","778":"92ce5882ca5899156566","808":"b9a8083a0380617de5d7","864":"1e5dcba848ae4b88415e","885":"7ce3b0326c468e5a69de","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"0e56592f046c2f205a42","1223":"f160e45600b60f803c33","1251":"b554f70073e808097238","1364":"149d1d8732097879d561","1390":"a0b0dc840553562655b2","1500":"76fa1f7e1bd722ef0888","1624":"6d420f1d2907641b33f1","1645":"69bed27f2bf46e36aa3a","1679":"4211fd579e7b761d2a0d","1722":"8ff9bd6c6bbf10d59b3d","1853":"52c3ed784c735ea15e3c","1861":"134b6d2231bf5626ddc8","1919":"310e9c70cea98f4456e9","1985":"1309dde3aa9a37f455b2","2120":"fa850d0880b8085abb8a","2122":"c2906f31cd4a688eaee9","2153":"aa79e4a38e016b956ee3","2400":"fc250838ecd0ad69191e","2410":"aee6092c45bd5be69419","2495":"3e0f218afdcc37315890","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"173d4dd224ed9d0d35e4","2572":"021aae70bcbcd4f31bf2","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"113e329be5d67d2912e5","2821":"42c87e490bb01cbaf642","2835":"129c296d46bdb00bbb3a","2982":"e6412e0273c0dd341687","2992":"df53171a003e084b931b","3009":"a655e57d9fe65eb733b4","3058":"ccf410d3146636dfe870","3094":"94f912b312ab57a43902","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"5ab5c22a19bd3b24e0f7","3547":"af85ed1b60adcb0767b8","3636":"58b8f957f250abda043b","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"5ba2d41dfc16fcd83b61","3970":"c32517ee7f96773971e2","3976":"64d9d57ca1581dd3912a","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"3f59dde5882e430b3b45","4237":"ae9e77c6d4f5a70c297a","4270":"bdc222966914ee206cab","4444":"3f4d6d2a203fdc6525d9","4783":"75d4e51f79137039b9d3","4796":"be517a1d19fa3b2e3cb1","4841":"046d6fae48093a522558","5059":"9f6600542c17a5b04ef6","5194":"5f23c3af45f0f416fec2","5391":"3d37f20ff504ddd660d6","5394":"34c215961975dc8f30cb","5646":"d1a60b7366648b1e2b3a","5754":"e18aae4b71ccd8a53947","5824":"beb99287eb1031f5e902","5881":"0a7c6b9f15acecbc6d44","5910":"ade4f6bf3b7975a27940","5919":"3aa8fdbb8d26580c491e","5934":"093b3ced5260b1701ab6","6155":"dd196ef1bf394879ae57","6226":"17549ed93066a20e3ebc","6619":"86578e03db4062c4035b","6671":"4e0e486e5af4f6721773","6685":"e5582375d51ea02fb4ef","6725":"51f090c27a731f3b6063","6744":"e7be812f5c64ea98b03e","7120":"a6b8614c78e07e762f3e","7171":"33980eadc62e3673564a","7269":"7b6824d75a71581f77bc","7270":"2b7627bfff525d09d93b","7384":"4a1ee3a3e6fd6592b24f","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"50acb011224e4cfa2523","7539":"af0d2ea0ce594b618483","7592":"0d7c2b12b9e608dd9184","7612":"156b977836cf659ddc7b","7645":"407619d9e428cd84cb0a","7757":"77dbbd31b132c5e2e9e4","7801":"a5064563031b2a8b0f68","7897":"e941f1ce97683d33d3a3","7941":"b705a4439e089cd10143","7997":"a7d639ec4c5bda5d7f8a","8011":"88459c810c8c2051f479","8017":"ddbb36770a4fbd5e008d","8027":"e1bf9c4ad4e33a157567","8060":"733874cb974e90bbd1f1","8083":"2b16dc66ec40f9555df5","8117":"91d884dfab0ea701b93a","8150":"9b06a1f75b4135fdde07","8282":"a76a3fb84dd9ef314672","8354":"2659beecbc4d37fb883b","8442":"773d9931703ce64daaed","8520":"ddece2da75e91301c443","8646":"3e3a4b600ec6acd4e353","8685":"668e75089eaab7ca5d74","8838":"deeacd2bc7fc5474e03f","8849":"5b67041f14d74979e9c3","8970":"7b6ed9b8c1d5375c7bea","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"79d354354c30226b2baf","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"26720f90e4d9e8465b0d","9528":"f27c4acb7274d2a6872a","9564":"a784090b2e34574d080b","9573":"f55747511c1be107e488","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"aab91e6466bc7eb60d14","9773":"50de28f11eaad5f800e7","9846":"47b7fc064e539ec17820","9971":"1c3642c38b8f6db1ac77","9998":"ffa901171456c135b4dd"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -142945,14 +142970,18 @@ function MobileDrawer(_ref) {
     _useState4 = MobileDrawer_slicedToArray(_useState3, 2),
     maintenanceOpen = _useState4[0],
     setMaintenanceOpen = _useState4[1];
-  var _useState5 = (0,react.useState)([]),
+  var _useState5 = (0,react.useState)(false),
     _useState6 = MobileDrawer_slicedToArray(_useState5, 2),
-    grantAccess = _useState6[0],
-    setGrantAccess = _useState6[1];
-  var _useState7 = (0,react.useState)(false),
+    factoryOpen = _useState6[0],
+    setFactoryOpen = _useState6[1];
+  var _useState7 = (0,react.useState)([]),
     _useState8 = MobileDrawer_slicedToArray(_useState7, 2),
-    hasInspectionReport = _useState8[0],
-    setHasInspectionReport = _useState8[1];
+    grantAccess = _useState8[0],
+    setGrantAccess = _useState8[1];
+  var _useState9 = (0,react.useState)(false),
+    _useState0 = MobileDrawer_slicedToArray(_useState9, 2),
+    hasInspectionReport = _useState0[0],
+    setHasInspectionReport = _useState0[1];
   (0,react.useEffect)(() => {
     var fetchAccess = /*#__PURE__*/function () {
       var _ref2 = MobileDrawer_asyncToGenerator(function* () {
@@ -143366,6 +143395,125 @@ function MobileDrawer(_ref) {
     fontSize: "small"
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Parts Catalog (Read-Only)",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  }))))), (canAccess('Block-Factory') || canAccess('Factory')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => setFactoryOpen(!factoryOpen),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "FACTORY",
+    primaryTypographyProps: {
+      fontWeight: 600,
+      fontSize: '0.9rem'
+    }
+  }), factoryOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+    fontSize: "small"
+  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: factoryOpen,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/FactoryProductsView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Products & Recipes",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockProductionView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Production",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockMixerView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Mixer Team",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockDamageView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Damage",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockSalesView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Sales",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockTrackingView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Inventory & Analytics",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/WorkerPaymentView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Worker Payments",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockConfigView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Configuration",
     primaryTypographyProps: {
       fontSize: '0.85rem'
     }
@@ -145141,7 +145289,8 @@ var BranchManagement = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* im
 var ShopPosForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6226).then(__webpack_require__.bind(__webpack_require__, 96226)));
 var ShopPosUpdateForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2835).then(__webpack_require__.bind(__webpack_require__, 92835)));
 
-// Block Factory
+// FACTORY (Legacy Block Factory routes kept as 100% backward-compatible aliases)
+var FactoryProductsView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9270).then(__webpack_require__.bind(__webpack_require__, 59270)));
 var BlockProductionView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5910).then(__webpack_require__.bind(__webpack_require__, 25910)));
 var BlockSalesView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9971).then(__webpack_require__.bind(__webpack_require__, 69971)));
 var BlockTrackingView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 956).then(__webpack_require__.bind(__webpack_require__, 956)));
@@ -145613,6 +145762,30 @@ function App_App() {
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     element: /*#__PURE__*/react.createElement(BlockFactoryLayout, null)
   }, /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryProductsView",
+    element: /*#__PURE__*/react.createElement(FactoryProductsView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryProductionView",
+    element: /*#__PURE__*/react.createElement(BlockProductionView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactorySalesView",
+    element: /*#__PURE__*/react.createElement(BlockSalesView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryTrackingView",
+    element: /*#__PURE__*/react.createElement(BlockTrackingView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryConfigView",
+    element: /*#__PURE__*/react.createElement(BlockConfigView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryWorkerPaymentView",
+    element: /*#__PURE__*/react.createElement(WorkerPaymentView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryDamageView",
+    element: /*#__PURE__*/react.createElement(BlockDamageView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "FactoryMixerView",
+    element: /*#__PURE__*/react.createElement(BlockMixerView, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "BlockProductionView",
     element: /*#__PURE__*/react.createElement(BlockProductionView, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {

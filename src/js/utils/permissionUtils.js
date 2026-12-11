@@ -197,14 +197,15 @@ const ROUTE_PERMISSION_MAP = [
   // Reports
   { pattern: /^\/reportsviewadmin/i, module: 'Reports', action: 'read' },
 
-  // Block Factory & Mixer
+  // FACTORY & Mixer (with legacy /Block*View aliases)
+  { pattern: /^\/factory/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blockproduction/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blocksales/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blocktracking/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blockconfig/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/workerpayment/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blockdamage/i, module: 'Block-Factory', action: 'read' },
-  { pattern: /^\/blockmixer/i, module: 'Block-Mixer', action: 'read' },
+  { pattern: /^\/blockmixer/i, module: 'Block-Factory', action: 'read' },
   { pattern: /^\/blockfactorylayout/i, module: 'Block-Factory', action: 'read' },
 
   // Fleet Management

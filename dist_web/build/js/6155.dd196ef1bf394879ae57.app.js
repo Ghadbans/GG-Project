@@ -103,13 +103,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_Save__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(98984);
 /* harmony import */ var _mui_material_styles__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(11848);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(71510);
-/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(99571);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_38__);
-/* harmony import */ var _mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(10466);
-/* harmony import */ var _mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(10609);
-/* harmony import */ var _mui_icons_material_PersonAdd__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(40425);
-/* harmony import */ var _mui_icons_material_Warning__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(6325);
+/* harmony import */ var _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(91396);
+/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(99571);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_39___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_39__);
+/* harmony import */ var _mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(10466);
+/* harmony import */ var _mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(10609);
+/* harmony import */ var _mui_icons_material_PersonAdd__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(40425);
+/* harmony import */ var _mui_icons_material_Warning__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(6325);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -124,6 +125,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -297,7 +299,7 @@ function BlockConfigView() {
             var _userAccess$modules$f;
             var blockAccess = (_userAccess$modules$f = userAccess.modules.find(m => m.moduleName === 'Block-Factory')) === null || _userAccess$modules$f === void 0 ? void 0 : _userAccess$modules$f.access;
             if (!isGG && !(blockAccess !== null && blockAccess !== void 0 && blockAccess.editM)) {
-              react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.error("You don't have permission to access Configuration.");
+              react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.error("You don't have permission to access Configuration.");
               navigate('/AdminHome');
             }
           } else if (!isGG) {
@@ -307,47 +309,11 @@ function BlockConfigView() {
           // Fetch Config
           var configRes = yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_36__/* .ENDPOINT_URL */ .m, "/block-config"));
           if ((_configRes$data = configRes.data) !== null && _configRes$data !== void 0 && _configRes$data.data && configRes.data.data.length > 0) {
-            var _configRes$data2;
-            var config = (_configRes$data2 = configRes.data) === null || _configRes$data2 === void 0 || (_configRes$data2 = _configRes$data2.data) === null || _configRes$data2 === void 0 ? void 0 : _configRes$data2[0];
+            var config = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_37__/* .pickActiveBlockConfig */ .tY)(configRes.data.data);
             if (!config.laborRates) {
-              config.laborRates = {
-                rate50_33: {
-                  perSack: 10000
-                },
-                rate20: {
-                  t1_sacks: 6,
-                  t1_rate: 9000,
-                  t2_sacks: 7,
-                  t2_rate: 16500,
-                  t3_sacks: 8,
-                  t3_rate: 19000,
-                  t4_sacks: 12,
-                  t4_rate: 21500,
-                  t5_rate: 24500
-                },
-                rate15: {
-                  t1_sacks: 5,
-                  t1_rate: 9000,
-                  t2_sacks: 6,
-                  t2_rate: 16500,
-                  t3_sacks: 7,
-                  t3_rate: 19000,
-                  t4_sacks: 10,
-                  t4_rate: 21500,
-                  t5_rate: 24500
-                },
-                rate10_14_12: {
-                  t1_sacks: 6,
-                  t1_rate: 9000,
-                  t2_sacks: 7,
-                  t2_rate: 17000,
-                  t3_sacks: 8,
-                  t3_rate: 19500,
-                  t4_sacks: 9,
-                  t4_rate: 22000,
-                  t5_rate: 24500
-                }
-              };
+              config.laborRates = _objectSpread({}, _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_37__/* .DEFAULT_LABOR_RATES */ .V$);
+            } else {
+              config.laborRates = _objectSpread(_objectSpread({}, _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_37__/* .DEFAULT_LABOR_RATES */ .V$), config.laborRates);
             }
             if (!config.mixerCapUnder4) config.mixerCapUnder4 = 13500;
             if (config.mixerRatePerSack === undefined) config.mixerRatePerSack = 300;
@@ -389,9 +355,9 @@ function BlockConfigView() {
         delete payload._id;
         delete payload.id;
         yield axios__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_36__/* .ENDPOINT_URL */ .m, "/create-block-config"), payload);
-        react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.success("Pricing configurations saved successfully!");
+        react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.success("Pricing configurations saved successfully!");
       } catch (error) {
-        react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.error("Failed to save pricing");
+        react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.error("Failed to save pricing");
       }
     });
     return function handleSave() {
@@ -400,7 +366,7 @@ function BlockConfigView() {
   }();
   var handleDownloadTemplate = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* (type) {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_38___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_39___default().Workbook)();
       var sheet = workbook.addWorksheet(type + ' Template');
       var headers = [];
       var filename = "Block_".concat(type, "_Template.xlsx");
@@ -421,7 +387,7 @@ function BlockConfigView() {
       });
       var saveAs = __webpack_require__(4213);
       saveAs(blob, filename);
-      react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.info("Downloaded ".concat(type, " template"));
+      react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.info("Downloaded ".concat(type, " template"));
     });
     return function handleDownloadTemplate(_x) {
       return _ref4.apply(this, arguments);
@@ -445,7 +411,7 @@ function BlockConfigView() {
           console.error("Failed to push imported ".concat(type, " record"), err);
         }
       }
-      react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.success("Imported ".concat(successCount, " ").concat(type, " records!"));
+      react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.success("Imported ".concat(successCount, " ").concat(type, " records!"));
       setOpenSmartCheck(false);
       setMissingWorkers([]);
       setPendingData([]);
@@ -459,7 +425,7 @@ function BlockConfigView() {
       var type = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Production';
       var file = e.target.files[0];
       if (!file) return;
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_38___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_39___default().Workbook)();
       try {
         var buffer = yield file.arrayBuffer();
         yield workbook.xlsx.load(buffer);
@@ -530,7 +496,7 @@ function BlockConfigView() {
                   machineNo: String(_machine),
                   blockType: String(_bType || "Block 20"),
                   damagedBlocks: _qty,
-                  damageRate: 0,
+                  damageRate: Number(globalConfig === null || globalConfig === void 0 ? void 0 : globalConfig.damageRate) || 3000,
                   synced: false,
                   updateS: true
                 });
@@ -539,7 +505,7 @@ function BlockConfigView() {
           }
         });
         if (importedData.length === 0) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.warning("No valid data found in Excel sheet.");
+          react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.warning("No valid data found in Excel sheet.");
           return;
         }
 
@@ -569,7 +535,7 @@ function BlockConfigView() {
         yield performImport(importedData, type);
       } catch (error) {
         console.error("Excel import failed", error);
-        react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.error("Import failed. Check file format.");
+        react_toastify__WEBPACK_IMPORTED_MODULE_38__/* .toast */ .oR.error("Import failed. Check file format.");
       }
     });
     return function handleExcelImport(_x2) {
@@ -599,7 +565,7 @@ function BlockConfigView() {
     sx: {
       flexGrow: 1
     }
-  }, "Block Factory Pricing & Overheads"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
+  }, "FACTORY \u2014 Pricing & Overheads"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
@@ -1584,12 +1550,12 @@ function BlockConfigView() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     size: "small",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null),
     onClick: () => handleDownloadTemplate('Production')
   }, "Template"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     variant: "contained",
     component: "label",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
     color: "secondary",
     fullWidth: true
   }, "Import Excel", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("input", {
@@ -1628,12 +1594,12 @@ function BlockConfigView() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     size: "small",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null),
     onClick: () => handleDownloadTemplate('Sales')
   }, "Template"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     variant: "contained",
     component: "label",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
     color: "secondary",
     fullWidth: true
   }, "Import Excel", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("input", {
@@ -1672,12 +1638,12 @@ function BlockConfigView() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     size: "small",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null),
     onClick: () => handleDownloadTemplate('Damage')
   }, "Template"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     variant: "contained",
     component: "label",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null),
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_FileUpload__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null),
     color: "secondary",
     fullWidth: true
   }, "Import Excel", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("input", {
@@ -1705,7 +1671,7 @@ function BlockConfigView() {
       color: 'warning.main',
       fontWeight: 'bold'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Warning__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null), " Worker Name Smart Check"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Warning__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null), " Worker Name Smart Check"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
     dividers: true
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     variant: "body1",
@@ -1719,7 +1685,7 @@ function BlockConfigView() {
     }
   }, missingWorkers.map((name, idx) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay, {
     key: idx
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PersonAdd__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PersonAdd__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
     color: "warning"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
     primary: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
@@ -1762,6 +1728,412 @@ function BlockConfigView() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 91396
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   EY: () => (/* binding */ computeWorkerFactorySummary),
+/* harmony export */   Ow: () => (/* binding */ computeRunUnitShare),
+/* harmony export */   V$: () => (/* binding */ DEFAULT_LABOR_RATES),
+/* harmony export */   VE: () => (/* binding */ classifyEmployeeExpenseCategory),
+/* harmony export */   Vi: () => (/* binding */ resolveDamagePenaltyRate),
+/* harmony export */   Yr: () => (/* binding */ computeActualPayrollPaidFC),
+/* harmony export */   ZD: () => (/* binding */ computeExpectedYield),
+/* harmony export */   bI: () => (/* binding */ DEFAULT_MIXER_RATE),
+/* harmony export */   hw: () => (/* binding */ normalizeWorkerName),
+/* harmony export */   lq: () => (/* binding */ findProductForRecord),
+/* harmony export */   mr: () => (/* binding */ DEFAULT_POS_RATE),
+/* harmony export */   oK: () => (/* binding */ resolveMixerRate),
+/* harmony export */   qy: () => (/* binding */ uniqueFactoryById),
+/* harmony export */   tY: () => (/* binding */ pickActiveBlockConfig),
+/* harmony export */   uX: () => (/* binding */ parseFactoryDate),
+/* harmony export */   wh: () => (/* binding */ calculateWorkerShare)
+/* harmony export */ });
+/* unused harmony exports DEFAULT_DAMAGE_RATE, isDateInRange */
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(90445);
+/* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
+
+dayjs__WEBPACK_IMPORTED_MODULE_0___default().extend((dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default()));
+var DEFAULT_MIXER_RATE = 300;
+var DEFAULT_DAMAGE_RATE = 3000;
+var DEFAULT_POS_RATE = 2800;
+var DEFAULT_LABOR_RATES = {
+  rate50_33: {
+    perSack: 10000
+  },
+  rate20: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 16500,
+    t3_sacks: 8,
+    t3_rate: 19000,
+    t4_sacks: 12,
+    t4_rate: 21500,
+    t5_rate: 24500
+  },
+  rate15: {
+    t1_sacks: 5,
+    t1_rate: 9000,
+    t2_sacks: 6,
+    t2_rate: 16500,
+    t3_sacks: 7,
+    t3_rate: 19000,
+    t4_sacks: 11,
+    t4_rate: 21500,
+    t5_rate: 24500
+  },
+  rate14: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 16500,
+    t3_sacks: 8,
+    t3_rate: 19000,
+    t4_sacks: 9,
+    t4_rate: 21500,
+    t5_rate: 24500
+  },
+  rate12: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 16500,
+    t3_sacks: 8,
+    t3_rate: 19000,
+    t4_sacks: 9,
+    t4_rate: 21500,
+    t5_rate: 24500
+  },
+  rate10: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 16500,
+    t3_sacks: 8,
+    t3_rate: 19000,
+    t4_sacks: 9,
+    t4_rate: 21500,
+    t5_rate: 24500
+  },
+  rate10_14_12: {
+    t1_sacks: 6,
+    t1_rate: 9000,
+    t2_sacks: 7,
+    t2_rate: 16500,
+    t3_sacks: 8,
+    t3_rate: 19000,
+    t4_sacks: 9,
+    t4_rate: 21500,
+    t5_rate: 24500
+  }
+};
+function pickActiveBlockConfig(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return null;
+  return arr.find(c => c && c.blockType === 'GLOBAL') || arr[0];
+}
+function findProductForRecord(products, record) {
+  if (!Array.isArray(products) || products.length === 0 || !record) return null;
+  if (record.productId) {
+    var byId = products.find(p => String(p._id) === String(record.productId));
+    if (byId) return byId;
+  }
+  var targetName = String(record.blockType || record.name || '').trim().toUpperCase();
+  if (!targetName) return null;
+  return products.find(p => String(p.name || '').trim().toUpperCase() === targetName) || products.find(p => String(p.legacyBlockType || '').trim().toUpperCase() === targetName) || null;
+}
+function computeExpectedYield(product, sacksUsed) {
+  var sacks = Number(sacksUsed) || 0;
+  if (!product || sacks <= 0) return {
+    min: 0,
+    max: 0
+  };
+  var minPerBatch = Math.max(0, Number(product.expectedYieldMin) || 0);
+  var maxPerBatch = Math.max(minPerBatch, Number(product.expectedYieldMax) || minPerBatch);
+  return {
+    min: Math.round(minPerBatch * sacks),
+    max: Math.round(maxPerBatch * sacks)
+  };
+}
+function parseFactoryDate(d) {
+  if (!d) return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(null);
+  if (typeof d === 'string') {
+    var formats = ['YYYY-MM-DD', 'DD/MM/YYYY', 'D/M/YYYY', 'DD-MM-YYYY', 'DD/MM/YY', 'D/M/YY', 'YYYY-MM-DDTHH:mm:ss.SSSZ'];
+    var parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d, formats, true);
+    if (!parsed.isValid()) parsed = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+    return parsed;
+  }
+  return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(d);
+}
+function normalizeWorkerName(n) {
+  if (!n) return '';
+  var s = n.toString().trim().toUpperCase();
+  if (s.endsWith(' FC')) s = s.substring(0, s.length - 3).trim();
+  return s.replace(/\s+/g, ' ');
+}
+function uniqueFactoryById(arr) {
+  if (!Array.isArray(arr)) return [];
+  var seen = new Set();
+  return arr.filter(it => {
+    if (!it) return false;
+    var id = it._id || it.id || (it.payNumber ? "PAY_".concat(it.payNumber) : null) || (it.expenseNumber ? "EXP_".concat(it.expenseNumber) : null) || (it.idInfo ? "INF_".concat(it.idInfo) : null) || (it.projectNumber ? "PRJ_".concat(it.projectNumber) : null) || (it.invoiceNumber ? "INV_".concat(it.invoiceNumber) : null) || (it.factureNumber ? "FAC_".concat(it.factureNumber) : null) || (it.paymentNumber ? "PMT_".concat(it.paymentNumber) : null) || (it.employeeId ? "EMP_".concat(it.employeeId) : null) || "".concat(it.date, "_").concat(it.machineNo, "_").concat(it.blockType, "_").concat(it.workerName || it.operatorName || '');
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+function isDateInRange(dateStr, fromD, toD) {
+  var d = parseFactoryDate(dateStr);
+  if (!d.isValid() || !fromD || !toD) return false;
+  var start = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(fromD).startOf('day');
+  var end = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(toD).endOf('day');
+  if (!start.isValid() || !end.isValid() || start.isAfter(end)) return false;
+  return (d.isSame(start, 'day') || d.isAfter(start)) && (d.isSame(end, 'day') || d.isBefore(end));
+}
+function evaluateTieredFullShare(tiers, sacksUsed) {
+  if (!tiers) return 0;
+  var sacks = Number(sacksUsed) || 0;
+  if (sacks <= 0) return 0;
+  if (sacks <= (Number(tiers.t1_sacks) || 0)) return (Number(tiers.t1_rate) || 0) * sacks;
+  if (sacks <= (Number(tiers.t2_sacks) || 0)) return Number(tiers.t2_rate) || 0;
+  if (sacks <= (Number(tiers.t3_sacks) || 0)) return Number(tiers.t3_rate) || 0;
+  if (sacks <= (Number(tiers.t4_sacks) || 0)) return Number(tiers.t4_rate) || 0;
+  return Number(tiers.t5_rate || tiers.t4_rate || 0);
+}
+function calculateWorkerShare(typeStr, sacksUsed) {
+  var standardSpots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 3;
+  var isHalfDay = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
+  var laborRates = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : DEFAULT_LABOR_RATES;
+  var productDoc = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : null;
+  var totalUnits = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : 0;
+  var spots = Math.max(1, Number((productDoc === null || productDoc === void 0 ? void 0 : productDoc.standardSpots) || standardSpots || 3));
+  var sacks = Number(sacksUsed) || 0;
+
+  // Dynamic FactoryProduct pricing rules take priority when available
+  if (productDoc) {
+    var _fullShare = 0;
+    if (productDoc.laborPricingMode === 'per_sack') {
+      _fullShare = sacks * (Number(productDoc.perSackRateFC) || 0) / spots;
+    } else if (productDoc.laborPricingMode === 'per_unit') {
+      _fullShare = (Number(totalUnits) || 0) * (Number(productDoc.perUnitRateFC) || 0) / spots;
+    } else {
+      _fullShare = evaluateTieredFullShare(productDoc.laborTiers, sacks);
+    }
+    return isHalfDay ? _fullShare / 2 : _fullShare;
+  }
+
+  // Legacy blockType fallback
+  var rates = laborRates || DEFAULT_LABOR_RATES;
+  var t = String(typeStr || '');
+  if (t.includes('50') || t.includes('33')) {
+    var r50 = rates.rate50_33 || {
+      perSack: 10000
+    };
+    var _fullShare2 = sacks * (Number(r50.perSack) || 0) / spots;
+    return isHalfDay ? _fullShare2 / 2 : _fullShare2;
+  }
+  var r = null;
+  if (t.includes('20')) r = rates.rate20;else if (t.includes('15')) r = rates.rate15;else if (t.includes('14')) r = rates.rate14 || rates.rate10_14_12;else if (t.includes('12')) r = rates.rate12 || rates.rate10_14_12;else if (t.includes('10')) r = rates.rate10 || rates.rate10_14_12;else r = rates.rate10_14_12 || rates.rate10;
+  var fullShare = evaluateTieredFullShare(r, sacks);
+  return isHalfDay ? fullShare / 2 : fullShare;
+}
+function computeRunUnitShare(run, weightedCrewCount) {
+  var laborRates = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_LABOR_RATES;
+  var products = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : [];
+  var productDoc = findProductForRecord(products, run);
+  var standardSpots = Number(productDoc === null || productDoc === void 0 ? void 0 : productDoc.standardSpots) || 3;
+  if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
+    var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates, productDoc, run.totalBlocks);
+    var oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
+    var newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
+    if (newSchemaDiff <= oldSchemaDiff) {
+      return Number(run.laborPot) / Math.max(weightedCrewCount, 0.5);
+    }
+    return Number(run.laborPot) / (weightedCrewCount + 1);
+  }
+  return calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates, productDoc, run.totalBlocks);
+}
+function resolveMixerRate(mixerRecord, _dateStr, config) {
+  if ((mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== undefined && (mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== null && Number(mixerRecord.mixerRatePerSack) > 0) {
+    return Number(mixerRecord.mixerRatePerSack);
+  }
+  if ((config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== undefined && (config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== null && Number(config.mixerRatePerSack) > 0) {
+    return Number(config.mixerRatePerSack);
+  }
+  return DEFAULT_MIXER_RATE;
+}
+function resolveDamagePenaltyRate(damageRecord, config) {
+  var productDoc = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+  if ((damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== undefined && (damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== null && Number(damageRecord.damageRate) > 0) {
+    return Number(damageRecord.damageRate);
+  }
+  if ((productDoc === null || productDoc === void 0 ? void 0 : productDoc.damagePenaltyFC) !== undefined && (productDoc === null || productDoc === void 0 ? void 0 : productDoc.damagePenaltyFC) !== null && Number(productDoc.damagePenaltyFC) > 0) {
+    return Number(productDoc.damagePenaltyFC);
+  }
+  if ((config === null || config === void 0 ? void 0 : config.damageRate) !== undefined && (config === null || config === void 0 ? void 0 : config.damageRate) !== null && Number(config.damageRate) > 0) {
+    return Number(config.damageRate);
+  }
+  return DEFAULT_DAMAGE_RATE;
+}
+function classifyEmployeeExpenseCategory(catStr) {
+  var cat = String(catStr || '').toUpperCase();
+  if (!cat) return null;
+  if (cat.includes('FOOD') || cat.includes('NOURRITURE')) return 'food';
+  if (cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE')) return 'advances';
+  if (cat.includes('TRANSPORT')) return 'transport';
+  if (cat.includes('LOAN') || cat.includes('PRET')) return 'loan';
+  if (cat.includes('ITEM LOST') || cat.includes('LOST') || cat.includes('PERDU') || cat.includes('DEDUCTION')) return 'lost';
+  if (cat.includes('BONUS') || cat.includes('PRIME') || cat.includes('RECOMPENSE')) return 'bonus';
+  return null;
+}
+function computeActualPayrollPaidFC(pr) {
+  if (!pr) return 0;
+  var status = String(pr.status || '').trim();
+  if (status === 'UnPaid') return 0;
+  var rate = Number(pr.rate) > 0 ? Number(pr.rate) : DEFAULT_POS_RATE;
+  var payFC = Number(pr.amountPayFC) || 0;
+  var payUSD = Number(pr.amountPayUSD) || 0;
+  if (payFC > 0 || payUSD > 0) {
+    return payFC + payUSD * rate;
+  }
+  // Legacy Paid records created before amountPayFC/amountPayUSD existed
+  if (status === 'Paid') {
+    return Number(pr.totalNet || pr.totalPaid || 0);
+  }
+  return 0;
+}
+function computeWorkerFactorySummary(_ref) {
+  var targetName = _ref.targetName,
+    fromD = _ref.fromD,
+    toD = _ref.toD,
+    _ref$allRuns = _ref.allRuns,
+    allRuns = _ref$allRuns === void 0 ? [] : _ref$allRuns,
+    _ref$allDamages = _ref.allDamages,
+    allDamages = _ref$allDamages === void 0 ? [] : _ref$allDamages,
+    _ref$allMixer = _ref.allMixer,
+    allMixer = _ref$allMixer === void 0 ? [] : _ref$allMixer,
+    _ref$config = _ref.config,
+    config = _ref$config === void 0 ? null : _ref$config,
+    _ref$products = _ref.products,
+    products = _ref$products === void 0 ? [] : _ref$products;
+  var normTarget = normalizeWorkerName(targetName);
+  if (!normTarget) return {
+    earned: 0,
+    damageDeduction: 0,
+    runs: [],
+    damages: []
+  };
+  var rates = (config === null || config === void 0 ? void 0 : config.laborRates) || DEFAULT_LABOR_RATES;
+  var uniqRunsAll = uniqueFactoryById(allRuns);
+  var hasRange = Boolean(fromD && toD);
+  var runsInRange = hasRange ? uniqRunsAll.filter(r => isDateInRange(r.date, fromD, toD)) : uniqRunsAll;
+  var damagesInRange = uniqueFactoryById(allDamages).filter(d => hasRange ? isDateInRange(d.productionDate || d.date, fromD, toD) : true);
+  var mixersInRange = (Array.isArray(allMixer) ? allMixer : []).filter(m => hasRange ? isDateInRange(m.date, fromD, toD) : true);
+
+  // Pre-index runs by ID and by YYYY-MM-DD for O(1) lookups
+  var runsById = new Map();
+  var sacksByDate = new Map();
+  uniqRunsAll.forEach(r => {
+    if (r._id) runsById.set(String(r._id), r);
+    var dk = parseFactoryDate(r.date).format('YYYY-MM-DD');
+    if (dk && dk !== 'Invalid Date') {
+      sacksByDate.set(dk, (sacksByDate.get(dk) || 0) + (parseInt(r.sacksUsed, 10) || 0));
+    }
+  });
+  var earned = 0;
+  var workerRuns = [];
+  runsInRange.forEach(run => {
+    var workersList = [{
+      name: run.operatorName,
+      half: Boolean(run.halfDayOperator)
+    }, {
+      name: run.helper1,
+      half: Boolean(run.halfDayHelper1)
+    }, {
+      name: run.helper2,
+      half: Boolean(run.halfDayHelper2)
+    }, {
+      name: run.helper3,
+      half: Boolean(run.halfDayHelper3)
+    }].filter(w => w.name);
+    var weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
+    var unitShare = computeRunUnitShare(run, weightedCrewCount, rates, products);
+    var myMatch = workersList.find(w => normalizeWorkerName(w.name) === normTarget);
+    if (myMatch) {
+      var share = myMatch.half ? unitShare / 2 : unitShare;
+      earned += share;
+      workerRuns.push(_objectSpread(_objectSpread({}, run), {}, {
+        share,
+        isHalfDay: myMatch.half,
+        isMixer: false
+      }));
+    }
+  });
+
+  // Mixer shares
+  var mixerDays = [...new Set(mixersInRange.map(m => m.date))];
+  mixerDays.forEach(dateStr => {
+    var dateFormatted = parseFactoryDate(dateStr).format('YYYY-MM-DD');
+    var totalSacksOnDate = sacksByDate.get(dateFormatted) || 0;
+    var mixersOnDate = mixersInRange.filter(m => m.date === dateStr);
+    mixersOnDate.forEach(w => {
+      if (w.workerName && normalizeWorkerName(w.workerName) === normTarget) {
+        var mixerRate = resolveMixerRate(w, dateStr, config);
+        var basePayout = totalSacksOnDate * mixerRate;
+        var share = w.halfDay ? basePayout * 0.5 : basePayout;
+        earned += share;
+        workerRuns.push({
+          date: dateStr,
+          blockType: 'MIXER SHARE',
+          machineNo: "Mixer Team (".concat(totalSacksOnDate, " sks)"),
+          sacksUsed: totalSacksOnDate,
+          share,
+          isMixer: true,
+          isHalfDay: Boolean(w.halfDay)
+        });
+      }
+    });
+  });
+
+  // Damage deductions — prioritize exact productionId match, fallback to (machineNo, blockType, date)
+  var damageDeduction = 0;
+  var workerDamages = [];
+  damagesInRange.forEach(d => {
+    var matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+    if (!matchRun) {
+      matchRun = uniqRunsAll.find(r => String(r.machineNo || '').trim() === String(d.machineNo || '').trim() && String(r.blockType || '').trim().toUpperCase() === String(d.blockType || '').trim().toUpperCase() && parseFactoryDate(r.date).isSame(parseFactoryDate(d.productionDate || d.date), 'day'));
+    }
+    if (matchRun) {
+      var workers = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(Boolean);
+      if (workers.length > 0 && workers.map(n => normalizeWorkerName(n)).includes(normTarget)) {
+        var productDoc = findProductForRecord(products, d);
+        var penaltyRate = resolveDamagePenaltyRate(d, config, productDoc);
+        var share = (Number(d.damagedBlocks) || 0) * penaltyRate / workers.length;
+        damageDeduction += share;
+        workerDamages.push(_objectSpread(_objectSpread({}, d), {}, {
+          share
+        }));
+      }
+    }
+  });
+  return {
+    earned,
+    damageDeduction,
+    runs: workerRuns,
+    damages: workerDamages
+  };
+}
 
 /***/ }
 

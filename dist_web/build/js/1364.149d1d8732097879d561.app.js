@@ -695,6 +695,14 @@ function WorkerPaymentView() {
     _useState0 = _slicedToArray(_useState9, 2),
     isPrinting = _useState0[0],
     setIsPrinting = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState10 = _slicedToArray(_useState1, 2),
+    payFrom = _useState10[0],
+    setPayFrom = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState12 = _slicedToArray(_useState11, 2),
+    payTo = _useState12[0],
+    setPayTo = _useState12[1];
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_57__.useReactToPrint)({
     content: () => componentRef.current,
@@ -897,7 +905,7 @@ function WorkerPaymentView() {
     var fetchInitialData = /*#__PURE__*/function () {
       var _ref6 = _asyncToGenerator(function* () {
         try {
-          var _accRes$data, _expRes$data2, _confRes$data;
+          var _accRes$data, _empRes$data, _expRes$data2, _payRes$data, _confRes$data, _mixRes$data;
           // Fetch Access
           var accRes = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_46__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userAccess = (_accRes$data = accRes.data) === null || _accRes$data === void 0 || (_accRes$data = _accRes$data.data) === null || _accRes$data === void 0 ? void 0 : _accRes$data.find(row => row.userID === user.data.id);
@@ -920,26 +928,22 @@ function WorkerPaymentView() {
           // Fetch Damages
           var dmgRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-damage"));
           if (dmgRes.data.data) setAllDamages(dmgRes.data.data);
-
-          // Fetch Employees
-          var empRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/employee"));
-          if (empRes.data.data) setAllEmployees(empRes.data.data);
-
-          // Fetch All Expenses (cached summary=true so historical periods keep 100% of OTHER EXP)
-          var expRes = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_46__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/expense?summary=true"));
+          var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/employee")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_46__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/expense?summary=true")), axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/payRoll")), axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-config")), axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-mixer"))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 5),
+            empRes = _yield$Promise$all2[0],
+            expRes = _yield$Promise$all2[1],
+            payRes = _yield$Promise$all2[2],
+            confRes = _yield$Promise$all2[3],
+            mixRes = _yield$Promise$all2[4];
+          if ((_empRes$data = empRes.data) !== null && _empRes$data !== void 0 && _empRes$data.data) setAllEmployees(empRes.data.data);
           if ((_expRes$data2 = expRes.data) !== null && _expRes$data2 !== void 0 && _expRes$data2.data) setAllExpenses(expRes.data.data);
-
-          // Fetch Payroll
-          var payRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/payRoll"));
-          if (payRes.data.data) setAllPayroll(payRes.data.data);
-
-          // Fetch Config
-          var confRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-config"));
-          if (confRes.data && confRes.data.data && confRes.data.data.length > 0) setConfig((_confRes$data = confRes.data) === null || _confRes$data === void 0 || (_confRes$data = _confRes$data.data) === null || _confRes$data === void 0 ? void 0 : _confRes$data[0]);else if (confRes.data && Array.isArray(confRes.data)) setConfig(confRes.data[0]);
-
-          // Fetch Mixer
-          var mixRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/block-mixer"));
-          if (mixRes.data.data) setMixerRecords(mixRes.data.data);
+          if ((_payRes$data = payRes.data) !== null && _payRes$data !== void 0 && _payRes$data.data) setAllPayroll(payRes.data.data);
+          if (Array.isArray((_confRes$data = confRes.data) === null || _confRes$data === void 0 ? void 0 : _confRes$data.data) && confRes.data.data.length > 0) {
+            setConfig(confRes.data.data.find(c => c.blockType === 'GLOBAL') || confRes.data.data[0]);
+          } else if (Array.isArray(confRes.data) && confRes.data.length > 0) {
+            setConfig(confRes.data[0]);
+          }
+          if ((_mixRes$data = mixRes.data) !== null && _mixRes$data !== void 0 && _mixRes$data.data) setMixerRecords(mixRes.data.data);
         } catch (error) {
           console.error('Error fetching initial data:', error);
         }
@@ -950,16 +954,6 @@ function WorkerPaymentView() {
     }();
     if (user.data.id) fetchInitialData();
   }, [user, navigate]);
-
-  // Date range for payroll period - Start empty as requested
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState10 = _slicedToArray(_useState1, 2),
-    payFrom = _useState10[0],
-    setPayFrom = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState12 = _slicedToArray(_useState11, 2),
-    payTo = _useState12[0],
-    setPayTo = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
     allRuns = _useState14[0],
@@ -1167,12 +1161,19 @@ function WorkerPaymentView() {
         }
       });
     });
+    var runsById = new Map();
+    uniqRunsAll.forEach(r => {
+      if (r._id) runsById.set(String(r._id), r);
+    });
     uniqDamages.forEach(d => {
-      var _runsMap$machine;
       var dDate = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .parseFactoryDate */ .uX)(d.productionDate || d.date).format('YYYY-MM-DD');
-      var machine = d.machineNo.toString().trim();
-      var bType = d.blockType.toString().trim().toUpperCase();
-      var matchRun = (((_runsMap$machine = runsMap[machine]) === null || _runsMap$machine === void 0 ? void 0 : _runsMap$machine[dDate]) || []).find(r => r.blockType.toString().trim().toUpperCase() === bType);
+      var machine = String(d.machineNo || '').trim();
+      var bType = String(d.blockType || '').trim().toUpperCase();
+      var matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+      if (!matchRun) {
+        var _runsMap$machine;
+        matchRun = (((_runsMap$machine = runsMap[machine]) === null || _runsMap$machine === void 0 ? void 0 : _runsMap$machine[dDate]) || []).find(r => String(r.blockType || '').trim().toUpperCase() === bType);
+      }
       if (!matchRun) return;
       var workersList = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
       if (workersList.length === 0) return;
@@ -1257,15 +1258,18 @@ function WorkerPaymentView() {
     });
     var dmgSummary = [];
     uniqDamages.forEach(d => {
-      var _runsMap$machine2;
       var dDate = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .parseFactoryDate */ .uX)(d.productionDate || d.date).format('YYYY-MM-DD');
-      var machine = d.machineNo.toString().trim();
-      var bType = d.blockType.toString().trim().toUpperCase();
-      var matchRun = (((_runsMap$machine2 = runsMap[machine]) === null || _runsMap$machine2 === void 0 ? void 0 : _runsMap$machine2[dDate]) || []).find(r => r.blockType.toString().trim().toUpperCase() === bType);
+      var machine = String(d.machineNo || '').trim();
+      var bType = String(d.blockType || '').trim().toUpperCase();
+      var matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+      if (!matchRun) {
+        var _runsMap$machine2;
+        matchRun = (((_runsMap$machine2 = runsMap[machine]) === null || _runsMap$machine2 === void 0 ? void 0 : _runsMap$machine2[dDate]) || []).find(r => String(r.blockType || '').trim().toUpperCase() === bType);
+      }
       if (matchRun) {
         var workersList = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(n => n);
         if (workersList.length > 0) {
-          var penaltyRate = d.damageRate !== undefined && d.damageRate !== null ? Number(d.damageRate) : (config === null || config === void 0 ? void 0 : config.damageRate) !== undefined ? config.damageRate : 3000;
+          var penaltyRate = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .resolveDamagePenaltyRate */ .Vi)(d, config);
           dmgSummary.push(_objectSpread(_objectSpread({}, d), {}, {
             workers: workersList,
             perPerson: (d.damagedBlocks || 0) * penaltyRate / workersList.length,
@@ -1310,7 +1314,7 @@ function WorkerPaymentView() {
     sx: {
       flexGrow: 1
     }
-  }, "Worker Payment Dashboard"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
+  }, "FACTORY \u2014 Worker Payment Dashboard"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
@@ -1802,12 +1806,18 @@ function WorkerPaymentView() {
 /* harmony export */   VE: () => (/* binding */ classifyEmployeeExpenseCategory),
 /* harmony export */   Vi: () => (/* binding */ resolveDamagePenaltyRate),
 /* harmony export */   Yr: () => (/* binding */ computeActualPayrollPaidFC),
+/* harmony export */   ZD: () => (/* binding */ computeExpectedYield),
+/* harmony export */   bI: () => (/* binding */ DEFAULT_MIXER_RATE),
 /* harmony export */   hw: () => (/* binding */ normalizeWorkerName),
+/* harmony export */   lq: () => (/* binding */ findProductForRecord),
+/* harmony export */   mr: () => (/* binding */ DEFAULT_POS_RATE),
 /* harmony export */   oK: () => (/* binding */ resolveMixerRate),
 /* harmony export */   qy: () => (/* binding */ uniqueFactoryById),
-/* harmony export */   uX: () => (/* binding */ parseFactoryDate)
+/* harmony export */   tY: () => (/* binding */ pickActiveBlockConfig),
+/* harmony export */   uX: () => (/* binding */ parseFactoryDate),
+/* harmony export */   wh: () => (/* binding */ calculateWorkerShare)
 /* harmony export */ });
-/* unused harmony exports isDateInRange, calculateWorkerShare */
+/* unused harmony exports DEFAULT_DAMAGE_RATE, isDateInRange */
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(90445);
@@ -1820,77 +1830,107 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 ;
 
 dayjs__WEBPACK_IMPORTED_MODULE_0___default().extend((dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_1___default()));
+var DEFAULT_MIXER_RATE = 300;
+var DEFAULT_DAMAGE_RATE = 3000;
+var DEFAULT_POS_RATE = 2800;
 var DEFAULT_LABOR_RATES = {
   rate50_33: {
     perSack: 10000
   },
   rate20: {
     t1_sacks: 6,
-    t1_rate: 2500,
+    t1_rate: 9000,
     t2_sacks: 7,
-    t2_rate: 17000,
+    t2_rate: 16500,
     t3_sacks: 8,
-    t3_rate: 20500,
-    t4_sacks: 13,
-    t4_rate: 23000,
+    t3_rate: 19000,
+    t4_sacks: 12,
+    t4_rate: 21500,
     t5_rate: 24500
   },
   rate15: {
     t1_sacks: 5,
-    t1_rate: 2500,
+    t1_rate: 9000,
     t2_sacks: 6,
-    t2_rate: 17000,
+    t2_rate: 16500,
     t3_sacks: 7,
-    t3_rate: 20500,
+    t3_rate: 19000,
     t4_sacks: 11,
-    t4_rate: 23000,
+    t4_rate: 21500,
     t5_rate: 24500
   },
   rate14: {
     t1_sacks: 6,
-    t1_rate: 1500,
+    t1_rate: 9000,
     t2_sacks: 7,
-    t2_rate: 18000,
+    t2_rate: 16500,
     t3_sacks: 8,
-    t3_rate: 20500,
+    t3_rate: 19000,
     t4_sacks: 9,
-    t4_rate: 23000,
+    t4_rate: 21500,
     t5_rate: 24500
   },
   rate12: {
     t1_sacks: 6,
-    t1_rate: 1500,
+    t1_rate: 9000,
     t2_sacks: 7,
-    t2_rate: 18000,
+    t2_rate: 16500,
     t3_sacks: 8,
-    t3_rate: 20500,
+    t3_rate: 19000,
     t4_sacks: 9,
-    t4_rate: 23000,
+    t4_rate: 21500,
     t5_rate: 24500
   },
   rate10: {
     t1_sacks: 6,
-    t1_rate: 2500,
+    t1_rate: 9000,
     t2_sacks: 7,
-    t2_rate: 18000,
+    t2_rate: 16500,
     t3_sacks: 8,
-    t3_rate: 20500,
+    t3_rate: 19000,
     t4_sacks: 9,
-    t4_rate: 23000,
+    t4_rate: 21500,
     t5_rate: 24500
   },
   rate10_14_12: {
     t1_sacks: 6,
     t1_rate: 9000,
     t2_sacks: 7,
-    t2_rate: 17000,
+    t2_rate: 16500,
     t3_sacks: 8,
-    t3_rate: 19500,
+    t3_rate: 19000,
     t4_sacks: 9,
-    t4_rate: 22000,
+    t4_rate: 21500,
     t5_rate: 24500
   }
 };
+function pickActiveBlockConfig(arr) {
+  if (!Array.isArray(arr) || arr.length === 0) return null;
+  return arr.find(c => c && c.blockType === 'GLOBAL') || arr[0];
+}
+function findProductForRecord(products, record) {
+  if (!Array.isArray(products) || products.length === 0 || !record) return null;
+  if (record.productId) {
+    var byId = products.find(p => String(p._id) === String(record.productId));
+    if (byId) return byId;
+  }
+  var targetName = String(record.blockType || record.name || '').trim().toUpperCase();
+  if (!targetName) return null;
+  return products.find(p => String(p.name || '').trim().toUpperCase() === targetName) || products.find(p => String(p.legacyBlockType || '').trim().toUpperCase() === targetName) || null;
+}
+function computeExpectedYield(product, sacksUsed) {
+  var sacks = Number(sacksUsed) || 0;
+  if (!product || sacks <= 0) return {
+    min: 0,
+    max: 0
+  };
+  var minPerBatch = Math.max(0, Number(product.expectedYieldMin) || 0);
+  var maxPerBatch = Math.max(minPerBatch, Number(product.expectedYieldMax) || minPerBatch);
+  return {
+    min: Math.round(minPerBatch * sacks),
+    max: Math.round(maxPerBatch * sacks)
+  };
+}
 function parseFactoryDate(d) {
   if (!d) return dayjs__WEBPACK_IMPORTED_MODULE_0___default()(null);
   if (typeof d === 'string') {
@@ -1926,39 +1966,60 @@ function isDateInRange(dateStr, fromD, toD) {
   if (!start.isValid() || !end.isValid() || start.isAfter(end)) return false;
   return (d.isSame(start, 'day') || d.isAfter(start)) && (d.isSame(end, 'day') || d.isBefore(end));
 }
+function evaluateTieredFullShare(tiers, sacksUsed) {
+  if (!tiers) return 0;
+  var sacks = Number(sacksUsed) || 0;
+  if (sacks <= 0) return 0;
+  if (sacks <= (Number(tiers.t1_sacks) || 0)) return (Number(tiers.t1_rate) || 0) * sacks;
+  if (sacks <= (Number(tiers.t2_sacks) || 0)) return Number(tiers.t2_rate) || 0;
+  if (sacks <= (Number(tiers.t3_sacks) || 0)) return Number(tiers.t3_rate) || 0;
+  if (sacks <= (Number(tiers.t4_sacks) || 0)) return Number(tiers.t4_rate) || 0;
+  return Number(tiers.t5_rate || tiers.t4_rate || 0);
+}
 function calculateWorkerShare(typeStr, sacksUsed) {
   var standardSpots = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 3;
   var isHalfDay = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : false;
   var laborRates = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : DEFAULT_LABOR_RATES;
+  var productDoc = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : null;
+  var totalUnits = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : 0;
+  var spots = Math.max(1, Number((productDoc === null || productDoc === void 0 ? void 0 : productDoc.standardSpots) || standardSpots || 3));
+  var sacks = Number(sacksUsed) || 0;
+
+  // Dynamic FactoryProduct pricing rules take priority when available
+  if (productDoc) {
+    var _fullShare = 0;
+    if (productDoc.laborPricingMode === 'per_sack') {
+      _fullShare = sacks * (Number(productDoc.perSackRateFC) || 0) / spots;
+    } else if (productDoc.laborPricingMode === 'per_unit') {
+      _fullShare = (Number(totalUnits) || 0) * (Number(productDoc.perUnitRateFC) || 0) / spots;
+    } else {
+      _fullShare = evaluateTieredFullShare(productDoc.laborTiers, sacks);
+    }
+    return isHalfDay ? _fullShare / 2 : _fullShare;
+  }
+
+  // Legacy blockType fallback
   var rates = laborRates || DEFAULT_LABOR_RATES;
   var t = String(typeStr || '');
   if (t.includes('50') || t.includes('33')) {
     var r50 = rates.rate50_33 || {
       perSack: 10000
     };
-    var _sacks = Number(sacksUsed) || 0;
-    return isHalfDay ? _sacks * r50.perSack / 2 : _sacks * r50.perSack / (standardSpots || 3);
+    var _fullShare2 = sacks * (Number(r50.perSack) || 0) / spots;
+    return isHalfDay ? _fullShare2 / 2 : _fullShare2;
   }
   var r = null;
   if (t.includes('20')) r = rates.rate20;else if (t.includes('15')) r = rates.rate15;else if (t.includes('14')) r = rates.rate14 || rates.rate10_14_12;else if (t.includes('12')) r = rates.rate12 || rates.rate10_14_12;else if (t.includes('10')) r = rates.rate10 || rates.rate10_14_12;else r = rates.rate10_14_12 || rates.rate10;
-  if (!r) return 0;
-  var sacks = parseInt(sacksUsed, 10) || 0;
-  if (isHalfDay) {
-    var effectiveSacks = Math.min(sacks, r.t2_sacks || 0);
-    if (effectiveSacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks / 2;
-    return (r.t2_rate || 0) / 2;
-  }
-  if (sacks <= (r.t1_sacks || 0)) return (r.t1_rate || 0) * sacks;
-  if (sacks <= (r.t2_sacks || 0)) return r.t2_rate || 0;
-  if (sacks === (r.t3_sacks || 0)) return r.t3_rate || 0;
-  if (sacks <= (r.t4_sacks || 0)) return r.t4_rate || 0;
-  return r.t5_rate || 0;
+  var fullShare = evaluateTieredFullShare(r, sacks);
+  return isHalfDay ? fullShare / 2 : fullShare;
 }
 function computeRunUnitShare(run, weightedCrewCount) {
   var laborRates = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_LABOR_RATES;
-  var standardSpots = 3;
+  var products = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : [];
+  var productDoc = findProductForRecord(products, run);
+  var standardSpots = Number(productDoc === null || productDoc === void 0 ? void 0 : productDoc.standardSpots) || 3;
   if (run.laborPot !== undefined && run.laborPot !== null && Number(run.laborPot) > 0) {
-    var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+    var calculatedUnit = calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates, productDoc, run.totalBlocks);
     var oldSchemaDiff = Math.abs(Number(run.laborPot) - (weightedCrewCount + 1) * calculatedUnit);
     var newSchemaDiff = Math.abs(Number(run.laborPot) - weightedCrewCount * calculatedUnit);
     if (newSchemaDiff <= oldSchemaDiff) {
@@ -1966,29 +2027,29 @@ function computeRunUnitShare(run, weightedCrewCount) {
     }
     return Number(run.laborPot) / (weightedCrewCount + 1);
   }
-  return calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates);
+  return calculateWorkerShare(run.blockType, run.sacksUsed, standardSpots, false, laborRates, productDoc, run.totalBlocks);
 }
-function resolveMixerRate(mixerRecord, dateStr, config) {
+function resolveMixerRate(mixerRecord, _dateStr, config) {
   if ((mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== undefined && (mixerRecord === null || mixerRecord === void 0 ? void 0 : mixerRecord.mixerRatePerSack) !== null && Number(mixerRecord.mixerRatePerSack) > 0) {
     return Number(mixerRecord.mixerRatePerSack);
-  }
-  var rDate = parseFactoryDate(dateStr);
-  if (rDate.isValid() && rDate.isBefore(dayjs__WEBPACK_IMPORTED_MODULE_0___default()('2026-09-01'))) {
-    return 300;
   }
   if ((config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== undefined && (config === null || config === void 0 ? void 0 : config.mixerRatePerSack) !== null && Number(config.mixerRatePerSack) > 0) {
     return Number(config.mixerRatePerSack);
   }
-  return 600;
+  return DEFAULT_MIXER_RATE;
 }
 function resolveDamagePenaltyRate(damageRecord, config) {
-  if ((damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== undefined && (damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== null) {
+  var productDoc = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+  if ((damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== undefined && (damageRecord === null || damageRecord === void 0 ? void 0 : damageRecord.damageRate) !== null && Number(damageRecord.damageRate) > 0) {
     return Number(damageRecord.damageRate);
   }
-  if ((config === null || config === void 0 ? void 0 : config.damageRate) !== undefined && (config === null || config === void 0 ? void 0 : config.damageRate) !== null) {
+  if ((productDoc === null || productDoc === void 0 ? void 0 : productDoc.damagePenaltyFC) !== undefined && (productDoc === null || productDoc === void 0 ? void 0 : productDoc.damagePenaltyFC) !== null && Number(productDoc.damagePenaltyFC) > 0) {
+    return Number(productDoc.damagePenaltyFC);
+  }
+  if ((config === null || config === void 0 ? void 0 : config.damageRate) !== undefined && (config === null || config === void 0 ? void 0 : config.damageRate) !== null && Number(config.damageRate) > 0) {
     return Number(config.damageRate);
   }
-  return 3000;
+  return DEFAULT_DAMAGE_RATE;
 }
 function classifyEmployeeExpenseCategory(catStr) {
   var cat = String(catStr || '').toUpperCase();
@@ -2005,7 +2066,7 @@ function computeActualPayrollPaidFC(pr) {
   if (!pr) return 0;
   var status = String(pr.status || '').trim();
   if (status === 'UnPaid') return 0;
-  var rate = Number(pr.rate) > 0 ? Number(pr.rate) : 2150;
+  var rate = Number(pr.rate) > 0 ? Number(pr.rate) : DEFAULT_POS_RATE;
   var payFC = Number(pr.amountPayFC) || 0;
   var payUSD = Number(pr.amountPayUSD) || 0;
   if (payFC > 0 || payUSD > 0) {
@@ -2028,7 +2089,9 @@ function computeWorkerFactorySummary(_ref) {
     _ref$allMixer = _ref.allMixer,
     allMixer = _ref$allMixer === void 0 ? [] : _ref$allMixer,
     _ref$config = _ref.config,
-    config = _ref$config === void 0 ? null : _ref$config;
+    config = _ref$config === void 0 ? null : _ref$config,
+    _ref$products = _ref.products,
+    products = _ref$products === void 0 ? [] : _ref$products;
   var normTarget = normalizeWorkerName(targetName);
   if (!normTarget) return {
     earned: 0,
@@ -2042,6 +2105,17 @@ function computeWorkerFactorySummary(_ref) {
   var runsInRange = hasRange ? uniqRunsAll.filter(r => isDateInRange(r.date, fromD, toD)) : uniqRunsAll;
   var damagesInRange = uniqueFactoryById(allDamages).filter(d => hasRange ? isDateInRange(d.productionDate || d.date, fromD, toD) : true);
   var mixersInRange = (Array.isArray(allMixer) ? allMixer : []).filter(m => hasRange ? isDateInRange(m.date, fromD, toD) : true);
+
+  // Pre-index runs by ID and by YYYY-MM-DD for O(1) lookups
+  var runsById = new Map();
+  var sacksByDate = new Map();
+  uniqRunsAll.forEach(r => {
+    if (r._id) runsById.set(String(r._id), r);
+    var dk = parseFactoryDate(r.date).format('YYYY-MM-DD');
+    if (dk && dk !== 'Invalid Date') {
+      sacksByDate.set(dk, (sacksByDate.get(dk) || 0) + (parseInt(r.sacksUsed, 10) || 0));
+    }
+  });
   var earned = 0;
   var workerRuns = [];
   runsInRange.forEach(run => {
@@ -2059,7 +2133,7 @@ function computeWorkerFactorySummary(_ref) {
       half: Boolean(run.halfDayHelper3)
     }].filter(w => w.name);
     var weightedCrewCount = workersList.reduce((sum, w) => sum + (w.half ? 0.5 : 1), 0);
-    var unitShare = computeRunUnitShare(run, weightedCrewCount, rates);
+    var unitShare = computeRunUnitShare(run, weightedCrewCount, rates, products);
     var myMatch = workersList.find(w => normalizeWorkerName(w.name) === normTarget);
     if (myMatch) {
       var share = myMatch.half ? unitShare / 2 : unitShare;
@@ -2076,8 +2150,7 @@ function computeWorkerFactorySummary(_ref) {
   var mixerDays = [...new Set(mixersInRange.map(m => m.date))];
   mixerDays.forEach(dateStr => {
     var dateFormatted = parseFactoryDate(dateStr).format('YYYY-MM-DD');
-    var runsOnDate = uniqRunsAll.filter(r => parseFactoryDate(r.date).format('YYYY-MM-DD') === dateFormatted);
-    var totalSacksOnDate = runsOnDate.reduce((sum, r) => sum + (parseInt(r.sacksUsed, 10) || 0), 0);
+    var totalSacksOnDate = sacksByDate.get(dateFormatted) || 0;
     var mixersOnDate = mixersInRange.filter(m => m.date === dateStr);
     mixersOnDate.forEach(w => {
       if (w.workerName && normalizeWorkerName(w.workerName) === normTarget) {
@@ -2098,15 +2171,19 @@ function computeWorkerFactorySummary(_ref) {
     });
   });
 
-  // Damage deductions
+  // Damage deductions — prioritize exact productionId match, fallback to (machineNo, blockType, date)
   var damageDeduction = 0;
   var workerDamages = [];
   damagesInRange.forEach(d => {
-    var matchRun = uniqRunsAll.find(r => String(r.machineNo || '').trim() === String(d.machineNo || '').trim() && String(r.blockType || '').trim().toUpperCase() === String(d.blockType || '').trim().toUpperCase() && parseFactoryDate(r.date).isSame(parseFactoryDate(d.productionDate || d.date), 'day'));
+    var matchRun = d.productionId ? runsById.get(String(d.productionId)) : null;
+    if (!matchRun) {
+      matchRun = uniqRunsAll.find(r => String(r.machineNo || '').trim() === String(d.machineNo || '').trim() && String(r.blockType || '').trim().toUpperCase() === String(d.blockType || '').trim().toUpperCase() && parseFactoryDate(r.date).isSame(parseFactoryDate(d.productionDate || d.date), 'day'));
+    }
     if (matchRun) {
       var workers = [matchRun.operatorName, matchRun.helper1, matchRun.helper2, matchRun.helper3].filter(Boolean);
-      if (workers.map(n => normalizeWorkerName(n)).includes(normTarget)) {
-        var penaltyRate = resolveDamagePenaltyRate(d, config);
+      if (workers.length > 0 && workers.map(n => normalizeWorkerName(n)).includes(normTarget)) {
+        var productDoc = findProductForRecord(products, d);
+        var penaltyRate = resolveDamagePenaltyRate(d, config, productDoc);
         var share = (Number(d.damagedBlocks) || 0) * penaltyRate / workers.length;
         damageDeduction += share;
         workerDamages.push(_objectSpread(_objectSpread({}, d), {}, {

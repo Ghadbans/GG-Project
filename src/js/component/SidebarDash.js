@@ -53,6 +53,14 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
 
   const isNestedSubmenu = Boolean(isSubmenu || onView2 || onView3 || onView4 || onView6);
   const isBlockFactoryRoute = [
+    '/FactoryProductsView',
+    '/FactoryConfigView',
+    '/FactoryProductionView',
+    '/FactoryMixerView',
+    '/FactoryDamageView',
+    '/FactorySalesView',
+    '/FactoryTrackingView',
+    '/FactoryWorkerPaymentView',
     '/BlockConfigView',
     '/BlockProductionView',
     '/BlockMixerView',
@@ -157,7 +165,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
   const MaintenanceOrderInfo = grantAccess.filter((row) => row.moduleName === "Maintenance-Order" && row.access.readM === true);
   const ReportsInfo = grantAccess.filter((row) => row.moduleName === "Reports" && row.access.readM === true);
   const PRollInfo = grantAccess.filter((row) => row.moduleName === "Pay-Roll" && row.access.readM === true);
-  const BlockFactoryInfo = grantAccess.filter((row) => row.moduleName === "Block-Factory" && row.access.readM === true);
+  const BlockFactoryInfo = grantAccess.filter((row) => (row.moduleName === "Block-Factory" || row.moduleName === "Factory") && row.access.readM === true);
   const POSInfo = grantAccess.filter((row) => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   const StoreInfo = grantAccess.filter((row) => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
   const MoreInfo = grantAccess.filter((row) => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing") && row.access.readM === true);
@@ -202,7 +210,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
                 <ListItemIcon sx={{ color: 'gray' }}>
                   <CategoryIcon />
                 </ListItemIcon>
-                <ListItemText primary="Block Factory" />
+                <ListItemText primary="FACTORY" />
               </ListItemButton>
             )
           }
@@ -352,7 +360,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
             </ListItemButton>
             <Divider />
             <ListSubheader component="div" inset>
-              Block Factory Menu
+              FACTORY Menu
             </ListSubheader>
             <SideBlockFactory grantAccess={grantAccess} user={user} />
           </div>

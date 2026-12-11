@@ -46,6 +46,7 @@ function MobileDrawer({ open, onClose }) {
 
   const [salesOpen, setSalesOpen] = useState(true);
   const [maintenanceOpen, setMaintenanceOpen] = useState(true);
+  const [factoryOpen, setFactoryOpen] = useState(false);
   const [grantAccess, setGrantAccess] = useState([]);
   const [hasInspectionReport, setHasInspectionReport] = useState(false);
 
@@ -303,7 +304,48 @@ function MobileDrawer({ open, onClose }) {
             </>
           )}
 
-          {/* 9. Employees */}
+          {/* 9. FACTORY */}
+          {(canAccess('Block-Factory') || canAccess('Factory')) && (
+            <>
+              <ListItemButton onClick={() => setFactoryOpen(!factoryOpen)} sx={{ py: 1, px: 2 }}>
+                <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
+                  <BusinessIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText primary="FACTORY" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
+                {factoryOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+              </ListItemButton>
+              <Collapse in={factoryOpen} timeout="auto" unmountOnExit>
+                <List component="div" disablePadding dense>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/FactoryProductsView')}>
+                    <ListItemText primary="Products & Recipes" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockProductionView')}>
+                    <ListItemText primary="Production" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockMixerView')}>
+                    <ListItemText primary="Mixer Team" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockDamageView')}>
+                    <ListItemText primary="Damage" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockSalesView')}>
+                    <ListItemText primary="Sales" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockTrackingView')}>
+                    <ListItemText primary="Inventory & Analytics" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/WorkerPaymentView')}>
+                    <ListItemText primary="Worker Payments" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                  <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/BlockConfigView')}>
+                    <ListItemText primary="Configuration" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                  </ListItemButton>
+                </List>
+              </Collapse>
+            </>
+          )}
+
+          {/* 10. Employees */}
           {canAccess('Employee') && (
             <ListItemButton onClick={() => handleNav('/EmployeeViewAdminAll')} sx={{ py: 1, px: 2 }}>
               <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>

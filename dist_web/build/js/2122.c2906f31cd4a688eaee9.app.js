@@ -663,6 +663,7 @@ var MainContent = (0,_mui_material_styles__WEBPACK_IMPORTED_MODULE_34__/* ["defa
   });
 });
 function BlockMixerView() {
+  var _globalConfig$mixerRa;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__/* .useNavigate */ .Zp)();
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_3__/* .selectCurrentUser */ .xu);
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_2__/* .useDispatch */ .wA)();
@@ -696,14 +697,27 @@ function BlockMixerView() {
     isSubmitting = _useState10[0],
     setIsSubmitting = _useState10[1];
 
-  // Fetch Access
+  // Online States
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState12 = _slicedToArray(_useState11, 2),
+    allMixers = _useState12[0],
+    setAllMixers = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState14 = _slicedToArray(_useState13, 2),
+    allRuns = _useState14[0],
+    setAllRuns = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    globalConfig = _useState16[0],
+    setGlobalConfig = _useState16[1];
+  var mixerWorkers = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => allMixers.filter(mw => mw.date === selectedDate), [allMixers, selectedDate]);
   var fetchMixerWorkers = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* () {
       try {
+        var _mixerRes$data;
         var mixerRes = yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-mixer"));
-        if (mixerRes.data.data) {
-          var _mixerRes$data;
-          setMixerWorkers((_mixerRes$data = mixerRes.data) === null || _mixerRes$data === void 0 || (_mixerRes$data = _mixerRes$data.data) === null || _mixerRes$data === void 0 ? void 0 : _mixerRes$data.filter(mw => mw.date === selectedDate));
+        if (Array.isArray((_mixerRes$data = mixerRes.data) === null || _mixerRes$data === void 0 ? void 0 : _mixerRes$data.data)) {
+          setAllMixers(mixerRes.data.data);
         }
       } catch (err) {
         console.error('Error fetching mixer workers:', err);
@@ -714,63 +728,48 @@ function BlockMixerView() {
     };
   }();
 
-  // Online States
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState12 = _slicedToArray(_useState11, 2),
-    mixerWorkers = _useState12[0],
-    setMixerWorkers = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState14 = _slicedToArray(_useState13, 2),
-    allRuns = _useState14[0],
-    setAllRuns = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState16 = _slicedToArray(_useState15, 2),
-    globalConfig = _useState16[0],
-    setGlobalConfig = _useState16[1];
-
-  // Fetch Initial Data
+  // Fetch Initial Data once (no re-fetch on date change)
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchInitialData = /*#__PURE__*/function () {
       var _ref3 = _asyncToGenerator(function* () {
         try {
-          var _accRes$data;
+          var _accRes$data, _configRes$data, _empRes$data, _prodRes$data, _mixerRes$data2;
           // Fetch Access
           var accRes = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_39__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userAccess = (_accRes$data = accRes.data) === null || _accRes$data === void 0 || (_accRes$data = _accRes$data.data) === null || _accRes$data === void 0 ? void 0 : _accRes$data.find(row => row.userID === user.data.id);
+          var isGG = user.data.userName === 'GG';
           if (userAccess) {
             var _userAccess$modules$f;
-            var blockAccess = (_userAccess$modules$f = userAccess.modules.find(m => m.moduleName === 'Block-Mixer')) === null || _userAccess$modules$f === void 0 ? void 0 : _userAccess$modules$f.access;
-            if (user.data.userName !== 'GG' && (!blockAccess || !blockAccess.createM)) {
-              alert('You do not have permission to manage the Mixer Team.');
-              navigate('/SideBlockFactory');
+            var factoryAccess = (_userAccess$modules$f = userAccess.modules.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory' || m.moduleName === 'Block-Mixer')) === null || _userAccess$modules$f === void 0 ? void 0 : _userAccess$modules$f.access;
+            if (!isGG && (!factoryAccess || !factoryAccess.createM && !factoryAccess.readM)) {
+              react_toastify__WEBPACK_IMPORTED_MODULE_36__/* .toast */ .oR.error('You do not have permission to manage the Mixer Team.');
+              navigate('/AdminHome');
               return;
             }
+          } else if (!isGG) {
+            navigate('/AdminHome');
+            return;
           }
-
-          // Fetch Config
-          var configRes = yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-config"));
-          if (configRes.data && configRes.data.data && Array.isArray(configRes.data.data)) {
+          var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-config")), axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/employee")), axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-production")), axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-mixer"))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
+            configRes = _yield$Promise$all2[0],
+            empRes = _yield$Promise$all2[1],
+            prodRes = _yield$Promise$all2[2],
+            mixerRes = _yield$Promise$all2[3];
+          if (Array.isArray((_configRes$data = configRes.data) === null || _configRes$data === void 0 ? void 0 : _configRes$data.data)) {
             var configArr = configRes.data.data;
             var config = configArr.find(c => c.blockType === "GLOBAL") || configArr[0];
             setGlobalConfig(config);
           }
-
-          // Fetch Employees
-          var empRes = yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/employee"));
-          var allEmployees = empRes.data.data;
+          var allEmployees = ((_empRes$data = empRes.data) === null || _empRes$data === void 0 ? void 0 : _empRes$data.data) || [];
           var factoryEmployees = allEmployees.filter(e => {
             var isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
             var isActive = e.status !== 'Fired' && e.status !== 'Resign';
             return isFactory && isActive;
           });
           setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
-
-          // Fetch Productions (for worker availability check)
-          var prodRes = yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-production"));
-          if (prodRes.data.data) setAllRuns(prodRes.data.data);
-
-          // Fetch Mixer Workers
-          yield fetchMixerWorkers();
+          if (Array.isArray((_prodRes$data = prodRes.data) === null || _prodRes$data === void 0 ? void 0 : _prodRes$data.data)) setAllRuns(prodRes.data.data);
+          if (Array.isArray((_mixerRes$data2 = mixerRes.data) === null || _mixerRes$data2 === void 0 ? void 0 : _mixerRes$data2.data)) setAllMixers(mixerRes.data.data);
         } catch (err) {
           console.error('Error fetching initial data:', err);
         }
@@ -780,7 +779,7 @@ function BlockMixerView() {
       };
     }();
     if (user.data.id) fetchInitialData();
-  }, [user, navigate, selectedDate]);
+  }, [user, navigate]);
   var productionWorkersOnDate = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var runsOnDate = allRuns.filter(r => dayjs__WEBPACK_IMPORTED_MODULE_37___default()(r.date).isSame(dayjs__WEBPACK_IMPORTED_MODULE_37___default()(selectedDate), 'day'));
     var workers = new Set();
@@ -840,14 +839,12 @@ function BlockMixerView() {
     var _ref5 = _asyncToGenerator(function* (id, serverId) {
       if (!window.confirm("Remove this worker from mixer team?")) return;
       try {
-        var _res$data;
         if (serverId) {
           yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/delete-block-mixer"), {
             id: serverId
           });
         }
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/block-mixer"));
-        if (res.data.data) setMixerWorkers((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(mw => mw.date === selectedDate));
+        yield fetchMixerWorkers();
         react_toastify__WEBPACK_IMPORTED_MODULE_36__/* .toast */ .oR.success("Worker removed.");
       } catch (err) {
         react_toastify__WEBPACK_IMPORTED_MODULE_36__/* .toast */ .oR.error("Error removing worker.");
@@ -883,7 +880,7 @@ function BlockMixerView() {
     sx: {
       flexGrow: 1
     }
-  }, "Mixer Team Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+  }, "FACTORY \u2014 Mixer Team Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
@@ -1039,7 +1036,7 @@ function BlockMixerView() {
       fontWeight: 'bold'
     }
   }, "Action"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, null, mixerWorkers.map(w => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-    key: w.id
+    key: w._id || w.id
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, w.workerName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
     label: w.halfDay ? "Half Day" : "Full Day",
     size: "small",
@@ -1058,11 +1055,11 @@ function BlockMixerView() {
       mt: 3
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-    severity: "warning",
+    severity: "info",
     sx: {
-      border: '1px solid #ffcc80'
+      border: '1px solid #90caf9'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("b", null, "How it works:"), " Mixer workers are paid from a pool generated by machines with fewer than 3 workers. Each 'missing' spot on a machine contributes one full worker share of that production run to this team.")))))));
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("b", null, "How it works:"), " Each active mixer worker is paid ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("b", null, "Total Daily Sacks \xD7 ", ((_globalConfig$mixerRa = globalConfig === null || globalConfig === void 0 ? void 0 : globalConfig.mixerRatePerSack) !== null && _globalConfig$mixerRa !== void 0 ? _globalConfig$mixerRa : 300).toLocaleString(), " FC/sack"), " (or 50% for Half Share).")))))));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (BlockMixerView);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
