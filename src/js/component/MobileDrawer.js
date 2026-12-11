@@ -295,7 +295,7 @@ function MobileDrawer({ open, onClose }) {
                       <ListItemIcon sx={{ minWidth: 30, color: '#94a3b8' }}>
                         <StorefrontIcon fontSize="small" />
                       </ListItemIcon>
-                      <ListItemText primary="Technician Store" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                      <ListItemText primary="Parts Catalog (Read-Only)" primaryTypographyProps={{ fontSize: '0.85rem' }} />
                     </ListItemButton>
                   )}
                 </List>

@@ -7185,3 +7185,25 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2o: Multi-POS Terminals, Tax/Refund Engine & Shift Reconciliation (Rule 161)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (267 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (129/129 passed).
    - Built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.65.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.65.apk`, `15.22 MB`) via `scripts/sync-releases.js` (auto-archived `v3.7.64` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 162 (v3.7.66 - Phase 4 Part A Upgrade: Project Costing, Maintenance Financial Privacy & `Parts Catalog (Read-Only)`):
+1. **Project Cost Rollup & Multi-Invoice Profitability (`ProjectViewInformation.js`, `projectSchema.js`, `projectRoutes.js`, `server/index.js`)**:
+   - Fixed `isItemMatch()` in `ProjectViewInformation.js` so fresh `v4()` UUIDs on manual `Item Out`, `Item Return`, and `Item Purchase` rows no longer short-circuit to `false`, falling through cleanly to catalog `_id` / name / description matching.
+   - Replaced per-PR `totalGeneralOutCost` loop with a canonical project-level `useMemo` aggregator directly computing net `(Item Out - Item Return)` per catalog item + direct non-stock/service `Item Purchase` lines — eliminating multi-PR double-counting and capturing ad-hoc `Item Out` issues.
+   - Fixed multi-invoice profitability so `Net Profit = totalInvoicedRevenue - (totalAmount + totalGeneralOutCost + totalAmountPlaning)` is computed once across all project invoices instead of subtracting 100% of project cost from each milestone invoice.
+   - Removed `unique: true` from `projectSchema.budget` (dropping legacy `budget_1` index safely on boot), persisted `budget`/`ReferenceName`/`ReferenceName2` in `POST /create-projects`, fixed `HQ` `$or` branch filter in `GET /project-Information`, and added missing `next` handler parameters.
+2. **Maintenance Financial Privacy (`canViewCosts`) & Technician Permissions (`maintenanceRoutes.js`, `MaintenanceOrderUpdate.js`, `MaintenanceOrderViewInformation.js`, `MaintenanceViewInformation.js`, `MaintenanceConvertToInvoice.js`)**:
+   - Added server-side `isTechnicianJwtUser()` + `stripMaintenanceFinancialsForTech()` in `maintenanceRoutes.js` stripping `itemCost`, `itemRate`, `itemAmount`, `totalAmount`, `totalCost`, `subTotal`, `totalInvoice`, `totalLaborFees`, and `adjustmentNumber` for Technician JWTs (preserving full access for `GG` and non-technician Grant Access users per Rule 23).
+   - Routed Technician edits in `MaintenanceOrderUpdate.js` strictly through `PUT /technician-update-maintenance/:id`, and upgraded that endpoint to preserve existing rates/costs/`itemDiscount` and recalculate `subTotal` and `totalInvoice` server-side.
+   - Enforced `canViewCosts` across Tab 2 financial columns/rows in `MaintenanceOrderViewInformation.js` and `MaintenanceViewInformation.js`.
+   - Updated `MaintenanceConvertToInvoice.js` to set `status: 'Converted'` alongside `Converted: true`, guard `$0` labor row injection (`laborTotal > 0 || laborTotalGeneral > 0`), and set `itemCost`/`totalCost` on injected expense & employee rows.
+   - Fixed `GET /get-last-saved-maintenance` sorting (`serviceNumber: -1` instead of `serviceDate: -1`) and fixed `HQ` `$or` + `status=converted` `$and` scoping in `GET /maintenance-Information`.
+3. **Rename `Technician Store` to `Parts Catalog (Read-Only)` (`SideMaintenanceMenu.js`, `MobileDrawer.js`, `TechnicianStoreCatalog.js`, `TechnicianStoreDisplay.js`)**:
+   - Kept stock movements strictly in `Item Out` / `Item Return`, renamed `Technician Store` menu items and headings to **`Parts Catalog (Read-Only)`**, hid prices/costs for Technicians in `TechnicianStoreDisplay.js` (displaying part name, unit, brand, description, and `In Stock` / `Out of Stock` availability only), and added null guards on `itemBrand` / `itemDescription`.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.66`)**:
+   - Synchronized `3.7.66` (`versionCode 30766`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2p: Project Costing, Maintenance Privacy & Parts Catalog (Rule 162)]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js` (267 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (134/134 passed).
+   - Built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.66.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.66.apk`, `15.22 MB`) via `scripts/sync-releases.js` (auto-archived `v3.7.65` to `Release_Archive`), and pushed to `origin main`.

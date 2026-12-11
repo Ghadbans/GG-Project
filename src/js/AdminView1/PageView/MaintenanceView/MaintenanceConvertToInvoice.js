@@ -476,8 +476,8 @@ function MaintenanceConvertToInvoice() {
         totalAmount: categoryTotal[Item],
         itemAmount: categoryTotal[Item],
         itemQty: 1,
-        totalCost: 0,
-        itemCost: 0,
+        totalCost: Number(categoryTotal[Item]) || 0,
+        itemCost: Number(categoryTotal[Item]) || 0,
       });
     });
 
@@ -509,24 +509,24 @@ function MaintenanceConvertToInvoice() {
         totalAmount: totalPayRoll,
         itemAmount: totalPayRoll,
         itemQty: 1,
-        totalCost: 0,
-        itemCost: 0,
+        totalCost: Number(totalPayRoll) || 0,
+        itemCost: Number(totalPayRoll) || 0,
       });
     }
 
     let laborRow = [];
-    if (laborName || laborTotal > 0) {
+    if (Number(laborTotal) > 0 || Number(laborTotalGeneral) > 0) {
       laborRow.push({
         idRow: v4(),
         itemName: { itemName: 'empty' },
         itemDescription: laborName || "Labor Fees",
-        itemDiscount: laborDiscount,
-        discount: totalDiscount,
-        percentage: laborPercentage,
-        itemRate: laborTotal,
-        totalAmount: totalLaborFees,
-        itemAmount: laborTotalGeneral,
-        itemQty: laborQTy || 1,
+        itemDiscount: Number(laborDiscount) || 0,
+        discount: Number(totalDiscount) || 0,
+        percentage: Number(laborPercentage) || 0,
+        itemRate: Number(laborTotal) || 0,
+        totalAmount: Number(totalLaborFees) || Number(laborTotal) || 0,
+        itemAmount: Number(laborTotalGeneral) || Number(totalLaborFees) || Number(laborTotal) || 0,
+        itemQty: Number(laborQTy) || 1,
         totalCost: 0,
         itemCost: 0,
       });
@@ -780,6 +780,7 @@ function MaintenanceConvertToInvoice() {
   const handleSubmitStatusUpdate = async (ReferenceInfo) => {
     const data = {
       Converted,
+      status: 'Converted',
       ReferenceName: ReferenceInfo
     };
     try {

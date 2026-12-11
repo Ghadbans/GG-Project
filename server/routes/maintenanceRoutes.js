@@ -172,28 +172,35 @@ Route.route("/maintenance-Information").get(async (req, res) => {
     const { page = 1, limit = 100, search = '', filterField, filterValue, branchId, status } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
 
-    // Build base query for branch scoping
+    // Build base query for branch scoping (Rule 162: delete query.branchId before HQ $or and combine via $and)
     const query = branchFilter(req);
+    const andClauses = [];
     if (branchId && branchId !== 'ALL') {
       if (branchId === 'HQ') {
-        query.$or = [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }];
+        delete query.branchId;
+        andClauses.push({ $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: { $exists: false } }, { branchId: null }] });
       } else {
         query.branchId = branchId;
       }
+    } else if (query.branchId === 'HQ') {
+      delete query.branchId;
+      andClauses.push({ $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: { $exists: false } }, { branchId: null }] });
     }
 
     // Clone base query for counting all statuses across branch
-    const baseBranchQuery = { ...query };
+    const baseBranchQuery = andClauses.length > 0 ? { ...query, $and: [...andClauses] } : { ...query };
 
     // Status filter
     if (status && status !== 'ALL') {
       const s = status.trim().toLowerCase();
       if (s === 'converted') {
-        query.$or = [
-          { Converted: true },
-          { Converted: 'true' },
-          { status: { $regex: /^converted$/i } }
-        ];
+        andClauses.push({
+          $or: [
+            { Converted: true },
+            { Converted: 'true' },
+            { status: { $regex: /^converted$/i } }
+          ]
+        });
       } else if (s === 'close' || s === 'closed') {
         query.status = { $regex: /^close(d)?$/i };
         query.Converted = { $nin: [true, 'true'] };
@@ -211,6 +218,9 @@ Route.route("/maintenance-Information").get(async (req, res) => {
       } else {
         query.status = new RegExp(`^${status.trim()}$`, 'i');
       }
+    }
+    if (andClauses.length > 0) {
+      query.$and = andClauses;
     }
 
     if (search) {
@@ -342,8 +352,12 @@ Route.route("/get-last-saved-maintenance").get(async(req,res, next)=>{
   try {
     const rawBranchId = req.query.branchId;
     const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-    const query = branchId && branchId !== 'ALL' ? { branchId } : {};
-    const last = await maintenanceSchema.findOne(query).sort({ serviceDate: -1 }).exec();
+    const query = branchId && branchId !== 'ALL'
+      ? (branchId === 'HQ'
+          ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+          : { branchId })
+      : {};
+    const last = await maintenanceSchema.findOne(query).sort({ serviceNumber: -1 }).exec();
     res.json(last);
   } catch (error) {
     next(error);
@@ -451,12 +465,54 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
   }
 });
 
+// Rule 23 & Rule 162: Server-side Technician financial privacy enforcement
+function isTechnicianJwtUser(reqUser) {
+  if (!reqUser) return false;
+  const uname = String(reqUser.employeeName || reqUser.userName || '').trim().toUpperCase();
+  if (uname === 'GG') return false;
+  const role = String(reqUser.role || '').trim().toUpperCase();
+  const dept = String(reqUser.department || '').trim().toUpperCase();
+  return role === 'TECHNICIAN' || role === 'TECHNICIEN' || dept.includes('TECH');
+}
+
+function stripMaintenanceFinancialsForTech(doc) {
+  if (!doc || typeof doc !== 'object') return doc;
+  const obj = typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
+  delete obj.subTotal;
+  delete obj.totalInvoice;
+  delete obj.totalLaborFees;
+  delete obj.totalLaborFeesGenerale;
+  delete obj.adjustmentNumber;
+  delete obj.laborDiscount;
+  delete obj.totalDiscount;
+  if (Array.isArray(obj.items)) {
+    obj.items = obj.items.map((it) => {
+      if (!it || typeof it !== 'object') return it;
+      const clean = { ...it };
+      delete clean.itemCost;
+      delete clean.itemRate;
+      delete clean.itemAmount;
+      delete clean.totalAmount;
+      delete clean.totalCost;
+      delete clean.totalGenerale;
+      delete clean.discount;
+      delete clean.itemDiscount;
+      delete clean.percentage;
+      return clean;
+    });
+  }
+  return obj;
+}
+
 Route.route("/get-maintenance/:id").get(async (req, res, next) => {
   await maintenanceSchema
     .findById(req.params.id)
     .then((result) => {
+      const payload = isTechnicianJwtUser(req.user)
+        ? stripMaintenanceFinancialsForTech(result)
+        : result;
       res.json({
-        data: result,
+        data: payload,
         message: "Data successfully retrieved.",
         status: 200,
       });
@@ -467,7 +523,7 @@ Route.route("/get-maintenance/:id").get(async (req, res, next) => {
 });
 
 
-// TECHNICIAN RESTRICTED UPDATE
+// TECHNICIAN RESTRICTED UPDATE (Rule 162: preserves itemDiscount & recalculates subTotal/totalInvoice server-side)
 Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => {
   try {
     const mongoose = require('mongoose');
@@ -481,39 +537,57 @@ Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => 
       return res.status(403).json({ msg: 'Cannot edit closed or converted maintenance order' });
     }
 
-    // Take items directly from the form — the form already has proper item structure
-    // loaded from the DB, so we trust it rather than re-looking-up by ID (which can fail
-    // due to branch isolation or collection naming differences).
     const { actionTaken, note, items, status, action } = req.body;
-
-    // Only allow Open or Pending status from tech
     const allowedStatus = (status === 'Pending' || status === 'Open') ? status : 'Open';
 
-    // Build clean items array — preserve real items (with itemName._id) and custom text rows
+    // Map existing line prices so technician submissions cannot zero out hidden rates/costs/discounts
+    const existingByRow = new Map();
+    const existingByItemId = new Map();
+    (Array.isArray(existing.items) ? existing.items : []).forEach((it) => {
+      if (it?.idRow) existingByRow.set(String(it.idRow), it);
+      const idStr = it?.itemName?._id ? String(it.itemName._id) : '';
+      if (idStr) existingByItemId.set(idStr, it);
+    });
+
     const savedItems = [];
+    let computedSubTotal = 0;
     if (Array.isArray(items)) {
       for (const reqItem of items) {
-        // Skip completely blank rows (no name and no description)
         const hasName = reqItem.itemName && (reqItem.itemName._id || reqItem.itemName.itemName);
         const hasDesc = reqItem.newDescription !== undefined && reqItem.newDescription !== null;
         if (!hasName && !hasDesc) continue;
 
+        const idStr = reqItem.itemName && reqItem.itemName._id ? String(reqItem.itemName._id) : '';
+        const prevLine = (reqItem.idRow && existingByRow.get(String(reqItem.idRow))) || (idStr ? existingByItemId.get(idStr) : null);
+
+        const qty = Math.max(0, parseFloat(reqItem.itemQty) || 0);
+        const rate = parseFloat(reqItem.itemRate) > 0 ? parseFloat(reqItem.itemRate) : (parseFloat(prevLine?.itemRate) || 0);
+        const cost = parseFloat(reqItem.itemCost) > 0 ? parseFloat(reqItem.itemCost) : (parseFloat(prevLine?.itemCost) || 0);
+        const itemDiscount = reqItem.itemDiscount !== undefined && reqItem.itemDiscount !== ''
+          ? (parseFloat(reqItem.itemDiscount) || 0)
+          : (parseFloat(prevLine?.itemDiscount) || 0);
+        const totalAmount = Math.round((qty * rate) * 100) / 100;
+        const discount = totalAmount * itemDiscount;
+        const percentage = Math.round((discount / 100) * 100) / 100;
+        const itemAmount = Math.round((totalAmount - percentage) * 100) / 100;
+        computedSubTotal += itemAmount;
+
         const itemToSave = {
+          ...(prevLine || {}),
           idRow: reqItem.idRow,
           itemName: reqItem.itemName || { _id: '', itemName: '' },
           itemDescription: reqItem.itemDescription || '',
-          itemQty: parseFloat(reqItem.itemQty) || 0,
-          itemRate: parseFloat(reqItem.itemRate) || 0,
-          itemCost: parseFloat(reqItem.itemCost) || 0,
-          itemAmount: parseFloat(reqItem.itemAmount) || 0,
-          totalAmount: parseFloat(reqItem.totalAmount) || 0,
-          discount: parseFloat(reqItem.discount) || 0,
-          percentage: parseFloat(reqItem.percentage) || 0,
-          itemBuy: parseFloat(reqItem.itemBuy) || parseFloat(reqItem.itemQty) || 0,
-          stock: parseFloat(reqItem.stock) || 0,
+          itemQty: qty,
+          itemRate: rate,
+          itemCost: cost,
+          itemDiscount,
+          itemAmount,
+          totalAmount,
+          discount,
+          percentage,
+          itemBuy: parseFloat(reqItem.itemBuy) || qty,
+          stock: parseFloat(reqItem.stock) || parseFloat(prevLine?.stock) || 0,
         };
-        // Only include newDescription if it's actually set (not null/undefined)
-        // so the form doesn't mistake real items as blank-description rows
         if (hasDesc) {
           itemToSave.newDescription = reqItem.newDescription;
         }
@@ -521,12 +595,19 @@ Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => 
       }
     }
 
+    const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+    const finalSubTotal = round2(computedSubTotal);
+    const laborTotal = parseFloat(existing.totalLaborFeesGenerale) || 0;
+    const finalTotalInvoice = round2(finalSubTotal + laborTotal);
+
     const updateData = {
       status: allowedStatus,
       action: action || existing.action,
       actionTaken: actionTaken !== undefined ? actionTaken : existing.actionTaken,
       note: note !== undefined ? note : existing.note,
       items: savedItems,
+      subTotal: finalSubTotal,
+      totalInvoice: finalTotalInvoice,
     };
 
     const result = await maintenanceModel.findByIdAndUpdate(
@@ -536,7 +617,7 @@ Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => 
     );
 
     res.json({
-      data: result,
+      data: isTechnicianJwtUser(req.user) ? stripMaintenanceFinancialsForTech(result) : result,
       msg: 'Data successfully updated by Technician.',
     });
   } catch (error) {

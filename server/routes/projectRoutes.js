@@ -124,13 +124,15 @@ function isValidCustomer(customerName) {
 
 // Create projects
 Route.route("/create-projects").post(async (req, res, next) => {
-   const { customerName, projectName, status, phase, description, startDate, visitDate, projectNumber, Create } = req.body;
+   const { customerName, projectName, status, phase, description, startDate, visitDate, projectNumber, Create, budget, ReferenceName, ReferenceName2 } = req.body;
    if (!isValidCustomer(customerName)) {
      return res.status(400).json({ message: "Customer Name is required." });
    }
    try {
     const branchId = req.body.branchId || req.query.branchId || 'HQ';
-    const matchStage = branchId ? { branchId } : {};
+    const matchStage = branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+      : { branchId };
     const aggResult = await projectSchema.aggregate([
       { $match: matchStage },
       { $group: { _id: null, maxNum: { $max: '$projectNumber' } } }
@@ -138,10 +140,15 @@ Route.route("/create-projects").post(async (req, res, next) => {
     const maxNum = aggResult.length > 0 ? (aggResult[0].maxNum || 0) : 0;
     const finalNumber = (projectNumber && projectNumber > maxNum) ? projectNumber : maxNum + 1;
 
-    const result = await projectSchema.create({
-      customerName, projectName, status, phase, description, startDate, visitDate, 
+    const createPayload = {
+      customerName, projectName, status, phase, description, startDate, visitDate,
       projectNumber: finalNumber, Create, branchId
-    });
+    };
+    if (budget !== undefined && budget !== null && budget !== '') createPayload.budget = Number(budget) || 0;
+    if (ReferenceName !== undefined) createPayload.ReferenceName = ReferenceName;
+    if (ReferenceName2 !== undefined) createPayload.ReferenceName2 = ReferenceName2;
+
+    const result = await projectSchema.create(createPayload);
     res.json({ data: result, message: "Data successfully added.", status: 200 });
    } catch (err) {
      return next(err);
@@ -150,7 +157,7 @@ Route.route("/create-projects").post(async (req, res, next) => {
 
 Route.route("/get-projects/:id").get(async (req, res, next) => {
   await projectSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -199,7 +206,7 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-projects/:id").delete(async (req, res) => {
+Route.route("/delete-projects/:id").delete(async (req, res, next) => {
   await projectSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -212,17 +219,8 @@ Route.route("/delete-projects/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-projects").delete(async (req, res) => {
-  await projectSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-projects").delete(async (req, res, next) => {
+  return res.status(400).json({ error: "Project ID is required." });
 });
 
 Route.route("/project-Information").get(async (req, res) => {
@@ -233,7 +231,8 @@ Route.route("/project-Information").get(async (req, res) => {
       let branchCondition = null;
       if (branchId && branchId !== 'ALL') {
         if (branchId === 'HQ') {
-          branchCondition = { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }] };
+          delete query.branchId;
+          branchCondition = { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: { $exists: false } }, { branchId: null }] };
         } else {
           query.branchId = branchId;
         }

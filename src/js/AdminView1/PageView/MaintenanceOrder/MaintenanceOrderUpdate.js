@@ -853,7 +853,11 @@ function MaintenanceOrderUpdate() {
       return;
     }
     try {
-      const res = await axios.put(`${ENDPOINT_URL}/update-maintenance/${id}`, data);
+      // Rule 162: Technicians strictly route through restricted /technician-update-maintenance/:id
+      const updateUrl = isTechnician
+        ? `${ENDPOINT_URL}/technician-update-maintenance/${id}`
+        : `${ENDPOINT_URL}/update-maintenance/${id}`;
+      const res = await axios.put(updateUrl, data);
       if (res) {
         handleCreateComment();
         handleOpen();

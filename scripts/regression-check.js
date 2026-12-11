@@ -684,6 +684,51 @@ async function runTests() {
     'ReportPos & DailyCashModal support per-terminal POS shifts, Cashier float linking, dated refunds, and credit sales'
   );
 
+  // 2p. Project Costing, Maintenance Privacy & Parts Catalog (Rule 162 / v3.7.66)
+  console.log('\n[Group 2p: Project Costing, Maintenance Privacy & Parts Catalog (Rule 162)]');
+  const projViewSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+  assert(
+    projViewSrc162.includes('if (rowId1 && rowId2 && rowId1 === rowId2)') &&
+    projViewSrc162.includes('const totalInvoicedRevenue = invoice.reduce') &&
+    projViewSrc162.includes('netQtyByKey'),
+    'ProjectViewInformation fixes isItemMatch UUID fallthrough, project-level (Item Out - Item Return) costing, and unified multi-invoice Net Profit'
+  );
+  const projSchemaSrc162 = fs.readFileSync(path.join(__dirname, '../server/model/projectSchema.js'), 'utf8');
+  const projRouteSrc162 = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+  assert(
+    !projSchemaSrc162.includes('budget: {\n      type: Number,\n      trim: true,\n      unique: true') &&
+    projRouteSrc162.includes('delete query.branchId') &&
+    projRouteSrc162.includes('createPayload.budget'),
+    'projectSchema removes unique:true on budget and projectRoutes persists budget & fixes HQ $or filter'
+  );
+  const maintRouteSrc162 = fs.readFileSync(path.join(__dirname, '../server/routes/maintenanceRoutes.js'), 'utf8');
+  assert(
+    maintRouteSrc162.includes('stripMaintenanceFinancialsForTech') &&
+    maintRouteSrc162.includes('sort({ serviceNumber: -1 })') &&
+    maintRouteSrc162.includes('finalTotalInvoice') &&
+    maintRouteSrc162.includes('delete query.branchId'),
+    'maintenanceRoutes enforces server-side Technician privacy, recalculates totals with itemDiscount, sorts by serviceNumber, and fixes HQ $or filter'
+  );
+  const maintOrdUpdSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceOrder/MaintenanceOrderUpdate.js'), 'utf8');
+  const maintOrdViewSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceOrder/MaintenanceOrderViewInformation.js'), 'utf8');
+  const maintConvSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceConvertToInvoice.js'), 'utf8');
+  assert(
+    maintOrdUpdSrc162.includes('/technician-update-maintenance/') &&
+    maintOrdViewSrc162.includes('{canViewCosts && <th') &&
+    maintConvSrc162.includes("status: 'Converted'"),
+    'MaintenanceOrderUpdate routes technicians safely, MaintenanceOrderViewInformation enforces canViewCosts, and MaintenanceConvertToInvoice sets status: Converted'
+  );
+  const sideMaintSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/component/SideMaintenanceMenu.js'), 'utf8');
+  const techCatSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceOrder/TechnicianStoreCatalog.js'), 'utf8');
+  const techDispSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/TechnicianStoreDisplay.js'), 'utf8');
+  assert(
+    sideMaintSrc162.includes('Parts Catalog (Read-Only)') &&
+    techCatSrc162.includes('Parts Catalog (Read-Only)') &&
+    techCatSrc162.includes("(selectedItem.itemBrand || '').toUpperCase()") &&
+    techDispSrc162.includes("!== 'TECHNICIAN'"),
+    'Technician Store renamed to Parts Catalog (Read-Only) with Technician price hiding and null-safe brand/description'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

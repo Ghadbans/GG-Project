@@ -1302,7 +1302,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay
   };
 });
 function PointOfSale() {
-  var _ref12, _selectedItem$itemSel;
+  var _user$data3, _user$data4, _ref12, _ref13;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__/* .useNavigate */ .Zp)();
   var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_42__/* .useIsMobile */ .al)();
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_36__/* .useDispatch */ .wA)();
@@ -1658,7 +1658,7 @@ function PointOfSale() {
     container: true,
     spacing: 2
   }, item === null || item === void 0 ? void 0 : item.map(row => {
-    var _ref10, _ref11, _row$itemUpc, _row$itemUpc2;
+    var _user$data, _user$data2, _ref10, _ref11, _row$itemUpc, _row$itemUpc2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
       item: true,
       xs: 4,
@@ -1680,9 +1680,15 @@ function PointOfSale() {
         display: 'flex',
         justifyContent: 'space-between'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG' || String((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || '').toUpperCase() !== 'TECHNICIAN' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
       "data-prefix": true
-    }, "FC "), (_ref10 = (row.itemSellingPrice || 0) * rate) === null || _ref10 === void 0 ? void 0 : _ref10.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_ref11 = row.itemSellingPrice || 0) === null || _ref11 === void 0 ? void 0 : _ref11.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")"), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, (((_row$itemUpc = row.itemUpc) === null || _row$itemUpc === void 0 ? void 0 : _row$itemUpc.newCode) || '') + '-0' + (((_row$itemUpc2 = row.itemUpc) === null || _row$itemUpc2 === void 0 ? void 0 : _row$itemUpc2.itemNumber) || ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    }, "FC "), (_ref10 = (row.itemSellingPrice || 0) * rate) === null || _ref10 === void 0 ? void 0 : _ref10.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_ref11 = row.itemSellingPrice || 0) === null || _ref11 === void 0 ? void 0 : _ref11.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+      style: {
+        fontSize: '13px',
+        fontWeight: 700,
+        color: (parseFloat(row.itemQuantity) || 0) > 0 ? '#15803d' : '#dc2626'
+      }
+    }, (parseFloat(row.itemQuantity) || 0) > 0 ? 'In Stock' : 'Out of Stock')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, (((_row$itemUpc = row.itemUpc) === null || _row$itemUpc === void 0 ? void 0 : _row$itemUpc.newCode) || '') + '-0' + (((_row$itemUpc2 = row.itemUpc) === null || _row$itemUpc2 === void 0 ? void 0 : _row$itemUpc2.itemNumber) || ''))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       variant: "h6",
       component: "div",
       style: {
@@ -1734,15 +1740,15 @@ function PointOfSale() {
       marginBottom: '20px',
       objectFit: 'contain'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  })), ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || String((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '').toUpperCase() !== 'TECHNICIAN') && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     variant: "h6"
-  }, "Price: FC ", (_ref12 = selectedItem.itemSellingPrice * rate) === null || _ref12 === void 0 ? void 0 : _ref12.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_selectedItem$itemSel = selectedItem.itemSellingPrice) === null || _selectedItem$itemSel === void 0 ? void 0 : _selectedItem$itemSel.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  }, "Price: FC ", (_ref12 = (selectedItem.itemSellingPrice || 0) * rate) === null || _ref12 === void 0 ? void 0 : _ref12.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_ref13 = selectedItem.itemSellingPrice || 0) === null || _ref13 === void 0 ? void 0 : _ref13.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     variant: "body2",
     color: "text.secondary"
-  }, "Brand: ", selectedItem.itemBrand.toUpperCase(), " | Dimension: ", selectedItem.itemDimension, " | weight: ", selectedItem.weight), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  }, "Brand: ", (selectedItem.itemBrand || '').toUpperCase(), " | Dimension: ", selectedItem.itemDimension || '', " | Unit: ", (selectedItem.unit || 'PCS').toUpperCase()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     variant: "body2",
     color: "text.secondary"
-  }, "Description: ", selectedItem.itemDescription.toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, "Description: ", (selectedItem.itemDescription || '').toUpperCase())), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     onClick: handleCloseModal,
     color: "primary"
   }, "Close"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
@@ -1752,7 +1758,7 @@ function PointOfSale() {
     variant: "body2",
     color: "text.secondary"
   }, "Your cart is empty.") : cart.map(item => {
-    var _ref13, _item$itemSellingPric;
+    var _ref14, _item$itemSellingPric;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
       key: item._id,
       display: "flex",
@@ -1762,7 +1768,7 @@ function PointOfSale() {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       variant: "body2",
       color: "text.secondary"
-    }, item.itemName.toUpperCase(), " - FC ", (_ref13 = item.itemSellingPrice * rate) === null || _ref13 === void 0 ? void 0 : _ref13.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_item$itemSellingPric = item.itemSellingPrice) === null || _item$itemSellingPric === void 0 ? void 0 : _item$itemSellingPric.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    }, item.itemName.toUpperCase(), " - FC ", (_ref14 = item.itemSellingPrice * rate) === null || _ref14 === void 0 ? void 0 : _ref14.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ", (_item$itemSellingPric = item.itemSellingPrice) === null || _item$itemSellingPric === void 0 ? void 0 : _item$itemSellingPric.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
       variant: "contained",
       color: "secondary",
       onClick: () => handleRemoveFromCart(item._id)

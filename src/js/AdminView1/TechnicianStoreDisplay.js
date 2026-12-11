@@ -411,7 +411,14 @@ function PointOfSale() {
                                   onClick={() => handleOpenModal(row._id)}
                                 />
                                 <CardContent>
-                                  <Typography variant="h6" component="div" style={{ display: 'flex', justifyContent: 'space-between' }}><span><span data-prefix >FC </span>{((row.itemSellingPrice || 0) * rate)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($ {(row.itemSellingPrice || 0)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})</span> <span>{(row.itemUpc?.newCode || '') + '-0' + (row.itemUpc?.itemNumber || '')}</span></Typography>
+                                  <Typography variant="h6" component="div" style={{ display: 'flex', justifyContent: 'space-between' }}>
+                                    <span>
+                                      {user?.data?.userName === 'GG' || String(user?.data?.role || '').toUpperCase() !== 'TECHNICIAN'
+                                        ? (<><span data-prefix>FC </span>{((row.itemSellingPrice || 0) * rate)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($ {(row.itemSellingPrice || 0)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})</>)
+                                        : (<span style={{ fontSize: '13px', fontWeight: 700, color: (parseFloat(row.itemQuantity) || 0) > 0 ? '#15803d' : '#dc2626' }}>{(parseFloat(row.itemQuantity) || 0) > 0 ? 'In Stock' : 'Out of Stock'}</span>)}
+                                    </span>
+                                    <span>{(row.itemUpc?.newCode || '') + '-0' + (row.itemUpc?.itemNumber || '')}</span>
+                                  </Typography>
                                   <Typography variant="h6" component="div" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{(row.itemName || '').toUpperCase()}</span></Typography>
                                   <Typography variant="body2" color="text.secondary">Brand: {(row.itemBrand || '').toUpperCase()} | Dimension: {row.itemDimension || ''} | weight: {row.itemWeight || row.weight || ''}</Typography>
                                   <Typography variant="body2" color="text.secondary">Description:{(row.itemDescription || '').toUpperCase()}</Typography>
@@ -458,14 +465,16 @@ function PointOfSale() {
                 sx={{ height: '100%', width: '80%', marginBottom: '20px', objectFit: 'contain' }}
               />
             </Box>
-            <Typography variant="h6">
-              Price: FC {(selectedItem.itemSellingPrice * rate)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($ {selectedItem.itemSellingPrice?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})
+            {(user?.data?.userName === 'GG' || String(user?.data?.role || '').toUpperCase() !== 'TECHNICIAN') && (
+              <Typography variant="h6">
+                Price: FC {((selectedItem.itemSellingPrice || 0) * rate)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($ {(selectedItem.itemSellingPrice || 0)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})
+              </Typography>
+            )}
+            <Typography variant="body2" color="text.secondary">
+              Brand: {(selectedItem.itemBrand || '').toUpperCase()} | Dimension: {selectedItem.itemDimension || ''} | Unit: {(selectedItem.unit || 'PCS').toUpperCase()}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Brand: {selectedItem.itemBrand.toUpperCase()} | Dimension: {selectedItem.itemDimension} | weight: {selectedItem.weight}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Description: {selectedItem.itemDescription.toUpperCase()}
+              Description: {(selectedItem.itemDescription || '').toUpperCase()}
             </Typography>
           </DialogContent>
           <DialogActions>

@@ -51,8 +51,7 @@ const projectSchema = new Schema(
     },
     budget: {
       type: Number,
-      trim: true,
-      unique: true
+      trim: true
     },
     visitDate: {
       type: Date,

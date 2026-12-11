@@ -5321,7 +5321,9 @@ function MaintenanceOrderUpdate() {
         return;
       }
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_52__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(id), data);
+        // Rule 162: Technicians strictly route through restricted /technician-update-maintenance/:id
+        var updateUrl = isTechnician ? "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_52__/* .ENDPOINT_URL */ .m, "/technician-update-maintenance/").concat(id) : "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_52__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(id);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A.put(updateUrl, data);
         if (res) {
           handleCreateComment();
           handleOpen();

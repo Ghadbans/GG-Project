@@ -307,7 +307,7 @@ function PointOfSale() {
               <MenuIcon />
             </IconButton>
             <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}>
-                  Technician Store
+                  Parts Catalog (Read-Only)
                 </Typography>
             
             <NotificationVIewInfo />
@@ -430,10 +430,10 @@ function PointOfSale() {
               
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Brand: {selectedItem.itemBrand.toUpperCase()} | Dimension: {selectedItem.itemDimension} | weight: {selectedItem.weight}
+              Brand: {(selectedItem.itemBrand || '').toUpperCase()} | Dimension: {selectedItem.itemDimension} | weight: {selectedItem.weight}
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              Description: {selectedItem.itemDescription.toUpperCase()}
+              Description: {(selectedItem.itemDescription || '').toUpperCase()}
             </Typography>
           </DialogContent>
           <DialogActions>

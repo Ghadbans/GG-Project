@@ -110,7 +110,7 @@ function SideMaintenanceMenu({ onView, isSubmenu }) {
             <ListItemIcon sx={{ color: 'gray' }} style={isActive('/TechnicianStoreCatalog') ? { backgroundColor: '#30368a', color: 'white' } : null}>
               <EngineeringIcon />
             </ListItemIcon>
-            <ListItemText primary="Technician Store" />
+            <ListItemText primary="Parts Catalog (Read-Only)" />
           </ListItemButton>
         </div>
         : null}

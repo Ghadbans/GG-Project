@@ -3452,8 +3452,8 @@ function MaintenanceConvertToInvoice() {
         totalAmount: categoryTotal[Item],
         itemAmount: categoryTotal[Item],
         itemQty: 1,
-        totalCost: 0,
-        itemCost: 0
+        totalCost: Number(categoryTotal[Item]) || 0,
+        itemCost: Number(categoryTotal[Item]) || 0
       });
     });
     var planingObject = planingInfo === null || planingInfo === void 0 ? void 0 : planingInfo.reduce((acc, item) => {
@@ -3490,25 +3490,25 @@ function MaintenanceConvertToInvoice() {
         totalAmount: totalPayRoll,
         itemAmount: totalPayRoll,
         itemQty: 1,
-        totalCost: 0,
-        itemCost: 0
+        totalCost: Number(totalPayRoll) || 0,
+        itemCost: Number(totalPayRoll) || 0
       });
     }
     var laborRow = [];
-    if (laborName || laborTotal > 0) {
+    if (Number(laborTotal) > 0 || Number(laborTotalGeneral) > 0) {
       laborRow.push({
         idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A)(),
         itemName: {
           itemName: 'empty'
         },
         itemDescription: laborName || "Labor Fees",
-        itemDiscount: laborDiscount,
-        discount: totalDiscount,
-        percentage: laborPercentage,
-        itemRate: laborTotal,
-        totalAmount: totalLaborFees,
-        itemAmount: laborTotalGeneral,
-        itemQty: laborQTy || 1,
+        itemDiscount: Number(laborDiscount) || 0,
+        discount: Number(totalDiscount) || 0,
+        percentage: Number(laborPercentage) || 0,
+        itemRate: Number(laborTotal) || 0,
+        totalAmount: Number(totalLaborFees) || Number(laborTotal) || 0,
+        itemAmount: Number(laborTotalGeneral) || Number(totalLaborFees) || Number(laborTotal) || 0,
+        itemQty: Number(laborQTy) || 1,
         totalCost: 0,
         itemCost: 0
       });
@@ -3788,6 +3788,7 @@ function MaintenanceConvertToInvoice() {
     var _ref15 = _asyncToGenerator(function* (ReferenceInfo) {
       var data = {
         Converted,
+        status: 'Converted',
         ReferenceName: ReferenceInfo
       };
       try {

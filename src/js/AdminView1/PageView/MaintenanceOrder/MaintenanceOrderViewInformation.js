@@ -1722,11 +1722,11 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
                                               <th style={{ textAlign: 'left', border: '1px solid black' }}>Description</th>
                                               <th style={{ textAlign: 'left', border: '1px solid black' }}>Qty</th>
                                               <th style={{ textAlign: 'left', border: '1px solid black' }}>Sell Rate</th>
-                                              <th style={{ textAlign: 'left', border: '1px solid black' }}>Discount</th>
-                                              <th style={{ textAlign: 'left', border: '1px solid black' }}>Total</th>
+                                              {canViewCosts && <th style={{ textAlign: 'left', border: '1px solid black' }}>Discount</th>}
+                                              {canViewCosts && <th style={{ textAlign: 'left', border: '1px solid black' }}>Total</th>}
                                               <th style={{ textAlign: 'left', border: '1px solid black' }}>Out</th>
-                                              <th style={{ textAlign: 'left', border: '1px solid black' }}>Cost Rate</th>
-                                              <th style={{ textAlign: 'left', border: '1px solid black' }}>Total Cost</th>
+                                              {canViewCosts && <th style={{ textAlign: 'left', border: '1px solid black' }}>Cost Rate</th>}
+                                              {canViewCosts && <th style={{ textAlign: 'left', border: '1px solid black' }}>Total Cost</th>}
                                             </tr>
                                           </thead>
                                           <tbody>
@@ -1747,12 +1747,12 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
                                                             <td style={{ border: '1px solid black' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName?.itemName?.toUpperCase() || ''}</span></td>
                                                             <td style={{ border: '1px solid black', width: '200px' }}>{Item.itemDescription}</td>
                                                             <td style={{ border: '1px solid black' }}>{Item.itemQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</td>
-                                                            <td style={{ border: '1px solid black' }}> <span data-prefix>$ </span>{Item.itemRate}</td>
-                                                            <td style={{ border: '1px solid black' }} ><span data-prefix>% </span><span>{Item.itemDiscount}</span></td>
-                                                            <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span id='totalItemService'>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                                            {canViewCosts && <td style={{ border: '1px solid black' }}> <span data-prefix>$ </span>{Item.itemRate}</td>}
+                                                            {canViewCosts && <td style={{ border: '1px solid black' }} ><span data-prefix>% </span><span>{Item.itemDiscount}</span></td>}
+                                                            {canViewCosts && <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span id='totalItemService'>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>}
                                                             <td style={{ border: '1px solid black' }} ><span >{Item.itemOut !== undefined ? Item.itemOut : 0} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</span></td>
-                                                            <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span >{Item.itemCost !== undefined ? Item.itemCost : 0}</span></td>
-                                                            <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span >{Item.itemOut !== undefined ? parseFloat(Item.itemOut * Item.itemCost)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</span></td>
+                                                            {canViewCosts && <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span >{Item.itemCost !== undefined ? Item.itemCost : 0}</span></td>}
+                                                            {canViewCosts && <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span><span >{Item.itemOut !== undefined ? parseFloat(Item.itemOut * Item.itemCost)?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</span></td>}
                                                           </>
                                                         )
                                                     }
@@ -1761,23 +1761,25 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
                                               }
                                               )
                                             }
-                                            <tr>
-                                              <td style={{ textAlign: 'left', border: '1px solid black', cursor: 'pointer' }} >
-                                                #
-                                              </td>
-                                              <td colSpan={4} align="left" style={{ textAlign: 'left', border: '1px solid black' }}>Employee</td>
-                                              <td colSpan={4} style={{ border: '1px solid black' }} align="left"><span>$</span><span>{Number(totalAmountPlaning || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                            </tr>
-                                            <tr>
-                                              <td style={{ border: '1px solid black', textAlign: 'center' }} colSpan={9}> Total Sell: (<span data-prefix>$ </span>{totalSell.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) - Total Cost: (<span data-prefix>$ </span>{totalCost.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) = Gain: (<span data-prefix>$ </span>{Gain.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) </td>
-                                            </tr>
-                                            <tr>
-                                              <td style={{ border: '1px solid black' }} colSpan={2}>Labor Fees</td>
-                                              <td style={{ border: '1px solid black' }} >{row.laborQty !== undefined ? row.laborQty : 0}</td>
-                                              <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span>{row.adjustmentNumber}</td>
-                                              <td style={{ border: '1px solid black' }} ><span data-prefix>% </span>{row.laborDiscount !== undefined ? row.laborDiscount : 0}</td>
-                                              <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span>{row.totalLaborFees !== undefined ? row.totalLaborFees : 0}</td>
-                                             </tr>
+                                            {canViewCosts && (
+                                              <>
+                                                <tr>
+                                                  <td style={{ textAlign: 'left', border: '1px solid black', cursor: 'pointer' }} >#</td>
+                                                  <td colSpan={4} align="left" style={{ textAlign: 'left', border: '1px solid black' }}>Employee</td>
+                                                  <td colSpan={4} style={{ border: '1px solid black' }} align="left"><span>$</span><span>{Number(totalAmountPlaning || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                                </tr>
+                                                <tr>
+                                                  <td style={{ border: '1px solid black', textAlign: 'center' }} colSpan={9}> Total Sell: (<span data-prefix>$ </span>{totalSell.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) - Total Cost: (<span data-prefix>$ </span>{totalCost.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) = Gain: (<span data-prefix>$ </span>{Gain.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}) </td>
+                                                </tr>
+                                                <tr>
+                                                  <td style={{ border: '1px solid black' }} colSpan={2}>Labor Fees</td>
+                                                  <td style={{ border: '1px solid black' }} >{row.laborQty !== undefined ? row.laborQty : 0}</td>
+                                                  <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span>{row.adjustmentNumber}</td>
+                                                  <td style={{ border: '1px solid black' }} ><span data-prefix>% </span>{row.laborDiscount !== undefined ? row.laborDiscount : 0}</td>
+                                                  <td style={{ border: '1px solid black' }} ><span data-prefix>$ </span>{row.totalLaborFees !== undefined ? row.totalLaborFees : 0}</td>
+                                                </tr>
+                                              </>
+                                            )}
                                           </tbody>
                                         </table>
                                       </CardContent>
