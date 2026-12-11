@@ -715,7 +715,7 @@ __webpack_require__.d(__webpack_exports__, {
   mw: () => (/* binding */ parseCleanNumber)
 });
 
-// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, QUICK_PRESETS, round2
+// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, LEGACY_EXCLUDED_CARRY_FORWARD_NOTES, QUICK_PRESETS, buildEffectiveQuickPresets, filterCarryForwardRows, isLegacyExcludedCarryForwardNote, round2
 
 // EXTERNAL MODULE: ./node_modules/react/index.js
 var react = __webpack_require__(96540);
@@ -805,11 +805,6 @@ var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/utils/apiCache.js
 var apiCache = __webpack_require__(46986);
 ;// ./src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -818,6 +813,11 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
 
 
@@ -831,7 +831,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 var BANK_ACCOUNT_KEYWORDS = ['WHISH', 'TMB', 'SOFI', 'RAWBANK', 'BANK', 'EQUITY', 'ILLICOCASH', 'MPESA', 'AIRTEL', 'ORANGE'];
 var ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
-var QUICK_PRESETS = (/* unused pure expression or super */ null && ([{
+var QUICK_PRESETS = [{
   label: '+ Physical Cash',
   accountType: 'Physical Cash',
   note: ''
@@ -839,27 +839,65 @@ var QUICK_PRESETS = (/* unused pure expression or super */ null && ([{
   label: '+ POS Float',
   accountType: 'POS',
   note: 'POS'
-}, {
-  label: '+ WHISH',
-  accountType: 'Bank / Mobile Money',
-  note: 'WHISH'
-}, {
-  label: '+ TMB',
-  accountType: 'Bank / Mobile Money',
-  note: 'TMB'
-}, {
-  label: '+ SOFI',
-  accountType: 'Bank / Mobile Money',
-  note: 'SOFI'
-}, {
-  label: '+ RAWBANK',
-  accountType: 'Bank / Mobile Money',
-  note: 'RAWBANK'
-}, {
-  label: '+ JUNIOR',
-  accountType: 'Physical Cash',
-  note: 'JUNIOR'
-}]));
+}];
+var LEGACY_EXCLUDED_CARRY_FORWARD_NOTES = ['JUNIOR'];
+function isLegacyExcludedCarryForwardNote(note) {
+  var upper = String(note || '').trim().toUpperCase();
+  if (!upper) return false;
+  return LEGACY_EXCLUDED_CARRY_FORWARD_NOTES.some(kw => upper === kw || new RegExp("\\b".concat(kw, "\\b"), 'i').test(upper));
+}
+function buildEffectiveQuickPresets() {
+  var activeBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var base = QUICK_PRESETS.map(p => _objectSpread({}, p));
+  var seen = new Set();
+  if (Array.isArray(activeBankAccounts)) {
+    activeBankAccounts.forEach(acct => {
+      if ((acct === null || acct === void 0 ? void 0 : acct.isActive) === false) return;
+      var nm = String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase();
+      if (nm && !seen.has(nm)) {
+        seen.add(nm);
+        base.push({
+          label: "+ ".concat(nm),
+          accountType: 'Bank / Mobile Money',
+          note: nm,
+          bankAccountId: String(acct._id || '')
+        });
+      }
+    });
+  }
+  return base;
+}
+function filterCarryForwardRows(rawAmount) {
+  var activeBankAccounts = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  var rate = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 2300;
+  var hydrated = hydrateRowsForEdit(rawAmount);
+  var activeMap = new Map();
+  (Array.isArray(activeBankAccounts) ? activeBankAccounts : []).forEach(acct => {
+    if ((acct === null || acct === void 0 ? void 0 : acct.isActive) === false) return;
+    var nm = String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase();
+    if (nm) activeMap.set(nm, String(acct._id || ''));
+  });
+  var carried = [];
+  var skippedNotes = [];
+  hydrated.forEach(r => {
+    var noteUpper = String(r.note || '').trim().toUpperCase();
+    if (isLegacyExcludedCarryForwardNote(noteUpper)) {
+      skippedNotes.push(noteUpper);
+      return;
+    }
+    var matchedBankId = activeMap.get(noteUpper);
+    carried.push(_objectSpread(_objectSpread({}, r), {}, {
+      idRow: (0,v4/* default */.A)(),
+      accountType: matchedBankId ? 'Bank / Mobile Money' : r.accountType,
+      bankAccountId: matchedBankId || r.bankAccountId || '',
+      rate: rate || 2300
+    }));
+  });
+  return {
+    carried,
+    skippedNotes
+  };
+}
 function parseCleanNumber(val) {
   if (val === null || val === undefined || val === '') return 0;
   if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
@@ -1103,14 +1141,16 @@ function DailyCashModal(_ref) {
           }
           if (mounted) setCashList(docs);
 
-          // 2b. Load active Bank & Mobile Money accounts dynamically from Rate -> BankAccountsManager
+          // 2b. Load active Bank & Mobile Money accounts directly from Rate -> BankAccountsManager (Single Source of Truth)
           try {
-            var _resBanks$data;
-            var resBanks = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true"));
-            if (mounted && Array.isArray(resBanks === null || resBanks === void 0 || (_resBanks$data = resBanks.data) === null || _resBanks$data === void 0 ? void 0 : _resBanks$data.data)) {
-              setDynamicBankAccounts(resBanks.data.data);
+            var resBanks = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true"));
+            if (mounted) {
+              var _resBanks$data;
+              setDynamicBankAccounts(Array.isArray(resBanks === null || resBanks === void 0 || (_resBanks$data = resBanks.data) === null || _resBanks$data === void 0 ? void 0 : _resBanks$data.data) ? resBanks.data.data : []);
             }
-          } catch (_) {}
+          } catch (_) {
+            if (mounted) setDynamicBankAccounts([]);
+          }
 
           // 3. Edit mode: fetch authoritative fresh document by ID
           if (activeMode === 'edit' && activeCashId) {
@@ -1346,44 +1386,7 @@ function DailyCashModal(_ref) {
       usd: round2(summary.totalUSD - parseCleanNumber(effectiveYesterday.usd))
     };
   }, [effectiveYesterday, summary]);
-  var effectivePresets = (0,react.useMemo)(() => {
-    var base = [{
-      label: '+ Physical Cash',
-      accountType: 'Physical Cash',
-      note: ''
-    }, {
-      label: '+ POS Float',
-      accountType: 'POS',
-      note: 'POS'
-    }];
-    if (Array.isArray(dynamicBankAccounts) && dynamicBankAccounts.length > 0) {
-      dynamicBankAccounts.forEach(acct => {
-        var nm = String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase();
-        if (nm) {
-          base.push({
-            label: "+ ".concat(nm),
-            accountType: 'Bank / Mobile Money',
-            note: nm,
-            bankAccountId: String(acct._id || '')
-          });
-        }
-      });
-    } else {
-      ['WHISH', 'TMB', 'SOFI', 'RAWBANK'].forEach(nm => {
-        base.push({
-          label: "+ ".concat(nm),
-          accountType: 'Bank / Mobile Money',
-          note: nm
-        });
-      });
-    }
-    base.push({
-      label: '+ JUNIOR',
-      accountType: 'Physical Cash',
-      note: 'JUNIOR'
-    });
-    return base;
-  }, [dynamicBankAccounts]);
+  var effectivePresets = (0,react.useMemo)(() => buildEffectiveQuickPresets(dynamicBankAccounts), [dynamicBankAccounts]);
   var addPresetRow = (0,react.useCallback)(preset => {
     setRows(prev => [...prev, {
       idRow: (0,v4/* default */.A)(),
@@ -1400,13 +1403,21 @@ function DailyCashModal(_ref) {
       react_toastify_esm/* toast */.oR.info('No previous day cash entries found to carry forward.');
       return;
     }
-    var carried = hydrateRowsForEdit(previousCashDoc.amount).map(r => _objectSpread(_objectSpread({}, r), {}, {
+    var _filterCarryForwardRo = filterCarryForwardRows(previousCashDoc.amount, dynamicBankAccounts, rate || 2300),
+      carried = _filterCarryForwardRo.carried,
+      skippedNotes = _filterCarryForwardRo.skippedNotes;
+    var finalRows = carried.length > 0 ? carried : [{
       idRow: (0,v4/* default */.A)(),
-      rate: rate || 2300
-    }));
-    setRows(carried);
-    react_toastify_esm/* toast */.oR.success("Loaded ".concat(carried.length, " account row(s) from ").concat(dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY'), ". Update physical counts and save."));
-  }, [previousCashDoc, rate]);
+      accountType: 'Physical Cash',
+      amountFC: '',
+      amountUsd: '',
+      rate: rate || 2300,
+      note: ''
+    }];
+    setRows(finalRows);
+    var skippedSuffix = skippedNotes.length > 0 ? " (skipped legacy row".concat(skippedNotes.length > 1 ? 's' : '', ": ").concat(skippedNotes.join(', '), ")") : '';
+    react_toastify_esm/* toast */.oR.success("Loaded ".concat(carried.length, " account row(s) from ").concat(dayjs_min_default()(previousCashDoc.cashDate).format('DD/MM/YYYY')).concat(skippedSuffix, ". Update physical counts and save."));
+  }, [previousCashDoc, dynamicBankAccounts, rate]);
   var handleRowChange = (index, field, rawValue) => {
     setRows(prev => {
       var next = [...prev];
@@ -1426,10 +1437,15 @@ function DailyCashModal(_ref) {
       } else if (field === 'note') {
         var upper = String(rawValue || '').toUpperCase();
         current.note = upper;
-        // Auto-sync bucket if user types POS or a bank name directly
+        // Auto-sync bucket if user types POS or an active registered Bank / Mobile Money account name
         var trimmed = upper.trim();
+        var matchedActiveBank = (dynamicBankAccounts || []).find(acct => String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase() === trimmed);
         if (trimmed === 'POS') {
           current.accountType = 'POS';
+          current.bankAccountId = '';
+        } else if (matchedActiveBank) {
+          current.accountType = 'Bank / Mobile Money';
+          current.bankAccountId = String(matchedActiveBank._id || '');
         } else if (BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
           current.accountType = 'Bank / Mobile Money';
         }
@@ -1459,16 +1475,19 @@ function DailyCashModal(_ref) {
         var usd = round2(parseCleanNumber(r.amountUsd));
         var acctType = inferCashAccountType(r);
         var note = acctType === 'POS' ? 'POS' : String(r.note || '').trim().toUpperCase();
-        return {
+        return _objectSpread(_objectSpread({
           idRow: r.idRow || (0,v4/* default */.A)(),
-          accountType: acctType,
+          accountType: acctType
+        }, r.bankAccountId ? {
+          bankAccountId: r.bankAccountId
+        } : {}), {}, {
           amountFC: fc,
           amountUsd: usd,
           rate: rate || 2300,
           // Strictly USD on row total — NEVER convert FC/rate into USD
           total: usd,
           note
-        };
+        });
       });
       var finalTotals = computeDualCashSummary(normalizedAmount);
       try {
@@ -1729,7 +1748,13 @@ function DailyCashModal(_ref) {
         opacity: 0.85
       }
     }
-  }))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  })), dynamicBankAccounts.length === 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b',
+      fontStyle: 'italic'
+    }
+  }, "(Add Bank / Mobile Money accounts in Rate \u2192 Bank & Mobile Money Accounts Manager)")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     sx: {
       minHeight: 240,
       maxHeight: 400,
@@ -1876,7 +1901,7 @@ function DailyCashModal(_ref) {
       name: "note",
       value: isPos ? 'POS' : row.note,
       disabled: isPos,
-      placeholder: "e.g. $8210, WHISH, TMB, SOFI, RAWBANK, JUNIOR",
+      placeholder: "e.g. Cash Box, or select an active Bank / Mobile Money chip above",
       onChange: e => handleRowChange(i, 'note', e.target.value),
       sx: {
         bgcolor: isPos ? '#dcfce7' : '#fff'

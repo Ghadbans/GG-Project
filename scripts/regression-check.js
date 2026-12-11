@@ -468,6 +468,33 @@ async function runTests() {
     'Performance upgrades verified: DailyExpenseAdminView parallel summary fetches and O(1) Map indexing in AdminHome & ReportsViewAdmin'
   );
 
+  // 2l. Bank & Mobile Money Single Source of Truth for Today's Cash (Rule 158 / v3.7.62)
+  console.log("\n[Group 2l: Bank & Mobile Money Single Source of Truth for Today's Cash (Rule 158)]");
+  const dailyCashModalSrc158 = fs.readFileSync(
+    path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js'),
+    'utf8'
+  );
+  assert(
+    !dailyCashModalSrc158.includes("label: '+ JUNIOR'") &&
+    !dailyCashModalSrc158.includes("['WHISH', 'TMB', 'SOFI', 'RAWBANK']") &&
+    !dailyCashModalSrc158.includes("label: '+ WHISH'") &&
+    !dailyCashModalSrc158.includes("label: '+ RAWBANK'"),
+    'DailyCashModal removes hardcoded + JUNIOR and hardcoded bank Quick Add presets'
+  );
+  assert(
+    dailyCashModalSrc158.includes('buildEffectiveQuickPresets') &&
+    dailyCashModalSrc158.includes('/bank-accounts?activeOnly=true') &&
+    dailyCashModalSrc158.includes("label: '+ Physical Cash'") &&
+    dailyCashModalSrc158.includes("label: '+ POS Float'"),
+    'DailyCashModal builds Quick Add exclusively from active BankAccountsManager accounts + Physical Cash & POS Float'
+  );
+  assert(
+    dailyCashModalSrc158.includes('filterCarryForwardRows') &&
+    dailyCashModalSrc158.includes('isLegacyExcludedCarryForwardNote') &&
+    dailyCashModalSrc158.includes("LEGACY_EXCLUDED_CARRY_FORWARD_NOTES = ['JUNIOR']"),
+    'DailyCashModal cleanly skips legacy JUNIOR rows during Carry Forward Accounts'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

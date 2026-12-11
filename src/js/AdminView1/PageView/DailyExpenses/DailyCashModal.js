@@ -54,12 +54,69 @@ export const ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
 export const QUICK_PRESETS = [
   { label: '+ Physical Cash', accountType: 'Physical Cash', note: '' },
   { label: '+ POS Float', accountType: 'POS', note: 'POS' },
-  { label: '+ WHISH', accountType: 'Bank / Mobile Money', note: 'WHISH' },
-  { label: '+ TMB', accountType: 'Bank / Mobile Money', note: 'TMB' },
-  { label: '+ SOFI', accountType: 'Bank / Mobile Money', note: 'SOFI' },
-  { label: '+ RAWBANK', accountType: 'Bank / Mobile Money', note: 'RAWBANK' },
-  { label: '+ JUNIOR', accountType: 'Physical Cash', note: 'JUNIOR' },
 ];
+
+export const LEGACY_EXCLUDED_CARRY_FORWARD_NOTES = ['JUNIOR'];
+
+export function isLegacyExcludedCarryForwardNote(note) {
+  const upper = String(note || '').trim().toUpperCase();
+  if (!upper) return false;
+  return LEGACY_EXCLUDED_CARRY_FORWARD_NOTES.some(
+    (kw) => upper === kw || new RegExp(`\\b${kw}\\b`, 'i').test(upper)
+  );
+}
+
+export function buildEffectiveQuickPresets(activeBankAccounts = []) {
+  const base = QUICK_PRESETS.map((p) => ({ ...p }));
+  const seen = new Set();
+  if (Array.isArray(activeBankAccounts)) {
+    activeBankAccounts.forEach((acct) => {
+      if (acct?.isActive === false) return;
+      const nm = String(acct?.name || '').trim().toUpperCase();
+      if (nm && !seen.has(nm)) {
+        seen.add(nm);
+        base.push({
+          label: `+ ${nm}`,
+          accountType: 'Bank / Mobile Money',
+          note: nm,
+          bankAccountId: String(acct._id || ''),
+        });
+      }
+    });
+  }
+  return base;
+}
+
+export function filterCarryForwardRows(rawAmount, activeBankAccounts = [], rate = 2300) {
+  const hydrated = hydrateRowsForEdit(rawAmount);
+  const activeMap = new Map();
+  (Array.isArray(activeBankAccounts) ? activeBankAccounts : []).forEach((acct) => {
+    if (acct?.isActive === false) return;
+    const nm = String(acct?.name || '').trim().toUpperCase();
+    if (nm) activeMap.set(nm, String(acct._id || ''));
+  });
+
+  const carried = [];
+  const skippedNotes = [];
+
+  hydrated.forEach((r) => {
+    const noteUpper = String(r.note || '').trim().toUpperCase();
+    if (isLegacyExcludedCarryForwardNote(noteUpper)) {
+      skippedNotes.push(noteUpper);
+      return;
+    }
+    const matchedBankId = activeMap.get(noteUpper);
+    carried.push({
+      ...r,
+      idRow: v4(),
+      accountType: matchedBankId ? 'Bank / Mobile Money' : r.accountType,
+      bankAccountId: matchedBankId || r.bankAccountId || '',
+      rate: rate || 2300,
+    });
+  });
+
+  return { carried, skippedNotes };
+}
 
 export function parseCleanNumber(val) {
   if (val === null || val === undefined || val === '') return 0;
@@ -287,13 +344,17 @@ function DailyCashModal({
         }
         if (mounted) setCashList(docs);
 
-        // 2b. Load active Bank & Mobile Money accounts dynamically from Rate -> BankAccountsManager
+        // 2b. Load active Bank & Mobile Money accounts directly from Rate -> BankAccountsManager (Single Source of Truth)
         try {
-          const resBanks = await cachedGet(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`);
-          if (mounted && Array.isArray(resBanks?.data?.data)) {
-            setDynamicBankAccounts(resBanks.data.data);
+          const resBanks = await axios.get(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`);
+          if (mounted) {
+            setDynamicBankAccounts(
+              Array.isArray(resBanks?.data?.data) ? resBanks.data.data : []
+            );
           }
-        } catch (_) {}
+        } catch (_) {
+          if (mounted) setDynamicBankAccounts([]);
+        }
 
         // 3. Edit mode: fetch authoritative fresh document by ID
         if (activeMode === 'edit' && activeCashId) {
@@ -550,31 +611,10 @@ function DailyCashModal({
     };
   }, [effectiveYesterday, summary]);
 
-  const effectivePresets = useMemo(() => {
-    const base = [
-      { label: '+ Physical Cash', accountType: 'Physical Cash', note: '' },
-      { label: '+ POS Float', accountType: 'POS', note: 'POS' },
-    ];
-    if (Array.isArray(dynamicBankAccounts) && dynamicBankAccounts.length > 0) {
-      dynamicBankAccounts.forEach((acct) => {
-        const nm = String(acct?.name || '').trim().toUpperCase();
-        if (nm) {
-          base.push({
-            label: `+ ${nm}`,
-            accountType: 'Bank / Mobile Money',
-            note: nm,
-            bankAccountId: String(acct._id || ''),
-          });
-        }
-      });
-    } else {
-      ['WHISH', 'TMB', 'SOFI', 'RAWBANK'].forEach((nm) => {
-        base.push({ label: `+ ${nm}`, accountType: 'Bank / Mobile Money', note: nm });
-      });
-    }
-    base.push({ label: '+ JUNIOR', accountType: 'Physical Cash', note: 'JUNIOR' });
-    return base;
-  }, [dynamicBankAccounts]);
+  const effectivePresets = useMemo(
+    () => buildEffectiveQuickPresets(dynamicBankAccounts),
+    [dynamicBankAccounts]
+  );
 
   const addPresetRow = useCallback(
     (preset) => {
@@ -599,18 +639,35 @@ function DailyCashModal({
       toast.info('No previous day cash entries found to carry forward.');
       return;
     }
-    const carried = hydrateRowsForEdit(previousCashDoc.amount).map((r) => ({
-      ...r,
-      idRow: v4(),
-      rate: rate || 2300,
-    }));
-    setRows(carried);
+    const { carried, skippedNotes } = filterCarryForwardRows(
+      previousCashDoc.amount,
+      dynamicBankAccounts,
+      rate || 2300
+    );
+    const finalRows =
+      carried.length > 0
+        ? carried
+        : [
+            {
+              idRow: v4(),
+              accountType: 'Physical Cash',
+              amountFC: '',
+              amountUsd: '',
+              rate: rate || 2300,
+              note: '',
+            },
+          ];
+    setRows(finalRows);
+    const skippedSuffix =
+      skippedNotes.length > 0
+        ? ` (skipped legacy row${skippedNotes.length > 1 ? 's' : ''}: ${skippedNotes.join(', ')})`
+        : '';
     toast.success(
       `Loaded ${carried.length} account row(s) from ${dayjs(
         previousCashDoc.cashDate
-      ).format('DD/MM/YYYY')}. Update physical counts and save.`
+      ).format('DD/MM/YYYY')}${skippedSuffix}. Update physical counts and save.`
     );
-  }, [previousCashDoc, rate]);
+  }, [previousCashDoc, dynamicBankAccounts, rate]);
 
   const handleRowChange = (index, field, rawValue) => {
     setRows((prev) => {
@@ -634,10 +691,17 @@ function DailyCashModal({
       } else if (field === 'note') {
         const upper = String(rawValue || '').toUpperCase();
         current.note = upper;
-        // Auto-sync bucket if user types POS or a bank name directly
+        // Auto-sync bucket if user types POS or an active registered Bank / Mobile Money account name
         const trimmed = upper.trim();
+        const matchedActiveBank = (dynamicBankAccounts || []).find(
+          (acct) => String(acct?.name || '').trim().toUpperCase() === trimmed
+        );
         if (trimmed === 'POS') {
           current.accountType = 'POS';
+          current.bankAccountId = '';
+        } else if (matchedActiveBank) {
+          current.accountType = 'Bank / Mobile Money';
+          current.bankAccountId = String(matchedActiveBank._id || '');
         } else if (
           BANK_ACCOUNT_KEYWORDS.some(
             (kw) => trimmed === kw || trimmed.startsWith(`${kw} `)
@@ -684,6 +748,7 @@ function DailyCashModal({
       return {
         idRow: r.idRow || v4(),
         accountType: acctType,
+        ...(r.bankAccountId ? { bankAccountId: r.bankAccountId } : {}),
         amountFC: fc,
         amountUsd: usd,
         rate: rate || 2300,
@@ -988,6 +1053,11 @@ function DailyCashModal({
                   }}
                 />
               ))}
+              {dynamicBankAccounts.length === 0 && (
+                <Typography variant="caption" sx={{ color: '#64748b', fontStyle: 'italic' }}>
+                  (Add Bank / Mobile Money accounts in Rate &rarr; Bank &amp; Mobile Money Accounts Manager)
+                </Typography>
+              )}
             </Box>
 
             {/* Auto-Sizing Scrollable Entries Table (all 7+ rows visible cleanly) */}
@@ -1115,7 +1185,7 @@ function DailyCashModal({
                               name="note"
                               value={isPos ? 'POS' : row.note}
                               disabled={isPos}
-                              placeholder="e.g. $8210, WHISH, TMB, SOFI, RAWBANK, JUNIOR"
+                              placeholder="e.g. Cash Box, or select an active Bank / Mobile Money chip above"
                               onChange={(e) =>
                                 handleRowChange(i, 'note', e.target.value)
                               }

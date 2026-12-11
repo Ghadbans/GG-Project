@@ -7109,3 +7109,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2k: Item Purchase Cost-vs-Selling-Price Guardrail & Performance (Rule 157)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (266 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (100/100 passed).
    - Built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.61.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.61.apk`, `15.21 MB`) via `scripts/sync-releases.js` (auto-archived `v3.7.60` to `Release_Archive`), and pushed to `origin main`.
+
+
+
+### Rule 158 (v3.7.62 - Bank & Mobile Money Accounts Manager as Single Source of Truth for `Create Today's Cash`):
+1. **Dynamic Quick Add Exclusively Driven by `BankAccountsManager` (`src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js`)**:
+   - Removed the hardcoded `+ JUNIOR` Quick Add chip and all hardcoded bank fallback chips (`WHISH`, `TMB`, `SOFI`, `RAWBANK`) from `QUICK_PRESETS` and `effectivePresets`.
+   - Added pure `buildEffectiveQuickPresets(activeBankAccounts)` so `Create Today's Cash` renders ONLY the two system cash buckets (`+ Physical Cash`, `+ POS Float`) plus the live active accounts fetched fresh from `GET /endpoint/bank-accounts?activeOnly=true` (`Rate -> Bank & Mobile Money Accounts Manager`). Never hardcode individual account names or staff names in Quick Add.
+   - Updated `handleRowChange` (`field === 'note'`) to auto-match typed notes against active `dynamicBankAccounts` (setting `accountType: 'Bank / Mobile Money'` and attaching `bankAccountId`) and preserved `bankAccountId` on saved cash rows for safe-delete referential integrity.
+2. **Legacy `JUNIOR` Exclusion on `Carry Forward Accounts` (`DailyCashModal.js`)**:
+   - Added pure `isLegacyExcludedCarryForwardNote()` and `filterCarryForwardRows()` so clicking **Carry Forward Accounts** cleanly skips legacy `JUNIOR` rows (reporting skipped notes in the confirmation toast) and automatically binds carried-forward bank rows to active `BankAccountsManager` records.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.62`)**:
+   - Synchronized `3.7.62` (`versionCode 30762`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2l: Bank & Mobile Money Single Source of Truth for Today's Cash (Rule 158)]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js` (266 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (103/103 passed).
+   - Built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.62.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.62.apk`, `15.22 MB`) via `scripts/sync-releases.js` (auto-archived `v3.7.61` to `Release_Archive`), and pushed to `origin main`.
