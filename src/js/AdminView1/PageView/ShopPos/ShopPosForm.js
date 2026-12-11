@@ -22,7 +22,8 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
-import { invalidateCache } from '../../../utils/apiCache';
+import { resolvePosTerminalAccess } from '../../../utils/posTerminalAccess';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import { v4 } from 'uuid';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
@@ -157,7 +158,7 @@ function ShopPosForm() {
           const res = await axios.get(`${ENDPOINT_URL}/get-employeeuser/${storesUserId}`)
           const Name = res.data.data.employeeName;
           const Role = res.data.data.role;
-          dispatch(setUser({ userName: Name, role: Role }));
+          dispatch(setUser({ userName: Name, role: Role, id: res.data.data._id }));
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -484,32 +485,58 @@ function ShopPosForm() {
     }
   };
   {/** Item InFO End */ }
-  // Rule 161: Multi-POS Terminal selection (auto-selects logged-in cashier's station or POS ONE)
+  // Rule 161 & 164: Multi-POS Terminal selection + Grant Access per-terminal lock
   const [posTerminals, setPosTerminals] = useState([]);
   const [selectedTerminalId, setSelectedTerminalId] = useState('');
   const [selectedTerminalName, setSelectedTerminalName] = useState('POS ONE');
   const [selectedCashierName, setSelectedCashierName] = useState('');
+  const [isTerminalLocked, setIsTerminalLocked] = useState(false);
+  const [unassignedTerminalBlock, setUnassignedTerminalBlock] = useState(false);
 
   useEffect(() => {
-    axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`)
-      .then((res) => {
-        const list = Array.isArray(res?.data?.data) ? res.data.data : [];
-        setPosTerminals(list);
-        if (list.length > 0) {
-          const uname = String(user?.data?.userName || '').trim().toUpperCase();
-          const mine = list.find((t) => String(t.cashierName || '').trim().toUpperCase() === uname);
-          const def = list.find((t) => t.isDefault) || list[0];
-          const chosen = mine || def;
-          setSelectedTerminalId(String(chosen._id || ''));
-          setSelectedTerminalName(String(chosen.name || 'POS ONE').toUpperCase());
-          setSelectedCashierName(String(chosen.cashierName || uname || '').toUpperCase());
+    Promise.all([
+      axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } })),
+      cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
+    ])
+      .then(([termRes, gaRes]) => {
+        const list = Array.isArray(termRes?.data?.data) ? termRes.data.data : [];
+        const gaList = Array.isArray(gaRes?.data?.data) ? gaRes.data.data : [];
+        const gaDoc = gaList.find(
+          (row) =>
+            (user?.data?.id && String(row.userID) === String(user.data.id)) ||
+            (user?.data?.userName && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase())
+        ) || null;
+        const access = resolvePosTerminalAccess({ user, grantAccessDoc: gaDoc, terminals: list });
+        setPosTerminals(access.visibleTerminals);
+        setIsTerminalLocked(access.isLocked);
+
+        const uname = String(user?.data?.userName || '').trim().toUpperCase();
+        if (access.isLocked) {
+          if (access.assignedTerminal) {
+            setUnassignedTerminalBlock(false);
+            setSelectedTerminalId(String(access.assignedTerminal._id || ''));
+            setSelectedTerminalName(String(access.assignedTerminal.name || 'POS ONE').toUpperCase());
+            setSelectedCashierName(String(access.assignedTerminal.cashierName || uname || '').toUpperCase());
+          } else {
+            setUnassignedTerminalBlock(true);
+            setSelectedTerminalId('');
+            setSelectedTerminalName('');
+            setSelectedCashierName(uname);
+          }
+        } else if (list.length > 0) {
+          setUnassignedTerminalBlock(false);
+          const def = access.assignedTerminal || list.find((t) => t.isDefault) || list[0];
+          setSelectedTerminalId(String(def._id || ''));
+          setSelectedTerminalName(String(def.name || 'POS ONE').toUpperCase());
+          setSelectedCashierName(String(def.cashierName || uname || '').toUpperCase());
         } else {
+          setUnassignedTerminalBlock(false);
           setSelectedTerminalName('POS ONE');
-          setSelectedCashierName(String(user?.data?.userName || '').toUpperCase());
+          setSelectedCashierName(uname);
         }
       })
       .catch(() => {});
-  }, [user?.data?.userName]);
+  }, [user?.data?.id, user?.data?.userName, user?.data?.role]);
 
   const [customer, setCustomer] = useState([]);
   useEffect(() => {
@@ -771,6 +798,10 @@ function ShopPosForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (unassignedTerminalBlock) {
+      alert("No POS Terminal is assigned to your account. Contact Admin to assign a POS Terminal first.");
+      return;
+    }
     const custName = customerName?.customerName || (typeof customerName === 'string' ? customerName : '');
     if (!custName || custName.trim() === '' || custName === 'undefined' || custName === 'null') {
       toast.error('Please select a valid Customer Name before saving.');
@@ -928,15 +959,24 @@ function ShopPosForm() {
                             renderInput={(params) => <TextField {...params} label="Customer Name" required sx={{ '& .MuiInputBase-input': { fontSize: '15px' }, '& .MuiInputLabel-root': { fontSize: '15px' } }} />}
                           />
                         </Grid>
+                        {unassignedTerminalBlock && (
+                          <Grid item xs={12}>
+                            <div style={{ padding: '10px 12px', backgroundColor: '#fef2f2', border: '1px solid #ef4444', borderRadius: 6, color: '#b91c1c', fontWeight: 700, fontSize: 13 }}>
+                              No POS Terminal is assigned to your account. Ask Admin to assign you a POS Terminal in Rate → POS Terminals Manager before selling.
+                            </div>
+                          </Grid>
+                        )}
                         {posTerminals.length > 0 && (
                           <Grid item xs={12}>
                             <FormControl size="small" sx={{ width: '100%', backgroundColor: '#f0fdf4' }}>
-                              <InputLabel id="pos-terminal-select-label">POS Station / Terminal</InputLabel>
+                              <InputLabel id="pos-terminal-select-label">{isTerminalLocked ? 'POS Station / Terminal (Locked to Cashier)' : 'POS Station / Terminal'}</InputLabel>
                               <Select
                                 labelId="pos-terminal-select-label"
-                                label="POS Station / Terminal"
+                                label={isTerminalLocked ? 'POS Station / Terminal (Locked to Cashier)' : 'POS Station / Terminal'}
                                 value={selectedTerminalId}
+                                disabled={isTerminalLocked}
                                 onChange={(e) => {
+                                  if (isTerminalLocked) return;
                                   const found = posTerminals.find((t) => String(t._id) === String(e.target.value));
                                   if (found) {
                                     setSelectedTerminalId(String(found._id));

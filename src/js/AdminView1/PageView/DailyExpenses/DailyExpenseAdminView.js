@@ -9,6 +9,7 @@ import { Collapse, Grid, IconButton, styled, Table, TableHead, TableRow, TableCe
 import Typography from '@mui/material/Typography';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { resolvePosTerminalAccess } from '../../../utils/posTerminalAccess';
 import { useNavigate } from 'react-router-dom'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
@@ -203,6 +204,8 @@ function DailyExpenseAdminView() {
   // Payment-method scope filter for VIEW PER DAY (default: All Liquid Funds = Cash + Bank/Mobile Money)
   const [cashScope, setCashScope] = useState('ALL');
   const [factorySales, setFactorySales] = useState([]);
+  const [posTerminals, setPosTerminals] = useState([]);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
 
   const fetchCashData = async () => {
     try {
@@ -217,17 +220,27 @@ function DailyExpenseAdminView() {
   useEffect(() => {
     const fetchStaticData = async () => {
       try {
-        const [resPO, expenseResponse, cashResponse, rateResponse, resPayRoll, resPos, resFactorySales] = await Promise.all([
+        const [resPO, expenseResponse, cashResponse, rateResponse, resPayRoll, resPos, resFactorySales, resPosTerms, resGA] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/purchaseOrder`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/expense?summary=true`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/cash`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/rate`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/payRoll`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/pos?summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/block-sales`).catch(() => ({ data: { data: [] } }))
+          cachedGet(`${ENDPOINT_URL}/block-sales`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
         ]);
 
         setFactorySales(Array.isArray(resFactorySales.data?.data) ? resFactorySales.data.data : []);
+        setPosTerminals(Array.isArray(resPosTerms.data?.data) ? resPosTerms.data.data : []);
+        const gaList = Array.isArray(resGA.data?.data) ? resGA.data.data : [];
+        const matchedGA = gaList.find(
+          (row) =>
+            (user?.data?.id && String(row.userID) === String(user.data.id)) ||
+            (user?.data?.userName && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase())
+        ) || null;
+        setGrantAccessDoc(matchedGA);
 
         setPurchaseOrder((resPO.data?.data || []).filter((row) => row.status && row.status === 'Purchase'));
         setExpenses(expenseResponse.data?.data || []);
@@ -618,7 +631,7 @@ function DailyExpenseAdminView() {
   const scopedFilterTotalPayment = useMemo(() => {
     return (filterTotalPayment || []).filter((row) => {
       const m = String(row?.modes || '').toLowerCase();
-      const isBank = m.includes('bank') || m.includes('transfer');
+      const isBank = m.includes('bank') || m.includes('transfer') || m.includes('mobile') || m.includes('whish');
       if (cashScope === 'CASH') return !isBank;
       if (cashScope === 'BANK') return isBank;
       return true;
@@ -635,6 +648,9 @@ function DailyExpenseAdminView() {
   const totalDay = (scopedExpensesFiltered || []).reduce((sum, row) => {
     const amt = parseFloat(row?.amount) || 0;
     const tot = parseFloat(row?.total) || 0;
+    if (row?.isAutoBankFee && parseFloat(row?.bankFeeUSD) > 0 && amt > 0) {
+      return Math.round((sum + parseFloat(row.bankFeeUSD)) * 100) / 100;
+    }
     return amt === 0 ? Math.round((sum + tot) * 100) / 100 : sum;
   }, 0);
   const totalDayFC = (scopedExpensesFiltered || []).reduce((sum, row) => {
@@ -1286,66 +1302,158 @@ function DailyExpenseAdminView() {
                     }
                   </table>
 
-                  {/* SECTION 5: POS (Independent Table) */}
-                  <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="pos">
-                    <thead>
-                      <tr>
-                        <th style={{ border: '1px solid #94a3b8', backgroundColor: 'black', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>POS</th>
-                      </tr>
-                      <tr style={{ backgroundColor: '#f1f5f9' }}>
-                        <th style={cellStyle}>#</th>
-                        <th style={cellStyle} colSpan={4}>Customer</th>
-                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
-                        <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
-                      </tr>
-                    </thead>
-                    {
-                      user.data.role === 'CEO' && (
-                        <tbody>
-                          {
-                            scopedPosFiltered.map((item) => (
-                              dayjs(item.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? (
-                                <tr key={item._id}>
-                                  <td style={cellStyle}>
-                                    S-{String(item.factureNumber).padStart(6, '0')}
-                                  </td>
-                                  <td style={cellStyle} colSpan={4}>
-                                    {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
-                                    {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
-                                      <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
-                                        ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
-                                      </span>
-                                    )}
-                                  </td>
-                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
-                                    {formatFC(item.amountTotalFc)}
-                                  </td>
-                                  <td style={{ ...cellStyle, textAlign: 'right' }}>
-                                    {formatUSD(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)}
-                                  </td>
-                                </tr>
-                              ) : null
-                            ))
-                          }
-                          <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
-                            <td style={cellStyle} colSpan={5}>POS Gross Sales Total</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalGrossPosFC)}</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalGrossPosUSD)}</td>
-                          </tr>
-                          <tr style={{ backgroundColor: '#fff5f5', fontWeight: 'bold', color: '#d32f2f' }}>
-                            <td style={cellStyle} colSpan={5}>POS Refund Total (Cash Returned)</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(-totalRefundPosFC)}</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(-totalRefundPosUSD)}</td>
-                          </tr>
-                          <tr style={{ backgroundColor: '#f0f7ff', fontWeight: 'bold', color: '#1565c0' }}>
-                            <td style={cellStyle} colSpan={5}>POS Received Total (Net Cash in Hand)</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalPosFC)}</td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(totalPosUSD)}</td>
-                          </tr>
-                        </tbody>
-                      )
+                  {/* SECTION 5: POS — Separate Dedicated Tables per Terminal (Rule 164 Grant Access Controlled) */}
+                  {(() => {
+                    const posAccess = resolvePosTerminalAccess({ user, grantAccessDoc, terminals: posTerminals });
+                    const canRenderPos = user.data.role === 'CEO' || posAccess.canViewAllTerminals || Boolean(posAccess.assignedTerminal);
+                    if (!canRenderPos) return null;
+
+                    const dayPosRows = (scopedPosFiltered || []).filter(
+                      (item) => dayjs(item.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ||
+                        (Array.isArray(item.refunds) && item.refunds.some((rf) => dayjs(rf.date).format('YYYY-MM-DD') === rowIsoDate))
+                    );
+
+                    // Build ordered list of terminals to render
+                    const terminalMap = new Map();
+                    const baseTerms = posAccess.canViewAllTerminals
+                      ? (posTerminals.length > 0 ? posTerminals : [{ name: 'POS ONE', cashierName: '', isDefault: true }])
+                      : (posAccess.assignedTerminal ? [posAccess.assignedTerminal] : []);
+
+                    baseTerms.forEach((t) => {
+                      const key = String(t.name || 'POS ONE').trim().toUpperCase();
+                      terminalMap.set(key, {
+                        name: key,
+                        cashierName: String(t.cashierName || '').trim().toUpperCase(),
+                        isDefault: Boolean(t.isDefault || key === 'POS ONE'),
+                      });
+                    });
+
+                    if (posAccess.canViewAllTerminals) {
+                      dayPosRows.forEach((item) => {
+                        const key = String(item.posTerminalName || 'POS ONE').trim().toUpperCase();
+                        if (!terminalMap.has(key)) {
+                          terminalMap.set(key, {
+                            name: key,
+                            cashierName: String(item.cashierName || '').trim().toUpperCase(),
+                            isDefault: key === 'POS ONE',
+                          });
+                        }
+                      });
                     }
-                  </table>
+
+                    const terminalsToRender = Array.from(terminalMap.values());
+                    let allGrossFC = 0;
+                    let allGrossUSD = 0;
+                    let allRefundFC = 0;
+                    let allRefundUSD = 0;
+
+                    return (
+                      <>
+                        {terminalsToRender.map((term) => {
+                          const termItems = dayPosRows.filter((item) => {
+                            const raw = String(item.posTerminalName || '').trim().toUpperCase();
+                            if (raw === term.name) return true;
+                            if (!raw && term.isDefault) return true;
+                            return false;
+                          });
+
+                          const termGrossFC = termItems.reduce((s, it) => (
+                            dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? s + (parseFloat(it.amountTotalFc) || 0) : s
+                          ), 0);
+                          const termGrossUSD = termItems.reduce((s, it) => (
+                            dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? s + (parseFloat(it.amountTotalUsd !== undefined ? it.amountTotalUsd : it.amount) || 0) : s
+                          ), 0);
+                          const termRefundFC = termItems.reduce((s, it) => {
+                            if (Array.isArray(it.refunds) && it.refunds.length > 0) {
+                              return s + it.refunds
+                                .filter((rf) => dayjs(rf.date).format('YYYY-MM-DD') === rowIsoDate)
+                                .reduce((rs, rf) => rs + (parseFloat(rf.cashFC) || 0), 0);
+                            }
+                            return dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? s + (parseFloat(it.refundFC) || 0) : s;
+                          }, 0);
+                          const termRefundUSD = termItems.reduce((s, it) => {
+                            if (Array.isArray(it.refunds) && it.refunds.length > 0) {
+                              return s + it.refunds
+                                .filter((rf) => dayjs(rf.date).format('YYYY-MM-DD') === rowIsoDate)
+                                .reduce((rs, rf) => rs + (parseFloat(rf.cashUSD) || 0), 0);
+                            }
+                            return dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate ? s + (parseFloat(it.refundUSD) || 0) : s;
+                          }, 0);
+                          const termNetFC = termGrossFC - termRefundFC;
+                          const termNetUSD = termGrossUSD - termRefundUSD;
+
+                          allGrossFC += termGrossFC;
+                          allGrossUSD += termGrossUSD;
+                          allRefundFC += termRefundFC;
+                          allRefundUSD += termRefundUSD;
+
+                          const termHeader = term.cashierName ? `${term.name} (${term.cashierName})` : term.name;
+
+                          return (
+                            <table key={term.name} className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label={`pos-${term.name}`}>
+                              <thead>
+                                <tr>
+                                  <th style={{ border: '1px solid #94a3b8', backgroundColor: 'black', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>
+                                    {termHeader}
+                                  </th>
+                                </tr>
+                                <tr style={{ backgroundColor: '#f1f5f9' }}>
+                                  <th style={cellStyle}>#</th>
+                                  <th style={cellStyle} colSpan={4}>Customer</th>
+                                  <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                                  <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {termItems.filter((it) => dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate).map((item) => (
+                                  <tr key={item._id}>
+                                    <td style={cellStyle}>S-{String(item.factureNumber).padStart(6, '0')}</td>
+                                    <td style={cellStyle} colSpan={4}>
+                                      {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
+                                      {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
+                                        <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
+                                          ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
+                                        </span>
+                                      )}
+                                    </td>
+                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(item.amountTotalFc)}</td>
+                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)}</td>
+                                  </tr>
+                                ))}
+                                <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
+                                  <td style={cellStyle} colSpan={5}>POS GROSS SALES TOTAL</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(termGrossFC)}</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(termGrossUSD)}</td>
+                                </tr>
+                                <tr style={{ backgroundColor: '#fff5f5', fontWeight: 'bold', color: '#d32f2f' }}>
+                                  <td style={cellStyle} colSpan={5}>POS REFUND TOTAL (CASH RETURNED)</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(-termRefundFC)}</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(-termRefundUSD)}</td>
+                                </tr>
+                                <tr style={{ backgroundColor: '#f0f7ff', fontWeight: 'bold', color: '#1565c0' }}>
+                                  <td style={cellStyle} colSpan={5}>POS RECEIVED TOTAL (NET CASH IN HAND)</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(termNetFC)}</td>
+                                  <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(termNetUSD)}</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          );
+                        })}
+
+                        {posAccess.canViewAllTerminals && terminalsToRender.length > 1 && (
+                          <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#1e293b', marginBottom: '10px' }} aria-label="all-pos-terminals-total">
+                            <tbody>
+                              <tr style={{ backgroundColor: '#e0f2fe', fontWeight: 'bold', color: '#0c4a6e' }}>
+                                <td style={cellStyle} colSpan={5}>ALL POS TERMINALS TOTAL (NET CASH IN HAND)</td>
+                                <td style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>{formatFC(allGrossFC - allRefundFC)}</td>
+                                <td style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>{formatUSD(allGrossUSD - allRefundUSD)}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        )}
+                      </>
+                    );
+                  })()}
 
                   {/* SECTION 6: PAYMENT RECEIVED (Independent Table) */}
                   <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '12px' }} aria-label="payment-received">

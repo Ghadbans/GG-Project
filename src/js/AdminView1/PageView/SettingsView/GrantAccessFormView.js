@@ -186,6 +186,7 @@ function GrantAccessFormView() {
   const [marketing, setMarketing] = useState(false);
   const [whatsappInvoice, setWhatsappInvoice] = useState(false);
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
+  const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
 
   useEffect(() => {
@@ -219,6 +220,8 @@ function GrantAccessFormView() {
     const selectedOptions = account.find((option) => option === newValue)
     setUserName(selectedOptions?.employeeName);
     setUserId(selectedOptions?._id);
+    const roleUpper = String(selectedOptions?.role || '').trim().toUpperCase();
+    setPosViewAllTerminals(roleUpper === 'ADMIN' || roleUpper === 'CEO');
   }
   const handleCheckBox = (i, type) => {
     const updateModule = [...modules]
@@ -293,7 +296,8 @@ function GrantAccessFormView() {
       backupVisibility,
       marketing,
       whatsappInvoice,
-      invoiceSignStamp
+      invoiceSignStamp,
+      posViewAllTerminals
     };
     setSaving('true')
     try {
@@ -509,6 +513,17 @@ function GrantAccessFormView() {
                             />
                           }
                           label={`View Costs/Rates: ${costVisibility ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={posViewAllTerminals}
+                              onChange={(e) => setPosViewAllTerminals(e.target.checked)}
+                            />
+                          }
+                          label={`View All POS Terminals & Reports: ${posViewAllTerminals ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

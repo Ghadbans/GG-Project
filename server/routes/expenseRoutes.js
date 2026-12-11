@@ -4,11 +4,16 @@ const Route = express.Router();
 
 function branchFilter(req) {
   const { branchId } = req.query;
-  return branchId && branchId !== 'ALL' ? { branchId } : {};
+  if (!branchId || branchId === 'ALL') return {};
+  if (branchId === 'HQ') {
+    return { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] };
+  }
+  return { branchId };
 }
-const { authenticate } = require("../Middleware/auth");
+const { authenticate, isMasterOrCEO } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
+const { getUtcDayRange } = require("../utils/cashUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -338,10 +343,34 @@ Route.route("/get-last-saved-expense").get(async(req,res, next)=>{
     next(error);
   }
 })
+async function isCashDayClosed(dateVal, branchId) {
+  const dayRange = getUtcDayRange(dateVal);
+  if (!dayRange) return false;
+  const branchScope = !branchId || branchId === 'HQ'
+    ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+    : { branchId };
+  const closedDoc = await cashSchema.findOne({
+    ...branchScope,
+    cashDate: { $gte: dayRange.start, $lt: dayRange.end },
+    status: 'Close',
+  }).select('_id cashNumber status').lean();
+  return Boolean(closedDoc);
+}
+
 // Create expense
 Route.route("/create-expense").post(async (req, res, next) => {
   try {
     const branchId = req.body.branchId || req.query.branchId || 'HQ';
+    const safeExpDate = parseSafeDate(req.body.expenseDate);
+    if (!req.body.isAutoBankFee && !isMasterOrCEO(req.user)) {
+      const closed = await isCashDayClosed(safeExpDate, branchId);
+      if (closed) {
+        return res.status(409).json({
+          status: 409,
+          message: "This day's cash ledger is closed. Reopen the day in Daily Cash before adding expenses.",
+        });
+      }
+    }
     let targetNum = Number(req.body.expenseNumber);
     if (!targetNum || isNaN(targetNum)) {
       const highest = await expenseSchema.findOne(branchId ? { branchId } : {}).sort({
@@ -410,8 +439,10 @@ Route.route("/create-expense").post(async (req, res, next) => {
 });
 
 Route.route("/get-expense/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid expense ID", status: 400 });
   await expenseSchema
-    .findById(req.params.id, req.body)
+    .findById(safeId)
     .then((result) => {
       res.json({
         data: result,
@@ -426,13 +457,46 @@ Route.route("/get-expense/:id").get(async (req, res, next) => {
 
 Route.route("/update-expense/:id").put(async (req, res, next) => {
   try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ message: "Invalid expense ID", status: 400 });
     const updateData = { ...req.body };
     delete updateData._id;
+    delete updateData.isAutoBankFee;
+    delete updateData.deductedInPayrollId;
+    delete updateData.deductedInPayrollNumber;
     if (updateData.expenseDate) {
       updateData.expenseDate = parseSafeDate(updateData.expenseDate);
     }
-    const beforeExp = await expenseSchema.findById(req.params.id).lean();
-    let result = await expenseSchema.findByIdAndUpdate(req.params.id, {
+    const beforeExp = await expenseSchema.findById(safeId).lean();
+    if (!beforeExp) return res.status(404).json({ message: "Expense not found.", status: 404 });
+    if (beforeExp.isAutoBankFee) {
+      const refNum = beforeExp?.sourceRef?.number || beforeExp?.sourceRef?.type || 'its source transaction';
+      return res.status(409).json({
+        status: 409,
+        message: `This BANK FEES expense is managed automatically by ${refNum}. Edit the source transaction instead.`,
+      });
+    }
+    if (beforeExp.deductedInPayrollId && req.query?.force !== 'true') {
+      const prLabel = beforeExp?.deductedInPayrollNumber
+        ? `PR-${String(beforeExp.deductedInPayrollNumber).padStart(6, '0')}`
+        : beforeExp.deductedInPayrollId;
+      return res.status(409).json({
+        status: 409,
+        message: `This employee expense has already been deducted in PaySlip ${prLabel}. Delete or adjust the PaySlip first.`,
+      });
+    }
+    if (!isMasterOrCEO(req.user)) {
+      const targetBranch = beforeExp.branchId || 'HQ';
+      const origClosed = await isCashDayClosed(beforeExp.expenseDate, targetBranch);
+      const newClosed = updateData.expenseDate ? await isCashDayClosed(updateData.expenseDate, targetBranch) : false;
+      if (origClosed || newClosed) {
+        return res.status(409).json({
+          status: 409,
+          message: "This day's cash ledger is closed. Reopen the day in Daily Cash before editing expenses.",
+        });
+      }
+    }
+    let result = await expenseSchema.findByIdAndUpdate(safeId, {
       $set: updateData,
     }, { new: true });
     if (result && !result.isAutoBankFee && (beforeExp?.linkedFeeExpenseId || Number(result.bankFeeUSD || 0) > 0 || Number(result.bankFeeFC || 0) > 0)) {
@@ -485,6 +549,15 @@ Route.route("/delete-expense/:id").delete(async (req, res, next) => {
         message: `This employee expense has already been deducted in PaySlip ${prLabel}. Delete or adjust the PaySlip first.`,
       });
     }
+    if (beforeExp && !isMasterOrCEO(req.user)) {
+      const closed = await isCashDayClosed(beforeExp.expenseDate, beforeExp.branchId || 'HQ');
+      if (closed) {
+        return res.status(409).json({
+          status: 409,
+          message: "This day's cash ledger is closed. Reopen the day in Daily Cash before deleting expenses.",
+        });
+      }
+    }
     if (beforeExp?.linkedFeeExpenseId) {
       await deleteLinkedBankFeeExpense(beforeExp.linkedFeeExpenseId);
     }
@@ -497,17 +570,8 @@ Route.route("/delete-expense/:id").delete(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-expense").delete(async (req, res) => {
-  await expenseSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-expense").delete(async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-expense is disabled for data safety." });
 });
 
 Route.route("/expensesCategory", cors(corsOptionsDelegate)).get(
@@ -527,43 +591,7 @@ Route.route("/expensesCategory", cors(corsOptionsDelegate)).get(
   }
 );
 
-Route.route("/migrate-home-to-receivables").all(async (req, res, next) => {
-  try {
-    const db = mongoose.connection.db;
-    const r1 = await db.collection("expenseSchema").updateMany(
-      { accountName: /^home$/i },
-      { $set: { accountName: "Receivables" } }
-    );
-    const r2 = await db.collection("expenseSchema").updateMany(
-      { "expenseCategory.expensesCategory": /^home$/i },
-      { $set: { "expenseCategory.expensesCategory": "Receivables" } }
-    );
-    const r3 = await db.collection("expensesCategory").updateMany(
-      { expensesCategory: /^home$/i },
-      { $set: { expensesCategory: "Receivables" } }
-    );
-    const r4 = await db.collection("dailyExpense").updateMany(
-      { expenseCategory: /^home$/i },
-      { $set: { expenseCategory: "Receivables" } }
-    );
-    const r5 = await db.collection("dailyExpense").updateMany(
-      { expenseOption: /^home$/i },
-      { $set: { expenseOption: "Receivables" } }
-    );
-    res.json({
-      status: 200,
-      message: "Migration completed successfully!",
-      results: {
-        expenseAccountNameUpdated: r1.modifiedCount,
-        expenseCategoryUpdated: r2.modifiedCount,
-        expensesCategoryCollectionUpdated: r3.modifiedCount,
-        dailyExpenseUpdated: (r4.modifiedCount || 0) + (r5.modifiedCount || 0)
-      }
-    });
-  } catch (err) {
-    res.status(500).json({ status: 500, error: err.message });
-  }
-});
+// Legacy /migrate-home-to-receivables removed in v3.7.68 (Rule 164 security hardening)
 
 Route.route("/create-expensesCategory").post(async (req, res, next) => {
   try {

@@ -648,17 +648,29 @@ function DailyExpenseUpdate() {
                 </LocalizationProvider>
               </Grid>
 
-              <Grid item xs={12}>
+              <Grid item xs={6}>
                 <TextField
                   fullWidth
-                  required
                   size="small"
-                  label="Amount ($)"
+                  label="Amount (FC)"
                   type="number"
                   value={amount || ''}
                   onChange={(e) => {
                     const val = Number(e.target.value) || 0;
                     setAmount(val);
+                  }}
+                />
+              </Grid>
+              <Grid item xs={6}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="Amount ($)"
+                  type="number"
+                  value={total || ''}
+                  onChange={(e) => {
+                    const val = Number(e.target.value) || 0;
+                    setAmount(0);
                     setTotal(val);
                   }}
                 />
@@ -676,7 +688,7 @@ function DailyExpenseUpdate() {
             variant="contained"
             size="large"
             onClick={handleSubmit}
-            disabled={loading}
+            disabled={loading || filterCash === 'Close'}
             sx={{
               backgroundColor: '#30368a',
               color: '#ffffff',

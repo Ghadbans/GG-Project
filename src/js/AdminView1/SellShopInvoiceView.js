@@ -28,6 +28,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { renderStatusBadge } from '../utils/formatUtils';
 import { ENDPOINT_URL } from '../apiConfig';
+import { resolvePosTerminalAccess, ticketMatchesTerminal } from '../utils/posTerminalAccess';
 import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded, Print, Assignment as AssignmentIcon, PendingActions as PendingActionsIcon, EditNote as EditNoteIcon } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -171,12 +172,32 @@ function SellShopInvoiceView() {
     navigate('/')
   }
   const [grantAccess, setGrantAccess] = useState([]);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  const [posTerminals, setPosTerminals] = useState([]);
+  const [selectedTerminal, setSelectedTerminal] = useState('ALL');
+  const [canViewAllTerminals, setCanViewAllTerminals] = useState(true);
   useEffect(() => {
     const fetchNumber = async () => {
       try {
-        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        res.data?.data?.filter((row) => row.userID === user.data.id)
-          .map((row) => setGrantAccess(row.modules))
+        const [res, termRes] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/grantAccess`),
+          axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } })),
+        ]);
+        const gaList = Array.isArray(res.data?.data) ? res.data.data : [];
+        const matched = gaList.find(
+          (row) =>
+            (user?.data?.id && String(row.userID) === String(user.data.id)) ||
+            (user?.data?.userName && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase())
+        ) || null;
+        setGrantAccessDoc(matched);
+        if (matched?.modules) setGrantAccess(matched.modules);
+        const terms = Array.isArray(termRes?.data?.data) ? termRes.data.data : [];
+        const access = resolvePosTerminalAccess({ user, grantAccessDoc: matched, terminals: terms });
+        setCanViewAllTerminals(access.canViewAllTerminals);
+        setPosTerminals(access.visibleTerminals);
+        if (access.isLocked) {
+          setSelectedTerminal(access.assignedTerminal ? String(access.assignedTerminal.name || 'POS ONE').toUpperCase() : '__UNASSIGNED__');
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -214,9 +235,16 @@ function SellShopInvoiceView() {
   const [reason, setReason] = useState("");
   const [statusFilter, setStatusFilter] = useState('ALL');
 
+  const terminalScopedInvoice = useMemo(() => {
+    if (selectedTerminal === 'ALL') return invoice;
+    if (selectedTerminal === '__UNASSIGNED__') return [];
+    const matchedTerm = posTerminals.find((t) => String(t.name || '').trim().toUpperCase() === selectedTerminal);
+    return (invoice || []).filter((item) => ticketMatchesTerminal(item, selectedTerminal, Boolean(matchedTerm?.isDefault)));
+  }, [invoice, selectedTerminal, posTerminals]);
+
   const statusCounts = useMemo(() => {
     const counts = { all: 0, paid: 0, partiallyPaid: 0, draft: 0 };
-    (invoice || []).forEach(item => {
+    (terminalScopedInvoice || []).forEach(item => {
       counts.all += 1;
       const st = (item.status || '').toLowerCase().trim();
       if (st === 'paid') counts.paid += 1;
@@ -224,11 +252,11 @@ function SellShopInvoiceView() {
       else if (st === 'draft') counts.draft += 1;
     });
     return counts;
-  }, [invoice]);
+  }, [terminalScopedInvoice]);
 
   const displayedInvoice = useMemo(() => {
-    if (!statusFilter || statusFilter === 'ALL') return invoice;
-    return (invoice || []).filter(item => {
+    if (!statusFilter || statusFilter === 'ALL') return terminalScopedInvoice;
+    return (terminalScopedInvoice || []).filter(item => {
       const st = (item.status || '').toLowerCase().trim();
       if (statusFilter === 'Paid') return st === 'paid';
       if (statusFilter === 'Partially-Paid') return st === 'partially-paid' || st === 'partially paid';
@@ -855,6 +883,28 @@ function SellShopInvoiceView() {
         >
           <Toolbar />
           <Container maxWidth="none" sx={{ mt: 0.5, px: { xs: 1, sm: 2 } }} >
+            {/* Multi-POS Terminal Filter Bar (Rule 164: Locked for restricted cashiers) */}
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, mb: 0.75 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: '#334155' }}>POS Terminal:</Typography>
+                <select
+                  value={selectedTerminal}
+                  disabled={!canViewAllTerminals}
+                  onChange={(e) => { if (canViewAllTerminals) setSelectedTerminal(e.target.value); }}
+                  style={{ height: '32px', padding: '0 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 700, fontSize: '12px', color: '#15803d', backgroundColor: '#f0fdf4' }}
+                >
+                  {canViewAllTerminals && <option value="ALL">All POS Terminals</option>}
+                  {(posTerminals.length > 0 ? posTerminals : (canViewAllTerminals ? [{ name: 'POS ONE', cashierName: '' }] : [])).map((t) => (
+                    <option key={t._id || t.name} value={String(t.name).toUpperCase()}>
+                      {String(t.name).toUpperCase()}{t.cashierName ? ` (${t.cashierName})` : ''}{!canViewAllTerminals ? ' [Locked]' : ''}
+                    </option>
+                  ))}
+                  {!canViewAllTerminals && posTerminals.length === 0 && (
+                    <option value="__UNASSIGNED__">No POS Terminal Assigned</option>
+                  )}
+                </select>
+              </Box>
+            </Box>
             {/* Status Summary Filter Cards Grid */}
             <Box
               sx={{

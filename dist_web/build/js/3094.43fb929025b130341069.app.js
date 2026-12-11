@@ -763,6 +763,8 @@ var apiCache = __webpack_require__(46986);
 var formatUtils = __webpack_require__(37402);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/utils/posTerminalAccess.js
+var posTerminalAccess = __webpack_require__(67638);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Assignment.js
 var Assignment = __webpack_require__(17332);
 // EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
@@ -1346,6 +1348,7 @@ function SellShopInvoiceView_objectWithoutPropertiesLoose(r, e) { if (null == r)
 
 
 
+
 var RefundTooltip = (0,styled/* default */.Ay)(_ref => {
   var className = _ref.className,
     props = SellShopInvoiceView_objectWithoutProperties(_ref, SellShopInvoiceView_excluded);
@@ -1524,13 +1527,53 @@ function SellShopInvoiceView() {
     _useState2 = SellShopInvoiceView_slicedToArray(_useState, 2),
     grantAccess = _useState2[0],
     setGrantAccess = _useState2[1];
+  var _useState3 = (0,react.useState)(null),
+    _useState4 = SellShopInvoiceView_slicedToArray(_useState3, 2),
+    grantAccessDoc = _useState4[0],
+    setGrantAccessDoc = _useState4[1];
+  var _useState5 = (0,react.useState)([]),
+    _useState6 = SellShopInvoiceView_slicedToArray(_useState5, 2),
+    posTerminals = _useState6[0],
+    setPosTerminals = _useState6[1];
+  var _useState7 = (0,react.useState)('ALL'),
+    _useState8 = SellShopInvoiceView_slicedToArray(_useState7, 2),
+    selectedTerminal = _useState8[0],
+    setSelectedTerminal = _useState8[1];
+  var _useState9 = (0,react.useState)(true),
+    _useState0 = SellShopInvoiceView_slicedToArray(_useState9, 2),
+    canViewAllTerminals = _useState0[0],
+    setCanViewAllTerminals = _useState0[1];
   (0,react.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref10 = SellShopInvoiceView_asyncToGenerator(function* () {
         try {
-          var _res$data;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
+          var _res$data, _termRes$data;
+          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = SellShopInvoiceView_slicedToArray(_yield$Promise$all, 2),
+            res = _yield$Promise$all2[0],
+            termRes = _yield$Promise$all2[1];
+          var gaList = Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : [];
+          var matched = gaList.find(row => {
+            var _user$data, _user$data2;
+            return (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) && String(row.userID) === String(user.data.id) || (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase();
+          }) || null;
+          setGrantAccessDoc(matched);
+          if (matched !== null && matched !== void 0 && matched.modules) setGrantAccess(matched.modules);
+          var terms = Array.isArray(termRes === null || termRes === void 0 || (_termRes$data = termRes.data) === null || _termRes$data === void 0 ? void 0 : _termRes$data.data) ? termRes.data.data : [];
+          var access = (0,posTerminalAccess/* resolvePosTerminalAccess */.R)({
+            user,
+            grantAccessDoc: matched,
+            terminals: terms
+          });
+          setCanViewAllTerminals(access.canViewAllTerminals);
+          setPosTerminals(access.visibleTerminals);
+          if (access.isLocked) {
+            setSelectedTerminal(access.assignedTerminal ? String(access.assignedTerminal.name || 'POS ONE').toUpperCase() : '__UNASSIGNED__');
+          }
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -1546,22 +1589,22 @@ function SellShopInvoiceView() {
   var InvoiceInfoU = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.editM === true);
   var InvoiceInfoD = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.deleteM === true);
   {/** Get Invoice */}
-  var _useState3 = (0,react.useState)([]),
-    _useState4 = SellShopInvoiceView_slicedToArray(_useState3, 2),
-    invoice = _useState4[0],
-    setInvoice = _useState4[1];
-  var _useState5 = (0,react.useState)([]),
-    _useState6 = SellShopInvoiceView_slicedToArray(_useState5, 2),
-    hiddenRow = _useState6[0],
-    setHiddenRow = _useState6[1];
-  var _useState7 = (0,react.useState)(false),
-    _useState8 = SellShopInvoiceView_slicedToArray(_useState7, 2),
-    openRefundModal = _useState8[0],
-    setOpenRefundModal = _useState8[1];
-  var _useState9 = (0,react.useState)(null),
-    _useState0 = SellShopInvoiceView_slicedToArray(_useState9, 2),
-    refundPosId = _useState0[0],
-    setRefundPosId = _useState0[1];
+  var _useState1 = (0,react.useState)([]),
+    _useState10 = SellShopInvoiceView_slicedToArray(_useState1, 2),
+    invoice = _useState10[0],
+    setInvoice = _useState10[1];
+  var _useState11 = (0,react.useState)([]),
+    _useState12 = SellShopInvoiceView_slicedToArray(_useState11, 2),
+    hiddenRow = _useState12[0],
+    setHiddenRow = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
+    _useState14 = SellShopInvoiceView_slicedToArray(_useState13, 2),
+    openRefundModal = _useState14[0],
+    setOpenRefundModal = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = SellShopInvoiceView_slicedToArray(_useState15, 2),
+    refundPosId = _useState16[0],
+    setRefundPosId = _useState16[1];
   var handleOpenRefund = id => {
     setRefundPosId(id);
     setOpenRefundModal(true);
@@ -1573,26 +1616,32 @@ function SellShopInvoiceView() {
       fetchData(); // refresh table
     }
   };
-  var _useState1 = (0,react.useState)([]),
-    _useState10 = SellShopInvoiceView_slicedToArray(_useState1, 2),
-    hidden = _useState10[0],
-    setHidden = _useState10[1];
-  var _useState11 = (0,react.useState)([]),
-    _useState12 = SellShopInvoiceView_slicedToArray(_useState11, 2),
-    selectedRows = _useState12[0],
-    setSelectedRows = _useState12[1];
-  var _useState13 = (0,react.useState)(true),
-    _useState14 = SellShopInvoiceView_slicedToArray(_useState13, 2),
-    loadingData = _useState14[0],
-    setLoadingData = _useState14[1];
-  var _useState15 = (0,react.useState)(""),
-    _useState16 = SellShopInvoiceView_slicedToArray(_useState15, 2),
-    reason = _useState16[0],
-    setReason = _useState16[1];
-  var _useState17 = (0,react.useState)('ALL'),
+  var _useState17 = (0,react.useState)([]),
     _useState18 = SellShopInvoiceView_slicedToArray(_useState17, 2),
-    statusFilter = _useState18[0],
-    setStatusFilter = _useState18[1];
+    hidden = _useState18[0],
+    setHidden = _useState18[1];
+  var _useState19 = (0,react.useState)([]),
+    _useState20 = SellShopInvoiceView_slicedToArray(_useState19, 2),
+    selectedRows = _useState20[0],
+    setSelectedRows = _useState20[1];
+  var _useState21 = (0,react.useState)(true),
+    _useState22 = SellShopInvoiceView_slicedToArray(_useState21, 2),
+    loadingData = _useState22[0],
+    setLoadingData = _useState22[1];
+  var _useState23 = (0,react.useState)(""),
+    _useState24 = SellShopInvoiceView_slicedToArray(_useState23, 2),
+    reason = _useState24[0],
+    setReason = _useState24[1];
+  var _useState25 = (0,react.useState)('ALL'),
+    _useState26 = SellShopInvoiceView_slicedToArray(_useState25, 2),
+    statusFilter = _useState26[0],
+    setStatusFilter = _useState26[1];
+  var terminalScopedInvoice = (0,react.useMemo)(() => {
+    if (selectedTerminal === 'ALL') return invoice;
+    if (selectedTerminal === '__UNASSIGNED__') return [];
+    var matchedTerm = posTerminals.find(t => String(t.name || '').trim().toUpperCase() === selectedTerminal);
+    return (invoice || []).filter(item => (0,posTerminalAccess/* ticketMatchesTerminal */.m)(item, selectedTerminal, Boolean(matchedTerm === null || matchedTerm === void 0 ? void 0 : matchedTerm.isDefault)));
+  }, [invoice, selectedTerminal, posTerminals]);
   var statusCounts = (0,react.useMemo)(() => {
     var counts = {
       all: 0,
@@ -1600,16 +1649,16 @@ function SellShopInvoiceView() {
       partiallyPaid: 0,
       draft: 0
     };
-    (invoice || []).forEach(item => {
+    (terminalScopedInvoice || []).forEach(item => {
       counts.all += 1;
       var st = (item.status || '').toLowerCase().trim();
       if (st === 'paid') counts.paid += 1;else if (st === 'partially-paid' || st === 'partially paid') counts.partiallyPaid += 1;else if (st === 'draft') counts.draft += 1;
     });
     return counts;
-  }, [invoice]);
+  }, [terminalScopedInvoice]);
   var displayedInvoice = (0,react.useMemo)(() => {
-    if (!statusFilter || statusFilter === 'ALL') return invoice;
-    return (invoice || []).filter(item => {
+    if (!statusFilter || statusFilter === 'ALL') return terminalScopedInvoice;
+    return (terminalScopedInvoice || []).filter(item => {
       var st = (item.status || '').toLowerCase().trim();
       if (statusFilter === 'Paid') return st === 'paid';
       if (statusFilter === 'Partially-Paid') return st === 'partially-paid' || st === 'partially paid';
@@ -1648,22 +1697,22 @@ function SellShopInvoiceView() {
       return _ref11.apply(this, arguments);
     };
   }();
-  var _useState19 = (0,react.useState)(false),
-    _useState20 = SellShopInvoiceView_slicedToArray(_useState19, 2),
-    loading = _useState20[0],
-    setLoading = _useState20[1];
-  var _useState21 = (0,react.useState)(false),
-    _useState22 = SellShopInvoiceView_slicedToArray(_useState21, 2),
-    ErrorOpenModal = _useState22[0],
-    setErrorOpenModal = _useState22[1];
-  var _useState23 = (0,react.useState)(false),
-    _useState24 = SellShopInvoiceView_slicedToArray(_useState23, 2),
-    loadingOpenModal = _useState24[0],
-    setLoadingOpenModal = _useState24[1];
-  var _useState25 = (0,react.useState)(false),
-    _useState26 = SellShopInvoiceView_slicedToArray(_useState25, 2),
-    modalDeleteOpenLoading = _useState26[0],
-    setModalDeleteOpenLoading = _useState26[1];
+  var _useState27 = (0,react.useState)(false),
+    _useState28 = SellShopInvoiceView_slicedToArray(_useState27, 2),
+    loading = _useState28[0],
+    setLoading = _useState28[1];
+  var _useState29 = (0,react.useState)(false),
+    _useState30 = SellShopInvoiceView_slicedToArray(_useState29, 2),
+    ErrorOpenModal = _useState30[0],
+    setErrorOpenModal = _useState30[1];
+  var _useState31 = (0,react.useState)(false),
+    _useState32 = SellShopInvoiceView_slicedToArray(_useState31, 2),
+    loadingOpenModal = _useState32[0],
+    setLoadingOpenModal = _useState32[1];
+  var _useState33 = (0,react.useState)(false),
+    _useState34 = SellShopInvoiceView_slicedToArray(_useState33, 2),
+    modalDeleteOpenLoading = _useState34[0],
+    setModalDeleteOpenLoading = _useState34[1];
   {/** Loading Update View Start */}
   var handleOpenLoading = () => {
     setLoadingOpenModal(true);
@@ -1754,10 +1803,10 @@ function SellShopInvoiceView() {
     }();
     fetchDataHidden();
   }, []);
-  var _useState27 = (0,react.useState)(false),
-    _useState28 = SellShopInvoiceView_slicedToArray(_useState27, 2),
-    openReasonDelete = _useState28[0],
-    setOpenReasonDelete = _useState28[1];
+  var _useState35 = (0,react.useState)(false),
+    _useState36 = SellShopInvoiceView_slicedToArray(_useState35, 2),
+    openReasonDelete = _useState36[0],
+    setOpenReasonDelete = _useState36[1];
   var handleOpenReasonDelete = e => {
     e.preventDefault();
     setOpenReasonDelete(true);
@@ -1766,14 +1815,14 @@ function SellShopInvoiceView() {
     setOpenReasonDelete(false);
   };
   {/** End Get Invoice */}
-  var _useState29 = (0,react.useState)(false),
-    _useState30 = SellShopInvoiceView_slicedToArray(_useState29, 2),
-    open = _useState30[0],
-    setOpen = _useState30[1];
-  var _useState31 = (0,react.useState)(null),
-    _useState32 = SellShopInvoiceView_slicedToArray(_useState31, 2),
-    DeleteId = _useState32[0],
-    setDeleteId = _useState32[1];
+  var _useState37 = (0,react.useState)(false),
+    _useState38 = SellShopInvoiceView_slicedToArray(_useState37, 2),
+    open = _useState38[0],
+    setOpen = _useState38[1];
+  var _useState39 = (0,react.useState)(null),
+    _useState40 = SellShopInvoiceView_slicedToArray(_useState39, 2),
+    DeleteId = _useState40[0],
+    setDeleteId = _useState40[1];
   var handleOpen = id => {
     setOpen(true);
     setDeleteId(id);
@@ -1782,18 +1831,18 @@ function SellShopInvoiceView() {
     setLoadingOpenModal(false);
     setOpen(false);
   };
-  var _useState33 = (0,react.useState)(false),
-    _useState34 = SellShopInvoiceView_slicedToArray(_useState33, 2),
-    open1 = _useState34[0],
-    setOpen1 = _useState34[1];
-  var _useState35 = (0,react.useState)(null),
-    _useState36 = SellShopInvoiceView_slicedToArray(_useState35, 2),
-    updateId = _useState36[0],
-    setUpdateId = _useState36[1];
-  var _useState37 = (0,react.useState)(""),
-    _useState38 = SellShopInvoiceView_slicedToArray(_useState37, 2),
-    status = _useState38[0],
-    setStatus = _useState38[1];
+  var _useState41 = (0,react.useState)(false),
+    _useState42 = SellShopInvoiceView_slicedToArray(_useState41, 2),
+    open1 = _useState42[0],
+    setOpen1 = _useState42[1];
+  var _useState43 = (0,react.useState)(null),
+    _useState44 = SellShopInvoiceView_slicedToArray(_useState43, 2),
+    updateId = _useState44[0],
+    setUpdateId = _useState44[1];
+  var _useState45 = (0,react.useState)(""),
+    _useState46 = SellShopInvoiceView_slicedToArray(_useState45, 2),
+    status = _useState46[0],
+    setStatus = _useState46[1];
   var handleOpenUpdate = id => {
     setOpen1(true);
     setUpdateId(id);
@@ -1808,20 +1857,20 @@ function SellShopInvoiceView() {
     pageStyle: "\n      @page {\n        size: auto;\n        margin: 0mm !important;\n      }\n      @media print {\n        *, *::before, *::after {\n          box-sizing: border-box !important;\n          margin: 0;\n          padding: 0;\n        }\n        html, body {\n          width: 100% !important;\n          max-width: 100% !important;\n          margin: 0 !important;\n          padding: 1mm 2mm !important;\n          background: #ffffff !important;\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n          font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n        }\n        .pos-receipt-table, table {\n          width: 100% !important;\n          max-width: 100% !important;\n          margin: 0 auto !important;\n          border-collapse: collapse !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n        }\n        th, td {\n          padding: 1.5px 2px !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n          vertical-align: top !important;\n        }\n        .col-num {\n          width: 5% !important;\n          text-align: left !important;\n          padding-right: 2px !important;\n        }\n        .col-item {\n          width: 37% !important;\n          text-align: left !important;\n          padding-right: 6px !important;\n        }\n        .col-qty {\n          width: 16% !important;\n          text-align: center !important;\n          padding-right: 6px !important;\n          white-space: nowrap !important;\n        }\n        .col-rate {\n          width: 21% !important;\n          text-align: right !important;\n          padding-right: 8px !important;\n          white-space: nowrap !important;\n        }\n        .col-total {\n          width: 21% !important;\n          text-align: right !important;\n          white-space: nowrap !important;\n        }\n        thead th {\n          font-size: 9.5px !important;\n          font-weight: bold !important;\n          line-height: 1.15 !important;\n        }\n        .pos-header-title {\n          font-size: 11px !important;\n          font-weight: bold !important;\n          line-height: 1.2 !important;\n        }\n        .pos-header-sub {\n          font-size: 8.5px !important;\n          line-height: 1.1 !important;\n          font-weight: normal !important;\n        }\n        .no-print, button, .MuiButtonBase-root {\n          display: none !important;\n        }\n      }\n    "
   });
   {/** delete multiple && all modal start */}
-  var _useState39 = (0,react.useState)(false),
-    _useState40 = SellShopInvoiceView_slicedToArray(_useState39, 2),
-    openDeleteMultiple = _useState40[0],
-    setOpenDeleteMultiple = _useState40[1];
+  var _useState47 = (0,react.useState)(false),
+    _useState48 = SellShopInvoiceView_slicedToArray(_useState47, 2),
+    openDeleteMultiple = _useState48[0],
+    setOpenDeleteMultiple = _useState48[1];
   var handleOpenMultiple = () => {
     setOpenDeleteMultiple(true);
   };
   var handleCloseMultiple = () => {
     setOpenDeleteMultiple(false);
   };
-  var _useState41 = (0,react.useState)(false),
-    _useState42 = SellShopInvoiceView_slicedToArray(_useState41, 2),
-    openDeleteAll = _useState42[0],
-    setOpenDeleteAll = _useState42[1];
+  var _useState49 = (0,react.useState)(false),
+    _useState50 = SellShopInvoiceView_slicedToArray(_useState49, 2),
+    openDeleteAll = _useState50[0],
+    setOpenDeleteAll = _useState50[1];
   var handleOpenAll = () => {
     setOpenDeleteAll(true);
   };
@@ -1844,10 +1893,10 @@ function SellShopInvoiceView() {
       return _ref15.apply(this, arguments);
     };
   }();
-  var _useState43 = (0,react.useState)([]),
-    _useState44 = SellShopInvoiceView_slicedToArray(_useState43, 2),
-    InvoiceDeleted = _useState44[0],
-    setInvoiceDeleted = _useState44[1];
+  var _useState51 = (0,react.useState)([]),
+    _useState52 = SellShopInvoiceView_slicedToArray(_useState51, 2),
+    InvoiceDeleted = _useState52[0],
+    setInvoiceDeleted = _useState52[1];
   (0,react.useEffect)(() => {
     var fetchFunction = /*#__PURE__*/function () {
       var _ref16 = SellShopInvoiceView_asyncToGenerator(function* () {
@@ -1876,18 +1925,18 @@ function SellShopInvoiceView() {
       setInvoiceDeleted([]);
     }
   }, [selectedRows]);
-  var _useState45 = (0,react.useState)(false),
-    _useState46 = SellShopInvoiceView_slicedToArray(_useState45, 2),
-    openView = _useState46[0],
-    setOpenView = _useState46[1];
-  var _useState47 = (0,react.useState)(null),
-    _useState48 = SellShopInvoiceView_slicedToArray(_useState47, 2),
-    idView = _useState48[0],
-    setIdView = _useState48[1];
-  var _useState49 = (0,react.useState)(null),
-    _useState50 = SellShopInvoiceView_slicedToArray(_useState49, 2),
-    posInvoice = _useState50[0],
-    setPosInvoice = _useState50[1];
+  var _useState53 = (0,react.useState)(false),
+    _useState54 = SellShopInvoiceView_slicedToArray(_useState53, 2),
+    openView = _useState54[0],
+    setOpenView = _useState54[1];
+  var _useState55 = (0,react.useState)(null),
+    _useState56 = SellShopInvoiceView_slicedToArray(_useState55, 2),
+    idView = _useState56[0],
+    setIdView = _useState56[1];
+  var _useState57 = (0,react.useState)(null),
+    _useState58 = SellShopInvoiceView_slicedToArray(_useState57, 2),
+    posInvoice = _useState58[0],
+    setPosInvoice = _useState58[1];
   var handleOpenView = id => {
     setOpenView(true);
     setIdView(id);
@@ -1972,10 +2021,10 @@ function SellShopInvoiceView() {
   }();
   {/** End Delete Function */}
   {/** Update Invoice Status start */}
-  var _useState51 = (0,react.useState)(0),
-    _useState52 = SellShopInvoiceView_slicedToArray(_useState51, 2),
-    invoiceN = _useState52[0],
-    setInvoiceN = _useState52[1];
+  var _useState59 = (0,react.useState)(0),
+    _useState60 = SellShopInvoiceView_slicedToArray(_useState59, 2),
+    invoiceN = _useState60[0],
+    setInvoiceN = _useState60[1];
   (0,react.useEffect)(() => {
     var fetchId = /*#__PURE__*/function () {
       var _ref22 = SellShopInvoiceView_asyncToGenerator(function* () {
@@ -2065,19 +2114,19 @@ function SellShopInvoiceView() {
     }
     return /*#__PURE__*/react.createElement("div", null, params.row[params.field]);
   };
-  var _useState53 = (0,react.useState)([]),
-    _useState54 = SellShopInvoiceView_slicedToArray(_useState53, 2),
-    filteredRows = _useState54[0],
-    setFilteredRows = _useState54[1];
+  var _useState61 = (0,react.useState)([]),
+    _useState62 = SellShopInvoiceView_slicedToArray(_useState61, 2),
+    filteredRows = _useState62[0],
+    setFilteredRows = _useState62[1];
   (0,react.useEffect)(() => {
     var Inv = (displayedInvoice || []).filter(row => !hiddenRow.includes(row._id));
     setFilteredRows(Inv);
   }, [displayedInvoice, hiddenRow]);
   {/** search start */}
-  var _useState55 = (0,react.useState)(""),
-    _useState56 = SellShopInvoiceView_slicedToArray(_useState55, 2),
-    searchInvoice = _useState56[0],
-    setSearchInvoice = _useState56[1];
+  var _useState63 = (0,react.useState)(""),
+    _useState64 = SellShopInvoiceView_slicedToArray(_useState63, 2),
+    searchInvoice = _useState64[0],
+    setSearchInvoice = _useState64[1];
   (0,react.useState)(() => {
     var storedValue = localStorage.getItem('QuickFilterInvoice');
     if (storedValue) {
@@ -2092,10 +2141,10 @@ function SellShopInvoiceView() {
     _React$useState2 = SellShopInvoiceView_slicedToArray(_React$useState, 2),
     filterModel = _React$useState2[0],
     setFilterModel = _React$useState2[1];
-  var _useState57 = (0,react.useState)({}),
-    _useState58 = SellShopInvoiceView_slicedToArray(_useState57, 2),
-    columnVisibilityModel = _useState58[0],
-    setColumnVisibilityModel = _useState58[1];
+  var _useState65 = (0,react.useState)({}),
+    _useState66 = SellShopInvoiceView_slicedToArray(_useState65, 2),
+    columnVisibilityModel = _useState66[0],
+    setColumnVisibilityModel = _useState66[1];
   var handelHiddenColumn = newHidden => {
     setColumnVisibilityModel(newHidden);
     localStorage.setItem('HiddenColumnsInvoice', JSON.stringify(newHidden));
@@ -2202,8 +2251,8 @@ function SellShopInvoiceView() {
     headerName: 'Refund',
     width: 60,
     renderCell: params => {
-      var _user$data;
-      var isGG = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG' || (user === null || user === void 0 ? void 0 : user.userName) === 'GG';
+      var _user$data3;
+      var isGG = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || (user === null || user === void 0 ? void 0 : user.userName) === 'GG';
       var isNotAllowed = InvoiceInfoU.length === 0 && !isGG;
       var isInvalidStatus = params.row.status === 'Draft' || params.row.status === 'Void' || params.row.status === 'Refunded';
       var isDisabled = isNotAllowed || isInvalidStatus;
@@ -2314,6 +2363,53 @@ function SellShopInvoiceView() {
       }
     }
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: 1,
+      mb: 0.75
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: 12,
+      fontWeight: 700,
+      color: '#334155'
+    }
+  }, "POS Terminal:"), /*#__PURE__*/react.createElement("select", {
+    value: selectedTerminal,
+    disabled: !canViewAllTerminals,
+    onChange: e => {
+      if (canViewAllTerminals) setSelectedTerminal(e.target.value);
+    },
+    style: {
+      height: '32px',
+      padding: '0 10px',
+      borderRadius: '6px',
+      border: '1px solid #cbd5e1',
+      fontWeight: 700,
+      fontSize: '12px',
+      color: '#15803d',
+      backgroundColor: '#f0fdf4'
+    }
+  }, canViewAllTerminals && /*#__PURE__*/react.createElement("option", {
+    value: "ALL"
+  }, "All POS Terminals"), (posTerminals.length > 0 ? posTerminals : canViewAllTerminals ? [{
+    name: 'POS ONE',
+    cashierName: ''
+  }] : []).map(t => /*#__PURE__*/react.createElement("option", {
+    key: t._id || t.name,
+    value: String(t.name).toUpperCase()
+  }, String(t.name).toUpperCase(), t.cashierName ? " (".concat(t.cashierName, ")") : '', !canViewAllTerminals ? ' [Locked]' : '')), !canViewAllTerminals && posTerminals.length === 0 && /*#__PURE__*/react.createElement("option", {
+    value: "__UNASSIGNED__"
+  }, "No POS Terminal Assigned")))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'grid',
       gridTemplateColumns: {
@@ -3507,6 +3603,50 @@ var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
   renderStatusBadge,
   normalizeAndValidatePhone
 })));
+
+/***/ },
+
+/***/ 67638
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   R: () => (/* binding */ resolvePosTerminalAccess),
+/* harmony export */   m: () => (/* binding */ ticketMatchesTerminal)
+/* harmony export */ });
+/**
+ * Shared client-side helper to resolve Multi-POS Terminal access & isolation
+ * from the logged-in user, their Grant Access doc, and the active POS terminals list.
+ */
+function resolvePosTerminalAccess(_ref) {
+  var _user$data, _user$data2, _user$data3;
+  var user = _ref.user,
+    grantAccessDoc = _ref.grantAccessDoc,
+    _ref$terminals = _ref.terminals,
+    terminals = _ref$terminals === void 0 ? [] : _ref$terminals;
+  var userName = String((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim();
+  var userRole = String((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || '').trim().toUpperCase();
+  var userId = String((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id) || '').trim();
+  var isMaster = userName === 'GG' || userRole === 'CEO';
+  var canViewAllTerminals = isMaster || Boolean((grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.posViewAllTerminals) === true);
+  var activeTerminals = (Array.isArray(terminals) ? terminals : []).filter(t => t && t.isActive !== false);
+  var normUser = userName.toUpperCase();
+  var assignedTerminal = activeTerminals.find(t => userId && String(t.cashierId || '').trim() === userId) || activeTerminals.find(t => normUser && String(t.cashierName || '').trim().toUpperCase() === normUser) || null;
+  return {
+    canViewAllTerminals,
+    isLocked: !canViewAllTerminals,
+    assignedTerminal,
+    visibleTerminals: canViewAllTerminals ? activeTerminals : assignedTerminal ? [assignedTerminal] : []
+  };
+}
+function ticketMatchesTerminal(ticket, terminalName) {
+  var isDefaultTerminal = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  if (!terminalName || terminalName === 'ALL') return true;
+  var target = String(terminalName).trim().toUpperCase();
+  var raw = String((ticket === null || ticket === void 0 ? void 0 : ticket.posTerminalName) || '').trim().toUpperCase();
+  if (raw === target) return true;
+  if (!raw && (isDefaultTerminal || target === 'POS ONE')) return true;
+  return false;
+}
 
 /***/ }
 

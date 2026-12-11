@@ -23,6 +23,7 @@ const grantAccessSchema = new Schema(
     whatsappInvoice: { type: Boolean, default: false },
     invoiceSignStamp: { type: Boolean, default: false },
     inspectionReport: { type: Boolean, default: false },
+    posViewAllTerminals: { type: Boolean, default: false },
     branchId: { type: String, default: 'HQ' },
   },
   {

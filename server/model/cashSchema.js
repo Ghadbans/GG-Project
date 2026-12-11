@@ -85,4 +85,5 @@ totalPayRollDailyFC:{
 );
 
 cashSchema.index({ cashDate: -1 });
+cashSchema.index({ branchId: 1, cashDate: -1 });
 module.exports = mongoose.model("cashSchema", cashSchema);

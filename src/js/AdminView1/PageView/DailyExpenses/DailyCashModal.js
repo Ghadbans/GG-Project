@@ -744,11 +744,17 @@ function DailyCashModal({
         current[field] = cleaned;
       } else if (field === 'accountType') {
         current.accountType = rawValue;
-        // CRITICAL (ReportPos.js): POS bucket MUST set exact note === "POS"
+        // CRITICAL (ReportPos.js): POS bucket MUST set exact note === "POS" when no cashier assigned
         if (rawValue === 'POS') {
-          current.note = 'POS';
-        } else if (current.note === 'POS') {
-          current.note = '';
+          if (!current.note) current.note = 'POS';
+          current.bankAccountId = '';
+        } else {
+          current.posTerminalId = '';
+          current.posTerminalName = '';
+          if (current.note === 'POS') current.note = '';
+          if (rawValue !== 'Bank / Mobile Money') {
+            current.bankAccountId = '';
+          }
         }
       } else if (field === 'note') {
         const upper = String(rawValue || '').toUpperCase();

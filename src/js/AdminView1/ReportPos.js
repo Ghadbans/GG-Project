@@ -26,6 +26,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
+import { resolvePosTerminalAccess } from '../utils/posTerminalAccess';
 import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded, Print, Square } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -201,6 +202,7 @@ function ReportPos() {
   const [cashFiltered, setCashFiltered] = useState([]);
   const [posTerminals, setPosTerminals] = useState([]);
   const [selectedTerminal, setSelectedTerminal] = useState('ALL');
+  const [canViewAllTerminals, setCanViewAllTerminals] = useState(true);
   const [startDate, setStartDate] = useState(() => {
     const date = new Date()
     return date
@@ -212,12 +214,25 @@ function ReportPos() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [res, cashResponse, termRes] = await Promise.all([
+        const [res, cashResponse, termRes, gaRes] = await Promise.all([
           axios.get(`${ENDPOINT_URL}/pos?summary=true`),
           axios.get(`${ENDPOINT_URL}/cash`),
-          axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } }))
+          axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
         ]);
-        setPosTerminals(Array.isArray(termRes?.data?.data) ? termRes.data.data : []);
+        const termsList = Array.isArray(termRes?.data?.data) ? termRes.data.data : [];
+        const gaList = Array.isArray(gaRes?.data?.data) ? gaRes.data.data : [];
+        const gaDoc = gaList.find(
+          (row) =>
+            (user?.data?.id && String(row.userID) === String(user.data.id)) ||
+            (user?.data?.userName && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase())
+        ) || null;
+        const access = resolvePosTerminalAccess({ user, grantAccessDoc: gaDoc, terminals: termsList });
+        setCanViewAllTerminals(access.canViewAllTerminals);
+        setPosTerminals(access.visibleTerminals);
+        if (access.isLocked) {
+          setSelectedTerminal(access.assignedTerminal ? String(access.assignedTerminal.name || 'POS ONE').toUpperCase() : '__UNASSIGNED__');
+        }
         const formatDate = (res.data?.data || [])
           .filter((item) => !['void', 'voided', 'decline'].includes(String(item?.status || '').trim().toLowerCase()))
           .map((item) => {
@@ -252,7 +267,7 @@ function ReportPos() {
       }
     }
     fetchData()
-  }, [])
+  }, [user?.data?.id, user?.data?.userName, user?.data?.role])
   //POS
   const matchesPosFloatRow = (rows) => {
     if (!rows) return false;
@@ -327,7 +342,15 @@ function ReportPos() {
   const returnUSD = Number(totalCashUSD) + Number(totalPosUSD);
 
 
-  const invoiceFilteredByYear = invoice ? invoice.filter(item => dayjs(item.invoiceDate).format('YYYY') === dayjs(date).format('YYYY')) : [];
+  const terminalScopedInvoices = invoice
+    ? invoice.filter((item) => {
+        if (selectedTerminal === 'ALL') return true;
+        if (selectedTerminal === '__UNASSIGNED__') return false;
+        return String(item.posTerminalName || 'POS ONE').trim().toUpperCase() === selectedTerminal;
+      })
+    : [];
+
+  const invoiceFilteredByYear = terminalScopedInvoices.filter(item => dayjs(item.invoiceDate).format('YYYY') === dayjs(date).format('YYYY'));
 
   const TotalMonthPayment = invoiceFilteredByYear.reduce((acc, item) => {
     const month = dayjs(item.invoiceDate).format('MMMM');
@@ -559,15 +582,19 @@ function ReportPos() {
                                   </LocalizationProvider>
                                   <select
                                     value={selectedTerminal}
-                                    onChange={(e) => setSelectedTerminal(e.target.value)}
+                                    disabled={!canViewAllTerminals}
+                                    onChange={(e) => { if (canViewAllTerminals) setSelectedTerminal(e.target.value); }}
                                     style={{ height: '42px', padding: '0 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 700, color: '#15803d', backgroundColor: '#f0fdf4' }}
                                   >
-                                    <option value="ALL">All POS Terminals</option>
-                                    {(posTerminals.length > 0 ? posTerminals : [{ name: 'POS ONE', cashierName: '' }]).map((t) => (
+                                    {canViewAllTerminals && <option value="ALL">All POS Terminals</option>}
+                                    {(posTerminals.length > 0 ? posTerminals : (canViewAllTerminals ? [{ name: 'POS ONE', cashierName: '' }] : [])).map((t) => (
                                       <option key={t._id || t.name} value={String(t.name).toUpperCase()}>
-                                        {String(t.name).toUpperCase()}{t.cashierName ? ` (${t.cashierName})` : ''}
+                                        {String(t.name).toUpperCase()}{t.cashierName ? ` (${t.cashierName})` : ''}{!canViewAllTerminals ? ' [Locked]' : ''}
                                       </option>
                                     ))}
+                                    {!canViewAllTerminals && posTerminals.length === 0 && (
+                                      <option value="__UNASSIGNED__">No POS Terminal Assigned</option>
+                                    )}
                                   </select>
                                 </div>
                                 <div style={{ position: 'relative', float: 'left' }}>
@@ -669,20 +696,38 @@ function ReportPos() {
                           </TabPanel>
                           <TabPanel value="2">
 
-                            <Card style={{ width: '400px' }}>
+                            <Card style={{ width: '440px', maxWidth: '100%' }}>
                               <CardContent style={{ display: 'block' }}>
-                                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                  <DemoContainer components={['DatePicker', 'DatePicker']}>
-                                    <DatePicker
-                                      required
-                                      name='date'
-                                      value={dayjs(date)}
-                                      onChange={(date) => setDate(date)}
-                                      format='YYYY'
-                                      label={'"year"'} views={['year']}
-                                    />
-                                  </DemoContainer>
-                                </LocalizationProvider>
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '12px' }}>
+                                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                    <DemoContainer components={['DatePicker', 'DatePicker']}>
+                                      <DatePicker
+                                        required
+                                        name='date'
+                                        value={dayjs(date)}
+                                        onChange={(date) => setDate(date)}
+                                        format='YYYY'
+                                        label={'"year"'} views={['year']}
+                                      />
+                                    </DemoContainer>
+                                  </LocalizationProvider>
+                                  <select
+                                    value={selectedTerminal}
+                                    disabled={!canViewAllTerminals}
+                                    onChange={(e) => { if (canViewAllTerminals) setSelectedTerminal(e.target.value); }}
+                                    style={{ height: '42px', padding: '0 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 700, color: '#15803d', backgroundColor: '#f0fdf4' }}
+                                  >
+                                    {canViewAllTerminals && <option value="ALL">All POS Terminals</option>}
+                                    {(posTerminals.length > 0 ? posTerminals : (canViewAllTerminals ? [{ name: 'POS ONE', cashierName: '' }] : [])).map((t) => (
+                                      <option key={t._id || t.name} value={String(t.name).toUpperCase()}>
+                                        {String(t.name).toUpperCase()}{t.cashierName ? ` (${t.cashierName})` : ''}{!canViewAllTerminals ? ' [Locked]' : ''}
+                                      </option>
+                                    ))}
+                                    {!canViewAllTerminals && posTerminals.length === 0 && (
+                                      <option value="__UNASSIGNED__">No POS Terminal Assigned</option>
+                                    )}
+                                  </select>
+                                </div>
                                 <section style={{ width: '100%', justifyContent: 'center' }}>
                                   <ul style={{ listStyleType: 'none' }}>
                                     <li style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}> <span><Square style={{ color: 'blue' }} /></span> <span style={{ color: 'blue' }}>Total Sales: $ {totalRevenue?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></li>
@@ -716,7 +761,7 @@ function ReportPos() {
                           </section>
                           <PosReportInvoice
                             onMonth={monthAllRevenueExpenses}
-                            onInvoice={invoice}
+                            onInvoice={terminalScopedInvoices}
                             onMonthOption={Month}
                             OnAllSelection={All}
                           />

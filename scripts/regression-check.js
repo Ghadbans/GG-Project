@@ -769,6 +769,58 @@ async function runTests() {
     'FactoryProductsView.js (Dynamic Products & Recipes Manager) exists'
   );
 
+  // 2r. Multi-POS Terminal Isolation, OFFICE/SHOP Cashier Filter & Daily Expenses/Cash Hardening (Rule 164 / v3.7.68)
+  console.log('\n[Group 2r: Multi-POS Terminal Isolation, Grant Access & Daily Expenses/Cash Hardening (Rule 164)]');
+  const posTermMgrSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/PosTerminalsManager.js'), 'utf8');
+  assert(
+    posTermMgrSrc164.includes("dept.includes('OFFICE')") && posTermMgrSrc164.includes("dept.includes('SHOP')"),
+    'PosTerminalsManager filters Assigned Cashier dropdown strictly to active OFFICE & SHOP/BOUTIQUE employees'
+  );
+  const gaSchemaSrc164 = fs.readFileSync(path.join(__dirname, '../server/model/grantAccessSchema.js'), 'utf8');
+  const gaFormSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'), 'utf8');
+  const gaUpdSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'), 'utf8');
+  assert(
+    gaSchemaSrc164.includes('posViewAllTerminals') &&
+    gaFormSrc164.includes('posViewAllTerminals') &&
+    gaUpdSrc164.includes('posViewAllTerminals'),
+    'Grant Access schema, Form, and Update views expose posViewAllTerminals toggle'
+  );
+  const routesSrc164 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(
+    routesSrc164.includes('resolveUserPosTerminalScope') &&
+    routesSrc164.includes('isTicketOwnedByScope') &&
+    routesSrc164.includes('buildTerminalMatchCondition') &&
+    routesSrc164.includes("existingCash.status === 'Close'"),
+    'Routes.js enforces server-side per-terminal POS isolation (list/read/create/update/delete) and closed-day Cash guard'
+  );
+  const shopPosFormSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ShopPos/ShopPosForm.js'), 'utf8');
+  const reportPosSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportPos.js'), 'utf8');
+  const sellPosSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/SellShopInvoiceView.js'), 'utf8');
+  assert(
+    shopPosFormSrc164.includes('isTerminalLocked') &&
+    shopPosFormSrc164.includes('unassignedTerminalBlock') &&
+    reportPosSrc164.includes('terminalScopedInvoices') &&
+    reportPosSrc164.includes('canViewAllTerminals') &&
+    sellPosSrc164.includes('canViewAllTerminals'),
+    'Checkout, POS Sales List, and Daily + Monthly/Custom POS Reports enforce Grant Access terminal isolation'
+  );
+  const dailyViewSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+  assert(
+    dailyViewSrc164.includes('ALL POS TERMINALS TOTAL (NET CASH IN HAND)') &&
+    dailyViewSrc164.includes('resolvePosTerminalAccess'),
+    'DailyExpenseAdminView renders separate per-terminal POS tables and ALL POS TERMINALS TOTAL controlled by Grant Access'
+  );
+  const expRoutesSrc164 = fs.readFileSync(path.join(__dirname, '../server/routes/expenseRoutes.js'), 'utf8');
+  const mobExpFormSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseForm.js'), 'utf8');
+  const dailyCashSrc164 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js'), 'utf8');
+  assert(
+    expRoutesSrc164.includes('isCashDayClosed') &&
+    !expRoutesSrc164.includes('Route.route("/migrate-home-to-receivables")') &&
+    mobExpFormSrc164.includes('label="Amount (FC)"') &&
+    dailyCashSrc164.includes("current.posTerminalId = ''"),
+    'Phase 2 Daily Expenses & Cash hardening verified (closed-day guard, mobile FC/USD split, DailyCashModal reset, removed open migration)'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

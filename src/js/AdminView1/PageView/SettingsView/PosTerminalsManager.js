@@ -87,11 +87,14 @@ function PosTerminalsManager({ userName = 'Admin' }) {
     cachedGet(`${ENDPOINT_URL}/employee`)
       .then((res) => {
         const list = Array.isArray(res?.data?.data) ? res.data.data : [];
-        const active = list.filter((e) => {
+        const activeOfficeOrShop = list.filter((e) => {
           const st = String(e?.status || '').trim().toLowerCase();
-          return !st || st === 'employed' || st === 'active';
+          const isActive = !st || st === 'employed' || st === 'active';
+          if (!isActive) return false;
+          const dept = String(e?.department || '').trim().toUpperCase();
+          return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
         });
-        setEmployees(active);
+        setEmployees(activeOfficeOrShop);
       })
       .catch(() => {});
   }, [fetchTerminals]);

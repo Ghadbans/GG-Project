@@ -80,6 +80,8 @@ var axios = __webpack_require__(86701);
 var apiCache = __webpack_require__(46986);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/utils/posTerminalAccess.js
+var posTerminalAccess = __webpack_require__(67638);
 // EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
 var createSvgIcon = __webpack_require__(20561);
 // EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
@@ -146,6 +148,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -309,7 +312,7 @@ var ReportPos_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
   };
 });
 function ReportPos() {
-  var _ref16;
+  var _user$data3, _user$data4, _user$data5, _ref16;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -416,35 +419,59 @@ function ReportPos() {
     _useState14 = _slicedToArray(_useState13, 2),
     selectedTerminal = _useState14[0],
     setSelectedTerminal = _useState14[1];
-  var _useState15 = (0,react.useState)(() => {
+  var _useState15 = (0,react.useState)(true),
+    _useState16 = _slicedToArray(_useState15, 2),
+    canViewAllTerminals = _useState16[0],
+    setCanViewAllTerminals = _useState16[1];
+  var _useState17 = (0,react.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState16 = _slicedToArray(_useState15, 2),
-    startDate = _useState16[0],
-    setStartDate = _useState16[1];
-  var _useState17 = (0,react.useState)(() => {
+    _useState18 = _slicedToArray(_useState17, 2),
+    startDate = _useState18[0],
+    setStartDate = _useState18[1];
+  var _useState19 = (0,react.useState)(() => {
       var date1 = new Date();
       return date1;
     }),
-    _useState18 = _slicedToArray(_useState17, 2),
-    date = _useState18[0],
-    setDate = _useState18[1];
+    _useState20 = _slicedToArray(_useState19, 2),
+    date = _useState20[0],
+    setDate = _useState20[1];
   (0,react.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         try {
-          var _termRes$data, _res$data2, _cashResponse$data;
+          var _termRes$data, _gaRes$data, _res$data2, _cashResponse$data;
           var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/cash")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => ({
               data: {
                 data: []
               }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess")).catch(() => ({
+              data: {
+                data: []
+              }
             }))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 3),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
             res = _yield$Promise$all2[0],
             cashResponse = _yield$Promise$all2[1],
-            termRes = _yield$Promise$all2[2];
-          setPosTerminals(Array.isArray(termRes === null || termRes === void 0 || (_termRes$data = termRes.data) === null || _termRes$data === void 0 ? void 0 : _termRes$data.data) ? termRes.data.data : []);
+            termRes = _yield$Promise$all2[2],
+            gaRes = _yield$Promise$all2[3];
+          var termsList = Array.isArray(termRes === null || termRes === void 0 || (_termRes$data = termRes.data) === null || _termRes$data === void 0 ? void 0 : _termRes$data.data) ? termRes.data.data : [];
+          var gaList = Array.isArray(gaRes === null || gaRes === void 0 || (_gaRes$data = gaRes.data) === null || _gaRes$data === void 0 ? void 0 : _gaRes$data.data) ? gaRes.data.data : [];
+          var gaDoc = gaList.find(row => {
+            var _user$data, _user$data2;
+            return (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) && String(row.userID) === String(user.data.id) || (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) && String(row.employeeName || '').trim().toUpperCase() === String(user.data.userName).trim().toUpperCase();
+          }) || null;
+          var access = (0,posTerminalAccess/* resolvePosTerminalAccess */.R)({
+            user,
+            grantAccessDoc: gaDoc,
+            terminals: termsList
+          });
+          setCanViewAllTerminals(access.canViewAllTerminals);
+          setPosTerminals(access.visibleTerminals);
+          if (access.isLocked) {
+            setSelectedTerminal(access.assignedTerminal ? String(access.assignedTerminal.name || 'POS ONE').toUpperCase() : '__UNASSIGNED__');
+          }
           var formatDate = (((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || []).filter(item => !['void', 'voided', 'decline'].includes(String((item === null || item === void 0 ? void 0 : item.status) || '').trim().toLowerCase())).map(item => {
             var safeRate = Number(item === null || item === void 0 ? void 0 : item.rate) > 0 ? Number(item.rate) : 2800;
             var netCostFC = (Array.isArray(item.items) ? item.items : []).reduce((sum, ITem) => {
@@ -480,7 +507,7 @@ function ReportPos() {
       };
     }();
     fetchData();
-  }, []);
+  }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role]);
   //POS
   var matchesPosFloatRow = rows => {
     if (!rows) return false;
@@ -548,7 +575,12 @@ function ReportPos() {
   }, 0), 0) : 0;
   var returnFC = Number(totalCashFC) + Number(totalPosFC);
   var returnUSD = Number(totalCashUSD) + Number(totalPosUSD);
-  var invoiceFilteredByYear = invoice ? invoice.filter(item => dayjs_min_default()(item.invoiceDate).format('YYYY') === dayjs_min_default()(date).format('YYYY')) : [];
+  var terminalScopedInvoices = invoice ? invoice.filter(item => {
+    if (selectedTerminal === 'ALL') return true;
+    if (selectedTerminal === '__UNASSIGNED__') return false;
+    return String(item.posTerminalName || 'POS ONE').trim().toUpperCase() === selectedTerminal;
+  }) : [];
+  var invoiceFilteredByYear = terminalScopedInvoices.filter(item => dayjs_min_default()(item.invoiceDate).format('YYYY') === dayjs_min_default()(date).format('YYYY'));
   var TotalMonthPayment = invoiceFilteredByYear.reduce((acc, item) => {
     var month = dayjs_min_default()(item.invoiceDate).format('MMMM');
     var year = dayjs_min_default()(item.invoiceDate).format('YYYY');
@@ -649,14 +681,14 @@ function ReportPos() {
   var totalCost = sortArrayByMonthPayment1.reduce((sum, row) => sum + row.total, 0);
   var totalDailyExpenses = sortArrayByMonthDailyExpenses.reduce((sum, row) => sum + row.total, 0);
   var palette1 = ['blue', 'red'];
-  var _useState19 = (0,react.useState)(''),
-    _useState20 = _slicedToArray(_useState19, 2),
-    monthAllRevenueExpenses = _useState20[0],
-    setMonthAllRevenueExpenses = _useState20[1];
-  var _useState21 = (0,react.useState)(1),
+  var _useState21 = (0,react.useState)(''),
     _useState22 = _slicedToArray(_useState21, 2),
-    showInfo = _useState22[0],
-    setShowInfo = _useState22[1];
+    monthAllRevenueExpenses = _useState22[0],
+    setMonthAllRevenueExpenses = _useState22[1];
+  var _useState23 = (0,react.useState)(1),
+    _useState24 = _slicedToArray(_useState23, 2),
+    showInfo = _useState24[0],
+    setShowInfo = _useState24[1];
   var Month = "Month";
   var All = "Revenue";
   var handleClick = (e, monthI) => {
@@ -814,7 +846,10 @@ function ReportPos() {
     format: "DD/MM/YYYY"
   }))), /*#__PURE__*/react.createElement("select", {
     value: selectedTerminal,
-    onChange: e => setSelectedTerminal(e.target.value),
+    disabled: !canViewAllTerminals,
+    onChange: e => {
+      if (canViewAllTerminals) setSelectedTerminal(e.target.value);
+    },
     style: {
       height: '42px',
       padding: '0 12px',
@@ -824,15 +859,17 @@ function ReportPos() {
       color: '#15803d',
       backgroundColor: '#f0fdf4'
     }
-  }, /*#__PURE__*/react.createElement("option", {
+  }, canViewAllTerminals && /*#__PURE__*/react.createElement("option", {
     value: "ALL"
-  }, "All POS Terminals"), (posTerminals.length > 0 ? posTerminals : [{
+  }, "All POS Terminals"), (posTerminals.length > 0 ? posTerminals : canViewAllTerminals ? [{
     name: 'POS ONE',
     cashierName: ''
-  }]).map(t => /*#__PURE__*/react.createElement("option", {
+  }] : []).map(t => /*#__PURE__*/react.createElement("option", {
     key: t._id || t.name,
     value: String(t.name).toUpperCase()
-  }, String(t.name).toUpperCase(), t.cashierName ? " (".concat(t.cashierName, ")") : '')))), /*#__PURE__*/react.createElement("div", {
+  }, String(t.name).toUpperCase(), t.cashierName ? " (".concat(t.cashierName, ")") : '', !canViewAllTerminals ? ' [Locked]' : '')), !canViewAllTerminals && posTerminals.length === 0 && /*#__PURE__*/react.createElement("option", {
+    value: "__UNASSIGNED__"
+  }, "No POS Terminal Assigned"))), /*#__PURE__*/react.createElement("div", {
     style: {
       position: 'relative',
       float: 'left'
@@ -1031,11 +1068,20 @@ function ReportPos() {
     value: "2"
   }, /*#__PURE__*/react.createElement(Card/* default */.A, {
     style: {
-      width: '400px'
+      width: '440px',
+      maxWidth: '100%'
     }
   }, /*#__PURE__*/react.createElement(CardContent/* default */.A, {
     style: {
       display: 'block'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '10px',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      marginBottom: '12px'
     }
   }, /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
     dateAdapter: AdapterDayjs/* AdapterDayjs */.R
@@ -1049,7 +1095,32 @@ function ReportPos() {
     format: "YYYY",
     label: '"year"',
     views: ['year']
-  }))), /*#__PURE__*/react.createElement("section", {
+  }))), /*#__PURE__*/react.createElement("select", {
+    value: selectedTerminal,
+    disabled: !canViewAllTerminals,
+    onChange: e => {
+      if (canViewAllTerminals) setSelectedTerminal(e.target.value);
+    },
+    style: {
+      height: '42px',
+      padding: '0 12px',
+      borderRadius: '6px',
+      border: '1px solid #cbd5e1',
+      fontWeight: 700,
+      color: '#15803d',
+      backgroundColor: '#f0fdf4'
+    }
+  }, canViewAllTerminals && /*#__PURE__*/react.createElement("option", {
+    value: "ALL"
+  }, "All POS Terminals"), (posTerminals.length > 0 ? posTerminals : canViewAllTerminals ? [{
+    name: 'POS ONE',
+    cashierName: ''
+  }] : []).map(t => /*#__PURE__*/react.createElement("option", {
+    key: t._id || t.name,
+    value: String(t.name).toUpperCase()
+  }, String(t.name).toUpperCase(), t.cashierName ? " (".concat(t.cashierName, ")") : '', !canViewAllTerminals ? ' [Locked]' : '')), !canViewAllTerminals && posTerminals.length === 0 && /*#__PURE__*/react.createElement("option", {
+    value: "__UNASSIGNED__"
+  }, "No POS Terminal Assigned"))), /*#__PURE__*/react.createElement("section", {
     style: {
       width: '100%',
       justifyContent: 'center'
@@ -1157,12 +1228,57 @@ function ReportPos() {
     }
   })), /*#__PURE__*/react.createElement(PosReportInvoice/* default */.A, {
     onMonth: monthAllRevenueExpenses,
-    onInvoice: invoice,
+    onInvoice: terminalScopedInvoices,
     onMonthOption: Month,
     OnAllSelection: All
   }))))))));
 }
 /* harmony default export */ const AdminView1_ReportPos = (ReportPos);
+
+/***/ },
+
+/***/ 67638
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   R: () => (/* binding */ resolvePosTerminalAccess),
+/* harmony export */   m: () => (/* binding */ ticketMatchesTerminal)
+/* harmony export */ });
+/**
+ * Shared client-side helper to resolve Multi-POS Terminal access & isolation
+ * from the logged-in user, their Grant Access doc, and the active POS terminals list.
+ */
+function resolvePosTerminalAccess(_ref) {
+  var _user$data, _user$data2, _user$data3;
+  var user = _ref.user,
+    grantAccessDoc = _ref.grantAccessDoc,
+    _ref$terminals = _ref.terminals,
+    terminals = _ref$terminals === void 0 ? [] : _ref$terminals;
+  var userName = String((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim();
+  var userRole = String((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || '').trim().toUpperCase();
+  var userId = String((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id) || '').trim();
+  var isMaster = userName === 'GG' || userRole === 'CEO';
+  var canViewAllTerminals = isMaster || Boolean((grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.posViewAllTerminals) === true);
+  var activeTerminals = (Array.isArray(terminals) ? terminals : []).filter(t => t && t.isActive !== false);
+  var normUser = userName.toUpperCase();
+  var assignedTerminal = activeTerminals.find(t => userId && String(t.cashierId || '').trim() === userId) || activeTerminals.find(t => normUser && String(t.cashierName || '').trim().toUpperCase() === normUser) || null;
+  return {
+    canViewAllTerminals,
+    isLocked: !canViewAllTerminals,
+    assignedTerminal,
+    visibleTerminals: canViewAllTerminals ? activeTerminals : assignedTerminal ? [assignedTerminal] : []
+  };
+}
+function ticketMatchesTerminal(ticket, terminalName) {
+  var isDefaultTerminal = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  if (!terminalName || terminalName === 'ALL') return true;
+  var target = String(terminalName).trim().toUpperCase();
+  var raw = String((ticket === null || ticket === void 0 ? void 0 : ticket.posTerminalName) || '').trim().toUpperCase();
+  if (raw === target) return true;
+  if (!raw && (isDefaultTerminal || target === 'POS ONE')) return true;
+  return false;
+}
 
 /***/ },
 

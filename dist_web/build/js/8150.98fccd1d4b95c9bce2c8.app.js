@@ -1016,11 +1016,14 @@ function PosTerminalsManager(_ref) {
     (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/employee")).then(res => {
       var _res$data2;
       var list = Array.isArray(res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : [];
-      var active = list.filter(e => {
+      var activeOfficeOrShop = list.filter(e => {
         var st = String((e === null || e === void 0 ? void 0 : e.status) || '').trim().toLowerCase();
-        return !st || st === 'employed' || st === 'active';
+        var isActive = !st || st === 'employed' || st === 'active';
+        if (!isActive) return false;
+        var dept = String((e === null || e === void 0 ? void 0 : e.department) || '').trim().toUpperCase();
+        return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
       });
-      setEmployees(active);
+      setEmployees(activeOfficeOrShop);
     }).catch(() => {});
   }, [fetchTerminals]);
   var handleOpenAdd = () => {

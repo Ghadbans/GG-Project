@@ -46,6 +46,7 @@ let notificationSchema = require("../model/notificationSchema");
 let purchaseOrderSchema = require("../model/purchaseOrderSchema");
 let planingSchema = require("../model/planingSchema");
 let posSchema = require("../model/posSchema");
+const posTerminalSchema = require("../model/posTerminalSchema");
 let departmentSchema = require("../model/departmentSchema");
 let SupplierSchema = require("../model/suppliersSchema");
 let RateReturnSchema = require("../model/rateReturnSchema");
@@ -1241,6 +1242,61 @@ Route.route("/remove-companyProfile").delete(async (req, res) => {
 // -------------get all pos-------------------
 
 
+async function resolveUserPosTerminalScope(req) {
+  if (!req.user || isMasterOrCEO(req.user)) {
+    return { canViewAll: true, terminal: null };
+  }
+  const uid = String(req.user._id || '');
+  const uName = String(req.user.employeeName || '').trim();
+  const gaOr = [];
+  if (uid) gaOr.push({ userID: uid });
+  if (uName) gaOr.push({ employeeName: new RegExp(`^${uName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') });
+  const ga = gaOr.length > 0 ? await grantAccessSchema.findOne({ $or: gaOr }).lean() : null;
+  if (ga && ga.posViewAllTerminals === true) {
+    return { canViewAll: true, terminal: null };
+  }
+  const termOr = [];
+  if (uid) termOr.push({ cashierId: uid });
+  if (uName) termOr.push({ cashierName: new RegExp(`^${uName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') });
+  const assigned = termOr.length > 0
+    ? await posTerminalSchema.findOne({ isActive: true, $or: termOr }).lean()
+    : null;
+  return { canViewAll: false, terminal: assigned || null };
+}
+
+function buildTerminalMatchCondition(terminal) {
+  if (!terminal) return { _id: { $in: [] } };
+  const tId = String(terminal._id || '');
+  const tName = String(terminal.name || '').trim().toUpperCase();
+  const orList = [];
+  if (tId) orList.push({ posTerminalId: tId });
+  if (tName) orList.push({ posTerminalName: tName });
+  if (terminal.isDefault || tName === 'POS ONE') {
+    orList.push({ posTerminalName: '' }, { posTerminalName: null }, { posTerminalName: { $exists: false } });
+  }
+  return { $or: orList };
+}
+
+function appendAndCondition(filter, cond) {
+  if (!cond || Object.keys(cond).length === 0) return filter;
+  if (!filter.$and) filter.$and = [];
+  filter.$and.push(cond);
+  return filter;
+}
+
+function isTicketOwnedByScope(ticket, scope) {
+  if (!scope || scope.canViewAll) return true;
+  if (!scope.terminal || !ticket) return false;
+  const tId = String(scope.terminal._id || '');
+  const tName = String(scope.terminal.name || '').trim().toUpperCase();
+  const docTId = String(ticket.posTerminalId || '').trim();
+  const docTName = String(ticket.posTerminalName || '').trim().toUpperCase();
+  if (tId && docTId && docTId === tId) return true;
+  if (tName && docTName && docTName === tName) return true;
+  if (!docTName && (scope.terminal.isDefault || tName === 'POS ONE')) return true;
+  return false;
+}
+
 Route.route("/pos", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
@@ -1256,10 +1312,22 @@ Route.route("/pos", cors(corsOptionsDelegate)).get(
             'items.itemQty': 1, 'items.itemCost': 1, 'items.refundedQty': 1, 'items.itemAmount': 1
           }
         : {};
-      const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
+      const filter = req.query.branchId && req.query.branchId !== 'ALL' ? buildHqAwareBranchScope(req.query.branchId) : {};
       if (req.query.customerId) {
         const custFilter = await buildCustomerFilter(req.query.customerId);
         applyCustomerFilter(filter, custFilter);
+      }
+
+      const posScope = await resolveUserPosTerminalScope(req);
+      if (!posScope.canViewAll) {
+        appendAndCondition(filter, buildTerminalMatchCondition(posScope.terminal));
+      } else if (req.query.posTerminalName && req.query.posTerminalName !== 'ALL') {
+        const reqTerm = String(req.query.posTerminalName).trim().toUpperCase();
+        if (reqTerm === 'POS ONE') {
+          appendAndCondition(filter, { $or: [{ posTerminalName: 'POS ONE' }, { posTerminalName: '' }, { posTerminalName: null }, { posTerminalName: { $exists: false } }] });
+        } else {
+          appendAndCondition(filter, { posTerminalName: reqTerm });
+        }
       }
 
 
@@ -1366,6 +1434,21 @@ Route.route("/create-pos").post(async (req, res, next) => {
     }
   }
   const branchId = req.body.branchId || req.query.branchId || 'HQ';
+  const posScope = await resolveUserPosTerminalScope(req);
+  let resolvedTerminalId = String(posTerminalId || '').trim();
+  let resolvedTerminalName = String(posTerminalName || 'POS ONE').trim().toUpperCase();
+  let resolvedCashierName = String(cashierName || '').trim().toUpperCase();
+  if (!posScope.canViewAll) {
+    if (!posScope.terminal) {
+      return res.status(403).json({
+        status: 403,
+        message: "No POS Terminal is assigned to your account. Ask Admin to assign you a POS Terminal in Rate -> POS Terminals."
+      });
+    }
+    resolvedTerminalId = String(posScope.terminal._id);
+    resolvedTerminalName = String(posScope.terminal.name || 'POS ONE').trim().toUpperCase();
+    resolvedCashierName = String(posScope.terminal.cashierName || req.user?.employeeName || '').trim().toUpperCase();
+  }
   const posMatchStage = branchId === 'HQ'
     ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
     : { branchId };
@@ -1397,9 +1480,9 @@ Route.route("/create-pos").post(async (req, res, next) => {
         note,
         totalInvoice,
         CheckTvA: Boolean(CheckTvA || Number(tax || 0) > 0),
-        posTerminalId: String(posTerminalId || '').trim(),
-        posTerminalName: String(posTerminalName || 'POS ONE').trim().toUpperCase(),
-        cashierName: String(cashierName || '').trim().toUpperCase(),
+        posTerminalId: resolvedTerminalId,
+        posTerminalName: resolvedTerminalName,
+        cashierName: resolvedCashierName,
         branchId
       });
       break;
@@ -1485,18 +1568,21 @@ Route.route("/create-pos").post(async (req, res, next) => {
   // Get single pos
 
 Route.route("/get-pos/:id").get(async (req, res, next) => {
-  await posSchema
-    .findById(req.params.id)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully retrieved.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const result = await posSchema.findById(req.params.id);
+    if (!result) return res.status(404).json({ status: 404, message: "POS ticket not found." });
+    const posScope = await resolveUserPosTerminalScope(req);
+    if (!isTicketOwnedByScope(result, posScope)) {
+      return res.status(403).json({ status: 403, message: "Access denied: this POS ticket belongs to another terminal." });
+    }
+    res.json({
+      data: result,
+      message: "Data successfully retrieved.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // Update single pos
@@ -1507,9 +1593,18 @@ Route.route("/update-pos/:id").put(async (req, res, next) => {
       return res.status(400).json({ message: "Customer Name is required." });
     }
     const existingPos = await posSchema.findById(req.params.id).lean();
+    if (!existingPos) return res.status(404).json({ status: 404, message: "POS ticket not found." });
+    const posScope = await resolveUserPosTerminalScope(req);
+    if (!isTicketOwnedByScope(existingPos, posScope)) {
+      return res.status(403).json({ status: 403, message: "Access denied: cannot modify another terminal's POS ticket." });
+    }
     const updatePayload = { ...req.body };
     delete updatePayload._id;
     delete updatePayload.__v;
+    if (!posScope.canViewAll && posScope.terminal) {
+      updatePayload.posTerminalId = String(posScope.terminal._id);
+      updatePayload.posTerminalName = String(posScope.terminal.name || 'POS ONE').trim().toUpperCase();
+    }
     if (existingPos) {
       const merged = { ...existingPos, ...updatePayload };
       const posNorm = normalizePosBalances(merged);
@@ -1548,16 +1643,21 @@ Route.route("/update-pos/:id").put(async (req, res, next) => {
 // Delete single pos
 
 Route.route("/delete-pos/:id").delete(async (req, res, next) => {
-  await posSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully delete.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const existingPos = await posSchema.findById(req.params.id).lean();
+    if (existingPos) {
+      const posScope = await resolveUserPosTerminalScope(req);
+      if (!isTicketOwnedByScope(existingPos, posScope)) {
+        return res.status(403).json({ status: 403, message: "Access denied: cannot delete another terminal's POS ticket." });
+      }
+    }
+    await posSchema.findByIdAndRemove(req.params.id);
+    res.json({
+      msg: "Data successfully delete.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 
@@ -1984,9 +2084,9 @@ Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res,
 })
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, branchId } = req.body;
   await grantAccessSchema
-    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), branchId })
+    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), posViewAllTerminals: Boolean(posViewAllTerminals), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -2020,12 +2120,28 @@ Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next
 // Update single grantAccess
 
 Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, branchId } = req.body;
+  const setFields = {
+    ...(employeeName !== undefined && { employeeName }),
+    ...(userID !== undefined && { userID }),
+    ...(modules !== undefined && { modules }),
+    ...(branches !== undefined && { branches }),
+    ...(costVisibility !== undefined && { costVisibility: Boolean(costVisibility) }),
+    ...(notificationVisibility !== undefined && { notificationVisibility: Boolean(notificationVisibility) }),
+    ...(messageVisibility !== undefined && { messageVisibility: Boolean(messageVisibility) }),
+    ...(backupVisibility !== undefined && { backupVisibility: Boolean(backupVisibility) }),
+    ...(marketing !== undefined && { marketing: Boolean(marketing) }),
+    ...(whatsappInvoice !== undefined && { whatsappInvoice: Boolean(whatsappInvoice) }),
+    ...(invoiceSignStamp !== undefined && { invoiceSignStamp: Boolean(invoiceSignStamp) }),
+    ...(inspectionReport !== undefined && { inspectionReport: Boolean(inspectionReport) }),
+    ...(posViewAllTerminals !== undefined && { posViewAllTerminals: Boolean(posViewAllTerminals) }),
+    ...(branchId !== undefined && { branchId }),
+  };
   await grantAccessSchema
     .findByIdAndUpdate(
       req.params.id,
       {
-        $set: { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), branchId },
+        $set: setFields,
       },
       { new: true }
     )
@@ -2200,8 +2316,9 @@ Route.route("/remove-comment").delete(async (req, res) => {
 
 Route.route("/cash", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
+    const filter = req.query.branchId && req.query.branchId !== 'ALL' ? buildHqAwareBranchScope(req.query.branchId) : {};
     await cashSchema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
+      .find(filter)
       .then((result) => {
         res.json({
           data: result,
@@ -2218,7 +2335,7 @@ Route.route("/get-last-saved-cash").get(async(req,res, next)=>{
   try {
     const rawBranchId = req.query.branchId;
     const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-    const query = branchId && branchId !== 'ALL' ? { branchId } : {};
+    const query = branchId && branchId !== 'ALL' ? buildHqAwareBranchScope(branchId) : {};
     const last = await cashSchema.findOne(query).sort({ cashDate: -1 }).exec();
     res.json(last)
   } catch (error) {
@@ -2310,6 +2427,16 @@ Route.route("/update-cash/:id").put(async (req, res, next) => {
     if (!safeId) {
       return res.status(400).json({ message: "Invalid cash ID", status: 400 });
     }
+    const existingCash = await cashSchema.findById(safeId).lean();
+    if (!existingCash) {
+      return res.status(404).json({ message: "Cash record not found.", status: 404 });
+    }
+    if (existingCash.status === 'Close' && !isMasterOrCEO(req.user) && req.body?.status !== 'Open') {
+      return res.status(409).json({
+        status: 409,
+        message: "This day's cash ledger is closed. Only CEO/Admin can modify or reopen it.",
+      });
+    }
     const updatePayload = { ...req.body };
     delete updatePayload._id;
 
@@ -2344,6 +2471,13 @@ Route.route("/delete-cash/:id").delete(async (req, res, next) => {
     if (!safeId) {
       return res.status(400).json({ message: "Invalid cash ID", status: 400 });
     }
+    const existingCash = await cashSchema.findById(safeId).lean();
+    if (existingCash?.status === 'Close' && !isMasterOrCEO(req.user)) {
+      return res.status(409).json({
+        status: 409,
+        message: "Cannot delete a closed day's cash ledger.",
+      });
+    }
     await cashSchema.findByIdAndRemove(safeId);
     res.json({
       msg: "Data successfully updated.",
@@ -2354,19 +2488,10 @@ Route.route("/delete-cash/:id").delete(async (req, res, next) => {
 });
 
 
-// Delete all cash
+// Delete all cash (disabled for data safety)
 
-Route.route("/remove-cash").delete(async (req, res) => {
-  await cashSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-cash").delete(requireCEO, async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-cash is disabled for data safety." });
 });
 
 // -------------get all itemPurchase-------------------
@@ -3113,6 +3238,17 @@ Route.route("/pos-Information").get(async (req, res) => {
     const { page = 1, limit = 10, search = '' } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
     const query = branchFilter(req);
+    const posScope = await resolveUserPosTerminalScope(req);
+    if (!posScope.canViewAll) {
+      appendAndCondition(query, buildTerminalMatchCondition(posScope.terminal));
+    } else if (req.query.posTerminalName && req.query.posTerminalName !== 'ALL') {
+      const reqTerm = String(req.query.posTerminalName).trim().toUpperCase();
+      if (reqTerm === 'POS ONE') {
+        appendAndCondition(query, { $or: [{ posTerminalName: 'POS ONE' }, { posTerminalName: '' }, { posTerminalName: null }, { posTerminalName: { $exists: false } }] });
+      } else {
+        appendAndCondition(query, { posTerminalName: reqTerm });
+      }
+    }
     if (search && search.trim()) {
       const trimmed = search.trim();
       const escapedSearch = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -3129,12 +3265,7 @@ Route.route("/pos-Information").get(async (req, res) => {
         const parsedNum = parseInt(numMatch[0], 10);
         if (!isNaN(parsedNum)) orConditions.push({ factureNumber: parsedNum });
       }
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { $or: orConditions }];
-        delete query.$or;
-      } else {
-        query.$or = orConditions;
-      }
+      appendAndCondition(query, { $or: orConditions });
     }
     const itemI = await posSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await posSchema.countDocuments(query);
