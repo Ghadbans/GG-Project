@@ -206,7 +206,8 @@ function EmployeePlaningForm() {
     } else if (list[i]['status'] === 'Half-Day') {
       list[i]['workNumber'] = 0.5
     } else {
-      list[i]['workNumber'] = list[i]['status'] / 10
+      const parsedHours = Number(list[i]['status']);
+      list[i]['workNumber'] = Number.isFinite(parsedHours) && parsedHours > 0 ? Math.min(1, parsedHours / 10) : 0;
     }
     setEmployeeArray(list)
   }
@@ -246,19 +247,26 @@ function EmployeePlaningForm() {
   const handleChangeEmployee = (idInfo, newValue) => {
     addItem()
     const selectedOptions = employee.find((option) => option === newValue)
+    const totalMonthlyFC =
+      (Number(selectedOptions?.salary) || 0) +
+      (Number(selectedOptions?.basicTransport) || 0) +
+      (Number(selectedOptions?.foodBasic) || 0) +
+      (Number(selectedOptions?.bounceAllowances) || 0) +
+      (Number(selectedOptions?.other) || 0);
+    const safeRate = Number(rate) > 0 ? Number(rate) : 2800;
+    const computedDayPayUSD = Number(((totalMonthlyFC / 26) / safeRate).toFixed(2));
     setEmployeeArray(employeeArray => employeeArray.map((row) => row.idRow === idInfo ? {
       ...row,
       employeeID: selectedOptions?._id,
       employeeName: selectedOptions?.employeeName,
-      dayPayUSd: parseFloat(((selectedOptions?.salary + selectedOptions?.basicTransport + selectedOptions?.foodBasic + selectedOptions?.bounceAllowances + selectedOptions?.other) / 26) / rate).toFixed(2)
+      dayPayUSd: Number.isFinite(computedDayPayUSD) ? computedDayPayUSD : 0
     } : row));
   }
-  const planingFilterInfo = planing.filter((row) => row.employeeID !== "66c0a932e3b788527f2e8a68" && row.employeeID !== "66c0a828e3b788527f2e89df")
-
+  const planingFilterInfo = planing;
 
   const filterP = employee.filter((option) => !planingFilterInfo.find((row) => row.employeeID === option._id && row.status === "Full-Day"))
 
-  const filterItemInformation = filterP.filter(option => !employeeArray.filter((row) => row.employeeID !== "66c0a932e3b788527f2e8a68" && row.employeeID !== "66c0a828e3b788527f2e89df").find((row) => option._id === row.employeeID))
+  const filterItemInformation = filterP.filter(option => !employeeArray.find((row) => option._id === row.employeeID))
 
   const handlePlanningDateChange = (date) => {
     setPlaningDate(date);

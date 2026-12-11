@@ -3,8 +3,25 @@ const Route = express.Router();
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
 
+function buildHqBranchQuery(branchId) {
+  if (!branchId || branchId === 'ALL') return {};
+  if (branchId === 'HQ') {
+    return {
+      $or: [
+        { branchId: 'HQ' },
+        { branchId: '' },
+        { branchId: null },
+        { branchId: { $exists: false } },
+      ],
+    };
+  }
+  return { branchId };
+}
+
 function branchFilter(req) {
-  return getAuthorizedBranchFilter(req, req.query?.branchId);
+  const auth = getAuthorizedBranchFilter(req, req.query?.branchId);
+  if (auth && auth.branchId) return buildHqBranchQuery(auth.branchId);
+  return auth || {};
 }
 
 function parseDateSafe(d) {
@@ -42,8 +59,7 @@ function isPayrollExpenseCategory(catStr) {
 }
 
 async function findOverlappingPayroll({ branchId, empId, empName, weekFrom, weekTo, month, excludeId }) {
-  const empQuery = {};
-  if (branchId && branchId !== 'ALL') empQuery.branchId = branchId;
+  const empQuery = branchId && branchId !== 'ALL' ? { ...buildHqBranchQuery(branchId) } : {};
   if (empId) {
     empQuery['employeeName.id'] = empId;
   } else if (empName) {
@@ -208,7 +224,7 @@ var corsOptionsDelegate = function (req, callback) {
 Route.route("/payRoll", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     await payRollSchema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
+      .find(branchFilter(req))
       .then((result) => {
         res.json({
           data: result,
@@ -224,12 +240,10 @@ Route.route("/payRoll", cors(corsOptionsDelegate)).get(
 
 Route.route("/get-last-saved-payRoll").get(async(req,res, next)=>{
   try {
-    const rawBranchId = req.query.branchId;
-    const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-    const query = branchId && branchId !== 'ALL' ? { branchId } : {};
+    const query = branchFilter(req);
     const last = await payRollSchema.findOne(query).sort({
-    payNumber: -1
-  }).exec();
+      payNumber: -1
+    }).exec();
     res.json(last)
   } catch (error) {
     next(error);
@@ -252,7 +266,8 @@ Route.route("/create-payRoll").post(async (req, res, next) => {
     if (req.body.amountPayUSD <= 0 && req.body.amountPayFC <= 0 && req.body.status === 'Partially-Paid') {
       req.body.status = 'UnPaid';
     }
-    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+    const rawBranch = req.body.branchId || req.query.branchId;
+    const branchId = rawBranch && rawBranch !== 'ALL' ? rawBranch : 'HQ';
     req.body.branchId = branchId;
     const conflict = await findOverlappingPayroll({
       branchId,
@@ -268,7 +283,27 @@ Route.route("/create-payRoll").post(async (req, res, next) => {
         message: `Overlapping or duplicate PaySlip already exists for this employee: ${conflict}`,
       });
     }
-    const result = await payRollSchema.create(req.body);
+
+    // Atomic payNumber assignment with 3-attempt E11000 retry loop
+    const reqNum = Number(req.body.payNumber) || 0;
+    const matchStage = buildHqBranchQuery(branchId);
+    let result = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const agg = await payRollSchema.aggregate([
+        { $match: matchStage },
+        { $group: { _id: null, maxNum: { $max: '$payNumber' } } },
+      ]);
+      const maxNum = agg.length > 0 ? (Number(agg[0].maxNum) || 0) : 0;
+      const finalPayNum = (attempt === 0 && reqNum > maxNum) ? reqNum : maxNum + 1 + attempt;
+      try {
+        result = await payRollSchema.create({ ...req.body, payNumber: finalPayNum });
+        break;
+      } catch (createErr) {
+        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        throw createErr;
+      }
+    }
+
     await stampDeductedExpenses(result);
     res.json({
       data: result,
@@ -281,42 +316,91 @@ Route.route("/create-payRoll").post(async (req, res, next) => {
 });
 
 Route.route("/get-payRoll/:id").get(async (req, res, next) => {
-  await payRollSchema
-    .findById(req.params.id, req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully retrieved.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ message: "Invalid payroll ID", status: 400 });
+    const result = await payRollSchema.findOne({ _id: safeId, ...branchFilter(req) });
+    if (!result) return res.status(404).json({ message: "Payroll not found.", status: 404 });
+    res.json({
+      data: result,
+      message: "Data successfully retrieved.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/update-payRoll/:id").put(async (req, res, next) => {
   try {
     const safeId = toSafeObjectId(req.params.id);
     if (!safeId) return res.status(400).json({ message: "Invalid payroll ID", status: 400 });
-    if (req.body.amountPayUSD === null || req.body.amountPayUSD === undefined || isNaN(Number(req.body.amountPayUSD))) {
-      req.body.amountPayUSD = 0;
-    } else {
-      req.body.amountPayUSD = Number(req.body.amountPayUSD);
+    const existing = await payRollSchema.findOne({ _id: safeId, ...branchFilter(req) }).lean();
+    if (!existing) return res.status(404).json({ message: "Payroll not found.", status: 404 });
+
+    const updatePayload = { ...req.body };
+    delete updatePayload._id;
+    delete updatePayload.branchId;
+
+    // Rule 165: NEVER zero out amountPayUSD/amountPayFC on partial updates (e.g. status-only update)
+    if (Object.prototype.hasOwnProperty.call(updatePayload, 'amountPayUSD')) {
+      const n = Number(updatePayload.amountPayUSD);
+      updatePayload.amountPayUSD = isNaN(n) ? 0 : n;
     }
-    if (req.body.amountPayFC === null || req.body.amountPayFC === undefined || isNaN(Number(req.body.amountPayFC))) {
-      req.body.amountPayFC = 0;
-    } else {
-      req.body.amountPayFC = Number(req.body.amountPayFC);
+    if (Object.prototype.hasOwnProperty.call(updatePayload, 'amountPayFC')) {
+      const n = Number(updatePayload.amountPayFC);
+      updatePayload.amountPayFC = isNaN(n) ? 0 : n;
     }
-    if (req.body.amountPayUSD <= 0 && req.body.amountPayFC <= 0 && req.body.status === 'Partially-Paid') {
-      req.body.status = 'UnPaid';
+    const effectiveUSD = Object.prototype.hasOwnProperty.call(updatePayload, 'amountPayUSD')
+      ? updatePayload.amountPayUSD
+      : (Number(existing.amountPayUSD) || 0);
+    const effectiveFC = Object.prototype.hasOwnProperty.call(updatePayload, 'amountPayFC')
+      ? updatePayload.amountPayFC
+      : (Number(existing.amountPayFC) || 0);
+    if (effectiveUSD <= 0 && effectiveFC <= 0 && updatePayload.status === 'Partially-Paid') {
+      updatePayload.status = 'UnPaid';
     }
-    const result = await payRollSchema.findByIdAndUpdate(
-      safeId,
-      { $set: req.body },
+
+    // Overlap check when dates or employee are modified
+    const periodOrEmpTouched =
+      Object.prototype.hasOwnProperty.call(updatePayload, 'weekFrom') ||
+      Object.prototype.hasOwnProperty.call(updatePayload, 'weekTo') ||
+      Object.prototype.hasOwnProperty.call(updatePayload, 'month') ||
+      Object.prototype.hasOwnProperty.call(updatePayload, 'employeeName');
+    if (periodOrEmpTouched) {
+      const mergedEmp = updatePayload.employeeName || existing.employeeName;
+      const conflict = await findOverlappingPayroll({
+        branchId: existing.branchId || 'HQ',
+        empId: mergedEmp?.id,
+        empName: mergedEmp?.name,
+        weekFrom: Object.prototype.hasOwnProperty.call(updatePayload, 'weekFrom') ? updatePayload.weekFrom : existing.weekFrom,
+        weekTo: Object.prototype.hasOwnProperty.call(updatePayload, 'weekTo') ? updatePayload.weekTo : existing.weekTo,
+        month: Object.prototype.hasOwnProperty.call(updatePayload, 'month') ? updatePayload.month : existing.month,
+        excludeId: safeId,
+      });
+      if (conflict) {
+        return res.status(409).json({
+          status: 409,
+          message: `Overlapping or duplicate PaySlip already exists for this employee: ${conflict}`,
+        });
+      }
+    }
+
+    const result = await payRollSchema.findOneAndUpdate(
+      { _id: safeId, ...branchFilter(req) },
+      { $set: updatePayload },
       { new: true }
     );
+
+    // Re-sync deductedInPayrollId stamps whenever full payslip edit/recalc occurs
+    if (periodOrEmpTouched || Object.prototype.hasOwnProperty.call(updatePayload, 'totalActualDeduction')) {
+      await expenseSchema.updateMany(
+        { deductedInPayrollId: String(safeId) },
+        { $set: { deductedInPayrollId: '', deductedInPayrollNumber: null } }
+      );
+      await stampDeductedExpenses(result);
+    }
+
     res.json({
       data: result,
       msg: "Data successfully updated.",
@@ -330,7 +414,8 @@ Route.route("/delete-payRoll/:id").delete(async (req, res, next) => {
   try {
     const safeId = toSafeObjectId(req.params.id);
     if (!safeId) return res.status(400).json({ message: "Invalid payroll ID", status: 400 });
-    await payRollSchema.findByIdAndRemove(safeId);
+    const deleted = await payRollSchema.findOneAndRemove({ _id: safeId, ...branchFilter(req) });
+    if (!deleted) return res.status(404).json({ message: "Payroll not found.", status: 404 });
     // Release any Daily Expenses stamped by this PaySlip
     await expenseSchema.updateMany(
       { deductedInPayrollId: String(safeId) },
@@ -344,17 +429,8 @@ Route.route("/delete-payRoll/:id").delete(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-payRoll").delete(async (req, res) => {
-  await payRollSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-payRoll").delete(async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-payRoll is disabled for data safety." });
 });
 
 Route.route("/payRoll-Information").get(async (req, res) => {

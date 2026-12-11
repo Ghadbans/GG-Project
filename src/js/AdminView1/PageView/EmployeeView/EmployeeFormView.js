@@ -399,7 +399,9 @@ function EmployeeFormView() {
       employeeId, other, bounceAllowances, foodBasic, basicTransport, synced: false
     };
     try {
-      const res = await axios.post(apiUrl, { joinDate, employeeName, employeeAddress, employeeEmail, employeePhone, employeeRole, department, dateOfBirth, Gender, status, statusMarital, identifier, identifierNumber, expireDate, salary, reason1, description, bankAccountNumber, bankName, employeeId, other, bounceAllowances, foodBasic, basicTransport, branchId: localStorage.getItem('selectedBranch') || 'HQ' })
+      const selectedB = localStorage.getItem('selectedBranch');
+      const safeBranchId = selectedB && selectedB !== 'ALL' ? selectedB : 'HQ';
+      const res = await axios.post(apiUrl, { joinDate, employeeName, employeeAddress, employeeEmail, employeePhone, employeeRole, department, dateOfBirth, Gender, status, statusMarital, identifier, identifierNumber, expireDate, salary, reason1, description, bankAccountNumber, bankName, employeeId, other, bounceAllowances, foodBasic, basicTransport, branchId: safeBranchId })
       if (res) {
         handleOpen();
         if (imagesUrl) handleImageSubmit(); // only upload if a photo was selected

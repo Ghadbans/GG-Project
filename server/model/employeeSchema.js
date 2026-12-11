@@ -115,4 +115,6 @@ const employeeSchema = new Schema({
   }
   );
 
+  employeeSchema.index({ branchId: 1, status: 1 });
+  employeeSchema.index({ branchId: 1, department: 1 });
   module.exports = mongoose.model("employeeSchema", employeeSchema);

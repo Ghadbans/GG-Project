@@ -379,7 +379,7 @@ async function runTests() {
   const bfCalcSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/utils/blockFactoryCalc.js'), 'utf8');
   assert(bfCalcSrc155.includes('computeWorkerFactorySummary') && bfCalcSrc155.includes('computeActualPayrollPaidFC') && bfCalcSrc155.includes("cat.includes('DEDUCTION')"), 'Shared blockFactoryCalc.js unifies labor tiers, DEDUCTION category, and actual paid FC calculation');
   const prFormSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollFormView.js'), 'utf8');
-  assert(prFormSrc155.includes('totalActualEarning + safeBonus - totalActualDeduction') && prFormSrc155.includes('Math.round((totalNet / rate) * 100) / 100'), 'PayRollFormView includes bonus in totalNet and fixes Math.round totalPaidDollars');
+  assert(prFormSrc155.includes('totalActualEarning + safeBonus - totalActualDeduction') && (prFormSrc155.includes('Math.round((totalNet / safeRate) * 100) / 100') || prFormSrc155.includes('Math.round((totalNet / rate) * 100) / 100')), 'PayRollFormView includes bonus in totalNet and fixes Math.round totalPaidDollars');
   const prUpdSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollUpdateFormView.js'), 'utf8');
   assert(prUpdSrc155.includes('handleRecalculateFromSources') && prUpdSrc155.includes('parseFactoryDate') && !prUpdSrc155.includes('weekTo.add('), 'PayRollUpdateFormView fixes Factory edit crashes and preserves saved historical rate/deductions');
   const wpvSrc155 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/WorkerPaymentView.js'), 'utf8');
@@ -819,6 +819,51 @@ async function runTests() {
     mobExpFormSrc164.includes('label="Amount (FC)"') &&
     dailyCashSrc164.includes("current.posTerminalId = ''"),
     'Phase 2 Daily Expenses & Cash hardening verified (closed-day guard, mobile FC/USD split, DailyCashModal reset, removed open migration)'
+  );
+
+  // 2s. HR, Employees, Payroll & Attendance Hardening (Rule 165 / v3.7.69)
+  console.log('\n[Group 2s: HR, Employees, Payroll & Attendance Hardening (Rule 165)]');
+  const prRouteSrc165 = fs.readFileSync(path.join(__dirname, '../server/routes/payrollRoutes.js'), 'utf8');
+  assert(
+    prRouteSrc165.includes("Object.prototype.hasOwnProperty.call(updatePayload, 'amountPayUSD')") &&
+    prRouteSrc165.includes('excludeId: safeId') &&
+    prRouteSrc165.includes('buildHqBranchQuery'),
+    'payrollRoutes.js preserves amountPayUSD/FC on partial status update, runs overlap + expense re-stamping on edit, and uses HQ-aware branchFilter'
+  );
+  const empRouteSrc165 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+  assert(
+    empRouteSrc165.includes('Cannot delete employee') &&
+    empRouteSrc165.includes('Attendance for') &&
+    empRouteSrc165.includes('planingSchema.updateMany') &&
+    empRouteSrc165.includes('{ employeeEmail: regex }'),
+    'employeeRoutes.js enforces 409 employee delete guard, duplicate attendance 409 guard, full rename cascade, and valid employee search fields'
+  );
+  const routesSrc165 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(
+    routesSrc165.includes('alreadyAllocated + workNum > 1.01') &&
+    routesSrc165.includes('Invalid daily labor rate (dayPayUSd)'),
+    'Routes.js validates finite dayPayUSd and enforces <= 1.0 daily workNumber allocation guard on Planning'
+  );
+  const prFormSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollFormView.js'), 'utf8');
+  const prUpdSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollUpdateFormView.js'), 'utf8');
+  assert(
+    prFormSrc165.indexOf('const totalNet =') < prFormSrc165.indexOf('numberToWords.toWords(wholePart)') &&
+    prUpdSrc165.indexOf('const totalNet =') < prUpdSrc165.indexOf('numberToWords.toWords(wholePart)') &&
+    prFormSrc165.includes('const safeRate = Number(rate) > 0 ? Number(rate) : 0;') &&
+    prUpdSrc165.includes('const finalMonth = isFactoryDept'),
+    'PayRollFormView & PayRollUpdateFormView fix totalNet TDZ, safeRate Infinity guard, Factory allowances, and Factory month sync'
+  );
+  const attFormSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeAttendanceForm.js'), 'utf8');
+  const planFormSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeePlaningForm.js'), 'utf8');
+  const planViewSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeePlaningView.js'), 'utf8');
+  const empUpdSrc165 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeUpdateView.js'), 'utf8');
+  assert(
+    attFormSrc165.includes("list[i]['daysWN'] = 0") &&
+    planFormSrc165.includes('computedDayPayUSD') &&
+    !planFormSrc165.includes('66c0a932e3b788527f2e8a68') &&
+    planViewSrc165.includes('canDeletePlanning') &&
+    empUpdSrc165.includes("!== 'ALL'"),
+    'Attendance daysWN reset, Planning NaN/permission fixes, and EmployeeUpdateView branchId/alphanumeric preservation verified'
   );
 
   // 3. Boot / Connect Server & Obtain Valid Auth Token

@@ -189,6 +189,8 @@ function EmployeeAttendanceForm() {
       list[i]['daysWN'] = 1
     } else if (list[i]['observation'] === 'H') {
       list[i]['daysWN'] = 0.5
+    } else {
+      list[i]['daysWN'] = 0
     }
     setEmployee(list)
   }

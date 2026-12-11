@@ -51,4 +51,7 @@ const planingSchema = new Schema({
   }
   );
   
+  planingSchema.index({ branchId: 1, planingDate: -1 });
+  planingSchema.index({ 'projectName._id': 1 });
+  planingSchema.index({ employeeID: 1, planingDate: -1 });
   module.exports = mongoose.model("planingSchema", planingSchema);

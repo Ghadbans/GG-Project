@@ -178,4 +178,7 @@ const payRollSchema = new Schema(
   );
   payRollSchema.index({ payDate: -1 });
 payRollSchema.index({ payNumber: -1 });
+payRollSchema.index({ branchId: 1, 'employeeName.id': 1 });
+payRollSchema.index({ branchId: 1, _id: -1 });
+payRollSchema.index({ status: 1 });
 module.exports = mongoose.model("payRollSchema",  payRollSchema);

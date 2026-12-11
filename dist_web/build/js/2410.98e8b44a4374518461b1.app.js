@@ -1602,6 +1602,8 @@ function EmployeeFormView() {
         synced: false
       };
       try {
+        var selectedB = localStorage.getItem('selectedBranch');
+        var safeBranchId = selectedB && selectedB !== 'ALL' ? selectedB : 'HQ';
         var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.post(apiUrl, {
           joinDate,
           employeeName,
@@ -1627,7 +1629,7 @@ function EmployeeFormView() {
           bounceAllowances,
           foodBasic,
           basicTransport,
-          branchId: localStorage.getItem('selectedBranch') || 'HQ'
+          branchId: safeBranchId
         });
         if (res) {
           handleOpen();
@@ -3371,7 +3373,7 @@ function EmployeeViewAdminAll() {
     if (result) {
       setValue3(result);
     }
-  });
+  }, []);
   var handleChange4 = (event, newValue) => {
     var changeValue = newValue;
     setValue3(changeValue);

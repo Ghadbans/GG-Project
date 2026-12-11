@@ -481,22 +481,23 @@ Route.route("/remove-dailyreport").delete(async (req, res) => {
 Route.route("/planing", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
+      const filter = branchFilter(req);
       if (req.query.projectId) {
         let objectId = null;
         try { objectId = new mongoose.Types.ObjectId(req.query.projectId); } catch (e) {}
         const pIds = objectId ? [req.query.projectId, objectId] : [req.query.projectId];
-        filter['$or'] = [
-          { 'projectName._id': { $in: pIds } },
-          { 'projectName': { $in: pIds } }
-        ];
+        appendAndCondition(filter, {
+          $or: [
+            { 'projectName._id': { $in: pIds } },
+            { 'projectName': { $in: pIds } }
+          ]
+        });
       }
       if (req.query.startDate && req.query.endDate) {
         const s = new Date(req.query.startDate);
         const e = new Date(req.query.endDate);
         if (!isNaN(s.getTime()) && !isNaN(e.getTime())) {
-          filter.$and = filter.$and || [];
-          filter.$and.push({
+          appendAndCondition(filter, {
             $or: [
               { planingDate: { $gte: s, $lte: e } },
               { planingDate: { $gte: req.query.startDate, $lte: req.query.endDate } }
@@ -516,29 +517,57 @@ Route.route("/planing", cors(corsOptionsDelegate)).get(
   }
 );
 
-// Create planing
+// Create planing (with NaN/Infinity guard & per-day workNumber <= 1.0 over-allocation check)
 
 Route.route("/create-planing").post(async (req, res, next) => {
-  await planingSchema
-    .create(req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const rawBranch = req.body.branchId || req.query.branchId;
+    const branchId = rawBranch && rawBranch !== 'ALL' ? rawBranch : 'HQ';
+    const dayPay = Number(req.body.dayPayUSd);
+    const workNum = Number(req.body.workNumber);
+    if (!Number.isFinite(dayPay) || dayPay < 0) {
+      return res.status(400).json({ status: 400, message: "Invalid daily labor rate (dayPayUSd). Please verify employee salary and exchange rate." });
+    }
+    if (!Number.isFinite(workNum) || workNum <= 0 || workNum > 1) {
+      return res.status(400).json({ status: 400, message: "Work allocation (workNumber) must be between 0.1 and 1.0." });
+    }
+    const empId = String(req.body.employeeID || '').trim();
+    const dt = req.body.planingDate ? new Date(req.body.planingDate) : null;
+    if (empId && dt && !isNaN(dt.getTime())) {
+      const start = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 0, 0, 0, 0));
+      const end = new Date(start.getTime() + 86400000);
+      const existing = await planingSchema.find({
+        ...buildHqAwareBranchScope(branchId),
+        employeeID: empId,
+        planingDate: { $gte: start, $lt: end },
+      }).select('workNumber').lean();
+      const alreadyAllocated = existing.reduce((s, r) => s + (Number(r.workNumber) || 0), 0);
+      if (alreadyAllocated + workNum > 1.01) {
+        return res.status(409).json({
+          status: 409,
+          message: `${req.body.employeeName || 'Employee'} is already allocated ${alreadyAllocated.toFixed(1)} day(s) on ${start.toISOString().slice(0, 10)} (cannot exceed 1.0 day).`,
+        });
+      }
+    }
+    const result = await planingSchema.create({ ...req.body, dayPayUSd: dayPay, workNumber: workNum, branchId });
+    res.json({
+      data: result,
+      message: "Data successfully added.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 
 // Get single planing
 
 Route.route("/get-planing/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid planing ID", status: 400 });
   await planingSchema
-    .findById(req.params.id, req.body)
+    .findOne({ _id: safeId, ...branchFilter(req) })
     .then((result) => {
       res.json({
         data: result,
@@ -554,10 +583,15 @@ Route.route("/get-planing/:id").get(async (req, res, next) => {
 // Update single planing
 
 Route.route("/update-planing/:id").put(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid planing ID", status: 400 });
+  const updates = { ...req.body };
+  delete updates._id;
+  delete updates.branchId;
   await planingSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
+    .findOneAndUpdate({ _id: safeId, ...branchFilter(req) }, {
+      $set: updates,
+    }, { new: true })
     .then((result) => {
       res.json({
         data: result,
@@ -571,9 +605,11 @@ Route.route("/update-planing/:id").put(async (req, res, next) => {
 
 // Delete single planing
 
-Route.route("/delete-planing/:id").delete(async (req, res) => {
+Route.route("/delete-planing/:id").delete(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid planing ID", status: 400 });
   await planingSchema
-    .findByIdAndRemove(req.params.id)
+    .findOneAndRemove({ _id: safeId, ...branchFilter(req) })
     .then(() => {
       res.json({
         msg: "Data successfully updated.",
@@ -585,19 +621,10 @@ Route.route("/delete-planing/:id").delete(async (req, res) => {
 });
 
 
-// Delete all planing
+// Delete all planing (disabled for data safety)
 
-Route.route("/remove-planing").delete(async (req, res) => {
-  await planingSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-planing").delete(async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-planing is disabled for data safety." });
 });
 
 // get all payRoll

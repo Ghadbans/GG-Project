@@ -284,8 +284,8 @@ function PayRollFormView() {
         const res = await axios.get(`${ENDPOINT_URL}/get-last-saved-payRoll`);
         const num = res.data && res.data.payNumber ? (parseInt(res.data?.data?.payNumber || res.data?.payNumber || 0)) : 0;
         setPayNumber(num + 1);
-        setPayDate(res.data.payDate);
-        setMonth(res.data.month);
+        if (res.data?.payDate) setPayDate(res.data.payDate);
+        if (res.data?.month) setMonth(res.data.month);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -395,30 +395,29 @@ function PayRollFormView() {
     };
     fetchExpense();
   }, [month, employeeName, weekFrom, weekTo, employeeDepartment]);
-  useEffect(() => {
-    if (totalNet) {
-      const wholePart = Math.floor(totalNet)
-      const fractionalPart = (totalNet % 1).toFixed(2).split('.')[1];
-      const wholeWords = numberToWords.toWords(wholePart)
-      const fractionalWords = numberToWords.toWords(fractionalPart)
-      setTotalW(`${wholeWords} and ${fractionalWords} cents`)
-    }
-  }, [totalNet])
   const handleChange = (newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
+    const nextDept = selectedOptions?.department || '';
+    const isFactoryDept = nextDept.toUpperCase().includes('FACTORY');
+    if (!isFactoryDept) {
+      setWeekFrom(null);
+      setWeekTo(null);
+      setFactoryEarned(0);
+      setFactoryDamage(0);
+    }
     setEmployeeName({
       id: selectedOptions?._id,
       name: selectedOptions?.employeeName
     });
     setEmployeeId(selectedOptions?.employeeId)
     setEmployeeRole(selectedOptions?.employeeRole)
-    setEmployeeDepartment(selectedOptions?.department)
+    setEmployeeDepartment(nextDept)
     setEmployeePhone(selectedOptions?.employeePhone)
-    setBasicSalary(selectedOptions?.salary)
-    setBasicTransport(selectedOptions.basicTransport !== undefined ? selectedOptions.basicTransport : 0)
-    setFoodBasic(selectedOptions.foodBasic !== undefined ? selectedOptions.foodBasic : 0)
-    setBounceAllowances(selectedOptions.bounceAllowances !== undefined ? selectedOptions.bounceAllowances : 0)
-    setOther(selectedOptions.other !== undefined ? selectedOptions?.other : 0)
+    setBasicSalary(selectedOptions?.salary || 0)
+    setBasicTransport(selectedOptions?.basicTransport !== undefined ? selectedOptions.basicTransport : 0)
+    setFoodBasic(selectedOptions?.foodBasic !== undefined ? selectedOptions.foodBasic : 0)
+    setBounceAllowances(selectedOptions?.bounceAllowances !== undefined ? selectedOptions.bounceAllowances : 0)
+    setOther(selectedOptions?.other !== undefined ? selectedOptions.other : 0)
     setBankName(selectedOptions?.bankName)
     setBankNo(selectedOptions?.bankAccountNumber)
   }
@@ -429,41 +428,54 @@ function PayRollFormView() {
     setLops(LO);
   }, [])
   useEffect(() => {
-    const hasRange = weekFrom && weekTo;
-    if (hasRange || (employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY'))) {
-      setEarningSalary(0); // Ignore basic wage for anyone with a period range or factory dept
+    const hasRange = Boolean(weekFrom && weekTo);
+    const isFactory = hasRange || (employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY'));
+    const safeDaysOpen = Number(daysOpen) > 0 ? Number(daysOpen) : 26;
+    if (isFactory) {
+      setEarningSalary(0);
+      setTransportEarning(0);
+      setFoodEarning(0);
+      setBounceAllowancesEarning(0);
+      setOtherEarning(0);
     } else {
-      const dividedSalary = basicSalary / daysOpen;
-      const totalEarningSalary = isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary);
-      setEarningSalary(totalEarningSalary);
+      const dividedSalary = (Number(basicSalary) || 0) / safeDaysOpen;
+      setEarningSalary(isNaN(daysW * dividedSalary) ? 0 : parseFloat(daysW * dividedSalary));
+      const dividedTransport = (Number(basicTransport) || 0) / safeDaysOpen;
+      setTransportEarning(isNaN(daysW * dividedTransport) ? 0 : parseFloat(daysW * dividedTransport));
+      const dividedFood = (Number(foodBasic) || 0) / safeDaysOpen;
+      setFoodEarning(isNaN(daysW * dividedFood) ? 0 : parseFloat(daysW * dividedFood));
+      const dividedBounce = (Number(bounceAllowances) || 0) / safeDaysOpen;
+      setBounceAllowancesEarning(isNaN(daysW * dividedBounce) ? 0 : parseFloat(daysW * dividedBounce));
+      const dividedOther = (Number(other) || 0) / safeDaysOpen;
+      setOtherEarning(isNaN(daysW * dividedOther) ? 0 : parseFloat(daysW * dividedOther));
     }
-    const dividedTransport = basicTransport / daysOpen
-    const totalEarningTransport = isNaN(daysW * dividedTransport) ? 0 : parseFloat(daysW * dividedTransport)
-    setTransportEarning(totalEarningTransport)
-    const dividedFood = foodBasic / daysOpen
-    const totalEarningFood = isNaN(daysW * dividedFood) ? 0 : parseFloat(daysW * dividedFood)
-    setFoodEarning(totalEarningFood)
-    const dividedBounce = bounceAllowances / daysOpen
-    const totalEarningBOunce = isNaN(daysW * dividedBounce) ? 0 : parseFloat(daysW * dividedBounce)
-    setBounceAllowancesEarning(totalEarningBOunce)
-    const dividedOther = other / daysOpen
-    const totalEarningOther = isNaN(daysW * dividedOther) ? 0 : parseFloat(daysW * dividedOther)
-    setOtherEarning(totalEarningOther)
   }, [basicSalary, daysW, basicTransport, foodBasic, bounceAllowances, other, daysOpen, employeeDepartment, weekFrom, weekTo])
 
+  const safeRate = Number(rate) > 0 ? Number(rate) : 0;
   const totalActualSalary = parseFloat(basicSalary || 0) + parseFloat(basicTransport || 0) + parseFloat(foodBasic || 0) + parseFloat(bounceAllowances || 0) + parseFloat(other || 0) + parseFloat(factoryEarned || 0);
   const totalActualEarning = parseFloat(earningSalary || 0) + parseFloat(transportEarning || 0) + parseFloat(foodEarning || 0) + parseFloat(bounceAllowancesEarning || 0) + parseFloat(otherEarning || 0) + parseFloat(factoryEarned || 0);
   const totalActualDeduction = parseFloat(advancedSalary || 0) + parseFloat(transportDeduction || 0) + parseFloat(foodDeduction || 0) + parseFloat(loan || 0) + parseFloat(itemLost || 0) + parseFloat(factoryDamage || 0);
   const safeBonus = parseFloat(bonus || 0);
   const totalNet = (totalActualEarning + safeBonus) !== 0 ? (totalActualEarning + safeBonus - totalActualDeduction) : 0;
+  useEffect(() => {
+    if (Number.isFinite(totalNet) && totalNet > 0) {
+      const wholePart = Math.floor(totalNet);
+      const fractionalPart = (totalNet % 1).toFixed(2).split('.')[1];
+      const wholeWords = numberToWords.toWords(wholePart);
+      const fractionalWords = numberToWords.toWords(Number(fractionalPart));
+      setTotalW(`${wholeWords} and ${fractionalWords} cents`);
+    } else {
+      setTotalW('');
+    }
+  }, [totalNet]);
   const totalPaid = totalNet + totalActualDeduction;
-  const totalPaidDollars = rate !== 0 ? Math.round((totalNet / rate) * 100) / 100 : 0;
+  const totalPaidDollars = safeRate > 0 ? Math.round((totalNet / safeRate) * 100) / 100 : 0;
   const safeAmountPayFC = (amountPayFC !== null && amountPayFC !== undefined && amountPayFC !== '') ? (parseFloat(amountPayFC) || 0) : 0;
   const safeAmountPayUSD = (amountPayUSD !== null && amountPayUSD !== undefined && amountPayUSD !== '') ? (parseFloat(amountPayUSD) || 0) : 0;
-  let dividedAmountPaidFc = rate !== 0 ? parseFloat(safeAmountPayFC / rate).toFixed(2) : '0.00'
+  let dividedAmountPaidFc = safeRate > 0 ? parseFloat(safeAmountPayFC / safeRate).toFixed(2) : '0.00'
   let totalPaidUsd = parseFloat(Number(safeAmountPayUSD) + Number(dividedAmountPaidFc)).toFixed(2)
   const CreditUSD = Math.round((totalPaidDollars - totalPaidUsd) * 100) / 100
-  const CreditFC = rate !== 0 ? Math.round((CreditUSD * rate) * 100) / 100 : 0
+  const CreditFC = safeRate > 0 ? Math.round((CreditUSD * safeRate) * 100) / 100 : 0
 
   const basicSalaryDollar = isNaN(basicSalary / rate) ? 0 : parseFloat(basicSalary / rate);
   const basicEarningDollar = isNaN(earningSalary / rate) ? 0 : parseFloat(earningSalary / rate);
@@ -626,7 +638,9 @@ function PayRollFormView() {
     const cleanCreditFC = (CreditFC !== null && CreditFC !== undefined) ? (parseFloat(CreditFC) || 0) : 0;
 
     let status = ''
-    if (cleanPaidUSD <= 0 && cleanPaidFC <= 0) {
+    if (totalNet <= 0) {
+      status = 'Paid'
+    } else if (cleanPaidUSD <= 0 && cleanPaidFC <= 0) {
       status = 'UnPaid'
     } else if (cleanCreditUSD <= 0.05 && cleanCreditFC <= 10) {
       status = 'Paid'

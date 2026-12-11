@@ -217,7 +217,11 @@ var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] *
 var PlanningRow = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.memo(function PlanningRow(_ref9) {
   var dateStr = _ref9.dateStr,
     itemsForDate = _ref9.itemsForDate,
-    onOpenDelete = _ref9.onOpenDelete;
+    onOpenDelete = _ref9.onOpenDelete,
+    _ref9$canEdit = _ref9.canEdit,
+    canEdit = _ref9$canEdit === void 0 ? true : _ref9$canEdit,
+    _ref9$canDelete = _ref9.canDelete,
+    canDelete = _ref9$canDelete === void 0 ? true : _ref9$canDelete;
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
     open = _useState2[0],
@@ -363,26 +367,33 @@ var PlanningRow = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.memo(function 
       }
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
       title: "Edit"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
-      to: "/EmployeePlaningFormUpdate/".concat(row1._id),
-      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+      disabled: !canEdit
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+      to: canEdit ? "/EmployeePlaningFormUpdate/".concat(row1._id) : '#',
+      className: "LinkName",
+      style: {
+        pointerEvents: canEdit ? 'auto' : 'none'
+      }
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
       style: {
-        color: 'gray'
+        color: canEdit ? 'gray' : 'lightgray'
       }
     }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
-      onClick: () => onOpenDelete(row1._id)
+      disabled: !canDelete,
+      onClick: () => canDelete && onOpenDelete(row1._id)
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
       style: {
-        cursor: 'pointer',
-        color: 'red'
+        cursor: canDelete ? 'pointer' : 'default',
+        color: canDelete ? 'red' : 'lightgray'
       }
     }))))));
   }))))))));
 });
 function EmployeePlaningView(_ref0) {
+  var _user$data2;
   var user = _ref0.user;
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState6 = _slicedToArray(_useState5, 2),
@@ -408,10 +419,17 @@ function EmployeePlaningView(_ref0) {
     }();
     fetchNumber();
   }, [user]);
-  var EmployeeInfoD = (grantAccess || []).filter(row => {
+  var isGG = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG';
+  var EmployeeInfoU = (grantAccess || []).filter(row => {
     var _row$access;
-    return row.moduleName === "Employee" && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.deleteM) === true;
+    return row.moduleName === "Employee" && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.editM) === true;
   });
+  var EmployeeInfoD = (grantAccess || []).filter(row => {
+    var _row$access2;
+    return row.moduleName === "Employee" && ((_row$access2 = row.access) === null || _row$access2 === void 0 ? void 0 : _row$access2.deleteM) === true;
+  });
+  var canEditPlanning = isGG || EmployeeInfoU.length > 0;
+  var canDeletePlanning = isGG || EmployeeInfoD.length > 0;
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var stored = localStorage.getItem('StartDateInfo1');
       if (stored) {
@@ -629,8 +647,8 @@ function EmployeePlaningView(_ref0) {
   }, [DeleteId]);
   var handleCreateNotification = /*#__PURE__*/function () {
     var _ref12 = _asyncToGenerator(function* () {
-      var _user$data2;
-      var userName = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || (user === null || user === void 0 ? void 0 : user.userName) || 'User';
+      var _user$data3;
+      var userName = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || (user === null || user === void 0 ? void 0 : user.userName) || 'User';
       var data = {
         idInfo: '',
         person: userName + ' Deleted Planing For ' + (reference || '') + ' Created on ' + (relatedNumber || ''),
@@ -701,7 +719,9 @@ function EmployeePlaningView(_ref0) {
     key: dateStr,
     dateStr: dateStr,
     itemsForDate: planingByDate[dateStr] || [],
-    onOpenDelete: handleOpen
+    onOpenDelete: handleOpen,
+    canEdit: canEditPlanning,
+    canDelete: canDeletePlanning
   }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     open: open,
     onClose: handleClose,

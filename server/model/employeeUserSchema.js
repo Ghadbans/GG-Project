@@ -29,8 +29,7 @@ const employeeUserSchema = new Schema(
     },
     codeExpiration : {
       type: Date,
-      default: Date.now()+3600000,
-      
+      default: () => Date.now() + 3600000,
     },
 
 

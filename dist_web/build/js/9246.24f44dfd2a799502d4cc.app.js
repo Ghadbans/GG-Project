@@ -379,7 +379,8 @@ function EmployeePlaningForm() {
     } else if (list[i]['status'] === 'Half-Day') {
       list[i]['workNumber'] = 0.5;
     } else {
-      list[i]['workNumber'] = list[i]['status'] / 10;
+      var parsedHours = Number(list[i]['status']);
+      list[i]['workNumber'] = Number.isFinite(parsedHours) && parsedHours > 0 ? Math.min(1, parsedHours / 10) : 0;
     }
     setEmployeeArray(list);
   };
@@ -426,15 +427,18 @@ function EmployeePlaningForm() {
   var handleChangeEmployee = (idInfo, newValue) => {
     addItem();
     var selectedOptions = employee.find(option => option === newValue);
+    var totalMonthlyFC = (Number(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.salary) || 0) + (Number(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.basicTransport) || 0) + (Number(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.foodBasic) || 0) + (Number(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.bounceAllowances) || 0) + (Number(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.other) || 0);
+    var safeRate = Number(rate) > 0 ? Number(rate) : 2800;
+    var computedDayPayUSD = Number((totalMonthlyFC / 26 / safeRate).toFixed(2));
     setEmployeeArray(employeeArray => employeeArray.map(row => row.idRow === idInfo ? _objectSpread(_objectSpread({}, row), {}, {
       employeeID: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
       employeeName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName,
-      dayPayUSd: parseFloat(((selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.salary) + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.basicTransport) + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.foodBasic) + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.bounceAllowances) + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.other)) / 26 / rate).toFixed(2)
+      dayPayUSd: Number.isFinite(computedDayPayUSD) ? computedDayPayUSD : 0
     }) : row));
   };
-  var planingFilterInfo = planing.filter(row => row.employeeID !== "66c0a932e3b788527f2e8a68" && row.employeeID !== "66c0a828e3b788527f2e89df");
+  var planingFilterInfo = planing;
   var filterP = employee.filter(option => !planingFilterInfo.find(row => row.employeeID === option._id && row.status === "Full-Day"));
-  var filterItemInformation = filterP.filter(option => !employeeArray.filter(row => row.employeeID !== "66c0a932e3b788527f2e8a68" && row.employeeID !== "66c0a828e3b788527f2e89df").find(row => option._id === row.employeeID));
+  var filterItemInformation = filterP.filter(option => !employeeArray.find(row => option._id === row.employeeID));
   var handlePlanningDateChange = date => {
     setPlaningDate(date);
   };

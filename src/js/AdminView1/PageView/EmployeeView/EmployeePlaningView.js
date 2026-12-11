@@ -88,6 +88,8 @@ const PlanningRow = React.memo(function PlanningRow({
   dateStr,
   itemsForDate,
   onOpenDelete,
+  canEdit = true,
+  canDelete = true,
 }) {
   const [open, setOpen] = useState(false);
   const [search2, setSearch2] = useState('');
@@ -167,17 +169,17 @@ const PlanningRow = React.memo(function PlanningRow({
                         <td style={{ display: 'flex', alignItems: 'center', gap: '10px', border: '1px solid gray' }}>
                           <EditTooltip title="Edit">
                             <span>
-                              <IconButton>
-                                <NavLink to={`/EmployeePlaningFormUpdate/${row1._id}`} className='LinkName'>
-                                  <EditIcon style={{ color: 'gray' }} />
+                              <IconButton disabled={!canEdit}>
+                                <NavLink to={canEdit ? `/EmployeePlaningFormUpdate/${row1._id}` : '#'} className='LinkName' style={{ pointerEvents: canEdit ? 'auto' : 'none' }}>
+                                  <EditIcon style={{ color: canEdit ? 'gray' : 'lightgray' }} />
                                 </NavLink>
                               </IconButton>
                             </span>
                           </EditTooltip>
                           <DeleteTooltip title="Delete">
                             <span>
-                              <IconButton onClick={() => onOpenDelete(row1._id)}>
-                                <DeleteIcon style={{ cursor: 'pointer', color: 'red' }} />
+                              <IconButton disabled={!canDelete} onClick={() => canDelete && onOpenDelete(row1._id)}>
+                                <DeleteIcon style={{ cursor: canDelete ? 'pointer' : 'default', color: canDelete ? 'red' : 'lightgray' }} />
                               </IconButton>
                             </span>
                           </DeleteTooltip>
@@ -212,7 +214,11 @@ function EmployeePlaningView({ user }) {
     fetchNumber()
   }, [user])
 
+  const isGG = user?.data?.userName === 'GG';
+  const EmployeeInfoU = (grantAccess || []).filter((row) => row.moduleName === "Employee" && row.access?.editM === true);
   const EmployeeInfoD = (grantAccess || []).filter((row) => row.moduleName === "Employee" && row.access?.deleteM === true);
+  const canEditPlanning = isGG || EmployeeInfoU.length > 0;
+  const canDeletePlanning = isGG || EmployeeInfoD.length > 0;
 
   const [startDate, setStartDate] = useState(() => {
     const stored = localStorage.getItem('StartDateInfo1');
@@ -470,6 +476,8 @@ function EmployeePlaningView({ user }) {
                 dateStr={dateStr}
                 itemsForDate={planingByDate[dateStr] || []}
                 onOpenDelete={handleOpen}
+                canEdit={canEditPlanning}
+                canDelete={canDeletePlanning}
               />
             ))}
           </TableBody>

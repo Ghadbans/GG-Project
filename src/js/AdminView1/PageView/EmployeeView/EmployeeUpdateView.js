@@ -218,12 +218,12 @@ function EmployeeUpdateView() {
         setGender(res.data.data.Gender);
         setStatusMarital(res.data.data.statusMarital);
         setIdentifier(res.data.data.identifier);
-        setIdentifierNumber(Number(res.data?.data?.identifierNumber || res.data?.identifierNumber || 0));
+        setIdentifierNumber(String(res.data?.data?.identifierNumber ?? res.data?.identifierNumber ?? ''));
         setExpireDate(res.data.data.expireDate);
         setSalary(res.data.data.salary);
         setDescription(res.data.data.description);
         setBankName(res.data.data.bankName);
-        setBankAccountNumber(Number(res.data?.data?.bankAccountNumber || res.data?.bankAccountNumber || 0));
+        setBankAccountNumber(String(res.data?.data?.bankAccountNumber ?? res.data?.bankAccountNumber ?? ''));
         setOther(res.data.data.other);
         setBounceAllowances(res.data.data.bounceAllowances);
         setFoodBasic(res.data.data.foodBasic);
@@ -324,7 +324,7 @@ function EmployeeUpdateView() {
     e.preventDefault();
     const data = {
       department: departmentInfo,
-      branchId: localStorage.getItem('selectedBranch') || 'HQ'
+      ...(localStorage.getItem('selectedBranch') && localStorage.getItem('selectedBranch') !== 'ALL' ? { branchId: localStorage.getItem('selectedBranch') } : {})
     }
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-department`, data);

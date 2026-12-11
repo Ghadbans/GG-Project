@@ -38,4 +38,6 @@ const employeeAttendanceSchema = new Schema({
   }
   );
   
+  employeeAttendanceSchema.index({ branchId: 1, timeIn: -1 });
+  employeeAttendanceSchema.index({ id: 1, timeIn: -1 });
   module.exports = mongoose.model("employeeAttendanceSchema", employeeAttendanceSchema);

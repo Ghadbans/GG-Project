@@ -366,7 +366,7 @@ function EmployeeViewAdminAll() {
     if (result) {
       setValue3(result)
     }
-  })
+  }, [])
   const handleChange4 = (event, newValue) => {
     const changeValue = newValue
     setValue3(changeValue);

@@ -5,8 +5,25 @@ const { toSafeObjectId } = require("../utils/objectIdUtils");
 const { authenticate, requireCEOOrAdmin, isAdminOrCEO, invalidateUserAuthCache, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const bcrypt = require("bcrypt");
 
+function buildHqBranchQuery(branchId) {
+  if (!branchId || branchId === 'ALL') return {};
+  if (branchId === 'HQ') {
+    return {
+      $or: [
+        { branchId: 'HQ' },
+        { branchId: '' },
+        { branchId: null },
+        { branchId: { $exists: false } },
+      ],
+    };
+  }
+  return { branchId };
+}
+
 function branchFilter(req) {
-  return getAuthorizedBranchFilter(req, req.query?.branchId);
+  const auth = getAuthorizedBranchFilter(req, req.query?.branchId);
+  if (auth && auth.branchId) return buildHqBranchQuery(auth.branchId);
+  return auth || {};
 }
 const cors = require("cors");
 const multer = require("multer");
@@ -83,7 +100,7 @@ var corsOptionsDelegate = function (req, callback) {
 Route.route("/employeeattendance", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     await employeeAttendanceShema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
+      .find(branchFilter(req))
       .then((result) => {
         res.json({
           data: result,
@@ -98,23 +115,46 @@ Route.route("/employeeattendance", cors(corsOptionsDelegate)).get(
 );
 
 Route.route("/create-employeeattendance").post(async (req, res, next) => {
-  await employeeAttendanceShema
-    .create(req.body)
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const rawBranch = req.body.branchId || req.query.branchId;
+    const branchId = rawBranch && rawBranch !== 'ALL' ? rawBranch : 'HQ';
+    const empId = String(req.body.id || '').trim();
+    const dt = req.body.timeIn ? new Date(req.body.timeIn) : null;
+    if (empId && dt && !isNaN(dt.getTime())) {
+      const start = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate(), 0, 0, 0, 0));
+      const end = new Date(start.getTime() + 86400000);
+      const dup = await employeeAttendanceShema.findOne({
+        ...buildHqBranchQuery(branchId),
+        id: empId,
+        timeIn: { $gte: start, $lt: end },
+      }).lean();
+      if (dup) {
+        return res.status(409).json({
+          status: 409,
+          message: `Attendance for ${req.body.name || 'this employee'} on ${start.toISOString().slice(0, 10)} already exists. Edit the existing record instead.`,
+        });
+      }
+    }
+    const payload = { ...req.body, branchId };
+    if (payload.observation && !['P', 'H'].includes(String(payload.observation).trim().toUpperCase())) {
+      payload.daysWN = 0;
+    }
+    const result = await employeeAttendanceShema.create(payload);
+    res.json({
+      data: result,
+      message: "Data successfully added.",
+      status: 200,
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/get-employeeattendance/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid attendance ID", status: 400 });
   await employeeAttendanceShema
-    .findById(req.params.id, req.body)
+    .findOne({ _id: safeId, ...branchFilter(req) })
     .then((result) => {
       res.json({
         data: result,
@@ -128,10 +168,15 @@ Route.route("/get-employeeattendance/:id").get(async (req, res, next) => {
 });
 
 Route.route("/update-employeeattendance/:id").put(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid attendance ID", status: 400 });
+  const updates = { ...req.body };
+  delete updates._id;
+  delete updates.branchId;
   await employeeAttendanceShema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
+    .findOneAndUpdate({ _id: safeId, ...branchFilter(req) }, {
+      $set: updates,
+    }, { new: true })
     .then((result) => {
       res.json({
         data: result,
@@ -143,9 +188,11 @@ Route.route("/update-employeeattendance/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-employeeattendance/:id").delete(async (req, res) => {
+Route.route("/delete-employeeattendance/:id").delete(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid attendance ID", status: 400 });
   await employeeAttendanceShema
-    .findByIdAndRemove(req.params.id)
+    .findOneAndRemove({ _id: safeId, ...branchFilter(req) })
     .then(() => {
       res.json({
         msg: "Data successfully updated.",
@@ -156,23 +203,14 @@ Route.route("/delete-employeeattendance/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-employeeattendance").delete(async (req, res) => {
-  await employeeAttendanceShema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-employeeattendance").delete(async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-employeeattendance is disabled for data safety." });
 });
 
 Route.route("/employee", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     await employeeSchema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
+      .find(branchFilter(req))
       .then((result) => {
         res.json({
           data: result,
@@ -187,8 +225,10 @@ Route.route("/employee", cors(corsOptionsDelegate)).get(
 );
 
 Route.route("/create-employee").post(async (req, res, next) => {
+  const rawBranch = req.body.branchId || req.query.branchId;
+  const branchId = rawBranch && rawBranch !== 'ALL' ? rawBranch : 'HQ';
   await employeeSchema
-    .create(req.body)
+    .create({ ...req.body, branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -203,7 +243,7 @@ Route.route("/create-employee").post(async (req, res, next) => {
 
 Route.route("/get-last-saved-employee").get(async (req, res, next) => {
   try {
-    const last = await employeeSchema.findOne().sort({ _id: -1 }).exec();
+    const last = await employeeSchema.findOne(branchFilter(req)).sort({ _id: -1 }).exec();
     res.json(last);
   } catch (error) {
     next(error);
@@ -243,9 +283,15 @@ Route.route("/update-employee/:id").put(async (req, res, next) => {
   }
   const { employeeName } = req.body;
   try {
+    const beforeEmp = await employeeSchema.findById(safeId).lean();
+    const updatePayload = { ...req.body };
+    delete updatePayload._id;
+    if (!updatePayload.branchId || updatePayload.branchId === 'ALL') {
+      updatePayload.branchId = beforeEmp?.branchId || 'HQ';
+    }
     const result = await employeeSchema.findByIdAndUpdate(
       safeId,
-      { $set: req.body },
+      { $set: updatePayload },
       { new: true }
     );
     if (employeeName) {
@@ -259,6 +305,10 @@ Route.route("/update-employee/:id").put(async (req, res, next) => {
         itemOutSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
         itemReturnSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
         employeeAttendanceShema.updateMany({ id }, { $set: { name: employeeName } }),
+        planingSchema.updateMany({ employeeID: id }, { $set: { employeeName } }),
+        ...(beforeEmp?.employeeName && beforeEmp.employeeName !== employeeName
+          ? [employeeUserSchema.updateMany({ employeeName: beforeEmp.employeeName }, { $set: { employeeName } })]
+          : []),
       ]);
     }
     res.json({
@@ -270,30 +320,40 @@ Route.route("/update-employee/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-employee/:id").delete(async (req, res) => {
-  await employeeSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
+Route.route("/delete-employee/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid employee ID." });
+    const emp = await employeeSchema.findById(safeId).lean();
+    if (!emp) return res.status(404).json({ status: 404, message: "Employee not found." });
+
+    const idStr = String(safeId);
+    const [prCount, expCount, attCount, planCount, outCount] = await Promise.all([
+      payRollSchema.countDocuments({ 'employeeName.id': idStr }),
+      expenseSchema.countDocuments({ 'employeeName.idRow': idStr }),
+      employeeAttendanceShema.countDocuments({ id: idStr }),
+      planingSchema.countDocuments({ employeeID: idStr }),
+      itemOutSchema.countDocuments({ 'reference._id': idStr }),
+    ]);
+
+    if (prCount > 0 || expCount > 0 || attCount > 0 || planCount > 0 || outCount > 0) {
+      return res.status(409).json({
+        status: 409,
+        message: `Cannot delete employee "${emp.employeeName}" because linked records exist (${prCount} payrolls, ${expCount} expenses, ${attCount} attendance, ${planCount} planning, ${outCount} item outs). Mark their status as Resigned or Fired instead.`,
       });
-    })
-    .catch((err) => {
-      return next(err);
+    }
+
+    await employeeSchema.findByIdAndRemove(safeId);
+    res.json({
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/remove-employee").delete(async (req, res) => {
-  await employeeSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-employee").delete(requireCEOOrAdmin, async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-employee is disabled for data safety." });
 });
 
 Route.route("/employeeuser", cors(corsOptionsDelegate)).get(
@@ -440,8 +500,10 @@ Route.route("/create-department").post(async (req, res, next) => {
 });
 
 Route.route("/get-department/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid department ID", status: 400 });
   await departmentSchema
-    .findById(req.params.id, req.body)
+    .findById(safeId)
     .then((result) => {
       res.json({
         data: result,
@@ -470,9 +532,11 @@ Route.route("/update-department/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-department/:id").delete(async (req, res) => {
+Route.route("/delete-department/:id").delete(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid department ID", status: 400 });
   await departmentSchema
-    .findByIdAndRemove(req.params.id)
+    .findByIdAndRemove(safeId)
     .then(() => {
       res.json({
         msg: "Data successfully updated.",
@@ -483,26 +547,8 @@ Route.route("/delete-department/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-department").delete(async (req, res) => {
-  await departmentSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .then((result) => {
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        data: result,
-        message: "Data successfully retrieved.",
-        status: 200,
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-department").delete(async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-department is disabled for data safety." });
 });
 
 Route.route("/employee-Information").get(async (req, res) => {
@@ -512,10 +558,23 @@ Route.route("/employee-Information").get(async (req, res) => {
     const query = branchFilter(req);
     if (search) {
       const tokens = search.trim().split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-      const regex = tokens.length > 1 
+      const regex = tokens.length > 1
         ? new RegExp(tokens.map(t => `(?=.*${t})`).join(''), 'i')
         : new RegExp(tokens[0] || '', 'i');
-      query.$or = [{ employeeName: regex }, { employeeLastName: regex }, { email: regex }, { phone: regex }];
+      const searchOr = [
+        { employeeName: regex },
+        { employeeEmail: regex },
+        { employeePhone: regex },
+        { employeeId: regex },
+        { department: regex },
+        { employeeRole: regex },
+      ];
+      if (query.$or) {
+        query.$and = [{ $or: query.$or }, { $or: searchOr }];
+        delete query.$or;
+      } else {
+        query.$or = searchOr;
+      }
     }
     const itemI = await employeeSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await employeeSchema.countDocuments(query);
