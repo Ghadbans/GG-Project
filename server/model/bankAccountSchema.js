@@ -37,6 +37,10 @@ const bankAccountSchema = new Schema(
     withdrawalFeeFlatUSD: { type: Number, default: 0, min: 0 },
     withdrawalFeeFlatFC: { type: Number, default: 0, min: 0 },
     withdrawalFeePercent: { type: Number, default: 0, min: 0 },
+    // Initial Opening Balance (initialized once in Rate -> Bank & Mobile Money Accounts Manager)
+    openingBalanceUSD: { type: Number, default: 0 },
+    openingBalanceFC: { type: Number, default: 0 },
+    openingBalanceDate: { type: Date, default: null },
     isActive: {
       type: Boolean,
       default: true,

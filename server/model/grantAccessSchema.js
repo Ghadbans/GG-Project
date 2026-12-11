@@ -24,6 +24,7 @@ const grantAccessSchema = new Schema(
     invoiceSignStamp: { type: Boolean, default: false },
     inspectionReport: { type: Boolean, default: false },
     posViewAllTerminals: { type: Boolean, default: false },
+    manageBankAccounts: { type: Boolean, default: false },
     branchId: { type: String, default: 'HQ' },
   },
   {

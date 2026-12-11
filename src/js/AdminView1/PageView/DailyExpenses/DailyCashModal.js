@@ -49,7 +49,14 @@ export const BANK_ACCOUNT_KEYWORDS = [
   'ORANGE',
 ];
 
-export const ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+// Rule 169: Bank / Mobile Money balances are auto-calculated (Rate -> Bank & Mobile Money Accounts Manager).
+// Today's Cash manually manages ONLY Physical Cash and POS floats.
+export const ACCOUNT_TYPES = ['Physical Cash', 'POS'];
+const ALL_KNOWN_ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+
+export function isBankMobileRow(row) {
+  return inferCashAccountType(row) === 'Bank / Mobile Money';
+}
 
 export const QUICK_PRESETS = [
   { label: '+ Physical Cash', accountType: 'Physical Cash', note: '' },
@@ -66,7 +73,7 @@ export function isLegacyExcludedCarryForwardNote(note) {
   );
 }
 
-export function buildEffectiveQuickPresets(activeBankAccounts = [], activePosTerminals = []) {
+export function buildEffectiveQuickPresets(_unusedBankAccounts = [], activePosTerminals = []) {
   const base = [{ label: '+ Physical Cash', accountType: 'Physical Cash', note: '' }];
 
   // Rule 161: Dynamically generate POS Float chips from active POS Terminals Manager stations
@@ -92,22 +99,7 @@ export function buildEffectiveQuickPresets(activeBankAccounts = [], activePosTer
     base.push({ label: '+ POS Float', accountType: 'POS', note: 'POS', posTerminalName: '' });
   }
 
-  const seen = new Set();
-  if (Array.isArray(activeBankAccounts)) {
-    activeBankAccounts.forEach((acct) => {
-      if (acct?.isActive === false) return;
-      const nm = String(acct?.name || '').trim().toUpperCase();
-      if (nm && !seen.has(nm)) {
-        seen.add(nm);
-        base.push({
-          label: `+ ${nm}`,
-          accountType: 'Bank / Mobile Money',
-          note: nm,
-          bankAccountId: String(acct._id || ''),
-        });
-      }
-    });
-  }
+  // Rule 169: Bank / Mobile Money chips intentionally removed (auto-calculated & locked).
   return base;
 }
 
@@ -123,18 +115,23 @@ export function filterCarryForwardRows(rawAmount, activeBankAccounts = [], rate 
   const carried = [];
   const skippedNotes = [];
 
+  (Array.isArray(rawAmount) ? rawAmount : []).forEach((raw) => {
+    if (isBankMobileRow(raw)) {
+      skippedNotes.push(String(raw?.note || 'BANK').trim().toUpperCase());
+    }
+  });
+
   hydrated.forEach((r) => {
     const noteUpper = String(r.note || '').trim().toUpperCase();
     if (isLegacyExcludedCarryForwardNote(noteUpper)) {
       skippedNotes.push(noteUpper);
       return;
     }
-    const matchedBankId = activeMap.get(noteUpper);
+    if (activeMap.has(noteUpper) || r.accountType === 'Bank / Mobile Money') return; // auto-managed
     carried.push({
       ...r,
       idRow: v4(),
-      accountType: matchedBankId ? 'Bank / Mobile Money' : r.accountType,
-      bankAccountId: matchedBankId || r.bankAccountId || '',
+      bankAccountId: '',
       rate: rate || 2300,
     });
   });
@@ -177,7 +174,7 @@ export function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
   if (row.posTerminalId || row.posTerminalName) return 'POS';
   const explicit = String(row.accountType || '').trim();
-  if (ACCOUNT_TYPES.includes(explicit)) return explicit;
+  if (ALL_KNOWN_ACCOUNT_TYPES.includes(explicit)) return explicit;
   const noteUpper = String(row.note || '').trim().toUpperCase();
   if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (
@@ -253,7 +250,8 @@ export function computeDualCashSummary(rows) {
 
 function hydrateRowsForEdit(rawAmount) {
   if (!Array.isArray(rawAmount)) return [];
-  return rawAmount.map((item) => {
+  // Rule 169: legacy manual Bank / Mobile Money rows are not editable here (auto-calculated).
+  return rawAmount.filter((item) => !isBankMobileRow(item)).map((item) => {
     const fc = parseCleanNumber(item?.amountFC);
     const hasExplicitUsd =
       item?.amountUsd !== undefined &&
@@ -377,7 +375,7 @@ function DailyCashModal({
         }
         if (mounted) setCashList(docs);
 
-        // 2b. Load active Bank & Mobile Money accounts + active POS Terminals dynamically
+        // 2b. Load active Bank & Mobile Money accounts (used only to block/skip auto-managed rows) + active POS Terminals
         try {
           const [resBanks, resPosTerms] = await Promise.all([
             axios.get(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`).catch(() => null),
@@ -767,15 +765,14 @@ function DailyCashModal({
         if (trimmed === 'POS') {
           current.accountType = 'POS';
           current.bankAccountId = '';
-        } else if (matchedActiveBank) {
-          current.accountType = 'Bank / Mobile Money';
-          current.bankAccountId = String(matchedActiveBank._id || '');
         } else if (
-          BANK_ACCOUNT_KEYWORDS.some(
-            (kw) => trimmed === kw || trimmed.startsWith(`${kw} `)
-          )
+          matchedActiveBank ||
+          BANK_ACCOUNT_KEYWORDS.some((kw) => trimmed === kw || trimmed.startsWith(`${kw} `))
         ) {
-          current.accountType = 'Bank / Mobile Money';
+          toast.warning(
+            'Bank / Mobile Money balances are auto-calculated. Manage them in Rate → Bank & Mobile Money Accounts Manager.'
+          );
+          current.note = '';
         }
       }
 
@@ -800,6 +797,14 @@ function DailyCashModal({
         `A cash sheet already exists for ${dayjs(cashDate).format(
           'DD/MM/YYYY'
         )}. Click "Edit Existing Sheet" instead.`
+      );
+      return;
+    }
+
+    const blockedBank = rows.find((r) => isBankMobileRow(r));
+    if (blockedBank) {
+      toast.error(
+        'Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Rate → Bank & Mobile Money Accounts Manager).'
       );
       return;
     }
@@ -1127,11 +1132,14 @@ function DailyCashModal({
                   }}
                 />
               ))}
-              {dynamicBankAccounts.length === 0 && (
-                <Typography variant="caption" sx={{ color: '#64748b', fontStyle: 'italic' }}>
-                  (Add Bank / Mobile Money accounts in Rate &rarr; Bank &amp; Mobile Money Accounts Manager)
-                </Typography>
-              )}
+              <Chip
+                size="small"
+                label="Bank / Mobile Money: Auto-Calculated (Locked)"
+                sx={{ bgcolor: '#ede9fe', color: '#5b21b6', fontWeight: 700, fontSize: '11px' }}
+              />
+              <Typography variant="caption" sx={{ color: '#64748b', fontStyle: 'italic' }}>
+                Managed in Rate &rarr; Bank &amp; Mobile Money Accounts Manager
+              </Typography>
             </Box>
 
             {/* Auto-Sizing Scrollable Entries Table (all 7+ rows visible cleanly) */}

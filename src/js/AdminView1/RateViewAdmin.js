@@ -154,6 +154,40 @@ function RateViewAdmin() {
   const [PayRate, setPayRate] = useState([]);
   const [category, setCategory] = useState([]);
   const [cash, setCash] = useState([]);
+  const [canManageBankAccounts, setCanManageBankAccounts] = useState(false);
+
+  useEffect(() => {
+    let mounted = true;
+    const resolveBankAccess = async () => {
+      const uName = String(user?.data?.userName || '').trim().toUpperCase();
+      const uRole = String(user?.data?.role || '').trim().toUpperCase();
+      if (!uName && !uRole) return;
+      if (uName === 'GG' || uRole === 'CEO') {
+        if (mounted) setCanManageBankAccounts(true);
+        return;
+      }
+      try {
+        const resGA = await axios.get(`${ENDPOINT_URL}/grantAccess`);
+        const gaList = Array.isArray(resGA.data?.data) ? resGA.data.data : [];
+        const matched = gaList.find(
+          (row) =>
+            (user?.data?.id && String(row.userID) === String(user.data.id)) ||
+            (uName && String(row.employeeName || '').trim().toUpperCase() === uName)
+        );
+        if (mounted) {
+          if (matched && matched.manageBankAccounts !== undefined) {
+            setCanManageBankAccounts(Boolean(matched.manageBankAccounts));
+          } else {
+            setCanManageBankAccounts(uRole === 'ADMIN');
+          }
+        }
+      } catch (_) {
+        if (mounted) setCanManageBankAccounts(uRole === 'ADMIN');
+      }
+    };
+    resolveBankAccess();
+    return () => { mounted = false; };
+  }, [user?.data?.id, user?.data?.userName, user?.data?.role]);
 
   const fetchData = async () => {
     try {
@@ -641,7 +675,10 @@ function RateViewAdmin() {
                 </Box>
               </Grid>
               <Grid item xs={12}>
-                <BankAccountsManager userName={user?.data?.userName || 'Admin'} />
+                <BankAccountsManager
+                  userName={user?.data?.userName || 'Admin'}
+                  canManage={canManageBankAccounts}
+                />
                 <PosTerminalsManager userName={user?.data?.userName || 'Admin'} />
               </Grid>
               <Grid item xs={12}>

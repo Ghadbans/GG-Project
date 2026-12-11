@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[8150],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9712],{
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -77,7 +77,7 @@
 
 /***/ },
 
-/***/ 48150
+/***/ 9712
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -171,6 +171,8 @@ var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 var MessageAdminView = __webpack_require__(83818);
 // EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
 var NotificationVIewInfo = __webpack_require__(95236);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
 var Button = __webpack_require__(86990);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
@@ -185,8 +187,6 @@ var TableRow = __webpack_require__(86798);
 var TableCell = __webpack_require__(70691);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
 var TableBody = __webpack_require__(43884);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
-var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
 var FormControl = __webpack_require__(50779);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
@@ -207,6 +207,14 @@ var AccountBalance = __webpack_require__(46952);
 var createSvgIcon = __webpack_require__(20561);
 // EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
 var jsx_runtime = __webpack_require__(74848);
+;// ./node_modules/@mui/icons-material/esm/Lock.js
+"use client";
+
+
+
+/* harmony default export */ const Lock = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2m-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1z"
+}), 'Lock'));
 ;// ./node_modules/@mui/icons-material/esm/AutoFixHigh.js
 "use client";
 
@@ -215,6 +223,14 @@ var jsx_runtime = __webpack_require__(74848);
 /* harmony default export */ const AutoFixHigh = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.9959.9959 0 0 0-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12z"
 }), 'AutoFixHigh'));
+;// ./node_modules/@mui/icons-material/esm/Sync.js
+"use client";
+
+
+
+/* harmony default export */ const Sync = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8m0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4z"
+}), 'Sync'));
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Edit.js
 var esm_Edit = __webpack_require__(72297);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Delete.js
@@ -259,9 +275,34 @@ var EMPTY_FORM = {
   withdrawalFeeFlatUSD: 0,
   withdrawalFeeFlatFC: 0,
   withdrawalFeePercent: 0,
+  openingBalanceUSD: 0,
+  openingBalanceFC: 0,
+  openingBalanceDate: '',
   isActive: true,
   notes: ''
 };
+function fmtUSD(val) {
+  var n = Number(val) || 0;
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-$".concat(abs) : "$".concat(abs);
+}
+function fmtFC(val) {
+  var n = Number(val) || 0;
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-FC ".concat(abs) : "FC ".concat(abs);
+}
+function toInputDate(val) {
+  if (!val) return '';
+  var d = new Date(val);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
 var modalStyle = {
   position: 'absolute',
   top: '50%',
@@ -281,7 +322,9 @@ var modalStyle = {
 };
 function BankAccountsManager(_ref) {
   var _ref$userName = _ref.userName,
-    userName = _ref$userName === void 0 ? 'Admin' : _ref$userName;
+    userName = _ref$userName === void 0 ? 'Admin' : _ref$userName,
+    _ref$canManage = _ref.canManage,
+    canManage = _ref$canManage === void 0 ? true : _ref$canManage;
   var _useState = (0,react.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
     accounts = _useState2[0],
@@ -292,25 +335,29 @@ function BankAccountsManager(_ref) {
     setLoading = _useState4[1];
   var _useState5 = (0,react.useState)(false),
     _useState6 = _slicedToArray(_useState5, 2),
-    modalOpen = _useState6[0],
-    setModalOpen = _useState6[1];
-  var _useState7 = (0,react.useState)(null),
+    syncing = _useState6[0],
+    setSyncing = _useState6[1];
+  var _useState7 = (0,react.useState)(false),
     _useState8 = _slicedToArray(_useState7, 2),
-    editingId = _useState8[0],
-    setEditingId = _useState8[1];
-  var _useState9 = (0,react.useState)(EMPTY_FORM),
+    modalOpen = _useState8[0],
+    setModalOpen = _useState8[1];
+  var _useState9 = (0,react.useState)(null),
     _useState0 = _slicedToArray(_useState9, 2),
-    form = _useState0[0],
-    setForm = _useState0[1];
-  var _useState1 = (0,react.useState)(false),
+    editingId = _useState0[0],
+    setEditingId = _useState0[1];
+  var _useState1 = (0,react.useState)(EMPTY_FORM),
     _useState10 = _slicedToArray(_useState1, 2),
-    saving = _useState10[0],
-    setSaving = _useState10[1];
+    form = _useState10[0],
+    setForm = _useState10[1];
+  var _useState11 = (0,react.useState)(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    saving = _useState12[0],
+    setSaving = _useState12[1];
   var fetchAccounts = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
     setLoading(true);
     try {
       var _res$data;
-      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts"));
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?includeBalances=true"));
       setAccounts(Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
     } catch (err) {
       console.error('Failed to fetch bank accounts:', err);
@@ -322,12 +369,14 @@ function BankAccountsManager(_ref) {
     fetchAccounts();
   }, [fetchAccounts]);
   var handleOpenAdd = () => {
+    if (!canManage) return;
     setEditingId(null);
     setForm(EMPTY_FORM);
     setModalOpen(true);
   };
   var handleOpenEdit = acct => {
-    var _acct$depositFeeFlatU, _acct$depositFeeFlatF, _acct$depositFeePerce, _acct$withdrawalFeeFl, _acct$withdrawalFeeFl2, _acct$withdrawalFeePe;
+    var _acct$depositFeeFlatU, _acct$depositFeeFlatF, _acct$depositFeePerce, _acct$withdrawalFeeFl, _acct$withdrawalFeeFl2, _acct$withdrawalFeePe, _acct$openingBalanceU, _acct$openingBalanceF;
+    if (!canManage) return;
     setEditingId(acct._id);
     setForm({
       name: acct.name || '',
@@ -341,6 +390,9 @@ function BankAccountsManager(_ref) {
       withdrawalFeeFlatUSD: (_acct$withdrawalFeeFl = acct.withdrawalFeeFlatUSD) !== null && _acct$withdrawalFeeFl !== void 0 ? _acct$withdrawalFeeFl : 0,
       withdrawalFeeFlatFC: (_acct$withdrawalFeeFl2 = acct.withdrawalFeeFlatFC) !== null && _acct$withdrawalFeeFl2 !== void 0 ? _acct$withdrawalFeeFl2 : 0,
       withdrawalFeePercent: (_acct$withdrawalFeePe = acct.withdrawalFeePercent) !== null && _acct$withdrawalFeePe !== void 0 ? _acct$withdrawalFeePe : 0,
+      openingBalanceUSD: (_acct$openingBalanceU = acct.openingBalanceUSD) !== null && _acct$openingBalanceU !== void 0 ? _acct$openingBalanceU : 0,
+      openingBalanceFC: (_acct$openingBalanceF = acct.openingBalanceFC) !== null && _acct$openingBalanceF !== void 0 ? _acct$openingBalanceF : 0,
+      openingBalanceDate: toInputDate(acct.openingBalanceDate),
       isActive: acct.isActive !== undefined ? Boolean(acct.isActive) : true,
       notes: acct.notes || ''
     });
@@ -352,14 +404,15 @@ function BankAccountsManager(_ref) {
   };
   var handleSeedDefaults = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
+      if (!canManage) return;
       try {
-        var _res$data2, _res$data3;
+        var _res$data2;
         var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/seed-default-bank-accounts"), {
           person: userName
         });
         (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
-        setAccounts(Array.isArray((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : []);
-        react_toastify_esm/* toast */.oR.success(((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.message) || 'Default accounts initialized.');
+        yield fetchAccounts();
+        react_toastify_esm/* toast */.oR.success(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || 'Default accounts initialized.');
       } catch (err) {
         var _err$response;
         react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to initialize default accounts.');
@@ -369,9 +422,38 @@ function BankAccountsManager(_ref) {
       return _ref3.apply(this, arguments);
     };
   }();
+  var handleSyncFromTodaysCash = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* () {
+      if (!canManage) return;
+      if (!window.confirm("Sync Opening Balances from the most recent Today's Cash sheet? This sets each matched account's Opening Balance ($ / FC) and Effective Date once so future transactions auto-calculate cleanly.")) {
+        return;
+      }
+      setSyncing(true);
+      try {
+        var _res$data3, _res$data4, _res$data5;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/sync-bank-balances-from-cash"), {
+          person: userName
+        });
+        (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
+        setAccounts(Array.isArray((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) ? res.data.data : []);
+        var syncedList = Array.isArray((_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.synced) ? res.data.synced : [];
+        var summaryText = syncedList.map(s => "".concat(s.name, ": ").concat(fmtUSD(s.openingBalanceUSD))).join(', ');
+        react_toastify_esm/* toast */.oR.success("".concat(((_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.message) || 'Synced opening balances.').concat(summaryText ? " (".concat(summaryText, ")") : ''));
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || "Failed to sync balances from Today's Cash.");
+      } finally {
+        setSyncing(false);
+      }
+    });
+    return function handleSyncFromTodaysCash() {
+      return _ref4.apply(this, arguments);
+    };
+  }();
   var handleSave = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (e) {
+    var _ref5 = _asyncToGenerator(function* (e) {
       e.preventDefault();
+      if (!canManage) return;
       if (!String(form.name || '').trim()) {
         react_toastify_esm/* toast */.oR.warning('Account Name is required.');
         return;
@@ -386,6 +468,9 @@ function BankAccountsManager(_ref) {
           withdrawalFeeFlatUSD: Math.max(0, Number(form.withdrawalFeeFlatUSD) || 0),
           withdrawalFeeFlatFC: Math.max(0, Number(form.withdrawalFeeFlatFC) || 0),
           withdrawalFeePercent: Math.max(0, Number(form.withdrawalFeePercent) || 0),
+          openingBalanceUSD: Number(form.openingBalanceUSD) || 0,
+          openingBalanceFC: Number(form.openingBalanceFC) || 0,
+          openingBalanceDate: form.openingBalanceDate ? form.openingBalanceDate : null,
           person: userName
         });
         if (editingId) {
@@ -399,18 +484,19 @@ function BankAccountsManager(_ref) {
         yield fetchAccounts();
         handleClose();
       } catch (err) {
-        var _err$response2;
-        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to save bank account.');
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to save bank account.');
       } finally {
         setSaving(false);
       }
     });
     return function handleSave(_x) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   var handleDelete = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* (acct) {
+    var _ref6 = _asyncToGenerator(function* (acct) {
+      if (!canManage) return;
       if (!window.confirm("Delete bank account \"".concat(acct.name, "\"? (Blocked if historical transactions exist.)"))) {
         return;
       }
@@ -420,12 +506,12 @@ function BankAccountsManager(_ref) {
         yield fetchAccounts();
         react_toastify_esm/* toast */.oR.success("Deleted account \"".concat(acct.name, "\"."));
       } catch (err) {
-        var _err$response3;
-        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Cannot delete account with historical transactions — mark Inactive instead.');
+        var _err$response4;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Cannot delete account with historical transactions — mark Inactive instead.');
       }
     });
     return function handleDelete(_x2) {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
   var previewIn = (0,bankFeeClientUtils/* computeClientBankFee */.bZ)(form, 'deposit', 1000, 0);
@@ -472,9 +558,25 @@ function BankAccountsManager(_ref) {
   }, "100% editable accounts & fee rules (Deposit In / Withdrawal Out). Fee edits never alter historical transactions."))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
-      gap: 1
+      gap: 1,
+      flexWrap: 'wrap',
+      alignItems: 'center'
     }
-  }, accounts.length === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, !canManage && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    icon: /*#__PURE__*/react.createElement(Lock, {
+      sx: {
+        fontSize: 14
+      }
+    }),
+    label: "Read-Only (Grant Access: Manage Bank Accounts required)",
+    sx: {
+      bgcolor: '#fef3c7',
+      color: '#92400e',
+      fontWeight: 700,
+      fontSize: '11px'
+    }
+  }), canManage && accounts.length === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "outlined",
     size: "small",
     startIcon: /*#__PURE__*/react.createElement(AutoFixHigh, null),
@@ -483,7 +585,25 @@ function BankAccountsManager(_ref) {
       textTransform: 'none',
       fontWeight: 600
     }
-  }, "Initialize SOFI / TMB / WHISH / RAWBANK"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, "Initialize SOFI / TMB / WHISH / RAWBANK"), canManage && accounts.length > 0 && /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "One-time migration: copy current Bank / Mobile Money balances from your latest Today's Cash sheet into Opening Balance"
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(Sync, null),
+    disabled: syncing,
+    onClick: handleSyncFromTodaysCash,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#0369a1',
+      color: '#0369a1',
+      '&:hover': {
+        borderColor: '#075985',
+        bgcolor: '#f0f9ff'
+      }
+    }
+  }, syncing ? 'Syncing...' : "Sync Current Balance from Today's Cash")), canManage && /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
     size: "small",
     startIcon: /*#__PURE__*/react.createElement(Add/* default */.A, null),
@@ -522,6 +642,16 @@ function BankAccountsManager(_ref) {
   }, "Currencies"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     sx: {
       fontWeight: 700
+    },
+    align: "right"
+  }, "Opening Balance"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    },
+    align: "right"
+  }, "Live Available Balance"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
     }
   }, "Deposit Fee (In)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     sx: {
@@ -531,71 +661,109 @@ function BankAccountsManager(_ref) {
     sx: {
       fontWeight: 700
     }
-  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, "Status"), canManage && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     sx: {
       fontWeight: 700
     },
     align: "center"
-  }, "Actions"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, accounts.map(acct => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-    key: acct._id,
-    hover: true
-  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      color: '#0f172a'
-    }
-  }, acct.name), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, acct.accountType || 'Bank'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    size: "small",
-    label: (0,bankFeeClientUtils/* formatSupportedCurrenciesLabel */.vA)(acct.supportedCurrencies),
-    sx: {
-      fontWeight: 600,
-      fontSize: '11px',
-      bgcolor: '#eff6ff',
-      color: '#1e40af'
-    }
-  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 600,
-      color: '#0369a1'
-    }
-  }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'deposit')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 600,
-      color: '#b45309'
-    }
-  }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'withdrawal')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    size: "small",
-    label: acct.isActive ? 'Active' : 'Inactive',
-    sx: {
-      fontWeight: 700,
-      fontSize: '11px',
-      bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
-      color: acct.isActive ? '#166534' : '#64748b'
-    }
-  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    align: "center"
-  }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-    title: "Edit Account & Fee Rules"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    size: "small",
-    onClick: () => handleOpenEdit(acct)
-  }, /*#__PURE__*/react.createElement(esm_Edit/* default */.A, {
-    fontSize: "small",
-    sx: {
-      color: '#1e3a8a'
-    }
-  }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-    title: "Delete Account (blocked if used in history)"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    size: "small",
-    onClick: () => handleDelete(acct)
-  }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
-    fontSize: "small",
-    sx: {
-      color: '#dc2626'
-    }
-  })))))), !loading && accounts.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    colSpan: 7,
+  }, "Actions"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, accounts.map(acct => {
+    var liveUSD = acct.liveBalanceUSD !== undefined ? acct.liveBalanceUSD : acct.openingBalanceUSD || 0;
+    var liveFC = acct.liveBalanceFC !== undefined ? acct.liveBalanceFC : acct.openingBalanceFC || 0;
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: acct._id,
+      hover: true
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        color: '#0f172a'
+      }
+    }, acct.name), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, acct.accountType || 'Bank'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: (0,bankFeeClientUtils/* formatSupportedCurrenciesLabel */.vA)(acct.supportedCurrencies),
+      sx: {
+        fontWeight: 600,
+        fontSize: '11px',
+        bgcolor: '#eff6ff',
+        color: '#1e40af'
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right",
+      sx: {
+        fontSize: '12px',
+        color: '#475569'
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700
+      }
+    }, fmtUSD(acct.openingBalanceUSD || 0)), (Number(acct.openingBalanceFC) || 0) !== 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '11px',
+        color: '#64748b'
+      }
+    }, fmtFC(acct.openingBalanceFC)), acct.openingBalanceDate && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '10px',
+        color: '#94a3b8'
+      }
+    }, "as of ", toInputDate(acct.openingBalanceDate))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right"
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 800,
+        fontSize: '13px',
+        color: liveUSD < 0 ? '#dc2626' : '#15803d'
+      }
+    }, fmtUSD(liveUSD)), (liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: '11.5px',
+        color: liveFC < 0 ? '#dc2626' : '#1e3a8a'
+      }
+    }, fmtFC(liveFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 600,
+        color: '#0369a1'
+      }
+    }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'deposit')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 600,
+        color: '#b45309'
+      }
+    }, (0,bankFeeClientUtils/* formatFeeRuleLabel */.qL)(acct, 'withdrawal')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: acct.isActive ? 'Active' : 'Inactive',
+      sx: {
+        fontWeight: 700,
+        fontSize: '11px',
+        bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
+        color: acct.isActive ? '#166534' : '#64748b'
+      }
+    })), canManage && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "center"
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Edit Account, Opening Balance & Fee Rules"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleOpenEdit(acct)
+    }, /*#__PURE__*/react.createElement(esm_Edit/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#1e3a8a'
+      }
+    }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Delete Account (blocked if used in history)"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleDelete(acct)
+    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#dc2626'
+      }
+    })))));
+  }), !loading && accounts.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: canManage ? 9 : 8,
     align: "center",
     sx: {
       py: 3,
@@ -682,6 +850,66 @@ function BankAccountsManager(_ref) {
   }, "FC Only"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: "BOTH"
   }, "USD & FC")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    textAlign: "left"
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 800,
+      color: '#15803d'
+    }
+  }, "INITIAL OPENING BALANCE (ENTERED ONCE \u2014 AUTO-UPDATES FROM TRANSACTIONS)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '0.01'
+    },
+    label: "Opening Balance ($)",
+    value: form.openingBalanceUSD,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      openingBalanceUSD: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    inputProps: {
+      step: '1'
+    },
+    label: "Opening Balance (FC)",
+    value: form.openingBalanceFC,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      openingBalanceFC: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "date",
+    label: "Effective Date (Optional)",
+    InputLabelProps: {
+      shrink: true
+    },
+    helperText: "Leave blank to roll all history, or set date of opening balance",
+    value: form.openingBalanceDate,
+    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      openingBalanceDate: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
@@ -1622,7 +1850,7 @@ var RateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
   };
 });
 function RateViewAdmin() {
-  var _user$data, _user$data2;
+  var _user$data4, _user$data5, _user$data6, _user$data7, _user$data8;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -1686,8 +1914,52 @@ function RateViewAdmin() {
     _useState0 = RateViewAdmin_slicedToArray(_useState9, 2),
     cash = _useState0[0],
     setCash = _useState0[1];
+  var _useState1 = (0,react.useState)(false),
+    _useState10 = RateViewAdmin_slicedToArray(_useState1, 2),
+    canManageBankAccounts = _useState10[0],
+    setCanManageBankAccounts = _useState10[1];
+  (0,react.useEffect)(() => {
+    var mounted = true;
+    var resolveBankAccess = /*#__PURE__*/function () {
+      var _ref8 = RateViewAdmin_asyncToGenerator(function* () {
+        var _user$data, _user$data2;
+        var uName = String((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim().toUpperCase();
+        var uRole = String((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || '').trim().toUpperCase();
+        if (!uName && !uRole) return;
+        if (uName === 'GG' || uRole === 'CEO') {
+          if (mounted) setCanManageBankAccounts(true);
+          return;
+        }
+        try {
+          var _resGA$data;
+          var resGA = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
+          var gaList = Array.isArray((_resGA$data = resGA.data) === null || _resGA$data === void 0 ? void 0 : _resGA$data.data) ? resGA.data.data : [];
+          var matched = gaList.find(row => {
+            var _user$data3;
+            return (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id) && String(row.userID) === String(user.data.id) || uName && String(row.employeeName || '').trim().toUpperCase() === uName;
+          });
+          if (mounted) {
+            if (matched && matched.manageBankAccounts !== undefined) {
+              setCanManageBankAccounts(Boolean(matched.manageBankAccounts));
+            } else {
+              setCanManageBankAccounts(uRole === 'ADMIN');
+            }
+          }
+        } catch (_) {
+          if (mounted) setCanManageBankAccounts(uRole === 'ADMIN');
+        }
+      });
+      return function resolveBankAccess() {
+        return _ref8.apply(this, arguments);
+      };
+    }();
+    resolveBankAccess();
+    return () => {
+      mounted = false;
+    };
+  }, [user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName, user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role]);
   var fetchData = /*#__PURE__*/function () {
-    var _ref8 = RateViewAdmin_asyncToGenerator(function* () {
+    var _ref9 = RateViewAdmin_asyncToGenerator(function* () {
       try {
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/rate"));
         setRate(res.data.data);
@@ -1719,16 +1991,16 @@ function RateViewAdmin() {
       }
     });
     return function fetchData() {
-      return _ref8.apply(this, arguments);
+      return _ref9.apply(this, arguments);
     };
   }();
   (0,react.useEffect)(() => {
     fetchData();
   }, []);
-  var _useState1 = (0,react.useState)([]),
-    _useState10 = RateViewAdmin_slicedToArray(_useState1, 2),
-    selectedRows = _useState10[0],
-    setSelectedRows = _useState10[1];
+  var _useState11 = (0,react.useState)([]),
+    _useState12 = RateViewAdmin_slicedToArray(_useState11, 2),
+    selectedRows = _useState12[0],
+    setSelectedRows = _useState12[1];
   var _React$useState3 = react.useState({
       items: [],
       quickFilterExcludeHiddenColumns: true,
@@ -1737,10 +2009,10 @@ function RateViewAdmin() {
     _React$useState4 = RateViewAdmin_slicedToArray(_React$useState3, 2),
     filterModel = _React$useState4[0],
     setFilterModel = _React$useState4[1];
-  var _useState11 = (0,react.useState)({}),
-    _useState12 = RateViewAdmin_slicedToArray(_useState11, 2),
-    columnVisibilityModel = _useState12[0],
-    setColumnVisibilityModel = _useState12[1];
+  var _useState13 = (0,react.useState)({}),
+    _useState14 = RateViewAdmin_slicedToArray(_useState13, 2),
+    columnVisibilityModel = _useState14[0],
+    setColumnVisibilityModel = _useState14[1];
   var handelHiddenColumn = newHidden => {
     setColumnVisibilityModel(newHidden);
     localStorage.setItem('HiddenColumnsDailyExpensesCategory', JSON.stringify(newHidden));
@@ -1758,42 +2030,42 @@ function RateViewAdmin() {
       setColumnVisibilityModel(storedColumns);
     }
   }, []);
-  var _useState13 = (0,react.useState)(false),
-    _useState14 = RateViewAdmin_slicedToArray(_useState13, 2),
-    open1 = _useState14[0],
-    setOpen1 = _useState14[1];
-  var _useState15 = (0,react.useState)(null),
+  var _useState15 = (0,react.useState)(false),
     _useState16 = RateViewAdmin_slicedToArray(_useState15, 2),
-    updateId = _useState16[0],
-    setUpdateId = _useState16[1];
-  var _useState17 = (0,react.useState)(false),
+    open1 = _useState16[0],
+    setOpen1 = _useState16[1];
+  var _useState17 = (0,react.useState)(null),
     _useState18 = RateViewAdmin_slicedToArray(_useState17, 2),
-    open3 = _useState18[0],
-    setOpen3 = _useState18[1];
-  var _useState19 = (0,react.useState)(null),
+    updateId = _useState18[0],
+    setUpdateId = _useState18[1];
+  var _useState19 = (0,react.useState)(false),
     _useState20 = RateViewAdmin_slicedToArray(_useState19, 2),
-    updateId1 = _useState20[0],
-    setUpdateId1 = _useState20[1];
-  var _useState21 = (0,react.useState)(false),
+    open3 = _useState20[0],
+    setOpen3 = _useState20[1];
+  var _useState21 = (0,react.useState)(null),
     _useState22 = RateViewAdmin_slicedToArray(_useState21, 2),
-    open2 = _useState22[0],
-    setOpen2 = _useState22[1];
-  var _useState23 = (0,react.useState)(null),
+    updateId1 = _useState22[0],
+    setUpdateId1 = _useState22[1];
+  var _useState23 = (0,react.useState)(false),
     _useState24 = RateViewAdmin_slicedToArray(_useState23, 2),
-    updateIdRate = _useState24[0],
-    setUpdateIdRate = _useState24[1];
-  var _useState25 = (0,react.useState)(""),
+    open2 = _useState24[0],
+    setOpen2 = _useState24[1];
+  var _useState25 = (0,react.useState)(null),
     _useState26 = RateViewAdmin_slicedToArray(_useState25, 2),
-    updateRate = _useState26[0],
-    setUpdateRate = _useState26[1];
+    updateIdRate = _useState26[0],
+    setUpdateIdRate = _useState26[1];
   var _useState27 = (0,react.useState)(""),
     _useState28 = RateViewAdmin_slicedToArray(_useState27, 2),
-    updateRateReturn = _useState28[0],
-    setUpdateRateReturn = _useState28[1];
+    updateRate = _useState28[0],
+    setUpdateRate = _useState28[1];
   var _useState29 = (0,react.useState)(""),
     _useState30 = RateViewAdmin_slicedToArray(_useState29, 2),
-    updatePaymentRate = _useState30[0],
-    setUpdatePaymentRate = _useState30[1];
+    updateRateReturn = _useState30[0],
+    setUpdateRateReturn = _useState30[1];
+  var _useState31 = (0,react.useState)(""),
+    _useState32 = RateViewAdmin_slicedToArray(_useState31, 2),
+    updatePaymentRate = _useState32[0],
+    setUpdatePaymentRate = _useState32[1];
   var handleOpenUpdate = id => {
     setOpen1(true);
     setUpdateId(id);
@@ -1818,32 +2090,32 @@ function RateViewAdmin() {
     setOpen2(false);
     setUpdateIdRate(null);
   };
-  var _useState31 = (0,react.useState)(false),
-    _useState32 = RateViewAdmin_slicedToArray(_useState31, 2),
-    loading = _useState32[0],
-    setLoading = _useState32[1];
   var _useState33 = (0,react.useState)(false),
     _useState34 = RateViewAdmin_slicedToArray(_useState33, 2),
-    loadingOpenModal = _useState34[0],
-    setLoadingOpenModal = _useState34[1];
-
-  // Category Modal State
+    loading = _useState34[0],
+    setLoading = _useState34[1];
   var _useState35 = (0,react.useState)(false),
     _useState36 = RateViewAdmin_slicedToArray(_useState35, 2),
-    openCategoryModal = _useState36[0],
-    setOpenCategoryModal = _useState36[1];
+    loadingOpenModal = _useState36[0],
+    setLoadingOpenModal = _useState36[1];
+
+  // Category Modal State
   var _useState37 = (0,react.useState)(false),
     _useState38 = RateViewAdmin_slicedToArray(_useState37, 2),
-    isEditCategory = _useState38[0],
-    setIsEditCategory = _useState38[1];
-  var _useState39 = (0,react.useState)(null),
+    openCategoryModal = _useState38[0],
+    setOpenCategoryModal = _useState38[1];
+  var _useState39 = (0,react.useState)(false),
     _useState40 = RateViewAdmin_slicedToArray(_useState39, 2),
-    categoryEditId = _useState40[0],
-    setCategoryEditId = _useState40[1];
-  var _useState41 = (0,react.useState)(""),
+    isEditCategory = _useState40[0],
+    setIsEditCategory = _useState40[1];
+  var _useState41 = (0,react.useState)(null),
     _useState42 = RateViewAdmin_slicedToArray(_useState41, 2),
-    categoryInputName = _useState42[0],
-    setCategoryInputName = _useState42[1];
+    categoryEditId = _useState42[0],
+    setCategoryEditId = _useState42[1];
+  var _useState43 = (0,react.useState)(""),
+    _useState44 = RateViewAdmin_slicedToArray(_useState43, 2),
+    categoryInputName = _useState44[0],
+    setCategoryInputName = _useState44[1];
   var handleOpenCategoryModal = function handleOpenCategoryModal() {
     var row = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
     if (row) {
@@ -1864,7 +2136,7 @@ function RateViewAdmin() {
     setCategoryInputName("");
   };
   var handleSubmitCategory = /*#__PURE__*/function () {
-    var _ref9 = RateViewAdmin_asyncToGenerator(function* (e) {
+    var _ref0 = RateViewAdmin_asyncToGenerator(function* (e) {
       e.preventDefault();
       var trimmed = (categoryInputName || "").trim();
       if (!trimmed) {
@@ -1898,7 +2170,7 @@ function RateViewAdmin() {
       }
     });
     return function handleSubmitCategory(_x) {
-      return _ref9.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
   {/** Loading Update View Start */}
@@ -1922,7 +2194,7 @@ function RateViewAdmin() {
   /** Start of Getting All Rate */
   ;(0,react.useEffect)(() => {
     var fetchRateId = /*#__PURE__*/function () {
-      var _ref0 = RateViewAdmin_asyncToGenerator(function* () {
+      var _ref1 = RateViewAdmin_asyncToGenerator(function* () {
         if (updateId !== null) {
           try {
             var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-rate/").concat(updateId));
@@ -1934,14 +2206,14 @@ function RateViewAdmin() {
         }
       });
       return function fetchRateId() {
-        return _ref0.apply(this, arguments);
+        return _ref1.apply(this, arguments);
       };
     }();
     fetchRateId();
   }, [updateId]);
   (0,react.useEffect)(() => {
     var fetchRateId = /*#__PURE__*/function () {
-      var _ref1 = RateViewAdmin_asyncToGenerator(function* () {
+      var _ref10 = RateViewAdmin_asyncToGenerator(function* () {
         if (updateId1 !== null) {
           try {
             var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-rateReturn/").concat(updateId1));
@@ -1953,14 +2225,14 @@ function RateViewAdmin() {
         }
       });
       return function fetchRateId() {
-        return _ref1.apply(this, arguments);
+        return _ref10.apply(this, arguments);
       };
     }();
     fetchRateId();
   }, [updateId1]);
   (0,react.useEffect)(() => {
     var fetchPayId = /*#__PURE__*/function () {
-      var _ref10 = RateViewAdmin_asyncToGenerator(function* () {
+      var _ref11 = RateViewAdmin_asyncToGenerator(function* () {
         if (updateIdRate !== null) {
           try {
             var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-paymentRate/").concat(updateIdRate));
@@ -1972,7 +2244,7 @@ function RateViewAdmin() {
         }
       });
       return function fetchPayId() {
-        return _ref10.apply(this, arguments);
+        return _ref11.apply(this, arguments);
       };
     }();
     fetchPayId();
@@ -1980,7 +2252,7 @@ function RateViewAdmin() {
   /** End of Getting All Rate */
   /** Start of Updating All Rate */
   var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref11 = RateViewAdmin_asyncToGenerator(function* (e) {
+    var _ref12 = RateViewAdmin_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         rate: updateRate
@@ -1996,11 +2268,11 @@ function RateViewAdmin() {
       }
     });
     return function handleSubmitUpdateStatus(_x2) {
-      return _ref11.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
   var handleSubmitUpdateStatusReturn = /*#__PURE__*/function () {
-    var _ref12 = RateViewAdmin_asyncToGenerator(function* (e) {
+    var _ref13 = RateViewAdmin_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         rateR: updateRateReturn
@@ -2016,11 +2288,11 @@ function RateViewAdmin() {
       }
     });
     return function handleSubmitUpdateStatusReturn(_x3) {
-      return _ref12.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   var handleSubmitUpdateStatusRate = /*#__PURE__*/function () {
-    var _ref13 = RateViewAdmin_asyncToGenerator(function* (e) {
+    var _ref14 = RateViewAdmin_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         paymentRate: updatePaymentRate
@@ -2036,7 +2308,7 @@ function RateViewAdmin() {
       }
     });
     return function handleSubmitUpdateStatusRate(_x4) {
-      return _ref13.apply(this, arguments);
+      return _ref14.apply(this, arguments);
     };
   }();
   /** End of Updating All Rate */
@@ -2356,9 +2628,10 @@ function RateViewAdmin() {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(SettingsView_BankAccountsManager, {
-    userName: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || 'Admin'
+    userName: (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || 'Admin',
+    canManage: canManageBankAccounts
   }), /*#__PURE__*/react.createElement(SettingsView_PosTerminalsManager, {
-    userName: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || 'Admin'
+    userName: (user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) || 'Admin'
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12

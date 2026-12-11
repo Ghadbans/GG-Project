@@ -32,6 +32,8 @@ import {
   Close,
   AccountBalance as BankIcon,
   AutoFixHigh as SeedIcon,
+  Sync as SyncIcon,
+  Lock as LockIcon,
 } from '@mui/icons-material';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -55,9 +57,31 @@ const EMPTY_FORM = {
   withdrawalFeeFlatUSD: 0,
   withdrawalFeeFlatFC: 0,
   withdrawalFeePercent: 0,
+  openingBalanceUSD: 0,
+  openingBalanceFC: 0,
+  openingBalanceDate: '',
   isActive: true,
   notes: '',
 };
+
+function fmtUSD(val) {
+  const n = Number(val) || 0;
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n < 0 ? `-$${abs}` : `$${abs}`;
+}
+
+function fmtFC(val) {
+  const n = Number(val) || 0;
+  const abs = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return n < 0 ? `-FC ${abs}` : `FC ${abs}`;
+}
+
+function toInputDate(val) {
+  if (!val) return '';
+  const d = new Date(val);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
 
 const modalStyle = {
   position: 'absolute',
@@ -74,9 +98,10 @@ const modalStyle = {
   outline: 'none',
 };
 
-function BankAccountsManager({ userName = 'Admin' }) {
+function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -85,7 +110,7 @@ function BankAccountsManager({ userName = 'Admin' }) {
   const fetchAccounts = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`${ENDPOINT_URL}/bank-accounts`);
+      const res = await axios.get(`${ENDPOINT_URL}/bank-accounts?includeBalances=true`);
       setAccounts(Array.isArray(res.data?.data) ? res.data.data : []);
     } catch (err) {
       console.error('Failed to fetch bank accounts:', err);
@@ -99,12 +124,14 @@ function BankAccountsManager({ userName = 'Admin' }) {
   }, [fetchAccounts]);
 
   const handleOpenAdd = () => {
+    if (!canManage) return;
     setEditingId(null);
     setForm(EMPTY_FORM);
     setModalOpen(true);
   };
 
   const handleOpenEdit = (acct) => {
+    if (!canManage) return;
     setEditingId(acct._id);
     setForm({
       name: acct.name || '',
@@ -118,6 +145,9 @@ function BankAccountsManager({ userName = 'Admin' }) {
       withdrawalFeeFlatUSD: acct.withdrawalFeeFlatUSD ?? 0,
       withdrawalFeeFlatFC: acct.withdrawalFeeFlatFC ?? 0,
       withdrawalFeePercent: acct.withdrawalFeePercent ?? 0,
+      openingBalanceUSD: acct.openingBalanceUSD ?? 0,
+      openingBalanceFC: acct.openingBalanceFC ?? 0,
+      openingBalanceDate: toInputDate(acct.openingBalanceDate),
       isActive: acct.isActive !== undefined ? Boolean(acct.isActive) : true,
       notes: acct.notes || '',
     });
@@ -130,20 +160,54 @@ function BankAccountsManager({ userName = 'Admin' }) {
   };
 
   const handleSeedDefaults = async () => {
+    if (!canManage) return;
     try {
       const res = await axios.post(`${ENDPOINT_URL}/seed-default-bank-accounts`, {
         person: userName,
       });
       invalidateCache('/bank-accounts');
-      setAccounts(Array.isArray(res.data?.data) ? res.data.data : []);
+      await fetchAccounts();
       toast.success(res.data?.message || 'Default accounts initialized.');
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to initialize default accounts.');
     }
   };
 
+  const handleSyncFromTodaysCash = async () => {
+    if (!canManage) return;
+    if (
+      !window.confirm(
+        "Sync Opening Balances from the most recent Today's Cash sheet? This sets each matched account's Opening Balance ($ / FC) and Effective Date once so future transactions auto-calculate cleanly."
+      )
+    ) {
+      return;
+    }
+    setSyncing(true);
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/sync-bank-balances-from-cash`, {
+        person: userName,
+      });
+      invalidateCache('/bank-accounts');
+      setAccounts(Array.isArray(res.data?.data) ? res.data.data : []);
+      const syncedList = Array.isArray(res.data?.synced) ? res.data.synced : [];
+      const summaryText = syncedList
+        .map((s) => `${s.name}: ${fmtUSD(s.openingBalanceUSD)}`)
+        .join(', ');
+      toast.success(
+        `${res.data?.message || 'Synced opening balances.'}${summaryText ? ` (${summaryText})` : ''}`
+      );
+    } catch (err) {
+      toast.error(
+        err?.response?.data?.message || "Failed to sync balances from Today's Cash."
+      );
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   const handleSave = async (e) => {
     e.preventDefault();
+    if (!canManage) return;
     if (!String(form.name || '').trim()) {
       toast.warning('Account Name is required.');
       return;
@@ -159,6 +223,9 @@ function BankAccountsManager({ userName = 'Admin' }) {
         withdrawalFeeFlatUSD: Math.max(0, Number(form.withdrawalFeeFlatUSD) || 0),
         withdrawalFeeFlatFC: Math.max(0, Number(form.withdrawalFeeFlatFC) || 0),
         withdrawalFeePercent: Math.max(0, Number(form.withdrawalFeePercent) || 0),
+        openingBalanceUSD: Number(form.openingBalanceUSD) || 0,
+        openingBalanceFC: Number(form.openingBalanceFC) || 0,
+        openingBalanceDate: form.openingBalanceDate ? form.openingBalanceDate : null,
         person: userName,
       };
       if (editingId) {
@@ -179,6 +246,7 @@ function BankAccountsManager({ userName = 'Admin' }) {
   };
 
   const handleDelete = async (acct) => {
+    if (!canManage) return;
     if (!window.confirm(`Delete bank account "${acct.name}"? (Blocked if historical transactions exist.)`)) {
       return;
     }
@@ -221,8 +289,16 @@ function BankAccountsManager({ userName = 'Admin' }) {
             </Typography>
           </Box>
         </Box>
-        <Box sx={{ display: 'flex', gap: 1 }}>
-          {accounts.length === 0 && (
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+          {!canManage && (
+            <Chip
+              size="small"
+              icon={<LockIcon sx={{ fontSize: 14 }} />}
+              label="Read-Only (Grant Access: Manage Bank Accounts required)"
+              sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 700, fontSize: '11px' }}
+            />
+          )}
+          {canManage && accounts.length === 0 && (
             <Button
               variant="outlined"
               size="small"
@@ -233,20 +309,42 @@ function BankAccountsManager({ userName = 'Admin' }) {
               Initialize SOFI / TMB / WHISH / RAWBANK
             </Button>
           )}
-          <Button
-            variant="contained"
-            size="small"
-            startIcon={<Add />}
-            onClick={handleOpenAdd}
-            sx={{
-              bgcolor: '#1e3a8a',
-              '&:hover': { bgcolor: '#172554' },
-              textTransform: 'none',
-              fontWeight: 700,
-            }}
-          >
-            Add Account
-          </Button>
+          {canManage && accounts.length > 0 && (
+            <Tooltip title="One-time migration: copy current Bank / Mobile Money balances from your latest Today's Cash sheet into Opening Balance">
+              <Button
+                variant="outlined"
+                size="small"
+                startIcon={<SyncIcon />}
+                disabled={syncing}
+                onClick={handleSyncFromTodaysCash}
+                sx={{
+                  textTransform: 'none',
+                  fontWeight: 700,
+                  borderColor: '#0369a1',
+                  color: '#0369a1',
+                  '&:hover': { borderColor: '#075985', bgcolor: '#f0f9ff' },
+                }}
+              >
+                {syncing ? 'Syncing...' : "Sync Current Balance from Today's Cash"}
+              </Button>
+            </Tooltip>
+          )}
+          {canManage && (
+            <Button
+              variant="contained"
+              size="small"
+              startIcon={<Add />}
+              onClick={handleOpenAdd}
+              sx={{
+                bgcolor: '#1e3a8a',
+                '&:hover': { bgcolor: '#172554' },
+                textTransform: 'none',
+                fontWeight: 700,
+              }}
+            >
+              Add Account
+            </Button>
+          )}
         </Box>
       </Box>
 
@@ -257,61 +355,104 @@ function BankAccountsManager({ userName = 'Admin' }) {
               <TableCell sx={{ fontWeight: 700 }}>Account Name</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Type</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Currencies</TableCell>
+              <TableCell sx={{ fontWeight: 700 }} align="right">Opening Balance</TableCell>
+              <TableCell sx={{ fontWeight: 700 }} align="right">Live Available Balance</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Deposit Fee (In)</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Withdrawal Fee (Out)</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
-              <TableCell sx={{ fontWeight: 700 }} align="center">
-                Actions
-              </TableCell>
+              {canManage && (
+                <TableCell sx={{ fontWeight: 700 }} align="center">
+                  Actions
+                </TableCell>
+              )}
             </TableRow>
           </TableHead>
           <TableBody>
-            {accounts.map((acct) => (
-              <TableRow key={acct._id} hover>
-                <TableCell sx={{ fontWeight: 700, color: '#0f172a' }}>{acct.name}</TableCell>
-                <TableCell>{acct.accountType || 'Bank'}</TableCell>
-                <TableCell>
-                  <Chip
-                    size="small"
-                    label={formatSupportedCurrenciesLabel(acct.supportedCurrencies)}
-                    sx={{ fontWeight: 600, fontSize: '11px', bgcolor: '#eff6ff', color: '#1e40af' }}
-                  />
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600, color: '#0369a1' }}>
-                  {formatFeeRuleLabel(acct, 'deposit')}
-                </TableCell>
-                <TableCell sx={{ fontWeight: 600, color: '#b45309' }}>
-                  {formatFeeRuleLabel(acct, 'withdrawal')}
-                </TableCell>
-                <TableCell>
-                  <Chip
-                    size="small"
-                    label={acct.isActive ? 'Active' : 'Inactive'}
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: '11px',
-                      bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
-                      color: acct.isActive ? '#166534' : '#64748b',
-                    }}
-                  />
-                </TableCell>
-                <TableCell align="center">
-                  <Tooltip title="Edit Account & Fee Rules">
-                    <IconButton size="small" onClick={() => handleOpenEdit(acct)}>
-                      <EditIcon fontSize="small" sx={{ color: '#1e3a8a' }} />
-                    </IconButton>
-                  </Tooltip>
-                  <Tooltip title="Delete Account (blocked if used in history)">
-                    <IconButton size="small" onClick={() => handleDelete(acct)}>
-                      <DeleteIcon fontSize="small" sx={{ color: '#dc2626' }} />
-                    </IconButton>
-                  </Tooltip>
-                </TableCell>
-              </TableRow>
-            ))}
+            {accounts.map((acct) => {
+              const liveUSD = acct.liveBalanceUSD !== undefined ? acct.liveBalanceUSD : (acct.openingBalanceUSD || 0);
+              const liveFC = acct.liveBalanceFC !== undefined ? acct.liveBalanceFC : (acct.openingBalanceFC || 0);
+              return (
+                <TableRow key={acct._id} hover>
+                  <TableCell sx={{ fontWeight: 700, color: '#0f172a' }}>{acct.name}</TableCell>
+                  <TableCell>{acct.accountType || 'Bank'}</TableCell>
+                  <TableCell>
+                    <Chip
+                      size="small"
+                      label={formatSupportedCurrenciesLabel(acct.supportedCurrencies)}
+                      sx={{ fontWeight: 600, fontSize: '11px', bgcolor: '#eff6ff', color: '#1e40af' }}
+                    />
+                  </TableCell>
+                  <TableCell align="right" sx={{ fontSize: '12px', color: '#475569' }}>
+                    <div style={{ fontWeight: 700 }}>{fmtUSD(acct.openingBalanceUSD || 0)}</div>
+                    {(Number(acct.openingBalanceFC) || 0) !== 0 && (
+                      <div style={{ fontSize: '11px', color: '#64748b' }}>{fmtFC(acct.openingBalanceFC)}</div>
+                    )}
+                    {acct.openingBalanceDate && (
+                      <div style={{ fontSize: '10px', color: '#94a3b8' }}>
+                        as of {toInputDate(acct.openingBalanceDate)}
+                      </div>
+                    )}
+                  </TableCell>
+                  <TableCell align="right">
+                    <div
+                      style={{
+                        fontWeight: 800,
+                        fontSize: '13px',
+                        color: liveUSD < 0 ? '#dc2626' : '#15803d',
+                      }}
+                    >
+                      {fmtUSD(liveUSD)}
+                    </div>
+                    {(liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && (
+                      <div
+                        style={{
+                          fontWeight: 700,
+                          fontSize: '11.5px',
+                          color: liveFC < 0 ? '#dc2626' : '#1e3a8a',
+                        }}
+                      >
+                        {fmtFC(liveFC)}
+                      </div>
+                    )}
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: '#0369a1' }}>
+                    {formatFeeRuleLabel(acct, 'deposit')}
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 600, color: '#b45309' }}>
+                    {formatFeeRuleLabel(acct, 'withdrawal')}
+                  </TableCell>
+                  <TableCell>
+                    <Chip
+                      size="small"
+                      label={acct.isActive ? 'Active' : 'Inactive'}
+                      sx={{
+                        fontWeight: 700,
+                        fontSize: '11px',
+                        bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
+                        color: acct.isActive ? '#166534' : '#64748b',
+                      }}
+                    />
+                  </TableCell>
+                  {canManage && (
+                    <TableCell align="center">
+                      <Tooltip title="Edit Account, Opening Balance & Fee Rules">
+                        <IconButton size="small" onClick={() => handleOpenEdit(acct)}>
+                          <EditIcon fontSize="small" sx={{ color: '#1e3a8a' }} />
+                        </IconButton>
+                      </Tooltip>
+                      <Tooltip title="Delete Account (blocked if used in history)">
+                        <IconButton size="small" onClick={() => handleDelete(acct)}>
+                          <DeleteIcon fontSize="small" sx={{ color: '#dc2626' }} />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
+                  )}
+                </TableRow>
+              );
+            })}
             {!loading && accounts.length === 0 && (
               <TableRow>
-                <TableCell colSpan={7} align="center" sx={{ py: 3, color: '#64748b' }}>
+                <TableCell colSpan={canManage ? 9 : 8} align="center" sx={{ py: 3, color: '#64748b' }}>
                   No bank or mobile-money accounts configured yet. Click &quot;Initialize SOFI / TMB / WHISH / RAWBANK&quot; or &quot;Add Account&quot;.
                 </TableCell>
               </TableRow>
@@ -381,6 +522,48 @@ function BankAccountsManager({ userName = 'Admin' }) {
                     <MenuItem value="BOTH">USD &amp; FC</MenuItem>
                   </Select>
                 </FormControl>
+              </Grid>
+
+              <Grid item xs={12}>
+                <Divider textAlign="left">
+                  <Typography variant="caption" sx={{ fontWeight: 800, color: '#15803d' }}>
+                    INITIAL OPENING BALANCE (ENTERED ONCE — AUTO-UPDATES FROM TRANSACTIONS)
+                  </Typography>
+                </Divider>
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  inputProps={{ step: '0.01' }}
+                  label="Opening Balance ($)"
+                  value={form.openingBalanceUSD}
+                  onChange={(e) => setForm({ ...form, openingBalanceUSD: e.target.value })}
+                />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  inputProps={{ step: '1' }}
+                  label="Opening Balance (FC)"
+                  value={form.openingBalanceFC}
+                  onChange={(e) => setForm({ ...form, openingBalanceFC: e.target.value })}
+                />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="date"
+                  label="Effective Date (Optional)"
+                  InputLabelProps={{ shrink: true }}
+                  helperText="Leave blank to roll all history, or set date of opening balance"
+                  value={form.openingBalanceDate}
+                  onChange={(e) => setForm({ ...form, openingBalanceDate: e.target.value })}
+                />
               </Grid>
 
               <Grid item xs={12}>

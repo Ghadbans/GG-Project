@@ -3766,7 +3766,7 @@ __webpack_require__.d(__webpack_exports__, {
   mw: () => (/* binding */ parseCleanNumber)
 });
 
-// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, LEGACY_EXCLUDED_CARRY_FORWARD_NOTES, QUICK_PRESETS, buildEffectiveQuickPresets, filterCarryForwardRows, isLegacyExcludedCarryForwardNote, round2
+// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, LEGACY_EXCLUDED_CARRY_FORWARD_NOTES, QUICK_PRESETS, buildEffectiveQuickPresets, filterCarryForwardRows, isBankMobileRow, isLegacyExcludedCarryForwardNote, round2
 
 // EXTERNAL MODULE: ./node_modules/react/index.js
 var react = __webpack_require__(96540);
@@ -3881,7 +3881,14 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 
 var BANK_ACCOUNT_KEYWORDS = ['WHISH', 'TMB', 'SOFI', 'RAWBANK', 'BANK', 'EQUITY', 'ILLICOCASH', 'MPESA', 'AIRTEL', 'ORANGE'];
-var ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+
+// Rule 169: Bank / Mobile Money balances are auto-calculated (Rate -> Bank & Mobile Money Accounts Manager).
+// Today's Cash manually manages ONLY Physical Cash and POS floats.
+var ACCOUNT_TYPES = ['Physical Cash', 'POS'];
+var ALL_KNOWN_ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+function isBankMobileRow(row) {
+  return inferCashAccountType(row) === 'Bank / Mobile Money';
+}
 var QUICK_PRESETS = (/* unused pure expression or super */ null && ([{
   label: '+ Physical Cash',
   accountType: 'Physical Cash',
@@ -3898,7 +3905,7 @@ function isLegacyExcludedCarryForwardNote(note) {
   return LEGACY_EXCLUDED_CARRY_FORWARD_NOTES.some(kw => upper === kw || new RegExp("\\b".concat(kw, "\\b"), 'i').test(upper));
 }
 function buildEffectiveQuickPresets() {
-  var activeBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var _unusedBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
   var activePosTerminals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   var base = [{
     label: '+ Physical Cash',
@@ -3933,22 +3940,8 @@ function buildEffectiveQuickPresets() {
       posTerminalName: ''
     });
   }
-  var seen = new Set();
-  if (Array.isArray(activeBankAccounts)) {
-    activeBankAccounts.forEach(acct => {
-      if ((acct === null || acct === void 0 ? void 0 : acct.isActive) === false) return;
-      var nm = String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase();
-      if (nm && !seen.has(nm)) {
-        seen.add(nm);
-        base.push({
-          label: "+ ".concat(nm),
-          accountType: 'Bank / Mobile Money',
-          note: nm,
-          bankAccountId: String(acct._id || '')
-        });
-      }
-    });
-  }
+
+  // Rule 169: Bank / Mobile Money chips intentionally removed (auto-calculated & locked).
   return base;
 }
 function filterCarryForwardRows(rawAmount) {
@@ -3963,17 +3956,21 @@ function filterCarryForwardRows(rawAmount) {
   });
   var carried = [];
   var skippedNotes = [];
+  (Array.isArray(rawAmount) ? rawAmount : []).forEach(raw => {
+    if (isBankMobileRow(raw)) {
+      skippedNotes.push(String((raw === null || raw === void 0 ? void 0 : raw.note) || 'BANK').trim().toUpperCase());
+    }
+  });
   hydrated.forEach(r => {
     var noteUpper = String(r.note || '').trim().toUpperCase();
     if (isLegacyExcludedCarryForwardNote(noteUpper)) {
       skippedNotes.push(noteUpper);
       return;
     }
-    var matchedBankId = activeMap.get(noteUpper);
+    if (activeMap.has(noteUpper) || r.accountType === 'Bank / Mobile Money') return; // auto-managed
     carried.push(_objectSpread(_objectSpread({}, r), {}, {
       idRow: (0,v4/* default */.A)(),
-      accountType: matchedBankId ? 'Bank / Mobile Money' : r.accountType,
-      bankAccountId: matchedBankId || r.bankAccountId || '',
+      bankAccountId: '',
       rate: rate || 2300
     }));
   });
@@ -4013,7 +4010,7 @@ function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
   if (row.posTerminalId || row.posTerminalName) return 'POS';
   var explicit = String(row.accountType || '').trim();
-  if (ACCOUNT_TYPES.includes(explicit)) return explicit;
+  if (ALL_KNOWN_ACCOUNT_TYPES.includes(explicit)) return explicit;
   var noteUpper = String(row.note || '').trim().toUpperCase();
   if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (BANK_ACCOUNT_KEYWORDS.some(kw => noteUpper === kw || noteUpper.startsWith("".concat(kw, " ")) || noteUpper.includes(kw))) {
@@ -4078,7 +4075,8 @@ function computeDualCashSummary(rows) {
 }
 function hydrateRowsForEdit(rawAmount) {
   if (!Array.isArray(rawAmount)) return [];
-  return rawAmount.map(item => {
+  // Rule 169: legacy manual Bank / Mobile Money rows are not editable here (auto-calculated).
+  return rawAmount.filter(item => !isBankMobileRow(item)).map(item => {
     var fc = parseCleanNumber(item === null || item === void 0 ? void 0 : item.amountFC);
     var hasExplicitUsd = (item === null || item === void 0 ? void 0 : item.amountUsd) !== undefined && (item === null || item === void 0 ? void 0 : item.amountUsd) !== null && (item === null || item === void 0 ? void 0 : item.amountUsd) !== '';
     var usd = hasExplicitUsd ? parseCleanNumber(item.amountUsd) : fc === 0 ? parseCleanNumber(item === null || item === void 0 ? void 0 : item.total) : 0;
@@ -4237,7 +4235,7 @@ function DailyCashModal(_ref) {
           }
           if (mounted) setCashList(docs);
 
-          // 2b. Load active Bank & Mobile Money accounts + active POS Terminals dynamically
+          // 2b. Load active Bank & Mobile Money accounts (used only to block/skip auto-managed rows) + active POS Terminals
           try {
             var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true")).catch(() => null), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => null)]),
               _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
@@ -4569,11 +4567,9 @@ function DailyCashModal(_ref) {
         if (trimmed === 'POS') {
           current.accountType = 'POS';
           current.bankAccountId = '';
-        } else if (matchedActiveBank) {
-          current.accountType = 'Bank / Mobile Money';
-          current.bankAccountId = String(matchedActiveBank._id || '');
-        } else if (BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
-          current.accountType = 'Bank / Mobile Money';
+        } else if (matchedActiveBank || BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
+          react_toastify_esm/* toast */.oR.warning('Bank / Mobile Money balances are auto-calculated. Manage them in Rate → Bank & Mobile Money Accounts Manager.');
+          current.note = '';
         }
       }
       current.rate = rate || 2300;
@@ -4593,6 +4589,11 @@ function DailyCashModal(_ref) {
       }
       if (activeMode === 'create' && existingSameDayDoc) {
         react_toastify_esm/* toast */.oR.warning("A cash sheet already exists for ".concat(dayjs_min_default()(cashDate).format('DD/MM/YYYY'), ". Click \"Edit Existing Sheet\" instead."));
+        return;
+      }
+      var blockedBank = rows.find(r => isBankMobileRow(r));
+      if (blockedBank) {
+        react_toastify_esm/* toast */.oR.error('Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Rate → Bank & Mobile Money Accounts Manager).');
         return;
       }
       setSaving(true);
@@ -4883,13 +4884,22 @@ function DailyCashModal(_ref) {
         opacity: 0.85
       }
     }
-  })), dynamicBankAccounts.length === 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  })), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Bank / Mobile Money: Auto-Calculated (Locked)",
+    sx: {
+      bgcolor: '#ede9fe',
+      color: '#5b21b6',
+      fontWeight: 700,
+      fontSize: '11px'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     sx: {
       color: '#64748b',
       fontStyle: 'italic'
     }
-  }, "(Add Bank / Mobile Money accounts in Rate \u2192 Bank & Mobile Money Accounts Manager)")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, "Managed in Rate \u2192 Bank & Mobile Money Accounts Manager")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     sx: {
       minHeight: 240,
       maxHeight: 400,

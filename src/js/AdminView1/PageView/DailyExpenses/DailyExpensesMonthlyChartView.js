@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
 import { LineChart } from '@mui/x-charts/LineChart';
 import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers';
@@ -52,6 +53,7 @@ function DailyExpensesMonthlyChartView() {
   const [yearExpensesTotal, setYearExpensesTotal] = useState(() => new Date());
   const [categories, setCategories] = useState([]);
   const [dashboardSummary, setDashboardSummary] = useState(null);
+  const [bankBalances, setBankBalances] = useState([]);
 
   const selectedYearStr = dayjs(yearExpensesTotal).format('YYYY');
 
@@ -81,6 +83,12 @@ function DailyExpensesMonthlyChartView() {
             : []
         );
         setDashboardSummary(dashResponse?.data?.data || null);
+        try {
+          const bankRes = await axios.get(`${ENDPOINT_URL}/bank-accounts/balances?activeOnly=true`);
+          if (mounted) setBankBalances(Array.isArray(bankRes?.data?.data) ? bankRes.data.data : []);
+        } catch (_) {
+          if (mounted) setBankBalances([]);
+        }
       } catch (error) {
         console.error('Error loading monthly expenses overview:', error);
       }
@@ -163,6 +171,39 @@ function DailyExpensesMonthlyChartView() {
 
   return (
     <Box sx={{ width: '100%' }}>
+      {/* Rule 169: Live Bank & Mobile Money balances (auto-calculated, locked, read-only) */}
+      {bankBalances.length > 0 && (
+        <Paper variant="outlined" sx={{ p: 1.5, mb: 2, borderColor: '#c4b5fd', bgcolor: '#faf5ff' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1, flexWrap: 'wrap' }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#5b21b6' }}>
+              Live Bank &amp; Mobile Money Accounts
+            </Typography>
+            <Chip
+              size="small"
+              label="🔒 Locked · Auto-Calculated"
+              sx={{ bgcolor: '#ede9fe', color: '#5b21b6', fontWeight: 700, fontSize: '10.5px' }}
+            />
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
+            {bankBalances.map((b) => (
+              <Box key={b._id || b.name} sx={{ border: '1px solid #ddd6fe', bgcolor: '#fff', borderRadius: '8px', px: 1.5, py: 0.75, minWidth: 170 }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: '#334155' }}>{b.name}</Typography>
+                <Typography variant="body2" sx={{ fontWeight: 800, color: (b.liveBalanceUSD || 0) < 0 ? '#dc2626' : '#15803d' }}>
+                  {fmtUsd(b.liveBalanceUSD)}
+                </Typography>
+                {(Number(b.liveBalanceFC) || 0) !== 0 && (
+                  <Typography variant="caption" sx={{ color: '#1e3a8a', fontWeight: 700 }}>
+                    FC {(Number(b.liveBalanceFC) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </Typography>
+                )}
+                <Typography variant="caption" sx={{ display: 'block', color: '#94a3b8' }}>
+                  Opening {fmtUsd(b.openingBalanceUSD)}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Paper>
+      )}
       {/* Year Selector & Reconciliation KPI Strip */}
       <Grid container spacing={2} alignItems="center" sx={{ mb: 2 }}>
         <Grid item xs={12} sm={3}>

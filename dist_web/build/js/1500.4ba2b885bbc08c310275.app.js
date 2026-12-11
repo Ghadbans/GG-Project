@@ -290,10 +290,14 @@ function GrantAccessUpdateView() {
     _useState22 = _slicedToArray(_useState21, 2),
     posViewAllTerminals = _useState22[0],
     setPosViewAllTerminals = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState24 = _slicedToArray(_useState23, 2),
-    branchOptions = _useState24[0],
-    setBranchOptions = _useState24[1];
+    manageBankAccounts = _useState24[0],
+    setManageBankAccounts = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState26 = _slicedToArray(_useState25, 2),
+    branchOptions = _useState26[0],
+    setBranchOptions = _useState26[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchBranches = /*#__PURE__*/function () {
       var _ref8 = _asyncToGenerator(function* () {
@@ -331,6 +335,7 @@ function GrantAccessUpdateView() {
           setInvoiceSignStamp(res.data.data.invoiceSignStamp || false);
           setInspectionReport(res.data.data.inspectionReport || false);
           setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
+          setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
           var fetchedModules = res.data.data.modules;
           if (!fetchedModules.find(m => m.moduleName === 'Purchase-Order')) {
             fetchedModules.push({
@@ -501,18 +506,18 @@ function GrantAccessUpdateView() {
     updateModule[i].access[type] = !updateModule[i].access[type];
     setModules(updateModule);
   };
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState26 = _slicedToArray(_useState25, 2),
-    loading = _useState26[0],
-    setLoading = _useState26[1];
   var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    loadingOpenModal = _useState28[0],
-    setLoadingOpenModal = _useState28[1];
+    loading = _useState28[0],
+    setLoading = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState30 = _slicedToArray(_useState29, 2),
-    ErrorOpenModal = _useState30[0],
-    setErrorOpenModal = _useState30[1];
+    loadingOpenModal = _useState30[0],
+    setLoadingOpenModal = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState32 = _slicedToArray(_useState31, 2),
+    ErrorOpenModal = _useState32[0],
+    setErrorOpenModal = _useState32[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -578,7 +583,8 @@ function GrantAccessUpdateView() {
         whatsappInvoice,
         invoiceSignStamp,
         inspectionReport,
-        posViewAllTerminals
+        posViewAllTerminals,
+        manageBankAccounts
       };
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/update-grantAccess/").concat(id), data);
@@ -830,6 +836,17 @@ function GrantAccessUpdateView() {
       onChange: e => setPosViewAllTerminals(e.target.checked)
     }),
     label: "View All POS Terminals & Reports: ".concat(posViewAllTerminals ? 'Granted' : 'Denied')
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    md: 3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      checked: manageBankAccounts,
+      onChange: e => setManageBankAccounts(e.target.checked)
+    }),
+    label: "Manage Bank & Mobile Money Accounts & Balances: ".concat(manageBankAccounts ? 'Granted' : 'Denied')
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,

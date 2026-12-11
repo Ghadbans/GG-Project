@@ -187,6 +187,7 @@ function GrantAccessFormView() {
   const [whatsappInvoice, setWhatsappInvoice] = useState(false);
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
+  const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
 
   useEffect(() => {
@@ -222,6 +223,7 @@ function GrantAccessFormView() {
     setUserId(selectedOptions?._id);
     const roleUpper = String(selectedOptions?.role || '').trim().toUpperCase();
     setPosViewAllTerminals(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setManageBankAccounts(roleUpper === 'ADMIN' || roleUpper === 'CEO');
   }
   const handleCheckBox = (i, type) => {
     const updateModule = [...modules]
@@ -297,7 +299,8 @@ function GrantAccessFormView() {
       marketing,
       whatsappInvoice,
       invoiceSignStamp,
-      posViewAllTerminals
+      posViewAllTerminals,
+      manageBankAccounts
     };
     setSaving('true')
     try {
@@ -524,6 +527,17 @@ function GrantAccessFormView() {
                             />
                           }
                           label={`View All POS Terminals & Reports: ${posViewAllTerminals ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={manageBankAccounts}
+                              onChange={(e) => setManageBankAccounts(e.target.checked)}
+                            />
+                          }
+                          label={`Manage Bank & Mobile Money Accounts & Balances: ${manageBankAccounts ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

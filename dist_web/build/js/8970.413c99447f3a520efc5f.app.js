@@ -715,7 +715,7 @@ __webpack_require__.d(__webpack_exports__, {
   mw: () => (/* binding */ parseCleanNumber)
 });
 
-// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, LEGACY_EXCLUDED_CARRY_FORWARD_NOTES, QUICK_PRESETS, buildEffectiveQuickPresets, filterCarryForwardRows, isLegacyExcludedCarryForwardNote, round2
+// UNUSED EXPORTS: ACCOUNT_TYPES, BANK_ACCOUNT_KEYWORDS, LEGACY_EXCLUDED_CARRY_FORWARD_NOTES, QUICK_PRESETS, buildEffectiveQuickPresets, filterCarryForwardRows, isBankMobileRow, isLegacyExcludedCarryForwardNote, round2
 
 // EXTERNAL MODULE: ./node_modules/react/index.js
 var react = __webpack_require__(96540);
@@ -830,7 +830,14 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 
 var BANK_ACCOUNT_KEYWORDS = ['WHISH', 'TMB', 'SOFI', 'RAWBANK', 'BANK', 'EQUITY', 'ILLICOCASH', 'MPESA', 'AIRTEL', 'ORANGE'];
-var ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+
+// Rule 169: Bank / Mobile Money balances are auto-calculated (Rate -> Bank & Mobile Money Accounts Manager).
+// Today's Cash manually manages ONLY Physical Cash and POS floats.
+var ACCOUNT_TYPES = ['Physical Cash', 'POS'];
+var ALL_KNOWN_ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
+function isBankMobileRow(row) {
+  return inferCashAccountType(row) === 'Bank / Mobile Money';
+}
 var QUICK_PRESETS = (/* unused pure expression or super */ null && ([{
   label: '+ Physical Cash',
   accountType: 'Physical Cash',
@@ -847,7 +854,7 @@ function isLegacyExcludedCarryForwardNote(note) {
   return LEGACY_EXCLUDED_CARRY_FORWARD_NOTES.some(kw => upper === kw || new RegExp("\\b".concat(kw, "\\b"), 'i').test(upper));
 }
 function buildEffectiveQuickPresets() {
-  var activeBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var _unusedBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
   var activePosTerminals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   var base = [{
     label: '+ Physical Cash',
@@ -882,22 +889,8 @@ function buildEffectiveQuickPresets() {
       posTerminalName: ''
     });
   }
-  var seen = new Set();
-  if (Array.isArray(activeBankAccounts)) {
-    activeBankAccounts.forEach(acct => {
-      if ((acct === null || acct === void 0 ? void 0 : acct.isActive) === false) return;
-      var nm = String((acct === null || acct === void 0 ? void 0 : acct.name) || '').trim().toUpperCase();
-      if (nm && !seen.has(nm)) {
-        seen.add(nm);
-        base.push({
-          label: "+ ".concat(nm),
-          accountType: 'Bank / Mobile Money',
-          note: nm,
-          bankAccountId: String(acct._id || '')
-        });
-      }
-    });
-  }
+
+  // Rule 169: Bank / Mobile Money chips intentionally removed (auto-calculated & locked).
   return base;
 }
 function filterCarryForwardRows(rawAmount) {
@@ -912,17 +905,21 @@ function filterCarryForwardRows(rawAmount) {
   });
   var carried = [];
   var skippedNotes = [];
+  (Array.isArray(rawAmount) ? rawAmount : []).forEach(raw => {
+    if (isBankMobileRow(raw)) {
+      skippedNotes.push(String((raw === null || raw === void 0 ? void 0 : raw.note) || 'BANK').trim().toUpperCase());
+    }
+  });
   hydrated.forEach(r => {
     var noteUpper = String(r.note || '').trim().toUpperCase();
     if (isLegacyExcludedCarryForwardNote(noteUpper)) {
       skippedNotes.push(noteUpper);
       return;
     }
-    var matchedBankId = activeMap.get(noteUpper);
+    if (activeMap.has(noteUpper) || r.accountType === 'Bank / Mobile Money') return; // auto-managed
     carried.push(_objectSpread(_objectSpread({}, r), {}, {
       idRow: (0,v4/* default */.A)(),
-      accountType: matchedBankId ? 'Bank / Mobile Money' : r.accountType,
-      bankAccountId: matchedBankId || r.bankAccountId || '',
+      bankAccountId: '',
       rate: rate || 2300
     }));
   });
@@ -962,7 +959,7 @@ function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
   if (row.posTerminalId || row.posTerminalName) return 'POS';
   var explicit = String(row.accountType || '').trim();
-  if (ACCOUNT_TYPES.includes(explicit)) return explicit;
+  if (ALL_KNOWN_ACCOUNT_TYPES.includes(explicit)) return explicit;
   var noteUpper = String(row.note || '').trim().toUpperCase();
   if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (BANK_ACCOUNT_KEYWORDS.some(kw => noteUpper === kw || noteUpper.startsWith("".concat(kw, " ")) || noteUpper.includes(kw))) {
@@ -1027,7 +1024,8 @@ function computeDualCashSummary(rows) {
 }
 function hydrateRowsForEdit(rawAmount) {
   if (!Array.isArray(rawAmount)) return [];
-  return rawAmount.map(item => {
+  // Rule 169: legacy manual Bank / Mobile Money rows are not editable here (auto-calculated).
+  return rawAmount.filter(item => !isBankMobileRow(item)).map(item => {
     var fc = parseCleanNumber(item === null || item === void 0 ? void 0 : item.amountFC);
     var hasExplicitUsd = (item === null || item === void 0 ? void 0 : item.amountUsd) !== undefined && (item === null || item === void 0 ? void 0 : item.amountUsd) !== null && (item === null || item === void 0 ? void 0 : item.amountUsd) !== '';
     var usd = hasExplicitUsd ? parseCleanNumber(item.amountUsd) : fc === 0 ? parseCleanNumber(item === null || item === void 0 ? void 0 : item.total) : 0;
@@ -1186,7 +1184,7 @@ function DailyCashModal(_ref) {
           }
           if (mounted) setCashList(docs);
 
-          // 2b. Load active Bank & Mobile Money accounts + active POS Terminals dynamically
+          // 2b. Load active Bank & Mobile Money accounts (used only to block/skip auto-managed rows) + active POS Terminals
           try {
             var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true")).catch(() => null), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => null)]),
               _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
@@ -1518,11 +1516,9 @@ function DailyCashModal(_ref) {
         if (trimmed === 'POS') {
           current.accountType = 'POS';
           current.bankAccountId = '';
-        } else if (matchedActiveBank) {
-          current.accountType = 'Bank / Mobile Money';
-          current.bankAccountId = String(matchedActiveBank._id || '');
-        } else if (BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
-          current.accountType = 'Bank / Mobile Money';
+        } else if (matchedActiveBank || BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
+          react_toastify_esm/* toast */.oR.warning('Bank / Mobile Money balances are auto-calculated. Manage them in Rate → Bank & Mobile Money Accounts Manager.');
+          current.note = '';
         }
       }
       current.rate = rate || 2300;
@@ -1542,6 +1538,11 @@ function DailyCashModal(_ref) {
       }
       if (activeMode === 'create' && existingSameDayDoc) {
         react_toastify_esm/* toast */.oR.warning("A cash sheet already exists for ".concat(dayjs_min_default()(cashDate).format('DD/MM/YYYY'), ". Click \"Edit Existing Sheet\" instead."));
+        return;
+      }
+      var blockedBank = rows.find(r => isBankMobileRow(r));
+      if (blockedBank) {
+        react_toastify_esm/* toast */.oR.error('Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Rate → Bank & Mobile Money Accounts Manager).');
         return;
       }
       setSaving(true);
@@ -1832,13 +1833,22 @@ function DailyCashModal(_ref) {
         opacity: 0.85
       }
     }
-  })), dynamicBankAccounts.length === 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  })), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Bank / Mobile Money: Auto-Calculated (Locked)",
+    sx: {
+      bgcolor: '#ede9fe',
+      color: '#5b21b6',
+      fontWeight: 700,
+      fontSize: '11px'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     sx: {
       color: '#64748b',
       fontStyle: 'italic'
     }
-  }, "(Add Bank / Mobile Money accounts in Rate \u2192 Bank & Mobile Money Accounts Manager)")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, "Managed in Rate \u2192 Bank & Mobile Money Accounts Manager")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     sx: {
       minHeight: 240,
       maxHeight: 400,
@@ -2352,6 +2362,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 var ALL_TWELVE_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 function fmtUsd(val) {
   var n = Number(val) || 0;
@@ -2378,6 +2389,10 @@ function DailyExpensesMonthlyChartView() {
     _useState8 = _slicedToArray(_useState7, 2),
     dashboardSummary = _useState8[0],
     setDashboardSummary = _useState8[1];
+  var _useState9 = (0,react.useState)([]),
+    _useState0 = _slicedToArray(_useState9, 2),
+    bankBalances = _useState0[0],
+    setBankBalances = _useState0[1];
   var selectedYearStr = dayjs_min_default()(yearExpensesTotal).format('YYYY');
   (0,react.useEffect)(() => {
     var mounted = true;
@@ -2395,6 +2410,13 @@ function DailyExpensesMonthlyChartView() {
           setMonthExpensesTotal(allExp.filter(row => dayjs_min_default()(row === null || row === void 0 ? void 0 : row.expenseDate).format('YYYY') === selectedYearStr));
           setCategories(Array.isArray(categoryResponse === null || categoryResponse === void 0 || (_categoryResponse$dat = categoryResponse.data) === null || _categoryResponse$dat === void 0 ? void 0 : _categoryResponse$dat.data) ? categoryResponse.data.data : []);
           setDashboardSummary((dashResponse === null || dashResponse === void 0 || (_dashResponse$data = dashResponse.data) === null || _dashResponse$data === void 0 ? void 0 : _dashResponse$data.data) || null);
+          try {
+            var _bankRes$data;
+            var bankRes = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts/balances?activeOnly=true"));
+            if (mounted) setBankBalances(Array.isArray(bankRes === null || bankRes === void 0 || (_bankRes$data = bankRes.data) === null || _bankRes$data === void 0 ? void 0 : _bankRes$data.data) ? bankRes.data.data : []);
+          } catch (_) {
+            if (mounted) setBankBalances([]);
+          }
         } catch (error) {
           console.error('Error loading monthly expenses overview:', error);
         }
@@ -2469,7 +2491,81 @@ function DailyExpensesMonthlyChartView() {
     sx: {
       width: '100%'
     }
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, bankBalances.length > 0 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.5,
+      mb: 2,
+      borderColor: '#c4b5fd',
+      bgcolor: '#faf5ff'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      mb: 1,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 800,
+      color: '#5b21b6'
+    }
+  }, "Live Bank & Mobile Money Accounts"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "\uD83D\uDD12 Locked \xB7 Auto-Calculated",
+    sx: {
+      bgcolor: '#ede9fe',
+      color: '#5b21b6',
+      fontWeight: 700,
+      fontSize: '10.5px'
+    }
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.5,
+      flexWrap: 'wrap'
+    }
+  }, bankBalances.map(b => /*#__PURE__*/react.createElement(Box/* default */.A, {
+    key: b._id || b.name,
+    sx: {
+      border: '1px solid #ddd6fe',
+      bgcolor: '#fff',
+      borderRadius: '8px',
+      px: 1.5,
+      py: 0.75,
+      minWidth: 170
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 800,
+      color: '#334155'
+    }
+  }, b.name), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      fontWeight: 800,
+      color: (b.liveBalanceUSD || 0) < 0 ? '#dc2626' : '#15803d'
+    }
+  }, fmtUsd(b.liveBalanceUSD)), (Number(b.liveBalanceFC) || 0) !== 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#1e3a8a',
+      fontWeight: 700
+    }
+  }, "FC ", (Number(b.liveBalanceFC) || 0).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      display: 'block',
+      color: '#94a3b8'
+    }
+  }, "Opening ", fmtUsd(b.openingBalanceUSD)))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 2,
     alignItems: "center",
@@ -3084,6 +3180,11 @@ function DailyExpenseAdminView() {
     _useState36 = DailyExpenseAdminView_slicedToArray(_useState35, 2),
     grantAccessDoc = _useState36[0],
     setGrantAccessDoc = _useState36[1];
+  // Rule 169: Auto-calculated, locked Bank & Mobile Money balances (opening + payments - expenses/purchases/payroll)
+  var _useState37 = (0,react.useState)([]),
+    _useState38 = DailyExpenseAdminView_slicedToArray(_useState37, 2),
+    bankBalances = _useState38[0],
+    setBankBalances = _useState38[1];
   var fetchCashData = /*#__PURE__*/function () {
     var _ref10 = DailyExpenseAdminView_asyncToGenerator(function* () {
       try {
@@ -3221,6 +3322,28 @@ function DailyExpenseAdminView() {
     fetchItemPurchaseForDate(startDate);
   }, [startDate, fetchItemPurchaseForDate]); // startDate is always defined (initialized at top)
 
+  // Rule 169: fetch auto-calculated bank balances for the selected day (re-run when transactions change)
+  (0,react.useEffect)(() => {
+    var mounted = true;
+    var loadBankBalances = /*#__PURE__*/function () {
+      var _ref14 = DailyExpenseAdminView_asyncToGenerator(function* () {
+        try {
+          var _res$data2;
+          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts/balances?date=").concat(dayjs_min_default()(startDate).format('YYYY-MM-DD'), "&activeOnly=true"));
+          if (mounted) setBankBalances(Array.isArray((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : []);
+        } catch (err) {
+          if (mounted) setBankBalances([]);
+        }
+      });
+      return function loadBankBalances() {
+        return _ref14.apply(this, arguments);
+      };
+    }();
+    loadBankBalances();
+    return () => {
+      mounted = false;
+    };
+  }, [startDate, (payment || []).length, (expenses || []).length, (itemPurchaseInfo || []).length, (payRoll || []).length]);
   var itemPurchase = [];
   itemPurchaseInfo.forEach(row => {
     itemPurchase.push({
@@ -3278,20 +3401,20 @@ function DailyExpenseAdminView() {
     }
     setFilteredData(headers);
   }, [startDate, endDate]);
-  var _useState37 = (0,react.useState)([]),
-    _useState38 = DailyExpenseAdminView_slicedToArray(_useState37, 2),
-    expensesFiltered = _useState38[0],
-    setExpensesFiltered = _useState38[1];
-  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
-  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState39 = (0,react.useState)([]),
     _useState40 = DailyExpenseAdminView_slicedToArray(_useState39, 2),
-    payRollFiltered = _useState40[0],
-    setPayRollFiltered = _useState40[1];
+    expensesFiltered = _useState40[0],
+    setExpensesFiltered = _useState40[1];
+  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
+  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState41 = (0,react.useState)([]),
     _useState42 = DailyExpenseAdminView_slicedToArray(_useState41, 2),
-    posFiltered = _useState42[0],
-    setPosFiltered = _useState42[1];
+    payRollFiltered = _useState42[0],
+    setPayRollFiltered = _useState42[1];
+  var _useState43 = (0,react.useState)([]),
+    _useState44 = DailyExpenseAdminView_slicedToArray(_useState43, 2),
+    posFiltered = _useState44[0],
+    setPosFiltered = _useState44[1];
   // Expenses Filter
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
@@ -3327,8 +3450,8 @@ function DailyExpenseAdminView() {
       } else {
         // Fallback: item has no payments array — only count if explicitly paid and in cash scope
         if (cashScope !== 'BANK' && (item.isPaid || item.status === 'Paid') && dayjs_min_default()(item.itemPurchaseDate).format('YYYY-MM-DD') === tgtStr) {
-          var _ref14, _item$totalUSD, _item$totalFC;
-          paymentUSD = parseFloat((_ref14 = (_item$totalUSD = item.totalUSD) !== null && _item$totalUSD !== void 0 ? _item$totalUSD : item.total) !== null && _ref14 !== void 0 ? _ref14 : 0) || 0;
+          var _ref15, _item$totalUSD, _item$totalFC;
+          paymentUSD = parseFloat((_ref15 = (_item$totalUSD = item.totalUSD) !== null && _item$totalUSD !== void 0 ? _item$totalUSD : item.total) !== null && _ref15 !== void 0 ? _ref15 : 0) || 0;
           paymentFC = parseFloat((_item$totalFC = item.totalFC) !== null && _item$totalFC !== void 0 ? _item$totalFC : 0) || 0;
           modesSet.add('Cash');
         }
@@ -3391,42 +3514,42 @@ function DailyExpenseAdminView() {
     });
     setPosFiltered(totalExpenses);
   }, [startDate, endDate, posInfo]);
-  var _useState43 = (0,react.useState)(false),
-    _useState44 = DailyExpenseAdminView_slicedToArray(_useState43, 2),
-    open = _useState44[0],
-    setOpen = _useState44[1];
   var _useState45 = (0,react.useState)(false),
     _useState46 = DailyExpenseAdminView_slicedToArray(_useState45, 2),
-    openStatus = _useState46[0],
-    setOpenStatus = _useState46[1];
+    open = _useState46[0],
+    setOpen = _useState46[1];
   var _useState47 = (0,react.useState)(false),
     _useState48 = DailyExpenseAdminView_slicedToArray(_useState47, 2),
-    openOption = _useState48[0],
-    setOpenOption = _useState48[1];
+    openStatus = _useState48[0],
+    setOpenStatus = _useState48[1];
   var _useState49 = (0,react.useState)(false),
     _useState50 = DailyExpenseAdminView_slicedToArray(_useState49, 2),
-    openNextDay = _useState50[0],
-    setOpenNextDay = _useState50[1];
-  var _useState51 = (0,react.useState)(null),
+    openOption = _useState50[0],
+    setOpenOption = _useState50[1];
+  var _useState51 = (0,react.useState)(false),
     _useState52 = DailyExpenseAdminView_slicedToArray(_useState51, 2),
-    viewId = _useState52[0],
-    setViewId = _useState52[1];
+    openNextDay = _useState52[0],
+    setOpenNextDay = _useState52[1];
   var _useState53 = (0,react.useState)(null),
     _useState54 = DailyExpenseAdminView_slicedToArray(_useState53, 2),
-    viewIdStatus = _useState54[0],
-    setViewIdStatus = _useState54[1];
-  var _useState55 = (0,react.useState)(false),
+    viewId = _useState54[0],
+    setViewId = _useState54[1];
+  var _useState55 = (0,react.useState)(null),
     _useState56 = DailyExpenseAdminView_slicedToArray(_useState55, 2),
-    loading = _useState56[0],
-    setLoading = _useState56[1];
+    viewIdStatus = _useState56[0],
+    setViewIdStatus = _useState56[1];
   var _useState57 = (0,react.useState)(false),
     _useState58 = DailyExpenseAdminView_slicedToArray(_useState57, 2),
-    loadingOpenModal = _useState58[0],
-    setLoadingOpenModal = _useState58[1];
+    loading = _useState58[0],
+    setLoading = _useState58[1];
   var _useState59 = (0,react.useState)(false),
     _useState60 = DailyExpenseAdminView_slicedToArray(_useState59, 2),
-    ErrorOpenModal = _useState60[0],
-    setErrorOpenModal = _useState60[1];
+    loadingOpenModal = _useState60[0],
+    setLoadingOpenModal = _useState60[1];
+  var _useState61 = (0,react.useState)(false),
+    _useState62 = DailyExpenseAdminView_slicedToArray(_useState61, 2),
+    ErrorOpenModal = _useState62[0],
+    setErrorOpenModal = _useState62[1];
   var handleOpenView = id => {
     setOpen(true);
     setViewId(id);
@@ -3458,7 +3581,7 @@ function DailyExpenseAdminView() {
   };
   (0,react.useEffect)(() => {
     var fetchId = /*#__PURE__*/function () {
-      var _ref15 = DailyExpenseAdminView_asyncToGenerator(function* () {
+      var _ref16 = DailyExpenseAdminView_asyncToGenerator(function* () {
         if (viewId !== null) {
           try {
             var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-cash/").concat(viewId));
@@ -3470,30 +3593,30 @@ function DailyExpenseAdminView() {
         }
       });
       return function fetchId() {
-        return _ref15.apply(this, arguments);
+        return _ref16.apply(this, arguments);
       };
     }();
     fetchId();
   }, [viewId]);
-  var _useState61 = (0,react.useState)(''),
-    _useState62 = DailyExpenseAdminView_slicedToArray(_useState61, 2),
-    statusInfo = _useState62[0],
-    setStatusInfo = _useState62[1];
-  var _useState63 = (0,react.useState)(0),
+  var _useState63 = (0,react.useState)(''),
     _useState64 = DailyExpenseAdminView_slicedToArray(_useState63, 2),
-    restInfoFC = _useState64[0],
-    setRestInfoFc = _useState64[1];
+    statusInfo = _useState64[0],
+    setStatusInfo = _useState64[1];
   var _useState65 = (0,react.useState)(0),
     _useState66 = DailyExpenseAdminView_slicedToArray(_useState65, 2),
-    restInfoUSD = _useState66[0],
-    setRestInfoUSD = _useState66[1];
+    restInfoFC = _useState66[0],
+    setRestInfoFc = _useState66[1];
   var _useState67 = (0,react.useState)(0),
     _useState68 = DailyExpenseAdminView_slicedToArray(_useState67, 2),
-    indexId = _useState68[0],
-    setIndexId = _useState68[1];
+    restInfoUSD = _useState68[0],
+    setRestInfoUSD = _useState68[1];
+  var _useState69 = (0,react.useState)(0),
+    _useState70 = DailyExpenseAdminView_slicedToArray(_useState69, 2),
+    indexId = _useState70[0],
+    setIndexId = _useState70[1];
   (0,react.useEffect)(() => {
     var fetchId = /*#__PURE__*/function () {
-      var _ref16 = DailyExpenseAdminView_asyncToGenerator(function* () {
+      var _ref17 = DailyExpenseAdminView_asyncToGenerator(function* () {
         if (viewIdStatus !== null) {
           try {
             var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-cash/").concat(viewIdStatus));
@@ -3507,7 +3630,7 @@ function DailyExpenseAdminView() {
         }
       });
       return function fetchId() {
-        return _ref16.apply(this, arguments);
+        return _ref17.apply(this, arguments);
       };
     }();
     fetchId();
@@ -3551,7 +3674,7 @@ function DailyExpenseAdminView() {
   };
   //Decision When loading finish
   var handleSubmitUpdate = /*#__PURE__*/function () {
-    var _ref17 = DailyExpenseAdminView_asyncToGenerator(function* (e) {
+    var _ref18 = DailyExpenseAdminView_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         cashDate,
@@ -3575,13 +3698,13 @@ function DailyExpenseAdminView() {
       }
     });
     return function handleSubmitUpdate(_x2) {
-      return _ref17.apply(this, arguments);
+      return _ref18.apply(this, arguments);
     };
   }();
-  var _useState69 = (0,react.useState)([]),
-    _useState70 = DailyExpenseAdminView_slicedToArray(_useState69, 2),
-    filterTotal2 = _useState70[0],
-    setFilterTotal2 = _useState70[1];
+  var _useState71 = (0,react.useState)([]),
+    _useState72 = DailyExpenseAdminView_slicedToArray(_useState71, 2),
+    filterTotal2 = _useState72[0],
+    setFilterTotal2 = _useState72[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3591,10 +3714,10 @@ function DailyExpenseAdminView() {
     });
     setFilterTotal2(totalExpenses);
   }, [startDate, endDate, cash]);
-  var _useState71 = (0,react.useState)([]),
-    _useState72 = DailyExpenseAdminView_slicedToArray(_useState71, 2),
-    filterTotalPayment = _useState72[0],
-    setFilterTotalPayment = _useState72[1];
+  var _useState73 = (0,react.useState)([]),
+    _useState74 = DailyExpenseAdminView_slicedToArray(_useState73, 2),
+    filterTotalPayment = _useState74[0],
+    setFilterTotalPayment = _useState74[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3631,10 +3754,10 @@ function DailyExpenseAdminView() {
     });
   }, [filterTotalPayment, cashScope]);
   var filterCashRowByScope = item => {
+    // Rule 169: manual Today's Cash rows never include Bank / Mobile Money (auto-calculated & locked below)
     var acctType = (0,DailyCashModal/* inferCashAccountType */.ht)(item);
-    if (cashScope === 'CASH') return acctType !== 'Bank / Mobile Money';
-    if (cashScope === 'BANK') return acctType === 'Bank / Mobile Money';
-    return true;
+    if (cashScope === 'BANK') return false;
+    return acctType !== 'Bank / Mobile Money';
   };
   var totalDay = (scopedExpensesFiltered || []).reduce((sum, row) => {
     var amt = parseFloat(row === null || row === void 0 ? void 0 : row.amount) || 0;
@@ -3779,8 +3902,27 @@ function DailyExpenseAdminView() {
         });
       }
     });
-    return (0,DailyCashModal/* computeDualCashSummary */.lc)(scopedRows);
-  }, [filterTotal2, cashScope]);
+    var base = (0,DailyCashModal/* computeDualCashSummary */.lc)(scopedRows);
+    if (cashScope === 'CASH') return base;
+    var bankFC = 0;
+    var bankUSD = 0;
+    (bankBalances || []).forEach(b => {
+      bankFC += parseFloat(b === null || b === void 0 ? void 0 : b.dayOpeningFC) || 0;
+      bankUSD += parseFloat(b === null || b === void 0 ? void 0 : b.dayOpeningUSD) || 0;
+    });
+    bankFC = Math.round(bankFC * 100) / 100;
+    bankUSD = Math.round(bankUSD * 100) / 100;
+    return {
+      totalFC: Math.round((base.totalFC + bankFC) * 100) / 100,
+      totalUSD: Math.round((base.totalUSD + bankUSD) * 100) / 100,
+      buckets: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, base.buckets), {}, {
+        bankMobile: {
+          fc: bankFC,
+          usd: bankUSD
+        }
+      })
+    };
+  }, [filterTotal2, cashScope, bankBalances]);
   var totalCashUSD = openingCashSummary.totalUSD;
   var totalCashFC = openingCashSummary.totalFC;
   var totalItemPurchase = itemPurchaseFiltered.length > 0 ? itemPurchaseFiltered.reduce((sum, row) => sum + (parseFloat(row.paymentUSD) || 0), 0) : 0;
@@ -3797,10 +3939,10 @@ function DailyExpenseAdminView() {
   var returnAmountUSD = Number(returnUSD) + Number(restInfoUSD);
   var restFC = RemainingFC - returnAmountFC;
   var restUSD = RemainingUSD - returnAmountUSD;
-  var _useState73 = (0,react.useState)([]),
-    _useState74 = DailyExpenseAdminView_slicedToArray(_useState73, 2),
-    amount1 = _useState74[0],
-    setAmount1 = _useState74[1];
+  var _useState75 = (0,react.useState)([]),
+    _useState76 = DailyExpenseAdminView_slicedToArray(_useState75, 2),
+    amount1 = _useState76[0],
+    setAmount1 = _useState76[1];
   var addItem1 = () => {
     setAmount1([...amount1, {
       idRow: (0,v4/* default */.A)(),
@@ -3825,7 +3967,7 @@ function DailyExpenseAdminView() {
     setAmount1(list);
   };
   var handleSubmitUpdateReturn = /*#__PURE__*/function () {
-    var _ref18 = DailyExpenseAdminView_asyncToGenerator(function* (e) {
+    var _ref19 = DailyExpenseAdminView_asyncToGenerator(function* (e) {
       e.preventDefault();
       var status = '';
       if (restFC === 0 && restUSD === 0) {
@@ -3864,7 +4006,7 @@ function DailyExpenseAdminView() {
       }
     });
     return function handleSubmitUpdateReturn(_x3) {
-      return _ref18.apply(this, arguments);
+      return _ref19.apply(this, arguments);
     };
   }();
   var _React$useState = react.useState(true),
@@ -3889,22 +4031,22 @@ function DailyExpenseAdminView() {
     setValue3(changeValue);
     localStorage.setItem('TabViewExpensesMonthlyInfo', changeValue);
   };
-  var _useState75 = (0,react.useState)(''),
-    _useState76 = DailyExpenseAdminView_slicedToArray(_useState75, 2),
-    search = _useState76[0],
-    setSearch = _useState76[1];
   var _useState77 = (0,react.useState)(''),
     _useState78 = DailyExpenseAdminView_slicedToArray(_useState77, 2),
-    debouncedSearch = _useState78[0],
-    setDebouncedSearch = _useState78[1];
-  var _useState79 = (0,react.useState)(""),
+    search = _useState78[0],
+    setSearch = _useState78[1];
+  var _useState79 = (0,react.useState)(''),
     _useState80 = DailyExpenseAdminView_slicedToArray(_useState79, 2),
-    search2 = _useState80[0],
-    setSearch2 = _useState80[1];
-  var _useState81 = (0,react.useState)(''),
+    debouncedSearch = _useState80[0],
+    setDebouncedSearch = _useState80[1];
+  var _useState81 = (0,react.useState)(""),
     _useState82 = DailyExpenseAdminView_slicedToArray(_useState81, 2),
-    debouncedSearch2 = _useState82[0],
-    setDebouncedSearch2 = _useState82[1];
+    search2 = _useState82[0],
+    setSearch2 = _useState82[1];
+  var _useState83 = (0,react.useState)(''),
+    _useState84 = DailyExpenseAdminView_slicedToArray(_useState83, 2),
+    debouncedSearch2 = _useState84[0],
+    setDebouncedSearch2 = _useState84[1];
   (0,react.useEffect)(() => {
     var handler = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(handler);
@@ -3941,10 +4083,10 @@ function DailyExpenseAdminView() {
   var RowCash = props => {
     var _row$Create;
     var row = props.row;
-    var _useState83 = (0,react.useState)(false),
-      _useState84 = DailyExpenseAdminView_slicedToArray(_useState83, 2),
-      openRow = _useState84[0],
-      setOpenRow = _useState84[1];
+    var _useState85 = (0,react.useState)(false),
+      _useState86 = DailyExpenseAdminView_slicedToArray(_useState85, 2),
+      openRow = _useState86[0],
+      setOpenRow = _useState86[1];
     var dual = (0,DailyCashModal/* computeDualCashSummary */.lc)(row.amount);
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
       sx: {
@@ -4068,7 +4210,7 @@ function DailyExpenseAdminView() {
           padding: '4px 8px',
           border: '1px solid #cbd5e1'
         }
-      }, (0,DailyCashModal/* inferCashAccountType */.ht)(row1)), /*#__PURE__*/react.createElement("td", {
+      }, (0,DailyCashModal/* inferCashAccountType */.ht)(row1), (0,DailyCashModal/* inferCashAccountType */.ht)(row1) === 'Bank / Mobile Money' ? ' 🔒 (legacy · auto-managed)' : ''), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'right',
           padding: '4px 8px',
@@ -4092,10 +4234,10 @@ function DailyExpenseAdminView() {
   var Row = props => {
     var _filterTotal2$, _filterTotal2$2;
     var row = props.row;
-    var _useState85 = (0,react.useState)(true),
-      _useState86 = DailyExpenseAdminView_slicedToArray(_useState85, 2),
-      open = _useState86[0],
-      setOpen = _useState86[1];
+    var _useState87 = (0,react.useState)(true),
+      _useState88 = DailyExpenseAdminView_slicedToArray(_useState87, 2),
+      open = _useState88[0],
+      setOpen = _useState88[1];
     var rowIsoDate = dayjs_min_default()(row).format('YYYY-MM-DD');
     var scopeLabel = cashScope === 'CASH' ? 'Physical Cash Only' : cashScope === 'BANK' ? 'Bank / Mobile Money Only' : 'All Liquid Funds (Physical Cash + Bank / Mobile Money)';
     var cellStyle = {
@@ -4234,7 +4376,46 @@ function DailyExpenseAdminView() {
           textAlign: 'right'
         })
       }, (0,DailyCashModal/* formatUSD */.az)(rowUsd)));
-    }) : null), /*#__PURE__*/react.createElement("tr", {
+    }) : null), cashScope !== 'CASH' && (bankBalances || []).map((b, bi) => /*#__PURE__*/react.createElement("tr", {
+      key: "bank-auto-".concat(b._id || bi),
+      style: {
+        backgroundColor: '#faf5ff'
+      }
+    }, /*#__PURE__*/react.createElement("td", {
+      style: cellStyle
+    }, "B", bi + 1), /*#__PURE__*/react.createElement("td", {
+      style: cellStyle
+    }, "Bank / Mobile Money"), /*#__PURE__*/react.createElement("td", {
+      style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+        textTransform: 'uppercase'
+      }),
+      colSpan: 3
+    }, /*#__PURE__*/react.createElement("strong", null, b.name), /*#__PURE__*/react.createElement("span", {
+      style: {
+        backgroundColor: '#ede9fe',
+        color: '#5b21b6',
+        padding: '1px 6px',
+        borderRadius: '4px',
+        fontSize: '10px',
+        fontWeight: 'bold',
+        marginLeft: '6px'
+      }
+    }, "\uD83D\uDD12 LOCKED \xB7 AUTO"), /*#__PURE__*/react.createElement("div", {
+      className: "no-print",
+      style: {
+        fontSize: '10.5px',
+        color: '#64748b',
+        textTransform: 'none'
+      }
+    }, "Opening ", (0,DailyCashModal/* formatUSD */.az)(b.dayOpeningUSD), " \xB7 In ", (0,DailyCashModal/* formatUSD */.az)(b.dayInUSD), " \xB7 Out ", (0,DailyCashModal/* formatUSD */.az)(b.dayOutUSD), " \xB7 Closing ", (0,DailyCashModal/* formatUSD */.az)(b.dayClosingUSD), parseFloat(b.dayOpeningFC) || parseFloat(b.dayInFC) || parseFloat(b.dayOutFC) ? " | FC: ".concat((0,DailyCashModal/* formatFC */.xy)(b.dayOpeningFC), " \u2192 ").concat((0,DailyCashModal/* formatFC */.xy)(b.dayClosingFC)) : '')), /*#__PURE__*/react.createElement("td", {
+      style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+        textAlign: 'right'
+      })
+    }, (0,DailyCashModal/* formatFC */.xy)(b.dayOpeningFC)), /*#__PURE__*/react.createElement("td", {
+      style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+        textAlign: 'right'
+      })
+    }, (0,DailyCashModal/* formatUSD */.az)(b.dayOpeningUSD)))), /*#__PURE__*/react.createElement("tr", {
       style: {
         backgroundColor: '#f8fafc',
         fontWeight: 'bold'
@@ -5599,10 +5780,10 @@ function DailyExpenseAdminView() {
     }, "Unpaid: $", unpaidTotal.toLocaleString(undefined, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
-    })), Object.entries(byAcc).map(_ref19 => {
-      var _ref20 = DailyExpenseAdminView_slicedToArray(_ref19, 2),
-        k = _ref20[0],
-        v = _ref20[1];
+    })), Object.entries(byAcc).map(_ref20 => {
+      var _ref21 = DailyExpenseAdminView_slicedToArray(_ref20, 2),
+        k = _ref21[0],
+        v = _ref21[1];
       return /*#__PURE__*/react.createElement("span", {
         key: k,
         style: {

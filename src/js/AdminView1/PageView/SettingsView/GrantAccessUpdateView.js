@@ -158,6 +158,7 @@ function GrantAccessUpdateView() {
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
   const [inspectionReport, setInspectionReport] = useState(false);
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
+  const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
 
   useEffect(() => {
@@ -191,6 +192,7 @@ function GrantAccessUpdateView() {
         setInvoiceSignStamp(res.data.data.invoiceSignStamp || false);
         setInspectionReport(res.data.data.inspectionReport || false);
         setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
+        setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
         let fetchedModules = res.data.data.modules;
 
         
@@ -360,7 +362,8 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
       whatsappInvoice,
       invoiceSignStamp,
       inspectionReport,
-      posViewAllTerminals
+      posViewAllTerminals,
+      manageBankAccounts
     };
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-grantAccess/${id}`, data)
@@ -579,6 +582,17 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                             />
                           }
                           label={`View All POS Terminals & Reports: ${posViewAllTerminals ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={manageBankAccounts}
+                              onChange={(e) => setManageBankAccounts(e.target.checked)}
+                            />
+                          }
+                          label={`Manage Bank & Mobile Money Accounts & Balances: ${manageBankAccounts ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

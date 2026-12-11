@@ -206,6 +206,8 @@ function DailyExpenseAdminView() {
   const [factorySales, setFactorySales] = useState([]);
   const [posTerminals, setPosTerminals] = useState([]);
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  // Rule 169: Auto-calculated, locked Bank & Mobile Money balances (opening + payments - expenses/purchases/payroll)
+  const [bankBalances, setBankBalances] = useState([]);
 
   const fetchCashData = async () => {
     try {
@@ -297,6 +299,23 @@ function DailyExpenseAdminView() {
   useEffect(() => {
     fetchItemPurchaseForDate(startDate);
   }, [startDate, fetchItemPurchaseForDate]); // startDate is always defined (initialized at top)
+
+  // Rule 169: fetch auto-calculated bank balances for the selected day (re-run when transactions change)
+  useEffect(() => {
+    let mounted = true;
+    const loadBankBalances = async () => {
+      try {
+        const res = await axios.get(
+          `${ENDPOINT_URL}/bank-accounts/balances?date=${dayjs(startDate).format('YYYY-MM-DD')}&activeOnly=true`
+        );
+        if (mounted) setBankBalances(Array.isArray(res.data?.data) ? res.data.data : []);
+      } catch (err) {
+        if (mounted) setBankBalances([]);
+      }
+    };
+    loadBankBalances();
+    return () => { mounted = false; };
+  }, [startDate, (payment || []).length, (expenses || []).length, (itemPurchaseInfo || []).length, (payRoll || []).length]);
 
   const itemPurchase = [];
 
@@ -639,10 +658,10 @@ function DailyExpenseAdminView() {
   }, [filterTotalPayment, cashScope]);
 
   const filterCashRowByScope = (item) => {
+    // Rule 169: manual Today's Cash rows never include Bank / Mobile Money (auto-calculated & locked below)
     const acctType = inferCashAccountType(item);
-    if (cashScope === 'CASH') return acctType !== 'Bank / Mobile Money';
-    if (cashScope === 'BANK') return acctType === 'Bank / Mobile Money';
-    return true;
+    if (cashScope === 'BANK') return false;
+    return acctType !== 'Bank / Mobile Money';
   };
 
   const totalDay = (scopedExpensesFiltered || []).reduce((sum, row) => {
@@ -800,8 +819,22 @@ function DailyExpenseAdminView() {
         });
       }
     });
-    return computeDualCashSummary(scopedRows);
-  }, [filterTotal2, cashScope]);
+    const base = computeDualCashSummary(scopedRows);
+    if (cashScope === 'CASH') return base;
+    let bankFC = 0;
+    let bankUSD = 0;
+    (bankBalances || []).forEach((b) => {
+      bankFC += parseFloat(b?.dayOpeningFC) || 0;
+      bankUSD += parseFloat(b?.dayOpeningUSD) || 0;
+    });
+    bankFC = Math.round(bankFC * 100) / 100;
+    bankUSD = Math.round(bankUSD * 100) / 100;
+    return {
+      totalFC: Math.round((base.totalFC + bankFC) * 100) / 100,
+      totalUSD: Math.round((base.totalUSD + bankUSD) * 100) / 100,
+      buckets: { ...base.buckets, bankMobile: { fc: bankFC, usd: bankUSD } },
+    };
+  }, [filterTotal2, cashScope, bankBalances]);
 
   const totalCashUSD = openingCashSummary.totalUSD;
   const totalCashFC = openingCashSummary.totalFC;
@@ -1016,7 +1049,7 @@ function DailyExpenseAdminView() {
                           : (rowFc === 0 ? parseCleanNumber(row1?.total) : 0);
                         return (
                           <tr key={row1.idRow || idx}>
-                            <td style={{ textAlign: 'left', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{inferCashAccountType(row1)}</td>
+                            <td style={{ textAlign: 'left', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{inferCashAccountType(row1)}{inferCashAccountType(row1) === 'Bank / Mobile Money' ? ' 🔒 (legacy · auto-managed)' : ''}</td>
                             <td style={{ textAlign: 'right', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{formatFC(rowFc)}</td>
                             <td style={{ textAlign: 'right', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{formatUSD(rowUsd)}</td>
                             <td style={{ textAlign: 'left', padding: '4px 8px', border: '1px solid #cbd5e1' }}>{String(row1.note || '').toUpperCase()}</td>
@@ -1120,6 +1153,24 @@ function DailyExpenseAdminView() {
                           ) : null
                         ))
                       }
+                      {cashScope !== 'CASH' && (bankBalances || []).map((b, bi) => (
+                        <tr key={`bank-auto-${b._id || bi}`} style={{ backgroundColor: '#faf5ff' }}>
+                          <td style={cellStyle}>B{bi + 1}</td>
+                          <td style={cellStyle}>Bank / Mobile Money</td>
+                          <td style={{ ...cellStyle, textTransform: 'uppercase' }} colSpan={3}>
+                            <strong>{b.name}</strong>
+                            <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 6px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '6px' }}>
+                              🔒 LOCKED · AUTO
+                            </span>
+                            <div className="no-print" style={{ fontSize: '10.5px', color: '#64748b', textTransform: 'none' }}>
+                              Opening {formatUSD(b.dayOpeningUSD)} · In {formatUSD(b.dayInUSD)} · Out {formatUSD(b.dayOutUSD)} · Closing {formatUSD(b.dayClosingUSD)}
+                              {(parseFloat(b.dayOpeningFC) || parseFloat(b.dayInFC) || parseFloat(b.dayOutFC)) ? ` | FC: ${formatFC(b.dayOpeningFC)} → ${formatFC(b.dayClosingFC)}` : ''}
+                            </div>
+                          </td>
+                          <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(b.dayOpeningFC)}</td>
+                          <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(b.dayOpeningUSD)}</td>
+                        </tr>
+                      ))}
                       <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
                         <td style={cellStyle} colSpan={5}>Daily Cash Total</td>
                         <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(totalCashFC)}</td>

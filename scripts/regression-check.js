@@ -996,6 +996,99 @@ async function runTests() {
     );
   }
 
+  // 2w. Auto-Calculated Bank & Mobile Money Balances, Locked Daily Expenses & Grant Access (Rule 169 / v3.7.73)
+  console.log('\n[Group 2w: Auto-Calculated Bank & Mobile Money Balances, Locked Daily Expenses & Grant Access (Rule 169)]');
+  {
+    const { computeBankAccountLedgersPure } = require('../server/utils/bankBalanceUtils');
+    const whish = { _id: 'acct-whish', name: 'WHISH', openingBalanceUSD: 1717.84, openingBalanceFC: 0 };
+    const sofi = { _id: 'acct-sofi', name: 'SOFI', openingBalanceUSD: 2498.5, openingBalanceFC: 0 };
+    const day = '2026-12-11';
+
+    const base = computeBankAccountLedgersPure({ accounts: [whish], targetDate: day });
+    assert(Math.abs(base[0].liveBalanceUSD - 1717.84) < 0.001, 'WHISH with no transactions equals its opening balance ($1,717.84)');
+
+    const afterExpense = computeBankAccountLedgersPure({
+      accounts: [whish],
+      expenses: [{ expenseDate: day, amount: 0, total: 10, paidFromAccountId: 'acct-whish', paidFromAccountName: 'WHISH' }],
+      targetDate: day,
+    });
+    assert(
+      Math.abs(afterExpense[0].liveBalanceUSD - 1707.84) < 0.001 && Math.abs(afterExpense[0].dayOutUSD - 10) < 0.001,
+      'WHISH expense (-$10) automatically reduces the live WHISH balance to $1,707.84'
+    );
+
+    const afterPayment = computeBankAccountLedgersPure({
+      accounts: [whish],
+      expenses: [{ expenseDate: day, amount: 0, total: 10, paidFromAccountId: 'acct-whish', paidFromAccountName: 'WHISH' }],
+      payments: [{ paymentDate: day, modes: 'Bank Transfer', PaymentReceivedUSD: 100, PaymentReceivedFC: 0, amount: 100, bankAccountId: 'acct-whish', bankAccountName: 'WHISH' }],
+      targetDate: day,
+    });
+    assert(
+      Math.abs(afterPayment[0].liveBalanceUSD - 1807.84) < 0.001 && Math.abs(afterPayment[0].dayInUSD - 100) < 0.001,
+      'WHISH customer payment (+$100) automatically increases the live WHISH balance to $1,807.84'
+    );
+
+    const withFees = computeBankAccountLedgersPure({
+      accounts: [sofi],
+      payments: [{ paymentDate: day, modes: 'Bank Transfer', PaymentReceivedUSD: 100, amount: 100, bankFeeUSD: 10, bankAccountId: 'acct-sofi' }],
+      expenses: [
+        { expenseDate: day, amount: 0, total: 50, bankFeeUSD: 0.8, paidFromAccountName: 'SOFI' },
+        { expenseDate: day, amount: 0, total: 10, isAutoBankFee: true, sourceRef: { type: 'Payment', id: 'p1' }, paidFromAccountName: 'SOFI' },
+      ],
+      targetDate: day,
+    });
+    assert(
+      Math.abs(withFees[0].liveBalanceUSD - (2498.5 + 90 - 50.8)) < 0.001,
+      'SOFI deposit fee is deducted from inflow, withdrawal fee added to outflow, and mirror isAutoBankFee expenses are not double-counted'
+    );
+
+    const rolling = computeBankAccountLedgersPure({
+      accounts: [{ ...whish, openingBalanceDate: '2026-12-10' }],
+      payments: [
+        { paymentDate: '2026-12-09', modes: 'Bank Transfer', PaymentReceivedUSD: 500, amount: 500, bankAccountId: 'acct-whish' },
+        { paymentDate: '2026-12-10', modes: 'Bank Transfer', PaymentReceivedUSD: 20, amount: 20, bankAccountId: 'acct-whish' },
+      ],
+      targetDate: day,
+    });
+    assert(
+      Math.abs(rolling[0].dayOpeningUSD - 1737.84) < 0.001,
+      'Transactions before openingBalanceDate are ignored; dayOpening rolls forward from the opening balance'
+    );
+
+    // Grant Access (manageBankAccounts) guard
+    const bankRoutesSrc169 = fs.readFileSync(path.join(__dirname, '../server/routes/bankAccountRoutes.js'), 'utf8');
+    ['/create-bank-account', '/update-bank-account/:id', '/delete-bank-account/:id', '/seed-default-bank-accounts', '/sync-bank-balances-from-cash'].forEach((p) => {
+      const re = new RegExp(`router\\.(post|put|delete)\\('${p.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')}',\\s*requireManageBankAccounts`);
+      assert(re.test(bankRoutesSrc169), `bankAccountRoutes enforces requireManageBankAccounts on ${p}`);
+    });
+    const gaSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/grantAccessSchema.js'), 'utf8');
+    assert(gaSchemaSrc.includes('manageBankAccounts'), 'grantAccessSchema defines manageBankAccounts');
+    const bankSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/bankAccountSchema.js'), 'utf8');
+    assert(bankSchemaSrc.includes('openingBalanceUSD') && bankSchemaSrc.includes('openingBalanceFC'), 'bankAccountSchema stores openingBalanceUSD / openingBalanceFC');
+
+    const routesSrc169 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    assert(
+      routesSrc169.includes('BANK_ACCOUNT_AUTO_MANAGED') && routesSrc169.includes('findForbiddenBankCashRows') && routesSrc169.includes('manageBankAccounts'),
+      'Routes.js rejects manual Bank / Mobile Money cash rows (BANK_ACCOUNT_AUTO_MANAGED) and persists manageBankAccounts in Grant Access'
+    );
+
+    const cashModalSrc169 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js'), 'utf8');
+    assert(
+      cashModalSrc169.includes("export const ACCOUNT_TYPES = ['Physical Cash', 'POS'];") && !cashModalSrc169.includes("accountType: 'Bank / Mobile Money',\n          note: nm"),
+      "DailyCashModal manages only Physical Cash & POS (no Bank / Mobile Money bucket or quick-add chips)"
+    );
+    const dailyViewSrc169 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+    assert(
+      dailyViewSrc169.includes('/bank-accounts/balances') && dailyViewSrc169.includes('LOCKED · AUTO') && dailyViewSrc169.includes('dayOpeningUSD'),
+      'DailyExpenseAdminView renders auto-calculated, locked Bank & Mobile Money rows'
+    );
+    const bankMgrSrc169 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js'), 'utf8');
+    assert(
+      bankMgrSrc169.includes('openingBalanceUSD') && bankMgrSrc169.includes('sync-bank-balances-from-cash') && bankMgrSrc169.includes('canManage'),
+      "BankAccountsManager has Opening/Live balances, Sync from Today's Cash helper, and canManage gating"
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
@@ -1182,6 +1275,42 @@ async function runTests() {
       dupRes.statusCode === 200 && dupJson && dupJson.data && typeof dupJson.data.kpis === 'object',
       `GET /endpoint/dashboard/financial-summary?year=2026&branchId=HQ&branchId=HQ returns 200 OK with valid financial totals (got ${dupRes.statusCode})`
     );
+
+    // Rule 169 live checks
+    console.log('\n[Group 7: Bank & Mobile Money Auto-Managed Cash Block & Grant Access (Rule 169)]');
+    const bankCashPayload = JSON.stringify({
+      cashDate: '2099-01-01',
+      branchId: 'REGRESSION_NOOP',
+      amount: [{ idRow: 'x1', accountType: 'Bank / Mobile Money', note: 'WHISH', amountUsd: 5, amountFC: 0 }],
+    });
+    const bankCashRes = await request({
+      path: '/endpoint/create-cash',
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' },
+    }, bankCashPayload);
+    let bankCashJson = null;
+    try { bankCashJson = JSON.parse(bankCashRes.body); } catch (_) {}
+    assert(
+      bankCashRes.statusCode === 400 && bankCashJson && bankCashJson.code === 'BANK_ACCOUNT_AUTO_MANAGED',
+      `POST /endpoint/create-cash rejects manual BANK / MOBILE MONEY rows with 400 BANK_ACCOUNT_AUTO_MANAGED (got ${bankCashRes.statusCode})`
+    );
+
+    const balRes = await request({ path: '/endpoint/bank-accounts/balances?branchId=HQ', method: 'GET', headers: authHeaders });
+    let balJson = null;
+    try { balJson = JSON.parse(balRes.body); } catch (_) {}
+    assert(balRes.statusCode === 200 && balJson && Array.isArray(balJson.data), `GET /endpoint/bank-accounts/balances returns 200 OK & array (got ${balRes.statusCode})`);
+
+    const bankRouter169 = require('../server/routes/bankAccountRoutes');
+    const runGuard = (user) => new Promise((resolve) => {
+      const res = { status(code) { this.code = code; return this; }, json() { resolve({ blocked: true, code: this.code }); return this; } };
+      bankRouter169.requireManageBankAccounts({ user }, res, () => resolve({ blocked: false }));
+    });
+    const staff = await runGuard({ _id: '000000000000000000000001', employeeName: 'ZZ_NO_GRANT_USER', role: 'USER' });
+    assert(staff.blocked && staff.code === 403, 'Grant Access manageBankAccounts blocks unauthorized users (403 Forbidden)');
+    const ceo = await runGuard({ _id: '000000000000000000000002', employeeName: 'SOME_CEO', role: 'CEO' });
+    assert(!ceo.blocked, 'Grant Access manageBankAccounts allows CEO');
+    const gg = await runGuard({ _id: '000000000000000000000003', employeeName: 'GG', role: 'USER' });
+    assert(!gg.blocked, 'Grant Access manageBankAccounts allows master user GG');
   }
 
   console.log('\n==========================================================');

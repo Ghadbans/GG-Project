@@ -3,7 +3,7 @@ const Route = express.Router();
 const { authenticate, requireCEO, requireCEOOrAdmin, isMasterOrCEO, isAdminOrCEO, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const crypto = require("crypto");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
-const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange } = require("../utils/cashUtils");
+const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange, inferCashAccountType } = require("../utils/cashUtils");
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
@@ -2186,9 +2186,9 @@ Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res,
 })
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, branchId } = req.body;
   await grantAccessSchema
-    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), posViewAllTerminals: Boolean(posViewAllTerminals), branchId })
+    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -2222,7 +2222,7 @@ Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next
 // Update single grantAccess
 
 Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, branchId } = req.body;
   const setFields = {
     ...(employeeName !== undefined && { employeeName }),
     ...(userID !== undefined && { userID }),
@@ -2237,6 +2237,7 @@ Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, n
     ...(invoiceSignStamp !== undefined && { invoiceSignStamp: Boolean(invoiceSignStamp) }),
     ...(inspectionReport !== undefined && { inspectionReport: Boolean(inspectionReport) }),
     ...(posViewAllTerminals !== undefined && { posViewAllTerminals: Boolean(posViewAllTerminals) }),
+    ...(manageBankAccounts !== undefined && { manageBankAccounts: Boolean(manageBankAccounts) }),
     ...(branchId !== undefined && { branchId }),
   };
   await grantAccessSchema
@@ -2444,12 +2445,46 @@ Route.route("/get-last-saved-cash").get(async(req,res, next)=>{
     next(error);
   }
 })
-// Create cash (with per-branch calendar-day duplicate guard & strict FC/USD normalization)
+// Helper: Detect forbidden manual Bank / Mobile Money rows in Today's Cash (Rule 169)
+async function findForbiddenBankCashRows(rows, branchId) {
+  if (!Array.isArray(rows) || rows.length === 0) return [];
+  const bankAccountModel = require("../model/bankAccountSchema");
+  let registeredNames = new Set();
+  try {
+    const branchQ = branchId && branchId !== 'ALL' ? buildHqAwareBranchScope(branchId) : {};
+    const accts = await bankAccountModel.find(branchQ).select('name').lean();
+    registeredNames = new Set(accts.map((a) => String(a?.name || '').trim().toUpperCase()).filter(Boolean));
+  } catch (_) {}
+  const forbidden = [];
+  for (const row of rows) {
+    if (!row || typeof row !== 'object') continue;
+    const noteUpper = String(row.note || '').trim().toUpperCase();
+    const isBank =
+      inferCashAccountType(row) === 'Bank / Mobile Money' ||
+      Boolean(row.bankAccountId) ||
+      (noteUpper && registeredNames.has(noteUpper));
+    if (isBank) {
+      forbidden.push(noteUpper || 'BANK / MOBILE MONEY');
+    }
+  }
+  return forbidden;
+}
+
+// Create cash (with per-branch calendar-day duplicate guard, strict FC/USD normalization & Rule 169 Bank lock)
 Route.route("/create-cash").post(async (req, res, next) => {
   try {
     const branchId = req.body.branchId || req.query.branchId || "HQ";
     const parsedDate = req.body.cashDate ? new Date(req.body.cashDate) : new Date();
     const safeDate = isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+
+    const forbiddenBankRows = await findForbiddenBankCashRows(req.body.amount, branchId);
+    if (forbiddenBankRows.length > 0) {
+      return res.status(400).json({
+        status: 400,
+        code: 'BANK_ACCOUNT_AUTO_MANAGED',
+        message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Rate -> Bank & Mobile Money Accounts Manager.`,
+      });
+    }
 
     const dayRange = getUtcDayRange(safeDate);
     if (dayRange) {
@@ -2543,6 +2578,17 @@ Route.route("/update-cash/:id").put(async (req, res, next) => {
     delete updatePayload._id;
 
     if (Array.isArray(updatePayload.amount)) {
+      const forbiddenBankRows = await findForbiddenBankCashRows(
+        updatePayload.amount,
+        existingCash.branchId || req.body.branchId || "HQ"
+      );
+      if (forbiddenBankRows.length > 0) {
+        return res.status(400).json({
+          status: 400,
+          code: 'BANK_ACCOUNT_AUTO_MANAGED',
+          message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Rate -> Bank & Mobile Money Accounts Manager.`,
+        });
+      }
       const normalizedAmount = normalizeCashAmountRows(updatePayload.amount, updatePayload.rate);
       const dual = computeCashDualTotals(normalizedAmount);
       updatePayload.amount = normalizedAmount;

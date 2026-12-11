@@ -572,10 +572,14 @@ function GrantAccessFormView() {
     _useState24 = _slicedToArray(_useState23, 2),
     posViewAllTerminals = _useState24[0],
     setPosViewAllTerminals = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    branchOptions = _useState26[0],
-    setBranchOptions = _useState26[1];
+    manageBankAccounts = _useState26[0],
+    setManageBankAccounts = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState28 = _slicedToArray(_useState27, 2),
+    branchOptions = _useState28[0],
+    setBranchOptions = _useState28[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchBranches = /*#__PURE__*/function () {
       var _ref8 = _asyncToGenerator(function* () {
@@ -619,24 +623,25 @@ function GrantAccessFormView() {
     setUserId(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id);
     var roleUpper = String((selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.role) || '').trim().toUpperCase();
     setPosViewAllTerminals(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setManageBankAccounts(roleUpper === 'ADMIN' || roleUpper === 'CEO');
   };
   var handleCheckBox = (i, type) => {
     var updateModule = [...modules];
     updateModule[i].access[type] = !updateModule[i].access[type];
     setModules(updateModule);
   };
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    loading = _useState28[0],
-    setLoading = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState30 = _slicedToArray(_useState29, 2),
-    loadingOpenModal = _useState30[0],
-    setLoadingOpenModal = _useState30[1];
+    loading = _useState30[0],
+    setLoading = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState32 = _slicedToArray(_useState31, 2),
-    ErrorOpenModal = _useState32[0],
-    setErrorOpenModal = _useState32[1];
+    loadingOpenModal = _useState32[0],
+    setLoadingOpenModal = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState34 = _slicedToArray(_useState33, 2),
+    ErrorOpenModal = _useState34[0],
+    setErrorOpenModal = _useState34[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -684,10 +689,10 @@ function GrantAccessFormView() {
       return _ref0.apply(this, arguments);
     };
   }();
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState34 = _slicedToArray(_useState33, 2),
-    saving = _useState34[0],
-    setSaving = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState36 = _slicedToArray(_useState35, 2),
+    saving = _useState36[0],
+    setSaving = _useState36[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -707,7 +712,8 @@ function GrantAccessFormView() {
         marketing,
         whatsappInvoice,
         invoiceSignStamp,
-        posViewAllTerminals
+        posViewAllTerminals,
+        manageBankAccounts
       };
       setSaving('true');
       try {
@@ -974,6 +980,17 @@ function GrantAccessFormView() {
       onChange: e => setPosViewAllTerminals(e.target.checked)
     }),
     label: "View All POS Terminals & Reports: ".concat(posViewAllTerminals ? 'Granted' : 'Denied')
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    md: 3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+      checked: manageBankAccounts,
+      onChange: e => setManageBankAccounts(e.target.checked)
+    }),
+    label: "Manage Bank & Mobile Money Accounts & Balances: ".concat(manageBankAccounts ? 'Granted' : 'Denied')
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
