@@ -898,9 +898,9 @@ async function runTests() {
     const dashRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
     assert(
       dashRoutesSrc.includes('resolveAuthorizedBranchFilter') &&
-      dashRoutesSrc.includes('safeNum(it?.itemQty) - safeNum(it?.refundedQty)') &&
+      dashRoutesSrc.includes('computePosCogsUSD') &&
       dashRoutesSrc.includes('scaledTaxUSD'),
-      'dashboardRoutes.js enforces branch RBAC, fixes POS COGS (no / rate + refundedQty), and scales refunded POS VAT'
+      'dashboardRoutes.js enforces branch RBAC, computes POS COGS in USD with refundedQty subtraction, and scales refunded POS VAT'
     );
 
     const vatViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/VatAccountView.js'), 'utf8');
@@ -970,6 +970,29 @@ async function runTests() {
     assert(
       feIndexSrc.includes('hasBranchInUrl') && feIndexSrc.includes('delete nextParams.branchId'),
       'src/js/index.js Axios request interceptor prevents appending duplicate branchId query parameters'
+    );
+  }
+
+  // 2v. POS COGS FC -> USD Exchange-Rate Conversion Guard (Rule 168 / v3.7.72)
+  console.log('\n[Group 2v: POS COGS FC -> USD Exchange-Rate Conversion Guard (Rule 168)]');
+  {
+    const dashRouter = require('../server/routes/dashboardRoutes');
+    const { computePosCogsUSD } = dashRouter._test;
+    const usdWithRefund = computePosCogsUSD(
+      { rate: 2800, items: [{ itemQty: 3, refundedQty: 1, itemCost: 28000 }] },
+      2800
+    );
+    assert(
+      Math.abs(usdWithRefund - 20) < 0.001,
+      `POS FC itemCost converts to USD by rate and subtracts refundedQty (expected $20.00, got $${usdWithRefund})`
+    );
+    const usdFallbackRate = computePosCogsUSD(
+      { rate: 0, items: [{ itemQty: 2, itemCost: 14000 }] },
+      2800
+    );
+    assert(
+      Math.abs(usdFallbackRate - 10) < 0.001,
+      `POS FC itemCost falls back to branchRate when ticket rate is 0 (expected $10.00, got $${usdFallbackRate})`
     );
   }
 

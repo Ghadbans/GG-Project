@@ -173,6 +173,16 @@ function createZeroMonths() {
   return new Array(12).fill(0);
 }
 
+function computePosCogsUSD(pos, fallbackRate) {
+  const safeRate = resolveRate(pos?.rate, fallbackRate);
+  const items = Array.isArray(pos?.items) ? pos.items : [];
+  const totalCostFC = items.reduce((sum, it) => {
+    const netQty = Math.max(0, safeNum(it?.itemQty) - safeNum(it?.refundedQty));
+    return sum + (netQty * Math.max(0, safeNum(it?.itemCost)));
+  }, 0);
+  return totalCostFC / safeRate;
+}
+
 function finalizeMonthlySeries(arr) {
   const monthly = MONTH_NAMES.map((month, idx) => ({
     month,
@@ -473,11 +483,8 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
       : (hasTvaFlag(pos) && grossUSD > 0 ? grossUSD * (16 / 116) : 0);
     const netUSD = Math.max(0, grossUSD - vatUSD);
 
-    // POS itemCost is stored in USD (not FC); subtract refundedQty so refunded stock is not expensed as COGS
-    const cogsUSD = (pos.items || []).reduce((sum, it) => {
-      const netQty = Math.max(0, safeNum(it?.itemQty) - safeNum(it?.refundedQty));
-      return sum + (netQty * safeNum(it?.itemCost));
-    }, 0);
+    // POS itemCost is stored in FC (itemCostPrice * rate); subtract refundedQty and divide by rate to convert to USD
+    const cogsUSD = computePosCogsUSD(pos, rate);
 
     const rawCashPaidUSD = safeNum(pos.TotalAmountPaid) > 0
       ? Math.min(safeNum(pos.TotalAmountPaid), safeNum(pos.totalInvoice) || safeNum(pos.TotalAmountPaid)) / rate
@@ -1197,6 +1204,7 @@ module.exports._test = {
   resolveVatInclusive,
   resolveItemPurchaseTotalUSD,
   resolveItemPurchasePaymentUSD,
+  computePosCogsUSD,
   finalizeMonthlySeries,
   buildBranchFilter,
   MONTH_NAMES,

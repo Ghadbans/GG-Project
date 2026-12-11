@@ -7303,3 +7303,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.71` (`versionCode 30771`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2u: Array-Safe branchId Normalization & Duplicate Query Param Guard (Rule 167)]` + live duplicate-param `/endpoint/dashboard/financial-summary?year=2026&branchId=HQ&branchId=HQ` assertion in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.71.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.71.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 168 (v3.7.72 - Hotfix: Dashboard Direct Costs / POS COGS FC-to-USD Conversion):
+1. **Root Cause & Fix (`server/routes/dashboardRoutes.js`)**:
+   - `ShopPosForm.js` and `ShopPosUpdateForm.js` persist `pos.items[].itemCost` in **Congolese Francs (FC)** (`itemCostPrice * rate`). Removing `/ rate` in `v3.7.70` caused raw FC POS costs to be summed directly into USD COGS (~2,800× inflation).
+   - Added and exported `computePosCogsUSD(pos, fallbackRate)` in `server/routes/dashboardRoutes.js` which subtracts `refundedQty` (`Math.max(0, itemQty - refundedQty)`) and divides the total FC cost by `resolveRate(pos?.rate, fallbackRate)` so POS COGS is strictly USD-normalized.
+   - Audited all other `/endpoint/dashboard/financial-summary` metrics (`Net Revenue`, `Operating Expenses`, `Payroll`, `Item Purchases`, `Cash In/Out`, `AR`, `AP`, `VAT`, `Customer Credit`, and `Services & Custom Work Profitability`) to confirm zero raw FC mixing.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.72`)**:
+   - Synchronized `3.7.72` (`versionCode 30772`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2v: POS COGS FC -> USD Exchange-Rate Conversion Guard (Rule 168)]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.72.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.72.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
