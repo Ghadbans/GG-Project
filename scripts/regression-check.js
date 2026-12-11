@@ -229,7 +229,7 @@ async function runTests() {
 
   // Static guards on stockUtils.js, itemRoutes.js, dashboardRoutes.js, ItemOutViewForm.js
   const stockUtilsSrc = fs.readFileSync(path.join(__dirname, '../server/model/stockUtils.js'), 'utf8');
-  assert(stockUtilsSrc.includes("t !== 'services'"), 'stockUtils.js excludes Services from calculateQuantity()');
+  assert(stockUtilsSrc.includes("t !== 'services'") || stockUtilsSrc.includes('!isServiceTypeItem(it?.typeItem)'), 'stockUtils.js excludes Services from calculateQuantity()');
   assert(itemRoutesSrc.includes('syncGoodsMasterCostFromPurchase') && itemRoutesSrc.includes('currentIpId'), 'itemRoutes.js protects Services and historical IPs from overwriting itemCostPrice');
   const dashboardRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
   assert(dashboardRoutesSrc.includes('servicesAndCustom') && dashboardRoutesSrc.includes('computeLineCogsUSD'), 'dashboardRoutes.js uses canonical computeLineCogsUSD and exposes servicesAndCustom breakdown');
@@ -493,6 +493,82 @@ async function runTests() {
     dailyCashModalSrc158.includes('isLegacyExcludedCarryForwardNote') &&
     dailyCashModalSrc158.includes("LEGACY_EXCLUDED_CARRY_FORWARD_NOTES = ['JUNIOR']"),
     'DailyCashModal cleanly skips legacy JUNIOR rows during Carry Forward Accounts'
+  );
+
+  // 2m. Inventory & Stock Integrity Foundation (Rule 159 / v3.7.63)
+  console.log('\n[Group 2m: Inventory & Stock Integrity Foundation (Rule 159)]');
+  const {
+    buildBranchStockQuery,
+    evaluateStockAvailabilityPure,
+    isInactivePosStatus
+  } = require('../server/model/stockUtils');
+  const hqBranchQ = buildBranchStockQuery('HQ');
+  assert(
+    Array.isArray(hqBranchQ.$or) && hqBranchQ.$or.length === 4,
+    'buildBranchStockQuery("HQ") includes legacy empty, null, and missing branchId records'
+  );
+  assert(
+    isInactivePosStatus('Void') && isInactivePosStatus('Refunded') && isInactivePosStatus('Decline') && !isInactivePosStatus('Paid'),
+    'isInactivePosStatus skips Void, Voided, Decline, and Refunded POS tickets'
+  );
+  const dbMap159 = new Map([
+    ['507f1f77bcf86cd799439021', { itemName: 'CABLE 4MM', typeItem: 'Goods', itemQuantity: 3 }],
+    ['507f1f77bcf86cd799439022', { itemName: 'INSTALLATION', typeItem: 'Services', itemQuantity: 0 }]
+  ]);
+  const oversellRes = evaluateStockAvailabilityPure({
+    requestedById: new Map([['507f1f77bcf86cd799439021', 5]]),
+    dbItemsById: dbMap159
+  });
+  assert(!oversellRes.ok && oversellRes.violations[0].code === 'INSUFFICIENT_STOCK', 'Goods request exceeding available stock (5 > 3) is blocked with INSUFFICIENT_STOCK');
+  const negQtyRes = evaluateStockAvailabilityPure({
+    requestedById: new Map([['507f1f77bcf86cd799439021', -2]]),
+    dbItemsById: dbMap159
+  });
+  assert(!negQtyRes.ok && negQtyRes.violations[0].code === 'INVALID_QUANTITY', 'Negative Goods quantity (-2) is blocked with INVALID_QUANTITY');
+  const editDeltaOk = evaluateStockAvailabilityPure({
+    requestedById: new Map([['507f1f77bcf86cd799439021', 7]]),
+    existingById: new Map([['507f1f77bcf86cd799439021', 5]]),
+    dbItemsById: dbMap159
+  });
+  assert(editDeltaOk.ok, 'Goods edit increasing qty from 5 -> 7 (+2 delta <= 3 available) is allowed');
+  const svcSkipRes = evaluateStockAvailabilityPure({
+    requestedById: new Map([['507f1f77bcf86cd799439022', 99]]),
+    dbItemsById: dbMap159
+  });
+  assert(svcSkipRes.ok, 'Services item (qty=0) is skipped by negative-stock guard');
+
+  const stockUtilsSrc159 = fs.readFileSync(path.join(__dirname, '../server/model/stockUtils.js'), 'utf8');
+  assert(
+    stockUtilsSrc159.includes("schema.pre('findOneAndUpdate'") &&
+    stockUtilsSrc159.includes('this._oldItemIds') &&
+    stockUtilsSrc159.includes('q.openingStock + q.purchase'),
+    'stockUtils.js tracks pre-update item IDs on findOneAndUpdate and preserves openingStock'
+  );
+  const itemRoutesSrc159 = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+  assert(
+    itemRoutesSrc159.includes('if (hasItemName || hasItemDescription)') &&
+    itemRoutesSrc159.includes(': { data: 0 }') &&
+    itemRoutesSrc159.includes('returnQuery.itemOutDate') &&
+    itemRoutesSrc159.includes('deleteLinkedBankFeeExpense(pmt.linkedFeeExpenseId)') &&
+    itemRoutesSrc159.includes('validateGoodsStockAvailability'),
+    'itemRoutes.js guards partial update-item cascade, strips image Buffers on list, fixes itemOutDate, cleans linked bank fees, and validates Goods stock'
+  );
+  const routesSrc159 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(
+    routesSrc159.includes('validateGoodsStockAvailability') && routesSrc159.includes("code: 'INSUFFICIENT_STOCK'"),
+    'Routes.js enforces Goods stock validation on POS create and update'
+  );
+  const itemSchemaSrc159 = fs.readFileSync(path.join(__dirname, '../server/model/itemSchema.js'), 'utf8');
+  assert(
+    !itemSchemaSrc159.includes('minimum: 0') &&
+    itemSchemaSrc159.includes('openingStock:') &&
+    itemSchemaSrc159.includes('itemSchema.index({ branchId: 1, typeItem: 1, _id: -1 })'),
+    'itemSchema.js fixes min: 0, adds openingStock, and adds compound indexes'
+  );
+  const ipUpdSrc159 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemPurchase/ItemPurchaseUpdateForm.js'), 'utf8');
+  assert(
+    !ipUpdSrc159.includes('await handleUpdateQty();'),
+    'ItemPurchaseUpdateForm.js removes racing client-side handleUpdateQty() stock overwrite'
   );
 
   // 3. Boot / Connect Server & Obtain Valid Auth Token

@@ -63,7 +63,7 @@ let departmentSchema = require("../model/departmentSchema");
 let SupplierSchema = require("../model/suppliersSchema");
 let RateReturnSchema = require("../model/rateReturnSchema");
 let itemTransferHistorySchema = require("../model/itemTransferHistorySchema");
-const { calculateQuantity } = require("../model/stockUtils");
+const { calculateQuantity, validateGoodsStockAvailability, isServiceTypeItem } = require("../model/stockUtils");
 const { parseSafeIdList, toSafeObjectId } = require("../utils/objectIdUtils");
 const { computeItemPurchasePaymentState } = require("../utils/invoiceBalanceUtils");
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
@@ -149,7 +149,7 @@ Route.get('/item-usage', async (req, res) => {
       const startOfYear = new Date(parsedYear, 0, 1, 0, 0, 0, 0);
       const endOfYear = new Date(parsedYear, 11, 31, 23, 59, 59, 999);
       outQuery.itemOutDate = { $gte: startOfYear, $lte: endOfYear };
-      returnQuery.itemReturnDate = { $gte: startOfYear, $lte: endOfYear };
+      returnQuery.itemOutDate = { $gte: startOfYear, $lte: endOfYear };
     }
 
     const [items, outDocs, returnDocs] = await Promise.all([
@@ -159,7 +159,7 @@ Route.get('/item-usage', async (req, res) => {
         itemQuantity: 1, typeItem: 1, branchId: 1
       }).lean(),
       itemOutSchema.find(outQuery, { itemsQtyArray: 1, itemOutDate: 1 }).lean(),
-      itemReturnSchema.find(returnQuery, { itemsQtyArray: 1, itemReturnDate: 1 }).lean()
+      itemReturnSchema.find(returnQuery, { itemsQtyArray: 1, itemOutDate: 1 }).lean()
     ]);
 
     // Flatten itemQtyArray from out and return
@@ -276,7 +276,11 @@ Route.route("/item-Information").get(async (req, res) => {
     }
 
     const isSummary = req.query.summary === 'true';
-    const projection = isSummary ? { itemName: 1, itemCategory: 1, unit: 1, itemSellingPrice: 1, itemCostPrice: 1, itemUpc: 1, _id: 1, itemDescription: 1, itemBrand: 1, itemManufacturer: 1, typeItem: 1 } : {};
+    // Rule 159: Always strip heavy binary image Buffers (data) from paginated list responses;
+    // single-item GET /get-item/:id still returns full image Buffer.
+    const projection = isSummary
+      ? { itemName: 1, itemCategory: 1, unit: 1, itemSellingPrice: 1, itemCostPrice: 1, itemUpc: 1, _id: 1, itemDescription: 1, itemBrand: 1, itemManufacturer: 1, typeItem: 1 }
+      : { data: 0 };
 
     const [itemI, totalItem] = await Promise.all([
       itemSchema.find(query, projection).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)),
@@ -303,12 +307,30 @@ Route.route("/item-Information").get(async (req, res) => {
 
 Route.route("/item-shop").get(async (req, res) => {
   try {
-    const {page = 1, limit = 60, search = ''} = req.query;
+    const {page = 1, limit = 60, search = '', typeItem = ''} = req.query;
     const rawBranchId = req.query.branchId;
     const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
     const skip = (page - 1) * limit;
 
     const andConditions = [];
+    const reqType = String(typeItem || '').trim().toLowerCase();
+    if (reqType === 'goods' || reqType === 'product') {
+      andConditions.push({
+        $or: [
+          { typeItem: /^goods$/i },
+          { typeItem: /^product$/i },
+          { typeItem: '' },
+          { typeItem: null },
+          { typeItem: { $exists: false } }
+        ]
+      });
+    } else if (reqType === 'services' || reqType === 'service') {
+      andConditions.push({
+        $or: [
+          { typeItem: /^services?$/i }
+        ]
+      });
+    }
     if (branchId && branchId !== 'ALL') {
       if (branchId === 'HQ') {
         andConditions.push({
@@ -415,7 +437,10 @@ try {
     finalItemName = clean ? `${clean} Ⓤ` : 'Ⓤ';
   }
 
-  if (typeItem === "Product") {
+  const isSvc = isServiceTypeItem(typeItem);
+  const safeInitialQty = isSvc ? 0 : Math.max(0, parseFloat(itemQuantity) || 0);
+
+  if (!isSvc && itemUpc && itemUpc.newCode) {
     const matchStage = branchId ? { branchId, itemCategory } : { itemCategory };
     const aggResult = await itemSchema.aggregate([
       { $match: matchStage },
@@ -426,44 +451,48 @@ try {
     const finalNumber = (itemNumberInt > maxNum) ? itemNumberInt : maxNum + 1;
     req.body.itemUpc = req.body.itemUpc || {};
     req.body.itemUpc.itemNumber = finalNumber;
-  
-        await itemSchema.create({
-          typeItem,itemName: finalItemName,itemStore,unit,itemDimension,
-          itemWeight,itemCategory,itemUpc:{
-            itemNumber: finalNumber ,
-            newCode: itemUpc.newCode
-          },itemManufacturer,
-          itemBrand,itemCostPrice,
-          itemQuantity,itemSellingPrice,itemDescription,
-          stockOnHand,Creates,
-          isUsed: itemIsUsed,
-          condition: itemCondition,
-          branchId
-        }).then((result)=>{
-          res.json({ data: result, message: "Data successfully added.", status: 200 });
-        }).catch((err)=>{
-          return next(err);
-        });
 
-  }else {
     await itemSchema.create({
-      typeItem,itemName: finalItemName,itemStore,unit
-      ,itemDimension,
-      itemWeight,itemCategory,itemUpc,itemManufacturer,
-      itemBrand,itemCostPrice,
-      itemQuantity,itemSellingPrice,itemDescription,
-      stockOnHand,Creates,
+      typeItem, itemName: finalItemName, itemStore, unit, itemDimension,
+      itemWeight, itemCategory, itemUpc: {
+        itemNumber: finalNumber,
+        newCode: itemUpc.newCode
+      }, itemManufacturer,
+      itemBrand, itemCostPrice,
+      itemQuantity: safeInitialQty,
+      openingStock: safeInitialQty,
+      itemSellingPrice, itemDescription,
+      stockOnHand, Creates,
       isUsed: itemIsUsed,
       condition: itemCondition,
-      branchId}).then((result)=>{
+      branchId
+    }).then((result) => {
+      res.json({ data: result, message: "Data successfully added.", status: 200 });
+    }).catch((err) => {
+      return next(err);
+    });
+  } else {
+    await itemSchema.create({
+      typeItem, itemName: finalItemName, itemStore, unit,
+      itemDimension,
+      itemWeight, itemCategory, itemUpc, itemManufacturer,
+      itemBrand, itemCostPrice,
+      itemQuantity: safeInitialQty,
+      openingStock: safeInitialQty,
+      itemSellingPrice, itemDescription,
+      stockOnHand, Creates,
+      isUsed: itemIsUsed,
+      condition: itemCondition,
+      branchId
+    }).then((result) => {
       res.json({
         data: result,
         message: "Data successfully added.",
         status: 200,
       });
-    }).catch((err)=>{
-      return next(err)
-    })
+    }).catch((err) => {
+      return next(err);
+    });
   }
 } catch (error) {
   next(error);
@@ -472,7 +501,7 @@ try {
 
 Route.route("/get-item/:id").get(async (req, res, next) => {
   await itemSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -491,7 +520,7 @@ Route.route("/low-margin-item").get(async (req,res) => {
       $expr:{
         $lte:['$itemSellingPrice',{$multiply:['$itemCostPrice',1.3]}]
       }
-    })
+    }, { data: 0 }).lean();
   res.status(200).json({
     success: true,
     data: lowMarginItems
@@ -503,37 +532,62 @@ Route.route("/low-margin-item").get(async (req,res) => {
     })
   }
 })
-// Update single item
+// Update single item (Rule 159: partial updates NEVER blank itemName/itemDescription across historical collections)
 Route.route("/update-item/:id").put(async (req, res, next) => {
-  const id = req.params.id
-  let finalItemName = (req.body.itemName || '').trim();
-  const itemIsUsed = req.body.isUsed || finalItemName.includes('Ⓤ') || req.body.condition === 'Used';
+  const id = req.params.id;
+  const updateBody = { ...req.body };
+  delete updateBody._id;
+  delete updateBody.__v;
+
+  const hasItemName = updateBody.itemName !== undefined && String(updateBody.itemName).trim() !== '';
+  const hasItemDescription = updateBody.itemDescription !== undefined;
+
+  let finalItemName = hasItemName ? String(updateBody.itemName).trim() : '';
+  const itemIsUsed = updateBody.isUsed || finalItemName.includes('Ⓤ') || updateBody.condition === 'Used';
   if (itemIsUsed && finalItemName) {
     const clean = finalItemName.replace(/Ⓤ/g, '').trim();
     finalItemName = clean ? `${clean} Ⓤ` : 'Ⓤ';
-    req.body.itemName = finalItemName;
-    req.body.isUsed = true;
-    req.body.condition = 'Used';
+    updateBody.itemName = finalItemName;
+    updateBody.isUsed = true;
+    updateBody.condition = 'Used';
+  } else if (hasItemName) {
+    updateBody.itemName = finalItemName;
   }
-  const {itemName = finalItemName, itemDescription} = req.body
+
   try {
-    await Promise.all([
-      itemSchema.findByIdAndUpdate(req.params.id, {
-        $set: req.body,
-      }).then((result) => {res.json({ data: result,
-          msg: "Data successfully updated.",
-        });
-      }).catch((err) => {
-        return next(err);
-      }),
-      invoiceSchema.updateMany({'items.itemName._id': id},{$set:{'items.$.itemName.itemName':itemName,'items.$.itemDescription':itemDescription}}),
-      estimationSchema.updateMany({'items.itemName._id': id},{$set:{'items.$.itemName.itemName':itemName,'items.$.itemDescription':itemDescription}}),
-      purchaseSchema.updateMany({'items.itemName._id': id},{$set:{'items.$.itemName.itemName':itemName,'items.$.itemDescription':itemDescription}}),
-      maintenanceSchema.updateMany({'items.itemName._id': id},{$set:{'items.$.itemName.itemName':itemName,'items.$.itemDescription':itemDescription}}),
-      itemPurchaseSchema.updateMany({'items.itemName._id': id},{$set:{'items.$.itemName.itemName':itemName,'items.$.itemDescription':itemDescription}}),
-      itemOutSchema.updateMany({'itemsQtyArray.itemName._id': id},{$set:{'itemsQtyArray.$.itemName.itemName':itemName,'itemsQtyArray.$.itemDescription':itemDescription}}),
-      itemReturnSchema.updateMany({'itemsQtyArray.itemName._id': id},{$set:{'itemsQtyArray.$.itemName.itemName':itemName,'itemsQtyArray.$.itemDescription':itemDescription}})
-    ])
+    const result = await itemSchema.findByIdAndUpdate(
+      id,
+      { $set: updateBody },
+      { new: true }
+    );
+
+    if (hasItemName || hasItemDescription) {
+      const itemsCascadeSet = {};
+      const qtyArrayCascadeSet = {};
+      if (hasItemName) {
+        itemsCascadeSet['items.$.itemName.itemName'] = finalItemName;
+        qtyArrayCascadeSet['itemsQtyArray.$.itemName.itemName'] = finalItemName;
+      }
+      if (hasItemDescription) {
+        itemsCascadeSet['items.$.itemDescription'] = updateBody.itemDescription;
+        qtyArrayCascadeSet['itemsQtyArray.$.itemDescription'] = updateBody.itemDescription;
+      }
+
+      await Promise.all([
+        invoiceSchema.updateMany({ 'items.itemName._id': id }, { $set: itemsCascadeSet }),
+        estimationSchema.updateMany({ 'items.itemName._id': id }, { $set: itemsCascadeSet }),
+        purchaseSchema.updateMany({ 'items.itemName._id': id }, { $set: itemsCascadeSet }),
+        maintenanceSchema.updateMany({ 'items.itemName._id': id }, { $set: itemsCascadeSet }),
+        itemPurchaseSchema.updateMany({ 'items.itemName._id': id }, { $set: itemsCascadeSet }),
+        itemOutSchema.updateMany({ 'itemsQtyArray.itemName._id': id }, { $set: qtyArrayCascadeSet }),
+        itemReturnSchema.updateMany({ 'itemsQtyArray.itemName._id': id }, { $set: qtyArrayCascadeSet })
+      ]);
+    }
+
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
+    });
   } catch (error) {
     return next(error);
   }
@@ -752,12 +806,23 @@ Route.route("/get-last-saved-itemOut").get(async(req,res, next)=>{
     next(error);
   }
 })
-// Create itemOut
+// Create itemOut (Rule 159: Server-side Goods negative-stock validation, skipping Services)
 Route.route("/create-itemOut").post(async (req, res, next) => {
   try {
     const branchId = req.body.branchId || 'HQ';
+    const stockCheck = await validateGoodsStockAvailability({
+      items: req.body.itemsQtyArray,
+      qtyField: 'newItemOut'
+    });
+    if (!stockCheck.ok) {
+      return res.status(400).json({
+        code: 'INSUFFICIENT_STOCK',
+        message: stockCheck.message,
+        violations: stockCheck.violations
+      });
+    }
+
     let newOutNumber = req.body.outNumber;
-    
     if (newOutNumber !== undefined) {
       const existing = await itemOutSchema.findOne({ branchId, outNumber: newOutNumber }).exec();
       if (existing) {
@@ -779,7 +844,7 @@ Route.route("/create-itemOut").post(async (req, res, next) => {
 
 Route.route("/get-itemOut/:id").get(async (req, res, next) => {
   await itemOutSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -794,7 +859,26 @@ Route.route("/get-itemOut/:id").get(async (req, res, next) => {
 
 Route.route("/update-itemOut/:id").put(async (req, res, next) => {
   try {
-    const result = await itemOutSchema.findByIdAndUpdate(req.params.id, { $set: req.body });
+    const existingOut = await itemOutSchema.findById(req.params.id).lean();
+    if (req.body.itemsQtyArray !== undefined) {
+      const stockCheck = await validateGoodsStockAvailability({
+        items: req.body.itemsQtyArray,
+        qtyField: 'newItemOut',
+        existingItems: existingOut?.itemsQtyArray || []
+      });
+      if (!stockCheck.ok) {
+        return res.status(400).json({
+          code: 'INSUFFICIENT_STOCK',
+          message: stockCheck.message,
+          violations: stockCheck.violations
+        });
+      }
+    }
+    const result = await itemOutSchema.findByIdAndUpdate(
+      req.params.id,
+      { $set: req.body },
+      { new: true }
+    );
     res.json({ data: result, msg: "Data successfully updated." });
   } catch (err) {
     return next(err);
@@ -1679,6 +1763,14 @@ Route.route("/itemOut-Information").get(async (req, res) => {
 async function deleteItemPurchaseHandler(req, res, next) {
   try {
     const id = req.body.id || req.params.id;
+    const existingIp = await itemPurchaseSchema.findById(id).lean();
+    if (existingIp && Array.isArray(existingIp.payments)) {
+      for (const pmt of existingIp.payments) {
+        if (pmt && pmt.linkedFeeExpenseId) {
+          await deleteLinkedBankFeeExpense(pmt.linkedFeeExpenseId);
+        }
+      }
+    }
     await itemPurchaseSchema.findByIdAndRemove(id);
     res.json({ msg: "Data successfully updated." });
   } catch (err) {
@@ -1786,9 +1878,9 @@ Route.route("/transfer-item").post(cors(corsOptionsDelegate), async (req, res, n
     });
     await transferRecord.save();
 
-    // 4. Recalculate stock for both source and destination branches
-    await calculateQuantity(fromBranchId);
-    await calculateQuantity(toBranchId);
+    // 4. Recalculate stock specifically for transferred source and destination items
+    await calculateQuantity(fromBranchId, [String(sourceItem._id)]);
+    await calculateQuantity(toBranchId, [String(destinationItem._id)]);
 
     res.status(200).json({
       message: `Successfully transferred ${transferQty} ${sourceItem.itemName} from ${fromBranchId} to ${toBranchId}.`,

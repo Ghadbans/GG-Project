@@ -219,7 +219,7 @@ function PointOfSale() {
     try {
       const resRate = await axios.get(`${ENDPOINT_URL}/rate`)
       resRate.data.data.map((row) => setRate(row.rate))
-      const res = await axios.get(`${ENDPOINT_URL}/item-shop?page=${page}&limit=60&search=${encodeURIComponent(debouncedSearch)}`)
+      const res = await axios.get(`${ENDPOINT_URL}/item-shop?page=${page}&limit=60&typeItem=Goods&search=${encodeURIComponent(debouncedSearch)}`)
       setTotalPages(res.data.totalPages)
       SetItems(res.data.items.filter((row) => row.typeItem === "Goods"))
       setLoadingData(false)

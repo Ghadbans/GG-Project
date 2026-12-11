@@ -32,7 +32,12 @@ const itemSchema = new Schema(
     },
     itemQuantity: {
       type: Number,
-      minimum: 0,
+      min: 0,
+    },
+    openingStock: {
+      type: Number,
+      default: 0,
+      min: 0,
     },
     itemDimension: {
       type: String,
@@ -67,11 +72,11 @@ const itemSchema = new Schema(
     },
     itemCostPrice: {
       type: Number,
-      minimum: 0,
+      min: 0,
     },
     itemSellingPrice: {
       type: Number,
-      minimum: 0,
+      min: 0,
     },
     itemDescription: {
       type: String,
@@ -80,12 +85,12 @@ const itemSchema = new Schema(
     stockOnHand: {
       type: Number,
       trim: true,
-      minimum: 0,
+      min: 0,
     },
     stockAvailable: {
       type: Number,
       trim: true,
-      minimum: 0,
+      min: 0,
     },
     Create: {
       type: String,
@@ -118,5 +123,10 @@ const itemSchema = new Schema(
     collection: "item",
   }
 );
+
+itemSchema.index({ branchId: 1, _id: -1 });
+itemSchema.index({ branchId: 1, typeItem: 1, _id: -1 });
+itemSchema.index({ branchId: 1, itemName: 1 });
+itemSchema.index({ 'itemUpc.newCode': 1, 'itemUpc.itemNumber': -1 });
 
 module.exports = mongoose.model("itemSchema", itemSchema);

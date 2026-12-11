@@ -39,6 +39,7 @@ itemReturnSchema.index({ branchId: 1, outNumber: 1 }, { unique: true });
 
 // Attach stock sync hooks
 require('./stockUtils').attachStockHooks(itemReturnSchema);
-itemReturnSchema.index({ itemReturnDate: -1 });
+itemReturnSchema.index({ itemOutDate: -1 });
+itemReturnSchema.index({ branchId: 1, itemOutDate: -1 });
 itemReturnSchema.index({ outNumber: -1 });
 module.exports = mongoose.model("itemReturnSchema",  itemReturnSchema);

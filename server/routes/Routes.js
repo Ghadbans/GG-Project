@@ -51,6 +51,7 @@ let SupplierSchema = require("../model/suppliersSchema");
 let RateReturnSchema = require("../model/rateReturnSchema");
 const { syncInvoiceBalances, normalizePosBalances } = require("../utils/invoiceBalanceUtils");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
+const { validateGoodsStockAvailability, isInactivePosStatus } = require("../model/stockUtils");
 
 const { object } = require("joi");
 const { default: mongoose } = require("mongoose");
@@ -1319,6 +1320,20 @@ Route.route("/create-pos").post(async (req, res, next) => {
 } = req.body
  try {
   const posNorm = normalizePosBalances({ totalInvoice, TotalAmountPaid, status });
+  if (!isInactivePosStatus(posNorm.status)) {
+    const stockCheck = await validateGoodsStockAvailability({
+      items: itemFilter,
+      qtyField: 'itemQty',
+      subtractRefunded: true
+    });
+    if (!stockCheck.ok) {
+      return res.status(400).json({
+        code: 'INSUFFICIENT_STOCK',
+        message: stockCheck.message,
+        violations: stockCheck.violations
+      });
+    }
+  }
   const branchId = req.body.branchId || req.query.branchId;
   const posOld = await posSchema.findOne(branchId ? { branchId } : {}).sort({
     factureNumber: -1
@@ -1462,6 +1477,21 @@ Route.route("/update-pos/:id").put(async (req, res, next) => {
       const posNorm = normalizePosBalances(merged);
       updatePayload.balanceDue = posNorm.balanceDue;
       updatePayload.status = posNorm.status;
+    }
+    if (updatePayload.items !== undefined && !isInactivePosStatus(updatePayload.status || existingPos?.status)) {
+      const stockCheck = await validateGoodsStockAvailability({
+        items: updatePayload.items,
+        qtyField: 'itemQty',
+        existingItems: isInactivePosStatus(existingPos?.status) ? [] : (existingPos?.items || []),
+        subtractRefunded: true
+      });
+      if (!stockCheck.ok) {
+        return res.status(400).json({
+          code: 'INSUFFICIENT_STOCK',
+          message: stockCheck.message,
+          violations: stockCheck.violations
+        });
+      }
     }
     const result = await posSchema.findByIdAndUpdate(
       req.params.id,

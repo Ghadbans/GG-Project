@@ -1106,7 +1106,7 @@ function PointOfSale() {
       try {
         var resRate = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/rate"));
         resRate.data.data.map(row => setRate(row.rate));
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/item-shop?page=").concat(page, "&limit=60&search=").concat(encodeURIComponent(debouncedSearch)));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/item-shop?page=").concat(page, "&limit=60&typeItem=Goods&search=").concat(encodeURIComponent(debouncedSearch)));
         setTotalPages(res.data.totalPages);
         SetItems(res.data.items.filter(row => row.typeItem === "Goods"));
         setLoadingData(false);

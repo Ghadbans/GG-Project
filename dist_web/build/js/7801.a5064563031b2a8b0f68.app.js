@@ -2484,7 +2484,9 @@ function ItemPurchaseUpdateForm() {
             });
           }
         }
-        yield handleUpdateQty();
+
+        // Rule 159: Stock recalculation is handled atomically by server-side stockUtils.js hooks
+        // (calling client-side PUT /update-item/:id raced hooks and overwrote stock).
         handleOpenUpdate();
       } catch (error) {
         console.error('Error in handleUpdatePurchase:', error);
