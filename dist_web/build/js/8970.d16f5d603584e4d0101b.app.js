@@ -1252,21 +1252,22 @@ function DailyCashModal(_ref) {
             ipRes = _yield$Promise$all2[4];
           if (!mounted) return;
 
-          // 1. Expenses on prevIso
+          // 1. Expenses on prevIso (Rule 160: exclude auto-posted bank fees and bank-paid expenses from physical cash)
           var expFC = 0;
           var expUSD = 0;
           ((expRes === null || expRes === void 0 || (_expRes$data = expRes.data) === null || _expRes$data === void 0 ? void 0 : _expRes$data.data) || []).forEach(e => {
             if (dayjs_min_default()(e === null || e === void 0 ? void 0 : e.expenseDate).format('YYYY-MM-DD') !== prevIso) return;
+            if (e !== null && e !== void 0 && e.isAutoBankFee || e !== null && e !== void 0 && e.paidFromAccountId) return;
             var amt = parseFloat(e === null || e === void 0 ? void 0 : e.amount) || 0;
             var tot = parseFloat(e === null || e === void 0 ? void 0 : e.total) || 0;
             if (amt > 0) expFC += amt;else expUSD += tot;
           });
 
-          // 2. Payments on prevIso (exclude Credit-Account & Voided; exact same logic as VIEW PER DAY)
+          // 2. Payments on prevIso (exclude Credit-Account, Voided & Bank Transfer from physical cash; exact same logic as VIEW PER DAY)
           var payNetFC = 0;
           var payNetUSD = 0;
           ((payRes === null || payRes === void 0 || (_payRes$data = payRes.data) === null || _payRes$data === void 0 ? void 0 : _payRes$data.data) || []).forEach(row => {
-            if ((row === null || row === void 0 ? void 0 : row.modes) === 'Credit-Account' || (row === null || row === void 0 ? void 0 : row.status) === 'Voided') return;
+            if ((row === null || row === void 0 ? void 0 : row.modes) === 'Credit-Account' || (row === null || row === void 0 ? void 0 : row.status) === 'Voided' || (row === null || row === void 0 ? void 0 : row.modes) === 'Bank Transfer') return;
             if (dayjs_min_default()(row === null || row === void 0 ? void 0 : row.paymentDate).format('YYYY-MM-DD') !== prevIso) return;
             var pFC = parseFloat(row === null || row === void 0 ? void 0 : row.PaymentReceivedFC) || 0;
             var pUSD = parseFloat(row === null || row === void 0 ? void 0 : row.PaymentReceivedUSD) || 0;
@@ -1275,8 +1276,10 @@ function DailyCashModal(_ref) {
             var rem = parseFloat(row === null || row === void 0 ? void 0 : row.remaining) || 0;
             var amt = parseFloat(row === null || row === void 0 ? void 0 : row.amount) || 0;
             if ((row === null || row === void 0 ? void 0 : row.transactionType) === 'Refund') {
-              payNetUSD -= pUSD > 0 ? pUSD : amt > 0 ? amt : 0;
-              payNetFC -= pFC > 0 ? pFC : 0;
+              var refundFC = pFC > 0 ? pFC : 0;
+              var refundUSD = pUSD > 0 ? pUSD : refundFC > 0 ? 0 : amt > 0 ? amt : 0;
+              payNetUSD -= refundUSD;
+              payNetFC -= refundFC;
               return;
             }
             var gUSD = pUSD;
@@ -3540,9 +3543,10 @@ function DailyExpenseAdminView() {
     var amt = parseFloat(row.amount) || 0;
 
     // Refund is cash disbursed back to customer: it reduces daily cash collections
+    // Rule 160: Only fall back to `amt` for USD when BOTH payUSD and payFC are 0 (prevents double-deducting FC-only refunds)
     if (isRefund) {
-      var refundUSD = payUSD > 0 ? payUSD : amt > 0 ? amt : 0;
       var refundFC = payFC > 0 ? payFC : 0;
+      var refundUSD = payUSD > 0 ? payUSD : refundFC > 0 ? 0 : amt > 0 ? amt : 0;
       return {
         grossFC: -refundFC,
         grossUSD: -refundUSD,

@@ -782,62 +782,63 @@ Route.route("/create-payment").post(async (req, res, next) => {
     reason
   } = req.body
    try {
-    const branchId = req.body.branchId || req.query.branchId;
-    const paymentInfo = await paymentSchema.findOne(branchId ? { branchId } : {}).sort({
-    paymentNumber: -1
-  }).exec();
+    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+    const payMatchStage = branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+      : { branchId };
+    const reqPayNum = Number(paymentNumber) || 0;
+
+    // Rule 160: HQ-safe $max + 3-attempt E11000 retry loop for paymentNumber
     let createdResult = null;
-    if (paymentInfo && paymentInfo.paymentNumber === paymentNumber) {
-      createdResult = await paymentSchema.create({
-        customerName,
-        amount,
-        tax,
-        bankCharge,
-        modes,
-        paymentDate,
-        PaymentReceivedFC,
-        PaymentReceivedUSD,
-        paymentNumber: paymentNumber + 1,
-        referenceNumber,
-        description,
-        remaining,
-        Create,
-        TotalAmount,
-        excessAction: excessAction || 'Credit',
-        returnUSD: Number(returnUSD || 0),
-        returnFC: Number(returnFC || 0),
-        transactionType: transactionType || 'Payment',
-        status: status || 'Cleared',
-        reason: reason || 'Invoice',
-        branchId
-      });
-    } else {
-      createdResult = await paymentSchema.create({
-        customerName,
-        amount,
-        tax,
-        bankCharge,
-        modes,
-        paymentDate,
-        PaymentReceivedFC,
-        PaymentReceivedUSD,
-        paymentNumber,
-        referenceNumber,
-        description,
-        remaining,
-        Create,
-        TotalAmount,
-        excessAction: excessAction || 'Credit',
-        returnUSD: Number(returnUSD || 0),
-        returnFC: Number(returnFC || 0),
-        transactionType: transactionType || 'Payment',
-        status: status || 'Cleared',
-        reason: reason || 'Invoice',
-        branchId
-      });
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const aggRes = await paymentSchema.aggregate([
+        { $match: payMatchStage },
+        { $group: { _id: null, maxNum: { $max: '$paymentNumber' } } }
+      ]);
+      const maxNum = aggRes.length > 0 ? (Number(aggRes[0].maxNum) || 0) : 0;
+      const finalPayNum = (attempt === 0 && reqPayNum > maxNum) ? reqPayNum : maxNum + 1 + attempt;
+      try {
+        createdResult = await paymentSchema.create({
+          customerName,
+          amount,
+          tax,
+          bankCharge,
+          modes,
+          paymentDate,
+          PaymentReceivedFC,
+          PaymentReceivedUSD,
+          paymentNumber: finalPayNum,
+          referenceNumber,
+          description,
+          remaining,
+          Create,
+          TotalAmount,
+          excessAction: excessAction || 'Credit',
+          returnUSD: Number(returnUSD || 0),
+          returnFC: Number(returnFC || 0),
+          transactionType: transactionType || 'Payment',
+          status: status || 'Cleared',
+          reason: reason || 'Invoice',
+          branchId
+        });
+        break;
+      } catch (createErr) {
+        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        throw createErr;
+      }
     }
 
     if (createdResult && (Number(req.body.bankFeeUSD || 0) > 0 || Number(req.body.bankFeeFC || 0) > 0 || req.body.bankAccountId || req.body.bankAccountName)) {
+      let effectiveRate = Number(req.body.rate || 0);
+      if (!(effectiveRate > 100)) {
+        try {
+          const latestRate = await rateSchema.findOne({}).sort({ _id: -1 }).lean();
+          effectiveRate = Number(latestRate?.rate || 0) > 100 ? Number(latestRate.rate) : 2800;
+        } catch (_) {
+          effectiveRate = 2800;
+        }
+      }
+      const feeDirection = String(createdResult.transactionType || '').trim().toLowerCase() === 'refund' ? 'withdrawal' : 'deposit';
       const feeExpId = await syncLinkedBankFeeExpense({
         sourceType: 'payment',
         sourceId: createdResult._id,
@@ -848,8 +849,8 @@ Route.route("/create-payment").post(async (req, res, next) => {
         accountName: req.body.bankAccountName || '',
         feeUSD: req.body.bankFeeUSD || 0,
         feeFC: req.body.bankFeeFC || 0,
-        rate: req.body.rate || 2300,
-        direction: 'deposit',
+        rate: effectiveRate,
+        direction: feeDirection,
         actorName: req.user?.employeeName || createdResult.Create?.person || 'Admin',
       }).catch((e) => { console.error('[bankFee] create-payment sync error:', e.message); return null; });
       createdResult = await paymentSchema.findByIdAndUpdate(
@@ -898,7 +899,7 @@ Route.route("/create-payment").post(async (req, res, next) => {
 
 Route.route("/get-payment/:id").get(async (req, res, next) => {
   await paymentSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -932,12 +933,27 @@ Route.route("/update-payment/:id").put(async (req, res, next) => {
     const safeId = toSafeObjectId(req.params.id);
     if (!safeId) return res.status(400).json({ msg: "Invalid payment ID" });
     const paymentBefore = await paymentSchema.findById(safeId);
+    const updateBody = { ...req.body };
+    delete updateBody._id;
+    delete updateBody.__v;
+    delete updateBody.Create;
+    delete updateBody.branchId;
     let result = await paymentSchema.findByIdAndUpdate(safeId, {
-      $set: req.body,
+      $set: updateBody,
     }, { new: true });
 
     if (result) {
       const isVoidedNow = String(result.status || '').toLowerCase() === 'voided';
+      let effectiveRate = Number(req.body.rate || 0);
+      if (!(effectiveRate > 100)) {
+        try {
+          const latestRate = await rateSchema.findOne({}).sort({ _id: -1 }).lean();
+          effectiveRate = Number(latestRate?.rate || 0) > 100 ? Number(latestRate.rate) : 2800;
+        } catch (_) {
+          effectiveRate = 2800;
+        }
+      }
+      const feeDirection = String(result.transactionType || '').trim().toLowerCase() === 'refund' ? 'withdrawal' : 'deposit';
       const feeExpId = await syncLinkedBankFeeExpense({
         sourceType: 'payment',
         sourceId: result._id,
@@ -948,8 +964,8 @@ Route.route("/update-payment/:id").put(async (req, res, next) => {
         accountName: result.bankAccountName || '',
         feeUSD: isVoidedNow ? 0 : (result.bankFeeUSD || 0),
         feeFC: isVoidedNow ? 0 : (result.bankFeeFC || 0),
-        rate: req.body.rate || 2300,
-        direction: 'deposit',
+        rate: effectiveRate,
+        direction: feeDirection,
         actorName: req.user?.employeeName || 'Admin',
         existingExpenseId: paymentBefore?.linkedFeeExpenseId || result.linkedFeeExpenseId || null,
       }).catch((e) => { console.error('[bankFee] update-payment sync error:', e.message); return result.linkedFeeExpenseId || null; });
@@ -1334,64 +1350,50 @@ Route.route("/create-pos").post(async (req, res, next) => {
       });
     }
   }
-  const branchId = req.body.branchId || req.query.branchId;
-  const posOld = await posSchema.findOne(branchId ? { branchId } : {}).sort({
-    factureNumber: -1
-  }).exec();
-  if (posOld && posOld.factureNumber === factureNumber) {
-    const sum = Number(factureNumber) + 1
-    await posSchema.create({
-      customerName,
-      factureNumber:sum,
-      invoiceDate,
-      time,TotalAmountPaid,remaining,credit,creditUsd,creditFC,
-      status: posNorm.status,
-      items:itemFilter,
-      subTotal,
-      totalFC,
-      totalUSD,tax,
-      rate,
-      Create
-      ,balanceDue: posNorm.balanceDue,
-      note,
-      totalInvoice
-    ,
-      branchId}).then((result)=>{
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    }).catch((err)=>{
-      return next(err)
-    })
-  } else {
-    await posSchema.create({
-      customerName,
-        factureNumber,
+  const branchId = req.body.branchId || req.query.branchId || 'HQ';
+  const posMatchStage = branchId === 'HQ'
+    ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+    : { branchId };
+  const reqFactNum = Number(factureNumber) || 0;
+
+  // Rule 160: HQ-safe $max + 3-attempt E11000 retry loop for POS factureNumber
+  let createdPos = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const aggPos = await posSchema.aggregate([
+      { $match: posMatchStage },
+      { $group: { _id: null, maxNum: { $max: '$factureNumber' } } }
+    ]);
+    const maxPosNum = aggPos.length > 0 ? (Number(aggPos[0].maxNum) || 0) : 0;
+    const finalFactNum = (attempt === 0 && reqFactNum > maxPosNum) ? reqFactNum : maxPosNum + 1 + attempt;
+    try {
+      createdPos = await posSchema.create({
+        customerName,
+        factureNumber: finalFactNum,
         invoiceDate,
-        time,TotalAmountPaid,remaining,credit,creditUsd,creditFC,
+        time, TotalAmountPaid, remaining, credit, creditUsd, creditFC,
         status: posNorm.status,
-        items:itemFilter,
+        items: itemFilter,
         subTotal,
         totalFC,
-        totalUSD,tax,
+        totalUSD, tax,
         rate,
-        Create
-        ,balanceDue: posNorm.balanceDue,
+        Create,
+        balanceDue: posNorm.balanceDue,
         note,
-        totalInvoice
-    ,
-      branchId}).then((result)=>{
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
+        totalInvoice,
+        branchId
       });
-    }).catch((err)=>{
-      return next(err)
-    })
+      break;
+    } catch (createErr) {
+      if (createErr && createErr.code === 11000 && attempt < 2) continue;
+      throw createErr;
+    }
   }
+  res.json({
+    data: createdPos,
+    message: "Data successfully added.",
+    status: 200,
+  });
  } catch (error) {
   next(error);
  }
@@ -1448,7 +1450,7 @@ Route.route("/create-pos").post(async (req, res, next) => {
 
 Route.route("/get-pos/:id").get(async (req, res, next) => {
   await posSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,

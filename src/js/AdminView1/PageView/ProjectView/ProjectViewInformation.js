@@ -2030,11 +2030,9 @@ const isItemMatch = (item1, item2) => {
                                           <span>Export to Excel</span>
                                         </MenuItem>
                                         <Divider />
-                                        <MenuItem>
+                                        <MenuItem disabled={row.status === 'Invoiced' || row.status === 'Make'}>
                                           {(row.status === 'Invoiced' || row.status === 'Make') ? (
-                                            <NavLink to={`/ConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                              <span>Convert To Invoice (Again)</span>
-                                            </NavLink>
+                                            <span style={{ color: '#94a3b8' }}>Already Invoiced (Locked)</span>
                                           ) : (
                                             <NavLink to={`/ConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
                                               <span>Convert To Invoice</span>

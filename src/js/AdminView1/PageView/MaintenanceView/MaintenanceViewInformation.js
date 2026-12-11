@@ -1294,7 +1294,7 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
                                             }
                                           </MenuItem>
                                           <Divider />
-                                          <MenuItem>
+                                          <MenuItem disabled={row.Converted === true}>
                                             {
                                               row.status === 'Close' && row.Converted !== true && (
                                                 <NavLink to={`/MaintenanceConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
@@ -1304,9 +1304,7 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
                                             }
                                             {
                                               row.Converted === true && (
-                                                <NavLink to={`/MaintenanceConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                  <span>Convert To Invoice (Again)</span>
-                                                </NavLink>
+                                                <span style={{ color: '#94a3b8' }}>Converted to Invoice (Locked)</span>
                                               )
                                             }
                                           </MenuItem>

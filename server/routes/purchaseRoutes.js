@@ -312,46 +312,59 @@ Route.route("/create-purchase").post(async (req, res, next) => {
   purchaseDate,status,statusInfo,items,purchaseAmount1,
   purchaseAmount2,Create,ReferenceName,ReferenceName2} = req.body;
   const finalItems = uppercaseItemsList(items);
- try {
-  const branchId = req.body.branchId || req.query.branchId;
-  const purchaseNumberInfo = await purchaseSchema.findOne(branchId ? { branchId } : {}).sort({
-    purchaseNumber: -1
-  }).exec();
-  if ( purchaseNumberInfo && purchaseNumberInfo.purchaseNumber === purchaseNumber) {
-    const sum = purchaseNumber + 1
-    await purchaseSchema.create({ customerName,
-      purchaseNumber: sum,
-      purchaseName: "PUR-00"+ sum
-      ,projectName,description,noteInfo,estimateDefect,estimateSubject,
-      purchaseDate,status,statusInfo,items: finalItems,purchaseAmount1,Position,
-      purchaseAmount2,Create,ReferenceName,ReferenceName2,
-      branchId}).then((result)=>{
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    }).catch((err)=>{
-      return next(err)
-    })
-  } else {
-    await purchaseSchema.create({ customerName,purchaseNumber,
-      purchaseName,projectName,description,noteInfo,estimateDefect,estimateSubject,
-      purchaseDate,status,statusInfo,items: finalItems,purchaseAmount1,Position,
-      purchaseAmount2,Create,ReferenceName,ReferenceName2,
-      branchId}).then((result)=>{
-      res.json({
-        data: result,
-        message: "Data successfully added.",
-        status: 200,
-      });
-    }).catch((err)=>{
-      return next(err)
-    })
+  try {
+    const { isValidObjectId } = require('../utils/objectIdUtils');
+    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+
+    // Rule 160: Prevent duplicate Quotation -> Project/Purchase Request conversion
+    if (isValidObjectId(ReferenceName)) {
+      const srcEst = await estimationSchema.findById(ReferenceName).select('status estimateName').lean();
+      if (srcEst && /^converted$/i.test(String(srcEst.status || ''))) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `Quotation ${srcEst.estimateName || ''} has already been converted.`
+        });
+      }
+    }
+
+    const matchStage = branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+      : { branchId };
+    const requestedNum = Number(purchaseNumber) || 0;
+    let createdPur = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const aggResult = await purchaseSchema.aggregate([
+        { $match: matchStage },
+        { $group: { _id: null, maxNum: { $max: '$purchaseNumber' } } }
+      ]);
+      const maxNum = aggResult.length > 0 ? (Number(aggResult[0].maxNum) || 0) : 0;
+      const finalNumber = (attempt === 0 && requestedNum > maxNum) ? requestedNum : maxNum + 1 + attempt;
+      const finalPurName = 'PUR-' + String(finalNumber).padStart(6, '0');
+      try {
+        createdPur = await purchaseSchema.create({
+          customerName,
+          purchaseNumber: finalNumber,
+          purchaseName: finalPurName,
+          projectName, description, noteInfo, estimateDefect, estimateSubject,
+          purchaseDate, status, statusInfo, items: finalItems, purchaseAmount1, Position,
+          purchaseAmount2, Create, ReferenceName, ReferenceName2,
+          branchId
+        });
+        break;
+      } catch (createErr) {
+        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        throw createErr;
+      }
+    }
+
+    res.json({
+      data: createdPur,
+      message: "Data successfully added.",
+      status: 200,
+    });
+  } catch (error) {
+    next(error);
   }
- } catch (error) {
-  next(error);
- }
 });
 
 Route.route("/get-purchase/:id").get(async (req, res, next) => {
@@ -398,14 +411,25 @@ Route.route("/update-purchase/:id").put(async (req, res, next) => {
 Route.route("/delete-purchase/:id").delete(async (req, res, next) => {
     const id = req.params.id;
     try {
-        const itemPurchaseLink = await itemPurchaseSchema.findOne({ ReferenceName: id });
-        if (itemPurchaseLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Item Purchases. Please delete the Item Purchases first." });
+        const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+        if (!isValidObjectId(id)) {
+            return res.status(400).json({ error: "Invalid Purchase Request ID." });
+        }
+        const safeObjId = toSafeObjectId(id);
+        const idVariants = [String(id), safeObjId].filter(Boolean);
 
-        const invoiceLink = await invoiceSchema.findOne({ ReferenceName2: id });
+        const [itemPurchaseLink, invoiceLink, poLink] = await Promise.all([
+            itemPurchaseSchema.findOne({ ReferenceName: { $in: idVariants } }).select('_id').lean(),
+            invoiceSchema.findOne({ ReferenceName2: { $in: idVariants }, status: { $nin: ['Void', 'Voided'] } }).select('_id').lean(),
+            purchaseOrderSchema.findOne({ 'reference._id': { $in: idVariants } }).select('_id').lean()
+        ]);
+
+        if (itemPurchaseLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Item Purchases. Please delete the Item Purchases first." });
         if (invoiceLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Invoices. Please delete the Invoices first." });
+        if (poLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Purchase Orders. Please delete the Purchase Orders first." });
 
         const purchase = await purchaseSchema.findById(id);
-        if (purchase && purchase.ReferenceName) {
+        if (purchase && purchase.ReferenceName && isValidObjectId(purchase.ReferenceName)) {
             await estimationSchema.findByIdAndUpdate(purchase.ReferenceName, {
                 $set: { status: 'Approved' },
                 $unset: { ReferenceName: 1 }
@@ -419,17 +443,8 @@ Route.route("/delete-purchase/:id").delete(async (req, res, next) => {
     }
 });
 
-Route.route("/remove-purchase").delete(async (req, res) => {
-  await purchaseSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-purchase").delete(async (req, res, next) => {
+  return res.status(400).json({ error: "Purchase Request ID is required." });
 });
 
 Route.route("/purchaseOrder", cors(corsOptionsDelegate)).get(
@@ -564,46 +579,62 @@ Route.route("/get-purchaseOrder/:id").get(async (req, res, next) => {
 });
 
 Route.route("/update-purchaseOrder/:id").put(async (req, res, next) => {
-  if (req.body.itemsQtyArray) req.body.itemsQtyArray = uppercaseItemsList(req.body.itemsQtyArray);
-  await purchaseOrderSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
-    .then((result) => {
-      res.json({
-        data: result,
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const existingPo = await purchaseOrderSchema.findById(req.params.id).lean();
+    if (existingPo && existingPo.Converted === true) {
+      // Allow status/IpRelated sync updates, block mutating line items on a fully converted PO
+      const isLineEdit = Array.isArray(req.body.itemsQtyArray) && req.body.Converted !== false;
+      const isPureConversionSync = req.body.Converted !== undefined && req.body.IpRelated !== undefined;
+      if (isLineEdit && !isPureConversionSync) {
+        return res.status(400).json({
+          error: "Cannot edit line items of a fully converted Purchase Order. Delete the linked Item Purchase first."
+        });
+      }
+    }
+    if (req.body.itemsQtyArray) req.body.itemsQtyArray = uppercaseItemsList(req.body.itemsQtyArray);
+    const result = await purchaseOrderSchema.findByIdAndUpdate(
+      req.params.id,
+      { $set: req.body },
+      { new: true }
+    );
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/delete-purchaseOrder/:id").delete(async (req, res) => {
-  await purchaseOrderSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
+Route.route("/delete-purchaseOrder/:id").delete(async (req, res, next) => {
+  try {
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const id = req.params.id;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: "Invalid Purchase Order ID." });
+    }
+    const safeObjId = toSafeObjectId(id);
+    const idVariants = [String(id), safeObjId].filter(Boolean);
+    const [poDoc, linkedIp] = await Promise.all([
+      purchaseOrderSchema.findById(id).select('Converted').lean(),
+      itemPurchaseSchema.findOne({ POID: { $in: idVariants } }).select('itemPurchaseNumber').lean()
+    ]);
+
+    if (linkedIp || poDoc?.Converted === true) {
+      return res.status(400).json({
+        error: `Cannot delete Purchase Order because it has been converted to an Item Purchase${linkedIp ? ` (IP-${String(linkedIp.itemPurchaseNumber || '').padStart(6, '0')})` : ''}. Please delete the Item Purchase first.`
       });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+    }
+
+    await purchaseOrderSchema.findByIdAndRemove(id);
+    res.json({ msg: "Data successfully deleted." });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/remove-purchaseOrder").delete(async (req, res) => {
-  await purchaseOrderSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-purchaseOrder").delete(async (req, res, next) => {
+  return res.status(400).json({ error: "Purchase Order ID is required." });
 });
 
 Route.route("/purchase-Information").get(async (req, res) => {

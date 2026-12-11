@@ -311,18 +311,21 @@ function CustomerInformationView() {
     fetchData();
   }, [id]);
 
-  const [startDate, setStartDate] = useState(() => {
-    const storedQuick = JSON.parse(localStorage.getItem('StartDateStatement'))
-    return new Date(storedQuick)
-  });
-  const [fromDate, setFromDate] = useState(() => {
-    const storedQuickFrom = JSON.parse(localStorage.getItem('FromDateStatement'))
-    return new Date(storedQuickFrom)
-  });
-  const [endDate, setEndDate] = useState(() => {
-    const storedQuickEnd = JSON.parse(localStorage.getItem('EndDateStatement'))
-    return new Date(storedQuickEnd)
-  });
+  const parseStoredDateOrNow = (key) => {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return new Date();
+      const parsed = JSON.parse(raw);
+      if (!parsed) return new Date();
+      const d = new Date(parsed);
+      return isNaN(d.getTime()) || d.getFullYear() < 2000 ? new Date() : d;
+    } catch (_) {
+      return new Date();
+    }
+  };
+  const [startDate, setStartDate] = useState(() => parseStoredDateOrNow('StartDateStatement'));
+  const [fromDate, setFromDate] = useState(() => parseStoredDateOrNow('FromDateStatement'));
+  const [endDate, setEndDate] = useState(() => parseStoredDateOrNow('EndDateStatement'));
 
 
   const handleChangeDate = (date) => {
@@ -360,6 +363,7 @@ function CustomerInformationView() {
   payment.forEach(row => {
     if (row.status === 'Voided') return;
     const isRefund = row.transactionType === 'Refund';
+    const isCreditRefund = isRefund && row.reason === 'Customer Credit';
     const netPayment = parseFloat(row.amount || 0) - (isRefund ? 0 : parseFloat(row.remaining || 0));
     statement.push({
       type: isRefund ? 'Refund' : 'Payment',
@@ -367,7 +371,9 @@ function CustomerInformationView() {
       number: row.paymentNumber,
       numberArray: row.TotalAmount,
       defect: row.modes,
-      payment: isRefund ? -netPayment : netPayment,
+      payment: isCreditRefund ? 0 : (isRefund ? -netPayment : netPayment),
+      displayAmount: isRefund ? -netPayment : netPayment,
+      isCreditRefund,
       status: row.status || 'Cleared',
       credit: isRefund ? 0 : (parseFloat(row.remaining) || 0),
       transactionType: row.transactionType || 'Payment'
@@ -415,11 +421,9 @@ function CustomerInformationView() {
       if (row.type === 'Invoice') {
         prevBalance += parseFloat(row.amount)
       } else if (row.type === 'Payment') {
-        prevBalance -= parseFloat(row.payment)
-        credit = prevBalance
-        prevBalance = Math.max(prevBalance, 0)
-      } else if (row.type === 'Refund') {
-        prevBalance += Math.abs(parseFloat(row.payment))
+        prevBalance -= parseFloat(row.payment || 0)
+      } else if (row.type === 'Refund' && !row.isCreditRefund) {
+        prevBalance += Math.abs(parseFloat(row.payment || 0))
       } else if (row.type === 'POS') {
         prevBalance += parseFloat(row.amount)
         prevBalance -= parseFloat(row.payment || 0)
@@ -453,7 +457,7 @@ function CustomerInformationView() {
       if (creditVal > 0) credit1 += creditVal;
     } else if (row.modes === 'Credit-Account') {
       credit1 -= parseFloat(row.amount || 0);
-    } else if (row.excessAction !== 'Return' && parseFloat(row.remaining || 0) > 0) {
+    } else if (parseFloat(row.remaining || 0) > 0) {
       credit1 += parseFloat(row.remaining || 0);
     }
   });
@@ -508,7 +512,7 @@ function CustomerInformationView() {
       setNewStatement([])
       AllNewStatement([])
       setCustomNewStatement([])
-      setOutStandNewStatement(statement.filter((row) => row.status === 'Sent' || row.status === 'Partially-Paid').sort((a, b) => new Date(a.date) - new Date(b.date)))
+      setOutStandNewStatement(statement.filter((row) => ['sent', 'partially-paid', 'pending'].includes(String(row.status || '').trim().toLowerCase())).sort((a, b) => new Date(a.date) - new Date(b.date)))
     } else if (selectOptions === 'Custom') {
       setNewStatement([])
       AllNewStatement([])
@@ -520,7 +524,7 @@ function CustomerInformationView() {
       setOutStandNewStatement([])
       setCustomNewStatement([])
     }
-  }, [selectOptions, filteredData])
+  }, [selectOptions, filteredData, startDate, invoice1, payment, posHistory])
   {/** total year Start */ }
   const [openingBalanceTotal, setOpeningBalanceTotal] = useState(0)
   const [InvoiceTotal, setInvoiceTotal] = useState(0)
@@ -545,7 +549,7 @@ function CustomerInformationView() {
       setPaymentTotal(PaymentTotal1)
       const openInvoiceBalanceTotal = AllStatement.length > 0
         ? AllStatement
-            .filter((row) => (row.type === 'Invoice' || row.type === 'POS') && (row.status === 'Sent' || row.status === 'Partially-Paid'))
+            .filter((row) => (row.type === 'Invoice' || row.type === 'POS') && ['sent', 'partially-paid', 'pending'].includes(String(row.status || '').trim().toLowerCase()))
             .reduce((sum, row) => sum + parseFloat(row.balance !== undefined ? row.balance : (row.amount - (row.payment || 0))), 0)
         : 0
       const totalBalance1 = openInvoiceBalanceTotal - parseFloat(credit2 || 0)

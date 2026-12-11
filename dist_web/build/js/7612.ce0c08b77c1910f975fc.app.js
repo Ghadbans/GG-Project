@@ -4255,13 +4255,13 @@ function ProjectViewInformation() {
           gap: '20px',
           color: 'gray'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null, row.status === 'Invoiced' || row.status === 'Make' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_34__/* .NavLink */ .k2, {
-        to: "/ConvertToInvoice/".concat(row._id),
-        className: "LinkName",
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_69__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+        disabled: row.status === 'Invoiced' || row.status === 'Make'
+      }, row.status === 'Invoiced' || row.status === 'Make' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
         style: {
-          color: 'gray'
+          color: '#94a3b8'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "Convert To Invoice (Again)")) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_34__/* .NavLink */ .k2, {
+      }, "Already Invoiced (Locked)") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_34__/* .NavLink */ .k2, {
         to: "/ConvertToInvoice/".concat(row._id),
         className: "LinkName",
         style: {

@@ -169,8 +169,74 @@ Route.route("/get-deliveryNote/:id").get(async (req, res, next) => {
   }
 });
 
+async function validateDeliveryNoteOverDelivery({ reference, itemsQtyArray, excludeDnId = null, status = '' }) {
+  if (String(status || '').trim().toLowerCase() === 'cancelled') {
+    return { ok: true };
+  }
+  if (!Array.isArray(itemsQtyArray) || itemsQtyArray.length === 0) {
+    return { ok: false, message: 'Delivery Note must include at least one item.' };
+  }
+  for (const ln of itemsQtyArray) {
+    const qty = Number(ln?.deliverQty ?? ln?.newItemOut ?? 0);
+    if (!Number.isFinite(qty) || qty < 0) {
+      return { ok: false, message: 'Delivery quantity must be non-negative.' };
+    }
+  }
+  const refId = reference && typeof reference === 'object' ? String(reference._id || '').trim() : '';
+  if (!refId || !isValidObjectId(refId)) {
+    return { ok: true };
+  }
+  const refFilter = {
+    'reference._id': { $in: [refId, toSafeObjectId(refId)].filter(Boolean) },
+    status: { $nin: ['Cancelled', 'cancelled', 'Void', 'Voided'] }
+  };
+  if (excludeDnId && isValidObjectId(excludeDnId)) {
+    refFilter._id = { $ne: toSafeObjectId(excludeDnId) };
+  }
+  const priorNotes = await deliveryNoteSchema.find(refFilter).select('itemsQtyArray').lean();
+  const priorByKey = new Map();
+  const lineKey = (ln) => {
+    const id = ln?.itemName && typeof ln.itemName === 'object' ? String(ln.itemName._id || '').trim() : '';
+    if (id) return `id:${id}`;
+    return `desc:${String(ln?.itemDescription || ln?.itemName || '').trim().toUpperCase()}`;
+  };
+  for (const dn of (priorNotes || [])) {
+    for (const ln of (dn.itemsQtyArray || [])) {
+      const k = lineKey(ln);
+      priorByKey.set(k, (priorByKey.get(k) || 0) + (Number(ln?.deliverQty ?? ln?.newItemOut ?? 0) || 0));
+    }
+  }
+  for (const ln of itemsQtyArray) {
+    const ordered = Number(ln?.orderedQty ?? ln?.itemQty ?? 0);
+    if (!(ordered > 0)) continue;
+    const delivering = Number(ln?.deliverQty ?? ln?.newItemOut ?? 0) || 0;
+    if (delivering <= 0) continue;
+    const k = lineKey(ln);
+    const prior = priorByKey.get(k) || 0;
+    if (prior + delivering > ordered + 0.0001) {
+      const remainingAllowed = Math.max(0, Math.round((ordered - prior) * 100) / 100);
+      const label = (ln?.itemName && ln.itemName.itemName) || ln?.itemDescription || 'item';
+      return {
+        ok: false,
+        code: 'OVER_DELIVERY',
+        message: `Over-delivery blocked for "${label}": trying to deliver ${delivering}, but only ${remainingAllowed} remaining out of ${ordered} ordered.`
+      };
+    }
+  }
+  return { ok: true };
+}
+
 Route.route("/create-deliveryNote").post(async (req, res, next) => {
   try {
+    const dnCheck = await validateDeliveryNoteOverDelivery({
+      reference: req.body.reference,
+      itemsQtyArray: req.body.itemsQtyArray,
+      status: req.body.status
+    });
+    if (!dnCheck.ok) {
+      return res.status(400).json({ code: dnCheck.code || 'INVALID_DELIVERY_NOTE', message: dnCheck.message });
+    }
+
     const branchId = req.body.branchId || req.query.branchId || "HQ";
     const matchStage =
       branchId === "HQ"
@@ -212,6 +278,18 @@ Route.route("/update-deliveryNote/:id").put(async (req, res, next) => {
   try {
     if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: "Invalid Delivery Note ID." });
+    }
+    const existingDn = await deliveryNoteSchema.findById(req.params.id).lean();
+    if (req.body.itemsQtyArray !== undefined) {
+      const dnCheck = await validateDeliveryNoteOverDelivery({
+        reference: req.body.reference || existingDn?.reference,
+        itemsQtyArray: req.body.itemsQtyArray,
+        excludeDnId: req.params.id,
+        status: req.body.status || existingDn?.status
+      });
+      if (!dnCheck.ok) {
+        return res.status(400).json({ code: dnCheck.code || 'INVALID_DELIVERY_NOTE', message: dnCheck.message });
+      }
     }
     const updatePayload = { ...req.body };
     delete updatePayload._id;

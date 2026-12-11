@@ -43,7 +43,9 @@ function computeCustomerCreditFromPayments(payments) {
       if (creditVal > 0) calc += creditVal;
     } else if (row.modes === 'Credit-Account') {
       calc -= Number(row.amount || 0);
-    } else if (row.excessAction !== 'Return' && Number(row.remaining || 0) > 0) {
+    } else if (Number(row.remaining || 0) > 0) {
+      // Rule 160: `remaining` is already net of returnUSD/returnFC; credit any unreturned excess
+      // even when excessAction === 'Return' (partial change return).
       calc += Number(row.remaining || 0);
     }
   }
@@ -72,7 +74,7 @@ async function recalculateAndSyncCustomerCredit(customerId) {
           { customerName: { $in: possibleIds } },
         ],
       })
-      .select('modes status transactionType reason excessAction amount remaining')
+      .select('modes status transactionType reason excessAction amount remaining returnUSD returnFC')
       .lean();
 
     const credit = computeCustomerCreditFromPayments(payments);

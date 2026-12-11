@@ -399,8 +399,23 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
   }
 
   try {
-    const branchId = req.body.branchId || req.query.branchId;
-    const matchStage = branchId ? { branchId } : {};
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+
+    // Rule 160: Prevent duplicate Quotation -> Maintenance conversion
+    if (isValidObjectId(ReferenceName)) {
+      const srcEst = await estimationSchema.findById(ReferenceName).select('status estimateName').lean();
+      if (srcEst && /^converted$/i.test(String(srcEst.status || ''))) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `Quotation ${srcEst.estimateName || ''} has already been converted.`
+        });
+      }
+    }
+
+    const matchStage = branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+      : { branchId };
 
     // Use $max aggregation
     const aggResult = await maintenanceSchema.aggregate([
@@ -561,28 +576,50 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-maintenance/:id").delete(async (req, res) => {
-  await maintenanceSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/delete-maintenance/:id").delete(async (req, res, next) => {
+  try {
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
     const id = req.params.id;
-    try {
-      const deleteInvoiceId = await invoiceSchema.find({ReferenceName:id});
-      if (deleteInvoiceId) {
-        await Promise.all (deleteInvoiceId.map(async (row)=>{
-          await invoiceSchema.findOneAndDelete({_id:row._id})
-        }))
-      }
-    } catch (error) {
-      
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: "Invalid Maintenance ID." });
     }
+    const safeObjId = toSafeObjectId(id);
+    const idVariants = [String(id), safeObjId].filter(Boolean);
+
+    // Rule 160: Never silently delete linked Invoices (including Paid invoices); block if linked records exist
+    const [linkedInv, linkedOut, linkedRet, linkedExp] = await Promise.all([
+      invoiceSchema.findOne({ ReferenceName: { $in: idVariants }, status: { $nin: ['Void', 'Voided'] } }).select('invoiceName').lean(),
+      itemOutSchema.findOne({ 'reference._id': { $in: idVariants } }).select('outNumber').lean(),
+      itemReturnSchema.findOne({ 'reference._id': { $in: idVariants } }).select('outNumber').lean(),
+      expenseSchema.findOne({ 'accountNameInfo._id': { $in: idVariants } }).select('expenseNumber').lean()
+    ]);
+
+    if (linkedInv) {
+      return res.status(400).json({
+        error: `Cannot delete Maintenance Order because it has a linked Invoice (${linkedInv.invoiceName || 'linked'}). Please delete or void the invoice first.`
+      });
+    }
+    if (linkedOut) {
+      return res.status(400).json({
+        error: `Cannot delete Maintenance Order because it has linked Item Out records. Please delete them first.`
+      });
+    }
+    if (linkedRet) {
+      return res.status(400).json({
+        error: `Cannot delete Maintenance Order because it has linked Item Return records. Please delete them first.`
+      });
+    }
+    if (linkedExp) {
+      return res.status(400).json({
+        error: `Cannot delete Maintenance Order because it has linked Daily Expenses. Please delete them first.`
+      });
+    }
+
+    await maintenanceSchema.findByIdAndRemove(id);
+    res.json({ msg: "Data successfully deleted." });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/get-maintenance-related-info/:id").get(async (req, res, next) => {

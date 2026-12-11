@@ -1547,6 +1547,20 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
       const finalNumber = (itemPurchaseNumber && itemPurchaseNumber > maxNum) ? itemPurchaseNumber : maxNum + 1;
       req.body.itemPurchaseNumber = finalNumber;
 
+    // Rule 160: Server-side PO -> Item Purchase duplicate-conversion lock & partial receipt tracking
+    const poIdRaw = req.body.POID ? String(req.body.POID).trim() : '';
+    const hasValidPoId = poIdRaw && mongoose.Types.ObjectId.isValid(poIdRaw);
+    let sourcePo = null;
+    if (hasValidPoId) {
+      sourcePo = await purchaseOrderSchema.findById(poIdRaw).lean();
+      if (sourcePo && sourcePo.Converted === true) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `Purchase Order ${sourcePo.outNumber ? 'PO-' + sourcePo.outNumber : ''} has already been fully converted to an Item Purchase.`
+        });
+      }
+    }
+
     if (Array.isArray(items)) {
       req.body.items = await sanitizeAndEnrichPurchaseItems(items);
       const priceCheck = await validateGoodsPurchasePrices(req.body.items, { isUpdate: false });
@@ -1558,7 +1572,6 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
           violations: priceCheck.violations
         });
       }
-      await syncGoodsMasterCostFromPurchase(req.body.items, { isUpdate: false });
     }
     if (req.body.totalUSD !== undefined) req.body.totalUSD = Number(req.body.totalUSD || 0);
     if (req.body.total !== undefined) req.body.total = Number(req.body.total || 0);
@@ -1566,11 +1579,50 @@ Route.route("/create-itemPurchase").post(async (req, res, next) => {
     req.body.status = ipPayState.status;
     req.body.isPaid = ipPayState.isPaid;
 
-      await itemPurchaseSchema.create(req.body).then((result)=>{
-        res.json({ data: result, message: "Data successfully added.", status: 200 });
-      }).catch((err)=>{
-        return next(err);
+    const createdIp = await itemPurchaseSchema.create(req.body);
+    // Sync master cost only AFTER IP create succeeds
+    if (Array.isArray(req.body.items)) {
+      await syncGoodsMasterCostFromPurchase(req.body.items, { isUpdate: false }).catch((e) => {
+        console.error('[syncGoodsMasterCostFromPurchase] non-fatal:', e.message);
       });
+    }
+
+    // Atomically update linked Purchase Order (supports partial receipts vs full conversion)
+    if (hasValidPoId && sourcePo && createdIp && createdIp._id) {
+      try {
+        const allLinkedIps = await itemPurchaseSchema.find({ POID: { $in: [poIdRaw, new mongoose.Types.ObjectId(poIdRaw)] } }).select('items itemPurchaseNumber').lean();
+        const receivedByItem = new Map();
+        for (const ip of (allLinkedIps || [])) {
+          for (const ln of (ip.items || [])) {
+            const k = (ln.itemName && ln.itemName._id) ? String(ln.itemName._id) : String(ln.itemDescription || '').trim().toUpperCase();
+            if (k) receivedByItem.set(k, (receivedByItem.get(k) || 0) + (parseFloat(ln.itemQty) || 0));
+          }
+        }
+        const poLines = Array.isArray(sourcePo.itemsQtyArray) ? sourcePo.itemsQtyArray : [];
+        let fullyReceived = poLines.length > 0;
+        for (const pl of poLines) {
+          const ordered = parseFloat(pl.itemQty || pl.qty || pl.newItemOut || 0);
+          if (ordered <= 0) continue;
+          const k = (pl.itemName && pl.itemName._id) ? String(pl.itemName._id) : String(pl.itemDescription || '').trim().toUpperCase();
+          const got = receivedByItem.get(k) || 0;
+          if (got + 0.0001 < ordered) {
+            fullyReceived = false;
+            break;
+          }
+        }
+        await purchaseOrderSchema.findByIdAndUpdate(poIdRaw, {
+          $set: {
+            Converted: fullyReceived,
+            status: fullyReceived ? 'Converted' : 'Partially-Received',
+            IpRelated: { id: String(createdIp._id), number: createdIp.itemPurchaseNumber }
+          }
+        });
+      } catch (poSyncErr) {
+        console.error('[PO->IP sync] non-fatal:', poSyncErr.message);
+      }
+    }
+
+    res.json({ data: createdIp, message: "Data successfully added.", status: 200 });
 
 
 
@@ -1772,6 +1824,23 @@ async function deleteItemPurchaseHandler(req, res, next) {
       }
     }
     await itemPurchaseSchema.findByIdAndRemove(id);
+
+    // Rule 160: Roll back Purchase Order conversion status when linked Item Purchase is deleted
+    if (existingIp && existingIp.POID && mongoose.Types.ObjectId.isValid(String(existingIp.POID))) {
+      const poIdStr = String(existingIp.POID);
+      const remainingIps = await itemPurchaseSchema.find({ POID: { $in: [poIdStr, new mongoose.Types.ObjectId(poIdStr)] } }).select('_id itemPurchaseNumber').lean();
+      if (!remainingIps || remainingIps.length === 0) {
+        await purchaseOrderSchema.findByIdAndUpdate(poIdStr, {
+          $set: { Converted: false, status: 'Open', IpRelated: null }
+        }).catch(() => {});
+      } else {
+        const lastIp = remainingIps[remainingIps.length - 1];
+        await purchaseOrderSchema.findByIdAndUpdate(poIdStr, {
+          $set: { Converted: false, status: 'Partially-Received', IpRelated: { id: String(lastIp._id), number: lastIp.itemPurchaseNumber } }
+        }).catch(() => {});
+      }
+    }
+
     res.json({ msg: "Data successfully updated." });
   } catch (err) {
     return next(err);

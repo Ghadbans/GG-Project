@@ -252,30 +252,44 @@ Route.route("/update-Supplier/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-Supplier/:id").delete(async (req, res) => {
-  await SupplierSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
+Route.route("/delete-Supplier/:id").delete(async (req, res, next) => {
+  try {
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const id = req.params.id;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: "Invalid Supplier ID." });
+    }
+    const safeObjId = toSafeObjectId(id);
+    const idVariants = [String(id), safeObjId].filter(Boolean);
+    const sup = await SupplierSchema.findById(id).select('storeName').lean();
+
+    const ipFilter = sup?.storeName
+      ? { $or: [{ manufacturerID: { $in: idVariants } }, { manufacturer: sup.storeName }] }
+      : { manufacturerID: { $in: idVariants } };
+    const poFilter = sup?.storeName
+      ? { $or: [{ manufacturerID: { $in: idVariants } }, { manufacturer: sup.storeName }] }
+      : { manufacturerID: { $in: idVariants } };
+
+    const [linkedIp, linkedPo] = await Promise.all([
+      itemPurchaseSchema.findOne(ipFilter).select('_id').lean(),
+      purchaseOrderSchema.findOne(poFilter).select('_id').lean()
+    ]);
+
+    if (linkedIp || linkedPo) {
+      return res.status(400).json({
+        error: `Cannot delete Supplier because it has linked ${[linkedIp && 'Item Purchases', linkedPo && 'Purchase Orders'].filter(Boolean).join(' and ')}.`
       });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+    }
+
+    await SupplierSchema.findByIdAndRemove(id);
+    res.json({ msg: "Data successfully deleted." });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/remove-Supplier").delete(async (req, res) => {
-  await SupplierSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-Supplier").delete(async (req, res, next) => {
+  return res.status(400).json({ error: "Supplier ID is required." });
 });
 
 Route.route("/Supplier-Information").get(async (req, res) => {

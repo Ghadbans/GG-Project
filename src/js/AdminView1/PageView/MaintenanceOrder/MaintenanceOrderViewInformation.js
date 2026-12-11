@@ -1197,9 +1197,7 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
                                             }
                                             {
                                               row.Converted === true && (
-                                                <NavLink to={`/MaintenanceConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                  <span>Convert To Invoice (Again)</span>
-                                                </NavLink>
+                                                <span style={{ color: '#94a3b8' }}>Converted to Invoice (Locked)</span>
                                               )
                                             }
                                           </MenuItem>

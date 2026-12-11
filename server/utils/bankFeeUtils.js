@@ -125,9 +125,9 @@ async function syncLinkedBankFeeExpense({
     return null;
   }
 
-  const safeRate = safeNum(rate) > 100 ? safeNum(rate) : 2300;
-  const effectiveTotalUSD =
-    cleanFeeUSD > 0 ? cleanFeeUSD : round2(cleanFeeFC / safeRate);
+  const safeRate = safeNum(rate) > 100 ? safeNum(rate) : 2800;
+  // Rule 160: Sum both USD and FC-converted fees so mixed USD+FC bank fees never drop feeFC
+  const effectiveTotalUSD = round2(cleanFeeUSD + (cleanFeeFC > 0 ? cleanFeeFC / safeRate : 0));
   const categoryObj = await ensureBankFeesCategory();
   const dirLabel = String(direction).toLowerCase() === 'deposit' ? 'DEPOSIT' : 'WITHDRAWAL';
   const acctLabel = String(accountName || 'BANK').trim().toUpperCase();

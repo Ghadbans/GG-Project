@@ -768,54 +768,31 @@ function EstimateViewAdminAll() {
                                         }
                                       </MenuItem>
                                       <Divider />
-                                      <MenuItem>
+                                      <MenuItem disabled={row.status === 'Converted'}>
                                         {
-                                            row.status !== 'Converted' && (
-                                              <NavLink to={`/EstimateViewConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                <span>Convert To Invoice</span>
-                                              </NavLink>
-                                            )
-                                          }
-                                          {
-                                            row.status === 'Converted' && (
-                                              <NavLink to={`/EstimateViewConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                <span>Convert To Invoice (Again)</span>
-                                              </NavLink>
-                                            )
-                                          }
-                                        </MenuItem>
+                                          row.status !== 'Converted' ? (
+                                            <NavLink to={`/EstimateViewConvertToInvoice/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
+                                              <span>Convert To Invoice</span>
+                                            </NavLink>
+                                          ) : (
+                                            <span style={{ color: '#94a3b8' }}>Converted (Locked)</span>
+                                          )
+                                        }
+                                      </MenuItem>
+                                      {row.status !== 'Converted' && (
                                         <MenuItem>
-                                          {
-                                            row.status !== 'Converted' && (
-                                              <NavLink to={`/MakePurchaseConvertToProject/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                <span>Convert to Project</span>
-                                              </NavLink>
-                                            )
-                                          }
-                                          {
-                                            row.status === 'Converted' && (
-                                              <NavLink to={`/MakePurchaseConvertToProject/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                                <span>Convert to Project (Again)</span>
-                                              </NavLink>
-                                            )
-                                          }
-                                      </MenuItem>
-                                      <MenuItem>
-                                        {
-                                          row.status !== 'Converted' && (
-                                            <NavLink to={`/EstimateConvertToMaintenance/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                              <span>Convert To Maintenance</span>
-                                            </NavLink>
-                                          )
-                                        }
-                                        {
-                                          row.status === 'Converted' && (
-                                            <NavLink to={`/EstimateConvertToMaintenance/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
-                                              <span>Convert To Maintenance (Again)</span>
-                                            </NavLink>
-                                          )
-                                        }
-                                      </MenuItem>
+                                          <NavLink to={`/MakePurchaseConvertToProject/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
+                                            <span>Convert to Project</span>
+                                          </NavLink>
+                                        </MenuItem>
+                                      )}
+                                      {row.status !== 'Converted' && (
+                                        <MenuItem>
+                                          <NavLink to={`/EstimateConvertToMaintenance/${row._id}`} className='LinkName' style={{ color: 'gray' }}>
+                                            <span>Convert To Maintenance</span>
+                                          </NavLink>
+                                        </MenuItem>
+                                      )}
                                     </Menu>
                                   </div>
                                 </div>

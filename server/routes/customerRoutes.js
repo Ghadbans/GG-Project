@@ -249,30 +249,49 @@ Route.route("/reconcile-customer-credit/:id").post(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-customer/:id").delete(async (req, res) => {
-  await customerSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully Deleted.",
+Route.route("/remove-customer/:id").delete(async (req, res, next) => {
+  try {
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const id = req.params.id;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: "Invalid Customer ID." });
+    }
+    const safeObjId = toSafeObjectId(id);
+    const idVariants = [String(id), safeObjId].filter(Boolean);
+
+    // Rule 160: Referential integrity delete guard
+    const [hasInv, hasPay, hasPos, hasProj, hasEst, hasMaint] = await Promise.all([
+      invoiceSchema.findOne({ 'customerName._id': { $in: idVariants } }).select('_id').lean(),
+      paymentSchema.findOne({ $or: [{ 'customerName._id': { $in: idVariants } }, { customerId: { $in: idVariants } }] }).select('_id').lean(),
+      posSchema.findOne({ 'customerName._id': { $in: idVariants } }).select('_id').lean(),
+      projectSchema.findOne({ 'customerName._id': { $in: idVariants } }).select('_id').lean(),
+      estimationSchema.findOne({ 'customerName._id': { $in: idVariants } }).select('_id').lean(),
+      maintenanceSchema.findOne({ 'customerName._id': { $in: idVariants } }).select('_id').lean()
+    ]);
+
+    const blockers = [];
+    if (hasInv) blockers.push('Invoices');
+    if (hasPay) blockers.push('Payments');
+    if (hasPos) blockers.push('POS Tickets');
+    if (hasProj) blockers.push('Projects');
+    if (hasEst) blockers.push('Quotations');
+    if (hasMaint) blockers.push('Maintenance Orders');
+
+    if (blockers.length > 0) {
+      return res.status(400).json({
+        error: `Cannot delete Customer because they have linked ${blockers.join(', ')}.`
       });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+    }
+
+    await customerSchema.findByIdAndRemove(id);
+    res.json({ msg: "Data successfully Deleted." });
+  } catch (err) {
+    return next(err);
+  }
 });
 
-Route.route("/remove-customer").delete(async (req, res) => {
-  await customerSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+Route.route("/remove-customer").delete(async (req, res, next) => {
+  return res.status(400).json({ error: "Customer ID is required." });
 });
 
 Route.route("/customer-Information").get(async (req, res) => {

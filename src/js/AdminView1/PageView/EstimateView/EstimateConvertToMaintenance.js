@@ -798,7 +798,8 @@ function EstimateConvertToMaintenance() {
       warranty, defectDescription, technicianAssign, brand, model, serviceName, action,
       serialNo, status, items, adjustmentNumber, adjustment, totalInvoice, subTotal,
       note, totalLaborFees, laborPercentage, totalDiscount, laborDiscount, laborQty, totalLaborFeesGenerale, synced: false,
-      ReferenceName: id
+      ReferenceName: id,
+      branchId: user?.data?.selectedBranch || 'HQ'
     };
     try {
       const res = await axios.post(apiUrl, data);

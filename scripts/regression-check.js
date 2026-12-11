@@ -571,6 +571,65 @@ async function runTests() {
     'ItemPurchaseUpdateForm.js removes racing client-side handleUpdateQty() stock overwrite'
   );
 
+  // 2n. Commercial & Financial Ledger Hardening (Rule 160 / v3.7.64)
+  console.log('\n[Group 2n: Commercial & Financial Ledger Hardening (Rule 160)]');
+  const partialReturnCredit = computeCustomerCreditFromPayments([
+    { modes: 'Cash', status: 'Cleared', transactionType: 'Payment', excessAction: 'Return', amount: 120, returnUSD: 15, remaining: 5 }
+  ]);
+  assert(partialReturnCredit === 5, 'Partial-return excess credit (excessAction=Return, remaining=$5) credits $5.00 to customer ledger');
+
+  const invSchemaSrc160 = fs.readFileSync(path.join(__dirname, '../server/model/invoiceSchema.js'), 'utf8');
+  assert(
+    invSchemaSrc160.includes('invoiceSchema.index({ branchId: 1, invoiceName: 1 }, { unique: true })'),
+    'invoiceSchema uses compound { branchId: 1, invoiceName: 1 } unique index instead of global unique'
+  );
+  const invRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+  assert(
+    invRouteSrc160.includes("code: 'ALREADY_CONVERTED'") &&
+    invRouteSrc160.includes('createErr.code === 11000') &&
+    invRouteSrc160.includes('Cannot delete Invoice because it has active linked Payments') &&
+    invRouteSrc160.includes('Cannot delete Invoice because it has linked Item Out'),
+    'invoiceRoutes enforces 409 conversion locks, 3-attempt E11000 retry, and Payment/ItemOut delete guards'
+  );
+  const maintRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/maintenanceRoutes.js'), 'utf8');
+  assert(
+    maintRouteSrc160.includes('Cannot delete Maintenance Order because it has a linked Invoice') &&
+    !maintRouteSrc160.includes('await invoiceSchema.findOneAndDelete({_id:row._id})'),
+    'maintenanceRoutes blocks deleting Maintenance Orders with linked Invoices (never silently destroys Paid invoices)'
+  );
+  const custRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/customerRoutes.js'), 'utf8');
+  const supRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/supplierRoutes.js'), 'utf8');
+  const purRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+  assert(
+    custRouteSrc160.includes('Cannot delete Customer because they have linked') &&
+    supRouteSrc160.includes('Cannot delete Supplier because it has linked') &&
+    purRouteSrc160.includes('Cannot delete Purchase Order because it has been converted'),
+    'Customer, Supplier, Purchase Request, and Purchase Order enforce referential-integrity delete guards'
+  );
+  const dnRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/deliveryNoteRoutes.js'), 'utf8');
+  assert(
+    dnRouteSrc160.includes('validateDeliveryNoteOverDelivery') && dnRouteSrc160.includes("code: 'OVER_DELIVERY'"),
+    'deliveryNoteRoutes enforces cumulative over-delivery validation on create and update'
+  );
+  const bankFeeSrc160 = fs.readFileSync(path.join(__dirname, '../server/utils/bankFeeUtils.js'), 'utf8');
+  const routesSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+  assert(
+    bankFeeSrc160.includes('cleanFeeUSD + (cleanFeeFC > 0 ? cleanFeeFC / safeRate : 0)') &&
+    routesSrc160.includes("? 'withdrawal' : 'deposit'") &&
+    routesSrc160.includes('finalFactNum'),
+    'Bank fees sum mixed USD+FC, use withdrawal direction on Refunds with live rate, and Payment/POS use E11000 retry loops'
+  );
+  const estAdminSrc160 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EstimateView/EstimateViewAdminAll.js'), 'utf8');
+  const custInfoSrc160 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/CustomerVIew/CustomerInformationView.js'), 'utf8');
+  const dailyExpSrc160 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+  assert(
+    !estAdminSrc160.includes('(Again)') &&
+    custInfoSrc160.includes('parseStoredDateOrNow') &&
+    custInfoSrc160.includes('isCreditRefund') &&
+    dailyExpSrc160.includes('refundFC > 0 ? 0'),
+    'Frontend removes (Again) buttons, fixes CustomerInformationView statement math, and prevents FC-only refund double-deduction'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

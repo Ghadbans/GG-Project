@@ -620,21 +620,65 @@ Route.route("/create-invoice").post(async (req, res, next) => {
   }
 
   try {
-    const branchId = req.body.branchId || req.query.branchId;
-    
-      const matchStage = branchId ? { branchId } : {};
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+
+    // Rule 160: Server-side 409 Conflict Duplicate-Conversion Locks
+    if (Position === 'Maintenance' && isValidObjectId(ReferenceName)) {
+      const [srcMaint, dupMaintInv] = await Promise.all([
+        maintenanceSchema.findById(ReferenceName).select('Converted status serviceName').lean(),
+        invoiceSchema.findOne({ ReferenceName: { $in: [String(ReferenceName), toSafeObjectId(ReferenceName)] }, Position: 'Maintenance', status: { $nin: ['Void', 'Voided'] } }).select('invoiceName').lean()
+      ]);
+      if ((srcMaint && (srcMaint.Converted === true || srcMaint.Converted === 'true' || /^converted$/i.test(String(srcMaint.status || '')))) || dupMaintInv) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `This Maintenance Order has already been converted to an Invoice${dupMaintInv ? ` (${dupMaintInv.invoiceName})` : ''}.`
+        });
+      }
+    } else if (Position === 'Last' && isValidObjectId(ReferenceName2)) {
+      const [srcPur, dupPurInv] = await Promise.all([
+        purchaseSchema.findById(ReferenceName2).select('status purchaseName ReferenceName2').lean(),
+        invoiceSchema.findOne({ ReferenceName2: { $in: [String(ReferenceName2), toSafeObjectId(ReferenceName2)] }, status: { $nin: ['Void', 'Voided'] } }).select('invoiceName').lean()
+      ]);
+      if ((srcPur && /^invoiced$/i.test(String(srcPur.status || '')) && srcPur.ReferenceName2) || dupPurInv) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `This Purchase Request has already been converted to an Invoice${dupPurInv ? ` (${dupPurInv.invoiceName})` : ''}.`
+        });
+      }
+    } else if (Position === 'Second' && isValidObjectId(ReferenceName) && (!ReferenceName2 || ReferenceName2 === 'null')) {
+      const [srcEst, dupEstInv] = await Promise.all([
+        estimationSchema.findById(ReferenceName).select('status estimateName').lean(),
+        invoiceSchema.findOne({ ReferenceName: { $in: [String(ReferenceName), toSafeObjectId(ReferenceName)] }, Position: 'Second', status: { $nin: ['Void', 'Voided'] } }).select('invoiceName').lean()
+      ]);
+      if ((srcEst && /^converted$/i.test(String(srcEst.status || ''))) || dupEstInv) {
+        return res.status(409).json({
+          code: 'ALREADY_CONVERTED',
+          message: `This Quotation has already been converted to an Invoice${dupEstInv ? ` (${dupEstInv.invoiceName})` : ''}.`
+        });
+      }
+    }
+
+    const matchStage = branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
+      : { branchId };
+    const safeTotalInvoice = Math.max(0, Math.round((Number(totalInvoice || 0)) * 100) / 100);
+    const requestedNum = Number(invoiceNumber) || 0;
+
+    let createdInv = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
       const aggResult = await invoiceSchema.aggregate([
         { $match: matchStage },
         { $group: { _id: null, maxNum: { $max: '$invoiceNumber' } } }
       ]);
-      const maxNum = aggResult.length > 0 ? (aggResult[0].maxNum || 0) : 0;
-      const finalNumber = (invoiceNumber && invoiceNumber > maxNum) ? invoiceNumber : maxNum + 1;
+      const maxNum = aggResult.length > 0 ? (Number(aggResult[0].maxNum) || 0) : 0;
+      const finalNumber = (attempt === 0 && requestedNum > maxNum) ? requestedNum : maxNum + 1 + attempt;
+      const finalInvName = 'INV-' + String(finalNumber).padStart(6, '0');
       req.body.invoiceNumber = finalNumber;
-      req.body.invoiceName = 'INV-' + String(finalNumber).padStart(6, '0');
-  
-    
-        const safeTotalInvoice = Math.max(0, Math.round((Number(totalInvoice || 0)) * 100) / 100);
-        const createdInv = await invoiceSchema.create({
+      req.body.invoiceName = finalInvName;
+
+      try {
+        createdInv = await invoiceSchema.create({
           customerName,
           invoiceNumber: finalNumber,
           invoiceDate,
@@ -643,27 +687,52 @@ Route.route("/create-invoice").post(async (req, res, next) => {
           invoicePurchase,
           invoiceDefect,
           status: finalStatus,
-          items,Position,
+          items, Position,
           subTotal,
-          ReferenceName,ReferenceName2,
+          ReferenceName, ReferenceName2,
           projectId: req.body.projectId || (req.body.Ref && req.body.Ref._id ? req.body.Ref._id : null),
           total: 0,
           noteInfo,
           balanceDue: safeTotalInvoice,
-          totalW,actionTaken,
-          invoiceName: 'INV-' + String(finalNumber).padStart(6, '0'),
-          note,Create,shipping,adjustment,adjustmentNumber,totalInvoice: safeTotalInvoice,CheckTvA: Boolean(CheckTvA),tax: Number(tax || 0),terms,Ref,
+          totalW, actionTaken,
+          invoiceName: finalInvName,
+          note, Create, shipping: Number(shipping || 0), adjustment, adjustmentNumber,
+          totalInvoice: safeTotalInvoice, CheckTvA: Boolean(CheckTvA), tax: Number(tax || 0), terms, Ref,
           branchId
         });
-        let finalDoc = createdInv;
-        if (createdInv && createdInv._id) {
-          try {
-            await syncInvoiceBalances([createdInv._id]);
-            const synced = await invoiceSchema.findById(createdInv._id);
-            if (synced) finalDoc = synced;
-          } catch (_) {}
-        }
-        res.json({ data: finalDoc, message: "Data successfully added.", status: 200 });
+        break;
+      } catch (createErr) {
+        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        throw createErr;
+      }
+    }
+
+    // Atomically lock source document status after invoice creation
+    if (createdInv && createdInv._id) {
+      if (Position === 'Maintenance' && isValidObjectId(ReferenceName)) {
+        await maintenanceSchema.findByIdAndUpdate(ReferenceName, {
+          $set: { Converted: true, status: 'Converted', ReferenceName: String(createdInv._id) }
+        }).catch(() => {});
+      } else if (Position === 'Last' && isValidObjectId(ReferenceName2)) {
+        await purchaseSchema.findByIdAndUpdate(ReferenceName2, {
+          $set: { status: 'Invoiced', ReferenceName2: String(createdInv._id) }
+        }).catch(() => {});
+      } else if (Position === 'Second' && isValidObjectId(ReferenceName) && (!ReferenceName2 || ReferenceName2 === 'null')) {
+        await estimationSchema.findByIdAndUpdate(ReferenceName, {
+          $set: { status: 'Converted', ReferenceName: String(createdInv._id) }
+        }).catch(() => {});
+      }
+    }
+
+    let finalDoc = createdInv;
+    if (createdInv && createdInv._id) {
+      try {
+        await syncInvoiceBalances([createdInv._id]);
+        const synced = await invoiceSchema.findById(createdInv._id);
+        if (synced) finalDoc = synced;
+      } catch (_) {}
+    }
+    res.json({ data: finalDoc, message: "Data successfully added.", status: 200 });
    } catch (error) {
     next(error);
    }
@@ -671,7 +740,7 @@ Route.route("/create-invoice").post(async (req, res, next) => {
 
 Route.route("/get-invoice/:id").get(async (req, res, next) => {
   await invoiceSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,
@@ -763,23 +832,61 @@ Route.route("/reconcile-all-invoices").all(async (req, res, next) => {
 Route.route("/delete-invoice/:id").delete(async (req, res, next) => {
     const id = req.params.id;
     try {
-      const invoiceFiltered = await invoiceSchema.find({_id:id});
+      const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+      if (!isValidObjectId(id)) {
+        return res.status(400).json({ error: "Invalid Invoice ID." });
+      }
+      const safeObjId = toSafeObjectId(id);
+      const idVariants = [String(id), safeObjId].filter(Boolean);
+
+      // Rule 160: Strict Referential-Integrity Delete Guards (Payments & Item Out stock issues)
+      const [activePayment, linkedItemOut] = await Promise.all([
+        paymentSchema.findOne({
+          'TotalAmount.id': { $in: idVariants },
+          status: { $nin: ['Voided', 'Void'] }
+        }).select('paymentNumber').lean(),
+        itemOutSchema.findOne({
+          'reference._id': { $in: idVariants }
+        }).select('outNumber').lean()
+      ]);
+
+      if (activePayment) {
+        return res.status(400).json({
+          error: `Cannot delete Invoice because it has active linked Payments (PAY-${String(activePayment.paymentNumber || '').padStart(6, '0')}). Please void or delete the payment(s) first.`
+        });
+      }
+      if (linkedItemOut) {
+        return res.status(400).json({
+          error: `Cannot delete Invoice because it has linked Item Out stock records (OUT-${String(linkedItemOut.outNumber || '').padStart(6, '0')}). Please delete or return the stock issue first.`
+        });
+      }
+
+      const invoiceFiltered = await invoiceSchema.find({ _id: id });
       if (invoiceFiltered && invoiceFiltered.length > 0) {
         await Promise.all(invoiceFiltered.map(async (row) => {
-          // Unconditional delete before cascade chain
-          await invoiceSchema.findOneAndDelete({_id:row._id});
+          await invoiceSchema.findOneAndDelete({ _id: row._id });
 
           if (row.ReferenceName === undefined && row.invoicePurchase === '') {
-            await purchaseSchema.findOneAndDelete({ReferenceName2:row._id});
+            await purchaseSchema.findOneAndDelete({ ReferenceName2: row._id });
           } else if (row.Position === 'Last') {
-            await purchaseSchema.findOneAndUpdate({ReferenceName2:row._id},{$set:{status: 'Estimated',ReferenceName2:''}});
+            await purchaseSchema.findOneAndUpdate(
+              { ReferenceName2: { $in: [String(row._id), row._id] } },
+              { $set: { status: 'Estimated', statusInfo: 'On-Going', ReferenceName2: '' } }
+            );
           } else if (row.Position === 'Maintenance') {
+            const maintOr = [{ ReferenceName: String(row._id) }];
+            if (isValidObjectId(row.ReferenceName)) {
+              maintOr.push({ _id: toSafeObjectId(row.ReferenceName) });
+            }
             await maintenanceSchema.updateMany(
-              { $or: [{ ReferenceName: String(row._id) }, { _id: row.ReferenceName }] },
+              { $or: maintOr },
               { $set: { Converted: false, ReferenceName: '', status: 'Close' } }
             );
           } else if (row.Position === 'Second' && (!row.ReferenceName2 || row.ReferenceName2 === 'null')) {
-            await estimationSchema.findOneAndUpdate({ReferenceName:row._id},{$set:{status: 'Approved',ReferenceName:''}});
+            await estimationSchema.findOneAndUpdate(
+              { ReferenceName: { $in: [String(row._id), row._id] } },
+              { $set: { status: 'Approved', ReferenceName: '' } }
+            );
           }
 
           const deletedInvCustId = extractCustomerId(row.customerName);

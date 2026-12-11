@@ -464,22 +464,23 @@ function DailyCashModal({
         ]);
         if (!mounted) return;
 
-        // 1. Expenses on prevIso
+        // 1. Expenses on prevIso (Rule 160: exclude auto-posted bank fees and bank-paid expenses from physical cash)
         let expFC = 0;
         let expUSD = 0;
         (expRes?.data?.data || []).forEach((e) => {
           if (dayjs(e?.expenseDate).format('YYYY-MM-DD') !== prevIso) return;
+          if (e?.isAutoBankFee || e?.paidFromAccountId) return;
           const amt = parseFloat(e?.amount) || 0;
           const tot = parseFloat(e?.total) || 0;
           if (amt > 0) expFC += amt;
           else expUSD += tot;
         });
 
-        // 2. Payments on prevIso (exclude Credit-Account & Voided; exact same logic as VIEW PER DAY)
+        // 2. Payments on prevIso (exclude Credit-Account, Voided & Bank Transfer from physical cash; exact same logic as VIEW PER DAY)
         let payNetFC = 0;
         let payNetUSD = 0;
         (payRes?.data?.data || []).forEach((row) => {
-          if (row?.modes === 'Credit-Account' || row?.status === 'Voided') return;
+          if (row?.modes === 'Credit-Account' || row?.status === 'Voided' || row?.modes === 'Bank Transfer') return;
           if (dayjs(row?.paymentDate).format('YYYY-MM-DD') !== prevIso) return;
           const pFC = parseFloat(row?.PaymentReceivedFC) || 0;
           const pUSD = parseFloat(row?.PaymentReceivedUSD) || 0;
@@ -489,8 +490,10 @@ function DailyCashModal({
           const amt = parseFloat(row?.amount) || 0;
 
           if (row?.transactionType === 'Refund') {
-            payNetUSD -= pUSD > 0 ? pUSD : amt > 0 ? amt : 0;
-            payNetFC -= pFC > 0 ? pFC : 0;
+            const refundFC = pFC > 0 ? pFC : 0;
+            const refundUSD = pUSD > 0 ? pUSD : (refundFC > 0 ? 0 : (amt > 0 ? amt : 0));
+            payNetUSD -= refundUSD;
+            payNetFC -= refundFC;
             return;
           }
           let gUSD = pUSD;

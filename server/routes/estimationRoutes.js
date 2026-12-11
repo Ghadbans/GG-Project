@@ -166,7 +166,20 @@ Route.route("/create-estimation").post(async (req, res, next) => {
   CheckTvA, tax
 } = req.body
  try {
-  const branchId = req.body.branchId || req.query.branchId;
+  const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+  const branchId = req.body.branchId || req.query.branchId || 'HQ';
+
+  // Rule 160: Prevent duplicate Purchase Request -> Estimate conversion
+  if (isValidObjectId(ReferenceName)) {
+    const idVariants = [String(ReferenceName), toSafeObjectId(ReferenceName)].filter(Boolean);
+    const existingEst = await estimationSchema.findOne({ ReferenceName: { $in: idVariants } }).select('estimateName').lean();
+    if (existingEst) {
+      return res.status(409).json({
+        code: 'ALREADY_CONVERTED',
+        message: `This Purchase Request has already been converted to Quotation ${existingEst.estimateName || ''}.`
+      });
+    }
+  }
   
   const requestedNum = Number(estimateNumber) || 0;
   let savedResult = null;
@@ -218,7 +231,7 @@ Route.route("/create-estimation").post(async (req, res, next) => {
 
 Route.route("/get-estimation/:id").get(async (req, res, next) => {
   await estimationSchema
-    .findById(req.params.id, req.body)
+    .findById(req.params.id)
     .then((result) => {
       res.json({
         data: result,

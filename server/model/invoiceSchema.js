@@ -16,8 +16,7 @@ const invoiceSchema = new Schema(
     invoiceName: {
       type: String,
       required: true,
-      trim: true,
-      unique: true
+      trim: true
     },
     invoiceDate: {
       type: Date,
@@ -191,6 +190,7 @@ const invoiceSchema = new Schema(
 );
 
 invoiceSchema.index({ branchId: 1, invoiceNumber: 1 }, { unique: true });
+invoiceSchema.index({ branchId: 1, invoiceName: 1 }, { unique: true });
 invoiceSchema.index({ invoiceDate: -1 });
 invoiceSchema.index({ invoiceNumber: -1 });
 invoiceSchema.index({ branchId: 1, invoiceDate: -1 });

@@ -282,7 +282,7 @@ function DeliveryNoteForm() {
           unit: it.unit || it.itemName?.unit || 'PCS',
           orderedQty: totalQty,
           previouslyDeliveredQty: prevDelivered,
-          deliverQty: remaining > 0 ? remaining : totalQty,
+          deliverQty: remaining,
           checked: remaining > 0
         };
       });

@@ -367,7 +367,7 @@ function DeliveryNoteForm() {
           unit: it.unit || ((_it$itemName3 = it.itemName) === null || _it$itemName3 === void 0 ? void 0 : _it$itemName3.unit) || 'PCS',
           orderedQty: totalQty,
           previouslyDeliveredQty: prevDelivered,
-          deliverQty: remaining > 0 ? remaining : totalQty,
+          deliverQty: remaining,
           checked: remaining > 0
         };
       });

@@ -192,6 +192,7 @@ function EstimateViewConvertToInvoice() {
   const invoiceName = "INV-" + String(invoiceNumber).padStart(6, '0')
   const [note, setNote] = useState("Thanks For your Business.");
   const [terms, setTerms] = useState("QUOTE VALID FOR 30 DAYS (SUBJECT TO STOCK/MARKET CHANGES). PAYMENT: 40% DEPOSIT / 50% MID-PROJECT / 10% UPON COMPLETION. ALL MATERIAL SALES ARE FINAL. WE ARE NOT RESPONSIBLE FOR LOSS, THEFT, OR DAMAGE CAUSED BY DEFECTIVE PARTS OR EXTERNAL FACTORS.");
+  const [sourceBranchId, setSourceBranchId] = useState('');
   const [ItemInformation, setItemInformation] = useState([]);
   useEffect(() => {
     const fetchlastNumber = async () => {
@@ -240,7 +241,8 @@ function EstimateViewConvertToInvoice() {
         setTotal(0);
         setRef(res.data.data.Ref);
         setEstimateDefect(res.data.data.estimateDefect);
-        setShipping(res.data.data.shipping);
+        setShipping(Number(res.data.data.shipping || 0));
+        setSourceBranchId(res.data.data.branchId || '');
         setAdjustment(res.data.data.adjustment);
         setAdjustmentNumber(Number(res.data?.data?.adjustmentNumber || res.data?.adjustmentNumber || 0));
         setEstimateName(res.data.data.estimateName);
@@ -616,13 +618,14 @@ function EstimateViewConvertToInvoice() {
         status,
         Position: 'Second',
         invoicePurchase, noteInfo,
-        ReferenceName: id
-        , items, subTotal, total: 0, balanceDue: totalInvoice,
-        totalW, Ref, note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
+        ReferenceName: id,
+        branchId: sourceBranchId || user?.data?.selectedBranch || 'HQ',
+        items, subTotal, total: 0, balanceDue: totalInvoice,
+        totalW, Ref, note, shipping: Number(shipping || 0), adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
       })
       if (res) {
         const ReferenceInfo2 = res.data.data._id
-        handleSubmitUpdateStatus(ReferenceInfo2)
+        await handleSubmitUpdateStatus(ReferenceInfo2)
         handleOpen();
         const ReferenceInfoNumber = res.data.data.invoiceNumber
         handleCreateNotification(ReferenceInfo2, ReferenceInfoNumber)

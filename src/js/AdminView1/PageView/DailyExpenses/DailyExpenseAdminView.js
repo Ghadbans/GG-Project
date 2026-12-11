@@ -653,9 +653,10 @@ function DailyExpenseAdminView() {
     const amt = parseFloat(row.amount) || 0;
 
     // Refund is cash disbursed back to customer: it reduces daily cash collections
+    // Rule 160: Only fall back to `amt` for USD when BOTH payUSD and payFC are 0 (prevents double-deducting FC-only refunds)
     if (isRefund) {
-      const refundUSD = payUSD > 0 ? payUSD : (amt > 0 ? amt : 0);
       const refundFC = payFC > 0 ? payFC : 0;
+      const refundUSD = payUSD > 0 ? payUSD : (refundFC > 0 ? 0 : (amt > 0 ? amt : 0));
       return {
         grossFC: -refundFC,
         grossUSD: -refundUSD,

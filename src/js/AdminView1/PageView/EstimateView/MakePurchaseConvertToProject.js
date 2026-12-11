@@ -591,6 +591,7 @@ function MakePurchaseConvertToProject() {
       items, noteInfo, estimateDefect, estimateSubject,
       description,
       ReferenceName: id,
+      branchId: user?.data?.selectedBranch || 'HQ',
       purchaseName,
       Position: 'Second',
       purchaseAmount1,
