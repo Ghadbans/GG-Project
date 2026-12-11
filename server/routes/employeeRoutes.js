@@ -2,7 +2,7 @@ const express = require("express");
 const Route = express.Router();
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 
-const { authenticate, requireCEOOrAdmin, isAdminOrCEO, invalidateUserAuthCache, getAuthorizedBranchFilter } = require("../Middleware/auth");
+const { authenticate, requireCEOOrAdmin, isAdminOrCEO, isMasterOrCEO, invalidateUserAuthCache, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const bcrypt = require("bcrypt");
 
 function buildHqBranchQuery(branchId) {
@@ -378,7 +378,16 @@ Route.route("/employeeuser", cors(corsOptionsDelegate)).get(
 Route.route("/create-employeeuser").post(requireCEOOrAdmin, async (req, res, next) => {
   try {
     const { employeeName, employeeEmail, password, role, branchId, branches } = req.body;
-    const payload = { employeeName, employeeEmail, role, branchId, branches };
+    if (String(role || '').trim().toUpperCase() === 'CEO' && !isMasterOrCEO(req.user)) {
+      return res.status(403).json({ status: 403, message: "Forbidden: only CEO/GG can create CEO accounts." });
+    }
+    const payload = {
+      employeeName,
+      employeeEmail,
+      role,
+      branchId: branchId && branchId !== 'ALL' ? branchId : 'HQ',
+      ...(Array.isArray(branches) ? { branches } : {}),
+    };
     if (password) {
       payload.password = await bcrypt.hash(String(password), 10);
     }
@@ -416,20 +425,33 @@ Route.route("/get-employeeuser/:id").get(async (req, res, next) => {
 
 Route.route("/update-employeeuser/:id").put(requireCEOOrAdmin, async (req, res, next) => {
   try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid user ID." });
+    const targetUser = await employeeUserSchema.findById(safeId).lean();
+    if (!targetUser) return res.status(404).json({ status: 404, message: "User account not found." });
+
+    const targetIsCEO = targetUser.employeeName === 'GG' || String(targetUser.role || '').toUpperCase() === 'CEO';
+    if (targetIsCEO && !isMasterOrCEO(req.user)) {
+      return res.status(403).json({ status: 403, message: "Forbidden: only CEO/GG can modify a CEO account." });
+    }
+    if (req.body.role && String(req.body.role).trim().toUpperCase() === 'CEO' && !isMasterOrCEO(req.user)) {
+      return res.status(403).json({ status: 403, message: "Forbidden: only CEO/GG can assign CEO role." });
+    }
+
     const { employeeName, employeeEmail, password, role, branchId, branches } = req.body;
     const updates = {};
     if (employeeName !== undefined) updates.employeeName = employeeName;
     if (employeeEmail !== undefined) updates.employeeEmail = employeeEmail;
     if (role !== undefined) updates.role = role;
-    if (branchId !== undefined) updates.branchId = branchId;
-    if (branches !== undefined) updates.branches = branches;
+    if (branchId !== undefined && branchId !== 'ALL') updates.branchId = branchId;
+    if (Array.isArray(branches)) updates.branches = branches;
     if (password && String(password).trim() !== '') {
       updates.password = await bcrypt.hash(String(password), 10);
     }
     const result = await employeeUserSchema
-      .findByIdAndUpdate(req.params.id, { $set: updates }, { new: true })
+      .findByIdAndUpdate(safeId, { $set: updates }, { new: true })
       .select("-password -verificationCode");
-    invalidateUserAuthCache(req.params.id);
+    invalidateUserAuthCache(safeId);
     res.json({
       data: result,
       msg: "Data successfully updated.",
@@ -440,31 +462,30 @@ Route.route("/update-employeeuser/:id").put(requireCEOOrAdmin, async (req, res, 
 });
 
 Route.route("/delete-employeeuser/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
-  await employeeUserSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      invalidateUserAuthCache(req.params.id);
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ status: 400, message: "Invalid user ID." });
+    if (String(req.user?._id) === String(safeId)) {
+      return res.status(400).json({ status: 400, message: "You cannot delete your own active account." });
+    }
+    const targetUser = await employeeUserSchema.findById(safeId).lean();
+    if (!targetUser) return res.status(404).json({ status: 404, message: "User account not found." });
+    if (targetUser.employeeName === 'GG' || String(targetUser.role || '').toUpperCase() === 'CEO') {
+      return res.status(403).json({ status: 403, message: "Forbidden: CEO/GG master accounts cannot be deleted." });
+    }
+    await employeeUserSchema.findByIdAndRemove(safeId);
+    await grantAccessSchema.deleteMany({ userID: String(safeId) });
+    invalidateUserAuthCache(safeId);
+    res.json({
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/remove-employeeuser").delete(requireCEOOrAdmin, async (req, res, next) => {
-  await employeeUserSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      invalidateUserAuthCache(req.params.id);
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
-    });
+  return res.status(403).json({ status: 403, message: "Bulk remove-employeeuser is disabled for data safety." });
 });
 
 Route.route("/department", cors(corsOptionsDelegate)).get(

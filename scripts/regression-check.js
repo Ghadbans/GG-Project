@@ -866,6 +866,87 @@ async function runTests() {
     'Attendance daysWN reset, Planning NaN/permission fixes, and EmployeeUpdateView branchId/alphanumeric preservation verified'
   );
 
+  // 2t. Phase 4 Part B: Security, Settings, Reports/VAT & Fleet/Inspection Hardening (Rule 166 / v3.7.70)
+  console.log('\n[Group 2t: Security, Settings, Reports/VAT & Fleet/Inspection Hardening (Rule 166)]');
+  {
+    const empUserSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/employeeUserSchema.js'), 'utf8');
+    assert(
+      empUserSchemaSrc.includes('branches:'),
+      'employeeUserSchema.js defines branches array for multi-branch RBAC'
+    );
+
+    const empRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+    assert(
+      empRoutesSrc.includes('grantAccessSchema.deleteMany') && empRoutesSrc.includes('You cannot delete your own active account'),
+      'employeeRoutes.js blocks self-delete/CEO tampering and cascades grantAccess cleanup on user delete'
+    );
+
+    const authCtrlSrc = fs.readFileSync(path.join(__dirname, '../server/Controller/auth.js'), 'utf8');
+    assert(
+      authCtrlSrc.includes('targetUserId') && authCtrlSrc.includes('isMasterOrCEO'),
+      'auth.js resetPassword supports targetUserId exclusively for GG/CEO without overwriting own password'
+    );
+
+    const routesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    assert(
+      routesSrc.includes('req.body.transferToBranchId || req.body.transferBranchId') &&
+      routesSrc.includes('Cannot delete the primary HQ branch') &&
+      routesSrc.includes('requireCEOOrAdmin'),
+      'Routes.js fixes delete-branch payload key, blocks HQ delete, and enforces RBAC on Rate & CompanyProfile'
+    );
+
+    const dashRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
+    assert(
+      dashRoutesSrc.includes('resolveAuthorizedBranchFilter') &&
+      dashRoutesSrc.includes('safeNum(it?.itemQty) - safeNum(it?.refundedQty)') &&
+      dashRoutesSrc.includes('scaledTaxUSD'),
+      'dashboardRoutes.js enforces branch RBAC, fixes POS COGS (no / rate + refundedQty), and scales refunded POS VAT'
+    );
+
+    const vatViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/VatAccountView.js'), 'utf8');
+    assert(
+      vatViewSrc.includes("st === 'draft'") && vatViewSrc.includes('scaledTaxUsd'),
+      'VatAccountView.js excludes draft purchases, converts totalFC/rate, and caps refunded POS VAT'
+    );
+
+    const reportsAdminSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportsViewAdmin.js'), 'utf8');
+    assert(
+      reportsAdminSrc.includes("user?.data?.role === 'CEO'") && reportsAdminSrc.includes('if (!hasAccess)'),
+      'ReportsViewAdmin.js grants CEO access and skips bulk fetches when unauthorized'
+    );
+
+    const fleetCtrlSrc = fs.readFileSync(path.join(__dirname, '../server/Controller/fleetController.js'), 'utf8');
+    assert(
+      fleetCtrlSrc.includes('buildAuthorizedFleetBranchFilter') &&
+      fleetCtrlSrc.includes('fleetId: null') &&
+      fleetCtrlSrc.includes('error.code === 11000'),
+      'fleetController.js enforces branch isolation, unlinks maintenance on delete, and returns 409 on duplicate plate'
+    );
+
+    const inspRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/inspectionReportRoutes.js'), 'utf8');
+    const inspSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/inspectionReportSchema.js'), 'utf8');
+    assert(
+      inspRoutesSrc.includes('buildAuthorizedReportBranchFilter') &&
+      inspRoutesSrc.includes('Cannot delete an inspection report that has been converted to a quotation') &&
+      inspSchemaSrc.includes("'SENT TO CLIENT'"),
+      'inspectionReportRoutes.js & schema enforce branch isolation, E11000 retry, 409 quote-linked delete guard, and SENT TO CLIENT status'
+    );
+
+    const serverIdxSrc = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
+    const photoUtilSrc = fs.readFileSync(path.join(__dirname, '../src/js/utils/inspectionPhotoUtils.js'), 'utf8');
+    assert(
+      serverIdxSrc.includes('app.get("/uploads/inspection-reports/:filename", authenticate, serveInspectionPhoto)') &&
+      photoUtilSrc.includes('token=${encodeURIComponent(token)}'),
+      'Inspection report photo endpoint requires JWT auth and frontend photo resolver attaches ?token='
+    );
+
+    const attachRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/attachmentRoutes.js'), 'utf8');
+    assert(
+      attachRoutesSrc.includes('attachmentSchema.findOneAndDelete(query)'),
+      'attachmentRoutes.js enforces branch isolation on attachment-data and delete-attachment'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

@@ -3411,7 +3411,7 @@ var ReportSection = _ref4 => {
   }))))));
 };
 function ReportsViewAdmin() {
-  var _user$data2;
+  var _user$data2, _user$data3;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -3600,12 +3600,12 @@ function ReportsViewAdmin() {
       setIsFetchingAccess(true);
     }
   }, [user]);
-  var hasAccess = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || grantAccess.some(m => m.moduleName === 'Reports' && m.access.readM);
+  var hasAccess = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) === 'CEO' || grantAccess.some(m => m.moduleName === 'Reports' && m.access.readM);
   (0,react.useEffect)(() => {
-    var _user$data3;
-    if (!hasAccess && grantAccess.length > 0 && (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) !== 'GG') {
-      // If we've fetched permissions and user is not GG and doesn't have access
-      // We could redirect or show a message.
+    if (isFetchingAccess) return;
+    if (!hasAccess) {
+      setLoadingData(false);
+      return;
     }
     var fetchAllData = /*#__PURE__*/function () {
       var _ref7 = ReportsViewAdmin_asyncToGenerator(function* () {
@@ -3712,7 +3712,7 @@ function ReportsViewAdmin() {
       };
     }();
     fetchAllData();
-  }, []);
+  }, [hasAccess, isFetchingAccess]);
   var handleLogout = () => {
     localStorage.removeItem('user');
     dispatch((0,authSlice/* logOut */.je)());

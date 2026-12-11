@@ -276,6 +276,14 @@ function BranchManagement() {
         return;
       }
       var cleanId = newBranchId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!cleanId) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_32__/* .toast */ .oR.error("Branch ID must contain at least one letter or number.");
+        return;
+      }
+      if (branches.some(b => String(b.branchId || '').trim().toUpperCase() === cleanId)) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_32__/* .toast */ .oR.error("Branch ID \"".concat(cleanId, "\" already exists."));
+        return;
+      }
       var newBranch = {
         branchId: cleanId,
         branchName: newBranchName,

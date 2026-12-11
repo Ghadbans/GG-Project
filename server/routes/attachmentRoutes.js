@@ -135,7 +135,14 @@ Route.get("/attachment-file/:id", async (req, res, next) => {
 // 4. Get Attachment Base64 & Info for Frontend Preview
 Route.get("/attachment-data/:id", async (req, res, next) => {
   try {
-    const attachment = await attachmentSchema.findById(req.params.id);
+    const authFilter = getAuthorizedBranchFilter(req, req.query.branchId);
+    const branchClause = authFilter && authFilter.branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] }
+      : (authFilter || {});
+    const query = Object.keys(branchClause).length > 0
+      ? { $and: [{ _id: req.params.id }, branchClause] }
+      : { _id: req.params.id };
+    const attachment = await attachmentSchema.findOne(query);
     if (!attachment || !attachment.data) {
       return res.status(404).json({ error: "Attachment not found" });
     }
@@ -164,7 +171,14 @@ Route.get("/attachment-data/:id", async (req, res, next) => {
 // 5. Delete Attachment
 Route.delete("/delete-attachment/:id", async (req, res, next) => {
   try {
-    const result = await attachmentSchema.findByIdAndDelete(req.params.id);
+    const authFilter = getAuthorizedBranchFilter(req, req.query.branchId);
+    const branchClause = authFilter && authFilter.branchId === 'HQ'
+      ? { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] }
+      : (authFilter || {});
+    const query = Object.keys(branchClause).length > 0
+      ? { $and: [{ _id: req.params.id }, branchClause] }
+      : { _id: req.params.id };
+    const result = await attachmentSchema.findOneAndDelete(query);
     if (!result) {
       return res.status(404).json({ error: "Attachment not found" });
     }

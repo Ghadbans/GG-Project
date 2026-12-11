@@ -86,6 +86,14 @@ function BranchManagement() {
     }
     
     const cleanId = newBranchId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!cleanId) {
+      toast.error("Branch ID must contain at least one letter or number.");
+      return;
+    }
+    if (branches.some((b) => String(b.branchId || '').trim().toUpperCase() === cleanId)) {
+      toast.error(`Branch ID "${cleanId}" already exists.`);
+      return;
+    }
 
     const newBranch = { 
       branchId: cleanId, 

@@ -16,6 +16,7 @@ const {
   computeLineCogsUSD,
   computeLineRevenueUSD
 } = require('../utils/cogsUtils');
+const { getAuthorizedBranchFilter } = require('../Middleware/auth');
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -194,8 +195,32 @@ async function resolveBranchExchangeRate(rawBranchId) {
   }
 }
 
-async function computeFinancialModel(year, rawBranchId) {
-  const branchFilter = buildBranchFilter(rawBranchId);
+function resolveAuthorizedBranchFilter(req, rawBranchId) {
+  const authFilter = getAuthorizedBranchFilter(req, rawBranchId);
+  if (authFilter && authFilter.branchId === 'HQ') {
+    return {
+      branchFilter: { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] },
+      resolvedBranchId: 'HQ'
+    };
+  }
+  if (authFilter && typeof authFilter.branchId === 'string') {
+    return { branchFilter: authFilter, resolvedBranchId: authFilter.branchId };
+  }
+  if (authFilter && authFilter.branchId && Array.isArray(authFilter.branchId.$in)) {
+    const list = authFilter.branchId.$in;
+    if (list.includes('HQ')) {
+      return {
+        branchFilter: { $or: [{ branchId: { $in: list } }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] },
+        resolvedBranchId: list[0] || 'HQ'
+      };
+    }
+    return { branchFilter: authFilter, resolvedBranchId: list[0] || 'ALL' };
+  }
+  return { branchFilter: buildBranchFilter(rawBranchId), resolvedBranchId: rawBranchId || 'ALL' };
+}
+
+async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = null) {
+  const branchFilter = overrideBranchFilter || buildBranchFilter(rawBranchId);
   const branchRate = await resolveBranchExchangeRate(rawBranchId);
 
   const [invoices, posDocs, payments, expenses, itemPurchases, payRolls, customers, storeItems] = await Promise.all([
@@ -221,7 +246,7 @@ async function computeFinancialModel(year, rawBranchId) {
     }).lean(),
     itemPurchaseSchema.find(branchFilter, {
       itemPurchaseNumber: 1, itemPurchaseDate: 1, manufacturer: 1, description: 1,
-      status: 1, totalUSD: 1, total: 1, totalFC: 1, tax: 1, CheckTvA: 1, payments: 1,
+      status: 1, totalUSD: 1, total: 1, totalFC: 1, rate: 1, tax: 1, CheckTvA: 1, payments: 1,
       projectName: 1, branchId: 1
     }).lean(),
     payRollSchema.find(branchFilter, {
@@ -439,14 +464,19 @@ async function computeFinancialModel(year, rawBranchId) {
     const grossUSD = Math.max(0, rawGrossUSD - refundedUSD);
 
     const rawTaxUSD = safeNum(pos.tax) > 0 ? (safeNum(pos.tax) / rate) : 0;
-    const vatUSD = rawTaxUSD > 0
-      ? Math.min(rawTaxUSD, grossUSD)
+    const scaledTaxUSD = (rawTaxUSD > 0 && rawGrossUSD > 0 && refundedUSD > 0)
+      ? rawTaxUSD * (grossUSD / rawGrossUSD)
+      : rawTaxUSD;
+    const vatUSD = scaledTaxUSD > 0
+      ? Math.min(scaledTaxUSD, grossUSD)
       : (hasTvaFlag(pos) && grossUSD > 0 ? grossUSD * (16 / 116) : 0);
     const netUSD = Math.max(0, grossUSD - vatUSD);
 
+    // POS itemCost is stored in USD (not FC); subtract refundedQty so refunded stock is not expensed as COGS
     const cogsUSD = (pos.items || []).reduce((sum, it) => {
-      return sum + (safeNum(it?.itemQty) * safeNum(it?.itemCost));
-    }, 0) / rate;
+      const netQty = Math.max(0, safeNum(it?.itemQty) - safeNum(it?.refundedQty));
+      return sum + (netQty * safeNum(it?.itemCost));
+    }, 0);
 
     const rawCashPaidUSD = safeNum(pos.TotalAmountPaid) > 0
       ? Math.min(safeNum(pos.TotalAmountPaid), safeNum(pos.totalInvoice) || safeNum(pos.TotalAmountPaid)) / rate
@@ -1005,8 +1035,8 @@ async function computeFinancialModel(year, rawBranchId) {
 router.get('/dashboard/financial-summary', async (req, res, next) => {
   try {
     const year = parseYear(req.query.year);
-    const branchId = req.query.branchId || 'ALL';
-    const { summary } = await computeFinancialModel(year, branchId);
+    const { branchFilter, resolvedBranchId } = resolveAuthorizedBranchFilter(req, req.query.branchId);
+    const { summary } = await computeFinancialModel(year, resolvedBranchId, branchFilter);
     res.json({ status: 200, data: summary });
   } catch (err) {
     return next(err);
@@ -1016,11 +1046,11 @@ router.get('/dashboard/financial-summary', async (req, res, next) => {
 router.get('/dashboard/audit-drilldown', async (req, res, next) => {
   try {
     const year = parseYear(req.query.year);
-    const branchId = req.query.branchId || 'ALL';
+    const { branchFilter, resolvedBranchId } = resolveAuthorizedBranchFilter(req, req.query.branchId);
     const metric = String(req.query.metric || 'netRevenue').trim();
     const monthIdx = parseMonthIndex(req.query.month);
 
-    const { records } = await computeFinancialModel(year, branchId);
+    const { records } = await computeFinancialModel(year, resolvedBranchId, branchFilter);
 
     let title = 'Audit Drill-Down';
     let rows = [];

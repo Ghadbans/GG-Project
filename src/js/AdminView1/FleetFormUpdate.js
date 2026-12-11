@@ -281,12 +281,13 @@ export default function FleetFormUpdate() {
     fetchBranches();
   }, []);
 
+  const isMasterOrCEO = user?.data?.userName === 'GG' || user?.data?.role === 'CEO';
   const FleetInfoC = grantAccess.filter((row) => row.moduleName === "Fleet Management" && row.access.createM === true);
   const FleetInfoU = grantAccess.filter((row) => row.moduleName === "Fleet Management" && row.access.editM === true);
   const FleetInfoD = grantAccess.filter((row) => row.moduleName === "Fleet Management" && row.access.deleteM === true);
-  const canAdd = FleetInfoC.length > 0;
-  const canEdit = FleetInfoU.length > 0;
-  const canDelete = FleetInfoD.length > 0;
+  const canAdd = isMasterOrCEO || FleetInfoC.length > 0;
+  const canEdit = isMasterOrCEO || FleetInfoU.length > 0;
+  const canDelete = isMasterOrCEO || FleetInfoD.length > 0;
 
   const fetchFleet = async () => {
     try {

@@ -54,7 +54,10 @@ function InspectionReportForm() {
   const [customerName, setCustomerName] = useState('');
   const [customerAddress, setCustomerAddress] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
-  const [branchId, setBranchId] = useState('HQ');
+  const [branchId, setBranchId] = useState(() => {
+    const saved = localStorage.getItem('selectedBranch');
+    return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
+  });
   const [status, setStatus] = useState('DRAFT');
 
   // Section 1: Findings (Clean & Empty)

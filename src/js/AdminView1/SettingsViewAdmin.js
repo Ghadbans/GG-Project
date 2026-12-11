@@ -99,7 +99,7 @@ function SettingsViewAdmin() {
           const res = await axios.get(`${ENDPOINT_URL}/get-employeeuser/${storesUserId}`)
           const Name = res.data.data.employeeName;
           const Role = res.data.data.role;
-          dispatch(setUser({ userName: Name, role: Role }));
+          dispatch(setUser({ userName: Name, role: Role, id: res.data.data._id }));
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -129,7 +129,7 @@ function SettingsViewAdmin() {
     const fetchAccess = async () => {
       try {
         const userName = user?.data?.userName;
-        const userId = user?.data?._id;
+        const userId = user?.data?.id || user?.data?._id;
         if (!userName) return;
 
         if (userName === 'GG') {

@@ -339,7 +339,7 @@ function UserAccount() {
     e.preventDefault();
     try {
       const response = await axios.post(`${API_BASE_URL}/auth/passwordreset/`,
-        { employeeEmail, role: userAccountRole, employeeName, oldPassword, newPassword });
+        { targetUserId: id, employeeEmail, role: userAccountRole, employeeName, oldPassword, newPassword });
       if (response) {
         handleOpenLoading();
       }

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const fleetController = require('../Controller/fleetController');
+const { requireCEOOrAdmin } = require('../Middleware/auth');
 
 // Fleet Routes
 router.get('/active-list', fleetController.getActiveFleets);
@@ -8,8 +9,8 @@ router.post('/', fleetController.createFleet);
 router.get('/', fleetController.getAllFleets);
 router.get('/:id', fleetController.getFleetById);
 router.put('/:id', fleetController.updateFleet);
-router.delete('/:id', fleetController.deleteFleet);
-router.post('/deleteMultiple', fleetController.deleteMultipleFleets);
+router.delete('/:id', requireCEOOrAdmin, fleetController.deleteFleet);
+router.post('/deleteMultiple', requireCEOOrAdmin, fleetController.deleteMultipleFleets);
 
 // Fleet Maintenance Linkage Routes
 router.get('/:id/maintenance', fleetController.getFleetMaintenance);

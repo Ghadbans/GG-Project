@@ -7265,3 +7265,26 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.69` (`versionCode 30769`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2s: HR, Employees, Payroll & Attendance Hardening (Rule 165)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.69.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.69.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 166 (v3.7.70 - Phase 4 Part B Upgrade: Security, Settings, Reports Center/VAT & Fleet/Inspection Hardening — Part A & Part B Audit Roadmap COMPLETE):
+1. **User, Auth & Grant Access RBAC Hardening (`employeeUserSchema.js`, `employeeRoutes.js`, `auth.js`, `UserAccount.js`, `SettingsViewAdmin.js`)**:
+   - Added `branches: [{ type: String }]` to `employeeUserSchema.js` for explicit multi-branch authorization.
+   - Hardened `employeeRoutes.js` to block non-CEO users from creating `CEO` accounts, modifying `GG`/CEO accounts, or escalating any account to `CEO` (`403 Forbidden`), block deleting `GG`/CEO (`403`) or self-deletion (`400`), cascade-delete orphaned `grantAccessSchema` records on user deletion, and disable `/remove-employeeuser` (`403`).
+   - Fixed `auth.js` `resetPassword` so `targetUserId` / `employeeEmail` allows `GG`/CEO to reset another user's password without overwriting their own password; wired `targetUserId` in `UserAccount.js` and `id` in `SettingsViewAdmin.js`.
+2. **Branch Deletion Transfer, Rate/CompanyProfile RBAC & Notifications (`Routes.js`, `BranchManagement.js`)**:
+   - Fixed `/delete-branch` payload key mismatch (`transferToBranchId || transferBranchId`), blocked deleting `'HQ'` (`400`), verified destination branch existence, and expanded transfer scope across all 29+ branch-scoped collections.
+   - Enforced HQ-aware `getAuthorizedBranchFilter` on `GET /notification`, added `requireCEOOrAdmin` / `requireCEO` and positive-rate (`> 0`) validation on `rate`, `rateReturn`, `paymentRate`, and `companyProfile` mutations, removed `GET`-triggered side-effect `create({ rate: 0 })` writes, disabled `/remove-rate` & `/remove-rateReturn`, and added duplicate `branchId` validation in `BranchManagement.js`.
+3. **Reports Center & VAT Account Accuracy (`dashboardRoutes.js`, `VatAccountView.js`, `ReportsViewAdmin.js`)**:
+   - Enforced HQ-aware `getAuthorizedBranchFilter` on `/dashboard/financial-summary` and `/dashboard/audit-drilldown`, added `rate: 1` to `itemPurchaseSchema` projection, fixed POS COGS in USD (removed erroneous `/ rate` division and subtracted `refundedQty`), and scaled refunded POS VAT proportionally (`scaledTaxUSD`).
+   - Updated `VatAccountView.js` to exclude `'draft'` purchases, convert `totalFC / rate` when `totalUSD` is 0, and cap proportionally scaled POS VAT at net `grossUsd`; updated `ReportsViewAdmin.js` to include `role === 'CEO'` in `hasAccess` and skip all 13 bulk fetches when unauthorized.
+4. **Fleet, Inspection Reports & Attachments Hardening (`fleetController.js`, `fleet.js`, `fleetSchema.js`, `inspectionReportRoutes.js`, `inspectionReportSchema.js`, `attachmentRoutes.js`, `server/index.js`, `inspectionPhotoUtils.js`, `FleetFormUpdate.js`, `InspectionReportForm.js`)**:
+   - Enforced HQ-aware `getAuthorizedBranchFilter` across all Fleet, Inspection Report, and Attachment endpoints; required `requireCEOOrAdmin` on Fleet deletes, validated `ids`, unlinked `maintenanceSchema.fleetId` on Fleet delete, normalized `plateNumber` (trim/uppercase) with `409` on `E11000`, and added compound indexes on `fleetSchema.js`.
+   - Added `'SENT TO CLIENT'` to `inspectionReportSchema.js` status enum, added 3-attempt `E11000` retry on `reportCode` creation, added `409 Conflict` delete guard for quote-linked inspection reports, protected `/uploads/inspection-reports/:filename` with JWT `authenticate` middleware, and updated `resolveInspectionPhotoUrl` to attach `?token=` for seamless authenticated rendering across Web, Electron, and Android.
+   - Added `GG`/CEO bypass in `FleetFormUpdate.js` and `selectedBranch` default in `InspectionReportForm.js`.
+5. **Milestone — Full Part A + Part B System Audit Roadmap Complete (`v3.7.62`–`v3.7.70`, Rules 158–166)**:
+   - Synchronized `3.7.70` (`versionCode 30770`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2t: Security, Settings, Reports/VAT & Fleet/Inspection Hardening (Rule 166)]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.70.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.70.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

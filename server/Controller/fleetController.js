@@ -1,25 +1,56 @@
 const Fleet = require('../model/fleetSchema');
 const maintenanceSchema = require('../model/maintenanceSchema');
+const { getAuthorizedBranchFilter } = require('../Middleware/auth');
+const { isValidObjectId } = require('../utils/objectIdUtils');
+
+function buildAuthorizedFleetBranchFilter(req, rawBranchId) {
+    const authFilter = getAuthorizedBranchFilter(req, rawBranchId);
+    if (!authFilter || Object.keys(authFilter).length === 0) return {};
+    if (authFilter.branchId === 'HQ') {
+        return { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] };
+    }
+    if (authFilter.branchId && Array.isArray(authFilter.branchId.$in) && authFilter.branchId.$in.includes('HQ')) {
+        return { $or: [{ branchId: { $in: authFilter.branchId.$in } }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] };
+    }
+    return authFilter;
+}
+
+function mergeWithBranchFilter(baseFilter, branchFilter) {
+    if (!branchFilter || Object.keys(branchFilter).length === 0) return baseFilter;
+    if (!baseFilter || Object.keys(baseFilter).length === 0) return branchFilter;
+    return { $and: [baseFilter, branchFilter] };
+}
 
 // Create a new car
 exports.createFleet = async (req, res) => {
     try {
         const { carMake, carModel, plateNumber, chassisNumber, vehicleColor, vehicleImage, status, branchId } = req.body;
-        
+        const normalizedPlate = String(plateNumber || '').trim().toUpperCase();
+        if (!normalizedPlate) {
+            return res.status(400).json({ message: 'Plate number is required' });
+        }
+        const authFilter = getAuthorizedBranchFilter(req, branchId);
+        const resolvedBranchId = (authFilter && typeof authFilter.branchId === 'string')
+            ? authFilter.branchId
+            : (branchId && branchId !== 'ALL' ? String(branchId).trim() : 'HQ');
+
         const newFleet = new Fleet({
             carMake,
             carModel,
-            plateNumber,
+            plateNumber: normalizedPlate,
             chassisNumber,
             vehicleColor: vehicleColor || '',
             vehicleImage: vehicleImage || '',
             status,
-            branchId
+            branchId: resolvedBranchId
         });
 
         const savedFleet = await newFleet.save();
         res.status(201).json(savedFleet);
     } catch (error) {
+        if (error && error.code === 11000) {
+            return res.status(409).json({ message: 'A vehicle with this plate number already exists' });
+        }
         res.status(500).json({ message: error.message });
     }
 };
@@ -30,9 +61,9 @@ exports.getAllFleets = async (req, res) => {
         const page = parseInt(req.query.page) || 1;
         const limit = parseInt(req.query.limit) || 100;
         const search = req.query.search || "";
-        const branchId = req.query.branchId || "HQ"; // or whatever branch logic
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
         
-        let query = {};
+        let searchFilter = {};
         
         if (search && search.trim()) {
             const raw = search.trim();
@@ -66,8 +97,10 @@ exports.getAllFleets = async (req, res) => {
                 orConditions.push({ plateNumber: { $regex: flexPattern, $options: "i" } });
             }
 
-            query = { $or: orConditions };
+            searchFilter = { $or: orConditions };
         }
+
+        const query = mergeWithBranchFilter(searchFilter, branchFilter);
 
         const fleets = await Fleet.find(query)
             .skip((page - 1) * limit)
@@ -170,7 +203,11 @@ exports.getAllFleets = async (req, res) => {
 // Get a single car
 exports.getFleetById = async (req, res) => {
     try {
-        const fleet = await Fleet.findById(req.params.id);
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid vehicle ID" });
+        }
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const fleet = await Fleet.findOne(mergeWithBranchFilter({ _id: req.params.id }, branchFilter));
         if (!fleet) {
             return res.status(404).json({ message: "Car not found" });
         }
@@ -194,7 +231,13 @@ exports.getFleetById = async (req, res) => {
 // Update a car (including status, etc)
 exports.updateFleet = async (req, res) => {
     try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid vehicle ID" });
+        }
         const body = { ...req.body };
+        if (body.plateNumber !== undefined) {
+            body.plateNumber = String(body.plateNumber || '').trim().toUpperCase();
+        }
         if (body.vehicleColor) {
             body.vehicleColor = body.vehicleColor.trim();
         }
@@ -205,12 +248,20 @@ exports.updateFleet = async (req, res) => {
                 body.vehicleColor = detected;
             }
         }
-        const updatedFleet = await Fleet.findByIdAndUpdate(req.params.id, body, { new: true });
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const updatedFleet = await Fleet.findOneAndUpdate(
+            mergeWithBranchFilter({ _id: req.params.id }, branchFilter),
+            body,
+            { new: true }
+        );
         if (!updatedFleet) {
             return res.status(404).json({ message: "Car not found" });
         }
         res.status(200).json(updatedFleet);
     } catch (error) {
+        if (error && error.code === 11000) {
+            return res.status(409).json({ message: 'A vehicle with this plate number already exists' });
+        }
         res.status(500).json({ message: error.message });
     }
 };
@@ -218,10 +269,18 @@ exports.updateFleet = async (req, res) => {
 // Delete a car
 exports.deleteFleet = async (req, res) => {
     try {
-        const deletedFleet = await Fleet.findByIdAndDelete(req.params.id);
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ message: "Invalid vehicle ID" });
+        }
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const deletedFleet = await Fleet.findOneAndDelete(mergeWithBranchFilter({ _id: req.params.id }, branchFilter));
         if (!deletedFleet) {
             return res.status(404).json({ message: "Car not found" });
         }
+        await maintenanceSchema.updateMany(
+            { fleetId: deletedFleet._id },
+            { $set: { fleetId: null, fleetPlateNumber: '', fleetVehicleName: '' } }
+        );
         res.status(200).json({ message: "Car deleted successfully" });
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -231,9 +290,26 @@ exports.deleteFleet = async (req, res) => {
 // Delete multiple cars
 exports.deleteMultipleFleets = async (req, res) => {
     try {
-        const { ids } = req.body;
-        await Fleet.deleteMany({ _id: { $in: ids } });
-        res.status(200).json({ message: "Cars deleted successfully" });
+        const { ids } = req.body || {};
+        if (!Array.isArray(ids) || ids.length === 0) {
+            return res.status(400).json({ message: "No vehicle IDs provided" });
+        }
+        const validIds = ids.filter((id) => isValidObjectId(id));
+        if (validIds.length === 0) {
+            return res.status(400).json({ message: "No valid vehicle IDs provided" });
+        }
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const toDelete = await Fleet.find(mergeWithBranchFilter({ _id: { $in: validIds } }, branchFilter)).select('_id').lean();
+        const authorizedIds = toDelete.map((f) => f._id);
+        if (authorizedIds.length === 0) {
+            return res.status(404).json({ message: "No matching vehicles found" });
+        }
+        await Fleet.deleteMany({ _id: { $in: authorizedIds } });
+        await maintenanceSchema.updateMany(
+            { fleetId: { $in: authorizedIds } },
+            { $set: { fleetId: null, fleetPlateNumber: '', fleetVehicleName: '' } }
+        );
+        res.status(200).json({ message: "Cars deleted successfully", deletedCount: authorizedIds.length });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -332,7 +408,8 @@ exports.deleteOilChange = async (req, res) => {
 // Get active fleet vehicles for dropdowns in other modules (e.g. Maintenance)
 exports.getActiveFleets = async (req, res) => {
     try {
-        const vehicles = await Fleet.find({})
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const vehicles = await Fleet.find(branchFilter)
             .select('_id plateNumber carMake carModel vehicleColor status branchId')
             .sort({ plateNumber: 1 })
             .lean();

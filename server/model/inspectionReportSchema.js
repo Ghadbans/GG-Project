@@ -108,7 +108,7 @@ const inspectionReportSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['DRAFT', 'COMPLETED', 'SENT', 'CONVERTED TO QUOTE'],
+      enum: ['DRAFT', 'COMPLETED', 'SENT', 'SENT TO CLIENT', 'CONVERTED TO QUOTE'],
       default: 'DRAFT'
     },
     linkedQuotationId: {

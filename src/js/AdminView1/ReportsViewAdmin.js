@@ -291,12 +291,13 @@ function ReportsViewAdmin() {
     }
   }, [user]);
 
-  const hasAccess = user?.data?.userName === 'GG' || grantAccess.some(m => m.moduleName === 'Reports' && m.access.readM);
+  const hasAccess = user?.data?.userName === 'GG' || user?.data?.role === 'CEO' || grantAccess.some(m => m.moduleName === 'Reports' && m.access.readM);
 
   useEffect(() => {
-    if (!hasAccess && grantAccess.length > 0 && user?.data?.userName !== 'GG') {
-      // If we've fetched permissions and user is not GG and doesn't have access
-      // We could redirect or show a message.
+    if (isFetchingAccess) return;
+    if (!hasAccess) {
+      setLoadingData(false);
+      return;
     }
     const fetchAllData = async () => {
       try {
@@ -394,7 +395,7 @@ function ReportsViewAdmin() {
       }
     };
     fetchAllData();
-  }, []);
+  }, [hasAccess, isFetchingAccess]);
 
   const handleLogout = () => {
     localStorage.removeItem('user');

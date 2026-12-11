@@ -167,7 +167,10 @@ function InspectionReportForm() {
     _useState26 = _slicedToArray(_useState25, 2),
     customerPhone = _useState26[0],
     setCustomerPhone = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('HQ'),
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+      var saved = localStorage.getItem('selectedBranch');
+      return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
+    }),
     _useState28 = _slicedToArray(_useState27, 2),
     branchId = _useState28[0],
     setBranchId = _useState28[1];
@@ -1335,7 +1338,27 @@ function resolveInspectionPhotoUrl(url) {
   }
   var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_0__/* .API_BASE_URL */ .J || '').replace(/\/+$/, '');
   var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
-  return "".concat(base).concat(normalizedPath);
+  var resolved = "".concat(base).concat(normalizedPath);
+  if (normalizedPath.startsWith('/uploads/inspection-reports/') && !resolved.includes('token=')) {
+    try {
+      var token = localStorage.getItem('token');
+      if (!token) {
+        var rawUser = localStorage.getItem('user');
+        if (rawUser) {
+          var _parsed$data;
+          var parsed = JSON.parse(rawUser);
+          token = (parsed === null || parsed === void 0 ? void 0 : parsed.token) || (parsed === null || parsed === void 0 || (_parsed$data = parsed.data) === null || _parsed$data === void 0 ? void 0 : _parsed$data.token) || '';
+        }
+      }
+      if (token && token !== 'null' && token !== 'undefined') {
+        var sep = resolved.includes('?') ? '&' : '?';
+        resolved = "".concat(resolved).concat(sep, "token=").concat(encodeURIComponent(token));
+      }
+    } catch (_) {
+      // Ignore storage read errors in non-browser contexts
+    }
+  }
+  return resolved;
 }
 
 /***/ }

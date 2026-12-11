@@ -34,6 +34,7 @@ const employeeUserSchema = new Schema(
 
 
     branchId: { type: String, default: 'HQ' },
+    branches: [{ type: String }],
 },
   { timestamps: true },
   

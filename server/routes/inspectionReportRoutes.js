@@ -4,11 +4,31 @@ const mongoose = require('mongoose');
 const InspectionReport = require('../model/inspectionReportSchema');
 const axios = require('axios');
 const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+const { getAuthorizedBranchFilter } = require('../Middleware/auth');
 const {
   offloadInspectionReportPhotos,
   extractUploadFilenames,
   deletePhotosByFilenames
 } = require('../utils/inspectionPhotoStorage');
+
+function buildAuthorizedReportBranchFilter(req, rawBranchId) {
+  const normalized = rawBranchId === 'All' ? 'ALL' : rawBranchId;
+  const authFilter = getAuthorizedBranchFilter(req, normalized);
+  if (!authFilter || Object.keys(authFilter).length === 0) return {};
+  if (authFilter.branchId === 'HQ') {
+    return { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] };
+  }
+  if (authFilter.branchId && Array.isArray(authFilter.branchId.$in) && authFilter.branchId.$in.includes('HQ')) {
+    return { $or: [{ branchId: { $in: authFilter.branchId.$in } }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] };
+  }
+  return authFilter;
+}
+
+function mergeBranchFilter(baseFilter, branchFilter) {
+  if (!branchFilter || Object.keys(branchFilter).length === 0) return baseFilter;
+  if (!baseFilter || Object.keys(baseFilter).length === 0) return branchFilter;
+  return { $and: [baseFilter, branchFilter] };
+}
 
 /**
  * 1. GET /endpoint/inspection-reports
@@ -17,19 +37,16 @@ const {
 router.get('/', async (req, res) => {
   try {
     const { branchId, search, status, page = 1, limit = 50 } = req.query;
-    const query = {};
-
-    if (branchId && branchId !== 'All' && branchId !== 'HQ') {
-      query.branchId = branchId;
-    }
+    const branchFilter = buildAuthorizedReportBranchFilter(req, branchId);
+    const baseQuery = {};
 
     if (status && status !== 'All') {
-      query.status = status;
+      baseQuery.status = status;
     }
 
     if (search && search.trim()) {
       const term = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      query.$or = [
+      baseQuery.$or = [
         { reportCode: { $regex: term, $options: 'i' } },
         { subject: { $regex: term, $options: 'i' } },
         { customerName: { $regex: term, $options: 'i' } },
@@ -37,6 +54,8 @@ router.get('/', async (req, res) => {
         { preparedBy: { $regex: term, $options: 'i' } }
       ];
     }
+
+    const query = mergeBranchFilter(baseQuery, branchFilter);
 
     const skip = (Number(page) - 1) * Number(limit);
     const total = await InspectionReport.countDocuments(query);
@@ -69,7 +88,8 @@ router.get('/:id', async (req, res) => {
     if (!isValidObjectId(id)) {
       return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
     }
-    const report = await InspectionReport.findById(id).lean();
+    const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const report = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter)).lean();
     if (!report) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
     }
@@ -115,10 +135,6 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Inspection location is required' });
     }
 
-    // Auto-increment report number
-    const lastReport = await InspectionReport.findOne().sort({ reportNumber: -1 }).select('reportNumber').lean();
-    const nextNumber = lastReport && typeof lastReport.reportNumber === 'number' ? lastReport.reportNumber + 1 : 1;
-    const reportCode = `IR-${String(nextNumber).padStart(4, '0')}`;
     const newReportId = new mongoose.Types.ObjectId();
 
     // Offload any Base64 data:image/... blobs to static files + standalone photo store
@@ -131,31 +147,50 @@ router.post('/', async (req, res) => {
     );
 
     const safeCustomerId = toSafeObjectId(customerId);
+    const authFilter = getAuthorizedBranchFilter(req, branchId);
+    const resolvedBranchId = (authFilter && typeof authFilter.branchId === 'string')
+      ? authFilter.branchId
+      : (branchId && branchId !== 'ALL' && branchId !== 'All' ? String(branchId).trim() : 'HQ');
 
-    const newReport = await InspectionReport.create({
-      _id: newReportId,
-      reportNumber: nextNumber,
-      reportCode,
-      reportTitle: reportTitle || 'Technical Inspection & Corrective Action Report',
-      subject: subject.trim(),
-      date: date ? new Date(date) : new Date(),
-      location: location.trim(),
-      preparedBy: preparedBy || 'Global Gate Technical Team',
-      customerId: safeCustomerId,
-      customerName: customerName || '',
-      customerAddress: customerAddress || '',
-      customerPhone: customerPhone || '',
-      branchId: branchId || 'HQ',
-      findingsIntro: findingsIntro || '',
-      findings: Array.isArray(findings) ? findings : [],
-      photosSection1: offloaded.photosSection1,
-      solutionIntro: solutionIntro || '',
-      actionItems: Array.isArray(actionItems) ? actionItems : [],
-      photosSection2: offloaded.photosSection2,
-      nextSteps: nextSteps || 'Upon review and approval of this technical recommendation, Global Gate SARL will submit a detailed quotation covering the required materials, custom fabrications, and installation labor.',
-      status: status || 'DRAFT',
-      createdBy: createdBy || 'GG'
-    });
+    let newReport = null;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const lastReport = await InspectionReport.findOne().sort({ reportNumber: -1 }).select('reportNumber').lean();
+      const nextNumber = lastReport && typeof lastReport.reportNumber === 'number' ? lastReport.reportNumber + 1 : 1;
+      const reportCode = `IR-${String(nextNumber).padStart(4, '0')}`;
+      try {
+        newReport = await InspectionReport.create({
+          _id: newReportId,
+          reportNumber: nextNumber,
+          reportCode,
+          reportTitle: reportTitle || 'Technical Inspection & Corrective Action Report',
+          subject: subject.trim(),
+          date: date ? new Date(date) : new Date(),
+          location: location.trim(),
+          preparedBy: preparedBy || 'Global Gate Technical Team',
+          customerId: safeCustomerId,
+          customerName: customerName || '',
+          customerAddress: customerAddress || '',
+          customerPhone: customerPhone || '',
+          branchId: resolvedBranchId,
+          findingsIntro: findingsIntro || '',
+          findings: Array.isArray(findings) ? findings : [],
+          photosSection1: offloaded.photosSection1,
+          solutionIntro: solutionIntro || '',
+          actionItems: Array.isArray(actionItems) ? actionItems : [],
+          photosSection2: offloaded.photosSection2,
+          nextSteps: nextSteps || 'Upon review and approval of this technical recommendation, Global Gate SARL will submit a detailed quotation covering the required materials, custom fabrications, and installation labor.',
+          status: status || 'DRAFT',
+          createdBy: createdBy || req.user?.userName || 'GG'
+        });
+        break;
+      } catch (createErr) {
+        lastErr = createErr;
+        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        throw createErr;
+      }
+    }
+    if (!newReport && lastErr) throw lastErr;
 
     return res.status(201).json({ success: true, data: newReport });
   } catch (err) {
@@ -175,7 +210,8 @@ router.put('/:id', async (req, res) => {
       return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
     }
 
-    const existingReport = await InspectionReport.findById(id)
+    const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const existingReport = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter))
       .select('photosSection1 photosSection2')
       .lean();
     if (!existingReport) {
@@ -234,7 +270,18 @@ router.delete('/:id', async (req, res) => {
     if (!isValidObjectId(id)) {
       return res.status(400).json({ success: false, error: 'Invalid inspection report ID' });
     }
-    const deleted = await InspectionReport.findByIdAndDelete(id).lean();
+    const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const existing = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter)).lean();
+    if (!existing) {
+      return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    if (existing.linkedQuotationId || existing.status === 'CONVERTED TO QUOTE') {
+      return res.status(409).json({
+        success: false,
+        error: 'Cannot delete an inspection report that has been converted to a quotation'
+      });
+    }
+    const deleted = await InspectionReport.findOneAndDelete(mergeBranchFilter({ _id: id }, branchFilter)).lean();
     if (!deleted) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
     }
@@ -267,8 +314,9 @@ router.post('/:id/convert-quote', async (req, res) => {
     if (safeQuotationId) update.linkedQuotationId = safeQuotationId;
     if (quotationNumber) update.linkedQuotationNumber = String(quotationNumber).trim();
 
-    const report = await InspectionReport.findByIdAndUpdate(
-      id,
+    const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const report = await InspectionReport.findOneAndUpdate(
+      mergeBranchFilter({ _id: id }, branchFilter),
       { $set: update },
       { new: true }
     ).lean();
@@ -307,8 +355,9 @@ router.patch('/:id/status', async (req, res) => {
       if (safeQuotationId) update.linkedQuotationId = safeQuotationId;
     }
 
-    const report = await InspectionReport.findByIdAndUpdate(
-      id,
+    const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const report = await InspectionReport.findOneAndUpdate(
+      mergeBranchFilter({ _id: id }, branchFilter),
       { $set: update },
       { new: true }
     ).lean();

@@ -37,4 +37,7 @@ const fleetSchema = new Schema({
     collection: "Fleet"
 });
 
+fleetSchema.index({ branchId: 1, status: 1 });
+fleetSchema.index({ branchId: 1, createdAt: -1 });
+
 module.exports = mongoose.model("Fleet", fleetSchema);

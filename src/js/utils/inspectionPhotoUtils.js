@@ -118,5 +118,24 @@ export function resolveInspectionPhotoUrl(url) {
   }
   const base = String(API_BASE_URL || '').replace(/\/+$/, '');
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
-  return `${base}${normalizedPath}`;
+  let resolved = `${base}${normalizedPath}`;
+  if (normalizedPath.startsWith('/uploads/inspection-reports/') && !resolved.includes('token=')) {
+    try {
+      let token = localStorage.getItem('token');
+      if (!token) {
+        const rawUser = localStorage.getItem('user');
+        if (rawUser) {
+          const parsed = JSON.parse(rawUser);
+          token = parsed?.token || parsed?.data?.token || '';
+        }
+      }
+      if (token && token !== 'null' && token !== 'undefined') {
+        const sep = resolved.includes('?') ? '&' : '?';
+        resolved = `${resolved}${sep}token=${encodeURIComponent(token)}`;
+      }
+    } catch (_) {
+      // Ignore storage read errors in non-browser contexts
+    }
+  }
+  return resolved;
 }

@@ -85,40 +85,79 @@ var corsOptionsDelegate = function (req, callback) {
 
 Route.route('/delete-branch').post(requireCEO, async (req, res, next) => {
   try {
-    const { branchIdToDelete, transferBranchId } = req.body;
-    
+    const branchIdToDelete = String(req.body.branchIdToDelete || '').trim();
+    const targetBranch = String(req.body.transferToBranchId || req.body.transferBranchId || '').trim();
+
     if (!branchIdToDelete) {
       return res.status(400).json({ msg: 'branchIdToDelete is required' });
     }
+    if (branchIdToDelete.toUpperCase() === 'HQ') {
+      return res.status(400).json({ msg: 'Cannot delete the primary HQ branch.' });
+    }
 
-    if (transferBranchId && transferBranchId !== branchIdToDelete) {
+    const company = await companyProfileSchema.findOne({});
+    if (targetBranch && targetBranch !== branchIdToDelete) {
+      const targetExists = targetBranch === 'HQ' || (company?.branches || []).some((b) => b.branchId === targetBranch);
+      if (!targetExists) {
+        return res.status(400).json({ msg: `Target transfer branch "${targetBranch}" does not exist.` });
+      }
+      const optionalModels = [
+        '../model/fleetSchema',
+        '../model/inspectionReportSchema',
+        '../model/bankAccountSchema',
+        '../model/deliveryNoteSchema',
+        '../model/attachmentSchema',
+        '../model/posTerminalSchema',
+        '../model/factoryProductSchema',
+        '../model/blockProductionSchema',
+        '../model/blockSalesSchema',
+        '../model/blockDamageSchema',
+        '../model/blockMixerSchema',
+        '../model/blockConfigSchema',
+      ].map((p) => { try { return require(p); } catch (_) { return null; } }).filter(Boolean);
+
       const modelsToUpdate = [
-        require('../model/quotationSchema'),
-        require('../model/purchaseSchema'),
-        require('../model/projectSchema'),
-        require('../model/invoiceSchema'),
-        require('../model/posSchema'),
-        require('../model/employeeSchema'),
-        require('../model/itemSchema'),
-        require('../model/itemPurchaseSchema'),
-        require('../model/itemOutSchema'),
-        require('../model/itemReturnSchema'),
-        require('../model/dailyExpenseSchema')
+        customerSchema,
+        estimationSchema,
+        purchaseSchema,
+        projectSchema,
+        invoiceSchema,
+        posSchema,
+        paymentSchema,
+        expenseSchema,
+        dailyExpenseSchema,
+        cashSchema,
+        payRollSchema,
+        employeeSchema,
+        employeeAttendanceShema,
+        planingSchema,
+        employeeUserSchema,
+        grantAccessSchema,
+        itemSchema,
+        itemPurchaseSchema,
+        itemOutSchema,
+        itemReturnSchema,
+        purchaseOrderSchema,
+        maintenanceSchema,
+        SupplierSchema,
+        rateSchema,
+        paymentRateSchema,
+        RateReturnSchema,
+        notificationSchema,
+        ...optionalModels,
       ];
 
       for (const Model of modelsToUpdate) {
-        if (Model && Model.updateMany) {
+        if (Model && typeof Model.updateMany === 'function') {
           await Model.updateMany(
-            { branchId: branchIdToDelete }, 
-            { $set: { branchId: transferBranchId } }
+            { branchId: branchIdToDelete },
+            { $set: { branchId: targetBranch } }
           );
         }
       }
     }
 
-    const companyProfileSchema = require('../model/companyProfileSchema');
-    const company = await companyProfileSchema.findOne({});
-    if (company && company.branches) {
+    if (company && Array.isArray(company.branches)) {
       company.branches = company.branches.filter(b => b.branchId !== branchIdToDelete);
       await companyProfileSchema.updateOne({ _id: company._id }, { $set: { branches: company.branches } });
     }
@@ -223,7 +262,7 @@ Route.route("/delete-message/:id").delete(async (req, res) => {
 Route.route("/notification", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
+      const filter = branchFilter(req);
       if (req.query.idInfo) {
         filter.idInfo = req.query.idInfo;
       } else if (req.query.projectId) {
@@ -240,11 +279,13 @@ Route.route("/notification", cors(corsOptionsDelegate)).get(
 
       if (req.query.search && req.query.search.trim()) {
         const sRegex = new RegExp(req.query.search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-        filter.$or = [
-          { person: sRegex },
-          { reason: sRegex },
-          { branchId: sRegex }
-        ];
+        appendAndCondition(filter, {
+          $or: [
+            { person: sRegex },
+            { reason: sRegex },
+            { branchId: sRegex }
+          ]
+        });
       }
 
       let query = notificationSchema.find(filter).sort({ dateNotification: -1, _id: -1 });
@@ -1165,7 +1206,7 @@ Route.route("/companyProfile", cors(corsOptionsDelegate)).get(
 
 // Create companyProfile
 
-Route.route("/create-companyProfile").post(async (req, res, next) => {
+Route.route("/create-companyProfile").post(requireCEOOrAdmin, async (req, res, next) => {
   await companyProfileSchema
     .create(req.body)
     .then((result) => {
@@ -1184,8 +1225,10 @@ Route.route("/create-companyProfile").post(async (req, res, next) => {
 // Get single companyProfile
 
 Route.route("/get-companyProfile/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
   await companyProfileSchema
-    .findById(req.params.id, req.body)
+    .findById(safeId)
     .then((result) => {
       res.json({
         data: result,
@@ -1200,11 +1243,13 @@ Route.route("/get-companyProfile/:id").get(async (req, res, next) => {
 
 // Update single companyProfile
 
-Route.route("/update-companyProfile/:id").put(async (req, res, next) => {
+Route.route("/update-companyProfile/:id").put(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
   await companyProfileSchema
-    .findByIdAndUpdate(req.params.id, {
+    .findByIdAndUpdate(safeId, {
       $set: req.body,
-    })
+    }, { new: true })
     .then((result) => {
       res.json({
         data: result,
@@ -1218,9 +1263,11 @@ Route.route("/update-companyProfile/:id").put(async (req, res, next) => {
 
 // Delete single companyProfile
 
-Route.route("/delete-companyProfile/:id").delete(async (req, res) => {
+Route.route("/delete-companyProfile/:id").delete(requireCEO, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
   await companyProfileSchema
-    .findByIdAndRemove(req.params.id)
+    .findByIdAndRemove(safeId)
     .then(() => {
       res.json({
         msg: "Data successfully updated.",
@@ -1827,15 +1874,7 @@ Route.route("/remove-pos").delete(async (req, res) => {
 Route.route("/rate", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const rawBranchId = req.query.branchId;
-      const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-      const filter = branchId && branchId !== 'ALL' ? { branchId } : {};
-      let result = await rateSchema.find(filter);
-      if (result.length === 0) {
-        const newDoc = await rateSchema.create({
-      branchId: req.body.branchId, rate: 0, branchId: branchId && branchId !== 'ALL' ? branchId : 'HQ' });
-        result = [newDoc];
-      }
+      const result = await rateSchema.find(branchFilter(req)).lean();
       res.json({ data: result, message: "Data successfully fetched!", status: 200 });
     } catch (err) { next(err); }
   }
@@ -1843,8 +1882,13 @@ Route.route("/rate", cors(corsOptionsDelegate)).get(
 
 // Create rate
 
-Route.route("/create-rate").post(async (req, res, next) => {
-  await rateSchema.create(req.body)
+Route.route("/create-rate").post(requireCEOOrAdmin, async (req, res, next) => {
+  const val = Number(req.body.rate);
+  if (!Number.isFinite(val) || val <= 0) {
+    return res.status(400).json({ status: 400, message: "Exchange rate must be a positive number (> 0)." });
+  }
+  const branchId = req.body.branchId && req.body.branchId !== 'ALL' ? req.body.branchId : 'HQ';
+  await rateSchema.create({ ...req.body, rate: val, branchId })
     .then((result) => { res.json({ data: result, message: "Data successfully added.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
@@ -1852,33 +1896,44 @@ Route.route("/create-rate").post(async (req, res, next) => {
 // Get single rate
 
 Route.route("/get-rate/:id").get(async (req, res, next) => {
-  await rateSchema.findById(req.params.id, req.body)
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rate ID", status: 400 });
+  await rateSchema.findById(safeId)
     .then((result) => { res.json({ data: result, message: "Data successfully retrieved.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
 
 // Update single rate
 
-Route.route("/update-rate/:id").put(async (req, res, next) => {
-  await rateSchema.findByIdAndUpdate(req.params.id, { $set: req.body })
+Route.route("/update-rate/:id").put(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rate ID", status: 400 });
+  if (req.body.rate !== undefined) {
+    const val = Number(req.body.rate);
+    if (!Number.isFinite(val) || val <= 0) {
+      return res.status(400).json({ status: 400, message: "Exchange rate must be a positive number (> 0)." });
+    }
+    req.body.rate = val;
+  }
+  await rateSchema.findByIdAndUpdate(safeId, { $set: req.body }, { new: true })
     .then((result) => { res.json({ data: result, msg: "Data successfully updated." }); })
     .catch((err) => { return next(err); });
 });
 
 // Delete single rate
 
-Route.route("/delete-rate/:id").delete(async (req, res) => {
-  await rateSchema.findByIdAndRemove(req.params.id)
+Route.route("/delete-rate/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rate ID", status: 400 });
+  await rateSchema.findByIdAndRemove(safeId)
     .then(() => { res.json({ msg: "Data successfully updated." }); })
-    .catch((err) => { return res.status(400).json(err); });
+    .catch((err) => { return next(err); });
 });
 
 // Delete all rate
 
-Route.route("/remove-rate").delete(async (req, res) => {
-  await rateSchema.findByIdAndRemove(req.params.id)
-    .then(() => { res.json({ msg: "Data successfully updated." }); })
-    .catch((err) => { return res.status(400).json(err); });
+Route.route("/remove-rate").delete(requireCEO, async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-rate is disabled for data safety." });
 });
 
 
@@ -1887,14 +1942,7 @@ Route.route("/remove-rate").delete(async (req, res) => {
 Route.route("/rateReturn", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const rawBranchId = req.query.branchId;
-      const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-      const filter = branchId && branchId !== 'ALL' ? { branchId } : {};
-      let result = await RateReturnSchema.find(filter);
-      if (result.length === 0) {
-        const newDoc = await RateReturnSchema.create({ rateR: 0, branchId: branchId && branchId !== 'ALL' ? branchId : 'HQ' });
-        result = [newDoc];
-      }
+      const result = await RateReturnSchema.find(branchFilter(req)).lean();
       res.json({ data: result, message: "Data successfully fetched!", status: 200 });
     } catch (err) { next(err); }
   }
@@ -1902,8 +1950,13 @@ Route.route("/rateReturn", cors(corsOptionsDelegate)).get(
 
 // Create rateReturn
 
-Route.route("/create-rateReturn").post(async (req, res, next) => {
-  await RateReturnSchema.create(req.body)
+Route.route("/create-rateReturn").post(requireCEOOrAdmin, async (req, res, next) => {
+  const val = Number(req.body.rateR);
+  if (!Number.isFinite(val) || val <= 0) {
+    return res.status(400).json({ status: 400, message: "Return rate must be a positive number (> 0)." });
+  }
+  const branchId = req.body.branchId && req.body.branchId !== 'ALL' ? req.body.branchId : 'HQ';
+  await RateReturnSchema.create({ ...req.body, rateR: val, branchId })
     .then((result) => { res.json({ data: result, message: "Data successfully added.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
@@ -1911,33 +1964,44 @@ Route.route("/create-rateReturn").post(async (req, res, next) => {
 // Get single rateReturn
 
 Route.route("/get-rateReturn/:id").get(async (req, res, next) => {
-  await RateReturnSchema.findById(req.params.id, req.body)
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rateReturn ID", status: 400 });
+  await RateReturnSchema.findById(safeId)
     .then((result) => { res.json({ data: result, message: "Data successfully retrieved.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
 
 // Update single rateReturn
 
-Route.route("/update-rateReturn/:id").put(async (req, res, next) => {
-  await RateReturnSchema.findByIdAndUpdate(req.params.id, { $set: req.body })
+Route.route("/update-rateReturn/:id").put(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rateReturn ID", status: 400 });
+  if (req.body.rateR !== undefined) {
+    const val = Number(req.body.rateR);
+    if (!Number.isFinite(val) || val <= 0) {
+      return res.status(400).json({ status: 400, message: "Return rate must be a positive number (> 0)." });
+    }
+    req.body.rateR = val;
+  }
+  await RateReturnSchema.findByIdAndUpdate(safeId, { $set: req.body }, { new: true })
     .then((result) => { res.json({ data: result, msg: "Data successfully updated." }); })
     .catch((err) => { return next(err); });
 });
 
 // Delete single rateReturn
 
-Route.route("/delete-rateReturn/:id").delete(async (req, res) => {
-  await RateReturnSchema.findByIdAndRemove(req.params.id)
+Route.route("/delete-rateReturn/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid rateReturn ID", status: 400 });
+  await RateReturnSchema.findByIdAndRemove(safeId)
     .then(() => { res.json({ msg: "Data successfully updated." }); })
-    .catch((err) => { return res.status(400).json(err); });
+    .catch((err) => { return next(err); });
 });
 
 // Delete all rateReturn
 
-Route.route("/remove-rateReturn").delete(async (req, res) => {
-  await RateReturnSchema.findByIdAndRemove(req.params.id)
-    .then(() => { res.json({ msg: "Data successfully updated." }); })
-    .catch((err) => { return res.status(400).json(err); });
+Route.route("/remove-rateReturn").delete(requireCEO, async (req, res, next) => {
+  return res.status(403).json({ status: 403, message: "Bulk remove-rateReturn is disabled for data safety." });
 });
 
 
@@ -1946,14 +2010,7 @@ Route.route("/remove-rateReturn").delete(async (req, res) => {
 Route.route("/paymentRate", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const rawBranchId = req.query.branchId;
-      const branchId = Array.isArray(rawBranchId) ? rawBranchId[0] : rawBranchId;
-      const filter = branchId && branchId !== 'ALL' ? { branchId } : {};
-      let result = await paymentRateSchema.find(filter);
-      if (result.length === 0) {
-        const newDoc = await paymentRateSchema.create({ paymentRate: 0, branchId: branchId && branchId !== 'ALL' ? branchId : 'HQ' });
-        result = [newDoc];
-      }
+      const result = await paymentRateSchema.find(branchFilter(req)).lean();
       res.json({ data: result, message: "Data successfully fetched!", status: 200 });
     } catch (err) { next(err); }
   }
@@ -1961,8 +2018,13 @@ Route.route("/paymentRate", cors(corsOptionsDelegate)).get(
 
 // Create paymentRate
 
-Route.route("/create-paymentRate").post(async (req, res, next) => {
-  await paymentRateSchema.create(req.body)
+Route.route("/create-paymentRate").post(requireCEOOrAdmin, async (req, res, next) => {
+  const val = Number(req.body.paymentRate);
+  if (!Number.isFinite(val) || val <= 0) {
+    return res.status(400).json({ status: 400, message: "Payment rate must be a positive number (> 0)." });
+  }
+  const branchId = req.body.branchId && req.body.branchId !== 'ALL' ? req.body.branchId : 'HQ';
+  await paymentRateSchema.create({ ...req.body, paymentRate: val, branchId })
     .then((result) => { res.json({ data: result, message: "Data successfully added.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
@@ -1970,7 +2032,9 @@ Route.route("/create-paymentRate").post(async (req, res, next) => {
 // Get single paymentRate
 
 Route.route("/get-paymentRate/:id").get(async (req, res, next) => {
-  await paymentRateSchema.findById(req.params.id, req.body)
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid paymentRate ID", status: 400 });
+  await paymentRateSchema.findById(safeId)
     .then((result) => { res.json({ data: result, message: "Data successfully retrieved.", status: 200 }); })
     .catch((err) => { return next(err); });
 });
@@ -1978,11 +2042,20 @@ Route.route("/get-paymentRate/:id").get(async (req, res, next) => {
 
 // Update single paymentRate
 
-Route.route("/update-paymentRate/:id").put(async (req, res, next) => {
+Route.route("/update-paymentRate/:id").put(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid paymentRate ID", status: 400 });
+  if (req.body.paymentRate !== undefined) {
+    const val = Number(req.body.paymentRate);
+    if (!Number.isFinite(val) || val <= 0) {
+      return res.status(400).json({ status: 400, message: "Payment rate must be a positive number (> 0)." });
+    }
+    req.body.paymentRate = val;
+  }
   await paymentRateSchema
-    .findByIdAndUpdate(req.params.id, {
+    .findByIdAndUpdate(safeId, {
       $set: req.body,
-    })
+    }, { new: true })
     .then((result) => {
       res.json({
         data: result,
@@ -1996,9 +2069,11 @@ Route.route("/update-paymentRate/:id").put(async (req, res, next) => {
 
 // Delete single paymentRate
 
-Route.route("/delete-paymentRate/:id").delete(async (req, res) => {
+Route.route("/delete-paymentRate/:id").delete(requireCEOOrAdmin, async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) return res.status(400).json({ message: "Invalid paymentRate ID", status: 400 });
   await paymentRateSchema
-    .findByIdAndRemove(req.params.id)
+    .findByIdAndRemove(safeId)
     .then(() => {
       res.json({
         msg: "Data successfully updated.",

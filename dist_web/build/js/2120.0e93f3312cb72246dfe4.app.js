@@ -976,7 +976,7 @@ var SettingsViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay
   };
 });
 function SettingsViewAdmin() {
-  var _user$data3, _user$data4;
+  var _user$data4, _user$data5;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -991,7 +991,8 @@ function SettingsViewAdmin() {
             var Role = res.data.data.role;
             dispatch((0,authSlice/* setUser */.gV)({
               userName: Name,
-              role: Role
+              role: Role,
+              id: res.data.data._id
             }));
           } catch (error) {
             console.error('Error fetching data:', error);
@@ -1033,9 +1034,9 @@ function SettingsViewAdmin() {
     var fetchAccess = /*#__PURE__*/function () {
       var _ref6 = _asyncToGenerator(function* () {
         try {
-          var _user$data, _user$data2;
+          var _user$data, _user$data2, _user$data3;
           var userName = user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName;
-          var userId = user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2._id;
+          var userId = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3._id);
           if (!userName) return;
           if (userName === 'GG') {
             setHasLayoutAccess(true);
@@ -1167,9 +1168,9 @@ function SettingsViewAdmin() {
     style: {
       lineHeight: '10px'
     }
-  }, /*#__PURE__*/react.createElement("h2", null, user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName)))), /*#__PURE__*/react.createElement("hr", null), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement("h2", null, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName)))), /*#__PURE__*/react.createElement("hr", null), /*#__PURE__*/react.createElement("div", {
     className: "settingsViewcontent"
-  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("h4", null, " Profile Info"), /*#__PURE__*/react.createElement("p", null, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role)), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("h4", null, " Profile Info"), /*#__PURE__*/react.createElement("p", null, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role)), /*#__PURE__*/react.createElement("div", {
     style: {
       marginTop: '30px'
     }

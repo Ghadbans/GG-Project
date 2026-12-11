@@ -1161,6 +1161,7 @@ function UserAccount() {
       e.preventDefault();
       try {
         var response = yield axios__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_20__/* .API_BASE_URL */ .J, "/auth/passwordreset/"), {
+          targetUserId: id,
           employeeEmail,
           role: userAccountRole,
           employeeName,

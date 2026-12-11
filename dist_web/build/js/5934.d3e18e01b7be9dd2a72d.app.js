@@ -993,7 +993,27 @@ function resolveInspectionPhotoUrl(url) {
   }
   var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_0__/* .API_BASE_URL */ .J || '').replace(/\/+$/, '');
   var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
-  return "".concat(base).concat(normalizedPath);
+  var resolved = "".concat(base).concat(normalizedPath);
+  if (normalizedPath.startsWith('/uploads/inspection-reports/') && !resolved.includes('token=')) {
+    try {
+      var token = localStorage.getItem('token');
+      if (!token) {
+        var rawUser = localStorage.getItem('user');
+        if (rawUser) {
+          var _parsed$data;
+          var parsed = JSON.parse(rawUser);
+          token = (parsed === null || parsed === void 0 ? void 0 : parsed.token) || (parsed === null || parsed === void 0 || (_parsed$data = parsed.data) === null || _parsed$data === void 0 ? void 0 : _parsed$data.token) || '';
+        }
+      }
+      if (token && token !== 'null' && token !== 'undefined') {
+        var sep = resolved.includes('?') ? '&' : '?';
+        resolved = "".concat(resolved).concat(sep, "token=").concat(encodeURIComponent(token));
+      }
+    } catch (_) {
+      // Ignore storage read errors in non-browser contexts
+    }
+  }
+  return resolved;
 }
 
 /***/ }

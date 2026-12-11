@@ -62,6 +62,11 @@ const VatAccountView = ({
     const getItemAmount = (item) => {
         const usd = Number(item.totalUSD);
         if (Number.isFinite(usd) && usd > 0) return usd;
+        const fc = Number(item.totalFC);
+        const rate = Number(item.rate);
+        if (Number.isFinite(fc) && fc > 0 && Number.isFinite(rate) && rate > 0) {
+            return fc / rate;
+        }
         const tot = Number(item.totalInvoice || item.total || item.amount || 0);
         return Number.isFinite(tot) ? tot : 0;
     };
@@ -117,10 +122,16 @@ const VatAccountView = ({
             if (!isInTargetYear(pos.invoiceDate || pos.createdAt)) return;
 
             const posRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
-            const grossUsd = Math.max(0, (Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / posRate) - (Number(pos.refundedAmountUSD || 0) || (Number(pos.refundedAmountFC || 0) / posRate)));
+            const rawGrossUsd = Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / posRate;
+            const refundedUsd = Number(pos.refundedAmountUSD || 0) || (Number(pos.refundedAmountFC || 0) / posRate);
+            const grossUsd = Math.max(0, rawGrossUsd - refundedUsd);
             const posTax = Number(pos.tax || 0);
-            const taxUsd = posTax > 0
-                ? Math.round((posTax / posRate) * 100) / 100
+            const rawTaxUsd = posTax > 0 ? (posTax / posRate) : 0;
+            const scaledTaxUsd = (rawTaxUsd > 0 && rawGrossUsd > 0 && refundedUsd > 0)
+                ? rawTaxUsd * (grossUsd / rawGrossUsd)
+                : rawTaxUsd;
+            const taxUsd = scaledTaxUsd > 0
+                ? Math.round(Math.min(scaledTaxUsd, grossUsd) * 100) / 100
                 : (hasTva(pos) && grossUsd > 0 ? Math.round((grossUsd * (16 / 116)) * 100) / 100 : 0);
             if (taxUsd > 0.005) {
                 transactions.push({
@@ -167,7 +178,7 @@ const VatAccountView = ({
         // 3. VAT Paid (Input TVA -) — Item Purchases
         (itemPurchase || []).forEach(p => {
             const st = String(p.status || '').trim().toLowerCase();
-            if (st === 'voided' || st === 'void' || st === 'cancelled' || st === 'canceled') return;
+            if (st === 'voided' || st === 'void' || st === 'cancelled' || st === 'canceled' || st === 'draft') return;
             const dt = p.itemPurchaseDate || p.itemOutDate || p.purchaseDate;
             if (!isInTargetYear(dt)) return;
 

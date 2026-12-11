@@ -1018,7 +1018,7 @@ var modalStyle = {
   borderRadius: '8px'
 };
 function FleetFormUpdate() {
-  var _user$data4, _user$data5;
+  var _user$data2, _user$data3, _user$data6, _user$data7;
   var _useParams = (0,dist/* useParams */.g)(),
     id = _useParams.id;
   var _useState = (0,react.useState)(false),
@@ -1401,12 +1401,13 @@ function FleetFormUpdate() {
   (0,react.useEffect)(() => {
     fetchBranches();
   }, []);
+  var isMasterOrCEO = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) === 'GG' || (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) === 'CEO';
   var FleetInfoC = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.createM === true);
   var FleetInfoU = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.editM === true);
   var FleetInfoD = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.deleteM === true);
-  var canAdd = FleetInfoC.length > 0;
-  var canEdit = FleetInfoU.length > 0;
-  var canDelete = FleetInfoD.length > 0;
+  var canAdd = isMasterOrCEO || FleetInfoC.length > 0;
+  var canEdit = isMasterOrCEO || FleetInfoU.length > 0;
+  var canDelete = isMasterOrCEO || FleetInfoD.length > 0;
   var fetchFleet = /*#__PURE__*/function () {
     var _ref0 = _asyncToGenerator(function* () {
       try {
@@ -1634,7 +1635,7 @@ function FleetFormUpdate() {
     };
   }();
   if (!fleet) {
-    var _user$data2, _user$data3;
+    var _user$data4, _user$data5;
     return /*#__PURE__*/react.createElement("div", {
       style: {
         backgroundColor: '#f9f9f9',
@@ -1674,8 +1675,8 @@ function FleetFormUpdate() {
         flexGrow: 1
       }
     }, "Loading Vehicle..."), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
-      name: user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName,
-      role: user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role
+      name: user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName,
+      role: user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role
     }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       color: "inherit",
       onClick: () => {
@@ -1775,8 +1776,8 @@ function FleetFormUpdate() {
       flexGrow: 1
     }
   }, "Vehicle Details: ", fleet.plateNumber), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
-    name: user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName,
-    role: user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role
+    name: user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName,
+    role: user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role
   }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     color: "inherit",
     onClick: () => {

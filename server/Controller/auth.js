@@ -160,26 +160,45 @@ const register = async (req, res, next) => {
   }; 
   const resetPassword = async (req, res, next) => {
     try {
-      const { oldPassword, newPassword } = req.body;
-      const userId = req.user && req.user._id;
-      if (!userId) {
+      const { oldPassword, newPassword, targetUserId, employeeEmail } = req.body;
+      const callerId = req.user && req.user._id;
+      if (!callerId) {
         return res.status(401).json({ message: 'Authentication required' });
       }
-      const user = await User.findById(userId);
-      if (user) {
-        const passwordMatch = await bcrypt.compare(oldPassword, user.password);
-        if (passwordMatch) {
-          const hashedPassword = await bcrypt.hash(newPassword, 10);
-          user.password = hashedPassword;
-          await user.save();
-          invalidateUserAuthCache(user._id);
-          res.status(200).json({ message: 'Password Changed successfully' });
-        } else {
-          res.status(401).json({ message: 'Invalid Password' });
+      const callerIsCEO = req.user.employeeName === 'GG' || String(req.user.role || '').toUpperCase() === 'CEO';
+      let targetUser = null;
+      if (targetUserId && String(targetUserId) !== String(callerId)) {
+        if (!callerIsCEO) {
+          return res.status(403).json({ message: 'Forbidden: only CEO/GG can reset another user password.' });
         }
+        targetUser = await User.findById(targetUserId);
+      } else if (employeeEmail && String(employeeEmail).trim().toLowerCase() !== String(req.user.employeeEmail || '').trim().toLowerCase()) {
+        if (!callerIsCEO) {
+          return res.status(403).json({ message: 'Forbidden: only CEO/GG can reset another user password.' });
+        }
+        targetUser = await User.findOne({ employeeEmail: String(employeeEmail).trim() });
       } else {
-        res.status(404).json({ message: 'User not found' });
+        targetUser = await User.findById(callerId);
       }
+
+      if (!targetUser) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+      const isSelfReset = String(targetUser._id) === String(callerId);
+      if (isSelfReset || oldPassword) {
+        const passwordMatch = await bcrypt.compare(String(oldPassword || ''), targetUser.password);
+        if (!passwordMatch && !callerIsCEO) {
+          return res.status(401).json({ message: 'Invalid Password' });
+        }
+        if (isSelfReset && !passwordMatch) {
+          return res.status(401).json({ message: 'Invalid Password' });
+        }
+      }
+      const hashedPassword = await bcrypt.hash(String(newPassword), 10);
+      targetUser.password = hashedPassword;
+      await targetUser.save();
+      invalidateUserAuthCache(targetUser._id);
+      res.status(200).json({ message: 'Password Changed successfully' });
     } catch (error) {
       next(error);
     }
