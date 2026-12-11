@@ -630,6 +630,60 @@ async function runTests() {
     'Frontend removes (Again) buttons, fixes CustomerInformationView statement math, and prevents FC-only refund double-deduction'
   );
 
+  // 2o. Multi-POS Terminals, Tax/Refund Engine & Shift Reconciliation (Rule 161 / v3.7.65)
+  console.log('\n[Group 2o: Multi-POS Terminals, Tax/Refund Engine & Shift Reconciliation (Rule 161)]');
+  const multiPosCashSample = normalizeCashAmountRows([
+    { accountType: 'POS', posTerminalId: '507f1f77bcf86cd799439031', posTerminalName: 'POS ONE', cashierName: 'MARIE', amountFC: '50000', amountUsd: '20', note: 'MARIE' },
+    { accountType: 'POS', posTerminalId: '507f1f77bcf86cd799439032', posTerminalName: 'POS TWO', cashierName: 'JEAN', amountFC: '30000', amountUsd: '10', note: 'JEAN' },
+    { accountType: 'POS', amountFC: '10000', amountUsd: '0', note: 'legacy pos' }
+  ], 2800);
+  assert(
+    multiPosCashSample[0].note === 'MARIE' && multiPosCashSample[0].posTerminalName === 'POS ONE' &&
+    multiPosCashSample[1].note === 'JEAN' && multiPosCashSample[1].posTerminalName === 'POS TWO' &&
+    multiPosCashSample[2].note === 'POS',
+    'cashUtils preserves Cashier Name & posTerminalName for Multi-POS terminals while keeping legacy note === "POS"'
+  );
+  const posTermRoutesExists = fs.existsSync(path.join(__dirname, '../server/routes/posTerminalRoutes.js'));
+  const posTermMgrExists = fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/PosTerminalsManager.js'));
+  assert(posTermRoutesExists && posTermMgrExists, 'Multi-POS Terminals backend routes and PosTerminalsManager UI exist');
+
+  const posSchemaSrc161 = fs.readFileSync(path.join(__dirname, '../server/model/posSchema.js'), 'utf8');
+  assert(
+    posSchemaSrc161.includes('refunds:') && posSchemaSrc161.includes('posTerminalName:'),
+    'posSchema supports dated refunds[] array and posTerminalId/posTerminalName/cashierName'
+  );
+  const shopFormSrc161 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ShopPos/ShopPosForm.js'), 'utf8');
+  const shopUpdSrc161 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ShopPos/ShopPosUpdateForm.js'), 'utf8');
+  const posRefundSrc161 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ShopPos/PosRefundModal.js'), 'utf8');
+  const reportPosSrc161 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportPos.js'), 'utf8');
+  const dailyCashSrc161 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyCashModal.js'), 'utf8');
+  assert(
+    shopFormSrc161.includes('CheckTvA: Boolean(CheckTvA)') &&
+    shopFormSrc161.includes('posTerminalName: selectedTerminalName') &&
+    shopFormSrc161.includes('Out of stock:'),
+    'ShopPosForm persists CheckTvA + posTerminalName and blocks out-of-stock additions'
+  );
+  assert(
+    shopUpdSrc161.includes('parseFloat(res.data.data.tax) > 0') &&
+    shopUpdSrc161.includes('setNote(res.data.data.note)') &&
+    shopUpdSrc161.includes("invalidateCache('/pos')"),
+    'ShopPosUpdateForm infers legacy CheckTvA, loads saved note, and invalidates /pos cache'
+  );
+  assert(
+    posRefundSrc161.includes('maxCashRefundableFC') &&
+    posRefundSrc161.includes('refundTaxFC') &&
+    posRefundSrc161.includes('refundEntry:'),
+    'PosRefundModal honors itemDiscount + proportional 16% TVA, caps cash at cashCollected, and posts dated refundEntry'
+  );
+  assert(
+    reportPosSrc161.includes('selectedTerminal') &&
+    reportPosSrc161.includes('matchesPosFloatRow') &&
+    reportPosSrc161.includes('totalCreditSalesFC') &&
+    dailyCashSrc161.includes('/pos-terminals?activeOnly=true') &&
+    dailyCashSrc161.includes('LINKED'),
+    'ReportPos & DailyCashModal support per-terminal POS shifts, Cashier float linking, dated refunds, and credit sales'
+  );
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

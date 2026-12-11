@@ -1167,7 +1167,15 @@ function PointOfSale() {
     openCart = _useState24[0],
     setOpenCart = _useState24[1];
   var handleAddToCart = item => {
-    setCart([...cart, item]);
+    if (!item) return;
+    if ((parseFloat(item.itemQuantity) || 0) <= 0) {
+      alert("Out of stock: \"".concat(item.itemName, "\" has 0 available."));
+      return;
+    }
+    setCart(prev => {
+      if (prev.some(c => c._id === item._id)) return prev;
+      return [...prev, item];
+    });
   };
   var handleOpenCart = () => {
     setOpenCart(true);

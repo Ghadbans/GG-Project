@@ -105,6 +105,34 @@ const posSchema= new Schema(
         type: Number,
         default: 0
       },
+      // Rule 161: Dated refund history so Day-3 refunds post cash outflow on Day 3 (not Day 1)
+      refunds: [
+        {
+          date: { type: Date, default: Date.now },
+          cashFC: { type: Number, default: 0 },
+          cashUSD: { type: Number, default: 0 },
+          amountFC: { type: Number, default: 0 },
+          amountUSD: { type: Number, default: 0 },
+          items: { type: Array, default: [] },
+          processedBy: { type: String, default: '' }
+        }
+      ],
+      // Rule 161: Multi-POS Terminal & Cashier tagging (backward-compatible default: POS ONE)
+      posTerminalId: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      posTerminalName: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      cashierName: {
+        type: String,
+        trim: true,
+        default: ''
+      },
       branchId: { type: String, default: 'HQ' } },
     {
       collection:"pos"

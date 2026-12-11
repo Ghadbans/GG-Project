@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[4315],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[8150],{
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -58,7 +58,26 @@
 
 /***/ },
 
-/***/ 44315
+/***/ 19201
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M17 2H7c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 4H7V4h10zm3 16H4c-1.1 0-2-.9-2-2v-1h20v1c0 1.1-.9 2-2 2m-1.47-11.81C18.21 9.47 17.49 9 16.7 9H7.3c-.79 0-1.51.47-1.83 1.19L2 18h20zM9.5 16h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m3 4h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5m0-2h-1c-.28 0-.5-.22-.5-.5s.22-.5.5-.5h1c.28 0 .5.22.5.5s-.22.5-.5.5"
+}), 'PointOfSale'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 48150
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -900,6 +919,547 @@ function BankAccountsManager(_ref) {
   }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Account')))))));
 }
 /* harmony default export */ const SettingsView_BankAccountsManager = (BankAccountsManager);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PointOfSale.js
+var PointOfSale = __webpack_require__(19201);
+;// ./src/js/AdminView1/PageView/SettingsView/PosTerminalsManager.js
+function PosTerminalsManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function PosTerminalsManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? PosTerminalsManager_ownKeys(Object(t), !0).forEach(function (r) { PosTerminalsManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : PosTerminalsManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function PosTerminalsManager_defineProperty(e, r, t) { return (r = PosTerminalsManager_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function PosTerminalsManager_toPropertyKey(t) { var i = PosTerminalsManager_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function PosTerminalsManager_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function PosTerminalsManager_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function PosTerminalsManager_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { PosTerminalsManager_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { PosTerminalsManager_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function PosTerminalsManager_slicedToArray(r, e) { return PosTerminalsManager_arrayWithHoles(r) || PosTerminalsManager_iterableToArrayLimit(r, e) || PosTerminalsManager_unsupportedIterableToArray(r, e) || PosTerminalsManager_nonIterableRest(); }
+function PosTerminalsManager_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function PosTerminalsManager_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return PosTerminalsManager_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? PosTerminalsManager_arrayLikeToArray(r, a) : void 0; } }
+function PosTerminalsManager_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function PosTerminalsManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function PosTerminalsManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+var PosTerminalsManager_EMPTY_FORM = {
+  name: '',
+  shortLabel: '',
+  cashierId: '',
+  cashierName: '',
+  isActive: true,
+  isDefault: false,
+  notes: ''
+};
+var PosTerminalsManager_modalStyle = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: {
+    xs: '95vw',
+    md: 640
+  },
+  maxHeight: '90vh',
+  overflowY: 'auto',
+  bgcolor: '#ffffff',
+  borderRadius: '12px',
+  boxShadow: '0 20px 50px rgba(15, 23, 42, 0.25)',
+  p: 3,
+  outline: 'none'
+};
+function PosTerminalsManager(_ref) {
+  var _ref$userName = _ref.userName,
+    userName = _ref$userName === void 0 ? 'Admin' : _ref$userName;
+  var _useState = (0,react.useState)([]),
+    _useState2 = PosTerminalsManager_slicedToArray(_useState, 2),
+    terminals = _useState2[0],
+    setTerminals = _useState2[1];
+  var _useState3 = (0,react.useState)([]),
+    _useState4 = PosTerminalsManager_slicedToArray(_useState3, 2),
+    employees = _useState4[0],
+    setEmployees = _useState4[1];
+  var _useState5 = (0,react.useState)(false),
+    _useState6 = PosTerminalsManager_slicedToArray(_useState5, 2),
+    loading = _useState6[0],
+    setLoading = _useState6[1];
+  var _useState7 = (0,react.useState)(false),
+    _useState8 = PosTerminalsManager_slicedToArray(_useState7, 2),
+    modalOpen = _useState8[0],
+    setModalOpen = _useState8[1];
+  var _useState9 = (0,react.useState)(null),
+    _useState0 = PosTerminalsManager_slicedToArray(_useState9, 2),
+    editingId = _useState0[0],
+    setEditingId = _useState0[1];
+  var _useState1 = (0,react.useState)(PosTerminalsManager_EMPTY_FORM),
+    _useState10 = PosTerminalsManager_slicedToArray(_useState1, 2),
+    form = _useState10[0],
+    setForm = _useState10[1];
+  var _useState11 = (0,react.useState)(false),
+    _useState12 = PosTerminalsManager_slicedToArray(_useState11, 2),
+    saving = _useState12[0],
+    setSaving = _useState12[1];
+  var fetchTerminals = (0,react.useCallback)(/*#__PURE__*/PosTerminalsManager_asyncToGenerator(function* () {
+    setLoading(true);
+    try {
+      var _res$data;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals"));
+      setTerminals(Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
+    } catch (err) {
+      console.error('Failed to fetch POS terminals:', err);
+    } finally {
+      setLoading(false);
+    }
+  }), []);
+  (0,react.useEffect)(() => {
+    fetchTerminals();
+    (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/employee")).then(res => {
+      var _res$data2;
+      var list = Array.isArray(res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : [];
+      var active = list.filter(e => {
+        var st = String((e === null || e === void 0 ? void 0 : e.status) || '').trim().toLowerCase();
+        return !st || st === 'employed' || st === 'active';
+      });
+      setEmployees(active);
+    }).catch(() => {});
+  }, [fetchTerminals]);
+  var handleOpenAdd = () => {
+    setEditingId(null);
+    setForm(PosTerminalsManager_EMPTY_FORM);
+    setModalOpen(true);
+  };
+  var handleOpenEdit = term => {
+    setEditingId(term._id);
+    setForm({
+      name: term.name || '',
+      shortLabel: term.shortLabel || '',
+      cashierId: term.cashierId || '',
+      cashierName: term.cashierName || '',
+      isActive: term.isActive !== undefined ? Boolean(term.isActive) : true,
+      isDefault: Boolean(term.isDefault),
+      notes: term.notes || ''
+    });
+    setModalOpen(true);
+  };
+  var handleClose = () => {
+    setModalOpen(false);
+    setEditingId(null);
+  };
+  var handleSeedDefault = /*#__PURE__*/function () {
+    var _ref3 = PosTerminalsManager_asyncToGenerator(function* () {
+      try {
+        var _res$data3, _res$data4;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/seed-default-pos-terminal"), {
+          person: userName
+        });
+        (0,apiCache/* invalidateCache */.gm)('/pos-terminals');
+        setTerminals(Array.isArray((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) ? res.data.data : []);
+        react_toastify_esm/* toast */.oR.success(((_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.message) || 'Default POS ONE initialized.');
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to initialize POS ONE.');
+      }
+    });
+    return function handleSeedDefault() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleCashierSelect = empId => {
+    if (!empId) {
+      setForm(prev => PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, prev), {}, {
+        cashierId: '',
+        cashierName: ''
+      }));
+      return;
+    }
+    var found = employees.find(e => String(e._id) === String(empId));
+    setForm(prev => PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, prev), {}, {
+      cashierId: String(empId),
+      cashierName: String((found === null || found === void 0 ? void 0 : found.employeeName) || '').trim().toUpperCase()
+    }));
+  };
+  var handleSave = /*#__PURE__*/function () {
+    var _ref4 = PosTerminalsManager_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (!String(form.name || '').trim()) {
+        react_toastify_esm/* toast */.oR.warning('POS Terminal Name is required (e.g. POS ONE, POS TWO).');
+        return;
+      }
+      setSaving(true);
+      try {
+        var payload = PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+          name: String(form.name).trim().toUpperCase(),
+          cashierName: String(form.cashierName || '').trim().toUpperCase(),
+          person: userName
+        });
+        if (editingId) {
+          yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-pos-terminal/").concat(editingId), payload);
+          react_toastify_esm/* toast */.oR.success("Updated POS Terminal \"".concat(payload.name, "\"."));
+        } else {
+          yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-pos-terminal"), payload);
+          react_toastify_esm/* toast */.oR.success("Created POS Terminal \"".concat(payload.name, "\"."));
+        }
+        ;(0,apiCache/* invalidateCache */.gm)('/pos-terminals');
+        yield fetchTerminals();
+        handleClose();
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to save POS Terminal.');
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleSave(_x) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var handleDelete = /*#__PURE__*/function () {
+    var _ref5 = PosTerminalsManager_asyncToGenerator(function* (term) {
+      if (!window.confirm("Delete POS Terminal \"".concat(term.name, "\"? (Blocked if historical POS tickets or Cash floats exist.)"))) {
+        return;
+      }
+      try {
+        yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-pos-terminal/").concat(term._id));
+        (0,apiCache/* invalidateCache */.gm)('/pos-terminals');
+        yield fetchTerminals();
+        react_toastify_esm/* toast */.oR.success("Deleted POS Terminal \"".concat(term.name, "\"."));
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Cannot delete POS Terminal with historical records — mark Inactive instead.');
+      }
+    });
+    return function handleDelete(_x2) {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: Paper/* default */.A,
+    sx: {
+      width: '100%',
+      p: 2.5,
+      mt: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1.5,
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(PointOfSale/* default */.A, {
+    sx: {
+      color: '#15803d',
+      fontSize: 26
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#15803d',
+      lineHeight: 1.2
+    }
+  }, "POS Terminals & Cashiers Manager"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b'
+    }
+  }, "Manage named POS stations (POS ONE, POS TWO, etc.) and assigned cashiers. Active terminals dynamically appear in Today's Cash Quick Add and POS Shift Reports."))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1
+    }
+  }, terminals.length === 0 && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    color: "success",
+    startIcon: /*#__PURE__*/react.createElement(AutoFixHigh, null),
+    onClick: handleSeedDefault,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 600
+    }
+  }, "Initialize POS ONE"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(Add/* default */.A, null),
+    onClick: handleOpenAdd,
+    sx: {
+      bgcolor: '#15803d',
+      '&:hover': {
+        bgcolor: '#166534'
+      },
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "Add POS Terminal"))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    sx: {
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Terminal Name"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Float Quick-Add Button"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Assigned Cashier"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Notes"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700
+    },
+    align: "center"
+  }, "Actions"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, terminals.map(term => {
+    var suffix = String(term.shortLabel || term.name.replace(/^POS[\s\-_]*/i, '') || '').trim().toUpperCase();
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: term._id,
+      hover: true
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 800,
+        color: '#0f172a'
+      }
+    }, term.name, term.isDefault && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: "Default",
+      sx: {
+        ml: 1,
+        height: 18,
+        fontSize: '10px',
+        fontWeight: 700,
+        bgcolor: '#dbeafe',
+        color: '#1e40af'
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: "+ POS FLOAT ".concat(suffix || term.name),
+      sx: {
+        fontWeight: 700,
+        fontSize: '11px',
+        bgcolor: '#dcfce7',
+        color: '#166534'
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 600,
+        color: '#1e3a8a'
+      }
+    }, term.cashierName || /*#__PURE__*/react.createElement("span", {
+      style: {
+        color: '#94a3b8'
+      }
+    }, "Unassigned")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: term.isActive ? 'Active' : 'Inactive',
+      sx: {
+        fontWeight: 700,
+        fontSize: '11px',
+        bgcolor: term.isActive ? '#dcfce7' : '#f1f5f9',
+        color: term.isActive ? '#166534' : '#64748b'
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        color: '#64748b',
+        fontSize: '12px'
+      }
+    }, term.notes || '-'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "center"
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Edit Terminal & Cashier"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleOpenEdit(term)
+    }, /*#__PURE__*/react.createElement(esm_Edit/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#15803d'
+      }
+    }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Delete Terminal (blocked if used in history)"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleDelete(term)
+    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#dc2626'
+      }
+    })))));
+  }), !loading && terminals.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: 6,
+    align: "center",
+    sx: {
+      py: 3,
+      color: '#64748b'
+    }
+  }, "No POS terminals configured yet (system defaults to POS ONE). Click \"Initialize POS ONE\" or \"Add POS Terminal\" to configure multiple stations."))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    open: modalOpen,
+    onClose: handleClose
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: PosTerminalsManager_modalStyle
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      pb: 1.5,
+      mb: 2,
+      borderBottom: '2px solid #15803d'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#15803d'
+    }
+  }, editingId ? "Edit POS Terminal \u2014 ".concat(form.name) : 'Add POS Terminal'), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: handleClose,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null))), /*#__PURE__*/react.createElement("form", {
+    onSubmit: handleSave
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    label: "Terminal Name",
+    placeholder: "e.g. POS ONE, POS TWO, POS THREE",
+    value: form.name,
+    onChange: e => setForm(PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+      name: e.target.value.toUpperCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
+    fullWidth: true,
+    size: "small"
+  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Assigned Cashier (Employee)"), /*#__PURE__*/react.createElement(Select/* default */.A, {
+    label: "Assigned Cashier (Employee)",
+    value: form.cashierId,
+    onChange: e => handleCashierSelect(e.target.value)
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: ""
+  }, /*#__PURE__*/react.createElement("em", null, "None / Unassigned")), employees.map(emp => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    key: emp._id,
+    value: String(emp._id)
+  }, emp.employeeName, " ", emp.department ? "(".concat(emp.department, ")") : ''))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Cashier Display Name (Auto-filled in Today's Cash)",
+    placeholder: "e.g. MARIE, JEAN",
+    value: form.cashierName,
+    onChange: e => setForm(PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+      cashierName: e.target.value.toUpperCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Notes",
+    placeholder: "e.g. Main Shop Counter 1",
+    value: form.notes,
+    onChange: e => setForm(PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+      notes: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: Boolean(form.isActive),
+      onChange: e => setForm(PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+        isActive: e.target.checked
+      })),
+      color: "success"
+    }),
+    label: form.isActive ? 'Active (Visible in POS & Today\'s Cash)' : 'Inactive (Hidden)'
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: Boolean(form.isDefault),
+      onChange: e => setForm(PosTerminalsManager_objectSpread(PosTerminalsManager_objectSpread({}, form), {}, {
+        isDefault: e.target.checked
+      })),
+      color: "primary"
+    }),
+    label: "Default Primary POS Station"
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      gap: 1.5,
+      mt: 1
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    color: "inherit",
+    onClick: handleClose,
+    sx: {
+      textTransform: 'none'
+    }
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: saving,
+    sx: {
+      bgcolor: '#15803d',
+      '&:hover': {
+        bgcolor: '#166534'
+      },
+      textTransform: 'none',
+      fontWeight: 700,
+      px: 3
+    }
+  }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Terminal')))))));
+}
+/* harmony default export */ const SettingsView_PosTerminalsManager = (PosTerminalsManager);
 ;// ./src/js/AdminView1/RateViewAdmin.js
 var _excluded = ["className"],
   _excluded2 = ["className"];
@@ -920,6 +1480,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -1058,7 +1619,7 @@ var RateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
   };
 });
 function RateViewAdmin() {
-  var _user$data;
+  var _user$data, _user$data2;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -1793,6 +2354,8 @@ function RateViewAdmin() {
     xs: 12
   }, /*#__PURE__*/react.createElement(SettingsView_BankAccountsManager, {
     userName: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || 'Admin'
+  }), /*#__PURE__*/react.createElement(SettingsView_PosTerminalsManager, {
+    userName: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || 'Admin'
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12

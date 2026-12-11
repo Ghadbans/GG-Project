@@ -724,8 +724,8 @@ function SellShopInvoiceView() {
     },
     { field: 'dateField', headerName: 'Date', width: 150 },
     { field: 'totalInvoice', headerName: 'I-Amount', width: sideBar ? 150 : 200, renderCell: (params) => `FC${(parseFloat(params.row?.totalInvoice) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
-    { field: 'TotalAmountPaid', headerName: 'Total Paid', width: sideBar ? 220 : 230, renderCell: (params) => `FC${(parseFloat(params.row?.TotalAmountPaid) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($${(parseFloat(params.row?.TotalAmountPaid || 0) / (params.row?.rate || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})` },
-    { field: 'balanceDue', headerName: 'B-Due', width: sideBar ? 100 : 120, renderCell: (params) => `FC${(parseFloat(params.row?.balanceDue || 0) + ((parseFloat(params.row?.creditFC) || 0) + ((parseFloat(params.row?.creditUsd) || 0) * (params.row?.rate || 1)))).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
+    { field: 'TotalAmountPaid', headerName: 'Total Paid', width: sideBar ? 220 : 230, renderCell: (params) => `FC${(parseFloat(params.row?.TotalAmountPaid) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} (${(parseFloat(params.row?.TotalAmountPaid || 0) / (Number(params.row?.rate) > 0 ? Number(params.row.rate) : 2800)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})` },
+    { field: 'balanceDue', headerName: 'B-Due', width: sideBar ? 100 : 120, renderCell: (params) => `FC${Math.max(0, parseFloat(params.row?.balanceDue) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
     {
       field: 'view', headerName: 'View', width: 50, renderCell: (params) => (
         <ViewTooltip title="View">

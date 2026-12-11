@@ -60,7 +60,7 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
         const stats = filtered.reduce((acc, curr) => {
             const safeRate = Number(curr.rate) > 0 ? Number(curr.rate) : 2800;
             const sell = (Number(curr.TotalAmountPaid || 0)) / safeRate;
-            const cost = (curr.items || []).reduce((sum, it) => sum + ((Number(it.itemQty) || 0) * (Number(it.itemCost) || 0)), 0) / safeRate;
+            const cost = (curr.items || []).reduce((sum, it) => sum + (Math.max(0, (Number(it.itemQty) || 0) - (Number(it.refundedQty) || 0)) * (Number(it.itemCost) || 0)), 0) / safeRate;
 
             return {
                 revenue: acc.revenue + sell,
@@ -102,7 +102,7 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
                 facture: `S-${String(row.factureNumber).padStart(5, '0')}`,
                 date: dayjs(row.invoiceDate).format('YYYY-MM-DD'),
                 customer: row.customerName?.customerName || 'Walk-in',
-                amount: (row.TotalAmountPaid || 0) / (row.rate || 1)
+                amount: (row.TotalAmountPaid || 0) / (Number(row.rate) > 0 ? Number(row.rate) : 2800)
             });
         });
         const buffer = await workbook.xlsx.writeBuffer();

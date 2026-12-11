@@ -87,16 +87,25 @@ export default function PosRefundModal({ open, handleClose, posId }) {
     return item.itemName || item.itemDescription || 'Item';
   };
 
-  const calculateTotalRefundAmountFC = () => {
+  const hasTva = Boolean(posData && (posData.CheckTvA || parseFloat(posData.tax) > 0));
+  const calculateRefundSubtotalFC = () => {
     return items.reduce((total, item) => {
       const unitPrice = parseFloat(item.itemRate) || 0;
-      return total + (unitPrice * (parseFloat(item.refundInput) || 0));
+      const discountPct = parseFloat(item.itemDiscount) || 0;
+      const netUnitPrice = unitPrice * (1 - discountPct / 100);
+      return total + (netUnitPrice * (parseFloat(item.refundInput) || 0));
     }, 0);
   };
 
-  const rate = posData ? (parseFloat(posData.rate) || 1) : 1;
-  const totalRefundFC = calculateTotalRefundAmountFC();
+  const rate = posData && parseFloat(posData.rate) > 0 ? parseFloat(posData.rate) : 2800;
+  const refundSubTotalFC = Math.round(calculateRefundSubtotalFC() * 100) / 100;
+  const refundTaxFC = hasTva ? Math.round((refundSubTotalFC * 0.16) * 100) / 100 : 0;
+  const totalRefundFC = Math.round((refundSubTotalFC + refundTaxFC) * 100) / 100;
   const totalRefundUSD = (totalRefundFC / rate).toFixed(2);
+  const cashCollectedFC = posData
+    ? Math.max(0, (parseFloat(posData.TotalAmountPaid) || 0))
+    : 0;
+  const maxCashRefundableFC = Math.round(Math.min(totalRefundFC, cashCollectedFC) * 100) / 100;
 
   const setAllFC = () => {
     setCashRefundFC(totalRefundFC);
@@ -138,12 +147,20 @@ export default function PosRefundModal({ open, handleClose, posId }) {
       return;
     }
 
-    if (givenCashFC === 0 && givenCashUSD === 0 && totalRefundFC > 0) {
+    if (maxCashRefundableFC > 0.01 && givenCashFC === 0 && givenCashUSD === 0 && totalRefundFC > 0) {
       toast.warning('Please specify the cash refund amount in USD ($) or FC.');
+      return;
+    }
+    if (totalGivenInFC > maxCashRefundableFC + 1) {
+      toast.error(`Cash refund (${totalGivenInFC.toFixed(2)} FC) cannot exceed actual cash collected (${maxCashRefundableFC.toFixed(2)} FC).`);
       return;
     }
 
     setLoading(true);
+
+    const refundedItemsLog = items
+      .filter(i => (parseFloat(i.refundInput) || 0) > 0)
+      .map(i => ({ itemName: getItemName(i), qty: parseFloat(i.refundInput) || 0 }));
 
     const newItems = items.map(item => ({
       ...item,
@@ -151,8 +168,9 @@ export default function PosRefundModal({ open, handleClose, posId }) {
     }));
 
     const refundFC = totalRefundFC;
-    const newSubTotal = Math.max(0, parseFloat(posData.subTotal || 0) - refundFC);
-    const newTotalInvoice = Math.max(0, parseFloat(posData.totalInvoice || 0) - refundFC);
+    const newSubTotal = Math.max(0, Math.round((parseFloat(posData.subTotal || 0) - refundSubTotalFC) * 100) / 100);
+    const newTax = hasTva ? Math.max(0, Math.round((parseFloat(posData.tax || 0) - refundTaxFC) * 100) / 100) : 0;
+    const newTotalInvoice = Math.max(0, Math.round((newSubTotal + newTax) * 100) / 100);
 
     // Check if fully refunded
     const totalQtyPurchased = newItems.reduce((sum, i) => sum + (parseFloat(i.itemQty) || 0), 0);
@@ -173,7 +191,7 @@ export default function PosRefundModal({ open, handleClose, posId }) {
       ? (parseFloat(posData.totalUSD || 0) + (parseFloat(posData.refundedCashUSD || 0)) + givenCashUSD)
       : parseFloat(posData.totalUSD || 0);
 
-    const newTotalAmountPaid = Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC);
+    const newTotalAmountPaid = Math.max(0, Math.round((parseFloat(posData.TotalAmountPaid || 0) - totalGivenInFC) * 100) / 100);
     const newBalanceDue = newStatus === 'Refunded' ? 0 : Math.max(0, Math.round((newTotalInvoice - newTotalAmountPaid) * 100) / 100);
     const payload = {
       items: newItems.map(({ refundInput, ...rest }) => rest),
@@ -185,11 +203,23 @@ export default function PosRefundModal({ open, handleClose, posId }) {
       remaining: 0,
       balanceDue: newBalanceDue,
       status: newStatus,
-      tax: posData.tax,
+      tax: newTax,
       refundedAmountFC: (parseFloat(posData.refundedAmountFC) || 0) + refundFC,
       refundedAmountUSD: (parseFloat(posData.refundedAmountUSD) || 0) + parseFloat(totalRefundUSD),
       refundedCashFC: (parseFloat(posData.refundedCashFC) || 0) + givenCashFC,
-      refundedCashUSD: (parseFloat(posData.refundedCashUSD) || 0) + givenCashUSD
+      refundedCashUSD: (parseFloat(posData.refundedCashUSD) || 0) + givenCashUSD,
+      deltaCashFC: givenCashFC,
+      deltaCashUSD: givenCashUSD,
+      deltaAmountFC: refundFC,
+      deltaAmountUSD: parseFloat(totalRefundUSD),
+      refundEntry: {
+        date: new Date().toISOString(),
+        cashFC: givenCashFC,
+        cashUSD: givenCashUSD,
+        amountFC: refundFC,
+        amountUSD: parseFloat(totalRefundUSD),
+        items: refundedItemsLog
+      }
     };
 
     try {

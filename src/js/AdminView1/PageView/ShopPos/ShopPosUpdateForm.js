@@ -21,6 +21,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { invalidateCache } from '../../../utils/apiCache';
 import { v4 } from 'uuid';
 import { useNavigate, useParams } from 'react-router-dom';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
@@ -213,10 +214,13 @@ function ShopPosUpdateForm() {
         setRemaining(res.data.data.remaining);
         setTotalInvoice(res.data.data.totalInvoice);
         setRate(res.data.data.rate);
-        // Robust check for CheckTvA property
-        const hasTva = res.data.data.CheckTvA !== undefined ? res.data.data.CheckTvA : res.data.data.checkTvA;
-        setCheckTvA(hasTva || false);
+        // Rule 161: Robust CheckTvA inference (preserves 16% TVA on legacy tickets) & load saved note
+        const hasTva = Boolean(res.data.data.CheckTvA || res.data.data.checkTvA || parseFloat(res.data.data.tax) > 0);
+        setCheckTvA(hasTva);
         setTax(res.data.data.tax || 0);
+        if (res.data.data.note !== undefined && res.data.data.note !== null) {
+          setNote(res.data.data.note);
+        }
         setInvoiceDate(res.data.data.invoiceDate);
         setTime(res.data.data.time);
       } catch (error) {
@@ -398,15 +402,15 @@ function ShopPosUpdateForm() {
             itemName: res.data.data.itemName
           },
           itemDescription: res.data.data.itemDescription,
-          itemCost: res.data.data.itemCostPrice,
-          itemRate: res.data.data.itemSellingPrice,
+          itemCost: (parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1),
+          itemRate: (parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1),
           stock: res.data.data.itemQuantity,
-          totalAmount: row.itemQty * res.data.data.itemSellingPrice,
-          discount: (row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount,
-          percentage: ((row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount) / 100,
-          itemAmount: (row.itemQty * res.data.data.itemSellingPrice) - (((row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount) / 100),
-          totalCost: row.itemQty * res.data.data.itemCostPrice,
-          totalGenerale: res.data.data.itemCostPrice * row.itemBuy
+          totalAmount: row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1)),
+          discount: (row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount,
+          percentage: ((row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount) / 100,
+          itemAmount: (row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) - (((row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount) / 100),
+          totalCost: row.itemQty * ((parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1)),
+          totalGenerale: ((parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1)) * row.itemBuy
         } : row))
       } catch (error) {
 
@@ -506,7 +510,14 @@ function ShopPosUpdateForm() {
       setBalanceDue(newBalance)
     }
 
-  }, [CheckTvA, items, items, rate, totalUSD, totalFC, creditUsd, creditFC])
+  }, [CheckTvA, items, rate, totalUSD, totalFC, creditUsd, creditFC])
+
+  useEffect(() => {
+    if (balanceDue >= 0 && (Number(creditFC) !== 0 || Number(creditUsd) !== 0)) {
+      setCreditFC(0);
+      setCreditUsd(0);
+    }
+  }, [balanceDue]);
 
   const [open1, setOpen1] = useState(false);
 
@@ -607,12 +618,15 @@ function ShopPosUpdateForm() {
       customerName,
       factureNumber,
       invoiceDate,
-      time, TotalAmountPaid, remaining, credit, creditUsd, creditFC,
+      time, TotalAmountPaid, remaining, credit,
+      creditUsd: balanceDue < 0 ? creditUsd : 0,
+      creditFC: balanceDue < 0 ? creditFC : 0,
       status,
       items: itemFilter,
       subTotal,
       totalFC,
       totalUSD, tax,
+      CheckTvA: Boolean(CheckTvA),
       rate
       , balanceDue,
       note,
@@ -623,6 +637,7 @@ function ShopPosUpdateForm() {
       if (res) {
         // Open Loading View
         handleQty()
+        invalidateCache('/pos');
         const ReferenceInfo = res.data.data._id
         const ReferenceInfoNumber = res.data.data.factureNumber
         handleCreateNotification(ReferenceInfo, ReferenceInfoNumber)
@@ -924,7 +939,8 @@ function ShopPosUpdateForm() {
                                                       disabled={parseFloat(Item.stock) <= 0}
                                                       name='itemQty' id='itemQty'
                                                       onChange={(e) => {
-                                                        if (e.target.value <= Item.stock) {
+                                                        const v = parseFloat(e.target.value);
+                                                        if (e.target.value === '' || (Number.isFinite(v) && v > 0 && v <= Number(Item.stock))) {
                                                           handleChangeCEO(e, i)
                                                         }
                                                       }}

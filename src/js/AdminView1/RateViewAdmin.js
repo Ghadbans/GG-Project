@@ -36,6 +36,7 @@ import dayjs from 'dayjs';
 import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import BankAccountsManager from './PageView/SettingsView/BankAccountsManager';
+import PosTerminalsManager from './PageView/SettingsView/PosTerminalsManager';
 import { toast } from 'react-toastify';
 
 const ViewTooltip = styled(({ className, ...props }) => (
@@ -641,6 +642,7 @@ function RateViewAdmin() {
               </Grid>
               <Grid item xs={12}>
                 <BankAccountsManager userName={user?.data?.userName || 'Admin'} />
+                <PosTerminalsManager userName={user?.data?.userName || 'Admin'} />
               </Grid>
               <Grid item xs={12}>
                 <Box component={Paper} sx={{ width: '100%', height: '330px', padding: '20px' }}>

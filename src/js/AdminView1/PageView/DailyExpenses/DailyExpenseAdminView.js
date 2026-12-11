@@ -230,13 +230,15 @@ function DailyExpenseAdminView() {
         setCash(cashResponse.data?.data || []);
         (rateResponse.data?.data || []).forEach((row) => setRate(row.rate));
         setPayRoll((resPayRoll.data?.data || []).filter((row) => row.status !== undefined ? row.status === 'Paid' : null));
-        setPos((resPos.data?.data || []).map((row) => ({
-          ...row,
-          amountTotalFc: row.totalFC - row.creditFC,
-          amountTotalUsd: row.totalUSD - row.creditUsd,
-          refundFC: parseFloat(row.refundedCashFC) || 0,
-          refundUSD: parseFloat(row.refundedCashUSD) || 0
-        })));
+        setPos((resPos.data?.data || [])
+          .filter((row) => !['void', 'voided', 'decline'].includes(String(row?.status || '').trim().toLowerCase()))
+          .map((row) => ({
+            ...row,
+            amountTotalFc: (parseFloat(row?.totalFC) || 0) - (parseFloat(row?.creditFC) || 0),
+            amountTotalUsd: (parseFloat(row?.totalUSD) || 0) - (parseFloat(row?.creditUsd) || 0),
+            refundFC: parseFloat(row?.refundedCashFC) || 0,
+            refundUSD: parseFloat(row?.refundedCashUSD) || 0
+          })));
       } catch (error) {
         console.error('Error fetching static data:', error);
       }
@@ -399,14 +401,40 @@ function DailyExpenseAdminView() {
     setPayRollFiltered(totalExpenses)
   }, [startDate, endDate, payRoll])
 
-  // POS Filter
+  // POS Filter (Rule 161: excludes Void/Decline & attributes dated refunds[] to refund day)
   useEffect(() => {
     const sDate = dayjs(startDate).format('YYYY-MM-DD');
     const eDate = dayjs(endDate).format('YYYY-MM-DD');
-    const totalExpenses = posInfo.filter((row) => {
-      const ExpensesDate = dayjs(row.invoiceDate).format('YYYY-MM-DD')
-      return ExpensesDate >= sDate && ExpensesDate <= eDate
-    })
+    const totalExpenses = [];
+    (posInfo || []).forEach((row) => {
+      const saleDate = dayjs(row.invoiceDate).format('YYYY-MM-DD');
+      const isSaleInPeriod = saleDate >= sDate && saleDate <= eDate;
+      let periodRefundFC = 0;
+      let periodRefundUSD = 0;
+      let hasRefundInPeriod = false;
+      if (Array.isArray(row.refunds) && row.refunds.length > 0) {
+        row.refunds.forEach((rf) => {
+          const rDate = dayjs(rf?.date).format('YYYY-MM-DD');
+          if (rDate >= sDate && rDate <= eDate) {
+            hasRefundInPeriod = true;
+            periodRefundFC += parseFloat(rf?.cashFC) || 0;
+            periodRefundUSD += parseFloat(rf?.cashUSD) || 0;
+          }
+        });
+      } else if (isSaleInPeriod) {
+        periodRefundFC = parseFloat(row.refundFC) || 0;
+        periodRefundUSD = parseFloat(row.refundUSD) || 0;
+      }
+      if (isSaleInPeriod || hasRefundInPeriod) {
+        totalExpenses.push({
+          ...row,
+          amountTotalFc: isSaleInPeriod ? (parseFloat(row.amountTotalFc) || 0) : 0,
+          amountTotalUsd: isSaleInPeriod ? (parseFloat(row.amountTotalUsd) || 0) : 0,
+          refundFC: periodRefundFC,
+          refundUSD: periodRefundUSD,
+        });
+      }
+    });
     setPosFiltered(totalExpenses)
   }, [startDate, endDate, posInfo])
 

@@ -1244,7 +1244,18 @@ Route.route("/remove-companyProfile").delete(async (req, res) => {
 Route.route("/pos", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
-      const projection = {};
+      const isSummary = req.query.summary === 'true';
+      const projection = isSummary
+        ? {
+            factureNumber: 1, invoiceDate: 1, time: 1, customerName: 1, status: 1,
+            subTotal: 1, totalFC: 1, totalUSD: 1, tax: 1, rate: 1, totalInvoice: 1,
+            balanceDue: 1, CheckTvA: 1, TotalAmountPaid: 1, remaining: 1,
+            credit: 1, creditUsd: 1, creditFC: 1, note: 1, Create: 1,
+            refundedAmountFC: 1, refundedAmountUSD: 1, refundedCashFC: 1, refundedCashUSD: 1,
+            refunds: 1, posTerminalId: 1, posTerminalName: 1, cashierName: 1, branchId: 1,
+            'items.itemQty': 1, 'items.itemCost': 1, 'items.refundedQty': 1, 'items.itemAmount': 1
+          }
+        : {};
       const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
       if (req.query.customerId) {
         const custFilter = await buildCustomerFilter(req.query.customerId);
@@ -1332,7 +1343,11 @@ Route.route("/create-pos").post(async (req, res, next) => {
   Create
   ,balanceDue,
   note,
-  totalInvoice
+  totalInvoice,
+  CheckTvA,
+  posTerminalId,
+  posTerminalName,
+  cashierName
 } = req.body
  try {
   const posNorm = normalizePosBalances({ totalInvoice, TotalAmountPaid, status });
@@ -1381,6 +1396,10 @@ Route.route("/create-pos").post(async (req, res, next) => {
         balanceDue: posNorm.balanceDue,
         note,
         totalInvoice,
+        CheckTvA: Boolean(CheckTvA || Number(tax || 0) > 0),
+        posTerminalId: String(posTerminalId || '').trim(),
+        posTerminalName: String(posTerminalName || 'POS ONE').trim().toUpperCase(),
+        cashierName: String(cashierName || '').trim().toUpperCase(),
         branchId
       });
       break;
@@ -1426,6 +1445,23 @@ Route.route("/create-pos").post(async (req, res, next) => {
       if (req.body.refundedAmountUSD !== undefined) posDoc.refundedAmountUSD = req.body.refundedAmountUSD;
       if (req.body.refundedCashFC !== undefined) posDoc.refundedCashFC = req.body.refundedCashFC;
       if (req.body.refundedCashUSD !== undefined) posDoc.refundedCashUSD = req.body.refundedCashUSD;
+      // Rule 161: Append dated refund entry so Day-3 refunds post cash outflow on Day 3
+      const deltaCashFC = Math.max(0, Number(req.body.deltaCashFC ?? req.body.refundEntry?.cashFC ?? 0) || 0);
+      const deltaCashUSD = Math.max(0, Number(req.body.deltaCashUSD ?? req.body.refundEntry?.cashUSD ?? 0) || 0);
+      const deltaAmountFC = Math.max(0, Number(req.body.deltaAmountFC ?? req.body.refundEntry?.amountFC ?? 0) || 0);
+      const deltaAmountUSD = Math.max(0, Number(req.body.deltaAmountUSD ?? req.body.refundEntry?.amountUSD ?? 0) || 0);
+      if (deltaCashFC > 0 || deltaCashUSD > 0 || deltaAmountFC > 0 || deltaAmountUSD > 0) {
+        if (!Array.isArray(posDoc.refunds)) posDoc.refunds = [];
+        posDoc.refunds.push({
+          date: req.body.refundEntry?.date ? new Date(req.body.refundEntry.date) : new Date(),
+          cashFC: deltaCashFC,
+          cashUSD: deltaCashUSD,
+          amountFC: deltaAmountFC,
+          amountUSD: deltaAmountUSD,
+          items: Array.isArray(req.body.refundEntry?.items) ? req.body.refundEntry.items : [],
+          processedBy: req.user?.employeeName || req.body.refundEntry?.processedBy || 'Admin'
+        });
+      }
       const refundNorm = normalizePosBalances({
         totalInvoice: posDoc.totalInvoice,
         TotalAmountPaid: posDoc.TotalAmountPaid,
@@ -2807,12 +2843,30 @@ Route.route("/pos-Information").get(async (req, res) => {
     const { page = 1, limit = 10, search = '' } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
     const query = branchFilter(req);
-    if (search) {
-      const escapedSearch = search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (search && search.trim()) {
+      const trimmed = search.trim();
+      const escapedSearch = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const regex = new RegExp(escapedSearch, 'i');
-      query.$or = [{ factureNumber: regex }, { status: regex }];
+      const orConditions = [
+        { status: regex },
+        { 'customerName.customerName': regex },
+        { posTerminalName: regex },
+        { cashierName: regex },
+        { note: regex }
+      ];
+      const numMatch = trimmed.match(/\d+/);
+      if (numMatch) {
+        const parsedNum = parseInt(numMatch[0], 10);
+        if (!isNaN(parsedNum)) orConditions.push({ factureNumber: parsedNum });
+      }
+      if (query.$or) {
+        query.$and = [{ $or: query.$or }, { $or: orConditions }];
+        delete query.$or;
+      } else {
+        query.$or = orConditions;
+      }
     }
-    const itemI = await posSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).populate('customerName');
+    const itemI = await posSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await posSchema.countDocuments(query);
     res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)) });
   } catch (error) { res.status(500).json({ message: error.message }); }

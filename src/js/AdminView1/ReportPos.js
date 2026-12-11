@@ -199,6 +199,8 @@ function ReportPos() {
   const [cash, setCash] = useState([]);
   const [posFiltered, setPosFiltered] = useState([]);
   const [cashFiltered, setCashFiltered] = useState([]);
+  const [posTerminals, setPosTerminals] = useState([]);
+  const [selectedTerminal, setSelectedTerminal] = useState('ALL');
   const [startDate, setStartDate] = useState(() => {
     const date = new Date()
     return date
@@ -210,25 +212,39 @@ function ReportPos() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/pos?summary=true`)
-        const formatDate = res.data.data.map((item) => ({
-          ...item,
-          id: item._id,
-          dateField: dayjs(item.invoiceDate).format('DD/MM/YYYY'),
-          time: dayjs(item.time).format('HH:mm'),
-          amountTotalFc: item.totalFC - item.creditFC,
-          amountTotalUsd: item.totalUSD - item.creditUsd,
-          refundFC: parseFloat(item.refundedCashFC) || 0,
-          refundUSD: parseFloat(item.refundedCashUSD) || 0,
-          infoSell: Math.round((((item.totalInvoice || item.TotalAmountPaid || 0) - (item.tax || 0)) / (item.rate || 1)) * 100) / 100,
-          infoSellFC: item.totalInvoice || item.TotalAmountPaid || 0,
-          TaxUSd: Math.round(((item.tax || 0) / (item.rate || 1)) * 100) / 100,
-          infoCostFC: (item.items.reduce((sum, ITem) => sum + (ITem.itemQty * ITem.itemCost), 0)),
-          infoCost: Math.round(((item.items.reduce((sum, ITem) => sum + (ITem.itemQty * ITem.itemCost), 0)) / (item.rate || 1)) * 100) / 100
-        }))
+        const [res, cashResponse, termRes] = await Promise.all([
+          axios.get(`${ENDPOINT_URL}/pos?summary=true`),
+          axios.get(`${ENDPOINT_URL}/cash`),
+          axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } }))
+        ]);
+        setPosTerminals(Array.isArray(termRes?.data?.data) ? termRes.data.data : []);
+        const formatDate = (res.data?.data || [])
+          .filter((item) => !['void', 'voided', 'decline'].includes(String(item?.status || '').trim().toLowerCase()))
+          .map((item) => {
+            const safeRate = Number(item?.rate) > 0 ? Number(item.rate) : 2800;
+            const netCostFC = (Array.isArray(item.items) ? item.items : []).reduce((sum, ITem) => {
+              const effQty = Math.max(0, (parseFloat(ITem?.itemQty) || 0) - (parseFloat(ITem?.refundedQty) || 0));
+              return sum + (effQty * (parseFloat(ITem?.itemCost) || 0));
+            }, 0);
+            return {
+              ...item,
+              id: item._id,
+              posTerminalName: String(item.posTerminalName || 'POS ONE').trim().toUpperCase(),
+              dateField: dayjs(item.invoiceDate).format('DD/MM/YYYY'),
+              time: dayjs(item.time).format('HH:mm'),
+              amountTotalFc: (parseFloat(item?.totalFC) || 0) - (parseFloat(item?.creditFC) || 0),
+              amountTotalUsd: (parseFloat(item?.totalUSD) || 0) - (parseFloat(item?.creditUsd) || 0),
+              refundFC: parseFloat(item?.refundedCashFC) || 0,
+              refundUSD: parseFloat(item?.refundedCashUSD) || 0,
+              infoSell: Math.round((((parseFloat(item?.totalInvoice || item?.TotalAmountPaid) || 0) - (parseFloat(item?.tax) || 0)) / safeRate) * 100) / 100,
+              infoSellFC: parseFloat(item?.totalInvoice || item?.TotalAmountPaid) || 0,
+              TaxUSd: Math.round(((parseFloat(item?.tax) || 0) / safeRate) * 100) / 100,
+              infoCostFC: netCostFC,
+              infoCost: Math.round((netCostFC / safeRate) * 100) / 100
+            };
+          });
         setInvoice(formatDate.reverse());
-        const cashResponse = await axios.get(`${ENDPOINT_URL}/cash`)
-        setCash(cashResponse.data.data);
+        setCash(cashResponse.data?.data || []);
         setLoadingData(false)
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -238,33 +254,74 @@ function ReportPos() {
     fetchData()
   }, [])
   //POS
-  // Cash Filter
+  const matchesPosFloatRow = (rows) => {
+    if (!rows) return false;
+    const isPosBucket = rows.accountType === 'POS' || Boolean(rows.posTerminalId) || Boolean(rows.posTerminalName) || String(rows.note || '').trim().toLowerCase() === 'pos';
+    if (!isPosBucket) return false;
+    if (selectedTerminal === 'ALL') return true;
+    const rowTerm = String(rows.posTerminalName || 'POS ONE').trim().toUpperCase();
+    return rowTerm === selectedTerminal;
+  };
+
+  // Cash Filter (Rule 161: ISO YYYY-MM-DD matching)
   useEffect(() => {
-    const totalExpenses = cash.filter((row) => {
-      const ExpensesDate = dayjs(row.cashDate).format('DD/MM/YYYY')
-      return ExpensesDate === dayjs(startDate).format('DD/MM/YYYY')
-    })
-    setCashFiltered(totalExpenses)
-  }, [startDate, cash])
-  // POS Filter
+    const targetIso = dayjs(startDate).format('YYYY-MM-DD');
+    const totalExpenses = cash.filter((row) => dayjs(row.cashDate).format('YYYY-MM-DD') === targetIso);
+    setCashFiltered(totalExpenses);
+  }, [startDate, cash]);
+
+  // POS Filter (Rule 161: Multi-POS Terminal filter + dated refunds[] on refund day)
   useEffect(() => {
-    const totalExpenses = invoice.filter((row) => {
-      const ExpensesDate = dayjs(row.invoiceDate).format('DD/MM/YYYY')
-      return ExpensesDate === dayjs(startDate).format('DD/MM/YYYY')
-    })
-    setPosFiltered(totalExpenses)
-  }, [startDate, invoice])
+    const targetIso = dayjs(startDate).format('YYYY-MM-DD');
+    const list = [];
+    (invoice || []).forEach((row) => {
+      const rowTerm = String(row.posTerminalName || 'POS ONE').trim().toUpperCase();
+      if (selectedTerminal !== 'ALL' && rowTerm !== selectedTerminal) return;
+      const isSaleDay = dayjs(row.invoiceDate).format('YYYY-MM-DD') === targetIso;
+      let dayRefundFC = 0;
+      let dayRefundUSD = 0;
+      let hasRefundToday = false;
+      if (Array.isArray(row.refunds) && row.refunds.length > 0) {
+        row.refunds.forEach((rf) => {
+          if (dayjs(rf?.date).format('YYYY-MM-DD') === targetIso) {
+            hasRefundToday = true;
+            dayRefundFC += parseFloat(rf?.cashFC) || 0;
+            dayRefundUSD += parseFloat(rf?.cashUSD) || 0;
+          }
+        });
+      } else if (isSaleDay) {
+        dayRefundFC = parseFloat(row.refundFC) || 0;
+        dayRefundUSD = parseFloat(row.refundUSD) || 0;
+      }
+      if (isSaleDay || hasRefundToday) {
+        list.push({
+          ...row,
+          amountTotalFc: isSaleDay ? (parseFloat(row.amountTotalFc) || 0) : 0,
+          amountTotalUsd: isSaleDay ? (parseFloat(row.amountTotalUsd) || 0) : 0,
+          refundFC: dayRefundFC,
+          refundUSD: dayRefundUSD,
+        });
+      }
+    });
+    setPosFiltered(list);
+  }, [startDate, invoice, selectedTerminal]);
 
   const totalGrossPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalFc) || 0), 0) : 0;
   const totalGrossPosUSD = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.amountTotalUsd) || 0), 0) : 0;
   const totalRefundPosFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.refundFC) || 0), 0) : 0;
   const totalRefundPosUSD = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + (parseFloat(row.refundUSD) || 0), 0) : 0;
+  const totalCreditSalesFC = posFiltered.length > 0 ? posFiltered.reduce((acc, row) => acc + Math.max(0, parseFloat(row.balanceDue) || 0), 0) : 0;
 
   const totalPosFC = totalGrossPosFC - totalRefundPosFC;
   const totalPosUSD = totalGrossPosUSD - totalRefundPosUSD;
 
-  const totalCashFC = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").reduce((sum, item) => sum + (parseFloat(item?.amountFC) || 0), 0) }, 0) : 0;
-  const totalCashUSD = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => { return acc + (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").reduce((sum, item) => sum + (parseFloat(item?.amountUsd) || 0), 0) }, 0) : 0;
+  const totalCashFC = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => acc + (Array.isArray(row.amount) ? row.amount : []).filter(matchesPosFloatRow).reduce((sum, item) => sum + (parseFloat(item?.amountFC) || 0), 0), 0) : 0;
+  const totalCashUSD = cashFiltered.length > 0 ? cashFiltered.reduce((acc, row) => acc + (Array.isArray(row.amount) ? row.amount : []).filter(matchesPosFloatRow).reduce((sum, item) => {
+    const fc = parseFloat(item?.amountFC) || 0;
+    const hasUsd = item?.amountUsd !== undefined && item?.amountUsd !== null && item?.amountUsd !== '';
+    const usd = hasUsd ? (parseFloat(item.amountUsd) || 0) : (fc === 0 ? (parseFloat(item?.total) || 0) : 0);
+    return sum + usd;
+  }, 0), 0) : 0;
 
   const returnFC = Number(totalCashFC) + Number(totalPosFC);
   const returnUSD = Number(totalCashUSD) + Number(totalPosUSD);
@@ -487,18 +544,32 @@ function ReportPos() {
                           <TabPanel value="1">
                             <div>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
-                                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                  <DemoContainer components={['DatePicker', 'DatePicker']}>
-                                    <DatePicker
-                                      required
-                                      name='startDate'
-                                      label='From Date'
-                                      value={dayjs(startDate)}
-                                      onChange={(date) => setStartDate(date)}
-                                      format='DD/MM/YYYY'
-                                    />
-                                  </DemoContainer>
-                                </LocalizationProvider>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+                                  <LocalizationProvider dateAdapter={AdapterDayjs}>
+                                    <DemoContainer components={['DatePicker', 'DatePicker']}>
+                                      <DatePicker
+                                        required
+                                        name='startDate'
+                                        label='From Date'
+                                        value={dayjs(startDate)}
+                                        onChange={(date) => setStartDate(date)}
+                                        format='DD/MM/YYYY'
+                                      />
+                                    </DemoContainer>
+                                  </LocalizationProvider>
+                                  <select
+                                    value={selectedTerminal}
+                                    onChange={(e) => setSelectedTerminal(e.target.value)}
+                                    style={{ height: '42px', padding: '0 12px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 700, color: '#15803d', backgroundColor: '#f0fdf4' }}
+                                  >
+                                    <option value="ALL">All POS Terminals</option>
+                                    {(posTerminals.length > 0 ? posTerminals : [{ name: 'POS ONE', cashierName: '' }]).map((t) => (
+                                      <option key={t._id || t.name} value={String(t.name).toUpperCase()}>
+                                        {String(t.name).toUpperCase()}{t.cashierName ? ` (${t.cashierName})` : ''}
+                                      </option>
+                                    ))}
+                                  </select>
+                                </div>
                                 <div style={{ position: 'relative', float: 'left' }}>
                                   {
                                     cashFiltered.map((row) => (
@@ -510,11 +581,12 @@ function ReportPos() {
                                         </TableHead>
                                         <TableBody>
                                           {
-                                            (Array.isArray(row.amount) ? row.amount : []).filter((rows) => rows?.note?.trim().toLowerCase() === "pos").map((rows) => (
+                                            (Array.isArray(row.amount) ? row.amount : []).filter(matchesPosFloatRow).map((rows) => (
                                               <TableRow key={rows.idRow} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
+                                                <TableCell sx={{ fontWeight: 700, color: '#15803d' }}>{rows.posTerminalName || 'POS ONE'}{rows.note && rows.note !== 'POS' ? ` (${rows.note})` : ''}</TableCell>
                                                 <TableCell> FC {rows.amountFC}</TableCell>
                                                 <TableCell>{rows.rate}</TableCell>
-                                                <TableCell>${rows.amountUsd !== undefined ? rows.amountUsd : rows.total}</TableCell>
+                                                <TableCell>${rows.amountUsd !== undefined && rows.amountUsd !== '' ? rows.amountUsd : rows.total}</TableCell>
                                               </TableRow>
                                             ))
                                           }
@@ -565,6 +637,12 @@ function ReportPos() {
                                       </TableRow>
                                     )
                                   }
+                                  {totalCreditSalesFC > 0.01 && (
+                                    <TableRow sx={{ backgroundColor: '#fffbeb' }}>
+                                      <TableCell style={{ border: '1px solid gray', fontWeight: 'bold', color: '#b45309' }} colSpan={3}>POS Daily Credit Sales (Unpaid Balance Due)</TableCell>
+                                      <TableCell style={{ border: '1px solid gray', fontWeight: 'bold', color: '#b45309' }} colSpan={2}>FC {totalCreditSalesFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</TableCell>
+                                    </TableRow>
+                                  )}
                                   <TableRow sx={{ backgroundColor: '#fcfcfc' }}>
                                     <TableCell style={{ border: '1px solid gray', fontWeight: 'bold' }} colSpan={3}>POS Gross Sales Total</TableCell>
                                     <TableCell style={{ border: '1px solid gray', width: '200px', textAlign: 'left', fontWeight: 'bold' }}><span>FC </span><span>{isNaN(totalGrossPosFC) ? '0.00' : totalGrossPosFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></TableCell>

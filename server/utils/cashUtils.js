@@ -26,12 +26,13 @@ function parseCleanNumber(val) {
 
 function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
+  if (row.posTerminalId || row.posTerminalName) return 'POS';
   const explicit = String(row.accountType || '').trim();
   if (explicit === 'POS' || explicit === 'Physical Cash' || explicit === 'Bank / Mobile Money') {
     return explicit;
   }
   const noteUpper = String(row.note || '').trim().toUpperCase();
-  if (noteUpper === 'POS') return 'POS';
+  if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (BANK_ACCOUNT_KEYWORDS.some((kw) => noteUpper === kw || noteUpper.startsWith(kw + ' ') || noteUpper.includes(kw))) {
     return 'Bank / Mobile Money';
   }
@@ -48,10 +49,19 @@ function normalizeCashAmountRows(amountArr, defaultRate = 0) {
     const amountUsd = round2(parseCleanNumber(row.amountUsd));
     const rowRate = parseCleanNumber(row.rate) || safeDefaultRate;
     const accountType = inferCashAccountType(row);
-    // CRITICAL (ReportPos.js): POS float rows MUST preserve exact note === "POS"
+    // CRITICAL (ReportPos.js & Rule 161):
+    // - Multi-POS terminal rows preserve posTerminalId, posTerminalName, cashierName, and cashier note.
+    // - Legacy single-POS float rows without posTerminalName preserve exact note === "POS".
+    const posTerminalId = row.posTerminalId ? String(row.posTerminalId).trim() : '';
+    const posTerminalName = row.posTerminalName ? String(row.posTerminalName).trim().toUpperCase() : '';
+    const cashierName = row.cashierName ? String(row.cashierName).trim().toUpperCase() : '';
     let note = String(row.note !== undefined && row.note !== null ? row.note : '').trim().toUpperCase();
     if (accountType === 'POS') {
-      note = 'POS';
+      if (posTerminalName) {
+        note = note || cashierName || posTerminalName;
+      } else {
+        note = 'POS';
+      }
     }
     return {
       ...row,
@@ -63,6 +73,9 @@ function normalizeCashAmountRows(amountArr, defaultRate = 0) {
       total: amountUsd,
       note,
       accountType,
+      ...(posTerminalId ? { posTerminalId } : {}),
+      ...(posTerminalName ? { posTerminalName } : {}),
+      ...(cashierName ? { cashierName } : {}),
     };
   });
 }

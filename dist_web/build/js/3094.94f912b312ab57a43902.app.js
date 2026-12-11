@@ -936,15 +936,22 @@ function PosRefundModal(_ref) {
     }
     return item.itemName || item.itemDescription || 'Item';
   };
-  var calculateTotalRefundAmountFC = () => {
+  var hasTva = Boolean(posData && (posData.CheckTvA || parseFloat(posData.tax) > 0));
+  var calculateRefundSubtotalFC = () => {
     return items.reduce((total, item) => {
       var unitPrice = parseFloat(item.itemRate) || 0;
-      return total + unitPrice * (parseFloat(item.refundInput) || 0);
+      var discountPct = parseFloat(item.itemDiscount) || 0;
+      var netUnitPrice = unitPrice * (1 - discountPct / 100);
+      return total + netUnitPrice * (parseFloat(item.refundInput) || 0);
     }, 0);
   };
-  var rate = posData ? parseFloat(posData.rate) || 1 : 1;
-  var totalRefundFC = calculateTotalRefundAmountFC();
+  var rate = posData && parseFloat(posData.rate) > 0 ? parseFloat(posData.rate) : 2800;
+  var refundSubTotalFC = Math.round(calculateRefundSubtotalFC() * 100) / 100;
+  var refundTaxFC = hasTva ? Math.round(refundSubTotalFC * 0.16 * 100) / 100 : 0;
+  var totalRefundFC = Math.round((refundSubTotalFC + refundTaxFC) * 100) / 100;
   var totalRefundUSD = (totalRefundFC / rate).toFixed(2);
+  var cashCollectedFC = posData ? Math.max(0, parseFloat(posData.TotalAmountPaid) || 0) : 0;
+  var maxCashRefundableFC = Math.round(Math.min(totalRefundFC, cashCollectedFC) * 100) / 100;
   var setAllFC = () => {
     setCashRefundFC(totalRefundFC);
     setCashRefundUSD(0);
@@ -981,17 +988,26 @@ function PosRefundModal(_ref) {
         react_toastify_esm/* toast */.oR.warning('Please specify at least 1 quantity to refund.');
         return;
       }
-      if (givenCashFC === 0 && givenCashUSD === 0 && totalRefundFC > 0) {
+      if (maxCashRefundableFC > 0.01 && givenCashFC === 0 && givenCashUSD === 0 && totalRefundFC > 0) {
         react_toastify_esm/* toast */.oR.warning('Please specify the cash refund amount in USD ($) or FC.');
         return;
       }
+      if (totalGivenInFC > maxCashRefundableFC + 1) {
+        react_toastify_esm/* toast */.oR.error("Cash refund (".concat(totalGivenInFC.toFixed(2), " FC) cannot exceed actual cash collected (").concat(maxCashRefundableFC.toFixed(2), " FC)."));
+        return;
+      }
       setLoading(true);
+      var refundedItemsLog = items.filter(i => (parseFloat(i.refundInput) || 0) > 0).map(i => ({
+        itemName: getItemName(i),
+        qty: parseFloat(i.refundInput) || 0
+      }));
       var newItems = items.map(item => _objectSpread(_objectSpread({}, item), {}, {
         refundedQty: (parseFloat(item.refundedQty) || 0) + (parseFloat(item.refundInput) || 0)
       }));
       var refundFC = totalRefundFC;
-      var newSubTotal = Math.max(0, parseFloat(posData.subTotal || 0) - refundFC);
-      var newTotalInvoice = Math.max(0, parseFloat(posData.totalInvoice || 0) - refundFC);
+      var newSubTotal = Math.max(0, Math.round((parseFloat(posData.subTotal || 0) - refundSubTotalFC) * 100) / 100);
+      var newTax = hasTva ? Math.max(0, Math.round((parseFloat(posData.tax || 0) - refundTaxFC) * 100) / 100) : 0;
+      var newTotalInvoice = Math.max(0, Math.round((newSubTotal + newTax) * 100) / 100);
 
       // Check if fully refunded
       var totalQtyPurchased = newItems.reduce((sum, i) => sum + (parseFloat(i.itemQty) || 0), 0);
@@ -1006,7 +1022,7 @@ function PosRefundModal(_ref) {
       // Keep original sale cash received intact so sales row stays positive
       var origTotalFC = parseFloat(posData.totalFC || 0) < 0 ? parseFloat(posData.totalFC || 0) + parseFloat(posData.refundedCashFC || 0) + givenCashFC : parseFloat(posData.totalFC || 0);
       var origTotalUSD = parseFloat(posData.totalUSD || 0) < 0 ? parseFloat(posData.totalUSD || 0) + parseFloat(posData.refundedCashUSD || 0) + givenCashUSD : parseFloat(posData.totalUSD || 0);
-      var newTotalAmountPaid = Math.max(0, parseFloat(posData.TotalAmountPaid || 0) - refundFC);
+      var newTotalAmountPaid = Math.max(0, Math.round((parseFloat(posData.TotalAmountPaid || 0) - totalGivenInFC) * 100) / 100);
       var newBalanceDue = newStatus === 'Refunded' ? 0 : Math.max(0, Math.round((newTotalInvoice - newTotalAmountPaid) * 100) / 100);
       var payload = {
         items: newItems.map(_ref4 => {
@@ -1022,11 +1038,23 @@ function PosRefundModal(_ref) {
         remaining: 0,
         balanceDue: newBalanceDue,
         status: newStatus,
-        tax: posData.tax,
+        tax: newTax,
         refundedAmountFC: (parseFloat(posData.refundedAmountFC) || 0) + refundFC,
         refundedAmountUSD: (parseFloat(posData.refundedAmountUSD) || 0) + parseFloat(totalRefundUSD),
         refundedCashFC: (parseFloat(posData.refundedCashFC) || 0) + givenCashFC,
-        refundedCashUSD: (parseFloat(posData.refundedCashUSD) || 0) + givenCashUSD
+        refundedCashUSD: (parseFloat(posData.refundedCashUSD) || 0) + givenCashUSD,
+        deltaCashFC: givenCashFC,
+        deltaCashUSD: givenCashUSD,
+        deltaAmountFC: refundFC,
+        deltaAmountUSD: parseFloat(totalRefundUSD),
+        refundEntry: {
+          date: new Date().toISOString(),
+          cashFC: givenCashFC,
+          cashUSD: givenCashUSD,
+          amountFC: refundFC,
+          amountUSD: parseFloat(totalRefundUSD),
+          items: refundedItemsLog
+        }
       };
       try {
         yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/refund-pos/").concat(posId), payload);
@@ -2129,15 +2157,15 @@ function SellShopInvoiceView() {
     width: sideBar ? 220 : 230,
     renderCell: params => {
       var _params$row5, _params$row6, _params$row7;
-      return "FC".concat((parseFloat((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.TotalAmountPaid) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($").concat((parseFloat(((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.TotalAmountPaid) || 0) / (((_params$row7 = params.row) === null || _params$row7 === void 0 ? void 0 : _params$row7.rate) || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")");
+      return "FC".concat((parseFloat((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.TotalAmountPaid) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " (").concat((parseFloat(((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.TotalAmountPaid) || 0) / (Number((_params$row7 = params.row) === null || _params$row7 === void 0 ? void 0 : _params$row7.rate) > 0 ? Number(params.row.rate) : 2800)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")");
     }
   }, {
     field: 'balanceDue',
     headerName: 'B-Due',
     width: sideBar ? 100 : 120,
     renderCell: params => {
-      var _params$row8, _params$row9, _params$row0, _params$row1;
-      return "FC".concat((parseFloat(((_params$row8 = params.row) === null || _params$row8 === void 0 ? void 0 : _params$row8.balanceDue) || 0) + ((parseFloat((_params$row9 = params.row) === null || _params$row9 === void 0 ? void 0 : _params$row9.creditFC) || 0) + (parseFloat((_params$row0 = params.row) === null || _params$row0 === void 0 ? void 0 : _params$row0.creditUsd) || 0) * (((_params$row1 = params.row) === null || _params$row1 === void 0 ? void 0 : _params$row1.rate) || 1))).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var _params$row8;
+      return "FC".concat(Math.max(0, parseFloat((_params$row8 = params.row) === null || _params$row8 === void 0 ? void 0 : _params$row8.balanceDue) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
     }
   }, {
     field: 'view',

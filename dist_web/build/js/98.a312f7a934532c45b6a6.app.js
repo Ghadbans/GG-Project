@@ -1134,7 +1134,7 @@ function POSAnalyticsReport(_ref) {
     var stats = filtered.reduce((acc, curr) => {
       var safeRate = Number(curr.rate) > 0 ? Number(curr.rate) : 2800;
       var sell = Number(curr.TotalAmountPaid || 0) / safeRate;
-      var cost = (curr.items || []).reduce((sum, it) => sum + (Number(it.itemQty) || 0) * (Number(it.itemCost) || 0), 0) / safeRate;
+      var cost = (curr.items || []).reduce((sum, it) => sum + Math.max(0, (Number(it.itemQty) || 0) - (Number(it.refundedQty) || 0)) * (Number(it.itemCost) || 0), 0) / safeRate;
       return {
         revenue: acc.revenue + sell,
         count: acc.count + 1,
@@ -1198,7 +1198,7 @@ function POSAnalyticsReport(_ref) {
           facture: "S-".concat(String(row.factureNumber).padStart(5, '0')),
           date: dayjs_min_default()(row.invoiceDate).format('YYYY-MM-DD'),
           customer: ((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || 'Walk-in',
-          amount: (row.TotalAmountPaid || 0) / (row.rate || 1)
+          amount: (row.TotalAmountPaid || 0) / (Number(row.rate) > 0 ? Number(row.rate) : 2800)
         });
       });
       var buffer = yield workbook.xlsx.writeBuffer();

@@ -468,15 +468,15 @@ function ShopPosForm() {
             itemName: res.data.data.itemName
           },
           itemDescription: res.data.data.itemDescription,
-          itemCost: res.data.data.itemCostPrice,
-          itemRate: res.data.data.itemSellingPrice,
+          itemCost: (parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1),
+          itemRate: (parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1),
           stock: res.data.data.itemQuantity,
-          totalAmount: row.itemQty * res.data.data.itemSellingPrice,
-          discount: (row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount,
-          percentage: ((row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount) / 100,
-          itemAmount: (row.itemQty * res.data.data.itemSellingPrice) - (((row.itemQty * res.data.data.itemSellingPrice) * row.itemDiscount) / 100),
-          totalCost: row.itemQty * res.data.data.itemCostPrice,
-          totalGenerale: res.data.data.itemCostPrice * row.itemBuy
+          totalAmount: row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1)),
+          discount: (row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount,
+          percentage: ((row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount) / 100,
+          itemAmount: (row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) - (((row.itemQty * ((parseFloat(res.data.data.itemSellingPrice) || 0) * (parseFloat(rate) || 1))) * row.itemDiscount) / 100),
+          totalCost: row.itemQty * ((parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1)),
+          totalGenerale: ((parseFloat(res.data.data.itemCostPrice) || 0) * (parseFloat(rate) || 1)) * row.itemBuy
         } : row))
       } catch (error) {
 
@@ -484,6 +484,33 @@ function ShopPosForm() {
     }
   };
   {/** Item InFO End */ }
+  // Rule 161: Multi-POS Terminal selection (auto-selects logged-in cashier's station or POS ONE)
+  const [posTerminals, setPosTerminals] = useState([]);
+  const [selectedTerminalId, setSelectedTerminalId] = useState('');
+  const [selectedTerminalName, setSelectedTerminalName] = useState('POS ONE');
+  const [selectedCashierName, setSelectedCashierName] = useState('');
+
+  useEffect(() => {
+    axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`)
+      .then((res) => {
+        const list = Array.isArray(res?.data?.data) ? res.data.data : [];
+        setPosTerminals(list);
+        if (list.length > 0) {
+          const uname = String(user?.data?.userName || '').trim().toUpperCase();
+          const mine = list.find((t) => String(t.cashierName || '').trim().toUpperCase() === uname);
+          const def = list.find((t) => t.isDefault) || list[0];
+          const chosen = mine || def;
+          setSelectedTerminalId(String(chosen._id || ''));
+          setSelectedTerminalName(String(chosen.name || 'POS ONE').toUpperCase());
+          setSelectedCashierName(String(chosen.cashierName || uname || '').toUpperCase());
+        } else {
+          setSelectedTerminalName('POS ONE');
+          setSelectedCashierName(String(user?.data?.userName || '').toUpperCase());
+        }
+      })
+      .catch(() => {});
+  }, [user?.data?.userName]);
+
   const [customer, setCustomer] = useState([]);
   useEffect(() => {
     const fetchCustomer = async () => {
@@ -532,9 +559,13 @@ function ShopPosForm() {
     setItemInformation([newItem, ...ItemInformation])
   }
 
-  // Redesign Action: Add to Invoice from Grid
+  // Redesign Action: Add to Invoice from Grid (Rule 161: Block out-of-stock items)
   const handleAddToInvoice = (selectedItem) => {
     if (!selectedItem) return;
+    if ((parseFloat(selectedItem.itemQuantity) || 0) <= 0) {
+      toast.error(`Out of stock: "${selectedItem.itemName}" has 0 available.`, { position: "top-center" });
+      return;
+    }
 
     SetItems(prevItems => {
       const existingItemIndex = prevItems.findIndex(item => item.itemName._id === selectedItem._id);
@@ -614,7 +645,7 @@ function ShopPosForm() {
     const usdConvert1 = creditUsd * rate;
     const totalPaid1 = Number(usdConvert1) + Number(creditFC);
     const rest = Math.round((creditI - totalPaid1) * 100) / 100;
-    const totalPaidInfo = totalPaid - totalPaid1;
+    const totalPaidInfo = newBalance < 0 ? (totalPaid - totalPaid1) : totalPaid;
 
     return {
       subTotal: result1,
@@ -626,6 +657,14 @@ function ShopPosForm() {
       remaining: rest
     };
   }, [CheckTvA, items, rate, totalUSD, totalFC, creditUsd, creditFC]);
+
+  // Rule 161: Clear stale change/return fields whenever balanceDue >= 0
+  useEffect(() => {
+    if (balanceDue >= 0 && (Number(creditFC) !== 0 || Number(creditUsd) !== 0)) {
+      setCreditFC(0);
+      setCreditUsd(0);
+    }
+  }, [balanceDue]);
 
   const resetForm = () => {
     setTotal(0);
@@ -744,12 +783,18 @@ function ShopPosForm() {
       customerName,
       factureNumber,
       invoiceDate,
-      time, TotalAmountPaid, remaining, credit, creditUsd, creditFC,
+      time, TotalAmountPaid, remaining, credit,
+      creditUsd: balanceDue < 0 ? creditUsd : 0,
+      creditFC: balanceDue < 0 ? creditFC : 0,
       status,
       items: itemFilter,
       subTotal,
       totalFC,
       totalUSD, tax,
+      CheckTvA: Boolean(CheckTvA),
+      posTerminalId: selectedTerminalId || '',
+      posTerminalName: selectedTerminalName || 'POS ONE',
+      cashierName: selectedCashierName || String(user?.data?.userName || '').toUpperCase(),
       rate,
       Create
       , balanceDue,
@@ -883,6 +928,32 @@ function ShopPosForm() {
                             renderInput={(params) => <TextField {...params} label="Customer Name" required sx={{ '& .MuiInputBase-input': { fontSize: '15px' }, '& .MuiInputLabel-root': { fontSize: '15px' } }} />}
                           />
                         </Grid>
+                        {posTerminals.length > 0 && (
+                          <Grid item xs={12}>
+                            <FormControl size="small" sx={{ width: '100%', backgroundColor: '#f0fdf4' }}>
+                              <InputLabel id="pos-terminal-select-label">POS Station / Terminal</InputLabel>
+                              <Select
+                                labelId="pos-terminal-select-label"
+                                label="POS Station / Terminal"
+                                value={selectedTerminalId}
+                                onChange={(e) => {
+                                  const found = posTerminals.find((t) => String(t._id) === String(e.target.value));
+                                  if (found) {
+                                    setSelectedTerminalId(String(found._id));
+                                    setSelectedTerminalName(String(found.name || 'POS ONE').toUpperCase());
+                                    setSelectedCashierName(String(found.cashierName || user?.data?.userName || '').toUpperCase());
+                                  }
+                                }}
+                              >
+                                {posTerminals.map((t) => (
+                                  <MenuItem key={t._id} value={String(t._id)}>
+                                    {t.name}{t.cashierName ? ` — Cashier: ${t.cashierName}` : ''}
+                                  </MenuItem>
+                                ))}
+                              </Select>
+                            </FormControl>
+                          </Grid>
+                        )}
                         <Grid item xs={12} sm={6}>
                           <FormControl sx={{ width: '100%', backgroundColor: 'white' }}>
                             <InputLabel htmlFor="factureNumber">Invoice Number</InputLabel>
@@ -1068,7 +1139,8 @@ function ShopPosForm() {
                                                             disabled={parseFloat(Item.stock) <= 0}
                                                             name='itemQty' id='itemQty'
                                                             onChange={(e) => {
-                                                              if (e.target.value <= Item.stock) {
+                                                              const v = parseFloat(e.target.value);
+                                                              if (e.target.value === '' || (Number.isFinite(v) && v > 0 && v <= Number(Item.stock))) {
                                                                 handleChangeCEO(e, i)
                                                               }
                                                             }}

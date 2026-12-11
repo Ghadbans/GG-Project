@@ -831,7 +831,7 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 var BANK_ACCOUNT_KEYWORDS = ['WHISH', 'TMB', 'SOFI', 'RAWBANK', 'BANK', 'EQUITY', 'ILLICOCASH', 'MPESA', 'AIRTEL', 'ORANGE'];
 var ACCOUNT_TYPES = ['Physical Cash', 'POS', 'Bank / Mobile Money'];
-var QUICK_PRESETS = [{
+var QUICK_PRESETS = (/* unused pure expression or super */ null && ([{
   label: '+ Physical Cash',
   accountType: 'Physical Cash',
   note: ''
@@ -839,7 +839,7 @@ var QUICK_PRESETS = [{
   label: '+ POS Float',
   accountType: 'POS',
   note: 'POS'
-}];
+}]));
 var LEGACY_EXCLUDED_CARRY_FORWARD_NOTES = ['JUNIOR'];
 function isLegacyExcludedCarryForwardNote(note) {
   var upper = String(note || '').trim().toUpperCase();
@@ -848,7 +848,40 @@ function isLegacyExcludedCarryForwardNote(note) {
 }
 function buildEffectiveQuickPresets() {
   var activeBankAccounts = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-  var base = QUICK_PRESETS.map(p => _objectSpread({}, p));
+  var activePosTerminals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  var base = [{
+    label: '+ Physical Cash',
+    accountType: 'Physical Cash',
+    note: ''
+  }];
+
+  // Rule 161: Dynamically generate POS Float chips from active POS Terminals Manager stations
+  var seenPos = new Set();
+  if (Array.isArray(activePosTerminals) && activePosTerminals.length > 0) {
+    activePosTerminals.forEach(term => {
+      if ((term === null || term === void 0 ? void 0 : term.isActive) === false) return;
+      var tName = String((term === null || term === void 0 ? void 0 : term.name) || '').trim().toUpperCase();
+      if (!tName || seenPos.has(tName)) return;
+      seenPos.add(tName);
+      var shortSuffix = String((term === null || term === void 0 ? void 0 : term.shortLabel) || tName.replace(/^POS[\s\-_]*/i, '') || '').trim().toUpperCase();
+      var cashierNm = String((term === null || term === void 0 ? void 0 : term.cashierName) || '').trim().toUpperCase();
+      base.push({
+        label: shortSuffix ? "+ POS FLOAT ".concat(shortSuffix) : "+ ".concat(tName, " FLOAT"),
+        accountType: 'POS',
+        note: cashierNm || tName,
+        posTerminalId: String(term._id || ''),
+        posTerminalName: tName,
+        cashierName: cashierNm
+      });
+    });
+  } else {
+    base.push({
+      label: '+ POS Float',
+      accountType: 'POS',
+      note: 'POS',
+      posTerminalName: ''
+    });
+  }
   var seen = new Set();
   if (Array.isArray(activeBankAccounts)) {
     activeBankAccounts.forEach(acct => {
@@ -927,10 +960,11 @@ function formatFC(val) {
 }
 function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
+  if (row.posTerminalId || row.posTerminalName) return 'POS';
   var explicit = String(row.accountType || '').trim();
   if (ACCOUNT_TYPES.includes(explicit)) return explicit;
   var noteUpper = String(row.note || '').trim().toUpperCase();
-  if (noteUpper === 'POS') return 'POS';
+  if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (BANK_ACCOUNT_KEYWORDS.some(kw => noteUpper === kw || noteUpper.startsWith("".concat(kw, " ")) || noteUpper.includes(kw))) {
     return 'Bank / Mobile Money';
   }
@@ -998,10 +1032,17 @@ function hydrateRowsForEdit(rawAmount) {
     var hasExplicitUsd = (item === null || item === void 0 ? void 0 : item.amountUsd) !== undefined && (item === null || item === void 0 ? void 0 : item.amountUsd) !== null && (item === null || item === void 0 ? void 0 : item.amountUsd) !== '';
     var usd = hasExplicitUsd ? parseCleanNumber(item.amountUsd) : fc === 0 ? parseCleanNumber(item === null || item === void 0 ? void 0 : item.total) : 0;
     var accountType = inferCashAccountType(item);
-    var note = accountType === 'POS' ? 'POS' : String((item === null || item === void 0 ? void 0 : item.note) !== undefined && (item === null || item === void 0 ? void 0 : item.note) !== null ? item.note : '').trim().toUpperCase();
+    var posTerminalId = item !== null && item !== void 0 && item.posTerminalId ? String(item.posTerminalId).trim() : '';
+    var posTerminalName = item !== null && item !== void 0 && item.posTerminalName ? String(item.posTerminalName).trim().toUpperCase() : '';
+    var cashierName = item !== null && item !== void 0 && item.cashierName ? String(item.cashierName).trim().toUpperCase() : '';
+    var note = accountType === 'POS' && !posTerminalName ? 'POS' : String((item === null || item === void 0 ? void 0 : item.note) !== undefined && (item === null || item === void 0 ? void 0 : item.note) !== null ? item.note : cashierName || posTerminalName || '').trim().toUpperCase();
     return {
       idRow: (item === null || item === void 0 ? void 0 : item.idRow) || (0,v4/* default */.A)(),
       accountType,
+      posTerminalId,
+      posTerminalName,
+      cashierName,
+      bankAccountId: (item === null || item === void 0 ? void 0 : item.bankAccountId) || '',
       amountFC: fc === 0 ? '' : String(fc),
       amountUsd: usd === 0 ? '' : String(usd),
       rate: parseCleanNumber(item === null || item === void 0 ? void 0 : item.rate),
@@ -1093,6 +1134,10 @@ function DailyCashModal(_ref) {
     _useState22 = _slicedToArray(_useState21, 2),
     dynamicBankAccounts = _useState22[0],
     setDynamicBankAccounts = _useState22[1];
+  var _useState23 = (0,react.useState)([]),
+    _useState24 = _slicedToArray(_useState23, 2),
+    dynamicPosTerminals = _useState24[0],
+    setDynamicPosTerminals = _useState24[1];
 
   // Sync mode/id/date when modal opens
   (0,react.useEffect)(() => {
@@ -1141,15 +1186,22 @@ function DailyCashModal(_ref) {
           }
           if (mounted) setCashList(docs);
 
-          // 2b. Load active Bank & Mobile Money accounts directly from Rate -> BankAccountsManager (Single Source of Truth)
+          // 2b. Load active Bank & Mobile Money accounts + active POS Terminals dynamically
           try {
-            var resBanks = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true"));
+            var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts?activeOnly=true")).catch(() => null), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => null)]),
+              _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
+              resBanks = _yield$Promise$all2[0],
+              resPosTerms = _yield$Promise$all2[1];
             if (mounted) {
-              var _resBanks$data;
+              var _resBanks$data, _resPosTerms$data;
               setDynamicBankAccounts(Array.isArray(resBanks === null || resBanks === void 0 || (_resBanks$data = resBanks.data) === null || _resBanks$data === void 0 ? void 0 : _resBanks$data.data) ? resBanks.data.data : []);
+              setDynamicPosTerminals(Array.isArray(resPosTerms === null || resPosTerms === void 0 || (_resPosTerms$data = resPosTerms.data) === null || _resPosTerms$data === void 0 ? void 0 : _resPosTerms$data.data) ? resPosTerms.data.data : []);
             }
           } catch (_) {
-            if (mounted) setDynamicBankAccounts([]);
+            if (mounted) {
+              setDynamicBankAccounts([]);
+              setDynamicPosTerminals([]);
+            }
           }
 
           // 3. Edit mode: fetch authoritative fresh document by ID
@@ -1243,13 +1295,13 @@ function DailyCashModal(_ref) {
       var _ref3 = _asyncToGenerator(function* () {
         try {
           var _expRes$data, _payRes$data, _posRes$data, _prRes$data, _ipRes$data;
-          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?targetDate=").concat(prevIso))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 5),
-            expRes = _yield$Promise$all2[0],
-            payRes = _yield$Promise$all2[1],
-            posRes = _yield$Promise$all2[2],
-            prRes = _yield$Promise$all2[3],
-            ipRes = _yield$Promise$all2[4];
+          var _yield$Promise$all3 = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?targetDate=").concat(prevIso))]),
+            _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 5),
+            expRes = _yield$Promise$all4[0],
+            payRes = _yield$Promise$all4[1],
+            posRes = _yield$Promise$all4[2],
+            prRes = _yield$Promise$all4[3],
+            ipRes = _yield$Promise$all4[4];
           if (!mounted) return;
 
           // 1. Expenses on prevIso (Rule 160: exclude auto-posted bank fees and bank-paid expenses from physical cash)
@@ -1302,17 +1354,28 @@ function DailyCashModal(_ref) {
             payNetUSD += gUSD + extraUSD - rUSD;
           });
 
-          // 3. POS Net on prevIso
+          // 3. POS Net on prevIso (Rule 161: exclude Void/Decline & attribute dated refunds to refund day)
           var posNetFC = 0;
           var posNetUSD = 0;
           ((posRes === null || posRes === void 0 || (_posRes$data = posRes.data) === null || _posRes$data === void 0 ? void 0 : _posRes$data.data) || []).forEach(row => {
-            if (dayjs_min_default()(row === null || row === void 0 ? void 0 : row.invoiceDate).format('YYYY-MM-DD') !== prevIso) return;
-            var gFC = (parseFloat(row === null || row === void 0 ? void 0 : row.totalFC) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditFC) || 0);
-            var gUSD = (parseFloat(row === null || row === void 0 ? void 0 : row.totalUSD) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditUsd) || 0);
-            var refFC = parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashFC) || 0;
-            var refUSD = parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashUSD) || 0;
-            posNetFC += gFC - refFC;
-            posNetUSD += gUSD - refUSD;
+            var st = String((row === null || row === void 0 ? void 0 : row.status) || '').trim().toLowerCase();
+            if (st === 'void' || st === 'voided' || st === 'decline') return;
+            var isSaleDay = dayjs_min_default()(row === null || row === void 0 ? void 0 : row.invoiceDate).format('YYYY-MM-DD') === prevIso;
+            if (isSaleDay) {
+              posNetFC += (parseFloat(row === null || row === void 0 ? void 0 : row.totalFC) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditFC) || 0);
+              posNetUSD += (parseFloat(row === null || row === void 0 ? void 0 : row.totalUSD) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditUsd) || 0);
+            }
+            if (Array.isArray(row === null || row === void 0 ? void 0 : row.refunds) && row.refunds.length > 0) {
+              row.refunds.forEach(rf => {
+                if (dayjs_min_default()(rf === null || rf === void 0 ? void 0 : rf.date).format('YYYY-MM-DD') === prevIso) {
+                  posNetFC -= parseFloat(rf === null || rf === void 0 ? void 0 : rf.cashFC) || 0;
+                  posNetUSD -= parseFloat(rf === null || rf === void 0 ? void 0 : rf.cashUSD) || 0;
+                }
+              });
+            } else if (isSaleDay) {
+              posNetFC -= parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashFC) || 0;
+              posNetUSD -= parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashUSD) || 0;
+            }
           });
 
           // 4. Payroll Paid on prevIso
@@ -1389,16 +1452,19 @@ function DailyCashModal(_ref) {
       usd: round2(summary.totalUSD - parseCleanNumber(effectiveYesterday.usd))
     };
   }, [effectiveYesterday, summary]);
-  var effectivePresets = (0,react.useMemo)(() => buildEffectiveQuickPresets(dynamicBankAccounts), [dynamicBankAccounts]);
+  var effectivePresets = (0,react.useMemo)(() => buildEffectiveQuickPresets(dynamicBankAccounts, dynamicPosTerminals), [dynamicBankAccounts, dynamicPosTerminals]);
   var addPresetRow = (0,react.useCallback)(preset => {
     setRows(prev => [...prev, {
       idRow: (0,v4/* default */.A)(),
       accountType: preset.accountType,
       bankAccountId: preset.bankAccountId || '',
+      posTerminalId: preset.posTerminalId || '',
+      posTerminalName: preset.posTerminalName || '',
+      cashierName: preset.cashierName || '',
       amountFC: '',
       amountUsd: '',
       rate: rate || 2300,
-      note: preset.accountType === 'POS' ? 'POS' : preset.note
+      note: preset.accountType === 'POS' && !preset.posTerminalName ? 'POS' : preset.note
     }]);
   }, [rate]);
   var handleCarryForwardRows = (0,react.useCallback)(() => {
@@ -1477,12 +1543,21 @@ function DailyCashModal(_ref) {
         var fc = round2(parseCleanNumber(r.amountFC));
         var usd = round2(parseCleanNumber(r.amountUsd));
         var acctType = inferCashAccountType(r);
-        var note = acctType === 'POS' ? 'POS' : String(r.note || '').trim().toUpperCase();
-        return _objectSpread(_objectSpread({
+        var posTerminalName = r.posTerminalName ? String(r.posTerminalName).trim().toUpperCase() : '';
+        var posTerminalId = r.posTerminalId ? String(r.posTerminalId).trim() : '';
+        var cashierName = r.cashierName ? String(r.cashierName).trim().toUpperCase() : '';
+        var note = acctType === 'POS' && !posTerminalName ? 'POS' : String(r.note || cashierName || posTerminalName || '').trim().toUpperCase();
+        return _objectSpread(_objectSpread(_objectSpread(_objectSpread(_objectSpread({
           idRow: r.idRow || (0,v4/* default */.A)(),
           accountType: acctType
         }, r.bankAccountId ? {
           bankAccountId: r.bankAccountId
+        } : {}), posTerminalId ? {
+          posTerminalId
+        } : {}), posTerminalName ? {
+          posTerminalName
+        } : {}), cashierName ? {
+          cashierName
         } : {}), {}, {
           amountFC: fc,
           amountUsd: usd,
@@ -1902,15 +1977,15 @@ function DailyCashModal(_ref) {
       fullWidth: true,
       required: true,
       name: "note",
-      value: isPos ? 'POS' : row.note,
-      disabled: isPos,
-      placeholder: "e.g. Cash Box, or select an active Bank / Mobile Money chip above",
+      value: isPos && !row.posTerminalName ? 'POS' : row.note,
+      disabled: isPos && !row.posTerminalName,
+      placeholder: isPos ? 'Cashier Name (e.g. MARIE)' : 'e.g. Cash Box, or select an active Bank / Mobile Money chip above',
       onChange: e => handleRowChange(i, 'note', e.target.value),
       sx: {
-        bgcolor: isPos ? '#dcfce7' : '#fff'
+        bgcolor: isPos && !row.posTerminalName ? '#dcfce7' : '#fff'
       }
     }), isPos && /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-      title: "Exact note 'POS' automatically feeds POS Report -> DAILY REPORT"
+      title: row.posTerminalName ? "Linked to ".concat(row.posTerminalName, " in POS Report -> DAILY REPORT") : "Exact note 'POS' automatically feeds POS Report -> DAILY REPORT"
     }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
       size: "small",
       icon: /*#__PURE__*/react.createElement(PointOfSale/* default */.A, {
@@ -1918,7 +1993,7 @@ function DailyCashModal(_ref) {
           fontSize: 14
         }
       }),
-      label: "POS Linked",
+      label: row.posTerminalName ? "".concat(row.posTerminalName, " LINKED") : 'POS Linked',
       sx: {
         bgcolor: '#16a34a',
         color: '#fff',
@@ -3045,11 +3120,11 @@ function DailyExpenseAdminView() {
           setCash(((_cashResponse$data = cashResponse.data) === null || _cashResponse$data === void 0 ? void 0 : _cashResponse$data.data) || []);
           (((_rateResponse$data = rateResponse.data) === null || _rateResponse$data === void 0 ? void 0 : _rateResponse$data.data) || []).forEach(row => setRate(row.rate));
           setPayRoll((((_resPayRoll$data = resPayRoll.data) === null || _resPayRoll$data === void 0 ? void 0 : _resPayRoll$data.data) || []).filter(row => row.status !== undefined ? row.status === 'Paid' : null));
-          setPos((((_resPos$data = resPos.data) === null || _resPos$data === void 0 ? void 0 : _resPos$data.data) || []).map(row => DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, row), {}, {
-            amountTotalFc: row.totalFC - row.creditFC,
-            amountTotalUsd: row.totalUSD - row.creditUsd,
-            refundFC: parseFloat(row.refundedCashFC) || 0,
-            refundUSD: parseFloat(row.refundedCashUSD) || 0
+          setPos((((_resPos$data = resPos.data) === null || _resPos$data === void 0 ? void 0 : _resPos$data.data) || []).filter(row => !['void', 'voided', 'decline'].includes(String((row === null || row === void 0 ? void 0 : row.status) || '').trim().toLowerCase())).map(row => DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, row), {}, {
+            amountTotalFc: (parseFloat(row === null || row === void 0 ? void 0 : row.totalFC) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditFC) || 0),
+            amountTotalUsd: (parseFloat(row === null || row === void 0 ? void 0 : row.totalUSD) || 0) - (parseFloat(row === null || row === void 0 ? void 0 : row.creditUsd) || 0),
+            refundFC: parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashFC) || 0,
+            refundUSD: parseFloat(row === null || row === void 0 ? void 0 : row.refundedCashUSD) || 0
           })));
         } catch (error) {
           console.error('Error fetching static data:', error);
@@ -3237,13 +3312,38 @@ function DailyExpenseAdminView() {
     setPayRollFiltered(totalExpenses);
   }, [startDate, endDate, payRoll]);
 
-  // POS Filter
+  // POS Filter (Rule 161: excludes Void/Decline & attributes dated refunds[] to refund day)
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
-    var totalExpenses = posInfo.filter(row => {
-      var ExpensesDate = dayjs_min_default()(row.invoiceDate).format('YYYY-MM-DD');
-      return ExpensesDate >= sDate && ExpensesDate <= eDate;
+    var totalExpenses = [];
+    (posInfo || []).forEach(row => {
+      var saleDate = dayjs_min_default()(row.invoiceDate).format('YYYY-MM-DD');
+      var isSaleInPeriod = saleDate >= sDate && saleDate <= eDate;
+      var periodRefundFC = 0;
+      var periodRefundUSD = 0;
+      var hasRefundInPeriod = false;
+      if (Array.isArray(row.refunds) && row.refunds.length > 0) {
+        row.refunds.forEach(rf => {
+          var rDate = dayjs_min_default()(rf === null || rf === void 0 ? void 0 : rf.date).format('YYYY-MM-DD');
+          if (rDate >= sDate && rDate <= eDate) {
+            hasRefundInPeriod = true;
+            periodRefundFC += parseFloat(rf === null || rf === void 0 ? void 0 : rf.cashFC) || 0;
+            periodRefundUSD += parseFloat(rf === null || rf === void 0 ? void 0 : rf.cashUSD) || 0;
+          }
+        });
+      } else if (isSaleInPeriod) {
+        periodRefundFC = parseFloat(row.refundFC) || 0;
+        periodRefundUSD = parseFloat(row.refundUSD) || 0;
+      }
+      if (isSaleInPeriod || hasRefundInPeriod) {
+        totalExpenses.push(DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, row), {}, {
+          amountTotalFc: isSaleInPeriod ? parseFloat(row.amountTotalFc) || 0 : 0,
+          amountTotalUsd: isSaleInPeriod ? parseFloat(row.amountTotalUsd) || 0 : 0,
+          refundFC: periodRefundFC,
+          refundUSD: periodRefundUSD
+        }));
+      }
     });
     setPosFiltered(totalExpenses);
   }, [startDate, endDate, posInfo]);

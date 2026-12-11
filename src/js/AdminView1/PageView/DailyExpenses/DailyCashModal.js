@@ -66,8 +66,32 @@ export function isLegacyExcludedCarryForwardNote(note) {
   );
 }
 
-export function buildEffectiveQuickPresets(activeBankAccounts = []) {
-  const base = QUICK_PRESETS.map((p) => ({ ...p }));
+export function buildEffectiveQuickPresets(activeBankAccounts = [], activePosTerminals = []) {
+  const base = [{ label: '+ Physical Cash', accountType: 'Physical Cash', note: '' }];
+
+  // Rule 161: Dynamically generate POS Float chips from active POS Terminals Manager stations
+  const seenPos = new Set();
+  if (Array.isArray(activePosTerminals) && activePosTerminals.length > 0) {
+    activePosTerminals.forEach((term) => {
+      if (term?.isActive === false) return;
+      const tName = String(term?.name || '').trim().toUpperCase();
+      if (!tName || seenPos.has(tName)) return;
+      seenPos.add(tName);
+      const shortSuffix = String(term?.shortLabel || tName.replace(/^POS[\s\-_]*/i, '') || '').trim().toUpperCase();
+      const cashierNm = String(term?.cashierName || '').trim().toUpperCase();
+      base.push({
+        label: shortSuffix ? `+ POS FLOAT ${shortSuffix}` : `+ ${tName} FLOAT`,
+        accountType: 'POS',
+        note: cashierNm || tName,
+        posTerminalId: String(term._id || ''),
+        posTerminalName: tName,
+        cashierName: cashierNm,
+      });
+    });
+  } else {
+    base.push({ label: '+ POS Float', accountType: 'POS', note: 'POS', posTerminalName: '' });
+  }
+
   const seen = new Set();
   if (Array.isArray(activeBankAccounts)) {
     activeBankAccounts.forEach((acct) => {
@@ -151,10 +175,11 @@ export function formatFC(val) {
 
 export function inferCashAccountType(row) {
   if (!row || typeof row !== 'object') return 'Physical Cash';
+  if (row.posTerminalId || row.posTerminalName) return 'POS';
   const explicit = String(row.accountType || '').trim();
   if (ACCOUNT_TYPES.includes(explicit)) return explicit;
   const noteUpper = String(row.note || '').trim().toUpperCase();
-  if (noteUpper === 'POS') return 'POS';
+  if (noteUpper === 'POS' || noteUpper.startsWith('POS ')) return 'POS';
   if (
     BANK_ACCOUNT_KEYWORDS.some(
       (kw) =>
@@ -240,15 +265,22 @@ function hydrateRowsForEdit(rawAmount) {
       ? parseCleanNumber(item?.total)
       : 0;
     const accountType = inferCashAccountType(item);
+    const posTerminalId = item?.posTerminalId ? String(item.posTerminalId).trim() : '';
+    const posTerminalName = item?.posTerminalName ? String(item.posTerminalName).trim().toUpperCase() : '';
+    const cashierName = item?.cashierName ? String(item.cashierName).trim().toUpperCase() : '';
     const note =
-      accountType === 'POS'
+      accountType === 'POS' && !posTerminalName
         ? 'POS'
-        : String(item?.note !== undefined && item?.note !== null ? item.note : '')
+        : String(item?.note !== undefined && item?.note !== null ? item.note : (cashierName || posTerminalName || ''))
             .trim()
             .toUpperCase();
     return {
       idRow: item?.idRow || v4(),
       accountType,
+      posTerminalId,
+      posTerminalName,
+      cashierName,
+      bankAccountId: item?.bankAccountId || '',
       amountFC: fc === 0 ? '' : String(fc),
       amountUsd: usd === 0 ? '' : String(usd),
       rate: parseCleanNumber(item?.rate),
@@ -299,6 +331,7 @@ function DailyCashModal({
   const [cashList, setCashList] = useState([]);
   const [computedPrevClosing, setComputedPrevClosing] = useState(null);
   const [dynamicBankAccounts, setDynamicBankAccounts] = useState([]);
+  const [dynamicPosTerminals, setDynamicPosTerminals] = useState([]);
 
   // Sync mode/id/date when modal opens
   useEffect(() => {
@@ -344,16 +377,25 @@ function DailyCashModal({
         }
         if (mounted) setCashList(docs);
 
-        // 2b. Load active Bank & Mobile Money accounts directly from Rate -> BankAccountsManager (Single Source of Truth)
+        // 2b. Load active Bank & Mobile Money accounts + active POS Terminals dynamically
         try {
-          const resBanks = await axios.get(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`);
+          const [resBanks, resPosTerms] = await Promise.all([
+            axios.get(`${ENDPOINT_URL}/bank-accounts?activeOnly=true`).catch(() => null),
+            axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => null),
+          ]);
           if (mounted) {
             setDynamicBankAccounts(
               Array.isArray(resBanks?.data?.data) ? resBanks.data.data : []
             );
+            setDynamicPosTerminals(
+              Array.isArray(resPosTerms?.data?.data) ? resPosTerms.data.data : []
+            );
           }
         } catch (_) {
-          if (mounted) setDynamicBankAccounts([]);
+          if (mounted) {
+            setDynamicBankAccounts([]);
+            setDynamicPosTerminals([]);
+          }
         }
 
         // 3. Edit mode: fetch authoritative fresh document by ID
@@ -516,17 +558,28 @@ function DailyCashModal({
           payNetUSD += gUSD + extraUSD - rUSD;
         });
 
-        // 3. POS Net on prevIso
+        // 3. POS Net on prevIso (Rule 161: exclude Void/Decline & attribute dated refunds to refund day)
         let posNetFC = 0;
         let posNetUSD = 0;
         (posRes?.data?.data || []).forEach((row) => {
-          if (dayjs(row?.invoiceDate).format('YYYY-MM-DD') !== prevIso) return;
-          const gFC = (parseFloat(row?.totalFC) || 0) - (parseFloat(row?.creditFC) || 0);
-          const gUSD = (parseFloat(row?.totalUSD) || 0) - (parseFloat(row?.creditUsd) || 0);
-          const refFC = parseFloat(row?.refundedCashFC) || 0;
-          const refUSD = parseFloat(row?.refundedCashUSD) || 0;
-          posNetFC += gFC - refFC;
-          posNetUSD += gUSD - refUSD;
+          const st = String(row?.status || '').trim().toLowerCase();
+          if (st === 'void' || st === 'voided' || st === 'decline') return;
+          const isSaleDay = dayjs(row?.invoiceDate).format('YYYY-MM-DD') === prevIso;
+          if (isSaleDay) {
+            posNetFC += (parseFloat(row?.totalFC) || 0) - (parseFloat(row?.creditFC) || 0);
+            posNetUSD += (parseFloat(row?.totalUSD) || 0) - (parseFloat(row?.creditUsd) || 0);
+          }
+          if (Array.isArray(row?.refunds) && row.refunds.length > 0) {
+            row.refunds.forEach((rf) => {
+              if (dayjs(rf?.date).format('YYYY-MM-DD') === prevIso) {
+                posNetFC -= parseFloat(rf?.cashFC) || 0;
+                posNetUSD -= parseFloat(rf?.cashUSD) || 0;
+              }
+            });
+          } else if (isSaleDay) {
+            posNetFC -= parseFloat(row?.refundedCashFC) || 0;
+            posNetUSD -= parseFloat(row?.refundedCashUSD) || 0;
+          }
         });
 
         // 4. Payroll Paid on prevIso
@@ -615,8 +668,8 @@ function DailyCashModal({
   }, [effectiveYesterday, summary]);
 
   const effectivePresets = useMemo(
-    () => buildEffectiveQuickPresets(dynamicBankAccounts),
-    [dynamicBankAccounts]
+    () => buildEffectiveQuickPresets(dynamicBankAccounts, dynamicPosTerminals),
+    [dynamicBankAccounts, dynamicPosTerminals]
   );
 
   const addPresetRow = useCallback(
@@ -627,10 +680,16 @@ function DailyCashModal({
           idRow: v4(),
           accountType: preset.accountType,
           bankAccountId: preset.bankAccountId || '',
+          posTerminalId: preset.posTerminalId || '',
+          posTerminalName: preset.posTerminalName || '',
+          cashierName: preset.cashierName || '',
           amountFC: '',
           amountUsd: '',
           rate: rate || 2300,
-          note: preset.accountType === 'POS' ? 'POS' : preset.note,
+          note:
+            preset.accountType === 'POS' && !preset.posTerminalName
+              ? 'POS'
+              : preset.note,
         },
       ]);
     },
@@ -744,14 +803,20 @@ function DailyCashModal({
       const fc = round2(parseCleanNumber(r.amountFC));
       const usd = round2(parseCleanNumber(r.amountUsd));
       const acctType = inferCashAccountType(r);
+      const posTerminalName = r.posTerminalName ? String(r.posTerminalName).trim().toUpperCase() : '';
+      const posTerminalId = r.posTerminalId ? String(r.posTerminalId).trim() : '';
+      const cashierName = r.cashierName ? String(r.cashierName).trim().toUpperCase() : '';
       const note =
-        acctType === 'POS'
+        acctType === 'POS' && !posTerminalName
           ? 'POS'
-          : String(r.note || '').trim().toUpperCase();
+          : String(r.note || cashierName || posTerminalName || '').trim().toUpperCase();
       return {
         idRow: r.idRow || v4(),
         accountType: acctType,
         ...(r.bankAccountId ? { bankAccountId: r.bankAccountId } : {}),
+        ...(posTerminalId ? { posTerminalId } : {}),
+        ...(posTerminalName ? { posTerminalName } : {}),
+        ...(cashierName ? { cashierName } : {}),
         amountFC: fc,
         amountUsd: usd,
         rate: rate || 2300,
@@ -1186,20 +1251,20 @@ function DailyCashModal({
                               fullWidth
                               required
                               name="note"
-                              value={isPos ? 'POS' : row.note}
-                              disabled={isPos}
-                              placeholder="e.g. Cash Box, or select an active Bank / Mobile Money chip above"
+                              value={isPos && !row.posTerminalName ? 'POS' : row.note}
+                              disabled={isPos && !row.posTerminalName}
+                              placeholder={isPos ? 'Cashier Name (e.g. MARIE)' : 'e.g. Cash Box, or select an active Bank / Mobile Money chip above'}
                               onChange={(e) =>
                                 handleRowChange(i, 'note', e.target.value)
                               }
-                              sx={{ bgcolor: isPos ? '#dcfce7' : '#fff' }}
+                              sx={{ bgcolor: isPos && !row.posTerminalName ? '#dcfce7' : '#fff' }}
                             />
                             {isPos && (
-                              <Tooltip title="Exact note 'POS' automatically feeds POS Report -> DAILY REPORT">
+                              <Tooltip title={row.posTerminalName ? `Linked to ${row.posTerminalName} in POS Report -> DAILY REPORT` : "Exact note 'POS' automatically feeds POS Report -> DAILY REPORT"}>
                                 <Chip
                                   size="small"
                                   icon={<PosIcon sx={{ fontSize: 14 }} />}
-                                  label="POS Linked"
+                                  label={row.posTerminalName ? `${row.posTerminalName} LINKED` : 'POS Linked'}
                                   sx={{
                                     bgcolor: '#16a34a',
                                     color: '#fff',
