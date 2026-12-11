@@ -7288,3 +7288,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.70` (`versionCode 30770`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2t: Security, Settings, Reports/VAT & Fleet/Inspection Hardening (Rule 166)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.70.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.70.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 167 (v3.7.71 - Hotfix: Duplicate `branchId` Query Parameter Deduplication & Array-Safe Backend Normalization):
+1. **Frontend Axios Interceptor Deduplication (`src/js/index.js`)**:
+   - Fixed the global `axios.interceptors.request` handler so `GET` requests whose URL already contains a `branchId=` query parameter (e.g., `AdminHome.js`, `ReportsViewAdmin.js`, `DailyExpenseAdminView.js`, `RevenueExpensesAll.js`, and 40+ other views) NEVER have a second `branchId` appended via `config.params` (and strips any duplicate `config.params.branchId` if both URL and `config.params` specify it).
+2. **Backend Array-Safe Query Parameter Normalization (`server/Middleware/auth.js`, `server/Middleware/security.js`, `server/routes/dashboardRoutes.js`)**:
+   - Added `normalizeBranchParam(raw)` in `server/Middleware/auth.js` and wired it into `getAuthorizedBranchFilter(req, requestedBranchId)` so duplicate query arrays (e.g., `['HQ', 'HQ']`) never throw `TypeError: (requestedBranchId || "").trim is not a function`.
+   - Upgraded global `clampQuery` middleware in `server/Middleware/security.js` to collapse duplicate scalar query arrays (`branchId`, `year`, `month`, `metric`, `status`, `search`, `page`, `limit`, `token`, etc.) into their first non-empty string value before any route handler executes.
+   - Updated `resolveAuthorizedBranchFilter` in `server/routes/dashboardRoutes.js` to normalize `rawBranchId` via `normalizeBranchParam`.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.71`)**:
+   - Synchronized `3.7.71` (`versionCode 30771`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2u: Array-Safe branchId Normalization & Duplicate Query Param Guard (Rule 167)]` + live duplicate-param `/endpoint/dashboard/financial-summary?year=2026&branchId=HQ&branchId=HQ` assertion in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (0 failures), built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.71.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.71.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

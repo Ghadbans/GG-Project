@@ -16,7 +16,7 @@ const {
   computeLineCogsUSD,
   computeLineRevenueUSD
 } = require('../utils/cogsUtils');
-const { getAuthorizedBranchFilter } = require('../Middleware/auth');
+const { getAuthorizedBranchFilter, normalizeBranchParam } = require('../Middleware/auth');
 
 const MONTH_NAMES = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -196,7 +196,8 @@ async function resolveBranchExchangeRate(rawBranchId) {
 }
 
 function resolveAuthorizedBranchFilter(req, rawBranchId) {
-  const authFilter = getAuthorizedBranchFilter(req, rawBranchId);
+  const cleanRaw = normalizeBranchParam(rawBranchId);
+  const authFilter = getAuthorizedBranchFilter(req, cleanRaw);
   if (authFilter && authFilter.branchId === 'HQ') {
     return {
       branchFilter: { $or: [{ branchId: 'HQ' }, { branchId: { $exists: false } }, { branchId: null }, { branchId: '' }] },
@@ -216,7 +217,7 @@ function resolveAuthorizedBranchFilter(req, rawBranchId) {
     }
     return { branchFilter: authFilter, resolvedBranchId: list[0] || 'ALL' };
   }
-  return { branchFilter: buildBranchFilter(rawBranchId), resolvedBranchId: rawBranchId || 'ALL' };
+  return { branchFilter: buildBranchFilter(cleanRaw), resolvedBranchId: cleanRaw || 'ALL' };
 }
 
 async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = null) {

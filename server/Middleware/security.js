@@ -186,11 +186,21 @@ const sanitizeNoSql = mongoSanitize({ allowDots: true, replaceWith: '_' });
 
 const MAX_QUERY_STRING = 200;
 const MAX_TOKEN_QUERY_STRING = 2048;
+const SCALAR_QUERY_KEYS = new Set([
+  'branchId', 'year', 'month', 'metric', 'status', 'search', 'page', 'limit',
+  'token', 'summary', 'typeItem', 'posTerminalId', 'posTerminalName', 'viewId',
+  'date', 'fromDate', 'toDate', 'startDate', 'endDate', 'autoSeed'
+]);
 function clampQuery(req, res, next) {
   const q = req.query;
   if (q && typeof q === 'object') {
     for (const key of Object.keys(q)) {
-      const v = q[key];
+      let v = q[key];
+      if (Array.isArray(v) && SCALAR_QUERY_KEYS.has(key)) {
+        const picked = v.find((item) => typeof item === 'string' && item.trim()) ?? v[0] ?? '';
+        v = typeof picked === 'string' ? picked : String(picked);
+        q[key] = v;
+      }
       const maxLen = key === 'token' ? MAX_TOKEN_QUERY_STRING : MAX_QUERY_STRING;
       if (typeof v === 'string' && v.length > maxLen) {
         q[key] = v.slice(0, maxLen);

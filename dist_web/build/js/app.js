@@ -126844,7 +126844,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.70"};
+module.exports = {"rE":"3.7.71"};
 
 /***/ },
 
@@ -145842,7 +145842,12 @@ var store = (0,redux_toolkit_esm/* configureStore */.U1)({
 });
 /* harmony default export */ const app_store = ((/* unused pure expression or super */ null && (store)));
 ;// ./src/js/index.js
-
+function js_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function js_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? js_ownKeys(Object(t), !0).forEach(function (r) { js_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : js_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function js_defineProperty(e, r, t) { return (r = js_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function js_toPropertyKey(t) { var i = js_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function js_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
 
 
 
@@ -145871,14 +145876,22 @@ axios/* default */.A.interceptors.request.use(config => {
     var bypassEndpoints = ['/create-notification', '/login', '/grantAccess', '/companyProfile', '/employeeuser', '/rename-branch', '/transfer-item', '/expensesCategory', '/itemTransferHistory', '/download/version', '127.0.0.1', ':5055', '/status'];
     var shouldBypass = bypassEndpoints.some(endpoint => url.includes(endpoint));
     if (!shouldBypass) {
-      if (['post', 'put', 'patch'].includes(config.method) && config.data && typeof config.data === 'object' && !(config.data instanceof FormData)) {
+      var method = String(config.method || 'get').toLowerCase();
+      if (['post', 'put', 'patch'].includes(method) && config.data && typeof config.data === 'object' && !(config.data instanceof FormData)) {
         if (config.data.branchId === undefined) {
           config.data.branchId = selectedBranch;
         }
-      } else if (config.method === 'get') {
-        config.params = config.params || {};
-        if (!config.params.branchId) {
-          config.params.branchId = selectedBranch;
+      } else if (method === 'get') {
+        var hasBranchInUrl = /(?:[?&])branchId=/i.test(url);
+        if (!hasBranchInUrl) {
+          config.params = config.params || {};
+          if (!config.params.branchId) {
+            config.params.branchId = selectedBranch;
+          }
+        } else if (config.params && config.params.branchId !== undefined) {
+          var nextParams = js_objectSpread({}, config.params);
+          delete nextParams.branchId;
+          config.params = nextParams;
         }
       }
     }

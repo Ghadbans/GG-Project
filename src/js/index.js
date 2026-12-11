@@ -30,14 +30,22 @@ axios.interceptors.request.use((config) => {
     const shouldBypass = bypassEndpoints.some(endpoint => url.includes(endpoint));
 
     if (!shouldBypass) {
-      if (['post', 'put', 'patch'].includes(config.method) && config.data && typeof config.data === 'object' && !(config.data instanceof FormData)) {
+      const method = String(config.method || 'get').toLowerCase();
+      if (['post', 'put', 'patch'].includes(method) && config.data && typeof config.data === 'object' && !(config.data instanceof FormData)) {
         if (config.data.branchId === undefined) {
           config.data.branchId = selectedBranch;
         }
-      } else if (config.method === 'get') {
-        config.params = config.params || {};
-        if (!config.params.branchId) {
-          config.params.branchId = selectedBranch;
+      } else if (method === 'get') {
+        const hasBranchInUrl = /(?:[?&])branchId=/i.test(url);
+        if (!hasBranchInUrl) {
+          config.params = config.params || {};
+          if (!config.params.branchId) {
+            config.params.branchId = selectedBranch;
+          }
+        } else if (config.params && config.params.branchId !== undefined) {
+          const nextParams = { ...config.params };
+          delete nextParams.branchId;
+          config.params = nextParams;
         }
       }
     }

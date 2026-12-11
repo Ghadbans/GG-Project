@@ -947,6 +947,32 @@ async function runTests() {
     );
   }
 
+  // 2u. Array-Safe branchId Normalization & Duplicate Query Param Guard (Rule 167 / v3.7.71)
+  console.log('\n[Group 2u: Array-Safe branchId Normalization & Duplicate Query Param Guard (Rule 167)]');
+  {
+    const { getAuthorizedBranchFilter, normalizeBranchParam } = require('../server/Middleware/auth');
+    const securityMw = require('../server/Middleware/security');
+
+    assert(normalizeBranchParam(['HQ', 'HQ']) === 'HQ', 'normalizeBranchParam collapses duplicate ["HQ", "HQ"] array to "HQ"');
+    assert(normalizeBranchParam(['', 'LUB']) === 'LUB', 'normalizeBranchParam picks first non-empty branch in array');
+    const ceoFilter = getAuthorizedBranchFilter({ user: { employeeName: 'GG', role: 'CEO' } }, ['HQ', 'HQ']);
+    assert(ceoFilter && ceoFilter.branchId === 'HQ', 'getAuthorizedBranchFilter handles array requestedBranchId ["HQ", "HQ"] without throwing');
+
+    const mockReq = { query: { year: ['2026', '2026'], branchId: ['HQ', 'HQ'] } };
+    let clampNextCalled = false;
+    securityMw.clampQuery(mockReq, {}, () => { clampNextCalled = true; });
+    assert(
+      clampNextCalled && mockReq.query.branchId === 'HQ' && mockReq.query.year === '2026',
+      'security.clampQuery collapses duplicate scalar query arrays (?year=2026&branchId=HQ&branchId=HQ) into single strings'
+    );
+
+    const feIndexSrc = fs.readFileSync(path.join(__dirname, '../src/js/index.js'), 'utf8');
+    assert(
+      feIndexSrc.includes('hasBranchInUrl') && feIndexSrc.includes('delete nextParams.branchId'),
+      'src/js/index.js Axios request interceptor prevents appending duplicate branchId query parameters'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
@@ -1120,6 +1146,19 @@ async function runTests() {
 
     const fpViewExists = fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/FactoryProductsView.js'));
     assert(fpViewExists, 'FactoryProductsView.js (Dynamic Products & Recipes Manager) exists');
+
+    // Live HTTP verification of duplicate ?year=2026&branchId=HQ&branchId=HQ on /dashboard/financial-summary (Rule 167)
+    const dupRes = await request({
+      path: '/endpoint/dashboard/financial-summary?year=2026&branchId=HQ&branchId=HQ',
+      method: 'GET',
+      headers: authHeaders
+    });
+    let dupJson = null;
+    try { dupJson = JSON.parse(dupRes.body); } catch (_) {}
+    assert(
+      dupRes.statusCode === 200 && dupJson && dupJson.data && typeof dupJson.data.kpis === 'object',
+      `GET /endpoint/dashboard/financial-summary?year=2026&branchId=HQ&branchId=HQ returns 200 OK with valid financial totals (got ${dupRes.statusCode})`
+    );
   }
 
   console.log('\n==========================================================');

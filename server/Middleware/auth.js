@@ -113,8 +113,16 @@ function requireCEOOrAdmin(req, res, next) {
   return next();
 }
 
+function normalizeBranchParam(raw) {
+  const first = Array.isArray(raw)
+    ? (raw.find((v) => typeof v === 'string' && v.trim()) ?? raw[0])
+    : raw;
+  if (first === null || first === undefined) return '';
+  return String(first).trim();
+}
+
 function getAuthorizedBranchFilter(req, requestedBranchId) {
-  const reqBranch = (requestedBranchId || '').trim();
+  const reqBranch = normalizeBranchParam(requestedBranchId);
   if (isMasterOrCEO(req.user)) {
     return reqBranch && reqBranch !== 'ALL' ? { branchId: reqBranch } : {};
   }
@@ -144,5 +152,6 @@ module.exports = {
   isAdminOrCEO,
   requireCEO,
   requireCEOOrAdmin,
+  normalizeBranchParam,
   getAuthorizedBranchFilter
 };
