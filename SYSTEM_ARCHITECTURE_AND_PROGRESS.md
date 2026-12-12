@@ -7353,3 +7353,21 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.74` (`versionCode 30774`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2x: Mobile Item Image Endpoint, resolveAssetUrl & CORP Headers (Rule 170)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (269 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (192/192 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.74.exe`, `.blockmap`, `latest.yml`), and signed Android Release APK (`GlobalGate-v3.7.74.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 171 (v3.7.75 - Dashboard Month / Year Period Selector & Mobile/Desktop Canonical Accrual P&L Parity):
+1. **Backend Period Projection & Monthly AR/AP Breakdown (`server/routes/dashboardRoutes.js`)**:
+   - Extended `computeFinancialModel` additively with live `accountsReceivableCurrent` / `accountsReceivableOverdue` and 12-month `monthlyAccountsReceivable` (`{ month, shortMonth, total, current, overdue, count }`) and `monthlyAccountsPayable` (`{ month, shortMonth, total, count }`) arrays.
+   - Added and exported `selectPeriodSummary(summary, monthIdx)` and optional `?month=` support on `GET /endpoint/dashboard/financial-summary`; fixed `/dashboard/audit-drilldown` to return `resolvedBranchId` and year-scope `accountsReceivable`/`accountsPayable` rows when filtering by a specific month.
+2. **Desktop & Web Interactive `< Month YYYY > | Month | Year` Selector (`src/js/AdminView1/AdminHome.js`)**:
+   - Replaced the static `Select Year` picker in the **Executive Summary** card with the interactive **`< Month YYYY > | Month | Year`** selector matching Mobile (Previous/Next arrows, `Month` / `Year` toggle chips, and a Month/Year picker dialog).
+   - **Year Mode (`Year 2026`)** displays full-year totals; **Month Mode (`< December 2026 >`)** filters Executive Summary (`Net Revenue`, `Direct Costs / COGS`, `Operating Expenses (OpEx)`, `Net Profit & Margin`, `True Cash In`, `True Cash Out`, `Net Cash Flow`), Executive Donut, the 4 KPI cards (`True Cash In`, `Daily Expenses`, `Inventory / Stock Purchases`, `Payroll Expenses`), Working Capital (`AR`, `AP`, `Credit-Account Offsets`), VAT Statement, and Audit Drill-Downs to the exact selected month while highlighting that month on the 12-month Accrual P&L / Cash Flow chart.
+3. **Mobile Dashboard Canonical Accrual P&L Alignment (`src/js/component/MobileDashboard.js`)**:
+   - Replaced the legacy client-side 6-collection calculation (which subtracted raw Item Purchases from Revenue and missed COGS / VAT-exclusive Net Revenue / returned-change Cash In deductions) with canonical `GET /endpoint/dashboard/financial-summary?year=...&branchId=...` projection.
+   - Mobile CEO Dashboard now computes `Net Profit = Net Revenue (Excl. VAT) - Direct Costs / COGS - Operating Expenses (Daily Expenses + Payroll)` and displays `Stock / Item Purchases` separately, guaranteeing 100% identical Profit, Revenue, Cash In, and Receivables across Desktop, Web, and Mobile for both Year and Month views.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.75`)**:
+   - Synchronized `3.7.75` (`versionCode 30775`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2y: Dashboard Month/Year Period Selector & Mobile/Desktop P&L Parity (Rule 171)]` in `scripts/regression-check.js`.
+   - Verified `node scripts/pre-build-check.js` (269 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (196/196 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.75.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.75.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

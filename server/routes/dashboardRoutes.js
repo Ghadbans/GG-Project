@@ -317,6 +317,17 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     vatPaid: []
   };
 
+  // 12-month arrays for working capital (AR/AP by invoice/purchase month within target year)
+  const mArTotal = zero12();
+  const mArCurrent = zero12();
+  const mArOverdue = zero12();
+  const mArCount = zero12();
+  const mApTotal = zero12();
+  const mApCount = zero12();
+  let liveArCurrent = 0;
+  let liveArOverdue = 0;
+  const nowDate = new Date();
+
   // Expense category breakdown (YTD)
   const expenseByAccount = {};
 
@@ -333,23 +344,42 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
       ? safeNum(inv.balanceDue)
       : Math.max(0, grossUSD - paidUSD);
 
+    const d = parseDate(inv.invoiceDate);
+
     // Live Accounts Receivable (Point-in-time across all years for unpaid active invoices)
     if (statusLower !== 'paid' && balanceDue > 0.005) {
+      const dueDate = parseDate(inv.invoiceDueDate || inv.dueDate);
+      const isOverdue = Boolean(dueDate && dueDate < nowDate);
+      if (isOverdue) {
+        liveArOverdue += balanceDue;
+      } else {
+        liveArCurrent += balanceDue;
+      }
+      if (d && matchesTargetYear(d, year)) {
+        const arMIdx = d.getMonth();
+        mArTotal[arMIdx] += balanceDue;
+        if (isOverdue) {
+          mArOverdue[arMIdx] += balanceDue;
+        } else {
+          mArCurrent[arMIdx] += balanceDue;
+        }
+        mArCount[arMIdx] += 1;
+      }
       records.accountsReceivable.push({
         _id: String(inv._id),
         date: inv.invoiceDate,
-        monthIndex: parseDate(inv.invoiceDate)?.getMonth() ?? -1,
+        monthIndex: d ? d.getMonth() : -1,
         reference: invNum,
         party: cust,
         category: inv.invoiceSubject || 'Commercial Invoice',
         status: inv.status,
+        isOverdue,
         amount: round2(balanceDue),
         subAmount: round2(grossUSD),
         detailRoute: `/InvoiceViewAdminAll/${inv._id}`
       });
     }
 
-    const d = parseDate(inv.invoiceDate);
     if (!matchesTargetYear(d, year)) continue;
     const mIdx = d.getMonth();
 
@@ -805,11 +835,17 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
 
     // Live Accounts Payable (unpaid balance across all years)
     const unpaidAP = Math.max(0, totalUSD - totalPaidAllTime);
+    const ipDateForAp = parseDate(ip.itemPurchaseDate);
     if (statusLower !== 'paid' && unpaidAP > 0.005) {
+      if (ipDateForAp && matchesTargetYear(ipDateForAp, year)) {
+        const apMIdx = ipDateForAp.getMonth();
+        mApTotal[apMIdx] += unpaidAP;
+        mApCount[apMIdx] += 1;
+      }
       records.accountsPayable.push({
         _id: String(ip._id),
         date: ip.itemPurchaseDate,
-        monthIndex: parseDate(ip.itemPurchaseDate)?.getMonth() ?? -1,
+        monthIndex: ipDateForAp ? ipDateForAp.getMonth() : -1,
         reference: ipNum,
         party: supplier,
         category: ip.description || 'Supplier Bill',
@@ -942,6 +978,21 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     .reduce((s, it) => s + (Math.max(0, safeNum(it.itemQuantity)) * Math.max(0, safeNum(it.itemCostPrice))), 0));
   const netVatAnnual = round2(vatCollected.annual - vatPaid.annual);
 
+  const monthlyAccountsReceivable = MONTH_NAMES.map((month, idx) => ({
+    month,
+    shortMonth: MONTH_SHORT[idx],
+    total: round2(mArTotal[idx]),
+    current: round2(mArCurrent[idx]),
+    overdue: round2(mArOverdue[idx]),
+    count: mArCount[idx]
+  }));
+  const monthlyAccountsPayable = MONTH_NAMES.map((month, idx) => ({
+    month,
+    shortMonth: MONTH_SHORT[idx],
+    total: round2(mApTotal[idx]),
+    count: mApCount[idx]
+  }));
+
   const summary = {
     year,
     branchId: rawBranchId || 'ALL',
@@ -995,6 +1046,8 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     },
     balanceSheet: {
       accountsReceivable: accountsReceivableTotal,
+      accountsReceivableCurrent: round2(liveArCurrent),
+      accountsReceivableOverdue: round2(liveArOverdue),
       accountsReceivableCount: records.accountsReceivable.length,
       accountsPayable: accountsPayableTotal,
       accountsPayableCount: records.accountsPayable.length,
@@ -1003,7 +1056,9 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
       inventoryValue: inventoryValueTotal,
       inventoryPurchasesYTD: inventoryPurchases.annual,
       inventoryPurchasesCount: records.inventoryPurchases.length,
-      monthlyInventoryPurchases: inventoryPurchases.monthly
+      monthlyInventoryPurchases: inventoryPurchases.monthly,
+      monthlyAccountsReceivable,
+      monthlyAccountsPayable
     },
     vat: {
       collected: vatCollected.annual,
@@ -1040,11 +1095,98 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
   return { summary, records };
 }
 
+/**
+ * Canonical Period Projection Helper (Rule 171):
+ * Projects a full-year financial summary into either Year mode (monthIdx === -1)
+ * or a specific Month (0..11) so Desktop, Web, and Mobile report 100% identical numbers.
+ */
+function selectPeriodSummary(summary, monthIdx = -1) {
+  if (!summary || monthIdx < 0 || monthIdx > 11) {
+    return {
+      periodMode: 'yearly',
+      selectedMonthIndex: -1,
+      periodLabel: `Year ${summary?.year || ''}`.trim(),
+      pnl: summary?.pnl || {},
+      cashFlow: summary?.cashFlow || {},
+      balanceSheet: summary?.balanceSheet || {},
+      vat: summary?.vat || {}
+    };
+  }
+  const mPnl = summary.pnl?.monthly || {};
+  const mCash = summary.cashFlow?.monthly || {};
+  const mVat = summary.vat?.monthly || {};
+  const mAr = (summary.balanceSheet?.monthlyAccountsReceivable || [])[monthIdx] || { total: 0, current: 0, overdue: 0, count: 0 };
+  const mAp = (summary.balanceSheet?.monthlyAccountsPayable || [])[monthIdx] || { total: 0, count: 0 };
+  const mInvPur = (summary.balanceSheet?.monthlyInventoryPurchases || [])[monthIdx] || { total: 0 };
+
+  const netRev = safeNum(mPnl.netRevenue?.[monthIdx]?.total);
+  const grossRev = safeNum(mPnl.grossRevenue?.[monthIdx]?.total);
+  const cogsVal = safeNum(mPnl.cogs?.[monthIdx]?.total);
+  const gpVal = round2(netRev - cogsVal);
+  const dailyExp = safeNum(mPnl.dailyExpenses?.[monthIdx]?.total);
+  const payrollVal = safeNum(mPnl.payroll?.[monthIdx]?.total);
+  const opexVal = round2(dailyExp + payrollVal);
+  const netProfitVal = round2(gpVal - opexVal);
+  const vatCol = safeNum(mVat.collected?.[monthIdx]?.total);
+  const vatPd = safeNum(mVat.paid?.[monthIdx]?.total);
+  const netVatVal = round2(vatCol - vatPd);
+
+  return {
+    periodMode: 'monthly',
+    selectedMonthIndex: monthIdx,
+    periodLabel: `${MONTH_NAMES[monthIdx]} ${summary.year}`,
+    pnl: {
+      ...summary.pnl,
+      netRevenue: round2(netRev),
+      grossRevenue: round2(grossRev),
+      cogs: round2(cogsVal),
+      grossProfit: gpVal,
+      grossMarginPct: netRev > 0 ? round2((gpVal / netRev) * 100) : 0,
+      dailyExpenses: round2(dailyExp),
+      payroll: round2(payrollVal),
+      opex: opexVal,
+      netProfit: netProfitVal,
+      netMarginPct: netRev > 0 ? round2((netProfitVal / netRev) * 100) : 0
+    },
+    cashFlow: {
+      ...summary.cashFlow,
+      cashIn: round2(safeNum(mCash.cashIn?.[monthIdx]?.total)),
+      creditApplied: round2(safeNum(mCash.creditApplied?.[monthIdx]?.total)),
+      cashOut: round2(safeNum(mCash.cashOut?.[monthIdx]?.total)),
+      supplierPayments: round2(safeNum(mCash.supplierPayments?.[monthIdx]?.total)),
+      dailyExpensesCash: round2(safeNum(mCash.dailyExpensesCash?.[monthIdx]?.total)),
+      payrollCash: round2(safeNum(mCash.payrollCash?.[monthIdx]?.total)),
+      netCashFlow: round2(safeNum(mCash.netCashFlow?.[monthIdx]?.total))
+    },
+    balanceSheet: {
+      ...summary.balanceSheet,
+      accountsReceivable: round2(safeNum(mAr.total)),
+      accountsReceivableCurrent: round2(safeNum(mAr.current)),
+      accountsReceivableOverdue: round2(safeNum(mAr.overdue)),
+      accountsReceivableCount: safeNum(mAr.count),
+      accountsPayable: round2(safeNum(mAp.total)),
+      accountsPayableCount: safeNum(mAp.count),
+      inventoryPurchasesYTD: round2(safeNum(mInvPur.total))
+    },
+    vat: {
+      ...summary.vat,
+      collected: round2(vatCol),
+      paid: round2(vatPd),
+      netVat: netVatVal,
+      status: netVatVal >= 0 ? 'Due' : 'Credit'
+    }
+  };
+}
+
 router.get('/dashboard/financial-summary', async (req, res, next) => {
   try {
     const year = parseYear(req.query.year);
+    const monthIdx = parseMonthIndex(req.query.month);
     const { branchFilter, resolvedBranchId } = resolveAuthorizedBranchFilter(req, req.query.branchId);
     const { summary } = await computeFinancialModel(year, resolvedBranchId, branchFilter);
+    if (monthIdx >= 0) {
+      summary.selectedPeriod = selectPeriodSummary(summary, monthIdx);
+    }
     res.json({ status: 200, data: summary });
   } catch (err) {
     return next(err);
@@ -1167,7 +1309,13 @@ router.get('/dashboard/audit-drilldown', async (req, res, next) => {
     }
 
     const filtered = monthIdx >= 0
-      ? rows.filter(r => r.monthIndex === monthIdx)
+      ? rows.filter(r => {
+          if (r.monthIndex !== monthIdx) return false;
+          if (metric === 'accountsReceivable' || metric === 'accountsPayable') {
+            return matchesTargetYear(parseDate(r.date), year);
+          }
+          return true;
+        })
       : rows;
 
     filtered.sort((a, b) => {
@@ -1185,7 +1333,7 @@ router.get('/dashboard/audit-drilldown', async (req, res, next) => {
         title,
         year,
         month: monthIdx >= 0 ? MONTH_NAMES[monthIdx] : 'All Months',
-        branchId,
+        branchId: resolvedBranchId,
         count: filtered.length,
         total,
         rows: filtered
@@ -1206,6 +1354,7 @@ module.exports._test = {
   resolveItemPurchasePaymentUSD,
   computePosCogsUSD,
   finalizeMonthlySeries,
+  selectPeriodSummary,
   buildBranchFilter,
   MONTH_NAMES,
   MONTH_SHORT

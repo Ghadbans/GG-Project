@@ -126844,7 +126844,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.74"};
+module.exports = {"rE":"3.7.75"};
 
 /***/ },
 
@@ -131248,6 +131248,16 @@ var IconButton = __webpack_require__(11641);
 var Grid = __webpack_require__(8239);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Card/Card.js + 1 modules
 var Card = __webpack_require__(14977);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
+var Dialog = __webpack_require__(77037);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
+var DialogTitle = __webpack_require__(46831);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
+var DialogContent = __webpack_require__(22477);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
+var DialogActions = __webpack_require__(58763);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
 var TableContainer = __webpack_require__(33198);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Table/Table.js + 1 modules
@@ -131278,6 +131288,10 @@ var Container = __webpack_require__(97834);
 var Menu = __webpack_require__(62274);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
 var ChevronLeft = __webpack_require__(8451);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronRight.js
+var ChevronRight = __webpack_require__(27562);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandMore.js
+var ExpandMore = __webpack_require__(72048);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
 var Tooltip = __webpack_require__(56655);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/tooltipClasses.js
@@ -131286,8 +131300,6 @@ var tooltipClasses = __webpack_require__(58331);
 var utils_isMobile = __webpack_require__(2650);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Avatar/Avatar.js + 2 modules
 var Avatar = __webpack_require__(81385);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
-var Chip = __webpack_require__(82022);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Fab/Fab.js + 1 modules
 var Fab = __webpack_require__(87992);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Menu/Menu.js + 1 modules
@@ -131298,14 +131310,6 @@ var ListItemIcon = __webpack_require__(57873);
 var ListItemText = __webpack_require__(82241);
 // EXTERNAL MODULE: ./node_modules/@mui/material/CardContent/CardContent.js + 1 modules
 var CardContent = __webpack_require__(37636);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
-var Dialog = __webpack_require__(77037);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
-var DialogTitle = __webpack_require__(46831);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
-var DialogContent = __webpack_require__(22477);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
-var DialogActions = __webpack_require__(58763);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Add.js
 var Add = __webpack_require__(16718);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Receipt.js
@@ -131318,12 +131322,8 @@ var ShoppingBag = __webpack_require__(5675);
 var Build = __webpack_require__(97017);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowForwardIos.js
 var ArrowForwardIos = __webpack_require__(61566);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronRight.js
-var ChevronRight = __webpack_require__(27562);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/CalendarMonth.js
 var CalendarMonth = __webpack_require__(18329);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandMore.js
-var ExpandMore = __webpack_require__(72048);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Inventory.js
 var Inventory = __webpack_require__(3965);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/People.js
@@ -131346,6 +131346,7 @@ var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 // EXTERNAL MODULE: ./src/js/utils/permissionUtils.js
 var permissionUtils = __webpack_require__(13266);
 ;// ./src/js/component/MobileDashboard.js
+/* unused harmony import specifier */ var dayjs;
 function MobileDashboard_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function MobileDashboard_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { MobileDashboard_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { MobileDashboard_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function MobileDashboard_slicedToArray(r, e) { return MobileDashboard_arrayWithHoles(r) || MobileDashboard_iterableToArrayLimit(r, e) || MobileDashboard_unsupportedIterableToArray(r, e) || MobileDashboard_nonIterableRest(); }
@@ -131524,10 +131525,10 @@ function parseItemDate(item) {
         d = _trimmed$split2[0],
         m = _trimmed$split2[1],
         y = _trimmed$split2[2];
-      return dayjs_min_default()("".concat(y, "-").concat(m, "-").concat(d));
+      return dayjs("".concat(y, "-").concat(m, "-").concat(d));
     }
   }
-  var parsed = dayjs_min_default()(raw);
+  var parsed = dayjs(raw);
   return parsed.isValid() ? parsed : null;
 }
 function MobileDashboardContent() {
@@ -131549,18 +131550,16 @@ function MobileDashboardContent() {
     _useState6 = MobileDashboard_slicedToArray(_useState5, 2),
     viewMode = _useState6[0],
     setViewMode = _useState6[1]; // 'monthly' | 'yearly'
-  var _useState7 = (0,react.useState)({
-      invoices: [],
-      expenses: [],
-      payments: [],
-      pos: [],
-      itemPurchases: [],
-      payroll: []
-    }),
+  var _useState7 = (0,react.useState)(null),
     _useState8 = MobileDashboard_slicedToArray(_useState7, 2),
-    rawData = _useState8[0],
-    setRawData = _useState8[1];
-  var _useState9 = (0,react.useState)(() => {
+    financialSummary = _useState8[0],
+    setFinancialSummary = _useState8[1];
+  var _useState9 = (0,react.useState)([]),
+    _useState0 = MobileDashboard_slicedToArray(_useState9, 2),
+    recentInvoices = _useState0[0],
+    setRecentInvoices = _useState0[1];
+  var selectedYear = selectedMonth.year();
+  var _useState1 = (0,react.useState)(() => {
       try {
         var local = localStorage.getItem('Rate');
         if (local) {
@@ -131572,42 +131571,46 @@ function MobileDashboardContent() {
       } catch (e) {}
       return 1;
     }),
-    _useState0 = MobileDashboard_slicedToArray(_useState9, 2),
-    systemRate = _useState0[0],
-    setSystemRate = _useState0[1];
-  var _useState1 = (0,react.useState)({
+    _useState10 = MobileDashboard_slicedToArray(_useState1, 2),
+    systemRate = _useState10[0],
+    setSystemRate = _useState10[1];
+  var _useState11 = (0,react.useState)({
       open: 0,
       pending: 0,
       converted: 0
     }),
-    _useState10 = MobileDashboard_slicedToArray(_useState1, 2),
-    maintenanceStats = _useState10[0],
-    setMaintenanceStats = _useState10[1];
-  var _useState11 = (0,react.useState)({
+    _useState12 = MobileDashboard_slicedToArray(_useState11, 2),
+    maintenanceStats = _useState12[0],
+    setMaintenanceStats = _useState12[1];
+  var _useState13 = (0,react.useState)({
       totalRevenue: 0,
+      grossRevenue: 0,
+      cogs: 0,
       totalExpenses: 0,
+      inventoryPurchases: 0,
       currentReceivables: 0,
       overdueReceivables: 0,
       cashIn: 0,
       cashOut: 0,
       netIncome: 0,
+      netMarginPct: 0,
       recentInvoices: []
     }),
-    _useState12 = MobileDashboard_slicedToArray(_useState11, 2),
-    metrics = _useState12[0],
-    setMetrics = _useState12[1];
-  var _useState13 = (0,react.useState)(null),
     _useState14 = MobileDashboard_slicedToArray(_useState13, 2),
-    anchorEl = _useState14[0],
-    setAnchorEl = _useState14[1];
-  var _useState15 = (0,react.useState)([]),
+    metrics = _useState14[0],
+    setMetrics = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
     _useState16 = MobileDashboard_slicedToArray(_useState15, 2),
-    grantAccess = _useState16[0],
-    setGrantAccess = _useState16[1];
-  var _useState17 = (0,react.useState)(false),
+    anchorEl = _useState16[0],
+    setAnchorEl = _useState16[1];
+  var _useState17 = (0,react.useState)([]),
     _useState18 = MobileDashboard_slicedToArray(_useState17, 2),
-    hasInspectionReport = _useState18[0],
-    setHasInspectionReport = _useState18[1];
+    grantAccess = _useState18[0],
+    setGrantAccess = _useState18[1];
+  var _useState19 = (0,react.useState)(false),
+    _useState20 = MobileDashboard_slicedToArray(_useState19, 2),
+    hasInspectionReport = _useState20[0],
+    setHasInspectionReport = _useState20[1];
   var fabMenuOpen = Boolean(anchorEl);
   (0,react.useEffect)(() => {
     var isMounted = true;
@@ -131728,7 +131731,7 @@ function MobileDashboardContent() {
   }, [isSuperOrCEO, userName]);
   var canCreate = mod => (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, mod, 'create');
 
-  // ONLY fetch executive financial collections (invoices, expenses, payments, pos, itemPurchases, payroll) for CEO or Superuser!
+  // ONLY fetch canonical executive financial summary for CEO or Superuser (Rule 171: 100% aligned with Desktop)
   (0,react.useEffect)(() => {
     if (!isSuperOrCEO) {
       setLoading(false);
@@ -131738,61 +131741,26 @@ function MobileDashboardContent() {
     var fetchDashboardData = /*#__PURE__*/function () {
       var _ref5 = MobileDashboard_asyncToGenerator(function* () {
         try {
-          var _resInvoice$data, _resPos$data, _resExpense$data, _resPurchase$data, _resPayroll$data, _resPayment$data;
-          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice?summary=true")).catch(() => ({
+          var _resSummary$data, _resRecent$data, _resRecent$data2;
+          var activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
+          var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/dashboard/financial-summary?year=").concat(encodeURIComponent(selectedYear), "&branchId=").concat(encodeURIComponent(activeBranch))).catch(() => ({
               data: {
-                data: []
+                data: null
               }
-            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")).catch(() => ({
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information?page=1&limit=5&branchId=").concat(encodeURIComponent(activeBranch))).catch(() => ({
               data: {
-                data: []
-              }
-            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense?summary=true")).catch(() => ({
-              data: {
-                data: []
-              }
-            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true")).catch(() => ({
-              data: {
-                data: []
-              }
-            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")).catch(() => ({
-              data: {
-                data: []
-              }
-            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")).catch(() => ({
-              data: {
-                data: []
+                itemI: []
               }
             }))]),
-            _yield$Promise$all2 = MobileDashboard_slicedToArray(_yield$Promise$all, 6),
-            resInvoice = _yield$Promise$all2[0],
-            resPos = _yield$Promise$all2[1],
-            resExpense = _yield$Promise$all2[2],
-            resPurchase = _yield$Promise$all2[3],
-            resPayroll = _yield$Promise$all2[4],
-            resPayment = _yield$Promise$all2[5];
+            _yield$Promise$all2 = MobileDashboard_slicedToArray(_yield$Promise$all, 2),
+            resSummary = _yield$Promise$all2[0],
+            resRecent = _yield$Promise$all2[1];
           if (!isMounted) return;
-          var activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
-          var rawInvoices = Array.isArray(resInvoice === null || resInvoice === void 0 || (_resInvoice$data = resInvoice.data) === null || _resInvoice$data === void 0 ? void 0 : _resInvoice$data.data) ? resInvoice.data.data : [];
-          var rawPos = Array.isArray(resPos === null || resPos === void 0 || (_resPos$data = resPos.data) === null || _resPos$data === void 0 ? void 0 : _resPos$data.data) ? resPos.data.data : [];
-          var rawExpenses = Array.isArray(resExpense === null || resExpense === void 0 || (_resExpense$data = resExpense.data) === null || _resExpense$data === void 0 ? void 0 : _resExpense$data.data) ? resExpense.data.data : [];
-          var rawPurchases = Array.isArray(resPurchase === null || resPurchase === void 0 || (_resPurchase$data = resPurchase.data) === null || _resPurchase$data === void 0 ? void 0 : _resPurchase$data.data) ? resPurchase.data.data : [];
-          var rawPayroll = Array.isArray(resPayroll === null || resPayroll === void 0 || (_resPayroll$data = resPayroll.data) === null || _resPayroll$data === void 0 ? void 0 : _resPayroll$data.data) ? resPayroll.data.data : [];
-          var rawPayments = Array.isArray(resPayment === null || resPayment === void 0 || (_resPayment$data = resPayment.data) === null || _resPayment$data === void 0 ? void 0 : _resPayment$data.data) ? resPayment.data.data : [];
-          var invoices = rawInvoices.filter(inv => !(inv !== null && inv !== void 0 && inv.branchId) && !(inv !== null && inv !== void 0 && inv.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || inv.branchId === activeBranch || inv.branch === activeBranch);
-          var pos = rawPos.filter(p => !(p !== null && p !== void 0 && p.branchId) && !(p !== null && p !== void 0 && p.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || p.branchId === activeBranch || p.branch === activeBranch);
-          var expenses = rawExpenses.filter(exp => !(exp !== null && exp !== void 0 && exp.branchId) && !(exp !== null && exp !== void 0 && exp.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || exp.branchId === activeBranch || exp.branch === activeBranch);
-          var itemPurchases = rawPurchases.filter(pur => !(pur !== null && pur !== void 0 && pur.branchId) && !(pur !== null && pur !== void 0 && pur.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || pur.branchId === activeBranch || pur.branch === activeBranch);
-          var payroll = rawPayroll.filter(pay => !(pay !== null && pay !== void 0 && pay.branchId) && !(pay !== null && pay !== void 0 && pay.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || pay.branchId === activeBranch || pay.branch === activeBranch);
-          var payments = rawPayments.filter(p => !(p !== null && p !== void 0 && p.branchId) && !(p !== null && p !== void 0 && p.branch) || activeBranch === 'ALL' || activeBranch === 'HQ' || p.branchId === activeBranch || p.branch === activeBranch);
-          setRawData({
-            invoices,
-            pos,
-            expenses,
-            itemPurchases,
-            payroll,
-            payments
-          });
+          if (resSummary !== null && resSummary !== void 0 && (_resSummary$data = resSummary.data) !== null && _resSummary$data !== void 0 && _resSummary$data.data) {
+            setFinancialSummary(resSummary.data.data);
+          }
+          var latestList = Array.isArray(resRecent === null || resRecent === void 0 || (_resRecent$data = resRecent.data) === null || _resRecent$data === void 0 ? void 0 : _resRecent$data.itemI) ? resRecent.data.itemI : Array.isArray(resRecent === null || resRecent === void 0 || (_resRecent$data2 = resRecent.data) === null || _resRecent$data2 === void 0 ? void 0 : _resRecent$data2.data) ? resRecent.data.data : [];
+          setRecentInvoices(latestList.slice(0, 5));
         } catch (err) {
           console.error('Error in mobile dashboard fetch:', err);
         } finally {
@@ -131807,142 +131775,78 @@ function MobileDashboardContent() {
     return () => {
       isMounted = false;
     };
-  }, [isSuperOrCEO]);
+  }, [isSuperOrCEO, selectedYear]);
+
+  // Project canonical financialSummary into Month or Year mode (identical to Desktop AdminHome.js)
   (0,react.useEffect)(() => {
-    var isCurrentPeriod = item => {
-      var d = parseItemDate(item);
-      if (!d) return false;
-      if (viewMode === 'monthly') {
-        return d.isSame(selectedMonth, 'month') && d.isSame(selectedMonth, 'year');
-      }
-      return d.isSame(selectedMonth, 'year');
-    };
-    var rateNum = !isNaN(parseFloat(systemRate)) && parseFloat(systemRate) > 0 ? parseFloat(systemRate) : 1;
-
-    // 1. REVENUE (Accrual Basis - Total Invoice Amount + POS Shop Sales)
-    var revenue = 0;
-    (rawData.invoices || []).forEach(inv => {
-      if (!inv || !isCurrentPeriod(inv)) return;
-      if (inv.status && ['Draft', 'Decline', 'Void', 'Free of Charge'].includes(inv.status)) return;
-      revenue += parseFloat(inv.totalInvoice || inv.totalAmount || inv.total || 0);
-    });
-    (rawData.pos || []).forEach(p => {
-      if (!p || !isCurrentPeriod(p)) return;
-      var posRate = parseFloat(p.rate) || rateNum;
-      var posTotal = parseFloat(p.totalInvoice || p.TotalAmountPaid || 0);
-      revenue += posTotal / posRate;
-    });
-
-    // 2. EXPENSES (Accrual Operating Expenses = Daily Expenses + Item Purchases + Payroll)
-    var totalDailyExpenses = 0;
-    (rawData.expenses || []).forEach(exp => {
-      if (!exp || !isCurrentPeriod(exp)) return;
-      var expTotal = exp.total !== undefined && exp.total !== null && exp.total !== '' ? parseFloat(exp.total) : exp.rate && exp.amount ? parseFloat(exp.amount) / parseFloat(exp.rate) : parseFloat(exp.amount || 0);
-      totalDailyExpenses += isNaN(expTotal) ? 0 : expTotal;
-    });
-    var totalItemPurchases = 0;
-    (rawData.itemPurchases || []).forEach(pur => {
-      if (!pur || !isCurrentPeriod(pur)) return;
-      var purTotal = parseFloat(pur.totalUSD !== undefined ? pur.totalUSD : pur.total !== undefined ? pur.total : pur.amount || 0);
-      totalItemPurchases += isNaN(purTotal) ? 0 : purTotal;
-    });
-    var totalPayroll = 0;
-    (rawData.payroll || []).forEach(pay => {
-      if (!pay || !isCurrentPeriod(pay)) return;
-      totalPayroll += parseFloat(pay.totalPaidDollars || 0);
-    });
-    var totalExp = totalDailyExpenses + totalItemPurchases + totalPayroll;
-
-    // 3. CASH IN (Applied Payments + POS Cash Collections)
-    var totalCashIn = 0;
-    (rawData.payments || []).forEach(p => {
-      var _p$TotalAmount;
-      if (!p || !isCurrentPeriod(p)) return;
-      if (p.status === 'Voided') return;
-
-      // Business Rule: Advanced Payment (Credit) does not count as Cash In until applied to an invoice
-      var isAdvancedPayment = p.transactionType !== 'POS' && (((_p$TotalAmount = p.TotalAmount) === null || _p$TotalAmount === void 0 ? void 0 : _p$TotalAmount.length) === 0 || !p.TotalAmount) && parseFloat(p.remaining || p.credit || 0) > 0;
-      if (isAdvancedPayment) return false;
-      var appliedTotal = Array.isArray(p.TotalAmount) && p.TotalAmount.length > 0 ? p.TotalAmount.reduce((s, it) => s + parseFloat((it === null || it === void 0 ? void 0 : it.total) || (it === null || it === void 0 ? void 0 : it.amount) || 0), 0) : parseFloat(p.amount || 0);
-      var val = isFinite(appliedTotal) ? appliedTotal : 0;
-      totalCashIn += p.transactionType === 'Refund' ? -val : val;
-    });
-    (rawData.pos || []).forEach(p => {
-      if (!p || !isCurrentPeriod(p)) return;
-      if (String(p.status || '').toLowerCase() !== 'paid') return;
-      var posRate = parseFloat(p.rate) || rateNum;
-      totalCashIn += parseFloat(p.TotalAmountPaid || 0) / posRate;
-    });
-
-    // 4. CASH OUT (Cash Basis = Daily Expenses + Payroll + Paid Item Purchases)
-    var totalPaidPurchases = 0;
-    (rawData.itemPurchases || []).forEach(pur => {
-      if (!pur) return;
-      var hasPayments = (pur.payments || []).length > 0;
-      if (hasPayments) {
-        pur.payments.forEach(pay => {
-          if (!isCurrentPeriod(pay)) return;
-          var pRate = parseFloat(pay.rate || rateNum);
-          var pAmount = parseFloat(pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / pRate || 0);
-          totalPaidPurchases += isNaN(pAmount) ? 0 : pAmount;
-        });
-      } else if (String(pur.status || '').toUpperCase() === 'PAID') {
-        if (isCurrentPeriod(pur)) {
-          totalPaidPurchases += parseFloat(pur.amount || pur.total || 0);
-        }
-      }
-    });
-    var totalCashOut = totalDailyExpenses + totalPayroll + totalPaidPurchases;
-
-    // 5. RECEIVABLES (Accrual Unpaid Balances)
+    var mIdx = selectedMonth.month();
+    var isMonthly = viewMode === 'monthly';
+    var pnl = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.pnl) || {};
+    var cash = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.cashFlow) || {};
+    var bal = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.balanceSheet) || {};
+    var netRevenue = 0;
+    var grossRevenue = 0;
+    var cogs = 0;
+    var opex = 0;
+    var netProfit = 0;
+    var netMarginPct = 0;
+    var cashIn = 0;
+    var cashOut = 0;
+    var inventoryPurchases = 0;
     var currentRec = 0;
     var overdueRec = 0;
-    var now = new Date();
-    (rawData.invoices || []).forEach(inv => {
-      if (!inv || !isCurrentPeriod(inv)) return;
-      if (inv.status && ['Draft', 'Decline', 'Void', 'Free of Charge'].includes(inv.status)) return;
-      var invTotal = parseFloat(inv.totalAmount || inv.totalInvoice || inv.total || 0);
-      var invPaid = parseFloat(inv.paidAmount || inv.total || 0);
-      var balance = inv.balanceDue !== undefined && inv.balanceDue !== null ? parseFloat(inv.balanceDue) : invTotal - invPaid;
-      if (balance > 0.01) {
-        var dueDate = inv.dueDate || inv.invoiceDueDate ? new Date(inv.dueDate || inv.invoiceDueDate) : null;
-        if (dueDate && !isNaN(dueDate.getTime()) && dueDate < now) {
-          overdueRec += balance;
-        } else {
-          currentRec += balance;
-        }
-      }
-    });
-
-    // 6. RECENT INVOICES (Top 5 newest invoices in system by invoiceNumber descending)
-    var sortedInvoices = [...(rawData.invoices || [])].sort((a, b) => {
-      var numA = Number((a === null || a === void 0 ? void 0 : a.invoiceNumber) || 0);
-      var numB = Number((b === null || b === void 0 ? void 0 : b.invoiceNumber) || 0);
-      if (numA && numB && numA !== numB) return numB - numA;
-      var dateA = a !== null && a !== void 0 && a.invoiceDate ? new Date(a.invoiceDate).getTime() : a !== null && a !== void 0 && a.createdAt ? new Date(a.createdAt).getTime() : 0;
-      var dateB = b !== null && b !== void 0 && b.invoiceDate ? new Date(b.invoiceDate).getTime() : b !== null && b !== void 0 && b.createdAt ? new Date(b.createdAt).getTime() : 0;
-      return dateB - dateA;
-    });
-    var recent = sortedInvoices.slice(0, 5);
+    if (isMonthly) {
+      var _pnl$monthly, _pnl$monthly2, _pnl$monthly3, _pnl$monthly4, _pnl$monthly5, _cash$monthly, _cash$monthly2, _bal$monthlyInventory;
+      netRevenue = Number((_pnl$monthly = pnl.monthly) === null || _pnl$monthly === void 0 || (_pnl$monthly = _pnl$monthly.netRevenue) === null || _pnl$monthly === void 0 || (_pnl$monthly = _pnl$monthly[mIdx]) === null || _pnl$monthly === void 0 ? void 0 : _pnl$monthly.total) || 0;
+      grossRevenue = Number((_pnl$monthly2 = pnl.monthly) === null || _pnl$monthly2 === void 0 || (_pnl$monthly2 = _pnl$monthly2.grossRevenue) === null || _pnl$monthly2 === void 0 || (_pnl$monthly2 = _pnl$monthly2[mIdx]) === null || _pnl$monthly2 === void 0 ? void 0 : _pnl$monthly2.total) || 0;
+      cogs = Number((_pnl$monthly3 = pnl.monthly) === null || _pnl$monthly3 === void 0 || (_pnl$monthly3 = _pnl$monthly3.cogs) === null || _pnl$monthly3 === void 0 || (_pnl$monthly3 = _pnl$monthly3[mIdx]) === null || _pnl$monthly3 === void 0 ? void 0 : _pnl$monthly3.total) || 0;
+      var dailyExp = Number((_pnl$monthly4 = pnl.monthly) === null || _pnl$monthly4 === void 0 || (_pnl$monthly4 = _pnl$monthly4.dailyExpenses) === null || _pnl$monthly4 === void 0 || (_pnl$monthly4 = _pnl$monthly4[mIdx]) === null || _pnl$monthly4 === void 0 ? void 0 : _pnl$monthly4.total) || 0;
+      var payrollVal = Number((_pnl$monthly5 = pnl.monthly) === null || _pnl$monthly5 === void 0 || (_pnl$monthly5 = _pnl$monthly5.payroll) === null || _pnl$monthly5 === void 0 || (_pnl$monthly5 = _pnl$monthly5[mIdx]) === null || _pnl$monthly5 === void 0 ? void 0 : _pnl$monthly5.total) || 0;
+      opex = dailyExp + payrollVal;
+      netProfit = netRevenue - cogs - opex;
+      netMarginPct = netRevenue > 0 ? netProfit / netRevenue * 100 : 0;
+      cashIn = Number((_cash$monthly = cash.monthly) === null || _cash$monthly === void 0 || (_cash$monthly = _cash$monthly.cashIn) === null || _cash$monthly === void 0 || (_cash$monthly = _cash$monthly[mIdx]) === null || _cash$monthly === void 0 ? void 0 : _cash$monthly.total) || 0;
+      cashOut = Number((_cash$monthly2 = cash.monthly) === null || _cash$monthly2 === void 0 || (_cash$monthly2 = _cash$monthly2.cashOut) === null || _cash$monthly2 === void 0 || (_cash$monthly2 = _cash$monthly2[mIdx]) === null || _cash$monthly2 === void 0 ? void 0 : _cash$monthly2.total) || 0;
+      inventoryPurchases = Number((_bal$monthlyInventory = bal.monthlyInventoryPurchases) === null || _bal$monthlyInventory === void 0 || (_bal$monthlyInventory = _bal$monthlyInventory[mIdx]) === null || _bal$monthlyInventory === void 0 ? void 0 : _bal$monthlyInventory.total) || 0;
+      var mAr = (bal.monthlyAccountsReceivable || [])[mIdx] || {};
+      currentRec = Number(mAr.current) || 0;
+      overdueRec = Number(mAr.overdue) || 0;
+    } else {
+      netRevenue = Number(pnl.netRevenue) || 0;
+      grossRevenue = Number(pnl.grossRevenue) || 0;
+      cogs = Number(pnl.cogs) || 0;
+      opex = Number(pnl.opex) || 0;
+      netProfit = Number(pnl.netProfit) || netRevenue - cogs - opex;
+      netMarginPct = Number(pnl.netMarginPct) || (netRevenue > 0 ? netProfit / netRevenue * 100 : 0);
+      cashIn = Number(cash.cashIn) || 0;
+      cashOut = Number(cash.cashOut) || 0;
+      inventoryPurchases = Number(bal.inventoryPurchasesYTD) || 0;
+      currentRec = Number(bal.accountsReceivableCurrent) || 0;
+      overdueRec = Number(bal.accountsReceivableOverdue) || 0;
+    }
     setMetrics({
-      totalRevenue: revenue,
-      totalExpenses: totalExp,
+      totalRevenue: netRevenue,
+      grossRevenue,
+      cogs,
+      totalExpenses: opex,
+      inventoryPurchases,
       currentReceivables: currentRec,
       overdueReceivables: overdueRec,
-      cashIn: totalCashIn,
-      cashOut: totalCashOut,
-      netIncome: revenue - totalExp,
-      recentInvoices: recent
+      cashIn,
+      cashOut,
+      netIncome: netProfit,
+      netMarginPct,
+      recentInvoices
     });
-  }, [rawData, selectedMonth, viewMode, systemRate]);
-  var _useState19 = (0,react.useState)(false),
-    _useState20 = MobileDashboard_slicedToArray(_useState19, 2),
-    pickerOpen = _useState20[0],
-    setPickerOpen = _useState20[1];
-  var _useState21 = (0,react.useState)(dayjs_min_default()().year()),
+  }, [financialSummary, recentInvoices, selectedMonth, viewMode]);
+  var _useState21 = (0,react.useState)(false),
     _useState22 = MobileDashboard_slicedToArray(_useState21, 2),
-    pickerYear = _useState22[0],
-    setPickerYear = _useState22[1];
+    pickerOpen = _useState22[0],
+    setPickerOpen = _useState22[1];
+  var _useState23 = (0,react.useState)(dayjs_min_default()().year()),
+    _useState24 = MobileDashboard_slicedToArray(_useState23, 2),
+    pickerYear = _useState24[0],
+    setPickerYear = _useState24[1];
   var monthsList = [{
     label: 'Jan',
     full: 'January',
@@ -132008,24 +131912,30 @@ function MobileDashboardContent() {
   };
   var chartData = [{
     id: 0,
-    value: metrics.totalRevenue > 0 ? metrics.totalRevenue : 12000,
-    label: 'Revenue',
-    color: '#10B981'
+    value: Math.max(0, metrics.cogs),
+    label: 'COGS',
+    color: '#F59E0B'
   }, {
     id: 1,
-    value: metrics.totalExpenses > 0 ? metrics.totalExpenses : 8500,
-    label: 'Expenses',
+    value: Math.max(0, metrics.totalExpenses),
+    label: 'OpEx',
     color: '#EF4444'
   }, {
     id: 2,
-    value: metrics.cashIn > 0 ? metrics.cashIn : 9400,
-    label: 'Cash In',
-    color: '#3B82F6'
+    value: Math.max(0, metrics.netIncome),
+    label: 'Net Profit',
+    color: '#10B981'
   }, {
     id: 3,
-    value: metrics.cashOut > 0 ? metrics.cashOut : 6200,
-    label: 'Cash Out',
-    color: '#F59E0B'
+    value: Math.max(0, metrics.cashIn),
+    label: 'Cash In',
+    color: '#3B82F6'
+  }].filter(s => s.value > 0);
+  var safeChartData = chartData.length > 0 ? chartData : [{
+    id: 0,
+    value: 1,
+    label: 'No Data',
+    color: '#E2E8F0'
   }];
   var periodLabel = viewMode === 'monthly' ? selectedMonth.format('MMMM YYYY') : "".concat(selectedMonth.year(), " FY");
 
@@ -132733,7 +132643,7 @@ function MobileDashboardContent() {
       my: 2.5
     }
   }, /*#__PURE__*/react.createElement(SvgDonutChart, {
-    data: chartData,
+    data: safeChartData,
     size: 180,
     strokeWidth: 26,
     centerLabel: viewMode === 'monthly' ? selectedMonth.format('MMM YYYY') : "".concat(selectedMonth.year(), " FY")
@@ -132811,11 +132721,11 @@ function MobileDashboardContent() {
       color: '#64748B',
       fontWeight: 600
     }
-  }, "Total Revenue"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Net Revenue (Excl. VAT)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle1",
     sx: {
       fontWeight: 800,
-      color: '#10B981',
+      color: '#16A34A',
       mt: 0.5
     }
   }, formatCurrency(metrics.totalRevenue)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -132834,11 +132744,34 @@ function MobileDashboardContent() {
       color: '#64748B',
       fontWeight: 600
     }
-  }, "Total Expenses"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Direct Costs / COGS"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle1",
     sx: {
       fontWeight: 800,
-      color: '#EF4444',
+      color: '#D97706',
+      mt: 0.5
+    }
+  }, formatCurrency(metrics.cogs)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      borderRadius: 3,
+      p: 1.5,
+      backgroundColor: '#ffffff',
+      boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748B',
+      fontWeight: 600
+    }
+  }, "Operating Exp. (OpEx)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    sx: {
+      fontWeight: 800,
+      color: '#DC2626',
       mt: 0.5
     }
   }, formatCurrency(metrics.totalExpenses)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -132857,11 +132790,34 @@ function MobileDashboardContent() {
       color: '#64748B',
       fontWeight: 600
     }
-  }, "Cash In"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Net Profit (", Number(metrics.netMarginPct || 0).toFixed(1), "%)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle1",
     sx: {
       fontWeight: 800,
-      color: '#3B82F6',
+      color: metrics.netIncome >= 0 ? '#2563EB' : '#DC2626',
+      mt: 0.5
+    }
+  }, formatCurrency(metrics.netIncome)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6
+  }, /*#__PURE__*/react.createElement(Card/* default */.A, {
+    sx: {
+      borderRadius: 3,
+      p: 1.5,
+      backgroundColor: '#ffffff',
+      boxShadow: '0 2px 8px rgba(0,0,0,0.04)'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748B',
+      fontWeight: 600
+    }
+  }, "True Cash In"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    sx: {
+      fontWeight: 800,
+      color: '#059669',
       mt: 0.5
     }
   }, formatCurrency(metrics.cashIn)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -132880,14 +132836,14 @@ function MobileDashboardContent() {
       color: '#64748B',
       fontWeight: 600
     }
-  }, "Net Income"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Stock / Item Purchases"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle1",
     sx: {
       fontWeight: 800,
-      color: metrics.netIncome >= 0 ? '#10B981' : '#EF4444',
+      color: '#7C3AED',
       mt: 0.5
     }
-  }, formatCurrency(metrics.netIncome))))), /*#__PURE__*/react.createElement(Card/* default */.A, {
+  }, formatCurrency(metrics.inventoryPurchases))))), /*#__PURE__*/react.createElement(Card/* default */.A, {
     sx: {
       borderRadius: 4,
       backgroundColor: '#ffffff',
@@ -133283,12 +133239,6 @@ var Close = __webpack_require__(17809);
 var MessageAdminView = __webpack_require__(83818);
 // EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
 var NotificationVIewInfo = __webpack_require__(95236);
-// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/LocalizationProvider/LocalizationProvider.js
-var LocalizationProvider = __webpack_require__(75737);
-// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/DatePicker/DatePicker.js + 61 modules
-var DatePicker = __webpack_require__(48484);
-// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/AdapterDayjs/AdapterDayjs.js
-var AdapterDayjs = __webpack_require__(601);
 // EXTERNAL MODULE: ./node_modules/@mui/x-charts/LineChart/LineChart.js + 22 modules
 var LineChart = __webpack_require__(75937);
 // EXTERNAL MODULE: ./node_modules/@mui/x-charts/LineChart/LineElement.js + 1 modules
@@ -133863,6 +133813,12 @@ var Web = __webpack_require__(67415);
 var Email = __webpack_require__(41845);
 // EXTERNAL MODULE: ./src/js/img/images.png
 var img_images = __webpack_require__(72761);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/LocalizationProvider/LocalizationProvider.js
+var LocalizationProvider = __webpack_require__(75737);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/DatePicker/DatePicker.js + 61 modules
+var DatePicker = __webpack_require__(48484);
+// EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/AdapterDayjs/AdapterDayjs.js
+var AdapterDayjs = __webpack_require__(601);
 // EXTERNAL MODULE: ./node_modules/@mui/x-date-pickers/internals/demo/DemoContainer.js
 var DemoContainer = __webpack_require__(61087);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/LocalPrintshop.js
@@ -138078,6 +138034,8 @@ function AdminHome_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}
 
 
 
+
+
 var ViewTooltip = (0,styled/* default */.Ay)(_ref => {
   var className = _ref.className,
     props = AdminHome_objectWithoutProperties(_ref, AdminHome_excluded);
@@ -138488,35 +138446,51 @@ function AdminHome() {
     _useState52 = AdminHome_slicedToArray(_useState51, 2),
     date = _useState52[0],
     setDate = _useState52[1];
-  var _useState53 = (0,react.useState)(null),
+  var _useState53 = (0,react.useState)('yearly'),
     _useState54 = AdminHome_slicedToArray(_useState53, 2),
-    financialSummary = _useState54[0],
-    setFinancialSummary = _useState54[1];
-  var _useState55 = (0,react.useState)('pnl'),
+    periodMode = _useState54[0],
+    setPeriodMode = _useState54[1]; // 'yearly' | 'monthly'
+  var _useState55 = (0,react.useState)(() => dayjs_min_default()().month()),
     _useState56 = AdminHome_slicedToArray(_useState55, 2),
-    chartTab = _useState56[0],
-    setChartTab = _useState56[1]; // 'pnl' | 'cashflow'
-  var _useState57 = (0,react.useState)('netRevenue'),
+    selectedMonthIdx = _useState56[0],
+    setSelectedMonthIdx = _useState56[1];
+  var _useState57 = (0,react.useState)(false),
     _useState58 = AdminHome_slicedToArray(_useState57, 2),
-    auditMetric = _useState58[0],
-    setAuditMetric = _useState58[1];
-  var _useState59 = (0,react.useState)(''),
+    periodPickerOpen = _useState58[0],
+    setPeriodPickerOpen = _useState58[1];
+  var _useState59 = (0,react.useState)(() => dayjs_min_default()().year()),
     _useState60 = AdminHome_slicedToArray(_useState59, 2),
-    auditMonth = _useState60[0],
-    setAuditMonth = _useState60[1];
+    periodPickerYear = _useState60[0],
+    setPeriodPickerYear = _useState60[1];
   var _useState61 = (0,react.useState)(null),
     _useState62 = AdminHome_slicedToArray(_useState61, 2),
-    focusPosRecord = _useState62[0],
-    setFocusPosRecord = _useState62[1];
-  var _useState63 = (0,react.useState)('year'),
+    financialSummary = _useState62[0],
+    setFinancialSummary = _useState62[1];
+  var _useState63 = (0,react.useState)('pnl'),
     _useState64 = AdminHome_slicedToArray(_useState63, 2),
-    opsScope = _useState64[0],
-    setOpsScope = _useState64[1]; // 'year' | 'all'
-  var mainChartContainerRef = react.useRef(null);
-  var _useState65 = (0,react.useState)(740),
+    chartTab = _useState64[0],
+    setChartTab = _useState64[1]; // 'pnl' | 'cashflow'
+  var _useState65 = (0,react.useState)('netRevenue'),
     _useState66 = AdminHome_slicedToArray(_useState65, 2),
-    mainChartWidth = _useState66[0],
-    setMainChartWidth = _useState66[1];
+    auditMetric = _useState66[0],
+    setAuditMetric = _useState66[1];
+  var _useState67 = (0,react.useState)(''),
+    _useState68 = AdminHome_slicedToArray(_useState67, 2),
+    auditMonth = _useState68[0],
+    setAuditMonth = _useState68[1];
+  var _useState69 = (0,react.useState)(null),
+    _useState70 = AdminHome_slicedToArray(_useState69, 2),
+    focusPosRecord = _useState70[0],
+    setFocusPosRecord = _useState70[1];
+  var _useState71 = (0,react.useState)('year'),
+    _useState72 = AdminHome_slicedToArray(_useState71, 2),
+    opsScope = _useState72[0],
+    setOpsScope = _useState72[1]; // 'year' | 'all'
+  var mainChartContainerRef = react.useRef(null);
+  var _useState73 = (0,react.useState)(740),
+    _useState74 = AdminHome_slicedToArray(_useState73, 2),
+    mainChartWidth = _useState74[0],
+    setMainChartWidth = _useState74[1];
   (0,react.useEffect)(() => {
     var el = mainChartContainerRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
@@ -139801,22 +139775,22 @@ function AdminHome() {
       }
     })))))
   }];
-  var _useState67 = (0,react.useState)(''),
-    _useState68 = AdminHome_slicedToArray(_useState67, 2),
-    monthAllRevenueExpenses = _useState68[0],
-    setMonthAllRevenueExpenses = _useState68[1];
-  var _useState69 = (0,react.useState)(1),
-    _useState70 = AdminHome_slicedToArray(_useState69, 2),
-    showInfo = _useState70[0],
-    setShowInfo = _useState70[1];
-  var _useState71 = (0,react.useState)(''),
-    _useState72 = AdminHome_slicedToArray(_useState71, 2),
-    infoName = _useState72[0],
-    setInfoName = _useState72[1];
-  var _useState73 = (0,react.useState)('All'),
-    _useState74 = AdminHome_slicedToArray(_useState73, 2),
-    metricType = _useState74[0],
-    setMetricType = _useState74[1];
+  var _useState75 = (0,react.useState)(''),
+    _useState76 = AdminHome_slicedToArray(_useState75, 2),
+    monthAllRevenueExpenses = _useState76[0],
+    setMonthAllRevenueExpenses = _useState76[1];
+  var _useState77 = (0,react.useState)(1),
+    _useState78 = AdminHome_slicedToArray(_useState77, 2),
+    showInfo = _useState78[0],
+    setShowInfo = _useState78[1];
+  var _useState79 = (0,react.useState)(''),
+    _useState80 = AdminHome_slicedToArray(_useState79, 2),
+    infoName = _useState80[0],
+    setInfoName = _useState80[1];
+  var _useState81 = (0,react.useState)('All'),
+    _useState82 = AdminHome_slicedToArray(_useState81, 2),
+    metricType = _useState82[0],
+    setMetricType = _useState82[1];
   var handleClick = function handleClick(e, monthI) {
     var type = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'All';
     setShowInfo(e);
@@ -139828,10 +139802,57 @@ function AdminHome() {
     }
     setMetricType(type);
   };
-  var openAuditDrilldown = function openAuditDrilldown(metric) {
-    var monthName = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  var selectedYearNum = dayjs_min_default()(date).year();
+  var isMonthlyMode = periodMode === 'monthly';
+  var activeMonthName = isMonthlyMode ? monthsOfYear[selectedMonthIdx] || '' : '';
+  var activePeriodLabel = isMonthlyMode ? "".concat(monthsOfYear[selectedMonthIdx] || 'January', " ").concat(selectedYearNum) : "Year ".concat(selectedYearNum);
+  var syncYearIfChanged = nextYear => {
+    if (nextYear !== selectedYearNum) {
+      setDate(dayjs_min_default()().year(nextYear).month(0).date(1).toDate());
+    }
+  };
+  var handlePrevPeriod = () => {
+    if (isMonthlyMode) {
+      if (selectedMonthIdx === 0) {
+        setSelectedMonthIdx(11);
+        syncYearIfChanged(selectedYearNum - 1);
+      } else {
+        setSelectedMonthIdx(selectedMonthIdx - 1);
+      }
+    } else {
+      syncYearIfChanged(selectedYearNum - 1);
+    }
+  };
+  var handleNextPeriod = () => {
+    if (isMonthlyMode) {
+      if (selectedMonthIdx === 11) {
+        setSelectedMonthIdx(0);
+        syncYearIfChanged(selectedYearNum + 1);
+      } else {
+        setSelectedMonthIdx(selectedMonthIdx + 1);
+      }
+    } else {
+      syncYearIfChanged(selectedYearNum + 1);
+    }
+  };
+  var handleOpenPeriodPicker = () => {
+    setPeriodPickerYear(selectedYearNum);
+    setPeriodPickerOpen(true);
+  };
+  var handleSelectPeriodMonth = mIdx => {
+    setSelectedMonthIdx(mIdx);
+    setPeriodMode('monthly');
+    syncYearIfChanged(periodPickerYear);
+    setPeriodPickerOpen(false);
+  };
+  var handleSelectPeriodYear = () => {
+    setPeriodMode('yearly');
+    syncYearIfChanged(periodPickerYear);
+    setPeriodPickerOpen(false);
+  };
+  var openAuditDrilldown = (metric, monthName) => {
     setAuditMetric(metric);
-    setAuditMonth(monthName || '');
+    setAuditMonth(monthName !== undefined ? monthName || '' : activeMonthName);
     setShowInfo(16);
   };
   var fmtUsd = v => {
@@ -139863,6 +139884,7 @@ function AdminHome() {
     netMarginPct: 0,
     monthly: {
       netRevenue: zeroMonthly,
+      grossRevenue: zeroMonthly,
       cogs: zeroMonthly,
       dailyExpenses: zeroMonthly,
       payroll: zeroMonthly,
@@ -139890,6 +139912,8 @@ function AdminHome() {
   };
   var cfoBalance = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.balanceSheet) || {
     accountsReceivable: 0,
+    accountsReceivableCurrent: 0,
+    accountsReceivableOverdue: 0,
     accountsReceivableCount: 0,
     accountsPayable: 0,
     accountsPayableCount: 0,
@@ -139897,13 +139921,25 @@ function AdminHome() {
     customerCreditCount: 0,
     inventoryPurchasesYTD: 0,
     inventoryPurchasesCount: 0,
-    monthlyInventoryPurchases: zeroMonthly
+    monthlyInventoryPurchases: zeroMonthly,
+    monthlyAccountsReceivable: zeroMonthly.map(m => AdminHome_objectSpread(AdminHome_objectSpread({}, m), {}, {
+      current: 0,
+      overdue: 0,
+      count: 0
+    })),
+    monthlyAccountsPayable: zeroMonthly.map(m => AdminHome_objectSpread(AdminHome_objectSpread({}, m), {}, {
+      count: 0
+    }))
   };
   var cfoVat = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.vat) || {
     collected: 0,
     paid: 0,
     netVat: 0,
-    status: 'Due'
+    status: 'Due',
+    monthly: {
+      collected: zeroMonthly,
+      paid: zeroMonthly
+    }
   };
   var cfoServicesCustom = (financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.servicesAndCustom) || {
     revenue: 0,
@@ -139919,37 +139955,113 @@ function AdminHome() {
     customCost: 0,
     customLineCount: 0
   };
+
+  // Canonical Active Period Projection (Year vs Selected Month — Rule 171)
+  var activePnl = ((_m$netRevenue, _m$grossRevenue, _m$cogs, _m$dailyExpenses, _m$payroll) => {
+    if (!isMonthlyMode) return cfoPnl;
+    var m = cfoPnl.monthly || {};
+    var netRev = Number((_m$netRevenue = m.netRevenue) === null || _m$netRevenue === void 0 || (_m$netRevenue = _m$netRevenue[selectedMonthIdx]) === null || _m$netRevenue === void 0 ? void 0 : _m$netRevenue.total) || 0;
+    var grossRev = Number((_m$grossRevenue = m.grossRevenue) === null || _m$grossRevenue === void 0 || (_m$grossRevenue = _m$grossRevenue[selectedMonthIdx]) === null || _m$grossRevenue === void 0 ? void 0 : _m$grossRevenue.total) || 0;
+    var cogsVal = Number((_m$cogs = m.cogs) === null || _m$cogs === void 0 || (_m$cogs = _m$cogs[selectedMonthIdx]) === null || _m$cogs === void 0 ? void 0 : _m$cogs.total) || 0;
+    var gpVal = netRev - cogsVal;
+    var dailyExp = Number((_m$dailyExpenses = m.dailyExpenses) === null || _m$dailyExpenses === void 0 || (_m$dailyExpenses = _m$dailyExpenses[selectedMonthIdx]) === null || _m$dailyExpenses === void 0 ? void 0 : _m$dailyExpenses.total) || 0;
+    var payrollVal = Number((_m$payroll = m.payroll) === null || _m$payroll === void 0 || (_m$payroll = _m$payroll[selectedMonthIdx]) === null || _m$payroll === void 0 ? void 0 : _m$payroll.total) || 0;
+    var opexVal = dailyExp + payrollVal;
+    var netProfitVal = gpVal - opexVal;
+    return AdminHome_objectSpread(AdminHome_objectSpread({}, cfoPnl), {}, {
+      netRevenue: netRev,
+      grossRevenue: grossRev,
+      cogs: cogsVal,
+      grossProfit: gpVal,
+      grossMarginPct: netRev > 0 ? gpVal / netRev * 100 : 0,
+      dailyExpenses: dailyExp,
+      payroll: payrollVal,
+      opex: opexVal,
+      netProfit: netProfitVal,
+      netMarginPct: netRev > 0 ? netProfitVal / netRev * 100 : 0
+    });
+  })();
+  var activeCash = ((_m$cashIn, _m$creditApplied, _m$cashOut, _m$supplierPayments, _m$dailyExpensesCash, _m$payrollCash, _m$netCashFlow) => {
+    if (!isMonthlyMode) return cfoCash;
+    var m = cfoCash.monthly || {};
+    return AdminHome_objectSpread(AdminHome_objectSpread({}, cfoCash), {}, {
+      cashIn: Number((_m$cashIn = m.cashIn) === null || _m$cashIn === void 0 || (_m$cashIn = _m$cashIn[selectedMonthIdx]) === null || _m$cashIn === void 0 ? void 0 : _m$cashIn.total) || 0,
+      creditApplied: Number((_m$creditApplied = m.creditApplied) === null || _m$creditApplied === void 0 || (_m$creditApplied = _m$creditApplied[selectedMonthIdx]) === null || _m$creditApplied === void 0 ? void 0 : _m$creditApplied.total) || 0,
+      cashOut: Number((_m$cashOut = m.cashOut) === null || _m$cashOut === void 0 || (_m$cashOut = _m$cashOut[selectedMonthIdx]) === null || _m$cashOut === void 0 ? void 0 : _m$cashOut.total) || 0,
+      supplierPayments: Number((_m$supplierPayments = m.supplierPayments) === null || _m$supplierPayments === void 0 || (_m$supplierPayments = _m$supplierPayments[selectedMonthIdx]) === null || _m$supplierPayments === void 0 ? void 0 : _m$supplierPayments.total) || 0,
+      dailyExpensesCash: Number((_m$dailyExpensesCash = m.dailyExpensesCash) === null || _m$dailyExpensesCash === void 0 || (_m$dailyExpensesCash = _m$dailyExpensesCash[selectedMonthIdx]) === null || _m$dailyExpensesCash === void 0 ? void 0 : _m$dailyExpensesCash.total) || 0,
+      payrollCash: Number((_m$payrollCash = m.payrollCash) === null || _m$payrollCash === void 0 || (_m$payrollCash = _m$payrollCash[selectedMonthIdx]) === null || _m$payrollCash === void 0 ? void 0 : _m$payrollCash.total) || 0,
+      netCashFlow: Number((_m$netCashFlow = m.netCashFlow) === null || _m$netCashFlow === void 0 || (_m$netCashFlow = _m$netCashFlow[selectedMonthIdx]) === null || _m$netCashFlow === void 0 ? void 0 : _m$netCashFlow.total) || 0
+    });
+  })();
+  var activeBalance = (() => {
+    if (!isMonthlyMode) return cfoBalance;
+    var mAr = (cfoBalance.monthlyAccountsReceivable || [])[selectedMonthIdx] || {
+      total: 0,
+      current: 0,
+      overdue: 0,
+      count: 0
+    };
+    var mAp = (cfoBalance.monthlyAccountsPayable || [])[selectedMonthIdx] || {
+      total: 0,
+      count: 0
+    };
+    var mInvPur = (cfoBalance.monthlyInventoryPurchases || [])[selectedMonthIdx] || {
+      total: 0
+    };
+    return AdminHome_objectSpread(AdminHome_objectSpread({}, cfoBalance), {}, {
+      accountsReceivable: Number(mAr.total) || 0,
+      accountsReceivableCurrent: Number(mAr.current) || 0,
+      accountsReceivableOverdue: Number(mAr.overdue) || 0,
+      accountsReceivableCount: Number(mAr.count) || 0,
+      accountsPayable: Number(mAp.total) || 0,
+      accountsPayableCount: Number(mAp.count) || 0,
+      inventoryPurchasesYTD: Number(mInvPur.total) || 0
+    });
+  })();
+  var activeVat = ((_cfoVat$monthly, _cfoVat$monthly2) => {
+    if (!isMonthlyMode) return cfoVat;
+    var col = Number((_cfoVat$monthly = cfoVat.monthly) === null || _cfoVat$monthly === void 0 || (_cfoVat$monthly = _cfoVat$monthly.collected) === null || _cfoVat$monthly === void 0 || (_cfoVat$monthly = _cfoVat$monthly[selectedMonthIdx]) === null || _cfoVat$monthly === void 0 ? void 0 : _cfoVat$monthly.total) || 0;
+    var pd = Number((_cfoVat$monthly2 = cfoVat.monthly) === null || _cfoVat$monthly2 === void 0 || (_cfoVat$monthly2 = _cfoVat$monthly2.paid) === null || _cfoVat$monthly2 === void 0 || (_cfoVat$monthly2 = _cfoVat$monthly2[selectedMonthIdx]) === null || _cfoVat$monthly2 === void 0 ? void 0 : _cfoVat$monthly2.total) || 0;
+    var net = col - pd;
+    return AdminHome_objectSpread(AdminHome_objectSpread({}, cfoVat), {}, {
+      collected: col,
+      paid: pd,
+      netVat: net,
+      status: net >= 0 ? 'Due' : 'Credit'
+    });
+  })();
   var executiveDonutData = chartTab === 'pnl' ? [{
     label: 'COGS',
-    value: Math.max(0, cfoPnl.cogs),
+    value: Math.max(0, activePnl.cogs),
     color: '#f59e0b'
   }, {
     label: 'Daily Expenses',
-    value: Math.max(0, cfoPnl.dailyExpenses),
+    value: Math.max(0, activePnl.dailyExpenses),
     color: '#dc2626'
   }, {
     label: 'Payroll',
-    value: Math.max(0, cfoPnl.payroll),
+    value: Math.max(0, activePnl.payroll),
     color: '#2563eb'
   }, {
     label: 'Net Profit',
-    value: Math.max(0, cfoPnl.netProfit),
+    value: Math.max(0, activePnl.netProfit),
     color: '#16a34a'
   }].filter(s => s.value > 0) : [{
     label: 'True Cash In',
-    value: Math.max(0, cfoCash.cashIn),
+    value: Math.max(0, activeCash.cashIn),
     color: '#059669'
   }, {
     label: 'Daily Exp. Out',
-    value: Math.max(0, cfoCash.dailyExpensesCash),
+    value: Math.max(0, activeCash.dailyExpensesCash),
     color: '#dc2626'
   }, {
     label: 'Supplier Paid',
-    value: Math.max(0, cfoCash.supplierPayments),
+    value: Math.max(0, activeCash.supplierPayments),
     color: '#7c3aed'
   }, {
     label: 'Payroll Paid',
-    value: Math.max(0, cfoCash.payrollCash),
+    value: Math.max(0, activeCash.payrollCash),
     color: '#2563eb'
   }].filter(s => s.value > 0);
   var safeExecutiveDonutData = executiveDonutData.length > 0 ? executiveDonutData : [{
@@ -140282,15 +140394,43 @@ function AdminHome() {
       px: 2
     }
   }, "Cash Flow"), /*#__PURE__*/react.createElement("span", {
+    onClick: handleOpenPeriodPicker,
     style: {
       padding: '5px 12px',
       borderRadius: '20px',
       fontSize: '12px',
       fontWeight: 'bold',
-      backgroundColor: '#e0e7ff',
-      color: '#3730a3'
+      backgroundColor: isMonthlyMode ? '#30368a' : '#e0e7ff',
+      color: isMonthlyMode ? '#ffffff' : '#3730a3',
+      cursor: 'pointer'
     }
-  }, "Year ", dayjs_min_default()(date).format('YYYY')))), /*#__PURE__*/react.createElement("div", {
+  }, activePeriodLabel))), isMonthlyMode && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: 1,
+      mb: 1,
+      px: 1.5,
+      py: 0.75,
+      borderRadius: 2,
+      backgroundColor: '#eef2ff',
+      border: '1px solid #c7d2fe'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.8rem',
+      fontWeight: 700,
+      color: '#30368a'
+    }
+  }, "Active Month Highlighted: ", activePeriodLabel, " (", shortMonths[selectedMonthIdx], ")"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.78rem',
+      fontWeight: 700,
+      color: '#1e293b'
+    }
+  }, chartTab === 'pnl' ? "Rev: ".concat(fmtUsd(activePnl.netRevenue), " \xB7 COGS: ").concat(fmtUsd(activePnl.cogs), " \xB7 OpEx: ").concat(fmtUsd(activePnl.opex), " \xB7 Net Profit: ").concat(fmtUsd(activePnl.netProfit)) : "Cash In: ".concat(fmtUsd(activeCash.cashIn), " \xB7 Cash Out: ").concat(fmtUsd(activeCash.cashOut), " \xB7 Net Flow: ").concat(fmtUsd(activeCash.netCashFlow)))), /*#__PURE__*/react.createElement("div", {
     ref: mainChartContainerRef,
     style: {
       width: '100%',
@@ -140343,11 +140483,12 @@ function AdminHome() {
     }],
     xAxis: [{
       scaleType: 'point',
-      data: shortMonths,
+      data: shortMonths.map((m, idx) => isMonthlyMode && idx === selectedMonthIdx ? "[".concat(m, "]") : m),
       tickLabelInterval: () => true
     }],
     onAxisClick: (e, axisData) => {
-      var idx = shortMonths.indexOf(axisData === null || axisData === void 0 ? void 0 : axisData.axisValue);
+      var cleanedVal = String((axisData === null || axisData === void 0 ? void 0 : axisData.axisValue) || '').replace(/^\[|\]$/g, '');
+      var idx = shortMonths.indexOf(cleanedVal);
       var fullMonth = idx >= 0 ? monthsOfYear[idx] : '';
       openAuditDrilldown(chartTab === 'pnl' ? 'netProfit' : 'netCashFlow', fullMonth);
     }
@@ -140374,7 +140515,9 @@ function AdminHome() {
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: '10px'
+      marginBottom: '8px',
+      flexWrap: 'wrap',
+      gap: '6px'
     }
   }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
@@ -140382,24 +140525,91 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Executive Summary"), /*#__PURE__*/react.createElement(LocalizationProvider/* LocalizationProvider */.$, {
-    dateAdapter: AdapterDayjs/* AdapterDayjs */.R
-  }, /*#__PURE__*/react.createElement(DatePicker/* DatePicker */.l, {
-    required: true,
-    name: "date",
-    value: dayjs_min_default()(date),
-    onChange: date => setDate(date),
-    format: "YYYY",
-    label: "Select Year",
-    views: ['year'],
-    slotProps: {
-      textField: {
-        size: 'small',
-        sx: {
-          width: 138
-        }
+  }, "Executive Summary"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.5
+    }
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Month",
+    size: "small",
+    onClick: () => setPeriodMode('monthly'),
+    sx: {
+      backgroundColor: isMonthlyMode ? '#30368a' : '#f1f5f9',
+      color: isMonthlyMode ? '#ffffff' : '#64748b',
+      fontWeight: 700,
+      fontSize: '0.72rem',
+      height: 24,
+      cursor: 'pointer'
+    }
+  }), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Year",
+    size: "small",
+    onClick: () => setPeriodMode('yearly'),
+    sx: {
+      backgroundColor: !isMonthlyMode ? '#30368a' : '#f1f5f9',
+      color: !isMonthlyMode ? '#ffffff' : '#64748b',
+      fontWeight: 700,
+      fontSize: '0.72rem',
+      height: 24,
+      cursor: 'pointer'
+    }
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: '#f8fafc',
+      border: '1px solid #e2e8f0',
+      borderRadius: '10px',
+      px: 0.5,
+      py: 0.3,
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: handlePrevPeriod,
+    sx: {
+      color: '#30368a'
+    },
+    "aria-label": "Previous Period"
+  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    onClick: handleOpenPeriodPicker,
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.4,
+      cursor: 'pointer',
+      px: 1.2,
+      py: 0.3,
+      borderRadius: 1.5,
+      '&:hover': {
+        backgroundColor: '#eef2ff'
       }
     }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '0.86rem',
+      fontWeight: 800,
+      color: '#1e293b'
+    }
+  }, activePeriodLabel), /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+    sx: {
+      fontSize: 17,
+      color: '#30368a'
+    }
+  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: handleNextPeriod,
+    sx: {
+      color: '#30368a'
+    },
+    "aria-label": "Next Period"
+  }, /*#__PURE__*/react.createElement(ChevronRight/* default */.A, {
+    fontSize: "small"
   }))), /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
@@ -140439,7 +140649,7 @@ function AdminHome() {
       letterSpacing: '0.6px',
       mb: 0.5
     }
-  }, "Accrual Profit & Loss (Year ", dayjs_min_default()(date).format('YYYY'), ")"), /*#__PURE__*/react.createElement("div", {
+  }, "Accrual Profit & Loss (", activePeriodLabel, ")"), /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
@@ -140448,27 +140658,27 @@ function AdminHome() {
     }
   }, [{
     label: 'Net Revenue (Excl. VAT)',
-    sub: "Gross Billed (Incl. VAT): ".concat(fmtUsd(cfoPnl.grossRevenue)),
-    value: cfoPnl.netRevenue,
+    sub: "Gross Billed (Incl. VAT): ".concat(fmtUsd(activePnl.grossRevenue)),
+    value: activePnl.netRevenue,
     color: '#16a34a',
     bg: '#dcfce7',
     metric: 'netRevenue'
   }, {
     label: 'Direct Costs / COGS',
-    value: cfoPnl.cogs,
+    value: activePnl.cogs,
     color: '#d97706',
     bg: '#fef3c7',
     metric: 'cogs'
   }, {
     label: 'Operating Expenses (OpEx)',
-    value: cfoPnl.opex,
+    value: activePnl.opex,
     color: '#dc2626',
     bg: '#fee2e2',
     metric: 'opex'
   }, {
-    label: "Net Profit (".concat(cfoPnl.netMarginPct.toFixed(1), "% Margin)"),
-    value: cfoPnl.netProfit,
-    color: cfoPnl.netProfit >= 0 ? '#2563eb' : '#dc2626',
+    label: "Net Profit (".concat(Number(activePnl.netMarginPct || 0).toFixed(1), "% Margin)"),
+    value: activePnl.netProfit,
+    color: activePnl.netProfit >= 0 ? '#2563eb' : '#dc2626',
     bg: '#dbeafe',
     metric: 'netProfit'
   }].map(row => /*#__PURE__*/react.createElement("div", {
@@ -140532,7 +140742,7 @@ function AdminHome() {
       letterSpacing: '0.6px',
       mb: 0.5
     }
-  }, "Cash Flow Statement (Strict Liquidity)"), /*#__PURE__*/react.createElement("div", {
+  }, "Cash Flow Statement (", activePeriodLabel, ")"), /*#__PURE__*/react.createElement("div", {
     style: {
       display: 'flex',
       flexDirection: 'column',
@@ -140540,20 +140750,20 @@ function AdminHome() {
     }
   }, [{
     label: 'True Cash In',
-    value: cfoCash.cashIn,
+    value: activeCash.cashIn,
     color: '#059669',
     bg: '#d1fae5',
     metric: 'cashIn'
   }, {
     label: 'True Cash Out',
-    value: cfoCash.cashOut,
+    value: activeCash.cashOut,
     color: '#e11d48',
     bg: '#ffe4e6',
     metric: 'cashOut'
   }, {
     label: 'Net Cash Flow',
-    value: cfoCash.netCashFlow,
-    color: cfoCash.netCashFlow >= 0 ? '#059669' : '#dc2626',
+    value: activeCash.netCashFlow,
+    color: activeCash.netCashFlow >= 0 ? '#059669' : '#dc2626',
     bg: '#fef3c7',
     metric: 'netCashFlow'
   }].map(row => /*#__PURE__*/react.createElement("div", {
@@ -140599,7 +140809,7 @@ function AdminHome() {
     }
   }, fmtUsd(row.value)))))))), [{
     title: 'True Cash In (Liquidity)',
-    value: cfoCash.cashIn,
+    value: activeCash.cashIn,
     color: '#059669',
     bg: '#d1fae5',
     shadow: 'rgba(16, 185, 129, 0.2)',
@@ -140613,7 +140823,7 @@ function AdminHome() {
     })
   }, {
     title: 'Daily Expenses (OpEx)',
-    value: cfoPnl.dailyExpenses,
+    value: activePnl.dailyExpenses,
     color: '#dc2626',
     bg: '#fee2e2',
     shadow: 'rgba(239, 68, 68, 0.2)',
@@ -140627,7 +140837,7 @@ function AdminHome() {
     })
   }, {
     title: 'Inventory / Stock Purchases',
-    value: cfoBalance.inventoryPurchasesYTD,
+    value: activeBalance.inventoryPurchasesYTD,
     color: '#7c3aed',
     bg: '#f3e8ff',
     shadow: 'rgba(124, 58, 237, 0.2)',
@@ -140641,7 +140851,7 @@ function AdminHome() {
     })
   }, {
     title: 'Payroll Expenses',
-    value: cfoPnl.payroll,
+    value: activePnl.payroll,
     color: '#2563eb',
     bg: '#dbeafe',
     shadow: 'rgba(37, 99, 235, 0.2)',
@@ -140767,17 +140977,17 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "Working Capital & Balance Sheet"))), [{
+  }, "Working Capital & Balance Sheet ", isMonthlyMode ? "(".concat(activePeriodLabel, ")") : ''))), [{
     title: 'Accounts Receivable (AR)',
-    subtitle: "".concat(cfoBalance.accountsReceivableCount, " unpaid client invoice(s)"),
-    value: cfoBalance.accountsReceivable,
+    subtitle: "".concat(activeBalance.accountsReceivableCount, " unpaid client invoice(s)").concat(isMonthlyMode ? " in ".concat(activePeriodLabel) : ''),
+    value: activeBalance.accountsReceivable,
     color: '#0284c7',
     bg: '#e0f2fe',
     metric: 'accountsReceivable'
   }, {
     title: 'Accounts Payable (AP)',
-    subtitle: "".concat(cfoBalance.accountsPayableCount, " unpaid supplier bill(s)"),
-    value: cfoBalance.accountsPayable,
+    subtitle: "".concat(activeBalance.accountsPayableCount, " unpaid supplier bill(s)").concat(isMonthlyMode ? " in ".concat(activePeriodLabel) : ''),
+    value: activeBalance.accountsPayable,
     color: '#b45309',
     bg: '#fef3c7',
     metric: 'accountsPayable'
@@ -140789,9 +140999,9 @@ function AdminHome() {
     bg: '#e0e7ff',
     metric: 'customerCredit'
   }, {
-    title: 'Credit-Account Offsets (YTD)',
+    title: isMonthlyMode ? "Credit-Account Offsets (".concat(shortMonths[selectedMonthIdx], ")") : 'Credit-Account Offsets (YTD)',
     subtitle: 'Non-cash credit applied to invoices',
-    value: cfoCash.creditApplied,
+    value: activeCash.creditApplied,
     color: '#475569',
     bg: '#f1f5f9',
     metric: 'creditApplied'
@@ -140911,12 +141121,12 @@ function AdminHome() {
       fontWeight: 'bold',
       color: '#0f172a'
     }
-  }, "VAT Statement Account (", dayjs_min_default()(date).format('YYYY'), ")"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "VAT Statement Account (", activePeriodLabel, ")"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     sx: {
       fontSize: '0.82rem',
       color: '#64748b'
     }
-  }, "Collected (TVA +): ", fmtUsd(cfoVat.collected), " \xB7 Paid (TVA -): ", fmtUsd(cfoVat.paid)))), /*#__PURE__*/react.createElement("div", {
+  }, "Collected (TVA +): ", fmtUsd(activeVat.collected), " \xB7 Paid (TVA -): ", fmtUsd(activeVat.paid)))), /*#__PURE__*/react.createElement("div", {
     style: {
       textAlign: 'right'
     }
@@ -140927,10 +141137,97 @@ function AdminHome() {
       borderRadius: '20px',
       fontWeight: 'bold',
       fontSize: '14px',
-      backgroundColor: cfoVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
-      color: cfoVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
+      backgroundColor: activeVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
+      color: activeVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
     }
-  }, fmtUsd(Math.abs(cfoVat.netVat)), " (", cfoVat.status, ")"))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, fmtUsd(Math.abs(activeVat.netVat)), " (", activeVat.status, ")"))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: periodPickerOpen,
+    onClose: () => setPeriodPickerOpen(false),
+    fullWidth: true,
+    maxWidth: "xs",
+    PaperProps: {
+      sx: {
+        borderRadius: 3.5,
+        p: 1
+      }
+    }
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      pb: 1,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => setPeriodPickerYear(y => y - 1),
+    sx: {
+      color: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      color: '#1e293b'
+    }
+  }, periodPickerYear), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => setPeriodPickerYear(y => y + 1),
+    sx: {
+      color: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(ChevronRight/* default */.A, null))), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    sx: {
+      pt: 1
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1
+  }, shortMonths.map((label, idx) => {
+    var isSel = isMonthlyMode && selectedYearNum === periodPickerYear && selectedMonthIdx === idx;
+    return /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+      item: true,
+      xs: 4,
+      key: label
+    }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+      fullWidth: true,
+      variant: isSel ? 'contained' : 'outlined',
+      onClick: () => handleSelectPeriodMonth(idx),
+      sx: {
+        borderRadius: 2,
+        py: 1,
+        fontWeight: 700,
+        textTransform: 'none',
+        backgroundColor: isSel ? '#30368a' : 'transparent',
+        borderColor: isSel ? '#30368a' : '#e2e8f0',
+        color: isSel ? '#ffffff' : '#334155',
+        '&:hover': {
+          backgroundColor: isSel ? '#202a5a' : '#f1f5f9',
+          borderColor: '#30368a'
+        }
+      }
+    }, label));
+  })), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    fullWidth: true,
+    variant: !isMonthlyMode && selectedYearNum === periodPickerYear ? 'contained' : 'outlined',
+    onClick: handleSelectPeriodYear,
+    sx: {
+      mt: 2,
+      borderRadius: 2,
+      py: 1,
+      fontWeight: 700,
+      textTransform: 'none',
+      backgroundColor: !isMonthlyMode && selectedYearNum === periodPickerYear ? '#30368a' : 'transparent',
+      borderColor: '#30368a',
+      color: !isMonthlyMode && selectedYearNum === periodPickerYear ? '#ffffff' : '#30368a'
+    }
+  }, "Full Year (", periodPickerYear, ")")), /*#__PURE__*/react.createElement(DialogActions/* default */.A, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => setPeriodPickerOpen(false),
+    sx: {
+      color: '#64748b',
+      fontWeight: 700
+    }
+  }, "Close"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     md: 6

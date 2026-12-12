@@ -5,7 +5,7 @@ import ProductionQuantityLimitsIcon from '@mui/icons-material/ProductionQuantity
 import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import { useDispatch, useSelector } from "react-redux"
 import { logOut, selectCurrentUser, setUser } from '../features/auth/authSlice';
-import { IconButton, Paper, TextField, Typography, styled, Backdrop, Modal, Box, Grid, Card, CardContent, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Button } from '@mui/material';
+import { IconButton, Paper, TextField, Typography, styled, Backdrop, Modal, Box, Grid, Card, CardContent, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Button, Chip, Dialog, DialogTitle, DialogContent, DialogActions } from '@mui/material';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -15,6 +15,8 @@ import Divider from '@mui/material/Divider';
 import Container from '@mui/material/Container';
 import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
@@ -336,6 +338,10 @@ function AdminHome() {
     const date1 = new Date()
     return date1
   });
+  const [periodMode, setPeriodMode] = useState('yearly'); // 'yearly' | 'monthly'
+  const [selectedMonthIdx, setSelectedMonthIdx] = useState(() => dayjs().month());
+  const [periodPickerOpen, setPeriodPickerOpen] = useState(false);
+  const [periodPickerYear, setPeriodPickerYear] = useState(() => dayjs().year());
   const [financialSummary, setFinancialSummary] = useState(null);
   const [chartTab, setChartTab] = useState('pnl'); // 'pnl' | 'cashflow'
   const [auditMetric, setAuditMetric] = useState('netRevenue');
@@ -1291,9 +1297,66 @@ function AdminHome() {
     setMetricType(type)
   }
 
-  const openAuditDrilldown = (metric, monthName = '') => {
+  const selectedYearNum = dayjs(date).year();
+  const isMonthlyMode = periodMode === 'monthly';
+  const activeMonthName = isMonthlyMode ? (monthsOfYear[selectedMonthIdx] || '') : '';
+  const activePeriodLabel = isMonthlyMode
+    ? `${monthsOfYear[selectedMonthIdx] || 'January'} ${selectedYearNum}`
+    : `Year ${selectedYearNum}`;
+
+  const syncYearIfChanged = (nextYear) => {
+    if (nextYear !== selectedYearNum) {
+      setDate(dayjs().year(nextYear).month(0).date(1).toDate());
+    }
+  };
+
+  const handlePrevPeriod = () => {
+    if (isMonthlyMode) {
+      if (selectedMonthIdx === 0) {
+        setSelectedMonthIdx(11);
+        syncYearIfChanged(selectedYearNum - 1);
+      } else {
+        setSelectedMonthIdx(selectedMonthIdx - 1);
+      }
+    } else {
+      syncYearIfChanged(selectedYearNum - 1);
+    }
+  };
+
+  const handleNextPeriod = () => {
+    if (isMonthlyMode) {
+      if (selectedMonthIdx === 11) {
+        setSelectedMonthIdx(0);
+        syncYearIfChanged(selectedYearNum + 1);
+      } else {
+        setSelectedMonthIdx(selectedMonthIdx + 1);
+      }
+    } else {
+      syncYearIfChanged(selectedYearNum + 1);
+    }
+  };
+
+  const handleOpenPeriodPicker = () => {
+    setPeriodPickerYear(selectedYearNum);
+    setPeriodPickerOpen(true);
+  };
+
+  const handleSelectPeriodMonth = (mIdx) => {
+    setSelectedMonthIdx(mIdx);
+    setPeriodMode('monthly');
+    syncYearIfChanged(periodPickerYear);
+    setPeriodPickerOpen(false);
+  };
+
+  const handleSelectPeriodYear = () => {
+    setPeriodMode('yearly');
+    syncYearIfChanged(periodPickerYear);
+    setPeriodPickerOpen(false);
+  };
+
+  const openAuditDrilldown = (metric, monthName) => {
     setAuditMetric(metric);
-    setAuditMonth(monthName || '');
+    setAuditMonth(monthName !== undefined ? (monthName || '') : activeMonthName);
     setShowInfo(16);
   };
 
@@ -1311,7 +1374,7 @@ function AdminHome() {
     netRevenue: 0, grossRevenue: 0, cogs: 0, grossProfit: 0, grossMarginPct: 0,
     dailyExpenses: 0, dailyExpensesGross: 0, payroll: 0, opex: 0, netProfit: 0, netMarginPct: 0,
     monthly: {
-      netRevenue: zeroMonthly, cogs: zeroMonthly, dailyExpenses: zeroMonthly,
+      netRevenue: zeroMonthly, grossRevenue: zeroMonthly, cogs: zeroMonthly, dailyExpenses: zeroMonthly,
       payroll: zeroMonthly, opex: zeroMonthly, netProfit: zeroMonthly
     }
   };
@@ -1323,14 +1386,17 @@ function AdminHome() {
     }
   };
   const cfoBalance = financialSummary?.balanceSheet || {
-    accountsReceivable: 0, accountsReceivableCount: 0,
+    accountsReceivable: 0, accountsReceivableCurrent: 0, accountsReceivableOverdue: 0, accountsReceivableCount: 0,
     accountsPayable: 0, accountsPayableCount: 0,
     customerCreditLiability: 0, customerCreditCount: 0,
     inventoryPurchasesYTD: 0, inventoryPurchasesCount: 0,
-    monthlyInventoryPurchases: zeroMonthly
+    monthlyInventoryPurchases: zeroMonthly,
+    monthlyAccountsReceivable: zeroMonthly.map((m) => ({ ...m, current: 0, overdue: 0, count: 0 })),
+    monthlyAccountsPayable: zeroMonthly.map((m) => ({ ...m, count: 0 }))
   };
   const cfoVat = financialSummary?.vat || {
-    collected: 0, paid: 0, netVat: 0, status: 'Due'
+    collected: 0, paid: 0, netVat: 0, status: 'Due',
+    monthly: { collected: zeroMonthly, paid: zeroMonthly }
   };
   const cfoServicesCustom = financialSummary?.servicesAndCustom || {
     revenue: 0, cost: 0, grossProfit: 0, marginPct: 0,
@@ -1339,18 +1405,91 @@ function AdminHome() {
     customRevenue: 0, customCost: 0, customLineCount: 0
   };
 
+  // Canonical Active Period Projection (Year vs Selected Month — Rule 171)
+  const activePnl = (() => {
+    if (!isMonthlyMode) return cfoPnl;
+    const m = cfoPnl.monthly || {};
+    const netRev = Number(m.netRevenue?.[selectedMonthIdx]?.total) || 0;
+    const grossRev = Number(m.grossRevenue?.[selectedMonthIdx]?.total) || 0;
+    const cogsVal = Number(m.cogs?.[selectedMonthIdx]?.total) || 0;
+    const gpVal = netRev - cogsVal;
+    const dailyExp = Number(m.dailyExpenses?.[selectedMonthIdx]?.total) || 0;
+    const payrollVal = Number(m.payroll?.[selectedMonthIdx]?.total) || 0;
+    const opexVal = dailyExp + payrollVal;
+    const netProfitVal = gpVal - opexVal;
+    return {
+      ...cfoPnl,
+      netRevenue: netRev,
+      grossRevenue: grossRev,
+      cogs: cogsVal,
+      grossProfit: gpVal,
+      grossMarginPct: netRev > 0 ? (gpVal / netRev) * 100 : 0,
+      dailyExpenses: dailyExp,
+      payroll: payrollVal,
+      opex: opexVal,
+      netProfit: netProfitVal,
+      netMarginPct: netRev > 0 ? (netProfitVal / netRev) * 100 : 0
+    };
+  })();
+
+  const activeCash = (() => {
+    if (!isMonthlyMode) return cfoCash;
+    const m = cfoCash.monthly || {};
+    return {
+      ...cfoCash,
+      cashIn: Number(m.cashIn?.[selectedMonthIdx]?.total) || 0,
+      creditApplied: Number(m.creditApplied?.[selectedMonthIdx]?.total) || 0,
+      cashOut: Number(m.cashOut?.[selectedMonthIdx]?.total) || 0,
+      supplierPayments: Number(m.supplierPayments?.[selectedMonthIdx]?.total) || 0,
+      dailyExpensesCash: Number(m.dailyExpensesCash?.[selectedMonthIdx]?.total) || 0,
+      payrollCash: Number(m.payrollCash?.[selectedMonthIdx]?.total) || 0,
+      netCashFlow: Number(m.netCashFlow?.[selectedMonthIdx]?.total) || 0
+    };
+  })();
+
+  const activeBalance = (() => {
+    if (!isMonthlyMode) return cfoBalance;
+    const mAr = (cfoBalance.monthlyAccountsReceivable || [])[selectedMonthIdx] || { total: 0, current: 0, overdue: 0, count: 0 };
+    const mAp = (cfoBalance.monthlyAccountsPayable || [])[selectedMonthIdx] || { total: 0, count: 0 };
+    const mInvPur = (cfoBalance.monthlyInventoryPurchases || [])[selectedMonthIdx] || { total: 0 };
+    return {
+      ...cfoBalance,
+      accountsReceivable: Number(mAr.total) || 0,
+      accountsReceivableCurrent: Number(mAr.current) || 0,
+      accountsReceivableOverdue: Number(mAr.overdue) || 0,
+      accountsReceivableCount: Number(mAr.count) || 0,
+      accountsPayable: Number(mAp.total) || 0,
+      accountsPayableCount: Number(mAp.count) || 0,
+      inventoryPurchasesYTD: Number(mInvPur.total) || 0
+    };
+  })();
+
+  const activeVat = (() => {
+    if (!isMonthlyMode) return cfoVat;
+    const col = Number(cfoVat.monthly?.collected?.[selectedMonthIdx]?.total) || 0;
+    const pd = Number(cfoVat.monthly?.paid?.[selectedMonthIdx]?.total) || 0;
+    const net = col - pd;
+    return {
+      ...cfoVat,
+      collected: col,
+      paid: pd,
+      netVat: net,
+      status: net >= 0 ? 'Due' : 'Credit'
+    };
+  })();
+
   const executiveDonutData = chartTab === 'pnl'
     ? [
-        { label: 'COGS', value: Math.max(0, cfoPnl.cogs), color: '#f59e0b' },
-        { label: 'Daily Expenses', value: Math.max(0, cfoPnl.dailyExpenses), color: '#dc2626' },
-        { label: 'Payroll', value: Math.max(0, cfoPnl.payroll), color: '#2563eb' },
-        { label: 'Net Profit', value: Math.max(0, cfoPnl.netProfit), color: '#16a34a' },
+        { label: 'COGS', value: Math.max(0, activePnl.cogs), color: '#f59e0b' },
+        { label: 'Daily Expenses', value: Math.max(0, activePnl.dailyExpenses), color: '#dc2626' },
+        { label: 'Payroll', value: Math.max(0, activePnl.payroll), color: '#2563eb' },
+        { label: 'Net Profit', value: Math.max(0, activePnl.netProfit), color: '#16a34a' },
       ].filter(s => s.value > 0)
     : [
-        { label: 'True Cash In', value: Math.max(0, cfoCash.cashIn), color: '#059669' },
-        { label: 'Daily Exp. Out', value: Math.max(0, cfoCash.dailyExpensesCash), color: '#dc2626' },
-        { label: 'Supplier Paid', value: Math.max(0, cfoCash.supplierPayments), color: '#7c3aed' },
-        { label: 'Payroll Paid', value: Math.max(0, cfoCash.payrollCash), color: '#2563eb' },
+        { label: 'True Cash In', value: Math.max(0, activeCash.cashIn), color: '#059669' },
+        { label: 'Daily Exp. Out', value: Math.max(0, activeCash.dailyExpensesCash), color: '#dc2626' },
+        { label: 'Supplier Paid', value: Math.max(0, activeCash.supplierPayments), color: '#7c3aed' },
+        { label: 'Payroll Paid', value: Math.max(0, activeCash.payrollCash), color: '#2563eb' },
       ].filter(s => s.value > 0);
   const safeExecutiveDonutData = executiveDonutData.length > 0
     ? executiveDonutData
@@ -1592,11 +1731,26 @@ function AdminHome() {
                                     >
                                       Cash Flow
                                     </Button>
-                                    <span style={{ padding: '5px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', backgroundColor: '#e0e7ff', color: '#3730a3' }}>
-                                      Year {dayjs(date).format('YYYY')}
+                                    <span
+                                      onClick={handleOpenPeriodPicker}
+                                      style={{ padding: '5px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', backgroundColor: isMonthlyMode ? '#30368a' : '#e0e7ff', color: isMonthlyMode ? '#ffffff' : '#3730a3', cursor: 'pointer' }}
+                                    >
+                                      {activePeriodLabel}
                                     </span>
                                   </div>
                                 </div>
+                                {isMonthlyMode && (
+                                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, mb: 1, px: 1.5, py: 0.75, borderRadius: 2, backgroundColor: '#eef2ff', border: '1px solid #c7d2fe' }}>
+                                    <Typography sx={{ fontSize: '0.8rem', fontWeight: 700, color: '#30368a' }}>
+                                      Active Month Highlighted: {activePeriodLabel} ({shortMonths[selectedMonthIdx]})
+                                    </Typography>
+                                    <Typography sx={{ fontSize: '0.78rem', fontWeight: 700, color: '#1e293b' }}>
+                                      {chartTab === 'pnl'
+                                        ? `Rev: ${fmtUsd(activePnl.netRevenue)} · COGS: ${fmtUsd(activePnl.cogs)} · OpEx: ${fmtUsd(activePnl.opex)} · Net Profit: ${fmtUsd(activePnl.netProfit)}`
+                                        : `Cash In: ${fmtUsd(activeCash.cashIn)} · Cash Out: ${fmtUsd(activeCash.cashOut)} · Net Flow: ${fmtUsd(activeCash.netCashFlow)}`}
+                                    </Typography>
+                                  </Box>
+                                )}
                                 <div ref={mainChartContainerRef} style={{ width: '100%', overflowX: 'auto' }}>
                                   <LineChart
                                     width={Math.max(mainChartWidth, 640)}
@@ -1614,11 +1768,12 @@ function AdminHome() {
                                     ]}
                                     xAxis={[{
                                       scaleType: 'point',
-                                      data: shortMonths,
+                                      data: shortMonths.map((m, idx) => (isMonthlyMode && idx === selectedMonthIdx ? `[${m}]` : m)),
                                       tickLabelInterval: () => true
                                     }]}
                                     onAxisClick={(e, axisData) => {
-                                      const idx = shortMonths.indexOf(axisData?.axisValue);
+                                      const cleanedVal = String(axisData?.axisValue || '').replace(/^\[|\]$/g, '');
+                                      const idx = shortMonths.indexOf(cleanedVal);
                                       const fullMonth = idx >= 0 ? monthsOfYear[idx] : '';
                                       openAuditDrilldown(chartTab === 'pnl' ? 'netProfit' : 'netCashFlow', fullMonth);
                                     }}
@@ -1631,21 +1786,76 @@ function AdminHome() {
                             <Grid item xs={12} lg={4}>
                               <Card sx={{ width: '100%', height: '100%', minHeight: '430px', borderRadius: '16px', boxShadow: '0 4px 20px -2px rgba(0,0,0,0.06)', border: '1px solid #e2e8f0', p: 2.5, backgroundColor: '#ffffff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                                 <div>
-                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
                                     <Typography sx={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#0f172a' }}>Executive Summary</Typography>
-                                    <LocalizationProvider dateAdapter={AdapterDayjs}>
-                                      <DatePicker
-                                        required
-                                        name='date'
-                                        value={dayjs(date)}
-                                        onChange={(date) => setDate(date)}
-                                        format='YYYY'
-                                        label='Select Year'
-                                        views={['year']}
-                                        slotProps={{ textField: { size: 'small', sx: { width: 138 } } }}
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                                      <Chip
+                                        label="Month"
+                                        size="small"
+                                        onClick={() => setPeriodMode('monthly')}
+                                        sx={{
+                                          backgroundColor: isMonthlyMode ? '#30368a' : '#f1f5f9',
+                                          color: isMonthlyMode ? '#ffffff' : '#64748b',
+                                          fontWeight: 700,
+                                          fontSize: '0.72rem',
+                                          height: 24,
+                                          cursor: 'pointer'
+                                        }}
                                       />
-                                    </LocalizationProvider>
+                                      <Chip
+                                        label="Year"
+                                        size="small"
+                                        onClick={() => setPeriodMode('yearly')}
+                                        sx={{
+                                          backgroundColor: !isMonthlyMode ? '#30368a' : '#f1f5f9',
+                                          color: !isMonthlyMode ? '#ffffff' : '#64748b',
+                                          fontWeight: 700,
+                                          fontSize: '0.72rem',
+                                          height: 24,
+                                          cursor: 'pointer'
+                                        }}
+                                      />
+                                    </Box>
                                   </div>
+                                  {/* Interactive < Month YYYY > Period Bar matching Mobile */}
+                                  <Box
+                                    sx={{
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'space-between',
+                                      backgroundColor: '#f8fafc',
+                                      border: '1px solid #e2e8f0',
+                                      borderRadius: '10px',
+                                      px: 0.5,
+                                      py: 0.3,
+                                      mb: 1
+                                    }}
+                                  >
+                                    <IconButton size="small" onClick={handlePrevPeriod} sx={{ color: '#30368a' }} aria-label="Previous Period">
+                                      <ChevronLeftIcon fontSize="small" />
+                                    </IconButton>
+                                    <Box
+                                      onClick={handleOpenPeriodPicker}
+                                      sx={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 0.4,
+                                        cursor: 'pointer',
+                                        px: 1.2,
+                                        py: 0.3,
+                                        borderRadius: 1.5,
+                                        '&:hover': { backgroundColor: '#eef2ff' }
+                                      }}
+                                    >
+                                      <Typography sx={{ fontSize: '0.86rem', fontWeight: 800, color: '#1e293b' }}>
+                                        {activePeriodLabel}
+                                      </Typography>
+                                      <ExpandMoreIcon sx={{ fontSize: 17, color: '#30368a' }} />
+                                    </Box>
+                                    <IconButton size="small" onClick={handleNextPeriod} sx={{ color: '#30368a' }} aria-label="Next Period">
+                                      <ChevronRightIcon fontSize="small" />
+                                    </IconButton>
+                                  </Box>
                                   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', my: 0.5 }}>
                                     <PieChart
                                       series={[
@@ -1665,14 +1875,14 @@ function AdminHome() {
                                   </div>
                                   <Divider sx={{ my: 1 }} />
                                   <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
-                                    Accrual Profit &amp; Loss (Year {dayjs(date).format('YYYY')})
+                                    Accrual Profit &amp; Loss ({activePeriodLabel})
                                   </Typography>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', marginBottom: '10px' }}>
                                     {[
-                                      { label: 'Net Revenue (Excl. VAT)', sub: `Gross Billed (Incl. VAT): ${fmtUsd(cfoPnl.grossRevenue)}`, value: cfoPnl.netRevenue, color: '#16a34a', bg: '#dcfce7', metric: 'netRevenue' },
-                                      { label: 'Direct Costs / COGS', value: cfoPnl.cogs, color: '#d97706', bg: '#fef3c7', metric: 'cogs' },
-                                      { label: 'Operating Expenses (OpEx)', value: cfoPnl.opex, color: '#dc2626', bg: '#fee2e2', metric: 'opex' },
-                                      { label: `Net Profit (${cfoPnl.netMarginPct.toFixed(1)}% Margin)`, value: cfoPnl.netProfit, color: cfoPnl.netProfit >= 0 ? '#2563eb' : '#dc2626', bg: '#dbeafe', metric: 'netProfit' },
+                                      { label: 'Net Revenue (Excl. VAT)', sub: `Gross Billed (Incl. VAT): ${fmtUsd(activePnl.grossRevenue)}`, value: activePnl.netRevenue, color: '#16a34a', bg: '#dcfce7', metric: 'netRevenue' },
+                                      { label: 'Direct Costs / COGS', value: activePnl.cogs, color: '#d97706', bg: '#fef3c7', metric: 'cogs' },
+                                      { label: 'Operating Expenses (OpEx)', value: activePnl.opex, color: '#dc2626', bg: '#fee2e2', metric: 'opex' },
+                                      { label: `Net Profit (${Number(activePnl.netMarginPct || 0).toFixed(1)}% Margin)`, value: activePnl.netProfit, color: activePnl.netProfit >= 0 ? '#2563eb' : '#dc2626', bg: '#dbeafe', metric: 'netProfit' },
                                     ].map((row) => (
                                       <div
                                         key={row.label}
@@ -1701,13 +1911,13 @@ function AdminHome() {
                                     ))}
                                   </div>
                                   <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.6px', mb: 0.5 }}>
-                                    Cash Flow Statement (Strict Liquidity)
+                                    Cash Flow Statement ({activePeriodLabel})
                                   </Typography>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                                     {[
-                                      { label: 'True Cash In', value: cfoCash.cashIn, color: '#059669', bg: '#d1fae5', metric: 'cashIn' },
-                                      { label: 'True Cash Out', value: cfoCash.cashOut, color: '#e11d48', bg: '#ffe4e6', metric: 'cashOut' },
-                                      { label: 'Net Cash Flow', value: cfoCash.netCashFlow, color: cfoCash.netCashFlow >= 0 ? '#059669' : '#dc2626', bg: '#fef3c7', metric: 'netCashFlow' },
+                                      { label: 'True Cash In', value: activeCash.cashIn, color: '#059669', bg: '#d1fae5', metric: 'cashIn' },
+                                      { label: 'True Cash Out', value: activeCash.cashOut, color: '#e11d48', bg: '#ffe4e6', metric: 'cashOut' },
+                                      { label: 'Net Cash Flow', value: activeCash.netCashFlow, color: activeCash.netCashFlow >= 0 ? '#059669' : '#dc2626', bg: '#fef3c7', metric: 'netCashFlow' },
                                     ].map((row) => (
                                       <div
                                         key={row.label}
@@ -1736,10 +1946,10 @@ function AdminHome() {
 
                             {/* 4 Synchronized 12-Month Sparkline KPI Cards (Jan-Dec) */}
                             {[
-                              { title: 'True Cash In (Liquidity)', value: cfoCash.cashIn, color: '#059669', bg: '#d1fae5', shadow: 'rgba(16, 185, 129, 0.2)', data: cfoCash.monthly.cashIn, metric: 'cashIn', icon: <MonetizationOn sx={{ color: '#059669', fontSize: '24px' }} /> },
-                              { title: 'Daily Expenses (OpEx)', value: cfoPnl.dailyExpenses, color: '#dc2626', bg: '#fee2e2', shadow: 'rgba(239, 68, 68, 0.2)', data: cfoPnl.monthly.dailyExpenses, metric: 'dailyExpenses', icon: <ShoppingBagOutlined sx={{ color: '#dc2626', fontSize: '24px' }} /> },
-                              { title: 'Inventory / Stock Purchases', value: cfoBalance.inventoryPurchasesYTD, color: '#7c3aed', bg: '#f3e8ff', shadow: 'rgba(124, 58, 237, 0.2)', data: cfoBalance.monthlyInventoryPurchases, metric: 'inventoryPurchases', icon: <ShoppingCart sx={{ color: '#7c3aed', fontSize: '24px' }} /> },
-                              { title: 'Payroll Expenses', value: cfoPnl.payroll, color: '#2563eb', bg: '#dbeafe', shadow: 'rgba(37, 99, 235, 0.2)', data: cfoPnl.monthly.payroll, metric: 'payrollAccrual', icon: <Payment sx={{ color: '#2563eb', fontSize: '24px' }} /> },
+                              { title: 'True Cash In (Liquidity)', value: activeCash.cashIn, color: '#059669', bg: '#d1fae5', shadow: 'rgba(16, 185, 129, 0.2)', data: cfoCash.monthly.cashIn, metric: 'cashIn', icon: <MonetizationOn sx={{ color: '#059669', fontSize: '24px' }} /> },
+                              { title: 'Daily Expenses (OpEx)', value: activePnl.dailyExpenses, color: '#dc2626', bg: '#fee2e2', shadow: 'rgba(239, 68, 68, 0.2)', data: cfoPnl.monthly.dailyExpenses, metric: 'dailyExpenses', icon: <ShoppingBagOutlined sx={{ color: '#dc2626', fontSize: '24px' }} /> },
+                              { title: 'Inventory / Stock Purchases', value: activeBalance.inventoryPurchasesYTD, color: '#7c3aed', bg: '#f3e8ff', shadow: 'rgba(124, 58, 237, 0.2)', data: cfoBalance.monthlyInventoryPurchases, metric: 'inventoryPurchases', icon: <ShoppingCart sx={{ color: '#7c3aed', fontSize: '24px' }} /> },
+                              { title: 'Payroll Expenses', value: activePnl.payroll, color: '#2563eb', bg: '#dbeafe', shadow: 'rgba(37, 99, 235, 0.2)', data: cfoPnl.monthly.payroll, metric: 'payrollAccrual', icon: <Payment sx={{ color: '#2563eb', fontSize: '24px' }} /> },
                             ].map((kpi) => (
                               <Grid item xs={12} sm={6} lg={3} key={kpi.metric}>
                                 <Card
@@ -1787,14 +1997,16 @@ function AdminHome() {
                             <Grid item xs={12}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px', marginBottom: '4px' }}>
                                 <AccountBalance sx={{ color: '#0f172a', fontSize: '24px' }} />
-                                <Typography sx={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#0f172a' }}>Working Capital &amp; Balance Sheet</Typography>
+                                <Typography sx={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#0f172a' }}>
+                                  Working Capital &amp; Balance Sheet {isMonthlyMode ? `(${activePeriodLabel})` : ''}
+                                </Typography>
                               </div>
                             </Grid>
                             {[
-                              { title: 'Accounts Receivable (AR)', subtitle: `${cfoBalance.accountsReceivableCount} unpaid client invoice(s)`, value: cfoBalance.accountsReceivable, color: '#0284c7', bg: '#e0f2fe', metric: 'accountsReceivable' },
-                              { title: 'Accounts Payable (AP)', subtitle: `${cfoBalance.accountsPayableCount} unpaid supplier bill(s)`, value: cfoBalance.accountsPayable, color: '#b45309', bg: '#fef3c7', metric: 'accountsPayable' },
+                              { title: 'Accounts Receivable (AR)', subtitle: `${activeBalance.accountsReceivableCount} unpaid client invoice(s)${isMonthlyMode ? ` in ${activePeriodLabel}` : ''}`, value: activeBalance.accountsReceivable, color: '#0284c7', bg: '#e0f2fe', metric: 'accountsReceivable' },
+                              { title: 'Accounts Payable (AP)', subtitle: `${activeBalance.accountsPayableCount} unpaid supplier bill(s)${isMonthlyMode ? ` in ${activePeriodLabel}` : ''}`, value: activeBalance.accountsPayable, color: '#b45309', bg: '#fef3c7', metric: 'accountsPayable' },
                               { title: 'Customer Credit Liability', subtitle: `${cfoBalance.customerCreditCount} live canonical balance(s)`, value: cfoBalance.customerCreditLiability, color: '#0d47a1', bg: '#e0e7ff', metric: 'customerCredit' },
-                              { title: 'Credit-Account Offsets (YTD)', subtitle: 'Non-cash credit applied to invoices', value: cfoCash.creditApplied, color: '#475569', bg: '#f1f5f9', metric: 'creditApplied' },
+                              { title: isMonthlyMode ? `Credit-Account Offsets (${shortMonths[selectedMonthIdx]})` : 'Credit-Account Offsets (YTD)', subtitle: 'Non-cash credit applied to invoices', value: activeCash.creditApplied, color: '#475569', bg: '#f1f5f9', metric: 'creditApplied' },
                             ].map((wc) => (
                               <Grid item xs={12} sm={6} lg={3} key={wc.metric}>
                                 <Card
@@ -1843,9 +2055,9 @@ function AdminHome() {
                                       <AccountBalance sx={{ color: '#ffffff', fontSize: '26px' }} />
                                     </div>
                                     <div>
-                                      <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>VAT Statement Account ({dayjs(date).format('YYYY')})</Typography>
+                                      <Typography sx={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#0f172a' }}>VAT Statement Account ({activePeriodLabel})</Typography>
                                       <Typography sx={{ fontSize: '0.82rem', color: '#64748b' }}>
-                                        Collected (TVA +): {fmtUsd(cfoVat.collected)} · Paid (TVA -): {fmtUsd(cfoVat.paid)}
+                                        Collected (TVA +): {fmtUsd(activeVat.collected)} · Paid (TVA -): {fmtUsd(activeVat.paid)}
                                       </Typography>
                                     </div>
                                   </div>
@@ -1856,15 +2068,89 @@ function AdminHome() {
                                       borderRadius: '20px',
                                       fontWeight: 'bold',
                                       fontSize: '14px',
-                                      backgroundColor: cfoVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
-                                      color: cfoVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
+                                      backgroundColor: activeVat.netVat >= 0 ? '#dbeafe' : '#fee2e2',
+                                      color: activeVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
                                     }}>
-                                      {fmtUsd(Math.abs(cfoVat.netVat))} ({cfoVat.status})
+                                      {fmtUsd(Math.abs(activeVat.netVat))} ({activeVat.status})
                                     </span>
                                   </div>
                                 </div>
                               </Card>
                             </Grid>
+
+                            {/* Interactive Month / Year Picker Dialog (matches Mobile) */}
+                            <Dialog
+                              open={periodPickerOpen}
+                              onClose={() => setPeriodPickerOpen(false)}
+                              fullWidth
+                              maxWidth="xs"
+                              PaperProps={{ sx: { borderRadius: 3.5, p: 1 } }}
+                            >
+                              <DialogTitle sx={{ pb: 1, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <IconButton size="small" onClick={() => setPeriodPickerYear((y) => y - 1)} sx={{ color: '#30368a' }}>
+                                  <ChevronLeftIcon />
+                                </IconButton>
+                                <Typography variant="h6" sx={{ fontWeight: 800, color: '#1e293b' }}>
+                                  {periodPickerYear}
+                                </Typography>
+                                <IconButton size="small" onClick={() => setPeriodPickerYear((y) => y + 1)} sx={{ color: '#30368a' }}>
+                                  <ChevronRightIcon />
+                                </IconButton>
+                              </DialogTitle>
+                              <DialogContent sx={{ pt: 1 }}>
+                                <Grid container spacing={1}>
+                                  {shortMonths.map((label, idx) => {
+                                    const isSel = isMonthlyMode && selectedYearNum === periodPickerYear && selectedMonthIdx === idx;
+                                    return (
+                                      <Grid item xs={4} key={label}>
+                                        <Button
+                                          fullWidth
+                                          variant={isSel ? 'contained' : 'outlined'}
+                                          onClick={() => handleSelectPeriodMonth(idx)}
+                                          sx={{
+                                            borderRadius: 2,
+                                            py: 1,
+                                            fontWeight: 700,
+                                            textTransform: 'none',
+                                            backgroundColor: isSel ? '#30368a' : 'transparent',
+                                            borderColor: isSel ? '#30368a' : '#e2e8f0',
+                                            color: isSel ? '#ffffff' : '#334155',
+                                            '&:hover': {
+                                              backgroundColor: isSel ? '#202a5a' : '#f1f5f9',
+                                              borderColor: '#30368a'
+                                            }
+                                          }}
+                                        >
+                                          {label}
+                                        </Button>
+                                      </Grid>
+                                    );
+                                  })}
+                                </Grid>
+                                <Button
+                                  fullWidth
+                                  variant={!isMonthlyMode && selectedYearNum === periodPickerYear ? 'contained' : 'outlined'}
+                                  onClick={handleSelectPeriodYear}
+                                  sx={{
+                                    mt: 2,
+                                    borderRadius: 2,
+                                    py: 1,
+                                    fontWeight: 700,
+                                    textTransform: 'none',
+                                    backgroundColor: !isMonthlyMode && selectedYearNum === periodPickerYear ? '#30368a' : 'transparent',
+                                    borderColor: '#30368a',
+                                    color: !isMonthlyMode && selectedYearNum === periodPickerYear ? '#ffffff' : '#30368a'
+                                  }}
+                                >
+                                  Full Year ({periodPickerYear})
+                                </Button>
+                              </DialogContent>
+                              <DialogActions>
+                                <Button onClick={() => setPeriodPickerOpen(false)} sx={{ color: '#64748b', fontWeight: 700 }}>
+                                  Close
+                                </Button>
+                              </DialogActions>
+                            </Dialog>
                             <Grid item xs={12} md={6}>
                               <Card
                                 sx={{

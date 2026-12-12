@@ -153,7 +153,9 @@ function MobileDashboardContent() {
   const [loading, setLoading] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState(dayjs());
   const [viewMode, setViewMode] = useState('monthly'); // 'monthly' | 'yearly'
-  const [rawData, setRawData] = useState({ invoices: [], expenses: [], payments: [], pos: [], itemPurchases: [], payroll: [] });
+  const [financialSummary, setFinancialSummary] = useState(null);
+  const [recentInvoices, setRecentInvoices] = useState([]);
+  const selectedYear = selectedMonth.year();
 
   const [systemRate, setSystemRate] = useState(() => {
     try {
@@ -172,12 +174,16 @@ function MobileDashboardContent() {
 
   const [metrics, setMetrics] = useState({
     totalRevenue: 0,
+    grossRevenue: 0,
+    cogs: 0,
     totalExpenses: 0,
+    inventoryPurchases: 0,
     currentReceivables: 0,
     overdueReceivables: 0,
     cashIn: 0,
     cashOut: 0,
     netIncome: 0,
+    netMarginPct: 0,
     recentInvoices: []
   });
 
@@ -284,7 +290,7 @@ function MobileDashboardContent() {
 
   const canCreate = (mod) => canAccessModule(user?.data, grantAccess, mod, 'create');
 
-  // ONLY fetch executive financial collections (invoices, expenses, payments, pos, itemPurchases, payroll) for CEO or Superuser!
+  // ONLY fetch canonical executive financial summary for CEO or Superuser (Rule 171: 100% aligned with Desktop)
   useEffect(() => {
     if (!isSuperOrCEO) {
       setLoading(false);
@@ -294,33 +300,21 @@ function MobileDashboardContent() {
     let isMounted = true;
     const fetchDashboardData = async () => {
       try {
-        const [resInvoice, resPos, resExpense, resPurchase, resPayroll, resPayment] = await Promise.all([
-          cachedGet(`${ENDPOINT_URL}/invoice?summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/pos?summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/expense?summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/itemPurchase?summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/payRoll`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/payment`).catch(() => ({ data: { data: [] } }))
+        const activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
+        const [resSummary, resRecent] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/dashboard/financial-summary?year=${encodeURIComponent(selectedYear)}&branchId=${encodeURIComponent(activeBranch)}`).catch(() => ({ data: { data: null } })),
+          cachedGet(`${ENDPOINT_URL}/invoice-Information?page=1&limit=5&branchId=${encodeURIComponent(activeBranch)}`).catch(() => ({ data: { itemI: [] } }))
         ]);
 
         if (!isMounted) return;
 
-        const activeBranch = localStorage.getItem('selectedBranch') || 'HQ';
-        const rawInvoices = Array.isArray(resInvoice?.data?.data) ? resInvoice.data.data : [];
-        const rawPos = Array.isArray(resPos?.data?.data) ? resPos.data.data : [];
-        const rawExpenses = Array.isArray(resExpense?.data?.data) ? resExpense.data.data : [];
-        const rawPurchases = Array.isArray(resPurchase?.data?.data) ? resPurchase.data.data : [];
-        const rawPayroll = Array.isArray(resPayroll?.data?.data) ? resPayroll.data.data : [];
-        const rawPayments = Array.isArray(resPayment?.data?.data) ? resPayment.data.data : [];
-
-        const invoices = rawInvoices.filter(inv => !inv?.branchId && !inv?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || inv.branchId === activeBranch || inv.branch === activeBranch);
-        const pos = rawPos.filter(p => !p?.branchId && !p?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || p.branchId === activeBranch || p.branch === activeBranch);
-        const expenses = rawExpenses.filter(exp => !exp?.branchId && !exp?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || exp.branchId === activeBranch || exp.branch === activeBranch);
-        const itemPurchases = rawPurchases.filter(pur => !pur?.branchId && !pur?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || pur.branchId === activeBranch || pur.branch === activeBranch);
-        const payroll = rawPayroll.filter(pay => !pay?.branchId && !pay?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || pay.branchId === activeBranch || pay.branch === activeBranch);
-        const payments = rawPayments.filter(p => !p?.branchId && !p?.branch || activeBranch === 'ALL' || activeBranch === 'HQ' || p.branchId === activeBranch || p.branch === activeBranch);
-
-        setRawData({ invoices, pos, expenses, itemPurchases, payroll, payments });
+        if (resSummary?.data?.data) {
+          setFinancialSummary(resSummary.data.data);
+        }
+        const latestList = Array.isArray(resRecent?.data?.itemI)
+          ? resRecent.data.itemI
+          : (Array.isArray(resRecent?.data?.data) ? resRecent.data.data : []);
+        setRecentInvoices(latestList.slice(0, 5));
       } catch (err) {
         console.error('Error in mobile dashboard fetch:', err);
       } finally {
@@ -330,150 +324,72 @@ function MobileDashboardContent() {
 
     fetchDashboardData();
     return () => { isMounted = false; };
-  }, [isSuperOrCEO]);
+  }, [isSuperOrCEO, selectedYear]);
 
+  // Project canonical financialSummary into Month or Year mode (identical to Desktop AdminHome.js)
   useEffect(() => {
-    const isCurrentPeriod = (item) => {
-      const d = parseItemDate(item);
-      if (!d) return false;
-      if (viewMode === 'monthly') {
-        return d.isSame(selectedMonth, 'month') && d.isSame(selectedMonth, 'year');
-      }
-      return d.isSame(selectedMonth, 'year');
-    };
+    const mIdx = selectedMonth.month();
+    const isMonthly = viewMode === 'monthly';
+    const pnl = financialSummary?.pnl || {};
+    const cash = financialSummary?.cashFlow || {};
+    const bal = financialSummary?.balanceSheet || {};
 
-    const rateNum = (!isNaN(parseFloat(systemRate)) && parseFloat(systemRate) > 0) ? parseFloat(systemRate) : 1;
-
-    // 1. REVENUE (Accrual Basis - Total Invoice Amount + POS Shop Sales)
-    let revenue = 0;
-    (rawData.invoices || []).forEach((inv) => {
-      if (!inv || !isCurrentPeriod(inv)) return;
-      if (inv.status && ['Draft', 'Decline', 'Void', 'Free of Charge'].includes(inv.status)) return;
-      revenue += parseFloat(inv.totalInvoice || inv.totalAmount || inv.total || 0);
-    });
-
-    (rawData.pos || []).forEach((p) => {
-      if (!p || !isCurrentPeriod(p)) return;
-      const posRate = parseFloat(p.rate) || rateNum;
-      const posTotal = parseFloat(p.totalInvoice || p.TotalAmountPaid || 0);
-      revenue += posTotal / posRate;
-    });
-
-    // 2. EXPENSES (Accrual Operating Expenses = Daily Expenses + Item Purchases + Payroll)
-    let totalDailyExpenses = 0;
-    (rawData.expenses || []).forEach((exp) => {
-      if (!exp || !isCurrentPeriod(exp)) return;
-      const expTotal = exp.total !== undefined && exp.total !== null && exp.total !== '' 
-        ? parseFloat(exp.total) 
-        : (exp.rate && exp.amount ? parseFloat(exp.amount) / parseFloat(exp.rate) : parseFloat(exp.amount || 0));
-      totalDailyExpenses += (isNaN(expTotal) ? 0 : expTotal);
-    });
-
-    let totalItemPurchases = 0;
-    (rawData.itemPurchases || []).forEach((pur) => {
-      if (!pur || !isCurrentPeriod(pur)) return;
-      const purTotal = parseFloat(pur.totalUSD !== undefined ? pur.totalUSD : (pur.total !== undefined ? pur.total : (pur.amount || 0)));
-      totalItemPurchases += (isNaN(purTotal) ? 0 : purTotal);
-    });
-
-    let totalPayroll = 0;
-    (rawData.payroll || []).forEach((pay) => {
-      if (!pay || !isCurrentPeriod(pay)) return;
-      totalPayroll += parseFloat(pay.totalPaidDollars || 0);
-    });
-
-    const totalExp = totalDailyExpenses + totalItemPurchases + totalPayroll;
-
-    // 3. CASH IN (Applied Payments + POS Cash Collections)
-    let totalCashIn = 0;
-    (rawData.payments || []).forEach((p) => {
-      if (!p || !isCurrentPeriod(p)) return;
-      if (p.status === 'Voided') return;
-
-      // Business Rule: Advanced Payment (Credit) does not count as Cash In until applied to an invoice
-      const isAdvancedPayment = (p.transactionType !== 'POS') && (p.TotalAmount?.length === 0 || !p.TotalAmount) && (parseFloat(p.remaining || p.credit || 0) > 0);
-      if (isAdvancedPayment) return false;
-
-      const appliedTotal = (Array.isArray(p.TotalAmount) && p.TotalAmount.length > 0)
-        ? p.TotalAmount.reduce((s, it) => s + parseFloat(it?.total || it?.amount || 0), 0)
-        : parseFloat(p.amount || 0);
-
-      const val = isFinite(appliedTotal) ? appliedTotal : 0;
-      totalCashIn += p.transactionType === 'Refund' ? -val : val;
-    });
-
-    (rawData.pos || []).forEach((p) => {
-      if (!p || !isCurrentPeriod(p)) return;
-      if (String(p.status || '').toLowerCase() !== 'paid') return;
-      const posRate = parseFloat(p.rate) || rateNum;
-      totalCashIn += parseFloat(p.TotalAmountPaid || 0) / posRate;
-    });
-
-    // 4. CASH OUT (Cash Basis = Daily Expenses + Payroll + Paid Item Purchases)
-    let totalPaidPurchases = 0;
-    (rawData.itemPurchases || []).forEach((pur) => {
-      if (!pur) return;
-      const hasPayments = (pur.payments || []).length > 0;
-      if (hasPayments) {
-        pur.payments.forEach(pay => {
-          if (!isCurrentPeriod(pay)) return;
-          const pRate = parseFloat(pay.rate || rateNum);
-          const pAmount = parseFloat(pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / pRate)) || 0);
-          totalPaidPurchases += (isNaN(pAmount) ? 0 : pAmount);
-        });
-      } else if (String(pur.status || '').toUpperCase() === 'PAID') {
-        if (isCurrentPeriod(pur)) {
-          totalPaidPurchases += parseFloat(pur.amount || pur.total || 0);
-        }
-      }
-    });
-
-    const totalCashOut = totalDailyExpenses + totalPayroll + totalPaidPurchases;
-
-    // 5. RECEIVABLES (Accrual Unpaid Balances)
+    let netRevenue = 0;
+    let grossRevenue = 0;
+    let cogs = 0;
+    let opex = 0;
+    let netProfit = 0;
+    let netMarginPct = 0;
+    let cashIn = 0;
+    let cashOut = 0;
+    let inventoryPurchases = 0;
     let currentRec = 0;
     let overdueRec = 0;
-    const now = new Date();
 
-    (rawData.invoices || []).forEach((inv) => {
-      if (!inv || !isCurrentPeriod(inv)) return;
-      if (inv.status && ['Draft', 'Decline', 'Void', 'Free of Charge'].includes(inv.status)) return;
-      const invTotal = parseFloat(inv.totalAmount || inv.totalInvoice || inv.total || 0);
-      const invPaid = parseFloat(inv.paidAmount || inv.total || 0);
-      const balance = inv.balanceDue !== undefined && inv.balanceDue !== null ? parseFloat(inv.balanceDue) : (invTotal - invPaid);
-
-      if (balance > 0.01) {
-        const dueDate = inv.dueDate || inv.invoiceDueDate ? new Date(inv.dueDate || inv.invoiceDueDate) : null;
-        if (dueDate && !isNaN(dueDate.getTime()) && dueDate < now) {
-          overdueRec += balance;
-        } else {
-          currentRec += balance;
-        }
-      }
-    });
-
-    // 6. RECENT INVOICES (Top 5 newest invoices in system by invoiceNumber descending)
-    const sortedInvoices = [...(rawData.invoices || [])].sort((a, b) => {
-      const numA = Number(a?.invoiceNumber || 0);
-      const numB = Number(b?.invoiceNumber || 0);
-      if (numA && numB && numA !== numB) return numB - numA;
-      const dateA = a?.invoiceDate ? new Date(a.invoiceDate).getTime() : (a?.createdAt ? new Date(a.createdAt).getTime() : 0);
-      const dateB = b?.invoiceDate ? new Date(b.invoiceDate).getTime() : (b?.createdAt ? new Date(b.createdAt).getTime() : 0);
-      return dateB - dateA;
-    });
-    const recent = sortedInvoices.slice(0, 5);
+    if (isMonthly) {
+      netRevenue = Number(pnl.monthly?.netRevenue?.[mIdx]?.total) || 0;
+      grossRevenue = Number(pnl.monthly?.grossRevenue?.[mIdx]?.total) || 0;
+      cogs = Number(pnl.monthly?.cogs?.[mIdx]?.total) || 0;
+      const dailyExp = Number(pnl.monthly?.dailyExpenses?.[mIdx]?.total) || 0;
+      const payrollVal = Number(pnl.monthly?.payroll?.[mIdx]?.total) || 0;
+      opex = dailyExp + payrollVal;
+      netProfit = netRevenue - cogs - opex;
+      netMarginPct = netRevenue > 0 ? (netProfit / netRevenue) * 100 : 0;
+      cashIn = Number(cash.monthly?.cashIn?.[mIdx]?.total) || 0;
+      cashOut = Number(cash.monthly?.cashOut?.[mIdx]?.total) || 0;
+      inventoryPurchases = Number(bal.monthlyInventoryPurchases?.[mIdx]?.total) || 0;
+      const mAr = (bal.monthlyAccountsReceivable || [])[mIdx] || {};
+      currentRec = Number(mAr.current) || 0;
+      overdueRec = Number(mAr.overdue) || 0;
+    } else {
+      netRevenue = Number(pnl.netRevenue) || 0;
+      grossRevenue = Number(pnl.grossRevenue) || 0;
+      cogs = Number(pnl.cogs) || 0;
+      opex = Number(pnl.opex) || 0;
+      netProfit = Number(pnl.netProfit) || (netRevenue - cogs - opex);
+      netMarginPct = Number(pnl.netMarginPct) || (netRevenue > 0 ? (netProfit / netRevenue) * 100 : 0);
+      cashIn = Number(cash.cashIn) || 0;
+      cashOut = Number(cash.cashOut) || 0;
+      inventoryPurchases = Number(bal.inventoryPurchasesYTD) || 0;
+      currentRec = Number(bal.accountsReceivableCurrent) || 0;
+      overdueRec = Number(bal.accountsReceivableOverdue) || 0;
+    }
 
     setMetrics({
-      totalRevenue: revenue,
-      totalExpenses: totalExp,
+      totalRevenue: netRevenue,
+      grossRevenue,
+      cogs,
+      totalExpenses: opex,
+      inventoryPurchases,
       currentReceivables: currentRec,
       overdueReceivables: overdueRec,
-      cashIn: totalCashIn,
-      cashOut: totalCashOut,
-      netIncome: revenue - totalExp,
-      recentInvoices: recent
+      cashIn,
+      cashOut,
+      netIncome: netProfit,
+      netMarginPct,
+      recentInvoices
     });
-  }, [rawData, selectedMonth, viewMode, systemRate]);
+  }, [financialSummary, recentInvoices, selectedMonth, viewMode]);
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(dayjs().year());
@@ -511,11 +427,12 @@ function MobileDashboardContent() {
   };
 
   const chartData = [
-    { id: 0, value: metrics.totalRevenue > 0 ? metrics.totalRevenue : 12000, label: 'Revenue', color: '#10B981' },
-    { id: 1, value: metrics.totalExpenses > 0 ? metrics.totalExpenses : 8500, label: 'Expenses', color: '#EF4444' },
-    { id: 2, value: metrics.cashIn > 0 ? metrics.cashIn : 9400, label: 'Cash In', color: '#3B82F6' },
-    { id: 3, value: metrics.cashOut > 0 ? metrics.cashOut : 6200, label: 'Cash Out', color: '#F59E0B' }
-  ];
+    { id: 0, value: Math.max(0, metrics.cogs), label: 'COGS', color: '#F59E0B' },
+    { id: 1, value: Math.max(0, metrics.totalExpenses), label: 'OpEx', color: '#EF4444' },
+    { id: 2, value: Math.max(0, metrics.netIncome), label: 'Net Profit', color: '#10B981' },
+    { id: 3, value: Math.max(0, metrics.cashIn), label: 'Cash In', color: '#3B82F6' }
+  ].filter(s => s.value > 0);
+  const safeChartData = chartData.length > 0 ? chartData : [{ id: 0, value: 1, label: 'No Data', color: '#E2E8F0' }];
 
   const periodLabel = viewMode === 'monthly' ? selectedMonth.format('MMMM YYYY') : `${selectedMonth.year()} FY`;
 
@@ -955,7 +872,7 @@ function MobileDashboardContent() {
           {/* Centered Pure SVG Donut Chart with Dynamic Period Label */}
           <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', my: 2.5 }}>
             <SvgDonutChart
-              data={chartData}
+              data={safeChartData}
               size={180}
               strokeWidth={26}
               centerLabel={viewMode === 'monthly' ? selectedMonth.format('MMM YYYY') : `${selectedMonth.year()} FY`}
@@ -996,37 +913,55 @@ function MobileDashboardContent() {
         </CardContent>
       </Card>
 
-      {/* ── 2. QUICK KPI SUMMARY STATS ── */}
+      {/* ── 2. QUICK KPI SUMMARY STATS (CANONICAL ACCRUAL P&L + CASH + STOCK PURCHASES) ── */}
       <Grid container spacing={1.5} sx={{ mb: 2 }}>
         <Grid item xs={6}>
           <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Total Revenue</Typography>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#10B981', mt: 0.5 }}>
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Net Revenue (Excl. VAT)</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#16A34A', mt: 0.5 }}>
               {formatCurrency(metrics.totalRevenue)}
             </Typography>
           </Card>
         </Grid>
         <Grid item xs={6}>
           <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Total Expenses</Typography>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#EF4444', mt: 0.5 }}>
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Direct Costs / COGS</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#D97706', mt: 0.5 }}>
+              {formatCurrency(metrics.cogs)}
+            </Typography>
+          </Card>
+        </Grid>
+        <Grid item xs={6}>
+          <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Operating Exp. (OpEx)</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#DC2626', mt: 0.5 }}>
               {formatCurrency(metrics.totalExpenses)}
             </Typography>
           </Card>
         </Grid>
         <Grid item xs={6}>
           <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Cash In</Typography>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#3B82F6', mt: 0.5 }}>
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>
+              Net Profit ({Number(metrics.netMarginPct || 0).toFixed(1)}%)
+            </Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: metrics.netIncome >= 0 ? '#2563EB' : '#DC2626', mt: 0.5 }}>
+              {formatCurrency(metrics.netIncome)}
+            </Typography>
+          </Card>
+        </Grid>
+        <Grid item xs={6}>
+          <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>True Cash In</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#059669', mt: 0.5 }}>
               {formatCurrency(metrics.cashIn)}
             </Typography>
           </Card>
         </Grid>
         <Grid item xs={6}>
           <Card sx={{ borderRadius: 3, p: 1.5, backgroundColor: '#ffffff', boxShadow: '0 2px 8px rgba(0,0,0,0.04)' }}>
-            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Net Income</Typography>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: metrics.netIncome >= 0 ? '#10B981' : '#EF4444', mt: 0.5 }}>
-              {formatCurrency(metrics.netIncome)}
+            <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600 }}>Stock / Item Purchases</Typography>
+            <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#7C3AED', mt: 0.5 }}>
+              {formatCurrency(metrics.inventoryPurchases)}
             </Typography>
           </Card>
         </Grid>

@@ -1135,6 +1135,80 @@ async function runTests() {
     );
   }
 
+  // 2y. Dashboard Month/Year Period Selector & Mobile/Desktop P&L Parity (Rule 171 / v3.7.75)
+  console.log('\n[Group 2y: Dashboard Month/Year Period Selector & Mobile/Desktop P&L Parity (Rule 171)]');
+  {
+    const { selectPeriodSummary, MONTH_NAMES, MONTH_SHORT } = require('../server/routes/dashboardRoutes')._test;
+    const mkSeries = (decVal) => MONTH_NAMES.map((m, i) => ({ month: m, shortMonth: MONTH_SHORT[i], total: i === 11 ? decVal : 0 }));
+    const mockSummary = {
+      year: 2026,
+      pnl: {
+        netRevenue: 10000, grossRevenue: 11600, cogs: 3000, grossProfit: 7000, grossMarginPct: 70,
+        dailyExpenses: 1500, payroll: 1000, opex: 2500, netProfit: 4500, netMarginPct: 45,
+        monthly: {
+          netRevenue: mkSeries(2000), grossRevenue: mkSeries(2320), cogs: mkSeries(600),
+          dailyExpenses: mkSeries(300), payroll: mkSeries(200), opex: mkSeries(500), netProfit: mkSeries(900)
+        }
+      },
+      cashFlow: {
+        cashIn: 9200, creditApplied: 300, cashOut: 4000, supplierPayments: 1500, dailyExpensesCash: 1500, payrollCash: 1000, netCashFlow: 5200,
+        monthly: {
+          cashIn: mkSeries(1800), creditApplied: mkSeries(50), cashOut: mkSeries(900),
+          supplierPayments: mkSeries(400), dailyExpensesCash: mkSeries(300), payrollCash: mkSeries(200), netCashFlow: mkSeries(900)
+        }
+      },
+      balanceSheet: {
+        accountsReceivable: 5000, accountsReceivableCurrent: 3500, accountsReceivableOverdue: 1500, accountsReceivableCount: 4,
+        accountsPayable: 1200, accountsPayableCount: 2, customerCreditLiability: 400, customerCreditCount: 1,
+        inventoryPurchasesYTD: 4200,
+        monthlyInventoryPurchases: mkSeries(850),
+        monthlyAccountsReceivable: MONTH_NAMES.map((m, i) => ({ month: m, shortMonth: MONTH_SHORT[i], total: i === 11 ? 1100 : 0, current: i === 11 ? 700 : 0, overdue: i === 11 ? 400 : 0, count: i === 11 ? 2 : 0 })),
+        monthlyAccountsPayable: MONTH_NAMES.map((m, i) => ({ month: m, shortMonth: MONTH_SHORT[i], total: i === 11 ? 500 : 0, count: i === 11 ? 1 : 0 }))
+      },
+      vat: {
+        collected: 1600, paid: 400, netVat: 1200, status: 'Due',
+        monthly: { collected: mkSeries(320), paid: mkSeries(80) }
+      }
+    };
+    const yrProj = selectPeriodSummary(mockSummary, -1);
+    assert(
+      yrProj.periodMode === 'yearly' && yrProj.pnl.netProfit === 4500 && yrProj.balanceSheet.inventoryPurchasesYTD === 4200,
+      'selectPeriodSummary(-1) preserves full-year Accrual P&L and Inventory Purchases'
+    );
+    const decProj = selectPeriodSummary(mockSummary, 11);
+    assert(
+      decProj.periodMode === 'monthly' &&
+      decProj.periodLabel === 'December 2026' &&
+      decProj.pnl.netRevenue === 2000 &&
+      decProj.pnl.cogs === 600 &&
+      decProj.pnl.opex === 500 &&
+      decProj.pnl.netProfit === 900 &&
+      decProj.cashFlow.cashIn === 1800 &&
+      decProj.balanceSheet.inventoryPurchasesYTD === 850 &&
+      decProj.balanceSheet.accountsReceivable === 1100 &&
+      decProj.balanceSheet.accountsReceivableCurrent === 700 &&
+      decProj.balanceSheet.accountsReceivableOverdue === 400,
+      'selectPeriodSummary(11) projects December 2026 P&L (Net Revenue - COGS - OpEx = Net Profit), Cash In, Stock Purchases, and AR accurately'
+    );
+    const adminHomeSrc171 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/AdminHome.js'), 'utf8');
+    assert(
+      adminHomeSrc171.includes("setPeriodMode('monthly')") &&
+      adminHomeSrc171.includes("setPeriodMode('yearly')") &&
+      adminHomeSrc171.includes('handlePrevPeriod') &&
+      adminHomeSrc171.includes('handleNextPeriod') &&
+      adminHomeSrc171.includes('Active Month Highlighted:'),
+      'AdminHome.js renders interactive < Month YYYY > | Month | Year selector and highlights active month on chart'
+    );
+    const mobileDashSrc171 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDashboard.js'), 'utf8');
+    assert(
+      mobileDashSrc171.includes('/dashboard/financial-summary?year=') &&
+      mobileDashSrc171.includes('Direct Costs / COGS') &&
+      mobileDashSrc171.includes('Stock / Item Purchases') &&
+      mobileDashSrc171.includes('netRevenue - cogs - opex'),
+      'MobileDashboard.js uses canonical /dashboard/financial-summary Accrual P&L and displays Stock/Item Purchases separately'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
