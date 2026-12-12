@@ -1361,6 +1361,43 @@ async function runTests() {
     );
   }
 
+  // 2ac. Multi-Format PayRoll Period Filtering & Negative Net Pay Preservation (Rule 175 / v3.7.79)
+  console.log('\n[Group 2ac: Multi-Format PayRoll Period Filtering & Negative Net Pay Preservation (Rule 175)]');
+  {
+    const prTest175 = require('../server/routes/payrollRoutes')._test;
+    const samples = [
+      { id: 'iso_str', month: '2026-08-11T22:00:00.000Z', expected: { year: 2026, month: 8 } },
+      { id: 'utc2_shift', month: '2026-07-31T22:00:00.000Z', expected: { year: 2026, month: 8 } },
+      { id: 'date_obj', month: new Date('2026-08-15T10:00:00.000Z'), expected: { year: 2026, month: 8 } },
+      { id: 'mm_yyyy', month: '08/2026', expected: { year: 2026, month: 8 } },
+      { id: 'yyyy_mm', month: '2026-08', expected: { year: 2026, month: 8 } },
+      { id: 'dd_mm_yyyy', month: '15/08/2026', expected: { year: 2026, month: 8 } },
+      { id: 'eng_name', month: 'AUGUST/2026', expected: { year: 2026, month: 8 } },
+      { id: 'eng_abbr', month: 'Aug 2026', expected: { year: 2026, month: 8 } },
+      { id: 'fr_name', month: 'Août/2026', expected: { year: 2026, month: 8 } },
+      { id: 'payDate_fallback', month: '', payDate: '2025-05-12T10:00:00.000Z', expected: { year: 2025, month: 5 } },
+    ];
+    for (const s of samples) {
+      const got = prTest175.resolvePayrollYearMonth(s);
+      assert(
+        got && got.year === s.expected.year && got.month === s.expected.month,
+        `resolvePayrollYearMonth parses ${s.id} (${String(s.month || s.payDate)}) -> ${s.expected.year}-${String(s.expected.month).padStart(2, '0')}`
+      );
+    }
+    assert(
+      prTest175.matchesPayrollPeriod({ month: '2026-08-11T22:00:00.000Z' }, 'month', 2026, 8) === true &&
+      prTest175.matchesPayrollPeriod({ month: '2025-04-10T22:00:00.000Z' }, 'year', 2025, 1) === true &&
+      prTest175.matchesPayrollPeriod({ month: '2025-04-10T22:00:00.000Z' }, 'year', 2026, 1) === false,
+      'matchesPayrollPeriod accurately filters legacy string dates in both month and year modes'
+    );
+    const prRouteSrc175 = fs.readFileSync(path.join(__dirname, '../server/routes/payrollRoutes.js'), 'utf8');
+    assert(
+      prRouteSrc175.includes('matchesPayrollPeriod') &&
+      !prRouteSrc175.includes('const netFC = Math.max(0, Number(d.totalNet)'),
+      'payrollRoutes.js uses multi-format matchesPayrollPeriod and preserves negative Net Pay slips without clamping'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

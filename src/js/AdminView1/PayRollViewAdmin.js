@@ -250,8 +250,16 @@ function PayRollViewAdmin() {
     setPage(0);
   };
 
-  const formatFC = (n) => `FC ${parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
-  const formatUSD = (n) => `$${parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  const formatFC = (n) => {
+    const num = parseFloat(n || 0);
+    const abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num < 0 ? `-FC ${abs}` : `FC ${abs}`;
+  };
+  const formatUSD = (n) => {
+    const num = parseFloat(n || 0);
+    const abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num < 0 ? `-$${abs}` : `$${abs}`;
+  };
 
   useEffect(() => {
     if (debouncedSearchTerm === searchTerm) return;

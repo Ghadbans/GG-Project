@@ -24,6 +24,115 @@ function branchFilter(req) {
   return auth || {};
 }
 
+const MONTH_NAME_MAP = {
+  jan: 1, january: 1, janvier: 1, janv: 1,
+  feb: 2, february: 2, fevrier: 2, fev: 2,
+  mar: 3, march: 3, mars: 3,
+  apr: 4, april: 4, avril: 4, avr: 4,
+  may: 5, mai: 5,
+  jun: 6, june: 6, juin: 6,
+  jul: 7, july: 7, juillet: 7, juil: 7,
+  aug: 8, august: 8, aout: 8,
+  sep: 9, sept: 9, september: 9, septembre: 9,
+  oct: 10, october: 10, octobre: 10,
+  nov: 11, november: 11, novembre: 11,
+  dec: 12, december: 12, decembre: 12,
+};
+
+function parseYearMonthValue(raw) {
+  if (!raw) return null;
+  if (raw instanceof Date && !isNaN(raw.getTime())) {
+    // Shift UTC >= 22:00 by +2h so DRC UTC+2 midnight timestamps (e.g. 2026-07-31T22:00:00.000Z) resolve to their local month (August 2026)
+    const d = raw.getUTCHours() >= 22 ? new Date(raw.getTime() + 2 * 3600 * 1000) : raw;
+    return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1 };
+  }
+  const s = String(raw).trim();
+  if (!s) return null;
+
+  // 1. ISO timestamp (e.g. "2024-11-11T22:00:00.000Z" or "2026-07-31T22:00:00.000Z")
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+    const dt = new Date(s);
+    if (!isNaN(dt.getTime())) {
+      const shifted = dt.getUTCHours() >= 22 ? new Date(dt.getTime() + 2 * 3600 * 1000) : dt;
+      return { year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1 };
+    }
+  }
+
+  // 2. YYYY-MM or YYYY/MM or YYYY-MM-DD
+  let m = s.match(/^(\d{4})[\/\-](\d{1,2})(?:[\/\-](\d{1,2}))?$/);
+  if (m) {
+    const yr = parseInt(m[1], 10);
+    const mo = parseInt(m[2], 10);
+    if (mo >= 1 && mo <= 12) return { year: yr, month: mo };
+  }
+
+  // 3. MM/YYYY or MM-YYYY
+  m = s.match(/^(\d{1,2})[\/\-](\d{4})$/);
+  if (m) {
+    const mo = parseInt(m[1], 10);
+    const yr = parseInt(m[2], 10);
+    if (mo >= 1 && mo <= 12) return { year: yr, month: mo };
+  }
+
+  // 4. DD/MM/YYYY or DD-MM-YYYY
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (m) {
+    let yr = parseInt(m[3], 10);
+    if (yr < 100) yr += 2000;
+    const mo = parseInt(m[2], 10);
+    if (mo >= 1 && mo <= 12) return { year: yr, month: mo };
+  }
+
+  // 5. English/French month name + 4-digit year (e.g. "AUGUST/2026", "Aug 2026", "AOÛT 2026", "2026-August")
+  const norm = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const yrMatch = norm.match(/\b(19\d{2}|20\d{2})\b/);
+  if (yrMatch) {
+    const yr = parseInt(yrMatch[1], 10);
+    const tokens = norm.replace(/[^a-z]+/g, ' ').trim().split(/\s+/);
+    for (const tok of tokens) {
+      if (MONTH_NAME_MAP[tok]) {
+        return { year: yr, month: MONTH_NAME_MAP[tok] };
+      }
+    }
+  }
+
+  // 6. Generic JS Date fallback
+  const dt = new Date(s);
+  if (!isNaN(dt.getTime())) {
+    const shifted = dt.getUTCHours() >= 22 ? new Date(dt.getTime() + 2 * 3600 * 1000) : dt;
+    return { year: shifted.getUTCFullYear(), month: shifted.getUTCMonth() + 1 };
+  }
+  return null;
+}
+
+function resolvePayrollYearMonth(doc) {
+  if (!doc) return null;
+  return (
+    parseYearMonthValue(doc.month) ||
+    parseYearMonthValue(doc.weekFrom) ||
+    parseYearMonthValue(doc.payDate) ||
+    parseYearMonthValue(doc.createdAt) ||
+    null
+  );
+}
+
+function matchesPayrollPeriod(doc, periodMode, yrNum, moNum) {
+  const mode = String(periodMode || 'all').toLowerCase();
+  if (mode === 'all') return true;
+  const ym = resolvePayrollYearMonth(doc);
+  if (!ym) return false;
+  if (mode === 'year') {
+    return !isNaN(yrNum) ? ym.year === yrNum : true;
+  }
+  if (mode === 'month') {
+    if (!isNaN(yrNum) && !isNaN(moNum) && moNum >= 1 && moNum <= 12) {
+      return ym.year === yrNum && ym.month === moNum;
+    }
+    return true;
+  }
+  return true;
+}
+
 function parseDateSafe(d) {
   if (!d) return null;
   if (d instanceof Date && !isNaN(d.getTime())) return d;
@@ -446,29 +555,23 @@ Route.route("/payRoll-Information").get(async (req, res) => {
       month = '',
       status = 'ALL',
     } = req.query;
-    const skip = (Number(page) - 1) * Number(limit);
+    const pageNum = Math.max(1, Number(page) || 1);
+    const limitNum = Math.max(1, Number(limit) || 100);
+    const skip = (pageNum - 1) * limitNum;
     const baseQuery = branchFilter(req);
 
-    // Optional period filter (Month / Year / All) on `month` (accrual month of PaySlip)
+    // Rule 175: Fetch branch-scoped payrolls and apply multi-format period matching in JS
+    // because historical records store `month` as BSON String (1,317+ docs) while newer records store BSON Date.
     const pMode = String(periodMode || 'all').toLowerCase();
     const yrNum = parseInt(year, 10);
     const moNum = parseInt(month, 10);
-    if (pMode === 'month' && !isNaN(yrNum) && !isNaN(moNum) && moNum >= 1 && moNum <= 12) {
-      const startDate = new Date(Date.UTC(yrNum, moNum - 1, 1, 0, 0, 0, 0));
-      const endDate = new Date(Date.UTC(yrNum, moNum, 0, 23, 59, 59, 999));
-      baseQuery.month = { $gte: startDate, $lte: endDate };
-    } else if (pMode === 'year' && !isNaN(yrNum)) {
-      const startDate = new Date(Date.UTC(yrNum, 0, 1, 0, 0, 0, 0));
-      const endDate = new Date(Date.UTC(yrNum, 11, 31, 23, 59, 59, 999));
-      baseQuery.month = { $gte: startDate, $lte: endDate };
-    }
 
-    // Compute period-wide KPI summary BEFORE applying status filter so all 3 cards stay populated
-    const periodDocs = await payRollSchema
-      .find(baseQuery)
-      .select('status totalNet totalPaidDollars CreditFC CreditUSD amountPayFC amountPayUSD rate')
-      .lean();
+    const allBranchDocs = await payRollSchema.find(baseQuery).sort({ _id: -1 }).lean();
+    const periodDocs = pMode === 'all'
+      ? allBranchDocs
+      : allBranchDocs.filter((d) => matchesPayrollPeriod(d, pMode, yrNum, moNum));
 
+    // Compute period-wide KPI summary BEFORE applying status/search filters (preserving negative Net Pay accurately)
     const summary = {
       all: { count: 0, totalFC: 0, totalUSD: 0 },
       paid: { count: 0, totalFC: 0, totalUSD: 0 },
@@ -476,11 +579,10 @@ Route.route("/payRoll-Information").get(async (req, res) => {
     };
     for (const d of periodDocs) {
       const st = String(d.status || '').trim().toLowerCase();
-      const netFC = Math.max(0, Number(d.totalNet) || 0);
+      const netFC = Number(d.totalNet) || 0;
       const rateVal = Number(d.rate) > 0 ? Number(d.rate) : 0;
-      const netUSD = Number(d.totalPaidDollars) > 0
-        ? Number(d.totalPaidDollars)
-        : (rateVal > 0 ? netFC / rateVal : 0);
+      const hasPaidDollars = d.totalPaidDollars !== undefined && d.totalPaidDollars !== null && d.totalPaidDollars !== '' && !isNaN(Number(d.totalPaidDollars));
+      const netUSD = hasPaidDollars ? Number(d.totalPaidDollars) : (rateVal > 0 ? netFC / rateVal : 0);
 
       summary.all.count += 1;
       summary.all.totalFC += netFC;
@@ -491,8 +593,10 @@ Route.route("/payRoll-Information").get(async (req, res) => {
         summary.paid.totalFC += netFC;
         summary.paid.totalUSD += netUSD;
       } else {
-        const remFC = (Number(d.CreditFC) > 0) ? Number(d.CreditFC) : netFC;
-        const remUSD = (Number(d.CreditUSD) > 0) ? Number(d.CreditUSD) : netUSD;
+        const hasCreditFC = d.CreditFC !== undefined && d.CreditFC !== null && d.CreditFC !== '' && Number(d.CreditFC) !== 0;
+        const hasCreditUSD = d.CreditUSD !== undefined && d.CreditUSD !== null && d.CreditUSD !== '' && Number(d.CreditUSD) !== 0;
+        const remFC = hasCreditFC ? Number(d.CreditFC) : netFC;
+        const remUSD = hasCreditUSD ? Number(d.CreditUSD) : netUSD;
         summary.unpaid.count += 1;
         summary.unpaid.totalFC += remFC;
         summary.unpaid.totalUSD += remUSD;
@@ -505,79 +609,81 @@ Route.route("/payRoll-Information").get(async (req, res) => {
     summary.unpaid.totalFC = Math.round(summary.unpaid.totalFC * 100) / 100;
     summary.unpaid.totalUSD = Math.round(summary.unpaid.totalUSD * 100) / 100;
 
-    const query = { ...baseQuery };
-
     // Apply KPI status filter
     const cleanStatus = String(status || 'ALL').trim().toLowerCase();
+    let filtered = periodDocs;
     if (cleanStatus === 'paid') {
-      query.status = /^paid$/i;
+      filtered = filtered.filter((d) => String(d.status || '').trim().toLowerCase() === 'paid');
     } else if (cleanStatus === 'unpaid') {
-      query.status = { $not: /^paid$/i };
+      filtered = filtered.filter((d) => String(d.status || '').trim().toLowerCase() !== 'paid');
     }
 
+    // Apply search filter
     const trimmedSearch = String(search || '').trim();
     if (trimmedSearch) {
-      const tokens = trimmedSearch.split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const tokens = trimmedSearch.split(/\s+/).filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       const regex = tokens.length > 1
-        ? new RegExp(tokens.map(t => `(?=.*${t})`).join(''), 'i')
+        ? new RegExp(tokens.map((t) => `(?=.*${t})`).join(''), 'i')
         : new RegExp(tokens[0] || '', 'i');
       const isNum = !isNaN(Number(trimmedSearch));
       const prPrefixMatch = trimmedSearch.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
       const parsedPayNum = prPrefixMatch ? Number(prPrefixMatch[1]) : (isNum ? Number(trimmedSearch) : null);
 
-      const searchOr = [
-        { employeeName: regex },
-        { 'employeeName.name': regex },
-        { employeeDepartment: regex },
-        { status: regex },
-        { words: regex },
-      ];
-      if (parsedPayNum !== null && !isNaN(parsedPayNum)) {
-        searchOr.push({ payNumber: parsedPayNum });
-      }
-      if (isNum) {
-        searchOr.push({ daysW: Number(trimmedSearch) });
-        searchOr.push({ totalPaidDollars: Number(trimmedSearch) });
-        searchOr.push({ totalNet: Number(trimmedSearch) });
-      }
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { $or: searchOr }];
-        delete query.$or;
-      } else {
-        query.$or = searchOr;
-      }
+      filtered = filtered.filter((d) => {
+        const empStr = typeof d.employeeName === 'string'
+          ? d.employeeName
+          : (d.employeeName?.name || d.employeeName?.employeeName || '');
+        if (regex.test(empStr)) return true;
+        if (regex.test(String(d.employeeDepartment || ''))) return true;
+        if (regex.test(String(d.status || ''))) return true;
+        if (regex.test(String(d.words || ''))) return true;
+        if (parsedPayNum !== null && !isNaN(parsedPayNum) && Number(d.payNumber) === parsedPayNum) return true;
+        if (isNum) {
+          const n = Number(trimmedSearch);
+          if (Number(d.daysW) === n || Number(d.totalPaidDollars) === n || Number(d.totalNet) === n) return true;
+        }
+        return false;
+      });
     }
 
+    // Apply column filter
     const fField = String(filterField || '').trim();
     const fValue = String(filterValue || '').trim();
     if (fField && fValue) {
       const escaped = fValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const fRegex = new RegExp(escaped, 'i');
-      const fieldMap = {
-        customer: 'employeeName.name',
-        employeeName: 'employeeName.name',
-        status: 'status',
-        employeeDepartment: 'employeeDepartment',
-        payNumber: 'payNumber',
-        daysW: 'daysW',
-      };
-      const dbField = fieldMap[fField];
-      if (dbField === 'payNumber') {
-        const pm = fValue.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
-        const num = pm ? Number(pm[1]) : Number(fValue);
-        if (!isNaN(num)) query.payNumber = num;
-      } else if (dbField === 'daysW') {
-        const num = Number(fValue);
-        if (!isNaN(num)) query.daysW = num;
-      } else if (dbField) {
-        query[dbField] = fRegex;
-      }
+      filtered = filtered.filter((d) => {
+        if (fField === 'customer' || fField === 'employeeName') {
+          const empStr = typeof d.employeeName === 'string'
+            ? d.employeeName
+            : (d.employeeName?.name || d.employeeName?.employeeName || '');
+          return fRegex.test(empStr);
+        }
+        if (fField === 'status') return fRegex.test(String(d.status || ''));
+        if (fField === 'employeeDepartment') return fRegex.test(String(d.employeeDepartment || ''));
+        if (fField === 'payNumber') {
+          const pm = fValue.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
+          const num = pm ? Number(pm[1]) : Number(fValue);
+          return !isNaN(num) && Number(d.payNumber) === num;
+        }
+        if (fField === 'daysW') {
+          const num = Number(fValue);
+          return !isNaN(num) && Number(d.daysW) === num;
+        }
+        return true;
+      });
     }
 
-    const itemI = await payRollSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
-    const totalItem = await payRollSchema.countDocuments(query);
-    res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)), summary });
+    const totalItem = filtered.length;
+    const itemI = filtered.slice(skip, skip + limitNum);
+    res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / limitNum), summary });
   } catch (error) { res.status(500).json({ message: error.message }); }
 });
+
+Route._test = {
+  parseYearMonthValue,
+  resolvePayrollYearMonth,
+  matchesPayrollPeriod,
+};
 
 module.exports = Route;

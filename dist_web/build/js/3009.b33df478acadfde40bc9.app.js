@@ -1059,8 +1059,16 @@ function PayRollViewAdmin() {
     setStatusFilter(prev => prev === nextStatus && nextStatus !== 'ALL' ? 'ALL' : nextStatus);
     setPage(0);
   };
-  var formatFC = n => "FC ".concat(parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-  var formatUSD = n => "$".concat(parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+  var formatFC = n => {
+    var num = parseFloat(n || 0);
+    var abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num < 0 ? "-FC ".concat(abs) : "FC ".concat(abs);
+  };
+  var formatUSD = n => {
+    var num = parseFloat(n || 0);
+    var abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return num < 0 ? "-$".concat(abs) : "$".concat(abs);
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (debouncedSearchTerm === searchTerm) return;
     var handler = setTimeout(() => {
