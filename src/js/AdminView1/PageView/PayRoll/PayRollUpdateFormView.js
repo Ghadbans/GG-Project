@@ -26,6 +26,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
+import { isDualCurrencyEmployee, sumPayrollEmployeeExpenseRows } from '../../../utils/employeeCurrencyUtils';
 import {
   parseFactoryDate,
   classifyEmployeeExpenseCategory,
@@ -340,6 +341,7 @@ function PayRollUpdateFormView() {
       const res = await cachedGet(`${ENDPOINT_URL}/expense?summary=true`);
       const allExpenses = res.data?.data || [];
 
+      const isDualEmp = isDualCurrencyEmployee({ _id: employeeName.id, employeeName: employeeName.name, employeeId }, employee);
       const sums = { transport: 0, food: 0, advances: 0, loan: 0, lost: 0, bonus: 0 };
       allExpenses.forEach((row) => {
         if (row.accountName !== 'Employee') return;
@@ -352,15 +354,16 @@ function PayRollUpdateFormView() {
           ? row.employeeName.filter((item) => item.idRow === employeeName.id)
           : [];
         if (matchedRows.length === 0) return;
-        sums[bucket] += matchedRows.reduce((s, it) => s + (parseFloat(it.amount) || 0), 0);
+        const resSum = sumPayrollEmployeeExpenseRows(matchedRows, isDualEmp, rate);
+        sums[bucket] += resSum.totalFC;
       });
 
-      setTransportDeduction(sums.transport);
-      setFoodDeduction(sums.food);
-      setAdvancedSalary(sums.advances);
-      setLoan(sums.loan);
-      setItemLost(sums.lost);
-      setBonus(sums.bonus);
+      setTransportDeduction(Math.round(sums.transport * 100) / 100);
+      setFoodDeduction(Math.round(sums.food * 100) / 100);
+      setAdvancedSalary(Math.round(sums.advances * 100) / 100);
+      setLoan(Math.round(sums.loan * 100) / 100);
+      setItemLost(Math.round(sums.lost * 100) / 100);
+      setBonus(Math.round(sums.bonus * 100) / 100);
 
       const isRangeMode = fromD && toD && fromD.isValid() && toD.isValid() && fromD.isBefore(toD.add(1, 'day'));
       if (isRangeMode) {

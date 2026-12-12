@@ -1297,6 +1297,70 @@ async function runTests() {
     );
   }
 
+  // 2ab. Gross Payroll Reclassification, PayRoll KPI Cards, AL GHADBAN USD Advances & Receivables Removal (Rule 174 / v3.7.78)
+  console.log('\n[Group 2ab: Gross Payroll OpEx Reclassification, PayRoll KPI Cards & AL GHADBAN USD Advances (Rule 174)]');
+  {
+    const dashTest174 = require('../server/routes/dashboardRoutes')._test;
+    assert(
+      dashTest174.isPayrollAdvanceOrDeductionExpense({ accountName: 'Employee', expenseCategory: { expensesCategory: 'Advanced Payment' } }) === true &&
+      dashTest174.isPayrollAdvanceOrDeductionExpense({ accountName: 'Employee', expenseCategory: 'DEDUCTION' }) === true &&
+      dashTest174.isPayrollAdvanceOrDeductionExpense({ accountName: 'Office', expenseCategory: { expensesCategory: 'Advanced Payment' } }) === false &&
+      dashTest174.isPayrollAdvanceOrDeductionExpense({ accountName: 'Project', expenseCategory: 'Fuel' }) === false,
+      'isPayrollAdvanceOrDeductionExpense excludes Employee salary advances/deductions from Daily Expenses OpEx while preserving Office/Project OpEx'
+    );
+
+    const grossUsd = dashTest174.computeGrossPayrollUSD({
+      rate: 2150,
+      totalPaid: 136439,      // $63.46 full gross earned
+      totalNet: 110445.5,     // $51.37 net remainder after advances
+      totalPaidDollars: 51.37,
+    }, 2150);
+    assert(
+      grossUsd === 63.46,
+      `computeGrossPayrollUSD returns full gross earned payroll ($63.46) instead of net remainder ($51.37) (got $${grossUsd})`
+    );
+
+    const { sumPayrollEmployeeExpenseRows } = require('../src/js/utils/employeeCurrencyUtils');
+    const alGhadbanPaySum = sumPayrollEmployeeExpenseRows([
+      { amount: 335500, total: 156.05 },
+      { amount: 0, total: 2260 },
+    ], true, 2150);
+    const alGhadbanUSD = Math.round((alGhadbanPaySum.totalFC / 2150) * 100) / 100;
+    assert(
+      alGhadbanPaySum.totalFC === 5194500 &&
+      alGhadbanPaySum.nativeFC === 335500 &&
+      alGhadbanPaySum.nativeUSD === 2260 &&
+      alGhadbanUSD === 2416.05,
+      `AL GHADBAN (637) PayRoll sums FC 335,500 + $2,260 * 2150 = FC 5,194,500 ($2,416.05) (got FC ${alGhadbanPaySum.totalFC} / $${alGhadbanUSD})`
+    );
+
+    const regularPaySum = sumPayrollEmployeeExpenseRows([
+      { amount: 28000, total: 10 },
+      { amount: 0, total: 50 },
+    ], false, 2150);
+    assert(
+      regularPaySum.totalFC === 28000 && regularPaySum.nativeUSD === 0,
+      'Regular employees remain strictly FC-only in PayRoll (pure USD ignored)'
+    );
+
+    const prViewSrc174 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PayRollViewAdmin.js'), 'utf8');
+    assert(
+      prViewSrc174.includes('ALL SLIPS') &&
+      prViewSrc174.includes("'Paid'") &&
+      prViewSrc174.includes("'UnPaid'") &&
+      prViewSrc174.includes('handlePrevPeriod') &&
+      prViewSrc174.includes('handleNextPeriod') &&
+      prViewSrc174.includes('handleStatusCardClick'),
+      'PayRollViewAdmin.js renders Period Selector and interactive ALL SLIPS, PAID, UNPAID KPI filter cards'
+    );
+
+    const expFormSrc174 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseForm.js'), 'utf8');
+    assert(
+      !expFormSrc174.includes('value="Receivables"'),
+      'DailyExpenseForm.js removes Receivables from Account Name dropdown'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

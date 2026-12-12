@@ -876,7 +876,6 @@ function DailyExpenseForm() {
                         <MenuItem value="Project">Project</MenuItem>
                         <MenuItem value="Maintenance">Maintenance</MenuItem>
                         <MenuItem value="Employee">Employee</MenuItem>
-                        <MenuItem value="Receivables">Receivables</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>

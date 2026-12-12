@@ -22,6 +22,7 @@ import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
+import { isDualCurrencyEmployee, sumPayrollEmployeeExpenseRows } from '../../../utils/employeeCurrencyUtils';
 import {
   parseFactoryDate,
   classifyEmployeeExpenseCategory,
@@ -254,6 +255,7 @@ function PayRollFormView() {
   const [basicSalary, setBasicSalary] = useState(0);
   const [earningSalary, setEarningSalary] = useState(0);
   const [advancedSalary, setAdvancedSalary] = useState(0);
+  const [dualAdvancesBreakdown, setDualAdvancesBreakdown] = useState({ nativeFC: 0, nativeUSD: 0 });
   const [basicTransport, setBasicTransport] = useState(0);
   const [transportEarning, setTransportEarning] = useState(0);
   const [transportDeduction, setTransportDeduction] = useState(0);
@@ -333,7 +335,11 @@ function PayRollFormView() {
         };
 
         // Shared Category Classification + Skip Already-Deducted Expenses
+        // Rule 174: Regular employees strictly FC-only; AL GHADBAN (637) includes pure-USD advances/deductions converted via active slip rate
+        const isDualEmp = isDualCurrencyEmployee({ _id: employeeName.id, employeeName: employeeName.name, employeeId }, employee);
         const sums = { transport: 0, food: 0, advances: 0, loan: 0, lost: 0, bonus: 0 };
+        let advNativeFC = 0;
+        let advNativeUSD = 0;
         allExpenses.forEach((row) => {
           if (row.accountName !== 'Employee') return;
           if (row.deductedInPayrollId) return; // Already deducted in another PaySlip
@@ -344,15 +350,24 @@ function PayRollFormView() {
             ? row.employeeName.filter((item) => item.idRow === employeeName.id)
             : [];
           if (matchedRows.length === 0) return;
-          sums[bucket] += matchedRows.reduce((s, it) => s + (parseFloat(it.amount) || 0), 0);
+          const resSum = sumPayrollEmployeeExpenseRows(matchedRows, isDualEmp, rate);
+          sums[bucket] += resSum.totalFC;
+          if (bucket === 'advances' && isDualEmp) {
+            advNativeFC += resSum.nativeFC;
+            advNativeUSD += resSum.nativeUSD;
+          }
         });
 
-        setTransportDeduction(sums.transport);
-        setFoodDeduction(sums.food);
-        setAdvancedSalary(sums.advances);
-        setLoan(sums.loan);
-        setItemLost(sums.lost);
-        setBonus(sums.bonus);
+        setTransportDeduction(Math.round(sums.transport * 100) / 100);
+        setFoodDeduction(Math.round(sums.food * 100) / 100);
+        setAdvancedSalary(Math.round(sums.advances * 100) / 100);
+        setDualAdvancesBreakdown({
+          nativeFC: Math.round(advNativeFC * 100) / 100,
+          nativeUSD: Math.round(advNativeUSD * 100) / 100,
+        });
+        setLoan(Math.round(sums.loan * 100) / 100);
+        setItemLost(Math.round(sums.lost * 100) / 100);
+        setBonus(Math.round(sums.bonus * 100) / 100);
 
         // Attendance Filtering
         const attArray = allAttendance.filter(row => row.id === employeeName.id && inRange(row.timeIn));
@@ -394,7 +409,7 @@ function PayRollFormView() {
       }
     };
     fetchExpense();
-  }, [month, employeeName, weekFrom, weekTo, employeeDepartment]);
+  }, [month, employeeName, weekFrom, weekTo, employeeDepartment, rate, employeeId]);
   const handleChange = (newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
     const nextDept = selectedOptions?.department || '';
@@ -950,6 +965,11 @@ function PayRollFormView() {
                           <td style={{ width: '200px', border: '1px solid #DDD', lineHeight: '1.2' }}>
                             <p>FC {advancedSalary !== undefined ? advancedSalary.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</p>
                             <p>$ {basicAdvancedDollar.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</p>
+                            {dualAdvancesBreakdown.nativeUSD > 0 && (
+                              <p style={{ fontSize: '11px', color: '#15803d', fontWeight: 700, marginTop: '2px' }}>
+                                (FC {dualAdvancesBreakdown.nativeFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} + ${dualAdvancesBreakdown.nativeUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})
+                              </p>
+                            )}
                           </td>
                         </tr>
                         <tr>

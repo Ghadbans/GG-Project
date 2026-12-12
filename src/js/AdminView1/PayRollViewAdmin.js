@@ -8,7 +8,10 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Table, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Modal, Box, Grid, FormControl, InputLabel, Select, MenuItem, Backdrop, Autocomplete, TextField } from '@mui/material';
+import { Table, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Modal, Box, Grid, FormControl, InputLabel, Select, MenuItem, Backdrop, Autocomplete, TextField, Chip, Button } from '@mui/material';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -202,6 +205,53 @@ function PayRollViewAdmin() {
   const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(searchTerm);
   const [totalPage, SetTotalPage] = useState(0);
   const [totalItemCount, setTotalItemCount] = useState(0);
+  const [periodMode, setPeriodMode] = useState('month'); // 'month' | 'year' | 'all'
+  const [selectedYear, setSelectedYear] = useState(() => dayjs().year());
+  const [selectedMonth, setSelectedMonth] = useState(() => dayjs().month() + 1); // 1-12
+  const [statusFilter, setStatusFilter] = useState('ALL'); // 'ALL' | 'Paid' | 'UnPaid'
+  const [kpiSummary, setKpiSummary] = useState({
+    all: { count: 0, totalFC: 0, totalUSD: 0 },
+    paid: { count: 0, totalFC: 0, totalUSD: 0 },
+    unpaid: { count: 0, totalFC: 0, totalUSD: 0 },
+  });
+
+  const handlePrevPeriod = () => {
+    if (periodMode === 'month') {
+      if (selectedMonth === 1) {
+        setSelectedMonth(12);
+        setSelectedYear((y) => y - 1);
+      } else {
+        setSelectedMonth((m) => m - 1);
+      }
+      setPage(0);
+    } else if (periodMode === 'year') {
+      setSelectedYear((y) => y - 1);
+      setPage(0);
+    }
+  };
+
+  const handleNextPeriod = () => {
+    if (periodMode === 'month') {
+      if (selectedMonth === 12) {
+        setSelectedMonth(1);
+        setSelectedYear((y) => y + 1);
+      } else {
+        setSelectedMonth((m) => m + 1);
+      }
+      setPage(0);
+    } else if (periodMode === 'year') {
+      setSelectedYear((y) => y + 1);
+      setPage(0);
+    }
+  };
+
+  const handleStatusCardClick = (nextStatus) => {
+    setStatusFilter((prev) => (prev === nextStatus && nextStatus !== 'ALL' ? 'ALL' : nextStatus));
+    setPage(0);
+  };
+
+  const formatFC = (n) => `FC ${parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+  const formatUSD = (n) => `$${parseFloat(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 
   useEffect(() => {
     if (debouncedSearchTerm === searchTerm) return;
@@ -211,16 +261,39 @@ function PayRollViewAdmin() {
     }, 300);
     return () => clearTimeout(handler);
   }, [searchTerm]);
-    const fetchItems = async (page, searchTerm, filterField, filterValue) => {
+  const fetchItems = async (
+    pageArg = page,
+    searchArg = debouncedSearchTerm,
+    fieldArg = filterField,
+    valueArg = filterValue,
+    modeArg = periodMode,
+    yearArg = selectedYear,
+    monthArg = selectedMonth,
+    statusArg = statusFilter
+  ) => {
     try {
-      const res = await axios.get(`${ENDPOINT_URL}/payRoll-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent(searchTerm.trim())}&filterField=${encodeURIComponent(filterField.trim())}&filterValue=${encodeURIComponent(filterValue.trim())}`);
-      const formatDate = res.data.itemI.map((item) => ({
+      const qs = new URLSearchParams({
+        page: String(pageArg + 1),
+        limit: String(limit),
+        search: String(searchArg || '').trim(),
+        filterField: String(fieldArg || '').trim(),
+        filterValue: String(valueArg || '').trim(),
+        periodMode: String(modeArg || 'all'),
+        year: String(yearArg || ''),
+        month: String(monthArg || ''),
+        status: String(statusArg || 'ALL'),
+      });
+      const res = await axios.get(`${ENDPOINT_URL}/payRoll-Information?${qs.toString()}`);
+      const formatDate = (res.data?.itemI || []).map((item) => ({
         ...item,
         id: item._id,
       }));
       setCustomer(formatDate);
-      SetTotalPage(res.data.totalPages);
+      SetTotalPage(res.data?.totalPages || 0);
       setTotalItemCount(res.data.totalItem || 0);
+      if (res.data?.summary) {
+        setKpiSummary(res.data.summary);
+      }
       setLoadingData(false);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -229,8 +302,8 @@ function PayRollViewAdmin() {
   }
 
   useEffect(() => {
-    fetchItems(page, debouncedSearchTerm, filterField, filterValue);
-  }, [page, debouncedSearchTerm, filterField, filterValue]);
+    fetchItems(page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter);
+  }, [page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -633,11 +706,83 @@ function PayRollViewAdmin() {
               </div> : (
                 <div>
                   <div>
+                    {/* Period Selector & New PaySlip Action Bar (Rule 174) */}
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: 1,
+                        mb: 1,
+                        mt: 0.5,
+                        backgroundColor: '#ffffff',
+                        borderRadius: '8px',
+                        border: '1px solid #e2e8f0',
+                        px: 1.5,
+                        py: 0.75,
+                      }}
+                    >
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+                        <IconButton
+                          size="small"
+                          onClick={handlePrevPeriod}
+                          disabled={periodMode === 'all'}
+                          sx={{ border: '1px solid #cbd5e1', borderRadius: '6px', p: '3px' }}
+                        >
+                          <ChevronLeftIcon fontSize="small" />
+                        </IconButton>
+                        <Typography
+                          sx={{
+                            fontWeight: 800,
+                            fontSize: '14px',
+                            color: '#1e293b',
+                            minWidth: '150px',
+                            textAlign: 'center',
+                            letterSpacing: '0.4px',
+                          }}
+                        >
+                          {periodMode === 'month'
+                            ? dayjs(new Date(selectedYear, selectedMonth - 1, 1)).format('MMMM/YYYY').toUpperCase()
+                            : periodMode === 'year'
+                              ? `YEAR ${selectedYear}`
+                              : 'ALL PERIODS'}
+                        </Typography>
+                        <IconButton
+                          size="small"
+                          onClick={handleNextPeriod}
+                          disabled={periodMode === 'all'}
+                          sx={{ border: '1px solid #cbd5e1', borderRadius: '6px', p: '3px' }}
+                        >
+                          <ChevronRightIcon fontSize="small" />
+                        </IconButton>
+                        <Box sx={{ display: 'flex', gap: 0.5, ml: 1 }}>
+                          {[
+                            { key: 'month', label: 'Month' },
+                            { key: 'year', label: 'Year' },
+                            { key: 'all', label: 'All' },
+                          ].map((opt) => (
+                            <Chip
+                              key={opt.key}
+                              size="small"
+                              label={opt.label}
+                              onClick={() => { setPeriodMode(opt.key); setPage(0); }}
+                              sx={{
+                                fontWeight: 700,
+                                fontSize: '11.5px',
+                                cursor: 'pointer',
+                                bgcolor: periodMode === opt.key ? '#30368a' : '#f1f5f9',
+                                color: periodMode === opt.key ? '#ffffff' : '#475569',
+                                '&:hover': { bgcolor: periodMode === opt.key ? '#202a5a' : '#e2e8f0' },
+                              }}
+                            />
+                          ))}
+                        </Box>
+                      </Box>
 
-                    <section style={{ position: 'relative', float: 'right', margin: '10px' }}>
-                      <ViewTooltip>
+                      <ViewTooltip title="Create New PaySlip">
                         <span>
-                          <IconButton disabled={PRollInfoC.length === 0}>
+                          <IconButton disabled={PRollInfoC.length === 0} size="small">
                             <NavLink to={'/PayRollFormView'} className='LinkName'>
                               <span className='btnCustomerAdding'>
                                 <Add />
@@ -646,8 +791,137 @@ function PayRollViewAdmin() {
                           </IconButton>
                         </span>
                       </ViewTooltip>
-                    </section>
-                    <Box sx={{ height: 600, width: '100%' }}>
+                    </Box>
+
+                    {/* 3 Invoice-Style Interactive KPI Filter Cards: ALL SLIPS, PAID, UNPAID (Rule 174) */}
+                    <Box
+                      sx={{
+                        display: 'grid',
+                        gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
+                        gap: 1.25,
+                        mb: 1,
+                      }}
+                    >
+                      {[
+                        {
+                          key: 'ALL',
+                          label: 'ALL SLIPS',
+                          count: kpiSummary.all.count,
+                          fc: kpiSummary.all.totalFC,
+                          usd: kpiSummary.all.totalUSD,
+                          subtitle: 'Total Net Pay',
+                          color: '#30368a',
+                          bgLight: '#eef2ff',
+                          icon: <AssignmentIcon sx={{ fontSize: 16, color: '#30368a' }} />,
+                        },
+                        {
+                          key: 'Paid',
+                          label: 'PAID',
+                          count: kpiSummary.paid.count,
+                          fc: kpiSummary.paid.totalFC,
+                          usd: kpiSummary.paid.totalUSD,
+                          subtitle: 'Total Paid',
+                          color: '#16a34a',
+                          bgLight: '#dcfce7',
+                          icon: <CheckCircleIcon sx={{ fontSize: 16, color: '#16a34a' }} />,
+                        },
+                        {
+                          key: 'UnPaid',
+                          label: 'UNPAID',
+                          count: kpiSummary.unpaid.count,
+                          fc: kpiSummary.unpaid.totalFC,
+                          usd: kpiSummary.unpaid.totalUSD,
+                          subtitle: 'Remaining Unpaid Balance',
+                          color: '#ea580c',
+                          bgLight: '#ffedd5',
+                          icon: <HourglassEmptyIcon sx={{ fontSize: 16, color: '#ea580c' }} />,
+                        },
+                      ].map((card) => {
+                        const isSelected = statusFilter.toLowerCase() === card.key.toLowerCase();
+                        return (
+                          <Box
+                            key={card.key}
+                            onClick={() => handleStatusCardClick(card.key)}
+                            sx={{
+                              backgroundColor: '#ffffff',
+                              borderRadius: '8px',
+                              p: '8px 12px',
+                              cursor: 'pointer',
+                              position: 'relative',
+                              overflow: 'hidden',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'space-between',
+                              border: isSelected ? `2px solid ${card.color}` : '1px solid #e2e8f0',
+                              boxShadow: isSelected
+                                ? `0 4px 12px -2px ${card.color}33, 0 2px 4px -1px rgba(0, 0, 0, 0.06)`
+                                : '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
+                              transform: isSelected ? 'translateY(-1px)' : 'none',
+                              transition: 'all 0.15s ease-in-out',
+                              '&:hover': {
+                                boxShadow: `0 4px 10px -2px ${card.color}25, 0 2px 4px -1px rgba(0, 0, 0, 0.06)`,
+                                transform: 'translateY(-1px)',
+                                borderColor: card.color,
+                              },
+                            }}
+                          >
+                            {isSelected && (
+                              <Box
+                                sx={{
+                                  position: 'absolute',
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  height: '3px',
+                                  backgroundColor: card.color,
+                                }}
+                              />
+                            )}
+                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.25 }}>
+                              <Typography
+                                sx={{
+                                  fontSize: '10px',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.4px',
+                                  color: isSelected ? card.color : '#64748b',
+                                  textTransform: 'uppercase',
+                                }}
+                              >
+                                {card.label}
+                              </Typography>
+                              <Box
+                                sx={{
+                                  width: 24,
+                                  height: 24,
+                                  borderRadius: '6px',
+                                  backgroundColor: card.bgLight,
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                }}
+                              >
+                                {card.icon}
+                              </Box>
+                            </Box>
+                            <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+                              <Typography sx={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', lineHeight: 1.15 }}>
+                                {card.count} <span style={{ fontSize: '11px', fontWeight: 600, color: '#64748b' }}>{card.count === 1 ? 'slip' : 'slips'}</span>
+                              </Typography>
+                              <Box sx={{ textAlign: 'right' }}>
+                                <Typography sx={{ fontSize: '12.5px', fontWeight: 800, color: card.color, lineHeight: 1.2 }}>
+                                  {formatFC(card.fc)}
+                                </Typography>
+                                <Typography sx={{ fontSize: '11px', fontWeight: 700, color: '#475569', lineHeight: 1.2 }}>
+                                  {formatUSD(card.usd)} · {card.subtitle}
+                                </Typography>
+                              </Box>
+                            </Box>
+                          </Box>
+                        );
+                      })}
+                    </Box>
+
+                    <Box sx={{ height: 'calc(100vh - 245px)', minHeight: 380, width: '100%' }}>
                         {customer.length > 0 ? (
                           <section style={{ position: 'relative', float: 'left', margin: '10px' }}>
                             {

@@ -230,6 +230,38 @@ function resolveAuthorizedBranchFilter(req, rawBranchId) {
   return { branchFilter: buildBranchFilter(cleanRaw), resolvedBranchId: cleanRaw || 'ALL' };
 }
 
+function isPayrollAdvanceOrDeductionExpense(exp) {
+  if (!exp) return false;
+  const acct = String(exp.accountName || '').trim().toUpperCase();
+  if (acct !== 'EMPLOYEE') return false;
+  const cat = resolveCategoryName(exp.expenseCategory).toUpperCase();
+  if (!cat) return false;
+  return (
+    cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE') ||
+    cat.includes('DEDUCTION') ||
+    cat.includes('LOAN') || cat.includes('PRET') ||
+    cat.includes('ITEM LOST') || cat.includes('LOST') || cat.includes('PERDU') ||
+    cat.includes('FOOD') || cat.includes('NOURRITURE') ||
+    cat.includes('TRANSPORT') ||
+    cat.includes('BONUS') || cat.includes('PRIME') || cat.includes('RECOMPENSE')
+  );
+}
+
+function computeGrossPayrollUSD(pr, branchRate) {
+  const effRate = resolveRate(pr?.rate, branchRate);
+  const totalPaidFC = safeNum(pr?.totalPaid);
+  const grossEarnedFC = totalPaidFC > 0
+    ? totalPaidFC
+    : Math.max(0, safeNum(pr?.totalActualEarning) + safeNum(pr?.bonus));
+  if (grossEarnedFC > 0 && effRate > 0) {
+    return round2(grossEarnedFC / effRate);
+  }
+  const netUSD = safeNum(pr?.totalPaidDollars);
+  if (netUSD > 0) return round2(netUSD);
+  const netFC = safeNum(pr?.totalNet);
+  return (netFC > 0 && effRate > 0) ? round2(netFC / effRate) : 0;
+}
+
 async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = null) {
   const branchFilter = overrideBranchFilter || buildBranchFilter(rawBranchId);
   const branchRate = await resolveBranchExchangeRate(rawBranchId);
@@ -262,7 +294,8 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     }).lean(),
     payRollSchema.find(branchFilter, {
       payNumber: 1, payDate: 1, month: 1, employeeName: 1, employeeDepartment: 1,
-      status: 1, totalPaidDollars: 1, totalNet: 1, amountPayUSD: 1, amountPayFC: 1, rate: 1, branchId: 1
+      status: 1, totalPaid: 1, totalActualEarning: 1, bonus: 1, totalActualDeduction: 1,
+      totalPaidDollars: 1, totalNet: 1, amountPayUSD: 1, amountPayFC: 1, rate: 1, branchId: 1
     }).lean(),
     customerSchema.find(branchFilter, {
       Customer: 1, customerName: 1, customerFullName: 1, companyName: 1, credit: 1, branchId: 1
@@ -668,6 +701,9 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
   }
 
   // 4. Daily Expenses (OpEx + Cash Out + Input VAT)
+  // Rule 174: Employee salary advances/deductions settled via payroll stay in Cash Out (mDailyExpensesGross)
+  // on the date cash leaves the box, but are excluded from OpEx (mDailyExpensesNet) because full gross
+  // earned payroll is recognized under Payroll Expenses (no double-counting).
   for (const exp of expenses) {
     const d = parseDate(exp.expenseDate);
     if (!matchesTargetYear(d, year)) continue;
@@ -679,24 +715,27 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     const netUSD = Math.max(0, grossUSD - vatUSD);
     const acct = (exp.accountName || 'Other').trim();
     const cat = resolveCategoryName(exp.expenseCategory);
+    const isEmpPayrollAdvance = isPayrollAdvanceOrDeductionExpense(exp);
 
     mDailyExpensesGross[mIdx] += grossUSD;
-    mDailyExpensesNet[mIdx] += netUSD;
-    expenseByAccount[acct] = (expenseByAccount[acct] || 0) + netUSD;
+    if (!isEmpPayrollAdvance) {
+      mDailyExpensesNet[mIdx] += netUSD;
+      expenseByAccount[acct] = (expenseByAccount[acct] || 0) + netUSD;
 
-    records.dailyExpenses.push({
-      _id: String(exp._id),
-      date: exp.expenseDate,
-      monthIndex: mIdx,
-      reference: expNum,
-      party: acct,
-      category: cat,
-      status: exp.description || acct,
-      amount: round2(netUSD),
-      subAmount: round2(grossUSD),
-      vat: round2(vatUSD),
-      detailRoute: `/DailyExpenseView/${exp._id}`
-    });
+      records.dailyExpenses.push({
+        _id: String(exp._id),
+        date: exp.expenseDate,
+        monthIndex: mIdx,
+        reference: expNum,
+        party: acct,
+        category: cat,
+        status: exp.description || acct,
+        amount: round2(netUSD),
+        subAmount: round2(grossUSD),
+        vat: round2(vatUSD),
+        detailRoute: `/DailyExpenseView/${exp._id}`
+      });
+    }
 
     if (vatUSD > 0.005) {
       mVatPaid[mIdx] += vatUSD;
@@ -715,7 +754,7 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     }
   }
 
-  // 5. Payroll (Accrual by `month` + Actual Cash Out by `payDate || month` excluding UnPaid)
+  // 5. Payroll (Accrual by `month` using full gross earned payroll + Actual Cash Out by `payDate || month` excluding UnPaid)
   for (const pr of payRolls) {
     const prNum = 'PR-' + String(pr.payNumber || '').padStart(6, '0');
     const empName = typeof pr.employeeName === 'string'
@@ -723,9 +762,11 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
       : (pr.employeeName?.name || pr.employeeName?.employeeName || 'Employee');
     const effRate = resolveRate(pr.rate, branchRate);
     const netUSD = safeNum(pr.totalPaidDollars);
-    const accruedUSD = netUSD > 0
+    const netRemainderUSD = netUSD > 0
       ? netUSD
       : (safeNum(pr.totalNet) > 0 ? safeNum(pr.totalNet) / effRate : 0);
+    // Rule 174: Accrual Payroll Expenses recognizes full gross earned payroll (totalPaid / totalGeneral)
+    const accruedUSD = computeGrossPayrollUSD(pr, branchRate);
 
     const statusStr = String(pr.status || '').trim();
     const rawPayUSD = safeNum(pr.amountPayUSD);
@@ -735,7 +776,7 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
       if (rawPayUSD > 0 || rawPayFC > 0) {
         cashPaidUSD = round2(rawPayUSD + (rawPayFC / effRate));
       } else if (statusStr === 'Paid') {
-        cashPaidUSD = accruedUSD;
+        cashPaidUSD = round2(netRemainderUSD);
       }
     }
 
@@ -1353,6 +1394,8 @@ module.exports._test = {
   resolveItemPurchaseTotalUSD,
   resolveItemPurchasePaymentUSD,
   computePosCogsUSD,
+  isPayrollAdvanceOrDeductionExpense,
+  computeGrossPayrollUSD,
   finalizeMonthlySeries,
   selectPeriodSummary,
   buildBranchFilter,

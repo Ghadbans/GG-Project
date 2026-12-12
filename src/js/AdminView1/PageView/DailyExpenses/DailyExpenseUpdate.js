@@ -894,7 +894,9 @@ function DailyExpenseUpdate() {
                         <MenuItem value="Project">Project</MenuItem>
                         <MenuItem value="Maintenance">Maintenance</MenuItem>
                         <MenuItem value="Employee">Employee</MenuItem>
-                        <MenuItem value="Receivables">Receivables</MenuItem>
+                        {accountName === 'Receivables' && (
+                          <MenuItem value="Receivables" disabled>Receivables (Legacy)</MenuItem>
+                        )}
                       </Select>
                     </FormControl>
                   </Grid>

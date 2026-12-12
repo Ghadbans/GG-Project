@@ -13275,6 +13275,36 @@ function hasMixedEmployeeCurrencies(employeeRows) {
   }
   return hasFC && hasPureUSD;
 }
+
+/**
+ * Computes FC-equivalent deduction/bonus totals for matched employeeName[] rows on a PaySlip (Rule 174).
+ * - Regular employees (isDualCurrency === false): strictly FC-only `sum(it.amount)`.
+ * - AL GHADBAN (637) (isDualCurrency === true): sums native FC (`amount > 0`) PLUS
+ *   native pure-USD (`amount === 0 && total > 0`) converted at the slip's active `rate`.
+ */
+function sumPayrollEmployeeExpenseRows(matchedRows) {
+  var isDualCurrency = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  var slipRate = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 0;
+  var rows = Array.isArray(matchedRows) ? matchedRows : [];
+  var safeRate = Number(slipRate) > 0 ? Number(slipRate) : 0;
+  if (!isDualCurrency) {
+    var fcOnly = rows.reduce((s, it) => s + (parseFloat(it === null || it === void 0 ? void 0 : it.amount) || 0), 0);
+    return {
+      totalFC: Math.round(fcOnly * 100) / 100,
+      nativeFC: Math.round(fcOnly * 100) / 100,
+      nativeUSD: 0
+    };
+  }
+  var _extractNativeEmploye = extractNativeEmployeeExpenseAmounts(rows, true),
+    nativeFC = _extractNativeEmploye.amountFC,
+    nativeUSD = _extractNativeEmploye.amountUSD;
+  var combinedFC = nativeFC + nativeUSD * safeRate;
+  return {
+    totalFC: Math.round(combinedFC * 100) / 100,
+    nativeFC,
+    nativeUSD
+  };
+}
 module.exports = {
   DUAL_CURRENCY_EMPLOYEE_CODE,
   DUAL_CURRENCY_EMPLOYEE_NAME,
@@ -13282,7 +13312,8 @@ module.exports = {
   normalizeEmployeeName,
   isDualCurrencyEmployee,
   extractNativeEmployeeExpenseAmounts,
-  hasMixedEmployeeCurrencies
+  hasMixedEmployeeCurrencies,
+  sumPayrollEmployeeExpenseRows
 };
 
 /***/ },

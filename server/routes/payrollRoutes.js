@@ -435,9 +435,86 @@ Route.route("/remove-payRoll").delete(async (req, res, next) => {
 
 Route.route("/payRoll-Information").get(async (req, res) => {
   try {
-    const { page = 1, limit = 100, search = '', filterField = '', filterValue = '' } = req.query;
+    const {
+      page = 1,
+      limit = 100,
+      search = '',
+      filterField = '',
+      filterValue = '',
+      periodMode = 'all',
+      year = '',
+      month = '',
+      status = 'ALL',
+    } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
-    const query = branchFilter(req);
+    const baseQuery = branchFilter(req);
+
+    // Optional period filter (Month / Year / All) on `month` (accrual month of PaySlip)
+    const pMode = String(periodMode || 'all').toLowerCase();
+    const yrNum = parseInt(year, 10);
+    const moNum = parseInt(month, 10);
+    if (pMode === 'month' && !isNaN(yrNum) && !isNaN(moNum) && moNum >= 1 && moNum <= 12) {
+      const startDate = new Date(Date.UTC(yrNum, moNum - 1, 1, 0, 0, 0, 0));
+      const endDate = new Date(Date.UTC(yrNum, moNum, 0, 23, 59, 59, 999));
+      baseQuery.month = { $gte: startDate, $lte: endDate };
+    } else if (pMode === 'year' && !isNaN(yrNum)) {
+      const startDate = new Date(Date.UTC(yrNum, 0, 1, 0, 0, 0, 0));
+      const endDate = new Date(Date.UTC(yrNum, 11, 31, 23, 59, 59, 999));
+      baseQuery.month = { $gte: startDate, $lte: endDate };
+    }
+
+    // Compute period-wide KPI summary BEFORE applying status filter so all 3 cards stay populated
+    const periodDocs = await payRollSchema
+      .find(baseQuery)
+      .select('status totalNet totalPaidDollars CreditFC CreditUSD amountPayFC amountPayUSD rate')
+      .lean();
+
+    const summary = {
+      all: { count: 0, totalFC: 0, totalUSD: 0 },
+      paid: { count: 0, totalFC: 0, totalUSD: 0 },
+      unpaid: { count: 0, totalFC: 0, totalUSD: 0 },
+    };
+    for (const d of periodDocs) {
+      const st = String(d.status || '').trim().toLowerCase();
+      const netFC = Math.max(0, Number(d.totalNet) || 0);
+      const rateVal = Number(d.rate) > 0 ? Number(d.rate) : 0;
+      const netUSD = Number(d.totalPaidDollars) > 0
+        ? Number(d.totalPaidDollars)
+        : (rateVal > 0 ? netFC / rateVal : 0);
+
+      summary.all.count += 1;
+      summary.all.totalFC += netFC;
+      summary.all.totalUSD += netUSD;
+
+      if (st === 'paid') {
+        summary.paid.count += 1;
+        summary.paid.totalFC += netFC;
+        summary.paid.totalUSD += netUSD;
+      } else {
+        const remFC = (Number(d.CreditFC) > 0) ? Number(d.CreditFC) : netFC;
+        const remUSD = (Number(d.CreditUSD) > 0) ? Number(d.CreditUSD) : netUSD;
+        summary.unpaid.count += 1;
+        summary.unpaid.totalFC += remFC;
+        summary.unpaid.totalUSD += remUSD;
+      }
+    }
+    summary.all.totalFC = Math.round(summary.all.totalFC * 100) / 100;
+    summary.all.totalUSD = Math.round(summary.all.totalUSD * 100) / 100;
+    summary.paid.totalFC = Math.round(summary.paid.totalFC * 100) / 100;
+    summary.paid.totalUSD = Math.round(summary.paid.totalUSD * 100) / 100;
+    summary.unpaid.totalFC = Math.round(summary.unpaid.totalFC * 100) / 100;
+    summary.unpaid.totalUSD = Math.round(summary.unpaid.totalUSD * 100) / 100;
+
+    const query = { ...baseQuery };
+
+    // Apply KPI status filter
+    const cleanStatus = String(status || 'ALL').trim().toLowerCase();
+    if (cleanStatus === 'paid') {
+      query.status = /^paid$/i;
+    } else if (cleanStatus === 'unpaid') {
+      query.status = { $not: /^paid$/i };
+    }
+
     const trimmedSearch = String(search || '').trim();
     if (trimmedSearch) {
       const tokens = trimmedSearch.split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -448,7 +525,7 @@ Route.route("/payRoll-Information").get(async (req, res) => {
       const prPrefixMatch = trimmedSearch.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
       const parsedPayNum = prPrefixMatch ? Number(prPrefixMatch[1]) : (isNum ? Number(trimmedSearch) : null);
 
-      query.$or = [
+      const searchOr = [
         { employeeName: regex },
         { 'employeeName.name': regex },
         { employeeDepartment: regex },
@@ -456,12 +533,18 @@ Route.route("/payRoll-Information").get(async (req, res) => {
         { words: regex },
       ];
       if (parsedPayNum !== null && !isNaN(parsedPayNum)) {
-        query.$or.push({ payNumber: parsedPayNum });
+        searchOr.push({ payNumber: parsedPayNum });
       }
       if (isNum) {
-        query.$or.push({ daysW: Number(trimmedSearch) });
-        query.$or.push({ totalPaidDollars: Number(trimmedSearch) });
-        query.$or.push({ totalNet: Number(trimmedSearch) });
+        searchOr.push({ daysW: Number(trimmedSearch) });
+        searchOr.push({ totalPaidDollars: Number(trimmedSearch) });
+        searchOr.push({ totalNet: Number(trimmedSearch) });
+      }
+      if (query.$or) {
+        query.$and = [{ $or: query.$or }, { $or: searchOr }];
+        delete query.$or;
+      } else {
+        query.$or = searchOr;
       }
     }
 
@@ -493,7 +576,7 @@ Route.route("/payRoll-Information").get(async (req, res) => {
 
     const itemI = await payRollSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await payRollSchema.countDocuments(query);
-    res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)) });
+    res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)), summary });
   } catch (error) { res.status(500).json({ message: error.message }); }
 });
 
