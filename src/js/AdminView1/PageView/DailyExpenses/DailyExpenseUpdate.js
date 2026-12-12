@@ -47,7 +47,8 @@ import BankAccountFeeSelector from '../../../component/BankAccountFeeSelector';
 import { Alert } from '@mui/material';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
-import { Button, Card } from '@mui/material';
+import { Button, Card, Chip } from '@mui/material';
+import { isDualCurrencyEmployee, hasMixedEmployeeCurrencies } from '../../../utils/employeeCurrencyUtils';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -322,24 +323,35 @@ function DailyExpenseUpdate() {
       idInfo: v4(),
       idRow: "",
       employee: "",
+      employeeId: "",
       description: "",
       amount: 0,
       rate: PayRate || rate,
       total: 0,
+      currency: "FC",
     }]);
   }
   const handleChangeEmployee = (e, i) => {
     const { name, value } = e.target;
     const list = [...(Array.isArray(employeeName) ? employeeName : [])];
-    list[i][name] = value;
+    const row = { ...list[i], [name]: value };
+    const isDual = isDualCurrencyEmployee(row, employee);
     const effectiveEmpRate = PayRate || rate || 1;
-    if (!list[i]['rate'] || parseFloat(list[i]['rate']) === 0) {
-      list[i]['rate'] = effectiveEmpRate;
+    if (!row.rate || parseFloat(row.rate) === 0) {
+      row.rate = effectiveEmpRate;
     }
-    const currentRate = parseFloat(list[i]['rate'] || effectiveEmpRate);
-    const currentAmount = parseFloat(list[i]['amount'] || 0);
-    list[i]['total'] = (currentRate > 0) ? Math.round((currentAmount / currentRate) * 100) / 100 : 0;
-    setEmployeeName(list)
+    const currentRate = parseFloat(row.rate || effectiveEmpRate);
+    if (name === 'total' && isDual) {
+      // Rule 173: Pure USD input for AL GHADBAN (637) — do not convert to Francs
+      row.amount = 0;
+      row.currency = 'USD';
+    } else if (name === 'amount' || name === 'rate') {
+      const currentAmount = parseFloat(row.amount || 0);
+      row.total = (currentRate > 0) ? Math.round((currentAmount / currentRate) * 100) / 100 : 0;
+      row.currency = 'FC';
+    }
+    list[i] = row;
+    setEmployeeName(list);
   }
   const handleChange = (idInfo, newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
@@ -347,6 +359,7 @@ function DailyExpenseUpdate() {
       ...row,
       idRow: selectedOptions?._id,
       employee: selectedOptions?.employeeName,
+      employeeId: selectedOptions?.employeeId || '',
       rate: row.rate || rate
     } : row));
   }
@@ -355,10 +368,12 @@ function DailyExpenseUpdate() {
       ...row,
       idRow: '',
       employee: "",
+      employeeId: '',
       description: '',
       amount: 0,
       rate: rate,
       total: 0,
+      currency: 'FC',
     } : row))
   }
   const deleteItem = idInfo => {
@@ -526,6 +541,10 @@ function DailyExpenseUpdate() {
   }
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (String(accountName || '').toLowerCase() === 'employee' && hasMixedEmployeeCurrencies(employeeName)) {
+      toast.error('Please enter FC and USD expenses for AL GHADBAN in separate expense entries so Cash Box & Bank totals stay accurate.');
+      return;
+    }
     const data = {
       expenseCategory, accountName,
       description,
@@ -1091,8 +1110,9 @@ function DailyExpenseUpdate() {
                                   <tbody>
                                     {
                                       employeeName ?
-                                        (Array.isArray(employeeName) ? employeeName : []).map((row, i) => (
-
+                                        (Array.isArray(employeeName) ? employeeName : []).map((row, i) => {
+                                          const isDualRow = isDualCurrencyEmployee(row, employee);
+                                          return (
                                           <tr key={row.idInfo}>
                                             <td><DragIndicatorRounded /></td>
                                             <td style={{ height: '100px' }} >
@@ -1101,7 +1121,16 @@ function DailyExpenseUpdate() {
                                                   (
                                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                                       <div >
-                                                        <Typography sx={{ fontSize: '20px', fontWeight: 'bold' }}>{row.employee ? row.employee : ''}</Typography>
+                                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                                          <Typography sx={{ fontSize: '20px', fontWeight: 'bold' }}>{row.employee ? row.employee : ''}</Typography>
+                                                          {isDualRow && (
+                                                            <Chip
+                                                              size="small"
+                                                              label="Dual-Currency (FC / USD)"
+                                                              sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 700, fontSize: '11px', height: '22px' }}
+                                                            />
+                                                          )}
+                                                        </div>
                                                         <TextField
                                                           name='description' id='description'
                                                           value={row.description}
@@ -1164,11 +1193,14 @@ function DailyExpenseUpdate() {
                                             </td>
                                             <td>
                                               <TextField
+                                                disabled={!isDualRow}
                                                 name='total' id='total'
+                                                type={isDualRow ? 'number' : 'text'}
                                                 value={row.total}
                                                 onChange={(e) => handleChangeEmployee(e, i)}
                                                 size="small"
-                                                sx={{ width: '100px', backgroundColor: 'white' }}
+                                                placeholder={isDualRow ? 'USD $' : ''}
+                                                sx={{ width: '100px', backgroundColor: isDualRow ? '#f0fdf4' : 'white' }}
                                               />
                                             </td>
                                             <td hidden id='amountTotalInvoice1'>{row.amount}</td>
@@ -1181,7 +1213,8 @@ function DailyExpenseUpdate() {
                                               </LightTooltip>
                                             </td>
                                           </tr>
-                                        ))
+                                        );
+                                        })
                                         : ''
                                     }
                                     <tr>

@@ -1224,6 +1224,79 @@ async function runTests() {
     );
   }
 
+  // 2aa. AL GHADBAN (637) Dual-Currency Employee Expenses & FC-Only Regular Employee Guard (Rule 173 / v3.7.77)
+  console.log('\n[Group 2aa: AL GHADBAN (637) Dual-Currency Employee Expenses & FC-Only Guard (Rule 173)]');
+  {
+    const {
+      isDualCurrencyEmployee,
+      extractNativeEmployeeExpenseAmounts,
+      hasMixedEmployeeCurrencies,
+    } = require('../src/js/utils/employeeCurrencyUtils');
+
+    const mockCatalog = [
+      { _id: 'emp_637', employeeId: '637', employeeName: 'AL GHADBAN' },
+      { _id: 'emp_101', employeeId: '101', employeeName: 'JEAN MUKENDI' },
+    ];
+    assert(
+      isDualCurrencyEmployee({ idRow: 'emp_637', employee: 'AL GHADBAN' }, mockCatalog) === true &&
+      isDualCurrencyEmployee({ employeeId: 'EMP-000637' }) === true &&
+      isDualCurrencyEmployee({ employeeId: '637' }) === true &&
+      isDualCurrencyEmployee({ idRow: 'emp_101', employee: 'JEAN MUKENDI' }, mockCatalog) === false &&
+      isDualCurrencyEmployee({ employeeId: '101', employeeName: 'JEAN MUKENDI' }) === false,
+      'isDualCurrencyEmployee returns true ONLY for AL GHADBAN (637) and false for all regular employees'
+    );
+
+    const dualAmounts = extractNativeEmployeeExpenseAmounts([
+      { amount: 15000, total: 5.36 },
+      { amount: 0, total: 50 },
+    ], true);
+    assert(
+      dualAmounts.amountFC === 15000 && dualAmounts.amountUSD === 50,
+      'extractNativeEmployeeExpenseAmounts separates pure FC (15000) and pure USD ($50) for AL GHADBAN (637) without double-counting'
+    );
+
+    const regAmounts = extractNativeEmployeeExpenseAmounts([
+      { amount: 28000, total: 10 },
+    ], false);
+    assert(
+      regAmounts.amountFC === 28000 && regAmounts.amountUSD === 10,
+      'extractNativeEmployeeExpenseAmounts preserves legacy FC + USD-equivalent totals for regular employees'
+    );
+
+    assert(
+      hasMixedEmployeeCurrencies([{ amount: 15000, total: 5.36 }, { amount: 0, total: 50 }]) === true &&
+      hasMixedEmployeeCurrencies([{ amount: 0, total: 50 }]) === false &&
+      hasMixedEmployeeCurrencies([{ amount: 15000, total: 5.36 }]) === false,
+      'hasMixedEmployeeCurrencies blocks mixing FC and pure-USD rows inside a single expense document'
+    );
+
+    const formSrc173 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseForm.js'), 'utf8');
+    const updSrc173 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseUpdate.js'), 'utf8');
+    const empViewSrc173 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeViewAdminAll.js'), 'utf8');
+    assert(
+      formSrc173.includes('disabled={!isDualRow}') &&
+      formSrc173.includes('hasMixedEmployeeCurrencies') &&
+      updSrc173.includes('disabled={!isDualRow}') &&
+      updSrc173.includes('hasMixedEmployeeCurrencies'),
+      'DailyExpenseForm.js & DailyExpenseUpdate.js lock Total ($) strictly to AL GHADBAN (637) and guard against mixed-currency docs'
+    );
+    assert(
+      empViewSrc173.includes('extractNativeEmployeeExpenseAmounts') &&
+      empViewSrc173.includes('TOTAL FC') &&
+      empViewSrc173.includes('TOTAL $') &&
+      empViewSrc173.includes('Total Payroll Paid (FC)') &&
+      empViewSrc173.includes('Total Payroll Paid ($)'),
+      'EmployeeViewAdminAll.js displays separate TOTAL FC and TOTAL $ balances across Report and Payroll tabs for AL GHADBAN (637)'
+    );
+    const migSrc173 = fs.readFileSync(path.join(__dirname, './migrate-receivables-to-alghadban.js'), 'utf8');
+    assert(
+      migSrc173.includes('scratch') && migSrc173.includes('backups') &&
+      migSrc173.includes("accountName: 'Employee'") &&
+      migSrc173.includes('ADVANCED'),
+      'scripts/migrate-receivables-to-alghadban.js backs up to scratch/backups and re-tags classification fields only'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

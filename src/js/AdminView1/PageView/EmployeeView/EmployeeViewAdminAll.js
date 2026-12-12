@@ -30,6 +30,7 @@ import { useParams } from 'react-router-dom';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
 import { computeWorkerFactorySummary, parseFactoryDate } from '../../../utils/blockFactoryCalc';
+import { isDualCurrencyEmployee, extractNativeEmployeeExpenseAmounts } from '../../../utils/employeeCurrencyUtils';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { useNavigate, NavLink, Link } from 'react-router-dom';
 import dayjs from 'dayjs';
@@ -212,6 +213,7 @@ function EmployeeViewAdminAll() {
   }, [])
 
   const [employeeName, setEmployeeName] = useState(null);
+  const [currentEmployeeDoc, setCurrentEmployeeDoc] = useState(null);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [itemOut, setItemOut] = useState([]);
   const open = Boolean(anchorEl);
@@ -227,7 +229,10 @@ function EmployeeViewAdminAll() {
       if (!id) return;
       try {
         const res = await axios.get(`${ENDPOINT_URL}/get-employee/${id}`)
-        const empNameStr = res.data?.data?.employeeName || null;
+        const empDoc = res.data?.data || null;
+        setCurrentEmployeeDoc(empDoc);
+        const isDual = isDualCurrencyEmployee(empDoc);
+        const empNameStr = empDoc?.employeeName || null;
         setEmployeeName(empNameStr)
         const [resPayRoll, resPlaning, resDE, resItemOut, resRuns, resDamages, resMixer, resConfig] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/payRoll`),
@@ -248,11 +253,15 @@ function EmployeeViewAdminAll() {
         })));
         const expenseData = Array.isArray(resDE.data?.data) ? resDE.data.data : [];
         setExpenses(expenseData.filter((row) => row.accountName === 'Employee' && Array.isArray(row.employeeName) && row.employeeName.find((Item) => Item.idRow === id))
-          .map((row) => ({
-            ...row,
-            amountFC: row.employeeName?.filter((Item) => Item.idRow === id).reduce((sum, acc) => sum + parseFloat(acc.amount || 0), 0),
-            amountUSD: row.employeeName?.filter((Item) => Item.idRow === id).reduce((sum, acc) => sum + parseFloat(acc.total || 0), 0),
-          })))
+          .map((row) => {
+            const matched = row.employeeName?.filter((Item) => Item.idRow === id) || [];
+            const extracted = extractNativeEmployeeExpenseAmounts(matched, isDual);
+            return {
+              ...row,
+              amountFC: extracted.amountFC,
+              amountUSD: extracted.amountUSD,
+            };
+          }))
         const itemOutData = Array.isArray(resItemOut.data?.data) ? resItemOut.data.data : [];
         const formatDate1 = itemOutData.filter((row) => row.reference?._id === id)
         setItemOut(formatDate1.reverse());
@@ -528,17 +537,24 @@ function EmployeeViewAdminAll() {
       }
     }
   }
+  const isDualEmp = isDualCurrencyEmployee(currentEmployeeDoc || employee.find((e) => e._id === id), employee);
+  const totalPayrollPaidFC = payRoll.reduce((sum, row) => sum + (parseFloat(row?.amountPayFC) || 0), 0);
+  const totalPayrollPaidUSD = payRoll.reduce((sum, row) => sum + (parseFloat(row?.amountPayUSD) || 0), 0);
+
   const allTransaction = [];
 
   payRoll.forEach(row => {
+    const paidFC = parseFloat(row.amountPayFC || 0);
+    const paidUSD = parseFloat(row.amountPayUSD || 0);
+    const hasSettlement = paidFC > 0 || paidUSD > 0;
     allTransaction.push({
       type: 'PaySlip',
       month: row.month,
       date: row.payDate,
       number: row.payNumber,
-      description: 'Net Payable',
-      amountFC: row.totalNet,
-      amountUSD: row.totalPaidDollars,
+      description: isDualEmp && hasSettlement ? 'Payroll Settlement' : 'Net Payable',
+      amountFC: isDualEmp ? (hasSettlement ? paidFC : parseFloat(row.totalNet || 0)) : row.totalNet,
+      amountUSD: isDualEmp ? (hasSettlement ? paidUSD : 0) : row.totalPaidDollars,
     })
   })
   expenses.forEach(row => {
@@ -547,7 +563,7 @@ function EmployeeViewAdminAll() {
       month: row.expenseDate,
       date: row.expenseDate,
       number: row.expenseNumber,
-      description: (row.expenseCategory?.expensesCategory || 'N/A') + ' / ' + (row.description || ''),
+      description: (row.expenseCategory?.expensesCategory || (typeof row.expenseCategory === 'string' ? row.expenseCategory : 'N/A')) + ' / ' + (row.description || ''),
       amountFC: row.amountFC || 0,
       amountUSD: row.amountUSD || 0,
     })
@@ -561,15 +577,39 @@ function EmployeeViewAdminAll() {
   let totalFC = 0
   let totalUSD = 0
   const filterTransanction = allTransaction?.filter((row) => dayjs(row.month).format('MMMM/YYYY') === dayjs(startDate).format('MMMM/YYYY'))
-  const totalGFC = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + parseFloat(row.amountFC), 0) : 0
-  const totalGUSD = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + parseFloat(row.amountUSD), 0) : 0
+  const totalGFC = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + (parseFloat(row.amountFC) || 0), 0) : 0
+  const totalGUSD = filterTransanction.length > 0 ? filterTransanction.reduce((sum, row) => sum + (parseFloat(row.amountUSD) || 0), 0) : 0
   const monthRow = allTransaction.filter((row) => dayjs(row.month).format('MMMM/YYYY') === dayjs(startDate).format('MMMM/YYYY')).sort((a, b) => new Date(a.date) - new Date(b.date)).map((row, i) => {
     if (row.type === 'PaySlip') {
-      totalFC += parseFloat(row.amountFC)
-      totalUSD += parseFloat(row.amountUSD)
+      totalFC += parseFloat(row.amountFC) || 0
+      totalUSD += parseFloat(row.amountUSD) || 0
     } else if (row.type === 'Expenses') {
-      totalFC += parseFloat(row.amountFC)
-      totalUSD += parseFloat(row.amountUSD)
+      totalFC += parseFloat(row.amountFC) || 0
+      totalUSD += parseFloat(row.amountUSD) || 0
+    }
+    if (isDualEmp) {
+      return (
+        <tr key={i}>
+          <td style={{ textAlign: 'left', borderBottom: '1px solid #DDD' }}>{dayjs(row.date).format('DD/MM/YYYY')}</td>
+          <td style={{ textAlign: 'left', borderBottom: '1px solid #DDD' }}>{row.type}</td>
+          <td style={{ textAlign: 'left', borderBottom: '1px solid #DDD' }}>
+            <span>{row.type === 'PaySlip' && (row.description + ' REf PAY-0' + row.number)}</span>
+            <span>{row.type === 'Expenses' && ('Ref D-0' + row.number + ' / ' + row.description)}</span>
+          </td>
+          <td style={{ textAlign: 'right', borderBottom: '1px solid #DDD', color: (parseFloat(row.amountFC) || 0) > 0 ? '#1e3a8a' : '#94a3b8', fontWeight: (parseFloat(row.amountFC) || 0) > 0 ? 600 : 400 }}>
+            {(parseFloat(row.amountFC) || 0) > 0 ? `FC ${parseFloat(row.amountFC).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '—'}
+          </td>
+          <td style={{ textAlign: 'right', borderBottom: '1px solid #DDD', color: (parseFloat(row.amountUSD) || 0) > 0 ? '#15803d' : '#94a3b8', fontWeight: (parseFloat(row.amountUSD) || 0) > 0 ? 600 : 400 }}>
+            {(parseFloat(row.amountUSD) || 0) > 0 ? `$${parseFloat(row.amountUSD).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '—'}
+          </td>
+          <td style={{ textAlign: 'right', borderBottom: '1px solid #DDD', fontWeight: 600 }}>
+            {`FC ${parseFloat(totalFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}
+          </td>
+          <td style={{ textAlign: 'right', borderBottom: '1px solid #DDD', fontWeight: 600 }}>
+            {`$${parseFloat(totalUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}
+          </td>
+        </tr>
+      );
     }
     return (
       <tr key={i}>
@@ -626,7 +666,17 @@ function EmployeeViewAdminAll() {
             Salary Slip for the month Of: {dayjs(row.month).format('MMMM-YYYY')}
           </TableCell>
           <TableCell align="right">{row.daysW} Days</TableCell>
-          <TableCell align="right">FC {parseFloat(row.totalPaid || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} <span>($<span>{parseFloat((row.totalPaid || 0) / (row.rate || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>)</span></TableCell>
+          <TableCell align="right">
+            {isDualEmp ? (
+              <span>
+                <span style={{ color: '#1e3a8a', fontWeight: 700 }}>FC {parseFloat(row.amountPayFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
+                {' | '}
+                <span style={{ color: '#15803d', fontWeight: 700 }}>${parseFloat(row.amountPayUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
+              </span>
+            ) : (
+              <>FC {parseFloat(row.totalPaid || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} <span>($<span>{parseFloat((row.totalPaid || 0) / (row.rate || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>)</span></>
+            )}
+          </TableCell>
         </TableRow>
         <TableRow>
           <TableCell style={{ paddingBottom: 0, paddingTop: 0 }} colSpan={6}>
@@ -742,6 +792,18 @@ function EmployeeViewAdminAll() {
                       <td style={{ border: '1px solid #DDD' }} colSpan={2}>Total Generale</td>
                       <td style={{ width: '200px', border: '1px solid #DDD', color: 'black' }} colSpan={4}>FC {parseFloat(row.totalPaid || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} <span>($<span>{parseFloat((row.totalPaid || 0) / (row.rate || 1)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>)</span></td>
                     </tr>
+                    {isDualEmp && (
+                      <>
+                        <tr>
+                          <td style={{ border: '1px solid #DDD', fontWeight: 'bold', color: '#1e3a8a' }} colSpan={2}>Settlement Paid (FC)</td>
+                          <td style={{ width: '200px', border: '1px solid #DDD', fontWeight: 'bold', color: '#1e3a8a' }} colSpan={4}>FC {parseFloat(row.amountPayFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                        </tr>
+                        <tr>
+                          <td style={{ border: '1px solid #DDD', fontWeight: 'bold', color: '#15803d' }} colSpan={2}>Settlement Paid ($)</td>
+                          <td style={{ width: '200px', border: '1px solid #DDD', fontWeight: 'bold', color: '#15803d' }} colSpan={4}>${parseFloat(row.amountPayUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                        </tr>
+                      </>
+                    )}
                   </tbody>
                 </table>
               </Box>
@@ -1435,6 +1497,22 @@ function EmployeeViewAdminAll() {
                                   </TableContainer>
                                 </TabPanel>
                                 <TabPanel value="3" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
+                                  {isDualEmp && (
+                                    <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
+                                      <Paper sx={{ p: 1.5, bgcolor: '#eff6ff', borderLeft: '4px solid #1e3a8a', minWidth: 190 }}>
+                                        <Typography variant="caption" color="textSecondary">Total Payroll Paid (FC)</Typography>
+                                        <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#1e3a8a' }}>
+                                          FC {parseFloat(totalPayrollPaidFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                                        </Typography>
+                                      </Paper>
+                                      <Paper sx={{ p: 1.5, bgcolor: '#f0fdf4', borderLeft: '4px solid #15803d', minWidth: 190 }}>
+                                        <Typography variant="caption" color="textSecondary">Total Payroll Paid ($)</Typography>
+                                        <Typography variant="subtitle1" fontWeight="bold" sx={{ color: '#15803d' }}>
+                                          ${parseFloat(totalPayrollPaidUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                                        </Typography>
+                                      </Paper>
+                                    </Box>
+                                  )}
                                   <TableContainer>
                                     <TableContainer component={Paper}>
                                       <Table aria-label="collapsible table">
@@ -1502,34 +1580,71 @@ function EmployeeViewAdminAll() {
                                             </tbody>
                                             <tbody>
                                               <tr>
-                                                <td colSpan={2} style={{ backgroundColor: '#e8f7fe', border: 'none', textAlign: 'left' }}>Account Summary</td>
+                                                <td colSpan={2} style={{ backgroundColor: '#e8f7fe', border: 'none', textAlign: 'left' }}>
+                                                  {isDualEmp ? 'Account Summary — Dual-Currency (FC & USD)' : 'Account Summary'}
+                                                </td>
                                               </tr>
-                                              <tr>
-                                                <td style={{ backgroundColor: 'white', border: 'none', textAlign: 'left' }}><span >Total Cost</span></td>
-                                                <td style={{ textAlign: 'left', width: '200px' }}>{`FC ${parseFloat(totalGFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` + ` ($${parseFloat(totalGUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})`}</td>
-                                              </tr>
+                                              {isDualEmp ? (
+                                                <>
+                                                  <tr>
+                                                    <td style={{ backgroundColor: 'white', border: 'none', textAlign: 'left', fontWeight: 'bold', color: '#1e3a8a' }}><span>TOTAL FC</span></td>
+                                                    <td style={{ textAlign: 'right', width: '200px', fontWeight: 'bold', color: '#1e3a8a' }}>{`FC ${parseFloat(totalGFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                                  </tr>
+                                                  <tr>
+                                                    <td style={{ backgroundColor: 'white', border: 'none', textAlign: 'left', fontWeight: 'bold', color: '#15803d' }}><span>TOTAL $</span></td>
+                                                    <td style={{ textAlign: 'right', width: '200px', fontWeight: 'bold', color: '#15803d' }}>{`$${parseFloat(totalGUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                                  </tr>
+                                                </>
+                                              ) : (
+                                                <tr>
+                                                  <td style={{ backgroundColor: 'white', border: 'none', textAlign: 'left' }}><span >Total Cost</span></td>
+                                                  <td style={{ textAlign: 'left', width: '200px' }}>{`FC ${parseFloat(totalGFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` + ` ($${parseFloat(totalGUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})`}</td>
+                                                </tr>
+                                              )}
                                             </tbody>
                                           </table>
                                         </section>
                                         <table className="secondTable" style={{ fontSize: '70%', marginBottom: '5px', border: '1px solid #DDD', maxHeight: '400px', overflow: 'auto', pageBreakInside: 'auto' }}>
                                           <thead>
-                                            <tr>
-                                              <th style={{ width: '100px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Date</th>
-                                              <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Transaction</th>
-                                              <th style={{ width: '300px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Details</th>
-                                              <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Payments</th>
-                                              <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Amount</th>
-                                              <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Total</th>
-                                            </tr>
+                                            {isDualEmp ? (
+                                              <tr>
+                                                <th style={{ width: '100px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Date</th>
+                                                <th style={{ width: '110px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Transaction</th>
+                                                <th style={{ width: '280px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Details</th>
+                                                <th style={{ width: '130px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe', textAlign: 'right' }}>Amount (FC)</th>
+                                                <th style={{ width: '120px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe', textAlign: 'right' }}>Amount ($)</th>
+                                                <th style={{ width: '130px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe', textAlign: 'right' }}>Balance (FC)</th>
+                                                <th style={{ width: '120px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe', textAlign: 'right' }}>Balance ($)</th>
+                                              </tr>
+                                            ) : (
+                                              <tr>
+                                                <th style={{ width: '100px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }}>Date</th>
+                                                <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Transaction</th>
+                                                <th style={{ width: '300px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Details</th>
+                                                <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Payments</th>
+                                                <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Amount</th>
+                                                <th style={{ width: '150px', borderBottom: '1px solid #DDD', backgroundColor: '#e8f7fe' }} align="left">Total</th>
+                                              </tr>
+                                            )}
                                           </thead>
 
                                           <tbody>
                                             {monthRow}
-                                            <tr>
-                                              <td colSpan={3}></td>
-                                              <td >Total Cost</td>
-                                              <td colSpan={2}>{`FC ${totalFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` + ` ($${totalUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})`}</td>
-                                            </tr>
+                                            {isDualEmp ? (
+                                              <tr style={{ fontWeight: 'bold', backgroundColor: '#f8fafc' }}>
+                                                <td colSpan={3} style={{ textAlign: 'right' }}>TOTAL BALANCE</td>
+                                                <td style={{ textAlign: 'right', color: '#1e3a8a' }}>{`FC ${(totalFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                                <td style={{ textAlign: 'right', color: '#15803d' }}>{`$${(totalUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                                <td style={{ textAlign: 'right', color: '#1e3a8a' }}>{`FC ${(totalFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                                <td style={{ textAlign: 'right', color: '#15803d' }}>{`$${(totalUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`}</td>
+                                              </tr>
+                                            ) : (
+                                              <tr>
+                                                <td colSpan={3}></td>
+                                                <td >Total Cost</td>
+                                                <td colSpan={2}>{`FC ${totalFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` + ` ($${totalUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})`}</td>
+                                              </tr>
+                                            )}
                                           </tbody>
                                         </table>
                                       </article>

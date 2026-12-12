@@ -27,3 +27,4 @@ server/public/uploads/*
 !server/public/uploads/inspection-reports/
 server/public/uploads/inspection-reports/*
 !server/public/uploads/inspection-reports/.gitkeep
+scratch/

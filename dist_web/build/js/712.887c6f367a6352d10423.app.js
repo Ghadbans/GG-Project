@@ -1,9 +1,9 @@
-"use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[712,5646,8646],{
 
 /***/ 244
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -24,6 +24,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 65343
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -44,6 +45,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 2775
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -64,6 +66,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 5766
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -84,6 +87,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -103,6 +107,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 33541
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -122,6 +127,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 29719
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -141,6 +147,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 53215
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -431,6 +438,7 @@ const Radio = /*#__PURE__*/react.forwardRef(function Radio(inProps, ref) {
 /***/ 29428
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -655,6 +663,7 @@ const RadioGroup = /*#__PURE__*/react.forwardRef(function RadioGroup(props, ref)
 /***/ 14054
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -674,6 +683,7 @@ if (false) // removed by dead control flow
 /***/ 17330
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99571);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(37402);
@@ -1360,6 +1370,7 @@ var CustomerFormView2 = _ref3 => {
 /***/ 712
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(99571);
 /* harmony import */ var _component_SmartTextInput__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(73068);
@@ -1429,6 +1440,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(2650);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(86990);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(14977);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_67__ = __webpack_require__(82022);
+/* harmony import */ var _utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68__ = __webpack_require__(80014);
+/* harmony import */ var _utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68___default = /*#__PURE__*/__webpack_require__.n(_utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68__);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["children"];
@@ -1449,6 +1463,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -1916,10 +1931,12 @@ function DailyExpenseUpdate() {
       idInfo: (0,uuid__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A)(),
       idRow: "",
       employee: "",
+      employeeId: "",
       description: "",
       amount: 0,
       rate: PayRate || rate,
-      total: 0
+      total: 0,
+      currency: "FC"
     }]);
   };
   var handleChangeEmployee = (e, i) => {
@@ -1927,14 +1944,25 @@ function DailyExpenseUpdate() {
       name = _e$target.name,
       value = _e$target.value;
     var list = [...(Array.isArray(employeeName) ? employeeName : [])];
-    list[i][name] = value;
+    var row = _objectSpread(_objectSpread({}, list[i]), {}, {
+      [name]: value
+    });
+    var isDual = (0,_utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68__.isDualCurrencyEmployee)(row, employee);
     var effectiveEmpRate = PayRate || rate || 1;
-    if (!list[i]['rate'] || parseFloat(list[i]['rate']) === 0) {
-      list[i]['rate'] = effectiveEmpRate;
+    if (!row.rate || parseFloat(row.rate) === 0) {
+      row.rate = effectiveEmpRate;
     }
-    var currentRate = parseFloat(list[i]['rate'] || effectiveEmpRate);
-    var currentAmount = parseFloat(list[i]['amount'] || 0);
-    list[i]['total'] = currentRate > 0 ? Math.round(currentAmount / currentRate * 100) / 100 : 0;
+    var currentRate = parseFloat(row.rate || effectiveEmpRate);
+    if (name === 'total' && isDual) {
+      // Rule 173: Pure USD input for AL GHADBAN (637) — do not convert to Francs
+      row.amount = 0;
+      row.currency = 'USD';
+    } else if (name === 'amount' || name === 'rate') {
+      var currentAmount = parseFloat(row.amount || 0);
+      row.total = currentRate > 0 ? Math.round(currentAmount / currentRate * 100) / 100 : 0;
+      row.currency = 'FC';
+    }
+    list[i] = row;
     setEmployeeName(list);
   };
   var handleChange = (idInfo, newValue) => {
@@ -1942,6 +1970,7 @@ function DailyExpenseUpdate() {
     setEmployeeName(employeeName => employeeName.map(row => row.idInfo === idInfo ? _objectSpread(_objectSpread({}, row), {}, {
       idRow: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
       employee: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName,
+      employeeId: (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeId) || '',
       rate: row.rate || rate
     }) : row));
   };
@@ -1949,10 +1978,12 @@ function DailyExpenseUpdate() {
     setEmployeeName(employeeName => employeeName.map(row => row.idInfo === idInfo ? _objectSpread(_objectSpread({}, row), {}, {
       idRow: '',
       employee: "",
+      employeeId: '',
       description: '',
       amount: 0,
       rate: rate,
-      total: 0
+      total: 0,
+      currency: 'FC'
     }) : row));
   };
   var deleteItem = idInfo => {
@@ -2136,6 +2167,10 @@ function DailyExpenseUpdate() {
   var handleSubmit = /*#__PURE__*/function () {
     var _ref11 = _asyncToGenerator(function* (e) {
       e.preventDefault();
+      if (String(accountName || '').toLowerCase() === 'employee' && (0,_utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68__.hasMixedEmployeeCurrencies)(employeeName)) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_0__/* .toast */ .oR.error('Please enter FC and USD expenses for AL GHADBAN in separate expense entries so Cash Box & Bank totals stay accurate.');
+        return;
+      }
       var data = {
         expenseCategory,
         accountName,
@@ -2887,125 +2922,148 @@ function DailyExpenseUpdate() {
     xs: 11
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", {
     className: "tableInfo10"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Employee Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Amount FC"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Rate"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Total"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Action"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, employeeName ? (Array.isArray(employeeName) ? employeeName : []).map((row, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
-    key: row.idInfo
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    style: {
-      height: '100px'
-    }
-  }, row.employee !== '' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '20px',
-      fontWeight: 'bold'
-    }
-  }, row.employee ? row.employee : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    name: "description",
-    id: "description",
-    value: row.description,
-    multiline: true,
-    rows: 3,
-    placeholder: "Description",
-    onChange: e => handleChangeEmployee(e, i),
-    size: "small",
-    disabled: user.data.role === 'User',
-    sx: {
-      width: '440px',
-      backgroundColor: 'white',
-      fontSize: 12
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "top"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    onClick: () => handleShowAutocomplete(row.idInfo),
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  }))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    disableClearable: true,
-    options: filterEmployee,
-    getOptionLabel: option => option.employeeName.toUpperCase(),
-    renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, _extends({}, props, {
-      sx: {
-        backgroundColor: '#f2f2f2'
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("thead", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "#"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Employee Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Amount FC"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Rate"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Total"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("th", null, "Action"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, employeeName ? (Array.isArray(employeeName) ? employeeName : []).map((row, i) => {
+    var isDualRow = (0,_utils_employeeCurrencyUtils__WEBPACK_IMPORTED_MODULE_68__.isDualCurrencyEmployee)(row, employee);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      key: row.idInfo
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        height: '100px'
       }
-    }), option.employeeName.toUpperCase()),
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, _extends({
+    }, row.employee !== '' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        flexWrap: 'wrap'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+      sx: {
+        fontSize: '20px',
+        fontWeight: 'bold'
+      }
+    }, row.employee ? row.employee : ''), isDualRow && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_67__/* ["default"] */ .A, {
+      size: "small",
+      label: "Dual-Currency (FC / USD)",
+      sx: {
+        bgcolor: '#dcfce7',
+        color: '#166534',
+        fontWeight: 700,
+        fontSize: '11px',
+        height: '22px'
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+      name: "description",
+      id: "description",
+      value: row.description,
       multiline: true,
-      rows: 4
-    }, params, {
-      required: true
-    })),
-    onChange: (e, newValue) => handleChange(row.idInfo, newValue),
-    size: "small",
-    sx: {
-      width: '470px',
-      backgroundColor: 'white'
-    }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    name: "amount",
-    id: "amount",
-    value: row.amount,
-    onChange: e => handleChangeEmployee(e, i),
-    size: "small",
-    sx: {
-      width: '100px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    disabled: true,
-    name: "rate",
-    id: "rate",
-    value: row.rate || rate,
-    onChange: e => handleChangeEmployee(e, i),
-    size: "small",
-    sx: {
-      width: '100px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    name: "total",
-    id: "total",
-    value: row.total,
-    onChange: e => handleChangeEmployee(e, i),
-    size: "small",
-    sx: {
-      width: '100px',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    hidden: true,
-    id: "amountTotalInvoice1"
-  }, row.amount), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    hidden: true,
-    id: "amountTotalInvoice"
-  }, row.total), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(LightTooltip, {
-    title: "Delete",
-    sx: {}
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    onClick: () => deleteItem(row.idInfo)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    style: {
-      cursor: 'pointer',
-      color: 'red'
-    }
-  })))))) : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      rows: 3,
+      placeholder: "Description",
+      onChange: e => handleChangeEmployee(e, i),
+      size: "small",
+      disabled: user.data.role === 'User',
+      sx: {
+        width: '440px',
+        backgroundColor: 'white',
+        fontSize: 12
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(BlackTooltip, {
+      title: "Clear",
+      placement: "top"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      onClick: () => handleShowAutocomplete(row.idInfo),
+      style: {
+        position: 'relative',
+        float: 'right'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+      style: {
+        color: '#202a5a'
+      }
+    }))))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        display: 'flex',
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      disableClearable: true,
+      options: filterEmployee,
+      getOptionLabel: option => option.employeeName.toUpperCase(),
+      renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, _extends({}, props, {
+        sx: {
+          backgroundColor: '#f2f2f2'
+        }
+      }), option.employeeName.toUpperCase()),
+      renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, _extends({
+        multiline: true,
+        rows: 4
+      }, params, {
+        required: true
+      })),
+      onChange: (e, newValue) => handleChange(row.idInfo, newValue),
+      size: "small",
+      sx: {
+        width: '470px',
+        backgroundColor: 'white'
+      }
+    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+      name: "amount",
+      id: "amount",
+      value: row.amount,
+      onChange: e => handleChangeEmployee(e, i),
+      size: "small",
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+      disabled: true,
+      name: "rate",
+      id: "rate",
+      value: row.rate || rate,
+      onChange: e => handleChangeEmployee(e, i),
+      size: "small",
+      sx: {
+        width: '100px',
+        backgroundColor: 'white'
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+      disabled: !isDualRow,
+      name: "total",
+      id: "total",
+      type: isDualRow ? 'number' : 'text',
+      value: row.total,
+      onChange: e => handleChangeEmployee(e, i),
+      size: "small",
+      placeholder: isDualRow ? 'USD $' : '',
+      sx: {
+        width: '100px',
+        backgroundColor: isDualRow ? '#f0fdf4' : 'white'
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      hidden: true,
+      id: "amountTotalInvoice1"
+    }, row.amount), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      hidden: true,
+      id: "amountTotalInvoice"
+    }, row.total), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(LightTooltip, {
+      title: "Delete",
+      sx: {}
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      onClick: () => deleteItem(row.idInfo)
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      style: {
+        cursor: 'pointer',
+        color: 'red'
+      }
+    })))));
+  }) : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
     colSpan: 2,
     style: {
       textAlign: 'center'
@@ -3580,6 +3638,7 @@ function DailyExpenseUpdate() {
 /***/ 28646
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _component_SmartTextInput__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(73068);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(96540);
@@ -4839,6 +4898,7 @@ function ProjectFormView() {
 /***/ 85646
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SideMaintenance__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(69610);
@@ -5527,6 +5587,7 @@ var ProjectFormView2 = _ref7 => {
 /***/ 75556
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(69067);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8239);
@@ -5789,6 +5850,7 @@ function BankAccountFeeSelector(_ref) {
 /***/ 51254
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -6350,6 +6412,7 @@ function LanguageFixerButton(_ref) {
 /***/ 49377
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _SidebarDash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4640);
 
@@ -6368,6 +6431,7 @@ function SidebarDash1(props) {
 /***/ 73068
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86531);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(844);
@@ -6733,6 +6797,7 @@ function SmartTextInput(_ref) {
 /***/ 76710
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   X4: () => (/* binding */ round2),
 /* harmony export */   bZ: () => (/* binding */ computeClientBankFee),
@@ -6826,9 +6891,130 @@ function formatSupportedCurrenciesLabel(code) {
 
 /***/ },
 
+/***/ 80014
+(module) {
+
+// Canonical dual-currency rules for employee-linked Daily Expenses & Employee Statements (Rule 173)
+// Regular employees are strictly FC-only in Daily Expense entries.
+// ONLY AL GHADBAN (Employee Code 637) unlocks native dual-currency (FC & USD) entry & separate balances.
+
+var DUAL_CURRENCY_EMPLOYEE_CODE = '637';
+var DUAL_CURRENCY_EMPLOYEE_NAME = 'AL GHADBAN';
+function normalizeEmployeeCode(raw) {
+  if (raw === null || raw === undefined) return '';
+  return String(raw).trim().toUpperCase().replace(/^EMP[-\s]*/i, '').replace(/^0+/, '');
+}
+function normalizeEmployeeName(raw) {
+  if (!raw) return '';
+  return String(raw).trim().toUpperCase().replace(/\s+/g, ' ');
+}
+
+/**
+ * Returns true ONLY for AL GHADBAN (Employee Code 637).
+ * Accepts either an employee document (`{ _id, employeeId, employeeName }`)
+ * or an expense sub-row (`{ idRow, employee, employeeId }`), plus optional employee catalog.
+ */
+function isDualCurrencyEmployee(empOrRow) {
+  var employeeCatalog = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!empOrRow) return false;
+
+  // 1. Direct employeeId check on object/row
+  if (normalizeEmployeeCode(empOrRow.employeeId) === DUAL_CURRENCY_EMPLOYEE_CODE) {
+    return true;
+  }
+
+  // 2. Catalog lookup by idRow / _id / id
+  var targetId = empOrRow.idRow || empOrRow._id || empOrRow.id;
+  if (targetId && Array.isArray(employeeCatalog) && employeeCatalog.length > 0) {
+    var matched = employeeCatalog.find(e => String(e === null || e === void 0 ? void 0 : e._id) === String(targetId));
+    if (matched) {
+      if (normalizeEmployeeCode(matched.employeeId) === DUAL_CURRENCY_EMPLOYEE_CODE) {
+        return true;
+      }
+      if (normalizeEmployeeName(matched.employeeName) === DUAL_CURRENCY_EMPLOYEE_NAME) {
+        return true;
+      }
+      // Catalog matched a different employee definitively -> not dual currency
+      return false;
+    }
+  }
+
+  // 3. Fallback by normalized name (when catalog is not yet loaded)
+  var rawName = empOrRow.employeeName || empOrRow.employee || empOrRow.name || '';
+  if (normalizeEmployeeName(rawName) === DUAL_CURRENCY_EMPLOYEE_NAME) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Computes native FC and native USD totals for matched employeeName[] rows on an expense.
+ * - For AL GHADBAN (637) (`isDualCurrency === true`):
+ *   - Rows with amount > 0 are native FC only (nativeFC = amount, nativeUSD = 0) — zero exchange-rate drift.
+ *   - Rows with amount === 0 and total > 0 are native USD only (nativeFC = 0, nativeUSD = total).
+ * - For regular employees (`isDualCurrency === false`):
+ *   - Preserves exact legacy behavior (amountFC = sum(amount), amountUSD = sum(total)).
+ */
+function extractNativeEmployeeExpenseAmounts(matchedRows) {
+  var isDualCurrency = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  var rows = Array.isArray(matchedRows) ? matchedRows : [];
+  if (!isDualCurrency) {
+    var amountFC = rows.reduce((sum, acc) => sum + (parseFloat(acc === null || acc === void 0 ? void 0 : acc.amount) || 0), 0);
+    var amountUSD = rows.reduce((sum, acc) => sum + (parseFloat(acc === null || acc === void 0 ? void 0 : acc.total) || 0), 0);
+    return {
+      amountFC: Math.round(amountFC * 100) / 100,
+      amountUSD: Math.round(amountUSD * 100) / 100
+    };
+  }
+  var nativeFC = 0;
+  var nativeUSD = 0;
+  rows.forEach(acc => {
+    var rawFC = parseFloat(acc === null || acc === void 0 ? void 0 : acc.amount) || 0;
+    var rawUSD = parseFloat(acc === null || acc === void 0 ? void 0 : acc.total) || 0;
+    if (rawFC > 0) {
+      nativeFC += rawFC;
+    } else if (rawUSD > 0) {
+      nativeUSD += rawUSD;
+    }
+  });
+  return {
+    amountFC: Math.round(nativeFC * 100) / 100,
+    amountUSD: Math.round(nativeUSD * 100) / 100
+  };
+}
+
+/**
+ * Returns true if a single Daily Expense document mixes an FC row (amount > 0)
+ * and a pure-USD row (amount === 0 && total > 0) inside employeeName[].
+ * Mixing both currencies in one document would break single-doc Cash/Bank FC-vs-USD routing.
+ */
+function hasMixedEmployeeCurrencies(employeeRows) {
+  var rows = Array.isArray(employeeRows) ? employeeRows : [];
+  var hasFC = false;
+  var hasPureUSD = false;
+  for (var row of rows) {
+    var fc = parseFloat(row === null || row === void 0 ? void 0 : row.amount) || 0;
+    var usd = parseFloat(row === null || row === void 0 ? void 0 : row.total) || 0;
+    if (fc > 0) hasFC = true;else if (usd > 0) hasPureUSD = true;
+  }
+  return hasFC && hasPureUSD;
+}
+module.exports = {
+  DUAL_CURRENCY_EMPLOYEE_CODE,
+  DUAL_CURRENCY_EMPLOYEE_NAME,
+  normalizeEmployeeCode,
+  normalizeEmployeeName,
+  isDualCurrencyEmployee,
+  extractNativeEmployeeExpenseAmounts,
+  hasMixedEmployeeCurrencies
+};
+
+/***/ },
+
 /***/ 37402
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   R0: () => (/* binding */ normalizeAndValidatePhone),
 /* harmony export */   UM: () => (/* binding */ renderStatusBadge),
@@ -7191,6 +7377,7 @@ var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
 /***/ 18474
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -8125,6 +8312,7 @@ var preserveCursorOnChange = (e, callback) => {
 /***/ 33829
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
