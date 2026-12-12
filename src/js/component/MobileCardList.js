@@ -5,7 +5,7 @@ import { selectCurrentUser } from '../features/auth/authSlice';
 import { cachedGet } from '../utils/apiCache';
 import { canAccessModule } from '../utils/permissionUtils';
 import { API_BASE_URL, ENDPOINT_URL } from '../apiConfig';
-import { normalizeImageDataUrl } from '../utils/formatUtils';
+import { normalizeImageDataUrl, resolveAssetUrl } from '../utils/formatUtils';
 import ErrorBoundary from '../ErrorBoundary';
 import {
   Box,
@@ -81,14 +81,16 @@ function formatMoney(val) {
 
 function getItemImageSrc(item) {
   if (!item) return null;
+  const firstArrayImg = Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : null;
   const candidates = [
     item.data,
+    item.imageUrl,
     item.image,
+    firstArrayImg,
     item.img,
     item.picture,
     item.photo,
     item.itemImage,
-    item.imageUrl,
     item.imageURL,
     item.imagesURL
   ];
@@ -97,18 +99,57 @@ function getItemImageSrc(item) {
     const url = normalizeImageDataUrl(cand, item.contentType);
     if (url) return url;
     if (typeof cand === 'string') {
-      const trimmed = cand.trim();
-      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
-      if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
-        return `${API_BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
-      }
-      if (trimmed.startsWith('/')) {
-        return `${API_BASE_URL}${trimmed}`;
-      }
+      const resolved = resolveAssetUrl(cand);
+      if (resolved) return resolved;
     }
   }
   return null;
+}
+
+function MobileItemThumbnail({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
+
+  if (src && !failed) {
+    return (
+      <Box
+        component="img"
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setFailed(true)}
+        sx={{
+          width: 50,
+          height: 50,
+          borderRadius: 2,
+          objectFit: 'contain',
+          backgroundColor: '#f8fafc',
+          border: '1px solid #E2E8F0',
+          flexShrink: 0
+        }}
+      />
+    );
+  }
+
+  return (
+    <Box
+      sx={{
+        width: 50,
+        height: 50,
+        borderRadius: 2,
+        backgroundColor: '#EEF2FF',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0
+      }}
+    >
+      <Inventory2OutlinedIcon sx={{ fontSize: 24, color: '#30368a' }} />
+    </Box>
+  );
 }
 
 function getStatusChip(status, balanceDue, totalAmount) {
@@ -688,41 +729,7 @@ function MobileCardList({
                 }}
               >
                 {/* Image Thumbnail with robust fallback */}
-                {imgSrc ? (
-                  <Box
-                    component="img"
-                    src={imgSrc}
-                    alt={name}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                    sx={{
-                      width: 50,
-                      height: 50,
-                      borderRadius: 2,
-                      objectFit: 'contain',
-                      backgroundColor: '#f8fafc',
-                      border: '1px solid #E2E8F0',
-                      flexShrink: 0
-                    }}
-                  />
-                ) : (
-                  <Box
-                    sx={{
-                      width: 50,
-                      height: 50,
-                      borderRadius: 2,
-                      backgroundColor: '#EEF2FF',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0
-                    }}
-                  >
-                    <Inventory2OutlinedIcon sx={{ fontSize: 24, color: '#30368a' }} />
-                  </Box>
-                )}
+                <MobileItemThumbnail src={imgSrc} alt={name} />
 
                 <Box sx={{ minWidth: 0, flex: 1 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#1E293B', fontSize: '0.92rem' }} noWrap>

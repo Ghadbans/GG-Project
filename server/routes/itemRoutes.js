@@ -283,9 +283,24 @@ Route.route("/item-Information").get(async (req, res) => {
       : { data: 0 };
 
     const [itemI, totalItem] = await Promise.all([
-      itemSchema.find(query, projection).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)),
+      itemSchema.find(query, projection).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)).lean(),
       itemSchema.countDocuments(query),
     ]);
+
+    // Rule 170: Without pulling heavy binary Buffers into list payloads (preserving Rule 159),
+    // identify which items on the current page have a stored image so mobile/web lists can
+    // render them via the lightweight authenticated GET /endpoint/item-image/:id endpoint.
+    let itemsWithImageSet = new Set();
+    if (!isSummary && Array.isArray(itemI) && itemI.length > 0) {
+      const pageIds = itemI.map((it) => it && it._id).filter(Boolean);
+      if (pageIds.length > 0) {
+        const withImg = await itemSchema.find(
+          { _id: { $in: pageIds }, data: { $exists: true, $ne: null } },
+          { _id: 1 }
+        ).lean();
+        itemsWithImageSet = new Set((withImg || []).map((doc) => String(doc._id)));
+      }
+    }
 
     // Guarantee typeItem is normalized so client-side filters never mismatch case
     (itemI || []).forEach(item => {
@@ -295,6 +310,20 @@ Route.route("/item-Information").get(async (req, res) => {
           item.typeItem = 'Goods';
         } else if (t === 'SERVICES' || t === 'SERVICE') {
           item.typeItem = 'Services';
+        }
+        if (!isSummary && item._id) {
+          const idStr = String(item._id);
+          const hasBinary = itemsWithImageSet.has(idStr);
+          const existingUrl =
+            item.imageUrl ||
+            item.image ||
+            item.imageURL ||
+            item.imagesURL ||
+            (Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : null);
+          item.hasImage = Boolean(hasBinary || existingUrl);
+          if (!item.imageUrl) {
+            item.imageUrl = existingUrl || (hasBinary ? `/endpoint/item-image/${idStr}` : null);
+          }
         }
       }
     });
@@ -499,10 +528,112 @@ try {
 }
 });
 
+function decodeItemImageBuffer(rawData, rawContentType) {
+  if (!rawData) return null;
+  let buf = null;
+  if (Buffer.isBuffer(rawData)) {
+    buf = rawData;
+  } else if (rawData.buffer && Buffer.isBuffer(rawData.buffer)) {
+    buf = rawData.buffer;
+  } else if (rawData.data && Array.isArray(rawData.data)) {
+    buf = Buffer.from(rawData.data);
+  } else if (typeof rawData === 'string') {
+    buf = Buffer.from(rawData, 'utf8');
+  }
+  if (!buf || buf.length === 0) return null;
+
+  let contentType = String(rawContentType || '').trim().toLowerCase();
+
+  // Rule 36: Handle legacy records where ASCII Base64 or Data URLs were stored inside Buffer
+  const head = buf.slice(0, 64).toString('utf8').trim();
+  if (head.startsWith('data:image/')) {
+    const fullStr = buf.toString('utf8').trim();
+    const match = fullStr.match(/^data:(image\/[a-z0-9.+-]+);base64,([\s\S]+)$/i);
+    if (match) {
+      contentType = match[1].toLowerCase();
+      buf = Buffer.from(match[2].replace(/\s+/g, ''), 'base64');
+    }
+  } else if (
+    head.startsWith('iVBOR') ||
+    head.startsWith('/9j/') ||
+    head.startsWith('R0lGOD') ||
+    head.startsWith('UklGR')
+  ) {
+    const b64Str = buf.toString('utf8').replace(/\s+/g, '');
+    const decoded = Buffer.from(b64Str, 'base64');
+    if (decoded.length > 0) {
+      buf = decoded;
+    }
+  }
+
+  if (!buf || buf.length === 0) return null;
+
+  // Detect MIME type from magic bytes when possible
+  if (buf.length >= 4) {
+    if (buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF) {
+      contentType = 'image/jpeg';
+    } else if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47) {
+      contentType = 'image/png';
+    } else if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) {
+      contentType = 'image/gif';
+    } else if (buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46) {
+      contentType = 'image/webp';
+    }
+  }
+
+  if (!ALLOWED_ITEM_IMAGE_MIMES.has(contentType)) {
+    contentType = 'image/jpeg';
+  }
+  return { buffer: buf, contentType };
+}
+
+Route.route("/item-image/:id").get(async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid item ID." });
+    }
+    const item = await itemSchema.findById(safeId, { data: 1, contentType: 1 }).lean();
+    if (!item || !item.data) {
+      return res.status(404).send("Item image not found");
+    }
+    const decoded = decodeItemImageBuffer(item.data, item.contentType);
+    if (!decoded) {
+      return res.status(404).send("Item image not found");
+    }
+    res.set("Content-Type", decoded.contentType);
+    res.set("Content-Length", String(decoded.buffer.length));
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Cross-Origin-Resource-Policy", "cross-origin");
+    res.set("Cache-Control", "private, max-age=3600");
+    return res.status(200).send(decoded.buffer);
+  } catch (err) {
+    return next(err);
+  }
+});
+
 Route.route("/get-item/:id").get(async (req, res, next) => {
+  const safeId = toSafeObjectId(req.params.id);
+  if (!safeId) {
+    return res.status(400).json({ message: "Invalid item ID." });
+  }
   await itemSchema
-    .findById(req.params.id)
+    .findById(safeId)
+    .lean()
     .then((result) => {
+      if (result) {
+        const hasBinary = Boolean(result.data && (Buffer.isBuffer(result.data) ? result.data.length > 0 : true));
+        const existingUrl =
+          result.imageUrl ||
+          result.image ||
+          result.imageURL ||
+          result.imagesURL ||
+          (Array.isArray(result.images) && result.images.length > 0 ? result.images[0] : null);
+        result.hasImage = Boolean(hasBinary || existingUrl);
+        if (!result.imageUrl && (existingUrl || hasBinary)) {
+          result.imageUrl = existingUrl || `/endpoint/item-image/${result._id}`;
+        }
+      }
       res.json({
         data: result,
         message: "Data successfully retrieved.",

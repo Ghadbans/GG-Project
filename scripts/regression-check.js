@@ -1089,6 +1089,52 @@ async function runTests() {
     );
   }
 
+  // 2x. Mobile Item Image Endpoint, resolveAssetUrl & CORP Headers (Rule 170 / v3.7.74)
+  console.log('\n[Group 2x: Mobile Item Image Endpoint, resolveAssetUrl & CORP Headers (Rule 170)]');
+  {
+    const itemRoutesSrc170 = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+    assert(
+      itemRoutesSrc170.includes('Route.route("/item-image/:id")') &&
+      itemRoutesSrc170.includes('decodeItemImageBuffer') &&
+      itemRoutesSrc170.includes('Cross-Origin-Resource-Policy') &&
+      itemRoutesSrc170.includes('/endpoint/item-image/${idStr}'),
+      'itemRoutes.js serves GET /endpoint/item-image/:id with CORP cross-origin and enriches /item-Information with imageUrl/hasImage'
+    );
+    const securitySrc170 = fs.readFileSync(path.join(__dirname, '../server/Middleware/security.js'), 'utf8');
+    assert(
+      securitySrc170.includes("crossOriginResourcePolicy: { policy: 'cross-origin' }"),
+      'security.js Helmet sets crossOriginResourcePolicy: cross-origin for Capacitor & Web Portal <img> rendering'
+    );
+    const serverIdxSrc170 = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
+    assert(
+      serverIdxSrc170.includes('express.static(path.join(__dirname, "uploads"))') &&
+      serverIdxSrc170.includes('req.path.startsWith("/inspection-reports")'),
+      'server/index.js mounts /uploads static serving with CORP cross-origin while keeping /uploads/inspection-reports strictly authenticated'
+    );
+    const formatUtilsSrc170 = fs.readFileSync(path.join(__dirname, '../src/js/utils/formatUtils.js'), 'utf8');
+    assert(
+      formatUtilsSrc170.includes('export const resolveAssetUrl =') &&
+      formatUtilsSrc170.includes('http:\\/\\/api\\.globalgate\\.sarl') &&
+      formatUtilsSrc170.includes('/endpoint/item-image/') &&
+      formatUtilsSrc170.includes('resolveAssetUrl(trimmed)'),
+      'formatUtils.js exports canonical resolveAssetUrl (upgrades http->https, resolves relative paths, preserves data:/https:, attaches ?token=)'
+    );
+    const mobileCardSrc170 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileCardList.js'), 'utf8');
+    assert(
+      mobileCardSrc170.includes('resolveAssetUrl') &&
+      mobileCardSrc170.includes('MobileItemThumbnail') &&
+      mobileCardSrc170.includes('Array.isArray(item.images)'),
+      'MobileCardList uses resolveAssetUrl, supports images[0], and renders stateful MobileItemThumbnail fallback'
+    );
+    const mobileDetailSrc170 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDetailSheet.js'), 'utf8');
+    assert(
+      mobileDetailSrc170.includes('resolveAssetUrl') &&
+      mobileDetailSrc170.includes('/get-item/${docId}') &&
+      mobileDetailSrc170.includes('setItemImgError(true)'),
+      'MobileDetailSheet uses resolveAssetUrl, fetches /get-item/:id fallback when needed, and handles image onError gracefully'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

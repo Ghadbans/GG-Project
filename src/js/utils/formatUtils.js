@@ -1,4 +1,5 @@
 import React from 'react';
+import { API_BASE_URL } from '../apiConfig';
 
 /**
  * Global Gate Enterprise Defensive Formatting & Extraction Utility
@@ -56,14 +57,88 @@ export const formatEmployeeName = (e) => {
   return String(name).trim().toUpperCase();
 };
 
+function getStoredAuthToken() {
+  try {
+    if (typeof localStorage === 'undefined') return '';
+    let token = localStorage.getItem('token');
+    if (!token) {
+      const rawUser = localStorage.getItem('user');
+      if (rawUser && rawUser.trim().startsWith('{')) {
+        const parsed = JSON.parse(rawUser);
+        token = parsed?.token || parsed?.data?.token || '';
+      }
+    }
+    if (token && token !== 'null' && token !== 'undefined') {
+      return String(token).trim();
+    }
+  } catch (_) {
+    // Ignore storage read errors in non-browser contexts
+  }
+  return '';
+}
+
+function appendAuthTokenIfProtected(resolvedUrl) {
+  if (!resolvedUrl || resolvedUrl.includes('token=')) return resolvedUrl;
+  const needsToken =
+    resolvedUrl.includes('/endpoint/item-image/') ||
+    resolvedUrl.includes('/endpoint/attachment-file/') ||
+    resolvedUrl.includes('/uploads/inspection-reports/');
+  if (!needsToken) return resolvedUrl;
+  const token = getStoredAuthToken();
+  if (!token) return resolvedUrl;
+  const sep = resolvedUrl.includes('?') ? '&' : '?';
+  return `${resolvedUrl}${sep}token=${encodeURIComponent(token)}`;
+}
+
+/**
+ * Canonical asset URL resolver for Web (portal.globalgate.sarl), Electron (file://),
+ * and Capacitor Android (https://localhost):
+ *  - Preserves valid data:image/... and blob: URLs
+ *  - Upgrades http://api.globalgate.sarl to https://api.globalgate.sarl (prevents WebView mixed-content blocks)
+ *  - Preserves external https:// URLs
+ *  - Resolves relative paths (/uploads/..., uploads/..., /endpoint/..., /images/...) against API_BASE_URL
+ *  - Attaches ?token=<jwt> for JWT-protected image endpoints rendered inside <img> tags
+ */
+export const resolveAssetUrl = (url) => {
+  if (!url || typeof url !== 'string') return null;
+  const trimmed = url.trim();
+  if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
+  if (trimmed.startsWith('data:image/') || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
+    return trimmed;
+  }
+  if (/^http:\/\/api\.globalgate\.sarl/i.test(trimmed)) {
+    const upgraded = trimmed.replace(/^http:\/\//i, 'https://');
+    return appendAuthTokenIfProtected(upgraded);
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return appendAuthTokenIfProtected(trimmed);
+  }
+  const base = String(API_BASE_URL || 'https://api.globalgate.sarl').replace(/\/+$/, '');
+  const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return appendAuthTokenIfProtected(`${base}${normalizedPath}`);
+};
+
 export const normalizeImageDataUrl = (raw, contentType) => {
   if (!raw) return null;
   const ct = contentType || 'image/jpeg';
   if (typeof raw === 'string') {
     const trimmed = raw.trim();
-    if (trimmed.length < 10 || trimmed === 'undefined' || trimmed === 'null') return null;
-    if (trimmed.startsWith('data:')) return trimmed;
-    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
+    if (trimmed.length < 4 || trimmed === 'undefined' || trimmed === 'null') return null;
+    if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return trimmed;
+    if (
+      /^https?:\/\//i.test(trimmed) ||
+      trimmed.startsWith('/uploads/') ||
+      trimmed.startsWith('uploads/') ||
+      trimmed.startsWith('/images/') ||
+      trimmed.startsWith('images/') ||
+      trimmed.startsWith('/endpoint/') ||
+      trimmed.startsWith('endpoint/') ||
+      trimmed.startsWith('/api/') ||
+      trimmed.startsWith('/')
+    ) {
+      return resolveAssetUrl(trimmed);
+    }
+    if (trimmed.length < 10) return null;
     return `data:${ct};base64,${trimmed}`;
   }
 

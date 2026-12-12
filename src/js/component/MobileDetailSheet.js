@@ -8,7 +8,7 @@ import { selectCurrentUser } from '../features/auth/authSlice';
 import { cachedGet } from '../utils/apiCache';
 import { canAccessModule } from '../utils/permissionUtils';
 import { API_BASE_URL, ENDPOINT_URL } from '../apiConfig';
-import { normalizeImageDataUrl } from '../utils/formatUtils';
+import { normalizeImageDataUrl, resolveAssetUrl } from '../utils/formatUtils';
 import { registerModalDismiss } from '../utils/modalBackManager';
 import {
   Drawer,
@@ -102,14 +102,16 @@ function sanitizeRecordId(rawId) {
 
 function getItemImageSrc(item) {
   if (!item) return null;
+  const firstArrayImg = Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : null;
   const candidates = [
     item.data,
+    item.imageUrl,
     item.image,
+    firstArrayImg,
     item.img,
     item.picture,
     item.photo,
     item.itemImage,
-    item.imageUrl,
     item.imageURL,
     item.imagesURL
   ];
@@ -118,15 +120,8 @@ function getItemImageSrc(item) {
     const url = normalizeImageDataUrl(cand, item.contentType);
     if (url) return url;
     if (typeof cand === 'string') {
-      const trimmed = cand.trim();
-      if (!trimmed || trimmed === 'null' || trimmed === 'undefined') continue;
-      if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
-      if (trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/')) {
-        return `${API_BASE_URL}${trimmed.startsWith('/') ? '' : '/'}${trimmed}`;
-      }
-      if (trimmed.startsWith('/')) {
-        return `${API_BASE_URL}${trimmed}`;
-      }
+      const resolved = resolveAssetUrl(cand);
+      if (resolved) return resolved;
     }
   }
   return null;
@@ -207,7 +202,37 @@ function MobileDetailSheet({ open, onClose, record, type }) {
   const [attachmentsList, setAttachmentsList] = useState([]);
   const [previewAttachment, setPreviewAttachment] = useState(null);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [fetchedItemImageSrc, setFetchedItemImageSrc] = useState(null);
+  const [itemImgError, setItemImgError] = useState(false);
   const cameraInputRef = useRef(null);
+
+  useEffect(() => {
+    setItemImgError(false);
+    setFetchedItemImageSrc(null);
+    const docId = sanitizeRecordId(record?._id || record?.id);
+    const isItemType = type === 'items' || type === 'tech_store';
+    if (!open || !isItemType || !docId) return;
+    const directSrc = getItemImageSrc(record);
+    if (directSrc || record?.hasImage === false) return;
+
+    let cancelled = false;
+    axios
+      .get(`${ENDPOINT_URL}/get-item/${docId}`)
+      .then((res) => {
+        if (cancelled) return;
+        const fullItem = res?.data?.data;
+        const resolved = getItemImageSrc(fullItem);
+        if (resolved) {
+          setFetchedItemImageSrc(resolved);
+        }
+      })
+      .catch(() => {
+        // Ignore image fetch failure; placeholder icon will remain visible
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, record, type]);
 
   const fetchAttachments = async () => {
     const docId = sanitizeRecordId(record?._id || record?.id);
@@ -673,38 +698,42 @@ function MobileDetailSheet({ open, onClose, record, type }) {
             /* ── ITEM & TECHNICIAN STORE DETAIL VIEW ── */
             <Box sx={{ p: 2, pb: 'calc(80px + env(safe-area-inset-bottom, 0px))' }}>
               <Card sx={{ borderRadius: 3.5, p: 2.5, mb: 2, backgroundColor: '#ffffff', boxShadow: '0 2px 10px rgba(0,0,0,0.04)', textAlign: 'center' }}>
-                {getItemImageSrc(record) ? (
-                  <Box
-                    component="img"
-                    src={getItemImageSrc(record)}
-                    alt={title}
-                    sx={{
-                      width: '100%',
-                      maxHeight: 220,
-                      objectFit: 'contain',
-                      borderRadius: 3,
-                      mb: 2,
-                      backgroundColor: '#f8fafc',
-                      p: 1,
-                      border: '1px solid #e2e8f0'
-                    }}
-                  />
-                ) : (
-                  <Box
-                    sx={{
-                      width: '100%',
-                      height: 160,
-                      borderRadius: 3,
-                      backgroundColor: '#eef2ff',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      mb: 2
-                    }}
-                  >
-                    <Inventory2OutlinedIcon sx={{ fontSize: 64, color: '#30368a' }} />
-                  </Box>
-                )}
+                {(() => {
+                  const detailImgSrc = !itemImgError ? (getItemImageSrc(record) || fetchedItemImageSrc) : null;
+                  return detailImgSrc ? (
+                    <Box
+                      component="img"
+                      src={detailImgSrc}
+                      alt={title}
+                      onError={() => setItemImgError(true)}
+                      sx={{
+                        width: '100%',
+                        maxHeight: 220,
+                        objectFit: 'contain',
+                        borderRadius: 3,
+                        mb: 2,
+                        backgroundColor: '#f8fafc',
+                        p: 1,
+                        border: '1px solid #e2e8f0'
+                      }}
+                    />
+                  ) : (
+                    <Box
+                      sx={{
+                        width: '100%',
+                        height: 160,
+                        borderRadius: 3,
+                        backgroundColor: '#eef2ff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        mb: 2
+                      }}
+                    >
+                      <Inventory2OutlinedIcon sx={{ fontSize: 64, color: '#30368a' }} />
+                    </Box>
+                  );
+                })()}
 
                 <Typography variant="h6" sx={{ fontWeight: 800, color: '#1e293b' }}>
                   {title}
