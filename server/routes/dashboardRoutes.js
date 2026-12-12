@@ -318,12 +318,12 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
   };
 
   // 12-month arrays for working capital (AR/AP by invoice/purchase month within target year)
-  const mArTotal = zero12();
-  const mArCurrent = zero12();
-  const mArOverdue = zero12();
-  const mArCount = zero12();
-  const mApTotal = zero12();
-  const mApCount = zero12();
+  const mArTotal = createZeroMonths();
+  const mArCurrent = createZeroMonths();
+  const mArOverdue = createZeroMonths();
+  const mArCount = createZeroMonths();
+  const mApTotal = createZeroMonths();
+  const mApCount = createZeroMonths();
   let liveArCurrent = 0;
   let liveArOverdue = 0;
   const nowDate = new Date();

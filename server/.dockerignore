@@ -7,5 +7,7 @@ public/downloads/*
 !public/downloads/GlobalGate-v*.apk
 !public/downloads/GlobalGate-v*.exe
 !public/downloads/Global Gate Setup*.exe
+!public/downloads/Global Gate Setup*.exe.blockmap
+!public/downloads/*.blockmap
 !public/downloads/latest.yml
 !public/downloads/version.json

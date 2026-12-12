@@ -1209,6 +1209,21 @@ async function runTests() {
     );
   }
 
+  // 2z. Dashboard Financial Summary Runtime Execution & .blockmap Packaging Guard (Rule 172 / v3.7.76)
+  console.log('\n[Group 2z: Dashboard Financial Summary Runtime & .blockmap Packaging Guard (Rule 172)]');
+  {
+    const dashSrc172 = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
+    assert(
+      !dashSrc172.includes('zero12(') && dashSrc172.includes('const mArTotal = createZeroMonths();'),
+      'dashboardRoutes.js uses createZeroMonths() with zero undefined zero12() calls'
+    );
+    const serverDockerIgnore = fs.readFileSync(path.join(__dirname, '../server/.dockerignore'), 'utf8');
+    assert(
+      serverDockerIgnore.includes('!public/downloads/*.blockmap'),
+      'server/.dockerignore whitelists !public/downloads/*.blockmap so Railway serves Electron differential update blockmaps'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
@@ -1227,6 +1242,79 @@ async function runTests() {
   // Wait briefly for mongoose connection if connecting locally
   for (let i = 0; i < 15 && mongoose.connection.readyState !== 1; i++) {
     await new Promise(r => setTimeout(r, 250));
+  }
+
+  // 3b. End-to-End Authenticated HTTP Verification of /endpoint/dashboard/financial-summary (Rule 172)
+  // Executes the real Express route + computeFinancialModel (stubbing .find().lean() only when local MongoDB is offline)
+  // so any ReferenceError (e.g., zero12 is not defined) fails the gate before packaging/push.
+  {
+    const probeToken = jwt.sign(
+      { userId: '507f1f77bcf86cd799439011', employeeName: 'GG', role: 'CEO' },
+      getJwtSecret(),
+      { expiresIn: '1h' }
+    );
+    const probeHeaders = { Authorization: `Bearer ${probeToken}` };
+    const needStub = mongoose.connection.readyState !== 1;
+    const originals = [];
+    if (needStub) {
+      const modelPaths = [
+        '../server/model/invoiceSchema',
+        '../server/model/posSchema',
+        '../server/model/paymentSchema',
+        '../server/model/ExpenseSchema',
+        '../server/model/itemPurchaseSchema',
+        '../server/model/payRollSchema',
+        '../server/model/Model',
+        '../server/model/rateSchema',
+        '../server/model/itemSchema'
+      ];
+      for (const mp of modelPaths) {
+        const m = require(mp);
+        originals.push([m, m.find]);
+        m.find = () => ({ lean: async () => [] });
+      }
+    }
+    try {
+      const yrRes = await request({
+        path: '/endpoint/dashboard/financial-summary?year=2026&branchId=HQ',
+        method: 'GET',
+        headers: probeHeaders
+      });
+      let yrJson = null;
+      try { yrJson = JSON.parse(yrRes.body); } catch (_) {}
+      assert(
+        yrRes.statusCode === 200 &&
+        yrJson &&
+        yrJson.data &&
+        yrJson.data.pnl &&
+        yrJson.data.cashFlow &&
+        yrJson.data.balanceSheet &&
+        Array.isArray(yrJson.data.balanceSheet.monthlyAccountsReceivable) &&
+        yrJson.data.balanceSheet.monthlyAccountsReceivable.length === 12,
+        `GET /endpoint/dashboard/financial-summary?year=2026&branchId=HQ returns 200 OK with valid P&L, CashFlow & 12-month AR (got ${yrRes.statusCode})`
+      );
+
+      const decRes = await request({
+        path: '/endpoint/dashboard/financial-summary?year=2026&month=12&branchId=HQ',
+        method: 'GET',
+        headers: probeHeaders
+      });
+      let decJson = null;
+      try { decJson = JSON.parse(decRes.body); } catch (_) {}
+      assert(
+        decRes.statusCode === 200 &&
+        decJson &&
+        decJson.data &&
+        decJson.data.selectedPeriod &&
+        decJson.data.selectedPeriod.periodMode === 'monthly' &&
+        decJson.data.selectedPeriod.periodLabel === 'December 2026',
+        `GET /endpoint/dashboard/financial-summary?year=2026&month=12&branchId=HQ returns 200 OK with December 2026 selectedPeriod (got ${decRes.statusCode})`
+      );
+    } finally {
+      for (const [m, origFind] of originals) {
+        m.find = origFind;
+      }
+    }
   }
 
   let authToken = null;

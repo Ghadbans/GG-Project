@@ -7371,3 +7371,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Synchronized `3.7.75` (`versionCode 30775`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2y: Dashboard Month/Year Period Selector & Mobile/Desktop P&L Parity (Rule 171)]` in `scripts/regression-check.js`.
    - Verified `node scripts/pre-build-check.js` (269 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (196/196 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.75.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.75.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 172 (v3.7.76 - Hotfix: Fix `zero12 is not defined` 500 on `/endpoint/dashboard/financial-summary` & Railway `.blockmap` Serving):
+1. **Dashboard Financial Summary 500 Fix (`server/routes/dashboardRoutes.js`)**:
+   - Replaced the 6 erroneous `zero12()` calls (`mArTotal`, `mArCurrent`, `mArOverdue`, `mArCount`, `mApTotal`, `mApCount`) in `computeFinancialModel` with the file's canonical `createZeroMonths()` helper, resolving `ReferenceError: zero12 is not defined` on `GET /endpoint/dashboard/financial-summary?year=2026&branchId=HQ` (both with and without `&month=12`).
+2. **Railway `.blockmap` Differential Update Fix (`server/.dockerignore`)**:
+   - Added `!public/downloads/Global Gate Setup*.exe.blockmap` and `!public/downloads/*.blockmap` to `server/.dockerignore` (which Railway uses as its build context ignore file for the `server/` root directory), eliminating the `404 Not Found` on `/downloads/Global%20Gate%20Setup%203.7.x.exe.blockmap`.
+3. **End-to-End Authenticated HTTP Regression Coverage (`scripts/regression-check.js`)**:
+   - Added `[Group 2z]` + Step 3b end-to-end authenticated HTTP checks calling `GET /endpoint/dashboard/financial-summary?year=2026&branchId=HQ` and `GET /endpoint/dashboard/financial-summary?year=2026&month=12&branchId=HQ` directly against the live Express server (with safe Mongoose `.find().lean()` fallback stubbing when local MongoDB is offline) so any `ReferenceError` in `computeFinancialModel` fails the regression gate before packaging or push.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.76`)**:
+   - Synchronized `3.7.76` (`versionCode 30776`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (269 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (200/200 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.76.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.76.apk`) via `scripts/sync-releases.js`, verified `.blockmap` is tracked in git and whitelisted in `server/.dockerignore`, and pushed to `origin main`.
