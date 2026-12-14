@@ -2079,6 +2079,39 @@ function ProjectViewInformation() {
       return sum + (getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
     }, 0);
   }, [items, itemOut, itemReturn, itemPurchase]);
+
+  // Rule 179: Per-Purchase-Order subtotal helper (strictly that PO's own items: Total-Need, Total-Buy, Total-Cost)
+  var computePurchaseCardSubtotals = poRow => {
+    var visibleItems = ((poRow === null || poRow === void 0 ? void 0 : poRow.items) || []).filter(Item => parseFloat(Item.itemQty) >= 0 || parseFloat(Item.itemBuy) > 0 || parseFloat(Item.itemOut) > 0 || Boolean(Item.newDescription && String(Item.newDescription).trim() !== ''));
+    var hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
+    var poTotalNeed = 0;
+    var poTotalBuy = 0;
+    var poTotalCostOut = 0;
+    visibleItems.forEach(Item => {
+      var isSectionHeader = Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName._id && !Item.itemName.itemName)));
+      if (isSectionHeader) return;
+      poTotalNeed += Number(parseFloat(Item.itemQty || 0) * parseFloat(Item.itemCost || 0) || Item.totalCost || 0);
+      var matchedPurchases = (itemPurchase || []).flatMap(ip => (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
+        qty: parseFloat(it.newItemOut || it.itemQty || 0),
+        total: parseFloat(it.totalAmount || it.totalAmountUSD || parseFloat(it.newItemOut || it.itemQty || 0) * parseFloat(it.itemRate || it.cost || 0) || 0)
+      })));
+      var totalBoughtQty = matchedPurchases.reduce((s, p) => s + p.qty, 0);
+      var totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
+      var buyQty = totalBoughtQty > 0 ? totalBoughtQty : parseFloat(Item.itemBuy) || 0;
+      var totalBuy = totalBoughtCost > 0 ? totalBoughtCost : parseFloat(Item.totalGenerale) || buyQty * (parseFloat(Item.itemCost) || 0);
+      poTotalBuy += totalBuy;
+      var matchedOutQty = (itemOut || []).flatMap(io => (io.itemsQtyArray || []).filter(it => isItemMatch(it, Item))).reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
+      var matchedReturnQty = (itemReturn || []).flatMap(ir => (ir.itemsQtyArray || []).filter(it => isItemMatch(it, Item))).reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
+      var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : parseFloat(Item.itemOut) || 0;
+      var unitCost = parseFloat(Item.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
+      poTotalCostOut += getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0;
+    });
+    return {
+      poTotalNeed: poTotalNeed > 0 ? poTotalNeed : parseFloat(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount1) || 0,
+      poTotalBuy: poTotalBuy > 0 ? poTotalBuy : parseFloat(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount2) || 0,
+      poTotalCostOut: Math.round(poTotalCostOut * 100) / 100
+    };
+  };
   var newOutR = [...itemPurchase, ...itemOut, ...itemReturn];
   var formatDate2 = newOutR.map(row => _objectSpread(_objectSpread({}, row), {}, {
     itemsQtyArray: (row.itemsQtyArray || []).filter(Item => parseFloat(Item.newItemOut) > 0)
@@ -3416,7 +3449,7 @@ function ProjectViewInformation() {
       top: '120px'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, project.filter(i => i._id === id).map(row => {
-    var _row$customerName7, _row$customerName8;
+    var _row$customerName7, _row$customerName8, _Object$keys2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
       key: row._id
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
@@ -4242,7 +4275,7 @@ function ProjectViewInformation() {
         zIndex: 1
       }
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, purchaseInfo === null || purchaseInfo === void 0 ? void 0 : purchaseInfo.map(row => {
-      var _data2, _row$projectName6, _row$projectName7, _row$items2, _Object$keys2;
+      var _data2, _row$projectName6, _row$projectName7, _row$items2;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
         key: row._id
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("header", {
@@ -4498,66 +4531,39 @@ function ProjectViewInformation() {
           index: i,
           relatedUnit: relatedUnit
         });
-      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 3,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, "SubTotal "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 2,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, (row.purchaseAmount1 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 2,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, ((row.items || []).reduce((sum, Item) => {
-        var matchedPurchases = (itemPurchase || []).flatMap(ip => (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-          total: parseFloat(it.totalAmount || it.totalAmountUSD || parseFloat(it.newItemOut || it.itemQty || 0) * parseFloat(it.itemRate || it.cost || 0) || 0)
-        })));
-        var totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
-        var buyQty = matchedPurchases.reduce((s, p) => s + (p.qty || 0), 0) || parseFloat(Item.itemBuy) || 0;
-        return sum + (totalBoughtCost > 0 ? totalBoughtCost : parseFloat(Item.totalGenerale) || buyQty * (parseFloat(Item.itemCost) || 0));
-      }, 0) || row.purchaseAmount2 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 2,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), (_Object$keys2 = Object.keys(expenses)) === null || _Object$keys2 === void 0 ? void 0 : _Object$keys2.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row, {
-        key: Item,
-        row: Item,
-        index: i
-      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 5,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, "SubTotal 2"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 4,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, totalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), user.data.role === 'CEO' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row2, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 5,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, "Total Generale"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-        colSpan: 4,
-        style: {
-          border: '1px solid #DDD'
-        },
-        align: "left"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, parseFloat(totalAmount + totalGeneralOutCost + totalAmountPlaning).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, (() => {
+        var poSub = computePurchaseCardSubtotals(row);
+        return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+          style: {
+            fontWeight: 'bold',
+            backgroundColor: '#f8fafc'
+          }
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+          colSpan: 3,
+          style: {
+            border: '1px solid #DDD'
+          },
+          align: "left"
+        }, "SubTotal "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+          colSpan: 2,
+          style: {
+            border: '1px solid #DDD'
+          },
+          align: "left"
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, poSub.poTotalNeed.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+          colSpan: 2,
+          style: {
+            border: '1px solid #DDD'
+          },
+          align: "left"
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, poSub.poTotalBuy.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+          colSpan: 2,
+          style: {
+            border: '1px solid #DDD'
+          },
+          align: "left"
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, poSub.poTotalCostOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))));
+      })()))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
         className: "footerinvoice"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("p", {
         style: {
@@ -4578,7 +4584,98 @@ function ProjectViewInformation() {
           alignItems: 'center'
         }
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "www.GlobalGate.sarl"))))));
-    }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
+    }), (purchaseInfo.length > 0 || Object.keys(expenses).length > 0 || totalAmountPlaning > 0) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        padding: '20px',
+        mt: 2,
+        borderTop: '2px solid #e2e8f0'
+      },
+      "data-testid": "project-purchase-consolidated-summary"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", {
+      style: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: '12px'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 'bold',
+        fontSize: '15px',
+        color: '#202a5a',
+        textTransform: 'uppercase'
+      }
+    }, "Project Consolidated Summary \u2014 Materials, Daily Expenses & Employee Costs"), purchaseInfo.length > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+      sx: {
+        fontSize: '12px',
+        fontWeight: 600,
+        color: '#475569',
+        backgroundColor: '#f1f5f9',
+        px: 1.5,
+        py: 0.5,
+        borderRadius: '6px'
+      }
+    }, purchaseInfo.length, " Purchase Order", purchaseInfo.length > 1 ? 's' : '', " Combined")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", {
+      className: "secondTable",
+      style: {
+        fontSize: '100%'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      style: {
+        backgroundColor: '#e8f7fe',
+        fontWeight: 'bold'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 5,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, "Materials Total-Cost ", purchaseInfo.length > 1 ? "(All ".concat(purchaseInfo.length, " Purchase Orders)") : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 4,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), (_Object$keys2 = Object.keys(expenses)) === null || _Object$keys2 === void 0 ? void 0 : _Object$keys2.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row, {
+      key: Item,
+      row: Item,
+      index: i
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      style: {
+        fontWeight: 'bold',
+        backgroundColor: '#f8fafc'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 5,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, "SubTotal 2 (Daily Expenses)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 4,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, totalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))), user.data.role === 'CEO' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(Row2, null) : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      style: {
+        fontWeight: 'bold',
+        backgroundColor: '#eff6ff'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 5,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, "Total Generale"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 4,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, parseFloat(totalAmount + totalGeneralOutCost + totalAmountPlaning).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
       value: "4",
       sx: {
         height: 'calc(100vh - 230px)',
@@ -4985,33 +5082,41 @@ function ProjectViewInformation() {
       index: i,
       relatedUnit: relatedUnit
     });
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    colSpan: 3,
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tbody", null, (() => {
+    var printSub = computePurchaseCardSubtotals(printData);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, "SubTotal "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 2,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, printSub.poTotalNeed.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 2,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, printSub.poTotalBuy.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      colSpan: 2,
+      style: {
+        border: '1px solid #DDD'
+      },
+      align: "left"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, printSub.poTotalCostOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))));
+  })(), purchaseInfo.length > 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    colSpan: 5,
     style: {
       border: '1px solid #DDD'
     },
     align: "left"
-  }, "SubTotal "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    colSpan: 2,
-    style: {
-      border: '1px solid #DDD'
-    },
-    align: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, (printData.purchaseAmount1 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    colSpan: 2,
-    style: {
-      border: '1px solid #DDD'
-    },
-    align: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, ((printData.items || []).reduce((sum, Item) => {
-    var matchedPurchases = (itemPurchase || []).flatMap(ip => (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-      total: parseFloat(it.totalAmount || it.totalAmountUSD || parseFloat(it.newItemOut || it.itemQty || 0) * parseFloat(it.itemRate || it.cost || 0) || 0)
-    })));
-    var totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
-    var buyQty = matchedPurchases.reduce((s, p) => s + (p.qty || 0), 0) || parseFloat(Item.itemBuy) || 0;
-    return sum + (totalBoughtCost > 0 ? totalBoughtCost : parseFloat(Item.totalGenerale) || buyQty * (parseFloat(Item.itemCost) || 0));
-  }, 0) || printData.purchaseAmount2 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
-    colSpan: 2,
+  }, "Project Materials Total-Cost (All ", purchaseInfo.length, " POs)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    colSpan: 4,
     style: {
       border: '1px solid #DDD'
     },

@@ -605,6 +605,60 @@ const isItemMatch = (item1, item2) => {
     }, 0);
   }, [items, itemOut, itemReturn, itemPurchase]);
 
+  // Rule 179: Per-Purchase-Order subtotal helper (strictly that PO's own items: Total-Need, Total-Buy, Total-Cost)
+  const computePurchaseCardSubtotals = (poRow) => {
+    const visibleItems = (poRow?.items || []).filter(
+      (Item) =>
+        parseFloat(Item.itemQty) >= 0 ||
+        parseFloat(Item.itemBuy) > 0 ||
+        parseFloat(Item.itemOut) > 0 ||
+        Boolean(Item.newDescription && String(Item.newDescription).trim() !== '')
+    );
+    const hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
+    let poTotalNeed = 0;
+    let poTotalBuy = 0;
+    let poTotalCostOut = 0;
+
+    visibleItems.forEach((Item) => {
+      const isSectionHeader = Boolean(
+        Item.newDescription &&
+        String(Item.newDescription).trim() !== '' &&
+        (!Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName._id && !Item.itemName.itemName))
+      );
+      if (isSectionHeader) return;
+
+      poTotalNeed += Number((parseFloat(Item.itemQty || 0) * parseFloat(Item.itemCost || 0)) || Item.totalCost || 0);
+
+      const matchedPurchases = (itemPurchase || []).flatMap((ip) =>
+        (ip.itemsQtyArray || ip.items || [])
+          .filter((it) => isItemMatch(it, Item))
+          .map((it) => ({
+            qty: parseFloat(it.newItemOut || it.itemQty || 0),
+            total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
+          }))
+      );
+      const totalBoughtQty = matchedPurchases.reduce((s, p) => s + p.qty, 0);
+      const totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
+      const buyQty = totalBoughtQty > 0 ? totalBoughtQty : (parseFloat(Item.itemBuy) || 0);
+      const totalBuy = totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(Item.totalGenerale) || (buyQty * (parseFloat(Item.itemCost) || 0)));
+      poTotalBuy += totalBuy;
+
+      const matchedOutQty = (itemOut || []).flatMap((io) => (io.itemsQtyArray || []).filter((it) => isItemMatch(it, Item)))
+        .reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
+      const matchedReturnQty = (itemReturn || []).flatMap((ir) => (ir.itemsQtyArray || []).filter((it) => isItemMatch(it, Item)))
+        .reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
+      const netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : (parseFloat(Item.itemOut) || 0);
+      const unitCost = parseFloat(Item.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
+      poTotalCostOut += getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0;
+    });
+
+    return {
+      poTotalNeed: poTotalNeed > 0 ? poTotalNeed : (parseFloat(poRow?.purchaseAmount1) || 0),
+      poTotalBuy: poTotalBuy > 0 ? poTotalBuy : (parseFloat(poRow?.purchaseAmount2) || 0),
+      poTotalCostOut: Math.round(poTotalCostOut * 100) / 100
+    };
+  };
+
   const newOutR = [...itemPurchase, ...itemOut, ...itemReturn];
 
   const formatDate2 = newOutR.map((row) => ({
@@ -2184,38 +2238,17 @@ const isItemMatch = (item1, item2) => {
                                             })}
                                           </tbody>
                                           <tbody>
-                                            <tr>
-                                              <td colSpan={3} style={{ border: '1px solid #DDD' }} align="left">SubTotal </td>
-                                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{(row.purchaseAmount1 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{(
-                                                (row.items || []).reduce((sum, Item) => {
-                                                  const matchedPurchases = (itemPurchase || []).flatMap(ip => 
-                                                    (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-                                                      total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
-                                                    }))
-                                                  );
-                                                  const totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
-                                                  const buyQty = matchedPurchases.reduce((s, p) => s + (p.qty || 0), 0) || parseFloat(Item.itemBuy) || 0;
-                                                  return sum + (totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(Item.totalGenerale) || (buyQty * (parseFloat(Item.itemCost) || 0))));
-                                                }, 0) || row.purchaseAmount2 || 0
-                                              ).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                            </tr>
-                                            {Object.keys(expenses)?.map((Item, i) => (
-                                              <Row key={Item} row={Item} index={i} />
-                                            ))}
-                                            <tr>
-                                              <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">SubTotal 2</td>
-                                              <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{totalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                            </tr>
-                                            {
-                                              user.data.role === 'CEO' ?
-                                                <Row2 /> : <tr></tr>
-                                            }
-                                            <tr>
-                                              <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">Total Generale</td>
-                                              <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{parseFloat(totalAmount + totalGeneralOutCost + totalAmountPlaning).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                                            </tr>
+                                            {(() => {
+                                              const poSub = computePurchaseCardSubtotals(row);
+                                              return (
+                                                <tr style={{ fontWeight: 'bold', backgroundColor: '#f8fafc' }}>
+                                                  <td colSpan={3} style={{ border: '1px solid #DDD' }} align="left">SubTotal </td>
+                                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{poSub.poTotalNeed.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{poSub.poTotalBuy.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{poSub.poTotalCostOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                                </tr>
+                                              );
+                                            })()}
                                           </tbody>
                                         </table>
                                       </article>
@@ -2239,6 +2272,48 @@ const isItemMatch = (item1, item2) => {
                                   {/* Purchase View Create End */}
                                 </div>
                               ))}
+                              {/* Rule 179: Consolidated Project-Level Daily Expenses, Employee Costs & Combined Total Generale (rendered ONCE per project) */}
+                              {(purchaseInfo.length > 0 || Object.keys(expenses).length > 0 || totalAmountPlaning > 0) && (
+                                <Box sx={{ padding: '20px', mt: 2, borderTop: '2px solid #e2e8f0' }} data-testid="project-purchase-consolidated-summary">
+                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+                                    <Typography sx={{ fontWeight: 'bold', fontSize: '15px', color: '#202a5a', textTransform: 'uppercase' }}>
+                                      Project Consolidated Summary — Materials, Daily Expenses &amp; Employee Costs
+                                    </Typography>
+                                    {purchaseInfo.length > 0 && (
+                                      <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#475569', backgroundColor: '#f1f5f9', px: 1.5, py: 0.5, borderRadius: '6px' }}>
+                                        {purchaseInfo.length} Purchase Order{purchaseInfo.length > 1 ? 's' : ''} Combined
+                                      </Typography>
+                                    )}
+                                  </div>
+                                  <table className="secondTable" style={{ fontSize: '100%' }}>
+                                    <tbody>
+                                      <tr style={{ backgroundColor: '#e8f7fe', fontWeight: 'bold' }}>
+                                        <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">
+                                          Materials Total-Cost {purchaseInfo.length > 1 ? `(All ${purchaseInfo.length} Purchase Orders)` : ''}
+                                        </td>
+                                        <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left">
+                                          <span>$</span><span>{totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span>
+                                        </td>
+                                      </tr>
+                                      {Object.keys(expenses)?.map((Item, i) => (
+                                        <Row key={Item} row={Item} index={i} />
+                                      ))}
+                                      <tr style={{ fontWeight: 'bold', backgroundColor: '#f8fafc' }}>
+                                        <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">SubTotal 2 (Daily Expenses)</td>
+                                        <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{totalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                      </tr>
+                                      {
+                                        user.data.role === 'CEO' ?
+                                          <Row2 /> : null
+                                      }
+                                      <tr style={{ fontWeight: 'bold', backgroundColor: '#eff6ff' }}>
+                                        <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">Total Generale</td>
+                                        <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{parseFloat(totalAmount + totalGeneralOutCost + totalAmountPlaning).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </Box>
+                              )}
                             </div>
                           </TabPanel>
                           <TabPanel value="4" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
@@ -2523,23 +2598,23 @@ const isItemMatch = (item1, item2) => {
                             })}
                           </tbody>
                           <tbody>
-                            <tr>
-                              <td colSpan={3} style={{ border: '1px solid #DDD' }} align="left">SubTotal </td>
-                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{(printData.purchaseAmount1 || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{(
-                                (printData.items || []).reduce((sum, Item) => {
-                                  const matchedPurchases = (itemPurchase || []).flatMap(ip => 
-                                    (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-                                      total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
-                                    }))
-                                  );
-                                  const totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
-                                  const buyQty = matchedPurchases.reduce((s, p) => s + (p.qty || 0), 0) || parseFloat(Item.itemBuy) || 0;
-                                  return sum + (totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(Item.totalGenerale) || (buyQty * (parseFloat(Item.itemCost) || 0))));
-                                }, 0) || (printData.purchaseAmount2 || 0)
-                              ).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                              <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
-                            </tr>
+                            {(() => {
+                              const printSub = computePurchaseCardSubtotals(printData);
+                              return (
+                                <tr>
+                                  <td colSpan={3} style={{ border: '1px solid #DDD' }} align="left">SubTotal </td>
+                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{printSub.poTotalNeed.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{printSub.poTotalBuy.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                  <td colSpan={2} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{printSub.poTotalCostOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                </tr>
+                              );
+                            })()}
+                            {purchaseInfo.length > 1 && (
+                              <tr>
+                                <td colSpan={5} style={{ border: '1px solid #DDD' }} align="left">Project Materials Total-Cost (All {purchaseInfo.length} POs)</td>
+                                <td colSpan={4} style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{totalGeneralOutCost.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                              </tr>
+                            )}
                             {Object.keys(expenses)?.map((Item, i) => (
                               <Row key={Item} row={Item} index={i} />
                             ))}

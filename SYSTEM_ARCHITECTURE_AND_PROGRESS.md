@@ -7487,3 +7487,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.82`)**:
    - Synchronized `3.7.82` (`versionCode 30782`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2af: Bank Deposit Edit Route (PUT /bank-transfers/:id) & Electron Modal Focus Fix (Rule 178)]` in `scripts/regression-check.js`; verified `node scripts/pre-build-check.js` (270 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (248/248 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.82.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.82.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+### Rule 179 (v3.7.83 - Hotfix: Fix Project Information -> PURCHASE Duplicating Project Daily Expenses & Employee Totals on Multi-PO Projects):
+1. **Per-PO Subtotals & Non-Duplication in `Project Information -> PURCHASE` (`src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js`)**:
+   - Added `computePurchaseCardSubtotals(poRow)` to compute each individual Purchase Order's own `poTotalNeed`, `poTotalBuy`, and `poTotalCostOut` strictly from that PO's own items (matching `Row3` 100%, fixing the previous bug where every PO card's `SubTotal` `Total-Cost` cell displayed project-wide `totalGeneralOutCost`).
+   - Removed the repeated project-level Daily Expenses (`Object.keys(expenses)`), `SubTotal 2`, Employee (`<Row2 />`), and `Total Generale` rows from inside the `purchaseInfo.map(...)` per-PO render loop so multi-PO projects (e.g., `P-000159` with `PUR-000157` and `PUR-000159`) no longer duplicate expenses on every PO card.
+   - Added a single consolidated **Project Consolidated Summary — Materials, Daily Expenses & Employee Costs** card (`data-testid="project-purchase-consolidated-summary"`) rendered **ONCE** below the Purchase Orders list, showing project-level `Materials Total-Cost` (`totalGeneralOutCost`), expandable Daily Expenses categories (`<Row />`), `SubTotal 2 (Daily Expenses)` (`totalAmount`), expandable Employee Costs (`<Row2 />`), and combined `Total Generale` (`totalAmount + totalGeneralOutCost + totalAmountPlaning`) — reconciling 100% with the `OVERVIEW` tab (`Total Expense`).
+   - Updated the single-PO print template (`componentRef`) so the PO `SubTotal` row uses `computePurchaseCardSubtotals(printData)` while clearly distinguishing multi-PO project totals.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.83`)**:
+   - Synchronized `3.7.83` (`versionCode 30783`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2ag: Project Information PURCHASE Multi-PO Non-Duplication (Rule 179)]` in `scripts/regression-check.js`; verified `node scripts/pre-build-check.js` (270 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (254/254 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.83.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.83.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

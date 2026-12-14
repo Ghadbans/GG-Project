@@ -1771,6 +1771,67 @@ async function runTests() {
     );
   }
 
+  // Group 2ag: Project Information PURCHASE Multi-PO Non-Duplication (Rule 179)
+  console.log('\n[Group 2ag: Project Information PURCHASE Multi-PO Non-Duplication (Rule 179)]');
+  {
+    const projViewSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'),
+      'utf8'
+    );
+    const tab3Start = projViewSrc.indexOf('<TabPanel value="3"');
+    const tab4Start = projViewSrc.indexOf('<TabPanel value="4"');
+    assert(tab3Start > 0 && tab4Start > tab3Start, 'ProjectViewInformation.js contains TabPanel value="3" (PURCHASE)');
+    const tab3Src = projViewSrc.slice(tab3Start, tab4Start);
+
+    const loopEndMarker = '{/* Purchase View Create End */}';
+    const loopEndIdx = tab3Src.indexOf(loopEndMarker);
+    const summaryMarker = 'data-testid="project-purchase-consolidated-summary"';
+    const summaryIdx = tab3Src.indexOf(summaryMarker);
+    assert(loopEndIdx > 0 && summaryIdx > loopEndIdx, 'ProjectViewInformation.js renders a dedicated consolidated Project Summary card below the PO loop');
+
+    const poLoopSrc = tab3Src.slice(0, loopEndIdx);
+    const summarySrc = tab3Src.slice(summaryIdx);
+
+    assert(
+      poLoopSrc.includes('computePurchaseCardSubtotals(row)') &&
+      !poLoopSrc.includes('Object.keys(expenses)') &&
+      !poLoopSrc.includes('SubTotal 2') &&
+      !poLoopSrc.includes('<Row2') &&
+      !poLoopSrc.includes('Total Generale') &&
+      !poLoopSrc.includes('totalGeneralOutCost'),
+      'Per-PO loop in PURCHASE tab renders ONLY each PO own items & SubTotal (never repeats Daily Expenses, Employee, Total Generale, or project-wide totalGeneralOutCost)'
+    );
+
+    assert(
+      summarySrc.includes('totalGeneralOutCost') &&
+      summarySrc.includes('Object.keys(expenses)') &&
+      summarySrc.includes('SubTotal 2') &&
+      summarySrc.includes('<Row2') &&
+      summarySrc.includes('Total Generale') &&
+      summarySrc.includes('totalAmount + totalGeneralOutCost + totalAmountPlaning'),
+      'Consolidated Project Summary card renders ONCE below POs with Materials Total-Cost, Daily Expenses (SubTotal 2), Employee, and Total Generale'
+    );
+
+    assert(
+      projViewSrc.includes('const computePurchaseCardSubtotals = (poRow) =>') &&
+      projViewSrc.includes('poTotalNeed') &&
+      projViewSrc.includes('poTotalBuy') &&
+      projViewSrc.includes('poTotalCostOut'),
+      'ProjectViewInformation.js defines computePurchaseCardSubtotals(poRow) for accurate per-PO Total-Need, Total-Buy, and Total-Cost subtotals'
+    );
+
+    const tab1Start = projViewSrc.indexOf('<TabPanel value="1"');
+    const tab2Start = projViewSrc.indexOf('<TabPanel value="2"');
+    const tab1Src = projViewSrc.slice(tab1Start, tab2Start);
+    assert(
+      tab1Src.includes('parseFloat(totalGeneralOutCost)') &&
+      tab1Src.includes('parseFloat(totalAmountPlaning)') &&
+      tab1Src.includes('parseFloat(totalAmount)') &&
+      tab1Src.includes('totalAmount + totalGeneralOutCost + totalAmountPlaning'),
+      'Project OVERVIEW tab counts Material Expense, Labour Expense, Overhead Expense, and Total Expense once (reconciling 100% with PURCHASE Consolidated Summary)'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 
