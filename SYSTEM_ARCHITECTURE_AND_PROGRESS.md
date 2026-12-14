@@ -7534,3 +7534,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2ai: Global Input Focus & Non-Blocking UI Audit (Rule 181)]` in `scripts/regression-check.js` verifying 0 `alert()`/`confirm()` calls in `src/`, 100% `<Dialog>`/`<Modal>` focus props, Electron focus recovery, `App.js` theme/guard, and `Autocomplete` optimizations.
    - Synchronized `3.7.85` (`versionCode 30785`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (272 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (266/266 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.85.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.85.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+### Rule 182 (v3.7.86 - Hotfix & Regression Audit: Restore Missing `ITEM` & `DESCRIPTION` Across All POS Report Receipts & Line-Item Tables):
+1. **Root Cause & Backend Summary Projection Fix (`server/routes/Routes.js`, `server/routes/itemRoutes.js`)**:
+   - `GET /endpoint/pos?summary=true` in `server/routes/Routes.js` previously projected only `'items.itemQty': 1, 'items.itemCost': 1, 'items.refundedQty': 1, 'items.itemAmount': 1`, which stripped `items.itemName`, `items.itemDescription`, `items.newDescription`, `items.itemRate`, and `items.idRow` from every POS receipt across `ReportPos.js` / `PosReportInvoice.js`, `ReportsViewAdmin.js` (`POSAnalyticsReport`), `SellShopInvoiceView.js`, and `CustomerInformationView.js`.
+   - Updated `GET /endpoint/pos?summary=true` to project full `items: 1` (matching `invoiceRoutes.js` and `purchaseRoutes.js`), and added `itemDescription: 1, itemUpc: 1, itemCategory: 1` to `GET /endpoint/item?summary=true` in `server/routes/itemRoutes.js`.
+2. **Polymorphic Line-Item Resolution & Excel/Print Parity (`ReportPos.js`, `PosReportInvoice.js`, `InvoiceReportInfo.js`)**:
+   - Exported `resolvePosLineItem(item, itemCatalogMap)` in `src/js/AdminView1/PageView/DashboardInfo/PosReportInvoice.js` resolving `itemName` / `itemCode` / `itemNameInfo` and `itemDescription` / `description` / `newDescription` with `itemCatalog` fallback (passed from `ReportPos.js` via `cachedGet('/item?summary=true')`) across Sell (`Row`), Cost (`Row2`), Revenue (`Row3`), Print View (`componentRef`), and a new **`POS Line Items`** Excel export worksheet.
+   - Hardened `src/js/AdminView1/PageView/DashboardInfo/InvoiceReportInfo.js` (Sell, Cost, Revenue tables) to replace unsafe `{Item.itemName.itemName.toUpperCase()}` dereferences with null-safe polymorphic resolution.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.86`)**:
+   - Added `[Group 2aj: POS Report & Line-Item Field Mapping Audit (Rule 182)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.86` (`versionCode 30786`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (272 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (271/271 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.86.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.86.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

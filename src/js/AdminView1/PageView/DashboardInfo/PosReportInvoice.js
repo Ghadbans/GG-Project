@@ -1,6 +1,6 @@
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useMemo, useState, useRef } from 'react'
 import '../../view.css'
 import '../Chartview.css'
 import { TableContainer, Checkbox, Menu, MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, Collapse, styled, FormLabel, RadioGroup, FormControlLabel, Radio, Input, OutlinedInput, InputAdornment, Modal, Backdrop, Fade, Box, Autocomplete, Table, TableBody, TableCell, TableRow, TableHead, Tabs, Tab, Button, Card, CardContent } from '@mui/material';
@@ -31,7 +31,65 @@ const PrintTooltip = styled(({ className, ...props }) => (
   },
 }));
 
-function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, focusPos = null, onClearFocusPos }) {
+export function resolvePosLineItem(item, itemCatalogMap) {
+  if (!item || typeof item !== 'object') {
+    return { itemName: '', description: '', isStandaloneNote: false };
+  }
+  const rawObj = item.itemName && typeof item.itemName === 'object' ? item.itemName : null;
+  const itemId = rawObj?._id || rawObj?.id || item.itemId || (typeof item.itemName === 'string' && /^[0-9a-fA-F]{24}$/.test(item.itemName.trim()) ? item.itemName.trim() : null);
+  const catalogMatch = (itemId && itemCatalogMap && itemCatalogMap.get(String(itemId))) || null;
+
+  const cleanName = (val) => {
+    const s = String(val || '').trim();
+    return s && s.toLowerCase() !== 'empty' ? s : '';
+  };
+
+  let resolvedName =
+    cleanName(rawObj?.itemName) ||
+    cleanName(rawObj?.name) ||
+    cleanName(typeof item.itemName === 'string' && !/^[0-9a-fA-F]{24}$/.test(item.itemName.trim()) ? item.itemName : '') ||
+    cleanName(item.itemNameInfo) ||
+    cleanName(catalogMatch?.itemName) ||
+    cleanName(item.itemCode);
+
+  const code = cleanName(item.itemCode || rawObj?.itemCode || (catalogMatch?.itemUpc?.newCode ? `${catalogMatch.itemUpc.newCode}-${String(catalogMatch.itemUpc.itemNumber || '').padStart(6, '0')}` : ''));
+  if (!resolvedName && code) {
+    resolvedName = code;
+  }
+
+  const resolvedDescription = String(
+    item.itemDescription ||
+    item.description ||
+    rawObj?.itemDescription ||
+    catalogMatch?.itemDescription ||
+    item.newDescription ||
+    ''
+  ).trim();
+
+  const isStandaloneNote = Boolean(
+    item.newDescription &&
+    String(item.newDescription).trim() !== '' &&
+    !resolvedName &&
+    !itemId
+  );
+
+  return {
+    itemName: resolvedName ? resolvedName.toUpperCase() : '',
+    description: resolvedDescription,
+    isStandaloneNote,
+  };
+}
+
+function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, focusPos = null, onClearFocusPos, itemCatalog = [] }) {
+  const itemCatalogMap = useMemo(() => {
+    const map = new Map();
+    if (Array.isArray(itemCatalog)) {
+      itemCatalog.forEach((it) => {
+        if (it && it._id) map.set(String(it._id), it);
+      });
+    }
+    return map;
+  }, [itemCatalog]);
   const [month, setMonth] = useState('');
   const [infoOptions, setInfoOptions] = useState('');
   const [selectOptions, setSelectOptions] = useState('');
@@ -172,6 +230,20 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
       { header: "Net Profit ($)", key: 'profit', width: 18 },
     ];
 
+    const itemsSheet = workbook.addWorksheet('POS Line Items');
+    itemsSheet.columns = [
+      { header: "POS #", key: 'number', width: 15 },
+      { header: "Date", key: 'date', width: 15 },
+      { header: "Customer Name", key: 'customer', width: 25 },
+      { header: "Item", key: 'item', width: 32 },
+      { header: "Description", key: 'description', width: 40 },
+      { header: "Qty", key: 'qty', width: 10 },
+      { header: "Rate (FC)", key: 'rate', width: 15 },
+      { header: "Total (FC)", key: 'total', width: 16 },
+      { header: "Rate Cost (FC)", key: 'rateCost', width: 15 },
+      { header: "Total Cost (FC)", key: 'totalCost', width: 16 },
+    ];
+
     (FilterInvoiceRevenue || []).forEach(row => {
       const customerDisplayName = row?.customerName?.Customer || row?.customerName?.customerName || (typeof row?.customerName === 'string' ? row.customerName : 'Walk-in Customer');
       const sell = parseFloat(row.infoSell) || 0;
@@ -188,6 +260,26 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
         cost: Number(cost.toFixed(2)),
         tax: Number(tax.toFixed(2)),
         profit: Number(profit.toFixed(2))
+      });
+
+      (Array.isArray(row.items) ? row.items : []).forEach((it) => {
+        const resolved = resolvePosLineItem(it, itemCatalogMap);
+        const qty = Number(it?.itemQty || 0);
+        const rateFc = Number(it?.itemRate || 0);
+        const totalFc = Number(it?.itemAmount ?? (qty * rateFc));
+        const costFc = Number(it?.itemCost || 0);
+        itemsSheet.addRow({
+          number: `POS-${row.factureNumber}`,
+          date: dayjs(row.invoiceDate).format('DD/MM/YYYY'),
+          customer: customerDisplayName,
+          item: resolved.itemName,
+          description: resolved.description,
+          qty,
+          rate: Number(rateFc.toFixed(2)),
+          total: Number(totalFc.toFixed(2)),
+          rateCost: Number(costFc.toFixed(2)),
+          totalCost: Number((qty * costFc).toFixed(2)),
+        });
       });
     });
 
@@ -243,11 +335,12 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
                   </thead>
                   <tbody>
                     {
-                      row.items.map((Item, i) => {
+                      (Array.isArray(row.items) ? row.items : []).map((Item, i) => {
+                        const resolved = resolvePosLineItem(Item, itemCatalogMap);
                         return (
-                          <tr key={Item.idRow}>
+                          <tr key={Item.idRow || i}>
                             {
-                              (Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!Item.itemName?._id || Item.itemName?.itemName === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName)))) ? (
+                              resolved.isStandaloneNote ? (
                                   <>
                                     <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={5}>{Item.newDescription}</td>
                                   </>
@@ -255,8 +348,8 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}><span>{resolved.itemName}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{resolved.description}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemRate}</td>
                                     <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
@@ -330,11 +423,12 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
                   </thead>
                   <tbody>
                     {
-                      row.items.map((Item, i) => {
+                      (Array.isArray(row.items) ? row.items : []).map((Item, i) => {
+                        const resolved = resolvePosLineItem(Item, itemCatalogMap);
                         return (
-                          <tr key={Item.idRow}>
+                          <tr key={Item.idRow || i}>
                             {
-                              (Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!Item.itemName?._id || Item.itemName?.itemName === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName)))) ? (
+                              resolved.isStandaloneNote ? (
                                   <>
                                     <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={5}>{Item.newDescription}</td>
                                   </>
@@ -342,11 +436,11 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}><span>{resolved.itemName}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{resolved.description}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemCost}</td>
-                                    <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{(Item.itemQty * Item.itemCost).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                    <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{(Number(Item.itemQty || 0) * Number(Item.itemCost || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
                                   </>
                                 )
                             }
@@ -421,25 +515,26 @@ function PosReportInvoice({ onMonth, onInvoice, onMonthOption, OnAllSelection, f
                   </thead>
                   <tbody>
                     {
-                      row.items.map((Item, i) => {
+                      (Array.isArray(row.items) ? row.items : []).map((Item, i) => {
+                        const resolved = resolvePosLineItem(Item, itemCatalogMap);
                         return (
-                          <tr key={Item.idRow}>
+                          <tr key={Item.idRow || i}>
                             {
-                              (Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!Item.itemName?._id || Item.itemName?.itemName === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName)))) ? (
+                              resolved.isStandaloneNote ? (
                                   <>
-                                    <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={5}>{Item.newDescription}</td>
+                                    <td style={{ textAlign: 'center', border: '1px solid #DDD' }} colSpan={7}>{Item.newDescription}</td>
                                   </>
                                 )
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? Item.itemName : (Item.itemName?.itemName || '')).toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}><span>{resolved.itemName}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{resolved.description}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemRate}</td>
                                     <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{Number(Item.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>FC </span>{Item.itemCost}</td>
-                                    <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{(Item.itemQty * Item.itemCost).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+                                    <td style={{ border: '1px solid #DDD' }} ><span data-prefix>FC </span><span id='totalItemService'>{(Number(Item.itemQty || 0) * Number(Item.itemCost || 0)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
                                   </>
                                 )
                             }

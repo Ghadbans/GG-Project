@@ -272,8 +272,8 @@ function InvoiceReportInfo({ onMonth, onInvoice }) {
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? (Item.itemName.trim().toLowerCase() === 'empty' ? '' : Item.itemName) : (Item.itemName?.itemName && String(Item.itemName.itemName).trim().toLowerCase() !== 'empty' ? Item.itemName.itemName : (Item.itemName?.name || ''))).toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription || Item.description || ''}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>$ </span>{Item.itemRate}</td>
                                     <td style={{ border: '1px solid #DDD' }} ><span data-prefix>% </span><span>{Item.itemDiscount}</span></td>
@@ -358,8 +358,8 @@ function InvoiceReportInfo({ onMonth, onInvoice }) {
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? (Item.itemName.trim().toLowerCase() === 'empty' ? '' : Item.itemName) : (Item.itemName?.itemName && String(Item.itemName.itemName).trim().toLowerCase() !== 'empty' ? Item.itemName.itemName : (Item.itemName?.name || ''))).toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription || Item.description || ''}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemOut} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>$ </span>{Item.itemCost}</td>
                                     <td style={{ border: '1px solid #DDD' }} ><span data-prefix>$ </span><span id='totalItemService'>{(Item.itemOut * Item.itemCost).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
@@ -448,8 +448,8 @@ function InvoiceReportInfo({ onMonth, onInvoice }) {
                                 :
                                 (
                                   <>
-                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{Item.itemName.itemName.toUpperCase()}</span></td>
-                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription}</td>
+                                    <td style={{ border: '1px solid #DDD' }}> <span hidden={Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : Item.itemName?.itemName).trim().toLowerCase() === 'empty' : ''}>{(typeof Item.itemName === 'string' ? (Item.itemName.trim().toLowerCase() === 'empty' ? '' : Item.itemName) : (Item.itemName?.itemName && String(Item.itemName.itemName).trim().toLowerCase() !== 'empty' ? Item.itemName.itemName : (Item.itemName?.name || ''))).toUpperCase()}</span></td>
+                                    <td style={{ border: '1px solid #DDD', width: '200px' }}>{Item.itemDescription || Item.description || ''}</td>
                                     <td style={{ border: '1px solid #DDD' }}>{Item.itemQty} </td>
                                     <td style={{ border: '1px solid #DDD' }}> <span data-prefix>$ </span>{Item.itemRate}</td>
                                     <td style={{ border: '1px solid #DDD' }} ><span data-prefix>% </span><span>{Item.itemDiscount}</span></td>

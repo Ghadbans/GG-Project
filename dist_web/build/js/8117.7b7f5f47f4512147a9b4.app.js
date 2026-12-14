@@ -401,47 +401,51 @@ function ReportPos() {
     setInvoice = _useState6[1];
   var _useState7 = (0,react.useState)([]),
     _useState8 = _slicedToArray(_useState7, 2),
-    cash = _useState8[0],
-    setCash = _useState8[1];
+    itemCatalog = _useState8[0],
+    setItemCatalog = _useState8[1];
   var _useState9 = (0,react.useState)([]),
     _useState0 = _slicedToArray(_useState9, 2),
-    posFiltered = _useState0[0],
-    setPosFiltered = _useState0[1];
+    cash = _useState0[0],
+    setCash = _useState0[1];
   var _useState1 = (0,react.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
-    cashFiltered = _useState10[0],
-    setCashFiltered = _useState10[1];
+    posFiltered = _useState10[0],
+    setPosFiltered = _useState10[1];
   var _useState11 = (0,react.useState)([]),
     _useState12 = _slicedToArray(_useState11, 2),
-    posTerminals = _useState12[0],
-    setPosTerminals = _useState12[1];
-  var _useState13 = (0,react.useState)('ALL'),
+    cashFiltered = _useState12[0],
+    setCashFiltered = _useState12[1];
+  var _useState13 = (0,react.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
-    selectedTerminal = _useState14[0],
-    setSelectedTerminal = _useState14[1];
-  var _useState15 = (0,react.useState)(true),
+    posTerminals = _useState14[0],
+    setPosTerminals = _useState14[1];
+  var _useState15 = (0,react.useState)('ALL'),
     _useState16 = _slicedToArray(_useState15, 2),
-    canViewAllTerminals = _useState16[0],
-    setCanViewAllTerminals = _useState16[1];
-  var _useState17 = (0,react.useState)(() => {
+    selectedTerminal = _useState16[0],
+    setSelectedTerminal = _useState16[1];
+  var _useState17 = (0,react.useState)(true),
+    _useState18 = _slicedToArray(_useState17, 2),
+    canViewAllTerminals = _useState18[0],
+    setCanViewAllTerminals = _useState18[1];
+  var _useState19 = (0,react.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState18 = _slicedToArray(_useState17, 2),
-    startDate = _useState18[0],
-    setStartDate = _useState18[1];
-  var _useState19 = (0,react.useState)(() => {
+    _useState20 = _slicedToArray(_useState19, 2),
+    startDate = _useState20[0],
+    setStartDate = _useState20[1];
+  var _useState21 = (0,react.useState)(() => {
       var date1 = new Date();
       return date1;
     }),
-    _useState20 = _slicedToArray(_useState19, 2),
-    date = _useState20[0],
-    setDate = _useState20[1];
+    _useState22 = _slicedToArray(_useState21, 2),
+    date = _useState22[0],
+    setDate = _useState22[1];
   (0,react.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         try {
-          var _termRes$data, _gaRes$data, _res$data2, _cashResponse$data;
+          var _itemRes$data, _termRes$data, _gaRes$data, _res$data2, _cashResponse$data;
           var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/cash")), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos-terminals?activeOnly=true")).catch(() => ({
               data: {
                 data: []
@@ -450,12 +454,20 @@ function ReportPos() {
               data: {
                 data: []
               }
+            })), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/item?summary=true"), {
+              ttlMs: 120000
+            }).catch(() => ({
+              data: {
+                data: []
+              }
             }))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 5),
             res = _yield$Promise$all2[0],
             cashResponse = _yield$Promise$all2[1],
             termRes = _yield$Promise$all2[2],
-            gaRes = _yield$Promise$all2[3];
+            gaRes = _yield$Promise$all2[3],
+            itemRes = _yield$Promise$all2[4];
+          setItemCatalog(Array.isArray(itemRes === null || itemRes === void 0 || (_itemRes$data = itemRes.data) === null || _itemRes$data === void 0 ? void 0 : _itemRes$data.data) ? itemRes.data.data : []);
           var termsList = Array.isArray(termRes === null || termRes === void 0 || (_termRes$data = termRes.data) === null || _termRes$data === void 0 ? void 0 : _termRes$data.data) ? termRes.data.data : [];
           var gaList = Array.isArray(gaRes === null || gaRes === void 0 || (_gaRes$data = gaRes.data) === null || _gaRes$data === void 0 ? void 0 : _gaRes$data.data) ? gaRes.data.data : [];
           var gaDoc = gaList.find(row => {
@@ -681,14 +693,14 @@ function ReportPos() {
   var totalCost = sortArrayByMonthPayment1.reduce((sum, row) => sum + row.total, 0);
   var totalDailyExpenses = sortArrayByMonthDailyExpenses.reduce((sum, row) => sum + row.total, 0);
   var palette1 = ['blue', 'red'];
-  var _useState21 = (0,react.useState)(''),
-    _useState22 = _slicedToArray(_useState21, 2),
-    monthAllRevenueExpenses = _useState22[0],
-    setMonthAllRevenueExpenses = _useState22[1];
-  var _useState23 = (0,react.useState)(1),
+  var _useState23 = (0,react.useState)(''),
     _useState24 = _slicedToArray(_useState23, 2),
-    showInfo = _useState24[0],
-    setShowInfo = _useState24[1];
+    monthAllRevenueExpenses = _useState24[0],
+    setMonthAllRevenueExpenses = _useState24[1];
+  var _useState25 = (0,react.useState)(1),
+    _useState26 = _slicedToArray(_useState25, 2),
+    showInfo = _useState26[0],
+    setShowInfo = _useState26[1];
   var Month = "Month";
   var All = "Revenue";
   var handleClick = (e, monthI) => {
@@ -1230,7 +1242,8 @@ function ReportPos() {
     onMonth: monthAllRevenueExpenses,
     onInvoice: terminalScopedInvoices,
     onMonthOption: Month,
-    OnAllSelection: All
+    OnAllSelection: All,
+    itemCatalog: itemCatalog
   }))))))));
 }
 /* harmony default export */ const AdminView1_ReportPos = (ReportPos);

@@ -2055,6 +2055,59 @@ async function runTests() {
     );
   }
 
+  // Group 2aj: POS Report & Line-Item Field Mapping Audit (Rule 182)
+  console.log('\n[Group 2aj: POS Report & Line-Item Field Mapping Audit (Rule 182)]');
+  {
+    const routesJs182 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const posBlockMatch = routesJs182.match(/Route\.route\("\/pos"[\s\S]{0,1400}/);
+    const posBlock = posBlockMatch ? posBlockMatch[0] : '';
+    assert(
+      posBlock.includes('items: 1') && !posBlock.includes("'items.itemQty': 1"),
+      'GET /endpoint/pos?summary=true projects full items: 1 (preserves itemName, itemDescription, newDescription, itemRate, itemQty, itemCost, itemAmount)'
+    );
+
+    const itemRoutes182 = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+    const itemSummaryMatch = itemRoutes182.match(/const projection = req\.query\.summary === 'true'[\s\S]{0,400}/);
+    const itemSummaryBlock = itemSummaryMatch ? itemSummaryMatch[0] : '';
+    assert(
+      itemSummaryBlock.includes('itemName: 1') && itemSummaryBlock.includes('itemDescription: 1') && itemSummaryBlock.includes('itemUpc: 1'),
+      'GET /endpoint/item?summary=true projects itemName, itemDescription, and itemUpc'
+    );
+
+    const invRoutes182 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const purRoutes182 = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+    assert(
+      invRoutes182.includes('items: 1') && purRoutes182.includes('items: 1'),
+      'invoiceRoutes.js & purchaseRoutes.js preserve full items: 1 in summary=true projections'
+    );
+
+    const posReportSrc182 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/PosReportInvoice.js'),
+      'utf8'
+    );
+    const reportPosSrc182 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/ReportPos.js'),
+      'utf8'
+    );
+    assert(
+      posReportSrc182.includes('export function resolvePosLineItem') &&
+      posReportSrc182.includes("workbook.addWorksheet('POS Line Items')") &&
+      posReportSrc182.includes('resolved.itemName') &&
+      posReportSrc182.includes('resolved.description') &&
+      reportPosSrc182.includes('itemCatalog={itemCatalog}'),
+      'PosReportInvoice.js resolves polymorphic ITEM & DESCRIPTION across Sell/Cost/Revenue tables, print view, and Excel POS Line Items export with itemCatalog fallback'
+    );
+
+    const invReportSrc182 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/InvoiceReportInfo.js'),
+      'utf8'
+    );
+    assert(
+      !invReportSrc182.includes('{Item.itemName.itemName.toUpperCase()}'),
+      'InvoiceReportInfo.js uses null-safe polymorphic itemName & itemDescription resolution (zero unsafe Item.itemName.itemName crashes)'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

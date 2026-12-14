@@ -1383,7 +1383,8 @@ Route.route("/pos", cors(corsOptionsDelegate)).get(
             credit: 1, creditUsd: 1, creditFC: 1, note: 1, Create: 1,
             refundedAmountFC: 1, refundedAmountUSD: 1, refundedCashFC: 1, refundedCashUSD: 1,
             refunds: 1, posTerminalId: 1, posTerminalName: 1, cashierName: 1, branchId: 1,
-            'items.itemQty': 1, 'items.itemCost': 1, 'items.refundedQty': 1, 'items.itemAmount': 1
+            // Rule 182: Preserve full line-item fields (itemName, itemDescription, newDescription, itemRate, itemQty, itemCost, itemAmount, idRow, refundedQty)
+            items: 1
           }
         : {};
       const filter = req.query.branchId && req.query.branchId !== 'ALL' ? buildHqAwareBranchScope(req.query.branchId) : {};

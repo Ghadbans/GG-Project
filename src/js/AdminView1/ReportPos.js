@@ -197,6 +197,7 @@ function ReportPos() {
   };
   const [loadingData, setLoadingData] = useState(true);
   const [invoice, setInvoice] = useState([]);
+  const [itemCatalog, setItemCatalog] = useState([]);
   const [cash, setCash] = useState([]);
   const [posFiltered, setPosFiltered] = useState([]);
   const [cashFiltered, setCashFiltered] = useState([]);
@@ -214,12 +215,14 @@ function ReportPos() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [res, cashResponse, termRes, gaRes] = await Promise.all([
+        const [res, cashResponse, termRes, gaRes, itemRes] = await Promise.all([
           axios.get(`${ENDPOINT_URL}/pos?summary=true`),
           axios.get(`${ENDPOINT_URL}/cash`),
           axios.get(`${ENDPOINT_URL}/pos-terminals?activeOnly=true`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/item?summary=true`, { ttlMs: 120000 }).catch(() => ({ data: { data: [] } })),
         ]);
+        setItemCatalog(Array.isArray(itemRes?.data?.data) ? itemRes.data.data : []);
         const termsList = Array.isArray(termRes?.data?.data) ? termRes.data.data : [];
         const gaList = Array.isArray(gaRes?.data?.data) ? gaRes.data.data : [];
         const gaDoc = gaList.find(
@@ -764,6 +767,7 @@ function ReportPos() {
                             onInvoice={terminalScopedInvoices}
                             onMonthOption={Month}
                             OnAllSelection={All}
+                            itemCatalog={itemCatalog}
                           />
                         </div>
                     }
