@@ -37,6 +37,8 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import BankAccountsManager from './PageView/SettingsView/BankAccountsManager';
 import PosTerminalsManager from './PageView/SettingsView/PosTerminalsManager';
+import MobileLayout from '../component/MobileLayout';
+import { useIsMobile } from '../utils/isMobile';
 import { toast } from 'react-toastify';
 
 const ViewTooltip = styled(({ className, ...props }) => (
@@ -119,6 +121,7 @@ function RateViewAdmin() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const storesUserId = localStorage.getItem('user');
@@ -153,7 +156,6 @@ function RateViewAdmin() {
   const [rateReturned, setRateReturned] = useState([]);
   const [PayRate, setPayRate] = useState([]);
   const [category, setCategory] = useState([]);
-  const [cash, setCash] = useState([]);
   const [canManageBankAccounts, setCanManageBankAccounts] = useState(false);
 
   useEffect(() => {
@@ -209,14 +211,6 @@ function RateViewAdmin() {
       }))
       localStorage.setItem('Category', JSON.stringify(resCategory.data.data))
       setCategory(formatDate);
-      const resCash = await axios.get(`${ENDPOINT_URL}/cash`)
-      const formatDate1 = resCash.data.data.map((item) => ({
-        ...item,
-        id: item._id,
-        dataField: dayjs(item.cashDate).format('DD/MM/YYYY')
-      }))
-      localStorage.setItem('Cash', JSON.stringify(resCash.data.data))
-      setCash(formatDate1.reverse())
     } catch (error) {
       console.error('Error fetching data:', error);
       toast.error('Connection error.');
@@ -480,19 +474,138 @@ function RateViewAdmin() {
       )
     }
   ]
-  const columns1 = [
-    { field: 'cashNumber', headerName: '#', width: 80 },
-    { field: 'dataField', headerName: 'Date', width: 100 },
-    { field: 'status', headerName: 'Daily Status', width: 80 },
-    { field: 'totalExpensesFC', headerName: 'A-ExpensesFC', width: 150, renderCell: (params) => `FC${params.row.totalExpensesFC !== undefined ? params.row.totalExpensesFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-    { field: 'totalExpensesUSD', headerName: 'A-Expenses$', width: 150, renderCell: (params) => `$${params.row.totalExpensesUSD !== undefined ? params.row.totalExpensesUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-    { field: 'totalPayrollUSD', headerName: 'A-PayRoll', width: 150, renderCell: (params) => `$${params.row.totalPayrollUSD !== undefined ? params.row.totalPayrollUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-    { field: 'totalItemPurchaseUSD', headerName: 'A-ItemPurchase', width: 150, renderCell: (params) => `$${params.row.totalItemPurchaseUSD !== undefined ? params.row.totalItemPurchaseUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-    { field: 'returnAmountFC', headerName: 'A-ReturnFC', width: 150, renderCell: (params) => `FC${params.row.returnAmountFC !== undefined ? params.row.returnAmountFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-    { field: 'returnAmountUSD', headerName: 'A-Return$', width: 150, renderCell: (params) => `$${params.row.returnAmountUSD !== undefined ? params.row.returnAmountUSD?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}` },
-  ]
+  const financeContent = (
+    <Grid container style={{ textAlign: 'center', padding: isMobile ? '8px' : '10px' }} spacing={1.5}>
+      <Grid item xs={12} md={6}>
+        <Card sx={{ width: '100%', marginBottom: '20px' }}>
+          <CardContent>
+            <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
+              <thead>
+                <tr>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>Today's Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rate.map((row) =>
+                  <tr key={row._id}>
+                    <td><span>$</span> 1</td>
+                    <td ><span>FC</span> {row.rate}</td>
+                    <td><EditTooltip title="Edit">
+                      <span>
+                        <IconButton onClick={() => handleOpenUpdate(row._id)}>  <EditIcon style={{ color: 'gray' }} />
+                        </IconButton>
+                      </span>
+                    </EditTooltip>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+        <Card sx={{ width: '100%', marginBottom: '20px' }}>
+          <CardContent>
+            <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
+              <thead>
+                <tr>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>POS Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rateReturned?.map((row) =>
+                  <tr key={row._id}>
+                    <td><span>$</span> 1</td>
+                    <td ><span>FC</span> {row.rateR}</td>
+                    <td><EditTooltip title="Edit">
+                      <span>
+                        <IconButton onClick={() => handleOpenUpdateReturn(row._id)}>  <EditIcon style={{ color: 'gray' }} />
+                        </IconButton>
+                      </span>
+                    </EditTooltip>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+        <Card sx={{ width: '100%' }}>
+          <CardContent>
+            <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
+              <thead>
+                <tr>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>Paying Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PayRate.map((row) =>
+                  <tr key={row._id}>
+                    <td><span>$</span> 1</td>
+                    <td ><span>FC</span> {row.paymentRate}</td>
+                    <td><EditTooltip title="Edit">
+                      <span>
+                        <IconButton onClick={() => handleOpenUpdatePayment(row._id)}>  <EditIcon style={{ color: 'gray' }} />
+                        </IconButton>
+                      </span>
+                    </EditTooltip>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </CardContent>
+        </Card>
+      </Grid>
+      <Grid item xs={12} md={6}>
+        <Box component={Paper} sx={{ width: '100%', height: '100%', padding: '20px' }}>
+          <Grid container >
+            <Grid item xs={6} sx={{ textAlign: 'left' }}>
+              <Typography variant='h6'>All Category</Typography>
+            </Grid>
+            <Grid item xs={6} sx={{ textAlign: 'right' }}>
+              <EditTooltip title="Add New Category">
+                <span>
+                  <Add
+                    className='btnCustomer'
+                    style={{ fontSize: '36px', cursor: 'pointer' }}
+                    onClick={() => handleOpenCategoryModal(null)}
+                  />
+                </span>
+              </EditTooltip>
+            </Grid>
+            <Grid item xs={12}>
+              <Box sx={{ height: isMobile ? 340 : 450, width: '100%' }}>
+                <DataGrid
+                  rows={category}
+                  columns={columns}
+                  onRowSelectionModelChange={(newSelection) => setSelectedRows(newSelection)}
+                  hideFooter
+                  sx={{ width: '100%', backgroundColor: 'white', padding: '10px' }}
+                />
+              </Box>
+            </Grid>
+          </Grid>
+        </Box>
+      </Grid>
+      <Grid item xs={12}>
+        <BankAccountsManager
+          userName={user?.data?.userName || 'Admin'}
+          canManage={canManageBankAccounts}
+        />
+        <PosTerminalsManager userName={user?.data?.userName || 'Admin'} />
+      </Grid>
+    </Grid>
+  );
+
   return (
     <div className='Homeemployee'>
+      {isMobile ? (
+        <MobileLayout>
+          <Box sx={{ pb: 3 }}>
+            {financeContent}
+          </Box>
+        </MobileLayout>
+      ) : (
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />
         <AppBar position="absolute" open={sideBar} sx={{ backgroundColor: '#30368a' }}>
@@ -520,7 +633,7 @@ function RateViewAdmin() {
               noWrap
               sx={{ flexGrow: 1 }}
             >
-              Rate
+              Finance
             </Typography>
             <NotificationVIewInfo />
             <MessageAdminView name={user.data.userName} role={user.data.role} />
@@ -562,139 +675,11 @@ function RateViewAdmin() {
         >
           <Toolbar />
           <Container maxWidth="none" sx={{ mt: 1 }} >
-            <Grid container style={{ textAlign: 'center', padding: '10px' }} spacing={1}>
-              <Grid item xs={6}>
-                <Card sx={{ width: '100%', marginBottom: '20px' }}>
-                  <CardContent>
-                    <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
-                      <thead>
-                        <tr>
-                          <th colSpan={3} style={{ textAlign: 'center' }}>Today's Rate</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rate.map((row) =>
-                          <tr key={row._id}>
-                            <td><span>$</span> 1</td>
-                            <td ><span>FC</span> {row.rate}</td>
-                            <td><EditTooltip title="Edit">
-                              <span>
-                                <IconButton onClick={() => handleOpenUpdate(row._id)}>  <EditIcon style={{ color: 'gray' }} />
-                                </IconButton>
-                              </span>
-                            </EditTooltip>
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </CardContent>
-                </Card>
-                <Card sx={{ width: '100%', marginBottom: '20px' }}>
-                  <CardContent>
-                    <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
-                      <thead>
-                        <tr>
-                          <th colSpan={3} style={{ textAlign: 'center' }}>POS Rate</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {rateReturned?.map((row) =>
-                          <tr key={row._id}>
-                            <td><span>$</span> 1</td>
-                            <td ><span>FC</span> {row.rateR}</td>
-                            <td><EditTooltip title="Edit">
-                              <span>
-                                <IconButton onClick={() => handleOpenUpdateReturn(row._id)}>  <EditIcon style={{ color: 'gray' }} />
-                                </IconButton>
-                              </span>
-                            </EditTooltip>
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </CardContent>
-                </Card>
-                <Card sx={{ width: '100%' }}>
-                  <CardContent>
-                    <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
-                      <thead>
-                        <tr>
-                          <th colSpan={3} style={{ textAlign: 'center' }}>Paying Rate</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {PayRate.map((row) =>
-                          <tr key={row._id}>
-                            <td><span>$</span> 1</td>
-                            <td ><span>FC</span> {row.paymentRate}</td>
-                            <td><EditTooltip title="Edit">
-                              <span>
-                                <IconButton onClick={() => handleOpenUpdatePayment(row._id)}>  <EditIcon style={{ color: 'gray' }} />
-                                </IconButton>
-                              </span>
-                            </EditTooltip>
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </CardContent>
-                </Card>
-              </Grid>
-              <Grid item xs={6}>
-                <Box component={Paper} sx={{ width: '100%', height: '100%', padding: '20px' }}>
-                  <Grid container >
-                    <Grid item xs={6} sx={{ textAlign: 'left' }}>
-                      <Typography variant='h6'>All Category</Typography>
-                    </Grid>
-                    <Grid item xs={6} sx={{ textAlign: 'right' }}>
-                      <EditTooltip title="Add New Category">
-                        <span>
-                          <Add
-                            className='btnCustomer'
-                            style={{ fontSize: '36px', cursor: 'pointer' }}
-                            onClick={() => handleOpenCategoryModal(null)}
-                          />
-                        </span>
-                      </EditTooltip>
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Box sx={{ height: 450, width: '100%' }}>
-                        <DataGrid
-                           rows={category}
-                          columns={columns}
-                          onRowSelectionModelChange={(newSelection) => setSelectedRows(newSelection)}
-                          hideFooter
-                          sx={{ width: '100%', backgroundColor: 'white', padding: '10px' }}
-                        />
-                      </Box>
-                    </Grid>
-                  </Grid>
-                </Box>
-              </Grid>
-              <Grid item xs={12}>
-                <BankAccountsManager
-                  userName={user?.data?.userName || 'Admin'}
-                  canManage={canManageBankAccounts}
-                />
-                <PosTerminalsManager userName={user?.data?.userName || 'Admin'} />
-              </Grid>
-              <Grid item xs={12}>
-                <Box component={Paper} sx={{ width: '100%', height: '330px', padding: '20px' }}>
-                  <DataGrid
-                    rows={cash}
-                    columns={columns1}
-                    hideFooter
-                    sx={{ width: '100%', backgroundColor: 'white', padding: '10px' }}
-                  />
-                </Box>
-              </Grid>
-            </Grid>
+            {financeContent}
           </Container>
         </Box>
       </Box>
+      )}
       <Modal
         open={open1}
         onClose={handleCloseUpdate}

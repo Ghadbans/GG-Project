@@ -164,8 +164,9 @@ const ROUTE_PERMISSION_MAP = [
   { pattern: /^\/dailyexpenses/i, module: 'Expenses', action: 'read' },
   { pattern: /^\/expensesviewadmin/i, module: 'Expenses', action: 'read' },
 
-  // Rates
+  // Finance (legacy /RateViewAdmin & /rate routes; DB moduleName remains 'Rate')
   { pattern: /^\/rateviewadmin/i, module: 'Rate', action: 'read' },
+  { pattern: /^\/rate(\/|$)/i, module: 'Rate', action: 'read' },
 
   // Employees
   { pattern: /^\/employeeattendance/i, module: 'Employee', action: 'read' },

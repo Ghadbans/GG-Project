@@ -13,6 +13,7 @@
  */
 
 const bankAccountSchema = require('../model/bankAccountSchema');
+const bankTransferSchema = require('../model/bankTransferSchema');
 const paymentSchema = require('../model/paymentSchema');
 const expenseSchema = require('../model/ExpenseSchema');
 const itemPurchaseSchema = require('../model/itemPurchaseSchema');
@@ -279,7 +280,8 @@ function computeBankAccountLedgersPure({
     applyMovement(acct, pr.payDate, 0, 0, pUSD + fUSD, pFC + fFC);
   }
 
-  // 5. Bank / Cash Transfers (if provided: { date, fromAccountId, fromAccountName, toAccountId, toAccountName, amountUSD, amountFC, feeUSD, feeFC })
+  // 5. Bank / Cash Transfers & External Deposits (Rule 176)
+  // { date, fundingSource, fromAccountId, fromAccountName, toAccountId, toAccountName, amountUSD, amountFC, feeUSD, feeFC }
   for (const tr of transfers) {
     if (!tr) continue;
     const amtUSD = Math.max(0, safeNum(tr.amountUSD));
@@ -290,9 +292,22 @@ function computeBankAccountLedgersPure({
     const toAcct = resolveMatchingAccount(accounts, tr.toAccountId, tr.toAccountName);
     if (fromAcct) {
       applyMovement(fromAcct, tr.date, 0, 0, amtUSD + fUSD, amtFC + fFC);
-    }
-    if (toAcct) {
-      applyMovement(toAcct, tr.date, amtUSD, amtFC, 0, 0);
+      if (toAcct) {
+        applyMovement(toAcct, tr.date, amtUSD, amtFC, 0, 0);
+      }
+    } else if (toAcct) {
+      // External Cash / Capital Injection or Physical Cash Box -> Bank deposit:
+      // Deduct applied deposit fee from gross inflow (mirror isAutoBankFee expense with sourceRef is skipped above).
+      const netInUSD = round2(amtUSD - fUSD);
+      const netInFC = round2(amtFC - fFC);
+      applyMovement(
+        toAcct,
+        tr.date,
+        Math.max(0, netInUSD),
+        Math.max(0, netInFC),
+        netInUSD < 0 ? Math.abs(netInUSD) : 0,
+        netInFC < 0 ? Math.abs(netInFC) : 0
+      );
     }
   }
 
@@ -353,7 +368,7 @@ async function computeBranchBankBalances({ branchId = 'HQ', targetDate = null, a
     (a) => new RegExp(`^${String(a.name || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i')
   );
 
-  const [payments, expenses, itemPurchases, payrolls] = await Promise.all([
+  const [payments, expenses, itemPurchases, payrolls, transfers] = await Promise.all([
     paymentSchema
       .find({
         $and: [
@@ -418,6 +433,22 @@ async function computeBranchBankBalances({ branchId = 'HQ', targetDate = null, a
       })
       .select('payDate status amountPayUSD amountPayFC paidFromAccountId paidFromAccountName bankAccountId bankAccountName bankFeeUSD bankFeeFC')
       .lean(),
+    bankTransferSchema
+      .find({
+        $and: [
+          txBranchFilter,
+          {
+            $or: [
+              { toAccountId: { $in: accountIds } },
+              { toAccountName: { $in: accountNamesRegex } },
+              { fromAccountId: { $in: accountIds } },
+              { fromAccountName: { $in: accountNamesRegex } },
+            ],
+          },
+        ],
+      })
+      .select('date fundingSource fromAccountId fromAccountName toAccountId toAccountName amountUSD amountFC feeUSD feeFC')
+      .lean(),
   ]);
 
   return computeBankAccountLedgersPure({
@@ -426,7 +457,7 @@ async function computeBranchBankBalances({ branchId = 'HQ', targetDate = null, a
     expenses,
     itemPurchases,
     payrolls,
-    transfers: [],
+    transfers,
     targetDate,
   });
 }

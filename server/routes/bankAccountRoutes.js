@@ -1,15 +1,22 @@
 const express = require('express');
 const router = express.Router();
 const bankAccountSchema = require('../model/bankAccountSchema');
+const bankTransferSchema = require('../model/bankTransferSchema');
 const grantAccessSchema = require('../model/grantAccessSchema');
 const paymentSchema = require('../model/paymentSchema');
 const expenseSchema = require('../model/ExpenseSchema');
 const itemPurchaseSchema = require('../model/itemPurchaseSchema');
 const cashSchema = require('../model/cashSchema');
+const rateSchema = require('../model/rateSchema');
 const { toSafeObjectId } = require('../utils/objectIdUtils');
 const { isMasterOrCEO, isAdminOrCEO } = require('../Middleware/auth');
 const { inferCashAccountType, parseCleanNumber, round2 } = require('../utils/cashUtils');
 const { computeBranchBankBalances } = require('../utils/bankBalanceUtils');
+const {
+  calculateBankFee,
+  syncLinkedBankFeeExpense,
+  deleteLinkedBankFeeExpense,
+} = require('../utils/bankFeeUtils');
 
 /**
  * Grant Access guard for Bank & Mobile Money Accounts mutations (Rule 169).
@@ -463,14 +470,15 @@ router.delete('/delete-bank-account/:id', requireManageBankAccounts, async (req,
     const idStr = String(acct._id);
     const nameRegex = new RegExp(`^${acct.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i');
 
-    const [payRef, expRef, ipRef, cashRef] = await Promise.all([
+    const [payRef, expRef, ipRef, cashRef, trRef] = await Promise.all([
       paymentSchema.findOne({ $or: [{ bankAccountId: idStr }, { bankAccountName: nameRegex }] }).lean(),
       expenseSchema.findOne({ $or: [{ paidFromAccountId: idStr }, { paidFromAccountName: nameRegex }] }).lean(),
       itemPurchaseSchema.findOne({ 'payments': { $elemMatch: { $or: [{ bankAccountId: idStr }, { bankAccountName: nameRegex }] } } }).lean(),
       cashSchema.findOne({ 'amount': { $elemMatch: { $or: [{ bankAccountId: idStr }, { note: nameRegex }] } } }).lean(),
+      bankTransferSchema.findOne({ $or: [{ toAccountId: idStr }, { toAccountName: nameRegex }, { fromAccountId: idStr }, { fromAccountName: nameRegex }] }).lean(),
     ]);
 
-    if (payRef || expRef || ipRef || cashRef) {
+    if (payRef || expRef || ipRef || cashRef || trRef) {
       return res.status(409).json({
         message: `Account "${acct.name}" has historical transactions and cannot be deleted. Mark it as Inactive instead.`,
         status: 409,
@@ -479,6 +487,200 @@ router.delete('/delete-bank-account/:id', requireManageBankAccounts, async (req,
 
     await bankAccountSchema.findByIdAndDelete(safeId);
     res.json({ status: 200, message: 'Bank account deleted.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// ── Bank & Mobile Money Deposit / Top-Up & Cash Box Transfer Ledger (Rule 176) ──
+
+function buildTransferBranchFilter(branchId) {
+  if (!branchId || branchId === 'ALL') return {};
+  if (branchId === 'HQ') {
+    return { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] };
+  }
+  return { branchId };
+}
+
+// GET /endpoint/bank-transfers?branchId=HQ&date=YYYY-MM-DD&accountId=...&limit=50
+router.get('/bank-transfers', async (req, res, next) => {
+  try {
+    const branchId = req.query.branchId || 'HQ';
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 50, 1), 200);
+    const andClauses = [buildTransferBranchFilter(branchId)];
+
+    if (req.query.accountId) {
+      const acctId = String(req.query.accountId).trim();
+      andClauses.push({ $or: [{ toAccountId: acctId }, { fromAccountId: acctId }] });
+    }
+
+    if (req.query.date && /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.date).trim())) {
+      const iso = String(req.query.date).trim();
+      const start = new Date(`${iso}T00:00:00.000Z`);
+      const end = new Date(`${iso}T23:59:59.999Z`);
+      andClauses.push({ date: { $gte: start, $lte: end } });
+    }
+
+    const query = andClauses.length === 1 ? andClauses[0] : { $and: andClauses };
+    const data = await bankTransferSchema
+      .find(query)
+      .sort({ date: -1, createdAt: -1, _id: -1 })
+      .limit(limit)
+      .lean();
+
+    res.json({ data, status: 200, message: 'Bank deposits & transfers fetched successfully.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /endpoint/bank-transfers (Requires Manage Bank Accounts permission)
+router.post('/bank-transfers', requireManageBankAccounts, async (req, res, next) => {
+  try {
+    const branchId = req.body.branchId || req.query.branchId || 'HQ';
+    const safeTargetId = toSafeObjectId(req.body.toAccountId);
+    if (!safeTargetId) {
+      return res.status(400).json({ status: 400, message: 'Valid target bank / mobile money account is required.' });
+    }
+
+    const targetAcct = await bankAccountSchema.findById(safeTargetId).lean();
+    if (!targetAcct) {
+      return res.status(404).json({ status: 404, message: 'Target bank / mobile money account not found.' });
+    }
+
+    const rawSource = String(req.body.fundingSource || 'EXTERNAL').trim().toUpperCase();
+    const fundingSource = rawSource === 'CASH_BOX' ? 'CASH_BOX' : 'EXTERNAL';
+    const fromAccountName =
+      fundingSource === 'CASH_BOX'
+        ? 'PHYSICAL CASH BOX'
+        : 'EXTERNAL CASH / CAPITAL INJECTION';
+
+    const amountUSD = Math.max(0, round2(Number(req.body.amountUSD) || 0));
+    const amountFC = Math.max(0, round2(Number(req.body.amountFC) || 0));
+    if (amountUSD <= 0 && amountFC <= 0) {
+      return res.status(400).json({ status: 400, message: 'Deposit amount ($ or FC) must be greater than zero.' });
+    }
+
+    const parsedDate = req.body.date ? new Date(req.body.date) : new Date();
+    const safeDate = isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+
+    const applyDepositFee = req.body.applyDepositFee !== undefined ? Boolean(req.body.applyDepositFee) : true;
+    let feeUSD = 0;
+    let feeFC = 0;
+    let feeSnapshot = null;
+
+    if (applyDepositFee) {
+      const calc = calculateBankFee(targetAcct, 'deposit', amountUSD, amountFC);
+      feeUSD = calc.feeUSD;
+      feeFC = calc.feeFC;
+      feeSnapshot = calc.snapshot;
+    }
+
+    const netAmountUSD = round2(amountUSD - feeUSD);
+    const netAmountFC = round2(amountFC - feeFC);
+
+    // Sequential DEP-#### per branch
+    const highest = await bankTransferSchema
+      .findOne(buildTransferBranchFilter(branchId))
+      .sort({ transferSeq: -1 })
+      .lean();
+    const nextSeq = (Number(highest?.transferSeq) || 0) + 1;
+    const transferNumber = `DEP-${String(nextSeq).padStart(4, '0')}`;
+
+    const actorName = req.user?.employeeName || req.body?.person || 'Admin';
+    const description = String(req.body.description || '').trim();
+
+    const created = await bankTransferSchema.create({
+      transferNumber,
+      transferSeq: nextSeq,
+      fundingSource,
+      fromAccountId: '',
+      fromAccountName,
+      toAccountId: String(targetAcct._id),
+      toAccountName: targetAcct.name,
+      date: safeDate,
+      amountUSD,
+      amountFC,
+      applyDepositFee,
+      feeUSD,
+      feeFC,
+      netAmountUSD,
+      netAmountFC,
+      feeSnapshot,
+      linkedFeeExpenseId: '',
+      description,
+      branchId,
+      Create: {
+        person: actorName,
+        date: new Date(),
+      },
+      createdAt: new Date(),
+    });
+
+    // Auto-post linked BANK FEES expense if deposit fee > 0 (Rule 154 / Rule 169 / Rule 176)
+    let linkedFeeExpenseId = '';
+    if (feeUSD > 0 || feeFC > 0) {
+      let currentRate = 2800;
+      try {
+        const rateDoc = await rateSchema.findOne(buildTransferBranchFilter(branchId)).sort({ _id: -1 }).lean();
+        if (rateDoc && Number(rateDoc.rate) > 100) currentRate = Number(rateDoc.rate);
+      } catch (_) {}
+
+      const expId = await syncLinkedBankFeeExpense({
+        sourceType: 'bankTransfer',
+        sourceId: String(created._id),
+        sourceNumber: transferNumber,
+        date: safeDate,
+        branchId,
+        accountId: String(targetAcct._id),
+        accountName: targetAcct.name,
+        feeUSD,
+        feeFC,
+        rate: currentRate,
+        direction: 'deposit',
+        actorName,
+      });
+      if (expId) {
+        linkedFeeExpenseId = expId;
+        await bankTransferSchema.findByIdAndUpdate(created._id, { $set: { linkedFeeExpenseId } });
+      }
+    }
+
+    const savedDoc = { ...created.toObject(), linkedFeeExpenseId };
+    const balances = await computeBranchBankBalances({ branchId, activeOnly: false });
+
+    res.json({
+      status: 200,
+      data: savedDoc,
+      balances,
+      message: `Recorded ${transferNumber} to ${targetAcct.name}.`,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// DELETE /endpoint/bank-transfers/:id (Requires Manage Bank Accounts permission)
+router.delete('/bank-transfers/:id', requireManageBankAccounts, async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ status: 400, message: 'Invalid deposit/transfer ID.' });
+    }
+    const doc = await bankTransferSchema.findById(safeId).lean();
+    if (!doc) {
+      return res.status(404).json({ status: 404, message: 'Deposit/transfer record not found.' });
+    }
+    if (doc.linkedFeeExpenseId) {
+      await deleteLinkedBankFeeExpense(doc.linkedFeeExpenseId);
+    }
+    await bankTransferSchema.findByIdAndDelete(safeId);
+    const balances = await computeBranchBankBalances({ branchId: doc.branchId || 'HQ', activeOnly: false });
+    res.json({
+      status: 200,
+      balances,
+      message: `Deleted ${doc.transferNumber || 'deposit'} record.`,
+    });
   } catch (err) {
     next(err);
   }

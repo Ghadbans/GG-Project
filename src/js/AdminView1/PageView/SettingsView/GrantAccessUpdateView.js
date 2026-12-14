@@ -475,7 +475,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                             <tr key={row.id}>
                               <td>{row.id}</td>
                               <td style={{ width: '300px' }}>
-                                {row.moduleName === 'Estimate' ? 'Quotation' : row.moduleName}
+                                {row.moduleName === 'Estimate' ? 'Quotation' : row.moduleName === 'Rate' ? 'Finance' : row.moduleName}
                               </td>
                               <td style={{ textAlign: 'center' }}>
                                 <FormControlLabel

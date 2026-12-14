@@ -93519,6 +93519,1230 @@ function Loader() {
 
 /***/ },
 
+/***/ 16754
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ component_MobileLayout)
+});
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
+var dist = __webpack_require__(47767);
+// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
+var es = __webpack_require__(13561);
+// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
+var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./src/js/utils/authUtils.js
+var authUtils = __webpack_require__(24841);
+// EXTERNAL MODULE: ./src/js/utils/permissionUtils.js
+var permissionUtils = __webpack_require__(13266);
+// EXTERNAL MODULE: ./src/js/utils/modalBackManager.js
+var modalBackManager = __webpack_require__(3625);
+// EXTERNAL MODULE: ./src/js/utils/apiCache.js
+var apiCache = __webpack_require__(46986);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
+var AppBar = __webpack_require__(89828);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
+var Toolbar = __webpack_require__(8532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Menu.js
+var Menu = __webpack_require__(62274);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Dashboard.js
+var Dashboard = __webpack_require__(15985);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Receipt.js
+var Receipt = __webpack_require__(5609);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/People.js
+var People = __webpack_require__(2710);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Build.js
+var Build = __webpack_require__(97017);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Apps.js
+var Apps = __webpack_require__(40221);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowBack.js
+var ArrowBack = __webpack_require__(92659);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Inventory.js
+var Inventory = __webpack_require__(3965);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/MonetizationOn.js
+var MonetizationOn = __webpack_require__(56841);
+// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
+var NetworkLogoutIcon = __webpack_require__(40301);
+// EXTERNAL MODULE: ./src/js/component/BranchSwitcher.js
+var BranchSwitcher = __webpack_require__(43581);
+// EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
+var NotificationVIewInfo = __webpack_require__(95236);
+// EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
+var MessageAdminView = __webpack_require__(83818);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
+var SidebarDash = __webpack_require__(4640);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Drawer/Drawer.js + 1 modules
+var Drawer = __webpack_require__(88248);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Avatar/Avatar.js + 2 modules
+var Avatar = __webpack_require__(81385);
+// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
+var List = __webpack_require__(49799);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemButton/ListItemButton.js
+var ListItemButton = __webpack_require__(37211);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemIcon/ListItemIcon.js
+var ListItemIcon = __webpack_require__(57873);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemText/ListItemText.js
+var ListItemText = __webpack_require__(82241);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Collapse/Collapse.js + 1 modules
+var Collapse = __webpack_require__(52848);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
+var Close = __webpack_require__(39781);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandLess.js
+var ExpandLess = __webpack_require__(31656);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandMore.js
+var ExpandMore = __webpack_require__(72048);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ShoppingCart.js
+var ShoppingCart = __webpack_require__(68311);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/RequestQuote.js
+var RequestQuote = __webpack_require__(82574);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CurrencyExchange.js
+var CurrencyExchange = __webpack_require__(67775);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Engineering.js
+var Engineering = __webpack_require__(72350);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AccountTree.js
+var AccountTree = __webpack_require__(53274);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Badge.js
+var Badge = __webpack_require__(12478);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Storefront.js
+var Storefront = __webpack_require__(18737);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Business.js
+var Business = __webpack_require__(78883);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Assignment.js
+var Assignment = __webpack_require__(42376);
+// EXTERNAL MODULE: ./package.json
+var package_0 = __webpack_require__(8330);
+;// ./src/js/component/MobileDrawer.js
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function MobileDrawer(_ref) {
+  var _user$data4, _user$data5, _user$data6, _user$data7;
+  var open = _ref.open,
+    onClose = _ref.onClose;
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var dispatch = (0,es/* useDispatch */.wA)();
+  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  var _useState = (0,react.useState)(true),
+    _useState2 = _slicedToArray(_useState, 2),
+    salesOpen = _useState2[0],
+    setSalesOpen = _useState2[1];
+  var _useState3 = (0,react.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    maintenanceOpen = _useState4[0],
+    setMaintenanceOpen = _useState4[1];
+  var _useState5 = (0,react.useState)(false),
+    _useState6 = _slicedToArray(_useState5, 2),
+    factoryOpen = _useState6[0],
+    setFactoryOpen = _useState6[1];
+  var _useState7 = (0,react.useState)([]),
+    _useState8 = _slicedToArray(_useState7, 2),
+    grantAccess = _useState8[0],
+    setGrantAccess = _useState8[1];
+  var _useState9 = (0,react.useState)(false),
+    _useState0 = _slicedToArray(_useState9, 2),
+    hasInspectionReport = _useState0[0],
+    setHasInspectionReport = _useState0[1];
+  (0,react.useEffect)(() => {
+    var fetchAccess = /*#__PURE__*/function () {
+      var _ref2 = _asyncToGenerator(function* () {
+        var _user$data;
+        if (!(user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id)) return;
+        try {
+          var _res$data;
+          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
+          var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data2, _user$data3;
+            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').trim().toLowerCase();
+          });
+          if (userAccess) {
+            if (Array.isArray(userAccess.modules)) {
+              setGrantAccess(userAccess.modules);
+            }
+            setHasInspectionReport(userAccess.inspectionReport === true);
+          }
+        } catch (err) {
+          console.error('Error loading grantAccess in drawer:', err);
+        }
+      });
+      return function fetchAccess() {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    if (open) {
+      fetchAccess();
+    }
+  }, [open, user]);
+  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'Global Gate User';
+  var userRole = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || 'Staff';
+  var canAccess = moduleName => {
+    return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
+  };
+  var handleNav = path => {
+    navigate(path);
+    onClose();
+  };
+  var handleLogout = () => {
+    onClose();
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user);
+  };
+  return /*#__PURE__*/react.createElement(Drawer/* default */.Ay, {
+    anchor: "left",
+    open: open,
+    onClose: onClose,
+    PaperProps: {
+      sx: {
+        width: 290,
+        maxWidth: '85vw',
+        backgroundColor: '#ffffff',
+        display: 'flex',
+        flexDirection: 'column',
+        boxShadow: '4px 0 24px rgba(0,0,0,0.15)'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      backgroundColor: '#30368a',
+      color: '#ffffff',
+      p: 2.5,
+      pt: 3,
+      display: 'flex',
+      flexDirection: 'column',
+      position: 'relative'
+    }
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    onClick: onClose,
+    size: "small",
+    sx: {
+      position: 'absolute',
+      top: 12,
+      right: 12,
+      color: 'rgba(255,255,255,0.8)'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5,
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Avatar/* default */.A, {
+    sx: {
+      bgcolor: '#ffffff',
+      color: '#30368a',
+      fontWeight: 800,
+      width: 46,
+      height: 46,
+      fontSize: '1.2rem',
+      boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
+    }
+  }, userName.charAt(0).toUpperCase()), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      minWidth: 0,
+      flex: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    sx: {
+      fontWeight: 700,
+      lineHeight: 1.2,
+      color: '#ffffff'
+    },
+    noWrap: true
+  }, userName), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: 'rgba(255,255,255,0.8)',
+      fontSize: '0.75rem'
+    },
+    noWrap: true
+  }, "Global Gate SARL \u2022 ", userRole)))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      flex: 1,
+      overflowY: 'auto',
+      py: 1
+    }
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "nav",
+    dense: true,
+    disablePadding: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/AdminHome'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(Dashboard/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Dashboard",
+    primaryTypographyProps: {
+      fontWeight: 600,
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Customer') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/CustomerViewAdmin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(People/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Customers",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), (canAccess('Store') || canAccess('Item') || canAccess('Point-Of-Sell')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/ItemViewAdmin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Inventory/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Items / Store",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), (canAccess('Delivery-Note') || canAccess('Item-Out') || canAccess('Store')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/DeliveryNoteViewAdmin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Receipt/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Delivery Note",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  }))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.5
+    }
+  }), (canAccess('Estimate') || canAccess('Invoice')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => setSalesOpen(!salesOpen),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(ShoppingCart/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Sales",
+    primaryTypographyProps: {
+      fontWeight: 600,
+      fontSize: '0.9rem'
+    }
+  }), salesOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+    fontSize: "small"
+  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: salesOpen,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, canAccess('Estimate') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/EstimateViewAdmin')
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 30,
+      color: '#94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(RequestQuote/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Quotations",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), canAccess('Invoice') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/InvoiceViewAdmin')
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 30,
+      color: '#94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(Receipt/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Invoices",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  }))))), canAccess('Payment') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/PaymentView'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Payments",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Expenses') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/DailyExpenses'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Daily Expenses",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Rate') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/RateViewAdmin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(CurrencyExchange/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Finance",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Project') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/ProjectViewAdmin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(AccountTree/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Projects",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.5
+    }
+  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/InspectionReportView'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Assignment/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Inspection Reports",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), (canAccess('Maintenance') || canAccess('Maintenance-Order') || canAccess('Technician-Store')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => setMaintenanceOpen(!maintenanceOpen),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Engineering/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Maintenance",
+    primaryTypographyProps: {
+      fontWeight: 600,
+      fontSize: '0.9rem'
+    }
+  }), maintenanceOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+    fontSize: "small"
+  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: maintenanceOpen,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, canAccess('Maintenance') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/MaintenanceViewAdmin')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Job Cards & Maintenance",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), canAccess('Maintenance-Order') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/MaintenanceOrderAdmin')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Maintenance Orders",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), (canAccess('Technician-Store') || canAccess('Maintenance')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/TechnicianStoreDisplay')
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 30,
+      color: '#94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(Storefront/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Parts Catalog (Read-Only)",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  }))))), (canAccess('Block-Factory') || canAccess('Factory')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => setFactoryOpen(!factoryOpen),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "FACTORY",
+    primaryTypographyProps: {
+      fontWeight: 600,
+      fontSize: '0.9rem'
+    }
+  }), factoryOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+    fontSize: "small"
+  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: factoryOpen,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/FactoryProductsView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Products & Recipes",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockProductionView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Production",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockMixerView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Mixer Team",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockDamageView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Damage",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockSalesView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Sales",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockTrackingView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Inventory & Analytics",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/WorkerPaymentView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Worker Payments",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      pl: 6,
+      py: 0.7
+    },
+    onClick: () => handleNav('/BlockConfigView')
+  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Configuration",
+    primaryTypographyProps: {
+      fontSize: '0.85rem'
+    }
+  }))))), canAccess('Employee') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/EmployeeViewAdminAll'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Badge/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Employees",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Supplier') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/SupplierAdminView'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#64748b'
+    }
+  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Suppliers",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 1.5,
+      borderTop: '1px solid #e2e8f0',
+      backgroundColor: '#f8fafc',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: handleLogout,
+    sx: {
+      borderRadius: 2,
+      py: 0.5,
+      px: 1
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 32,
+      color: '#ef4444'
+    }
+  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+    sx: {
+      fontSize: 18
+    }
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Logout",
+    primaryTypographyProps: {
+      color: '#ef4444',
+      fontWeight: 600,
+      fontSize: '0.85rem'
+    }
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#94a3b8',
+      fontSize: '0.7rem',
+      pr: 1
+    }
+  }, "v", package_0/* version */.rE)));
+}
+/* harmony default export */ const component_MobileDrawer = (MobileDrawer);
+;// ./src/js/component/MobileLayout.js
+function MobileLayout_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function MobileLayout_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { MobileLayout_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { MobileLayout_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function MobileLayout_slicedToArray(r, e) { return MobileLayout_arrayWithHoles(r) || MobileLayout_iterableToArrayLimit(r, e) || MobileLayout_unsupportedIterableToArray(r, e) || MobileLayout_nonIterableRest(); }
+function MobileLayout_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function MobileLayout_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return MobileLayout_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? MobileLayout_arrayLikeToArray(r, a) : void 0; } }
+function MobileLayout_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function MobileLayout_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function MobileLayout_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function getTitleFromPath(pathname) {
+  if (pathname.includes('RateView') || /^\/rate(\/|$)/i.test(pathname)) return 'Finance';
+  if (pathname.includes('InspectionReport')) return 'Inspection Reports';
+  if (pathname.includes('Customer')) return 'Customers';
+  if (pathname.includes('Invoice')) return 'Invoices';
+  if (pathname.includes('Maintenance')) return 'Maintenance';
+  if (pathname.includes('Item')) return 'Items';
+  if (pathname.includes('Estimate')) return 'Quotations';
+  if (pathname.includes('Payment')) return 'Payments';
+  if (pathname.includes('DailyExpense')) return 'Expenses';
+  if (pathname.includes('Project')) return 'Projects';
+  if (pathname.includes('Purchase')) return 'Purchases';
+  if (pathname.includes('ShopPos') || pathname.includes('Pos')) return 'POS';
+  if (pathname.includes('Block')) return 'Blocks';
+  if (pathname.includes('Report')) return 'Reports';
+  if (pathname.includes('Employee')) return 'Employees';
+  if (pathname.includes('Fleet')) return 'Fleet';
+  if (pathname.includes('Setting') || pathname.includes('Access')) return 'Settings';
+  return 'Dashboard';
+}
+var mainListRoutes = ['/adminhome', '/customerviewadmin', '/itemviewadmin', '/invoiceviewadmin', '/dailyexpenses', '/rateviewadmin', '/rate', '/estimateviewadmin', '/paymentview', '/projectviewadmin', '/maintenanceviewadmin', '/maintenanceorderadmin', '/technicianstoredisplay', '/employeeviewadminall', '/tewmviewadmin', '/supplieradminview'];
+function isMainListRoute(pathname) {
+  var p = (pathname || '').toLowerCase().replace(/\/$/, '');
+  return mainListRoutes.includes(p);
+}
+function MobileLayout(_ref) {
+  var _user$data3, _user$data4, _user$data5, _user$data6;
+  var children = _ref.children;
+  var location = (0,dist/* useLocation */.zy)();
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var dispatch = (0,es/* useDispatch */.wA)();
+  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  var _useState = (0,react.useState)(false),
+    _useState2 = MobileLayout_slicedToArray(_useState, 2),
+    drawerOpen = _useState2[0],
+    setDrawerOpen = _useState2[1];
+  (0,react.useEffect)(() => {
+    if (drawerOpen) {
+      return (0,modalBackManager/* registerModalDismiss */.Ti)(() => setDrawerOpen(false));
+    }
+  }, [drawerOpen]);
+  var _useState3 = (0,react.useState)([]),
+    _useState4 = MobileLayout_slicedToArray(_useState3, 2),
+    grantAccess = _useState4[0],
+    setGrantAccess = _useState4[1];
+  (0,react.useEffect)(() => {
+    var fetchAccess = /*#__PURE__*/function () {
+      var _ref2 = MobileLayout_asyncToGenerator(function* () {
+        var _user$data;
+        if (!(user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id)) return;
+        try {
+          var _res$data;
+          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
+          var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data2;
+            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id);
+          });
+          if (userAccess && Array.isArray(userAccess.modules)) {
+            setGrantAccess(userAccess.modules);
+          }
+        } catch (err) {
+          console.error('Error loading grantAccess in MobileLayout:', err);
+        }
+      });
+      return function fetchAccess() {
+        return _ref2.apply(this, arguments);
+      };
+    }();
+    fetchAccess();
+  }, [user]);
+  var userName = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '';
+  var userRole = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '';
+  var canAccess = moduleName => {
+    return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
+  };
+  var touchStartXRef = react.useRef(null);
+  var touchStartYRef = react.useRef(null);
+  var handleTouchStart = e => {
+    if (e.touches && e.touches.length === 1) {
+      var clientX = e.touches[0].clientX;
+      var clientY = e.touches[0].clientY;
+      // If swipe started within 50px of the left screen edge
+      if (clientX <= 50) {
+        touchStartXRef.current = clientX;
+        touchStartYRef.current = clientY;
+      } else {
+        touchStartXRef.current = null;
+        touchStartYRef.current = null;
+      }
+    }
+  };
+  var handleTouchMove = e => {
+    if (touchStartXRef.current !== null && e.touches && e.touches.length === 1) {
+      var currentX = e.touches[0].clientX;
+      var currentY = e.touches[0].clientY;
+      var deltaX = currentX - touchStartXRef.current;
+      var deltaY = currentY - touchStartYRef.current;
+
+      // Swiped right by at least 45px with mostly horizontal gesture
+      if (deltaX > 45 && Math.abs(deltaY) < 40) {
+        setDrawerOpen(true);
+        touchStartXRef.current = null;
+        touchStartYRef.current = null;
+      }
+    }
+  };
+  var handleTouchEnd = () => {
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+  };
+  var pathname = location.pathname;
+  var isAuthPage = pathname === '/' || pathname === '/Loginadmin' || pathname === '/Loginemployee' || pathname === '';
+  var handleLogout = () => {
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user);
+  };
+  if (isAuthPage) {
+    return /*#__PURE__*/react.createElement(react.Fragment, null, children);
+  }
+
+  // Full-screen form / edit / create / detail sub-pages manage their own header & layout
+  if (!isMainListRoute(pathname)) {
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      onTouchStart: handleTouchStart,
+      onTouchMove: handleTouchMove,
+      onTouchEnd: handleTouchEnd,
+      sx: {
+        width: '100vw',
+        minHeight: '100vh',
+        backgroundColor: '#F8FAFC',
+        overflowX: 'hidden',
+        boxSizing: 'border-box'
+      }
+    }, children, /*#__PURE__*/react.createElement(component_MobileDrawer, {
+      open: drawerOpen,
+      onClose: () => setDrawerOpen(false)
+    }));
+  }
+  var pageTitle = getTitleFromPath(pathname);
+  var candidateTabs = [{
+    label: 'Dashboard',
+    path: '/AdminHome',
+    icon: /*#__PURE__*/react.createElement(Dashboard/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Dashboard',
+    always: true
+  }, {
+    label: 'Invoices',
+    path: '/InvoiceViewAdmin',
+    icon: /*#__PURE__*/react.createElement(Receipt/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Invoice'
+  }, {
+    label: 'Customers',
+    path: '/CustomerViewAdmin',
+    icon: /*#__PURE__*/react.createElement(People/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Customer'
+  }, {
+    label: 'Maintenance',
+    path: '/MaintenanceViewAdmin',
+    icon: /*#__PURE__*/react.createElement(Build/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Maintenance'
+  }, {
+    label: 'Store',
+    path: '/ItemViewAdmin',
+    icon: /*#__PURE__*/react.createElement(Inventory/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Item'
+  }, {
+    label: 'Expenses',
+    path: '/DailyExpenses',
+    icon: /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
+      fontSize: "small"
+    }),
+    module: 'Expenses'
+  }];
+  var isSuperOrCEO = userRole === 'CEO' || userName === 'GG';
+  var bottomTabs = candidateTabs.filter(t => t.always || isSuperOrCEO || canAccess(t.module)).slice(0, 4);
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    onTouchStart: handleTouchStart,
+    onTouchMove: handleTouchMove,
+    onTouchEnd: handleTouchEnd,
+    sx: {
+      width: '100vw',
+      height: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      backgroundColor: '#F8FAFC',
+      overflow: 'hidden',
+      boxSizing: 'border-box'
+    }
+  }, /*#__PURE__*/react.createElement(AppBar/* default */.A, {
+    className: "MobileLayout-appBar",
+    position: "relative",
+    elevation: 0,
+    sx: {
+      flexShrink: 0,
+      backgroundColor: '#30368a',
+      zIndex: 1200,
+      boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+      minHeight: '52px !important',
+      height: 52
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      px: 1,
+      minHeight: '52px !important',
+      height: 52
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      minWidth: 0,
+      flex: 1,
+      gap: 0.5
+    }
+  }, pathname.toLowerCase() !== '/adminhome' && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    color: "inherit",
+    size: "small",
+    onClick: () => navigate(-1),
+    sx: {
+      p: 0.5
+    },
+    title: "Go Back"
+  }, /*#__PURE__*/react.createElement(ArrowBack/* default */.A, {
+    sx: {
+      fontSize: 20
+    }
+  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    color: "inherit",
+    size: "small",
+    onClick: () => setDrawerOpen(true),
+    sx: {
+      p: 0.5
+    },
+    title: "Menu"
+  }, /*#__PURE__*/react.createElement(Menu/* default */.A, {
+    sx: {
+      fontSize: 22
+    }
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    noWrap: true,
+    sx: {
+      fontWeight: 700,
+      color: '#ffffff',
+      fontSize: '0.95rem',
+      ml: 0.5,
+      lineHeight: 1.2
+    }
+  }, pageTitle)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.25,
+      flexShrink: 0
+    }
+  }, /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+    name: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '',
+    role: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || ''
+  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    color: "inherit",
+    size: "small",
+    onClick: handleLogout,
+    title: "Logout",
+    sx: {
+      p: 0.5
+    }
+  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+    sx: {
+      color: 'white',
+      fontSize: 19
+    }
+  }))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "main",
+    sx: {
+      flex: 1,
+      width: '100%',
+      overflowY: 'auto',
+      overflowX: 'hidden',
+      boxSizing: 'border-box',
+      p: 1.5,
+      pb: 2
+    }
+  }, children), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    className: "MobileLayout-bottomNav",
+    sx: {
+      flexShrink: 0,
+      height: 56,
+      minHeight: 56,
+      backgroundColor: '#ffffff',
+      borderTop: '1px solid #e2e8f0',
+      display: 'flex',
+      justifyContent: 'space-around',
+      alignItems: 'center',
+      zIndex: 1100,
+      boxShadow: '0 -2px 10px rgba(0,0,0,0.06)',
+      px: 0.5,
+      boxSizing: 'border-box'
+    }
+  }, bottomTabs.map(tab => {
+    var isActive = pathname.startsWith(tab.path);
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      key: tab.path,
+      onClick: () => navigate(tab.path),
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flex: 1,
+        minWidth: 0,
+        cursor: 'pointer',
+        color: isActive ? '#30368a' : '#64748B',
+        py: 0.5,
+        transition: 'color 0.15s',
+        '&:active': {
+          transform: 'scale(0.95)'
+        }
+      }
+    }, tab.icon, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      noWrap: true,
+      sx: {
+        fontSize: '10px',
+        fontWeight: isActive ? 700 : 500,
+        mt: '2px',
+        color: isActive ? '#30368a' : '#64748B',
+        textAlign: 'center',
+        width: '100%',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
+      }
+    }, tab.label));
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    onClick: () => setDrawerOpen(true),
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      minWidth: 0,
+      cursor: 'pointer',
+      color: drawerOpen ? '#30368a' : '#64748B',
+      py: 0.5,
+      transition: 'color 0.15s',
+      '&:active': {
+        transform: 'scale(0.95)'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(Apps/* default */.A, {
+    fontSize: "small"
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    noWrap: true,
+    sx: {
+      fontSize: '10px',
+      fontWeight: drawerOpen ? 700 : 500,
+      mt: '2px',
+      color: drawerOpen ? '#30368a' : '#64748B',
+      textAlign: 'center',
+      width: '100%',
+      overflow: 'hidden',
+      textOverflow: 'ellipsis'
+    }
+  }, "Modules"))), /*#__PURE__*/react.createElement(component_MobileDrawer, {
+    open: drawerOpen,
+    onClose: () => setDrawerOpen(false)
+  }));
+}
+/* harmony default export */ const component_MobileLayout = (MobileLayout);
+
+/***/ },
+
 /***/ 40301
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -95797,7 +97021,7 @@ function SidebarDashE2(_ref) {
       color: 'white'
     } : null
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Rate"
+    primary: "Finance"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && FleetInfo.length === 0,
     sx: {
@@ -96806,6 +98030,66 @@ function getCacheStats() {
 
 /***/ },
 
+/***/ 24841
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   _: () => (/* binding */ handleUserLogout)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(71510);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(32005);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+
+
+
+/**
+ * Centrally handle user logout with audit trail recording
+ * @param {Function} dispatch - Redux dispatch
+ * @param {Function} navigate - React Router navigate
+ * @param {Object} currentUser - Current user object from redux (optional)
+ */
+var handleUserLogout = /*#__PURE__*/function () {
+  var _ref = _asyncToGenerator(function* (dispatch, navigate) {
+    var _currentUser$data, _currentUser$data2, _currentUser$data3, _currentUser$data4;
+    var currentUser = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || localStorage.getItem('currentUserName') || '';
+    var role = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) || (currentUser === null || currentUser === void 0 || (_currentUser$data2 = currentUser.data) === null || _currentUser$data2 === void 0 ? void 0 : _currentUser$data2.role) || '';
+    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || localStorage.getItem('user') || '';
+    var branchId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.selectedBranch) || (currentUser === null || currentUser === void 0 || (_currentUser$data4 = currentUser.data) === null || _currentUser$data4 === void 0 ? void 0 : _currentUser$data4.selectedBranch) || localStorage.getItem('selectedBranch') || 'HQ';
+    try {
+      if (userName) {
+        yield axios__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_1__/* .API_BASE_URL */ .J, "/auth/logout"), {
+          employeeName: userName,
+          role: role,
+          userId: userId,
+          branchId: branchId
+        });
+      }
+    } catch (err) {
+      console.error('Failed to notify logout to backend:', err);
+    } finally {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      localStorage.removeItem('currentUserName');
+      if (dispatch) {
+        dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_2__/* .logOut */ .je)());
+      }
+      if (navigate) {
+        navigate('/');
+      }
+    }
+  });
+  return function handleUserLogout(_x, _x2) {
+    return _ref.apply(this, arguments);
+  };
+}();
+
+/***/ },
+
 /***/ 79015
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -97471,9 +98755,13 @@ var ROUTE_PERMISSION_MAP = [
   module: 'Expenses',
   action: 'read'
 },
-// Rates
+// Finance (legacy /RateViewAdmin & /rate routes; DB moduleName remains 'Rate')
 {
   pattern: /^\/rateviewadmin/i,
+  module: 'Rate',
+  action: 'read'
+}, {
+  pattern: /^\/rate(\/|$)/i,
   module: 'Rate',
   action: 'read'
 },
@@ -126844,7 +128132,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.79"};
+module.exports = {"rE":"3.7.80"};
 
 /***/ },
 
@@ -126976,7 +128264,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","98":"9e43a209ff5aaa7a52f6","100":"8932e81049eae590af97","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"6870ff85cf3e508c3f63","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"3652c631ba8d0497d4de","441":"e52268e7d197de07105e","457":"b820e9e3103ef6858cd5","483":"86067c05aaae41ce2403","590":"fc6e0a06fa18522b6aae","712":"785ed5edd0e225a2feab","742":"00cebf44d05d250c0fc3","778":"92ce5882ca5899156566","808":"9bcb2423734f5251e67f","864":"1e5dcba848ae4b88415e","885":"fa0139fbedb3a9afda72","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"cdda758828ac9cd590e8","1223":"1ae4101230767c8e7424","1251":"b554f70073e808097238","1364":"149d1d8732097879d561","1390":"a0b0dc840553562655b2","1500":"4ba2b885bbc08c310275","1624":"6d420f1d2907641b33f1","1645":"40f27194be033244ddad","1679":"e48216d69e9f988ab59f","1722":"4ece63dfe881bd5135b8","1853":"0651d79d5d0853f7f460","1861":"2100b9e6f6e18d418bbf","1919":"15b8fe80ac84d5f3b7c2","1985":"1309dde3aa9a37f455b2","2120":"0e93f3312cb72246dfe4","2122":"c2906f31cd4a688eaee9","2153":"aa79e4a38e016b956ee3","2400":"da4d04b5fd1e875eb98d","2410":"96b0a98c26ce89829af5","2495":"eb8f012081a1158f286d","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"1917f8309fe705410e24","2572":"9d344ec47b004012416c","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"edf80ee8a1a19755c8e0","2821":"633db345a28de4bcc998","2835":"2d9e25315ecbb0f44347","2982":"6487c8fcedf39742e301","2992":"0127d911b92a2af93fba","3009":"b33df478acadfde40bc9","3058":"ac4f2922343fc19288a0","3094":"e52e8bbbd567632ee550","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"30b207c7eedfb86ff619","3547":"af85ed1b60adcb0767b8","3636":"58b8f957f250abda043b","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"56041d4116a4ca96ed8e","3970":"9022729f45915dfbc26c","3976":"64d9d57ca1581dd3912a","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"3f59dde5882e430b3b45","4237":"ae9e77c6d4f5a70c297a","4270":"84318250c68d0b60de0f","4444":"03258c242315ee7255bd","4783":"84410fcb0c8fe019e1da","4796":"3c7e2461de7f9dbce4af","4841":"f4a5db8f053196096c7e","5059":"9f6600542c17a5b04ef6","5194":"f786a71c6df27d77c9cb","5391":"3dc466c890e1ce2515ef","5394":"34c215961975dc8f30cb","5646":"ff9c7d3825779f5c71b5","5754":"61649cbcaf4acb21a411","5824":"2924819e74b52cc42673","5881":"efce7292bf80a807dc58","5910":"ade4f6bf3b7975a27940","5919":"f08408f5f94852bfc63c","5934":"d3e18e01b7be9dd2a72d","6155":"dd196ef1bf394879ae57","6226":"38c1e4679a00db4b26fc","6619":"dd8e6f53b41e30b33ae5","6671":"4e0e486e5af4f6721773","6685":"9f23c1ba25b9408f8318","6725":"54d63147b60ed044a73e","6744":"883c1063e15c8ebc6913","7120":"de086b21a5504d59d958","7171":"33980eadc62e3673564a","7269":"017325eaa6677e263104","7270":"2b7627bfff525d09d93b","7384":"769e6eef43c4cc058522","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"d487b394505187f24f25","7539":"2316ef1fd5c5dc960f6a","7592":"cf568e0223197b5f7b4c","7612":"156b977836cf659ddc7b","7645":"407619d9e428cd84cb0a","7757":"77dbbd31b132c5e2e9e4","7801":"9cc527806abd82f585e3","7897":"b8ada60396c5f9686994","7941":"f9f72a7f9d80d6239b9f","7997":"eb4d982c40d04a0dfb63","8011":"cdbc3abdd51cd925ad8a","8017":"d0edf98b8dd0c68d58d2","8027":"b029271c3d72e7d8a9a3","8060":"733874cb974e90bbd1f1","8083":"2b16dc66ec40f9555df5","8117":"8e1f21c085da871b77aa","8282":"cd1bc8462e097693cda3","8354":"2659beecbc4d37fb883b","8442":"bd06ed2982981a94a539","8520":"ddece2da75e91301c443","8646":"138d907a776ce6e219b9","8685":"668e75089eaab7ca5d74","8838":"51060aca6b1360ec64fd","8849":"e520969f9c5b1edf3ecc","8970":"413c99447f3a520efc5f","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"24f44dfd2a799502d4cc","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"26720f90e4d9e8465b0d","9528":"f27c4acb7274d2a6872a","9564":"8bd4cbf15084eef09210","9573":"237ad2c0ec746c429514","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9712":"710266a713da4595eeaf","9762":"af872a0c3fe808c5ba15","9773":"5fa8e87dd2b0bcbc3c05","9846":"623a87161a92b54ee61b","9971":"1c3642c38b8f6db1ac77","9998":"13876674ee6f87d6cb14"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"8932e81049eae590af97","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"739de408d73b996d40a5","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"3652c631ba8d0497d4de","441":"e52268e7d197de07105e","457":"b820e9e3103ef6858cd5","483":"86067c05aaae41ce2403","590":"bd5baf68cff0a9c4b737","712":"785ed5edd0e225a2feab","742":"00cebf44d05d250c0fc3","778":"92ce5882ca5899156566","808":"9bcb2423734f5251e67f","864":"1e5dcba848ae4b88415e","885":"fa0139fbedb3a9afda72","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"cdda758828ac9cd590e8","1223":"1ae4101230767c8e7424","1251":"b554f70073e808097238","1364":"149d1d8732097879d561","1390":"a0b0dc840553562655b2","1500":"92d000de379f256c47ec","1624":"6d420f1d2907641b33f1","1645":"40f27194be033244ddad","1679":"e48216d69e9f988ab59f","1722":"4ece63dfe881bd5135b8","1853":"0651d79d5d0853f7f460","1861":"2100b9e6f6e18d418bbf","1919":"15b8fe80ac84d5f3b7c2","1985":"1309dde3aa9a37f455b2","2120":"0e93f3312cb72246dfe4","2122":"c2906f31cd4a688eaee9","2153":"aa79e4a38e016b956ee3","2400":"da4d04b5fd1e875eb98d","2410":"e6f6ff6a08ed81845301","2495":"a69e19d3cfb4703b04bc","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"1917f8309fe705410e24","2572":"9d344ec47b004012416c","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"edf80ee8a1a19755c8e0","2821":"633db345a28de4bcc998","2835":"2d9e25315ecbb0f44347","2982":"6487c8fcedf39742e301","2992":"0127d911b92a2af93fba","2993":"0755a84b4005fb0cad2a","3009":"b33df478acadfde40bc9","3058":"ac4f2922343fc19288a0","3094":"e52e8bbbd567632ee550","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"8d5842b5e6609c964218","3547":"af85ed1b60adcb0767b8","3636":"58b8f957f250abda043b","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"e53321145e1f5fe449c8","3970":"9022729f45915dfbc26c","3976":"64d9d57ca1581dd3912a","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"3f59dde5882e430b3b45","4237":"ae9e77c6d4f5a70c297a","4270":"84318250c68d0b60de0f","4369":"f654fb06a4ebb8200313","4444":"03258c242315ee7255bd","4783":"84410fcb0c8fe019e1da","4796":"3c7e2461de7f9dbce4af","4841":"f4a5db8f053196096c7e","5059":"794c8c72bb61ec558c08","5194":"f786a71c6df27d77c9cb","5391":"3dc466c890e1ce2515ef","5394":"34c215961975dc8f30cb","5646":"ff9c7d3825779f5c71b5","5754":"61649cbcaf4acb21a411","5824":"2924819e74b52cc42673","5881":"efce7292bf80a807dc58","5910":"ade4f6bf3b7975a27940","5919":"f08408f5f94852bfc63c","5934":"d3e18e01b7be9dd2a72d","6155":"dd196ef1bf394879ae57","6226":"38c1e4679a00db4b26fc","6619":"8bc717118234b4d6f2c3","6671":"4e0e486e5af4f6721773","6685":"9f23c1ba25b9408f8318","6725":"54d63147b60ed044a73e","6744":"883c1063e15c8ebc6913","7120":"cad218a1f129c867bf4f","7171":"33980eadc62e3673564a","7269":"017325eaa6677e263104","7270":"2b7627bfff525d09d93b","7384":"769e6eef43c4cc058522","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"d487b394505187f24f25","7539":"2316ef1fd5c5dc960f6a","7592":"cf568e0223197b5f7b4c","7612":"156b977836cf659ddc7b","7645":"407619d9e428cd84cb0a","7757":"77dbbd31b132c5e2e9e4","7801":"9cc527806abd82f585e3","7897":"b8ada60396c5f9686994","7941":"f9f72a7f9d80d6239b9f","7997":"eb4d982c40d04a0dfb63","8011":"cdbc3abdd51cd925ad8a","8017":"d0edf98b8dd0c68d58d2","8027":"b029271c3d72e7d8a9a3","8060":"733874cb974e90bbd1f1","8083":"2b16dc66ec40f9555df5","8117":"8e1f21c085da871b77aa","8282":"cd1bc8462e097693cda3","8354":"2659beecbc4d37fb883b","8442":"bd06ed2982981a94a539","8520":"ddece2da75e91301c443","8646":"138d907a776ce6e219b9","8685":"668e75089eaab7ca5d74","8838":"51060aca6b1360ec64fd","8849":"78f0617e009c9fbb36ed","8970":"19822178310cdd701e53","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"abad5d6393c100c6a8de","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"26720f90e4d9e8465b0d","9528":"f27c4acb7274d2a6872a","9564":"8bd4cbf15084eef09210","9573":"237ad2c0ec746c429514","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"af872a0c3fe808c5ba15","9773":"5fa8e87dd2b0bcbc3c05","9846":"511e157fd76e5f705c75","9971":"1c3642c38b8f6db1ac77","9998":"13876674ee6f87d6cb14"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -137881,54 +139169,8 @@ function DashboardAuditDrilldown(_ref) {
     }
   }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, null))));
 }
-;// ./src/js/utils/authUtils.js
-function authUtils_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function authUtils_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-;
-
-
-
-/**
- * Centrally handle user logout with audit trail recording
- * @param {Function} dispatch - Redux dispatch
- * @param {Function} navigate - React Router navigate
- * @param {Object} currentUser - Current user object from redux (optional)
- */
-var handleUserLogout = /*#__PURE__*/function () {
-  var _ref = authUtils_asyncToGenerator(function* (dispatch, navigate) {
-    var _currentUser$data, _currentUser$data2, _currentUser$data3, _currentUser$data4;
-    var currentUser = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || localStorage.getItem('currentUserName') || '';
-    var role = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) || (currentUser === null || currentUser === void 0 || (_currentUser$data2 = currentUser.data) === null || _currentUser$data2 === void 0 ? void 0 : _currentUser$data2.role) || '';
-    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || localStorage.getItem('user') || '';
-    var branchId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.selectedBranch) || (currentUser === null || currentUser === void 0 || (_currentUser$data4 = currentUser.data) === null || _currentUser$data4 === void 0 ? void 0 : _currentUser$data4.selectedBranch) || localStorage.getItem('selectedBranch') || 'HQ';
-    try {
-      if (userName) {
-        yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/auth/logout"), {
-          employeeName: userName,
-          role: role,
-          userId: userId,
-          branchId: branchId
-        });
-      }
-    } catch (err) {
-      console.error('Failed to notify logout to backend:', err);
-    } finally {
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-      localStorage.removeItem('currentUserName');
-      if (dispatch) {
-        dispatch((0,authSlice/* logOut */.je)());
-      }
-      if (navigate) {
-        navigate('/');
-      }
-    }
-  });
-  return function handleUserLogout(_x, _x2) {
-    return _ref.apply(this, arguments);
-  };
-}();
+// EXTERNAL MODULE: ./src/js/utils/authUtils.js
+var authUtils = __webpack_require__(24841);
 // EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/js/AdminView1/Dashboard.css
 var Dashboard = __webpack_require__(34997);
 ;// ./src/js/AdminView1/Dashboard.css
@@ -138223,7 +139465,7 @@ function AdminHome() {
     }
   }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName]);
   var doLogout = () => {
-    handleUserLogout(dispatch, navigate, user === null || user === void 0 ? void 0 : user.data);
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user === null || user === void 0 ? void 0 : user.data);
   };
   var handleLogout = () => {
     if (hasBackupAccess) {
@@ -143198,1125 +144440,8 @@ var ReactToastify = __webpack_require__(12717);
 var useLayoutConfig = __webpack_require__(99076);
 // EXTERNAL MODULE: ./src/js/hooks/useModuleSearchState.js
 var useModuleSearchState = __webpack_require__(80099);
-// EXTERNAL MODULE: ./src/js/utils/modalBackManager.js
-var modalBackManager = __webpack_require__(3625);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Dashboard.js
-var icons_material_Dashboard = __webpack_require__(15985);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Apps.js
-var Apps = __webpack_require__(40221);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowBack.js
-var icons_material_ArrowBack = __webpack_require__(92659);
-// EXTERNAL MODULE: ./src/js/component/BranchSwitcher.js
-var BranchSwitcher = __webpack_require__(43581);
-// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemButton/ListItemButton.js
-var ListItemButton = __webpack_require__(37211);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Collapse/Collapse.js + 1 modules
-var Collapse = __webpack_require__(52848);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
-var icons_material_Close = __webpack_require__(39781);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandLess.js
-var ExpandLess = __webpack_require__(31656);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ShoppingCart.js
-var icons_material_ShoppingCart = __webpack_require__(68311);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Engineering.js
-var Engineering = __webpack_require__(72350);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Business.js
-var Business = __webpack_require__(78883);
-// EXTERNAL MODULE: ./package.json
-var package_0 = __webpack_require__(8330);
-;// ./src/js/component/MobileDrawer.js
-function MobileDrawer_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function MobileDrawer_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { MobileDrawer_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { MobileDrawer_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function MobileDrawer_slicedToArray(r, e) { return MobileDrawer_arrayWithHoles(r) || MobileDrawer_iterableToArrayLimit(r, e) || MobileDrawer_unsupportedIterableToArray(r, e) || MobileDrawer_nonIterableRest(); }
-function MobileDrawer_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function MobileDrawer_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return MobileDrawer_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? MobileDrawer_arrayLikeToArray(r, a) : void 0; } }
-function MobileDrawer_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function MobileDrawer_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function MobileDrawer_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function MobileDrawer(_ref) {
-  var _user$data4, _user$data5, _user$data6, _user$data7;
-  var open = _ref.open,
-    onClose = _ref.onClose;
-  var navigate = (0,dist/* useNavigate */.Zp)();
-  var dispatch = (0,react_redux_es/* useDispatch */.wA)();
-  var user = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
-  var _useState = (0,react.useState)(true),
-    _useState2 = MobileDrawer_slicedToArray(_useState, 2),
-    salesOpen = _useState2[0],
-    setSalesOpen = _useState2[1];
-  var _useState3 = (0,react.useState)(true),
-    _useState4 = MobileDrawer_slicedToArray(_useState3, 2),
-    maintenanceOpen = _useState4[0],
-    setMaintenanceOpen = _useState4[1];
-  var _useState5 = (0,react.useState)(false),
-    _useState6 = MobileDrawer_slicedToArray(_useState5, 2),
-    factoryOpen = _useState6[0],
-    setFactoryOpen = _useState6[1];
-  var _useState7 = (0,react.useState)([]),
-    _useState8 = MobileDrawer_slicedToArray(_useState7, 2),
-    grantAccess = _useState8[0],
-    setGrantAccess = _useState8[1];
-  var _useState9 = (0,react.useState)(false),
-    _useState0 = MobileDrawer_slicedToArray(_useState9, 2),
-    hasInspectionReport = _useState0[0],
-    setHasInspectionReport = _useState0[1];
-  (0,react.useEffect)(() => {
-    var fetchAccess = /*#__PURE__*/function () {
-      var _ref2 = MobileDrawer_asyncToGenerator(function* () {
-        var _user$data;
-        if (!(user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id)) return;
-        try {
-          var _res$data;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-          var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data2, _user$data3;
-            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').trim().toLowerCase();
-          });
-          if (userAccess) {
-            if (Array.isArray(userAccess.modules)) {
-              setGrantAccess(userAccess.modules);
-            }
-            setHasInspectionReport(userAccess.inspectionReport === true);
-          }
-        } catch (err) {
-          console.error('Error loading grantAccess in drawer:', err);
-        }
-      });
-      return function fetchAccess() {
-        return _ref2.apply(this, arguments);
-      };
-    }();
-    if (open) {
-      fetchAccess();
-    }
-  }, [open, user]);
-  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'Global Gate User';
-  var userRole = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || 'Staff';
-  var canAccess = moduleName => {
-    return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
-  };
-  var handleNav = path => {
-    navigate(path);
-    onClose();
-  };
-  var handleLogout = () => {
-    onClose();
-    handleUserLogout(dispatch, navigate, user);
-  };
-  return /*#__PURE__*/react.createElement(Drawer/* default */.Ay, {
-    anchor: "left",
-    open: open,
-    onClose: onClose,
-    PaperProps: {
-      sx: {
-        width: 290,
-        maxWidth: '85vw',
-        backgroundColor: '#ffffff',
-        display: 'flex',
-        flexDirection: 'column',
-        boxShadow: '4px 0 24px rgba(0,0,0,0.15)'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      backgroundColor: '#30368a',
-      color: '#ffffff',
-      p: 2.5,
-      pt: 3,
-      display: 'flex',
-      flexDirection: 'column',
-      position: 'relative'
-    }
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    onClick: onClose,
-    size: "small",
-    sx: {
-      position: 'absolute',
-      top: 12,
-      right: 12,
-      color: 'rgba(255,255,255,0.8)'
-    }
-  }, /*#__PURE__*/react.createElement(icons_material_Close/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1.5,
-      mb: 1
-    }
-  }, /*#__PURE__*/react.createElement(Avatar/* default */.A, {
-    sx: {
-      bgcolor: '#ffffff',
-      color: '#30368a',
-      fontWeight: 800,
-      width: 46,
-      height: 46,
-      fontSize: '1.2rem',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.2)'
-    }
-  }, userName.charAt(0).toUpperCase()), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      minWidth: 0,
-      flex: 1
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle1",
-    sx: {
-      fontWeight: 700,
-      lineHeight: 1.2,
-      color: '#ffffff'
-    },
-    noWrap: true
-  }, userName), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: 'rgba(255,255,255,0.8)',
-      fontSize: '0.75rem'
-    },
-    noWrap: true
-  }, "Global Gate SARL \u2022 ", userRole)))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      flex: 1,
-      overflowY: 'auto',
-      py: 1
-    }
-  }, /*#__PURE__*/react.createElement(List/* default */.A, {
-    component: "nav",
-    dense: true,
-    disablePadding: true
-  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/AdminHome'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#30368a'
-    }
-  }, /*#__PURE__*/react.createElement(icons_material_Dashboard/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Dashboard",
-    primaryTypographyProps: {
-      fontWeight: 600,
-      fontSize: '0.9rem'
-    }
-  })), canAccess('Customer') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/CustomerViewAdmin'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(People/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Customers",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), (canAccess('Store') || canAccess('Item') || canAccess('Point-Of-Sell')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/ItemViewAdmin'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Inventory/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Items / Store",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), (canAccess('Delivery-Note') || canAccess('Item-Out') || canAccess('Store')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/DeliveryNoteViewAdmin'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Receipt/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Delivery Note",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  }))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
-    sx: {
-      my: 0.5
-    }
-  }), (canAccess('Estimate') || canAccess('Invoice')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => setSalesOpen(!salesOpen),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(icons_material_ShoppingCart/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Sales",
-    primaryTypographyProps: {
-      fontWeight: 600,
-      fontSize: '0.9rem'
-    }
-  }), salesOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
-    in: salesOpen,
-    timeout: "auto",
-    unmountOnExit: true
-  }, /*#__PURE__*/react.createElement(List/* default */.A, {
-    component: "div",
-    disablePadding: true,
-    dense: true
-  }, canAccess('Estimate') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/EstimateViewAdmin')
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 30,
-      color: '#94a3b8'
-    }
-  }, /*#__PURE__*/react.createElement(RequestQuote/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Quotations",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), canAccess('Invoice') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/InvoiceViewAdmin')
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 30,
-      color: '#94a3b8'
-    }
-  }, /*#__PURE__*/react.createElement(Receipt/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Invoices",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  }))))), canAccess('Payment') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/PaymentView'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Payments",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), canAccess('Expenses') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/DailyExpenses'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Daily Expenses",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), canAccess('Project') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/ProjectViewAdmin'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(AccountTree/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Projects",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), /*#__PURE__*/react.createElement(Divider/* default */.A, {
-    sx: {
-      my: 0.5
-    }
-  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/InspectionReportView'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Assignment/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Inspection Reports",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), (canAccess('Maintenance') || canAccess('Maintenance-Order') || canAccess('Technician-Store')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => setMaintenanceOpen(!maintenanceOpen),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Engineering/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Maintenance",
-    primaryTypographyProps: {
-      fontWeight: 600,
-      fontSize: '0.9rem'
-    }
-  }), maintenanceOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
-    in: maintenanceOpen,
-    timeout: "auto",
-    unmountOnExit: true
-  }, /*#__PURE__*/react.createElement(List/* default */.A, {
-    component: "div",
-    disablePadding: true,
-    dense: true
-  }, canAccess('Maintenance') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/MaintenanceViewAdmin')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Job Cards & Maintenance",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), canAccess('Maintenance-Order') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/MaintenanceOrderAdmin')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Maintenance Orders",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), (canAccess('Technician-Store') || canAccess('Maintenance')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/TechnicianStoreDisplay')
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 30,
-      color: '#94a3b8'
-    }
-  }, /*#__PURE__*/react.createElement(Storefront/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Parts Catalog (Read-Only)",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  }))))), (canAccess('Block-Factory') || canAccess('Factory')) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => setFactoryOpen(!factoryOpen),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "FACTORY",
-    primaryTypographyProps: {
-      fontWeight: 600,
-      fontSize: '0.9rem'
-    }
-  }), factoryOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
-    in: factoryOpen,
-    timeout: "auto",
-    unmountOnExit: true
-  }, /*#__PURE__*/react.createElement(List/* default */.A, {
-    component: "div",
-    disablePadding: true,
-    dense: true
-  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/FactoryProductsView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Products & Recipes",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockProductionView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Production",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockMixerView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Mixer Team",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockDamageView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Damage",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockSalesView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Sales",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockTrackingView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Inventory & Analytics",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/WorkerPaymentView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Worker Payments",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    sx: {
-      pl: 6,
-      py: 0.7
-    },
-    onClick: () => handleNav('/BlockConfigView')
-  }, /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Configuration",
-    primaryTypographyProps: {
-      fontSize: '0.85rem'
-    }
-  }))))), canAccess('Employee') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/EmployeeViewAdminAll'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Badge/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Employees",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })), canAccess('Supplier') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: () => handleNav('/SupplierAdminView'),
-    sx: {
-      py: 1,
-      px: 2
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 38,
-      color: '#64748b'
-    }
-  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Suppliers",
-    primaryTypographyProps: {
-      fontSize: '0.9rem'
-    }
-  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      p: 1.5,
-      borderTop: '1px solid #e2e8f0',
-      backgroundColor: '#f8fafc',
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    onClick: handleLogout,
-    sx: {
-      borderRadius: 2,
-      py: 0.5,
-      px: 1
-    }
-  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
-    sx: {
-      minWidth: 32,
-      color: '#ef4444'
-    }
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
-    sx: {
-      fontSize: 18
-    }
-  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
-    primary: "Logout",
-    primaryTypographyProps: {
-      color: '#ef4444',
-      fontWeight: 600,
-      fontSize: '0.85rem'
-    }
-  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#94a3b8',
-      fontSize: '0.7rem',
-      pr: 1
-    }
-  }, "v", package_0/* version */.rE)));
-}
-/* harmony default export */ const component_MobileDrawer = (MobileDrawer);
-;// ./src/js/component/MobileLayout.js
-function MobileLayout_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function MobileLayout_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { MobileLayout_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { MobileLayout_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function MobileLayout_slicedToArray(r, e) { return MobileLayout_arrayWithHoles(r) || MobileLayout_iterableToArrayLimit(r, e) || MobileLayout_unsupportedIterableToArray(r, e) || MobileLayout_nonIterableRest(); }
-function MobileLayout_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function MobileLayout_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return MobileLayout_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? MobileLayout_arrayLikeToArray(r, a) : void 0; } }
-function MobileLayout_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function MobileLayout_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function MobileLayout_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function getTitleFromPath(pathname) {
-  if (pathname.includes('InspectionReport')) return 'Inspection Reports';
-  if (pathname.includes('Customer')) return 'Customers';
-  if (pathname.includes('Invoice')) return 'Invoices';
-  if (pathname.includes('Maintenance')) return 'Maintenance';
-  if (pathname.includes('Item')) return 'Items';
-  if (pathname.includes('Estimate')) return 'Quotations';
-  if (pathname.includes('Payment')) return 'Payments';
-  if (pathname.includes('DailyExpense')) return 'Expenses';
-  if (pathname.includes('Project')) return 'Projects';
-  if (pathname.includes('Purchase')) return 'Purchases';
-  if (pathname.includes('ShopPos') || pathname.includes('Pos')) return 'POS';
-  if (pathname.includes('Block')) return 'Blocks';
-  if (pathname.includes('Report')) return 'Reports';
-  if (pathname.includes('Employee')) return 'Employees';
-  if (pathname.includes('Fleet')) return 'Fleet';
-  if (pathname.includes('Setting') || pathname.includes('Access')) return 'Settings';
-  return 'Dashboard';
-}
-var mainListRoutes = ['/adminhome', '/customerviewadmin', '/itemviewadmin', '/invoiceviewadmin', '/dailyexpenses', '/estimateviewadmin', '/paymentview', '/projectviewadmin', '/maintenanceviewadmin', '/maintenanceorderadmin', '/technicianstoredisplay', '/employeeviewadminall', '/tewmviewadmin', '/supplieradminview'];
-function isMainListRoute(pathname) {
-  var p = (pathname || '').toLowerCase().replace(/\/$/, '');
-  return mainListRoutes.includes(p);
-}
-function MobileLayout(_ref) {
-  var _user$data3, _user$data4, _user$data5, _user$data6;
-  var children = _ref.children;
-  var location = (0,dist/* useLocation */.zy)();
-  var navigate = (0,dist/* useNavigate */.Zp)();
-  var dispatch = (0,react_redux_es/* useDispatch */.wA)();
-  var user = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
-  var _useState = (0,react.useState)(false),
-    _useState2 = MobileLayout_slicedToArray(_useState, 2),
-    drawerOpen = _useState2[0],
-    setDrawerOpen = _useState2[1];
-  (0,react.useEffect)(() => {
-    if (drawerOpen) {
-      return (0,modalBackManager/* registerModalDismiss */.Ti)(() => setDrawerOpen(false));
-    }
-  }, [drawerOpen]);
-  var _useState3 = (0,react.useState)([]),
-    _useState4 = MobileLayout_slicedToArray(_useState3, 2),
-    grantAccess = _useState4[0],
-    setGrantAccess = _useState4[1];
-  (0,react.useEffect)(() => {
-    var fetchAccess = /*#__PURE__*/function () {
-      var _ref2 = MobileLayout_asyncToGenerator(function* () {
-        var _user$data;
-        if (!(user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id)) return;
-        try {
-          var _res$data;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-          var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data2;
-            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id);
-          });
-          if (userAccess && Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
-          }
-        } catch (err) {
-          console.error('Error loading grantAccess in MobileLayout:', err);
-        }
-      });
-      return function fetchAccess() {
-        return _ref2.apply(this, arguments);
-      };
-    }();
-    fetchAccess();
-  }, [user]);
-  var userName = (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '';
-  var userRole = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '';
-  var canAccess = moduleName => {
-    return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
-  };
-  var touchStartXRef = react.useRef(null);
-  var touchStartYRef = react.useRef(null);
-  var handleTouchStart = e => {
-    if (e.touches && e.touches.length === 1) {
-      var clientX = e.touches[0].clientX;
-      var clientY = e.touches[0].clientY;
-      // If swipe started within 50px of the left screen edge
-      if (clientX <= 50) {
-        touchStartXRef.current = clientX;
-        touchStartYRef.current = clientY;
-      } else {
-        touchStartXRef.current = null;
-        touchStartYRef.current = null;
-      }
-    }
-  };
-  var handleTouchMove = e => {
-    if (touchStartXRef.current !== null && e.touches && e.touches.length === 1) {
-      var currentX = e.touches[0].clientX;
-      var currentY = e.touches[0].clientY;
-      var deltaX = currentX - touchStartXRef.current;
-      var deltaY = currentY - touchStartYRef.current;
-
-      // Swiped right by at least 45px with mostly horizontal gesture
-      if (deltaX > 45 && Math.abs(deltaY) < 40) {
-        setDrawerOpen(true);
-        touchStartXRef.current = null;
-        touchStartYRef.current = null;
-      }
-    }
-  };
-  var handleTouchEnd = () => {
-    touchStartXRef.current = null;
-    touchStartYRef.current = null;
-  };
-  var pathname = location.pathname;
-  var isAuthPage = pathname === '/' || pathname === '/Loginadmin' || pathname === '/Loginemployee' || pathname === '';
-  var handleLogout = () => {
-    handleUserLogout(dispatch, navigate, user);
-  };
-  if (isAuthPage) {
-    return /*#__PURE__*/react.createElement(react.Fragment, null, children);
-  }
-
-  // Full-screen form / edit / create / detail sub-pages manage their own header & layout
-  if (!isMainListRoute(pathname)) {
-    return /*#__PURE__*/react.createElement(Box/* default */.A, {
-      onTouchStart: handleTouchStart,
-      onTouchMove: handleTouchMove,
-      onTouchEnd: handleTouchEnd,
-      sx: {
-        width: '100vw',
-        minHeight: '100vh',
-        backgroundColor: '#F8FAFC',
-        overflowX: 'hidden',
-        boxSizing: 'border-box'
-      }
-    }, children, /*#__PURE__*/react.createElement(component_MobileDrawer, {
-      open: drawerOpen,
-      onClose: () => setDrawerOpen(false)
-    }));
-  }
-  var pageTitle = getTitleFromPath(pathname);
-  var candidateTabs = [{
-    label: 'Dashboard',
-    path: '/AdminHome',
-    icon: /*#__PURE__*/react.createElement(icons_material_Dashboard/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Dashboard',
-    always: true
-  }, {
-    label: 'Invoices',
-    path: '/InvoiceViewAdmin',
-    icon: /*#__PURE__*/react.createElement(Receipt/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Invoice'
-  }, {
-    label: 'Customers',
-    path: '/CustomerViewAdmin',
-    icon: /*#__PURE__*/react.createElement(People/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Customer'
-  }, {
-    label: 'Maintenance',
-    path: '/MaintenanceViewAdmin',
-    icon: /*#__PURE__*/react.createElement(Build/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Maintenance'
-  }, {
-    label: 'Store',
-    path: '/ItemViewAdmin',
-    icon: /*#__PURE__*/react.createElement(Inventory/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Item'
-  }, {
-    label: 'Expenses',
-    path: '/DailyExpenses',
-    icon: /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, {
-      fontSize: "small"
-    }),
-    module: 'Expenses'
-  }];
-  var isSuperOrCEO = userRole === 'CEO' || userName === 'GG';
-  var bottomTabs = candidateTabs.filter(t => t.always || isSuperOrCEO || canAccess(t.module)).slice(0, 4);
-  return /*#__PURE__*/react.createElement(Box/* default */.A, {
-    onTouchStart: handleTouchStart,
-    onTouchMove: handleTouchMove,
-    onTouchEnd: handleTouchEnd,
-    sx: {
-      width: '100vw',
-      height: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      backgroundColor: '#F8FAFC',
-      overflow: 'hidden',
-      boxSizing: 'border-box'
-    }
-  }, /*#__PURE__*/react.createElement(AppBar/* default */.A, {
-    className: "MobileLayout-appBar",
-    position: "relative",
-    elevation: 0,
-    sx: {
-      flexShrink: 0,
-      backgroundColor: '#30368a',
-      zIndex: 1200,
-      boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-      minHeight: '52px !important',
-      height: 52
-    }
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      px: 1,
-      minHeight: '52px !important',
-      height: 52
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      minWidth: 0,
-      flex: 1,
-      gap: 0.5
-    }
-  }, pathname.toLowerCase() !== '/adminhome' && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    color: "inherit",
-    size: "small",
-    onClick: () => navigate(-1),
-    sx: {
-      p: 0.5
-    },
-    title: "Go Back"
-  }, /*#__PURE__*/react.createElement(icons_material_ArrowBack/* default */.A, {
-    sx: {
-      fontSize: 20
-    }
-  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    color: "inherit",
-    size: "small",
-    onClick: () => setDrawerOpen(true),
-    sx: {
-      p: 0.5
-    },
-    title: "Menu"
-  }, /*#__PURE__*/react.createElement(Menu/* default */.A, {
-    sx: {
-      fontSize: 22
-    }
-  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle1",
-    noWrap: true,
-    sx: {
-      fontWeight: 700,
-      color: '#ffffff',
-      fontSize: '0.95rem',
-      ml: 0.5,
-      lineHeight: 1.2
-    }
-  }, pageTitle)), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 0.25,
-      flexShrink: 0
-    }
-  }, /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
-    name: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '',
-    role: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || ''
-  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    color: "inherit",
-    size: "small",
-    onClick: handleLogout,
-    title: "Logout",
-    sx: {
-      p: 0.5
-    }
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
-    sx: {
-      color: 'white',
-      fontSize: 19
-    }
-  }))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    component: "main",
-    sx: {
-      flex: 1,
-      width: '100%',
-      overflowY: 'auto',
-      overflowX: 'hidden',
-      boxSizing: 'border-box',
-      p: 1.5,
-      pb: 2
-    }
-  }, children), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    className: "MobileLayout-bottomNav",
-    sx: {
-      flexShrink: 0,
-      height: 56,
-      minHeight: 56,
-      backgroundColor: '#ffffff',
-      borderTop: '1px solid #e2e8f0',
-      display: 'flex',
-      justifyContent: 'space-around',
-      alignItems: 'center',
-      zIndex: 1100,
-      boxShadow: '0 -2px 10px rgba(0,0,0,0.06)',
-      px: 0.5,
-      boxSizing: 'border-box'
-    }
-  }, bottomTabs.map(tab => {
-    var isActive = pathname.startsWith(tab.path);
-    return /*#__PURE__*/react.createElement(Box/* default */.A, {
-      key: tab.path,
-      onClick: () => navigate(tab.path),
-      sx: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        flex: 1,
-        minWidth: 0,
-        cursor: 'pointer',
-        color: isActive ? '#30368a' : '#64748B',
-        py: 0.5,
-        transition: 'color 0.15s',
-        '&:active': {
-          transform: 'scale(0.95)'
-        }
-      }
-    }, tab.icon, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      variant: "caption",
-      noWrap: true,
-      sx: {
-        fontSize: '10px',
-        fontWeight: isActive ? 700 : 500,
-        mt: '2px',
-        color: isActive ? '#30368a' : '#64748B',
-        textAlign: 'center',
-        width: '100%',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis'
-      }
-    }, tab.label));
-  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    onClick: () => setDrawerOpen(true),
-    sx: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      flex: 1,
-      minWidth: 0,
-      cursor: 'pointer',
-      color: drawerOpen ? '#30368a' : '#64748B',
-      py: 0.5,
-      transition: 'color 0.15s',
-      '&:active': {
-        transform: 'scale(0.95)'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(Apps/* default */.A, {
-    fontSize: "small"
-  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    noWrap: true,
-    sx: {
-      fontSize: '10px',
-      fontWeight: drawerOpen ? 700 : 500,
-      mt: '2px',
-      color: drawerOpen ? '#30368a' : '#64748B',
-      textAlign: 'center',
-      width: '100%',
-      overflow: 'hidden',
-      textOverflow: 'ellipsis'
-    }
-  }, "Modules"))), /*#__PURE__*/react.createElement(component_MobileDrawer, {
-    open: drawerOpen,
-    onClose: () => setDrawerOpen(false)
-  }));
-}
-/* harmony default export */ const component_MobileLayout = (MobileLayout);
+// EXTERNAL MODULE: ./src/js/component/MobileLayout.js + 1 modules
+var MobileLayout = __webpack_require__(16754);
 // EXTERNAL MODULE: ./node_modules/@capacitor/core/dist/index.js
 var core_dist = __webpack_require__(16546);
 ;// ./node_modules/@capacitor/app/dist/esm/index.js
@@ -144327,6 +144452,8 @@ const App = (0,core_dist/* registerPlugin */.F3)('App', {
 
 
 //# sourceMappingURL=index.js.map
+// EXTERNAL MODULE: ./src/js/utils/modalBackManager.js
+var modalBackManager = __webpack_require__(3625);
 // EXTERNAL MODULE: ./node_modules/@mui/material/DialogContentText/DialogContentText.js + 1 modules
 var DialogContentText = __webpack_require__(77867);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExitToApp.js
@@ -144600,6 +144727,8 @@ var CheckCircleOutline = __webpack_require__(58407);
 var icons_material_Download = __webpack_require__(10609);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/RestartAlt.js
 var RestartAlt = __webpack_require__(71551);
+// EXTERNAL MODULE: ./package.json
+var package_0 = __webpack_require__(8330);
 ;// ./src/js/component/AppUpdateModal.js
 function AppUpdateModal_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function AppUpdateModal_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { AppUpdateModal_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { AppUpdateModal_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -145413,7 +145542,7 @@ function AppLayoutWrapper(_ref) {
   }, [isMobile]);
   return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(component_NativeBackHandler, null), /*#__PURE__*/react.createElement(GlobalUnsavedGuard, null), /*#__PURE__*/react.createElement(AppUpdateModal, null), /*#__PURE__*/react.createElement(ErrorBoundary/* default */.A, {
     resetKey: location.pathname
-  }, isMobile ? /*#__PURE__*/react.createElement(component_MobileLayout, null, children) : children));
+  }, isMobile ? /*#__PURE__*/react.createElement(MobileLayout/* default */.A, null, children) : children));
 }
 
 // --- CORE ADMIN VIEWS ---
@@ -145439,13 +145568,13 @@ var PurchasesViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* 
 var TewmViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9773).then(__webpack_require__.bind(__webpack_require__, 59773)));
 var PayRollViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3009).then(__webpack_require__.bind(__webpack_require__, 3009)));
 var ExpensesViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9575).then(__webpack_require__.bind(__webpack_require__, 79575)));
-var RateViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9712).then(__webpack_require__.bind(__webpack_require__, 9712)));
+var RateViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2993).then(__webpack_require__.bind(__webpack_require__, 32993)));
 var MarketingViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8083).then(__webpack_require__.bind(__webpack_require__, 58083)));
 var InspectionReportView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8979).then(__webpack_require__.bind(__webpack_require__, 28979)));
 var InspectionReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2400).then(__webpack_require__.bind(__webpack_require__, 52400)));
 var InspectionReportPrintView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5934).then(__webpack_require__.bind(__webpack_require__, 85934)));
 var SettingsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2120).then(__webpack_require__.bind(__webpack_require__, 12120)));
-var ReportsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 98).then(__webpack_require__.bind(__webpack_require__, 70098)));
+var ReportsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4369).then(__webpack_require__.bind(__webpack_require__, 84369)));
 var PaymentView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5391).then(__webpack_require__.bind(__webpack_require__, 85391)));
 var PointOfSale = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6744).then(__webpack_require__.bind(__webpack_require__, 86744)));
 var StoreItemDisplay = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5754).then(__webpack_require__.bind(__webpack_require__, 85754)));
@@ -146007,6 +146136,9 @@ function App_App() {
     element: /*#__PURE__*/react.createElement(InspectionReportPrintView, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "RateViewAdmin",
+    element: /*#__PURE__*/react.createElement(RateViewAdmin, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "rate",
     element: /*#__PURE__*/react.createElement(RateViewAdmin, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "RolePermission",

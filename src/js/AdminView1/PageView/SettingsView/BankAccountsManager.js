@@ -34,6 +34,10 @@ import {
   AutoFixHigh as SeedIcon,
   Sync as SyncIcon,
   Lock as LockIcon,
+  Savings as DepositIcon,
+  History as HistoryIcon,
+  ExpandMore as ExpandMoreIcon,
+  ExpandLess as ExpandLessIcon,
 } from '@mui/icons-material';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -100,6 +104,8 @@ const modalStyle = {
 
 function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const [accounts, setAccounts] = useState([]);
+  const [transfers, setTransfers] = useState([]);
+  const [showHistory, setShowHistory] = useState(true);
   const [loading, setLoading] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
@@ -107,11 +113,28 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
 
+  // + Deposit / Top-Up Modal State (Rule 176)
+  const [depositOpen, setDepositOpen] = useState(false);
+  const [depositSaving, setDepositSaving] = useState(false);
+  const [depositForm, setDepositForm] = useState({
+    toAccountId: '',
+    fundingSource: 'EXTERNAL',
+    date: new Date().toISOString().slice(0, 10),
+    amountUSD: '',
+    amountFC: '',
+    applyDepositFee: true,
+    description: '',
+  });
+
   const fetchAccounts = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`${ENDPOINT_URL}/bank-accounts?includeBalances=true`);
-      setAccounts(Array.isArray(res.data?.data) ? res.data.data : []);
+      const [acctRes, trRes] = await Promise.all([
+        axios.get(`${ENDPOINT_URL}/bank-accounts?includeBalances=true`),
+        axios.get(`${ENDPOINT_URL}/bank-transfers?limit=25`).catch(() => ({ data: { data: [] } })),
+      ]);
+      setAccounts(Array.isArray(acctRes.data?.data) ? acctRes.data.data : []);
+      setTransfers(Array.isArray(trRes.data?.data) ? trRes.data.data : []);
     } catch (err) {
       console.error('Failed to fetch bank accounts:', err);
     } finally {
@@ -157,6 +180,95 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const handleClose = () => {
     setModalOpen(false);
     setEditingId(null);
+  };
+
+  const activeAccounts = accounts.filter((a) => a.isActive !== false);
+
+  const handleOpenDeposit = () => {
+    if (!canManage) return;
+    const defaultAcct = activeAccounts[0] || accounts[0] || null;
+    setDepositForm({
+      toAccountId: defaultAcct ? String(defaultAcct._id) : '',
+      fundingSource: 'EXTERNAL',
+      date: new Date().toISOString().slice(0, 10),
+      amountUSD: '',
+      amountFC: '',
+      applyDepositFee: defaultAcct ? String(defaultAcct.depositFeeType || 'NONE').toUpperCase() !== 'NONE' : false,
+      description: '',
+    });
+    setDepositOpen(true);
+  };
+
+  const handleCloseDeposit = () => {
+    setDepositOpen(false);
+  };
+
+  const selectedDepositAcct = accounts.find((a) => String(a._id) === String(depositForm.toAccountId)) || null;
+  const depositGrossUSD = Math.max(0, Number(depositForm.amountUSD) || 0);
+  const depositGrossFC = Math.max(0, Number(depositForm.amountFC) || 0);
+  const depositFeeCalc = depositForm.applyDepositFee
+    ? computeClientBankFee(selectedDepositAcct, 'deposit', depositGrossUSD, depositGrossFC)
+    : { feeUSD: 0, feeFC: 0 };
+  const depositNetUSD = Math.round((depositGrossUSD - depositFeeCalc.feeUSD) * 100) / 100;
+  const depositNetFC = Math.round((depositGrossFC - depositFeeCalc.feeFC) * 100) / 100;
+
+  const handleSaveDeposit = async (e) => {
+    e.preventDefault();
+    if (!canManage) return;
+    if (!depositForm.toAccountId) {
+      toast.warning('Please select a target Bank / Mobile Money account.');
+      return;
+    }
+    if (depositGrossUSD <= 0 && depositGrossFC <= 0) {
+      toast.warning('Please enter a deposit amount in $ or FC.');
+      return;
+    }
+    setDepositSaving(true);
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/bank-transfers`, {
+        toAccountId: depositForm.toAccountId,
+        fundingSource: depositForm.fundingSource,
+        date: depositForm.date,
+        amountUSD: depositGrossUSD,
+        amountFC: depositGrossFC,
+        applyDepositFee: Boolean(depositForm.applyDepositFee),
+        description: String(depositForm.description || '').trim(),
+        person: userName,
+      });
+      invalidateCache('/bank-accounts');
+      invalidateCache('/bank-transfers');
+      invalidateCache('/expense');
+      if (Array.isArray(res.data?.balances)) {
+        setAccounts(res.data.balances);
+      }
+      await fetchAccounts();
+      toast.success(res.data?.message || 'Deposit / Top-Up recorded.');
+      handleCloseDeposit();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to record deposit / top-up.');
+    } finally {
+      setDepositSaving(false);
+    }
+  };
+
+  const handleDeleteTransfer = async (tr) => {
+    if (!canManage) return;
+    if (!window.confirm(`Delete ${tr.transferNumber || 'deposit'} (${tr.toAccountName})? This will reverse its balance impact and remove any linked BANK FEES expense.`)) {
+      return;
+    }
+    try {
+      const res = await axios.delete(`${ENDPOINT_URL}/bank-transfers/${tr._id}`);
+      invalidateCache('/bank-accounts');
+      invalidateCache('/bank-transfers');
+      invalidateCache('/expense');
+      if (Array.isArray(res.data?.balances)) {
+        setAccounts(res.data.balances);
+      }
+      await fetchAccounts();
+      toast.success(res.data?.message || 'Deposit record deleted.');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to delete deposit record.');
+    }
   };
 
   const handleSeedDefaults = async () => {
@@ -329,6 +441,22 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
               </Button>
             </Tooltip>
           )}
+          {canManage && activeAccounts.length > 0 && (
+            <Button
+              variant="contained"
+              size="small"
+              startIcon={<DepositIcon />}
+              onClick={handleOpenDeposit}
+              sx={{
+                bgcolor: '#15803d',
+                '&:hover': { bgcolor: '#166534' },
+                textTransform: 'none',
+                fontWeight: 700,
+              }}
+            >
+              + Deposit / Top-Up
+            </Button>
+          )}
           {canManage && (
             <Button
               variant="contained"
@@ -460,6 +588,322 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
           </TableBody>
         </Table>
       </TableContainer>
+
+      {/* Compact Recent Deposits & Transfers History (Rule 176) */}
+      {transfers.length > 0 && (
+        <Box sx={{ mt: 2, border: '1px solid #e2e8f0', borderRadius: '8px', overflow: 'hidden' }}>
+          <Box
+            onClick={() => setShowHistory((prev) => !prev)}
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              px: 1.5,
+              py: 1,
+              bgcolor: '#f8fafc',
+              cursor: 'pointer',
+              userSelect: 'none',
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <HistoryIcon sx={{ fontSize: 18, color: '#15803d' }} />
+              <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0f172a' }}>
+                Recent Deposits &amp; Cash Box Transfers
+              </Typography>
+              <Chip
+                size="small"
+                label={transfers.length}
+                sx={{ height: 20, fontSize: '11px', fontWeight: 700, bgcolor: '#dcfce7', color: '#166534' }}
+              />
+            </Box>
+            {showHistory ? <ExpandLessIcon fontSize="small" /> : <ExpandMoreIcon fontSize="small" />}
+          </Box>
+          {showHistory && (
+            <TableContainer sx={{ maxHeight: 240 }}>
+              <Table size="small" stickyHeader>
+                <TableHead>
+                  <TableRow>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>Ref #</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>Date</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>Target</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>Funding Source</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }} align="right">Gross</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }} align="right">Fee</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }} align="right">Net Credited</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>Reference</TableCell>
+                    <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }}>By</TableCell>
+                    {canManage && <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', bgcolor: '#f8fafc' }} align="center">Action</TableCell>}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {transfers.map((tr) => {
+                    const isCashBox = tr.fundingSource === 'CASH_BOX';
+                    const hasUSD = (Number(tr.amountUSD) || 0) > 0;
+                    const hasFC = (Number(tr.amountFC) || 0) > 0;
+                    return (
+                      <TableRow key={tr._id} hover>
+                        <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', color: '#1e3a8a', whiteSpace: 'nowrap' }}>
+                          {tr.transferNumber || 'DEP'}
+                        </TableCell>
+                        <TableCell sx={{ fontSize: '11.5px', whiteSpace: 'nowrap' }}>
+                          {toInputDate(tr.date)}
+                        </TableCell>
+                        <TableCell sx={{ fontWeight: 700, fontSize: '11.5px', whiteSpace: 'nowrap' }}>
+                          {tr.toAccountName}
+                        </TableCell>
+                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+                          <Chip
+                            size="small"
+                            label={isCashBox ? 'Cash Box → Bank' : 'External Cash'}
+                            sx={{
+                              height: 20,
+                              fontSize: '10.5px',
+                              fontWeight: 700,
+                              bgcolor: isCashBox ? '#fef3c7' : '#dcfce7',
+                              color: isCashBox ? '#92400e' : '#166534',
+                            }}
+                          />
+                        </TableCell>
+                        <TableCell align="right" sx={{ fontSize: '11.5px', whiteSpace: 'nowrap' }}>
+                          {hasUSD && <div>{fmtUSD(tr.amountUSD)}</div>}
+                          {hasFC && <div>{fmtFC(tr.amountFC)}</div>}
+                        </TableCell>
+                        <TableCell align="right" sx={{ fontSize: '11.5px', color: '#b45309', whiteSpace: 'nowrap' }}>
+                          {(Number(tr.feeUSD) || 0) > 0 || (Number(tr.feeFC) || 0) > 0 ? (
+                            <>
+                              {(Number(tr.feeUSD) || 0) > 0 && <div>-{fmtUSD(tr.feeUSD)}</div>}
+                              {(Number(tr.feeFC) || 0) > 0 && <div>-{fmtFC(tr.feeFC)}</div>}
+                            </>
+                          ) : (
+                            <span style={{ color: '#94a3b8' }}>Waived / $0</span>
+                          )}
+                        </TableCell>
+                        <TableCell align="right" sx={{ fontWeight: 800, fontSize: '11.5px', color: '#15803d', whiteSpace: 'nowrap' }}>
+                          {hasUSD && <div>+{fmtUSD(tr.netAmountUSD)}</div>}
+                          {hasFC && <div>+{fmtFC(tr.netAmountFC)}</div>}
+                        </TableCell>
+                        <TableCell sx={{ fontSize: '11.5px', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {tr.description || '—'}
+                        </TableCell>
+                        <TableCell sx={{ fontSize: '11px', color: '#64748b', whiteSpace: 'nowrap' }}>
+                          {tr.Create?.person || 'Admin'}
+                        </TableCell>
+                        {canManage && (
+                          <TableCell align="center">
+                            <Tooltip title="Delete / Reverse Deposit">
+                              <IconButton size="small" onClick={() => handleDeleteTransfer(tr)}>
+                                <DeleteIcon fontSize="small" sx={{ color: '#dc2626', fontSize: 16 }} />
+                              </IconButton>
+                            </Tooltip>
+                          </TableCell>
+                        )}
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </Box>
+      )}
+
+      {/* + Deposit / Top-Up Modal (Rule 176 — Desktop/Web & Mobile) */}
+      <Modal open={depositOpen} onClose={handleCloseDeposit}>
+        <Box sx={{ ...modalStyle, width: { xs: '95vw', sm: 620 } }}>
+          <Box
+            sx={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              pb: 1.5,
+              mb: 2,
+              borderBottom: '2px solid #15803d',
+            }}
+          >
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <DepositIcon sx={{ color: '#15803d' }} />
+              <Typography variant="h6" sx={{ fontWeight: 800, color: '#15803d' }}>
+                Deposit / Top-Up Bank or Mobile Money
+              </Typography>
+            </Box>
+            <IconButton onClick={handleCloseDeposit} size="small">
+              <Close />
+            </IconButton>
+          </Box>
+
+          <form onSubmit={handleSaveDeposit}>
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={6}>
+                <FormControl fullWidth size="small" required>
+                  <InputLabel>Target Account</InputLabel>
+                  <Select
+                    label="Target Account"
+                    value={depositForm.toAccountId}
+                    onChange={(e) => {
+                      const nextId = e.target.value;
+                      const nextAcct = accounts.find((a) => String(a._id) === String(nextId));
+                      const hasFee = nextAcct && String(nextAcct.depositFeeType || 'NONE').toUpperCase() !== 'NONE';
+                      setDepositForm({
+                        ...depositForm,
+                        toAccountId: nextId,
+                        applyDepositFee: Boolean(hasFee),
+                      });
+                    }}
+                  >
+                    {activeAccounts.map((a) => (
+                      <MenuItem key={a._id} value={String(a._id)}>
+                        {a.name} ({a.accountType}) — Fee: {formatFeeRuleLabel(a, 'deposit')}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <FormControl fullWidth size="small" required>
+                  <InputLabel>Funding Source</InputLabel>
+                  <Select
+                    label="Funding Source"
+                    value={depositForm.fundingSource}
+                    onChange={(e) => setDepositForm({ ...depositForm, fundingSource: e.target.value })}
+                  >
+                    <MenuItem value="EXTERNAL">External Cash / Capital Injection</MenuItem>
+                    <MenuItem value="CASH_BOX">Transfer from Physical Cash Box</MenuItem>
+                  </Select>
+                </FormControl>
+              </Grid>
+
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  required
+                  fullWidth
+                  size="small"
+                  type="date"
+                  label="Date"
+                  InputLabelProps={{ shrink: true }}
+                  value={depositForm.date}
+                  onChange={(e) => setDepositForm({ ...depositForm, date: e.target.value })}
+                />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  inputProps={{ step: '0.01', min: 0 }}
+                  label="Amount ($)"
+                  disabled={selectedDepositAcct?.supportedCurrencies === 'FC'}
+                  value={depositForm.amountUSD}
+                  onChange={(e) => setDepositForm({ ...depositForm, amountUSD: e.target.value })}
+                />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  type="number"
+                  inputProps={{ step: '1', min: 0 }}
+                  label="Amount (FC)"
+                  disabled={selectedDepositAcct?.supportedCurrencies === 'USD'}
+                  value={depositForm.amountFC}
+                  onChange={(e) => setDepositForm({ ...depositForm, amountFC: e.target.value })}
+                />
+              </Grid>
+
+              <Grid item xs={12}>
+                <Box
+                  sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: 1,
+                    px: 1.5,
+                    py: 1,
+                    borderRadius: '8px',
+                    bgcolor: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                  }}
+                >
+                  <FormControlLabel
+                    control={
+                      <Switch
+                        checked={Boolean(depositForm.applyDepositFee)}
+                        onChange={(e) => setDepositForm({ ...depositForm, applyDepositFee: e.target.checked })}
+                        color="primary"
+                      />
+                    }
+                    label={
+                      <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                        Apply Account Deposit Fee ({selectedDepositAcct ? formatFeeRuleLabel(selectedDepositAcct, 'deposit') : 'None'})
+                      </Typography>
+                    }
+                  />
+                  <Typography variant="caption" sx={{ color: '#64748b' }}>
+                    {depositForm.applyDepositFee
+                      ? 'Fee will be deducted from deposit & auto-posted to BANK FEES'
+                      : 'Waived — full amount credited as net deposit'}
+                  </Typography>
+                </Box>
+              </Grid>
+
+              <Grid item xs={12}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="Reference / Description"
+                  placeholder="e.g. Owner capital top-up, cash deposit slip #..."
+                  value={depositForm.description}
+                  onChange={(e) => setDepositForm({ ...depositForm, description: e.target.value })}
+                />
+              </Grid>
+
+              <Grid item xs={12}>
+                <Alert
+                  severity={depositForm.fundingSource === 'CASH_BOX' ? 'warning' : 'success'}
+                  sx={{ py: 0.75 }}
+                >
+                  <div style={{ fontWeight: 700 }}>
+                    {selectedDepositAcct ? `${selectedDepositAcct.name} Live Balance Impact:` : 'Deposit Preview:'}{' '}
+                    {depositGrossUSD > 0 && (
+                      <span>
+                        Gross {fmtUSD(depositGrossUSD)} − Fee {fmtUSD(depositFeeCalc.feeUSD)} ={' '}
+                        <strong>+{fmtUSD(depositNetUSD)}</strong>
+                      </span>
+                    )}
+                    {depositGrossUSD > 0 && depositGrossFC > 0 && ' | '}
+                    {depositGrossFC > 0 && (
+                      <span>
+                        Gross {fmtFC(depositGrossFC)} − Fee {fmtFC(depositFeeCalc.feeFC)} ={' '}
+                        <strong>+{fmtFC(depositNetFC)}</strong>
+                      </span>
+                    )}
+                    {depositGrossUSD === 0 && depositGrossFC === 0 && 'Enter an amount ($ or FC) to preview'}
+                  </div>
+                  <div style={{ fontSize: '12px', marginTop: '2px' }}>
+                    {depositForm.fundingSource === 'CASH_BOX'
+                      ? 'Physical Cash Box will be deducted on this date in Daily Expenses (VIEW PER DAY). Opening Balance is untouched.'
+                      : 'External Cash / Capital Injection: Physical Cash Box remains untouched. Opening Balance is untouched.'}
+                  </div>
+                </Alert>
+              </Grid>
+
+              <Grid item xs={12} sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1.5, mt: 0.5 }}>
+                <Button variant="outlined" color="inherit" onClick={handleCloseDeposit} sx={{ textTransform: 'none' }}>
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={depositSaving || (depositGrossUSD <= 0 && depositGrossFC <= 0)}
+                  sx={{ bgcolor: '#15803d', '&:hover': { bgcolor: '#166534' }, textTransform: 'none', fontWeight: 700, px: 3 }}
+                >
+                  {depositSaving ? 'Recording...' : 'Confirm Deposit'}
+                </Button>
+              </Grid>
+            </Grid>
+          </form>
+        </Box>
+      </Modal>
 
       {/* Add / Edit Account Modal */}
       <Modal open={modalOpen} onClose={handleClose}>

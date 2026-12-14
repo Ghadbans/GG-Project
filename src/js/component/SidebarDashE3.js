@@ -15,7 +15,7 @@ function SidebarDashE3() {
         <ListItemIcon sx={{ color: 'gray' }}>
           <CurrencyExchange />
         </ListItemIcon>
-        <ListItemText primary="Rate" />
+        <ListItemText primary="Finance" />
       </ListItemButton>
 
       <ListItemButton sx={{ color: 'gray' }}>

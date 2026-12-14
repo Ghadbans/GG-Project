@@ -1398,6 +1398,270 @@ async function runTests() {
     );
   }
 
+  // Group 2ad: Finance Rename, Bank Deposit/Top-Up Engine & Legacy Snapshot Removal (Rule 176)
+  console.log('\n[Group 2ad: Finance Rename, Bank Deposit/Top-Up Engine & Legacy Snapshot Removal (Rule 176)]');
+  {
+    const { computeBankAccountLedgersPure } = require('../server/utils/bankBalanceUtils');
+    const { calculateBankFee } = require('../server/utils/bankFeeUtils');
+
+    // 1. Finance navigation, headers, Grant Access & Mobile labels (keeping /RateViewAdmin & /rate + DB 'Rate' intact)
+    const sideE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const sideE3Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE3.js'), 'utf8');
+    const rateViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/RateViewAdmin.js'), 'utf8');
+    const mobileDrawerSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    const mobileLayoutSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileLayout.js'), 'utf8');
+    const gaFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'), 'utf8');
+    const gaUpdSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'), 'utf8');
+    const appSrc = fs.readFileSync(path.join(__dirname, '../src/js/App.js'), 'utf8');
+
+    assert(
+      sideE2Src.includes('primary="Finance"') && !sideE2Src.includes('primary="Rate"') &&
+      sideE3Src.includes('primary="Finance"') && !sideE3Src.includes('primary="Rate"'),
+      'SidebarDashE2 & SidebarDashE3 display Finance instead of Rate'
+    );
+    assert(
+      /Finance\s*<\/Typography>/.test(rateViewSrc),
+      'RateViewAdmin AppBar header title displays Finance'
+    );
+    assert(
+      mobileDrawerSrc.includes('primary="Finance"') &&
+      mobileLayoutSrc.includes("return 'Finance';") &&
+      appSrc.includes("path='RateViewAdmin'") &&
+      appSrc.includes("path='rate'"),
+      'MobileDrawer & MobileLayout display Finance and App.js preserves /RateViewAdmin + /rate routes'
+    );
+    assert(
+      gaFormSrc.includes("row.moduleName === 'Rate' ? 'Finance'") &&
+      gaUpdSrc.includes("row.moduleName === 'Rate' ? 'Finance'"),
+      'GrantAccessFormView & GrantAccessUpdateView display Finance while preserving DB moduleName Rate'
+    );
+
+    // 2. Legacy 2002-2018 Daily Rate-Snapshot table removed from Finance view
+    assert(
+      !rateViewSrc.includes('A-ExpensesFC') &&
+      !rateViewSrc.includes('A-ItemPurchase') &&
+      !rateViewSrc.includes('columns1'),
+      'RateViewAdmin.js removes legacy A-ExpensesFC / A-ItemPurchase snapshot table'
+    );
+    assert(
+      fs.existsSync(path.join(__dirname, '../scripts/cleanup-dummy-cash-snapshots.js')),
+      'Safe standalone scripts/cleanup-dummy-cash-snapshots.js exists (never auto-run on boot)'
+    );
+
+    // 3. Bank & Mobile Money + Deposit / Top-Up balance math (with deposit fee applied vs waived)
+    const whishAcct = {
+      _id: 'acct_whish_176',
+      name: 'WHISH',
+      accountType: 'Mobile Money',
+      supportedCurrencies: 'USD',
+      depositFeeType: 'PERCENT',
+      depositFeePercent: 4,
+      openingBalanceUSD: 200,
+      openingBalanceFC: 0,
+    };
+    const sofiAcct = {
+      _id: 'acct_sofi_176',
+      name: 'SOFI B',
+      accountType: 'Bank',
+      supportedCurrencies: 'BOTH',
+      depositFeeType: 'FLAT',
+      depositFeeFlatUSD: 10,
+      depositFeeFlatFC: 10,
+      openingBalanceUSD: 500,
+      openingBalanceFC: 1000,
+    };
+
+    // Case A: External deposit $1,000 into WHISH with 4% deposit fee ($40) -> +$960 net (opening stays $200, live = $1,160)
+    const whishFee = calculateBankFee(whishAcct, 'deposit', 1000, 0);
+    assert(whishFee.feeUSD === 40 && whishFee.feeFC === 0, `WHISH 4% deposit fee on $1,000 = $40 (got ${whishFee.feeUSD})`);
+
+    // Case B: Cash Box transfer $500 into SOFI B with deposit fee WAIVED ($0) -> +$500 net (opening stays $500, live = $1,000)
+    // Plus FC 500 deposit with FC 10 fee applied -> +FC 490 net (opening stays FC 1,000, live = FC 1,490)
+    const sofiFcFee = calculateBankFee(sofiAcct, 'deposit', 0, 500);
+    assert(sofiFcFee.feeFC === 10, `SOFI B flat FC deposit fee = FC 10 (got ${sofiFcFee.feeFC})`);
+
+    const ledgers176 = computeBankAccountLedgersPure({
+      accounts: [whishAcct, sofiAcct],
+      payments: [],
+      expenses: [
+        // Mirror auto-posted BANK FEES expense with sourceRef must NOT be double-counted!
+        {
+          expenseDate: '2026-12-14',
+          amount: 0,
+          total: 40,
+          paidFromAccountId: 'acct_whish_176',
+          paidFromAccountName: 'WHISH',
+          isAutoBankFee: true,
+          sourceRef: { type: 'bankTransfer', id: 'tr_1', number: 'DEP-0001' },
+        },
+      ],
+      itemPurchases: [],
+      payrolls: [],
+      transfers: [
+        {
+          date: '2026-12-14',
+          fundingSource: 'EXTERNAL',
+          fromAccountId: '',
+          fromAccountName: 'EXTERNAL CASH / CAPITAL INJECTION',
+          toAccountId: 'acct_whish_176',
+          toAccountName: 'WHISH',
+          amountUSD: 1000,
+          amountFC: 0,
+          feeUSD: whishFee.feeUSD,
+          feeFC: 0,
+        },
+        {
+          date: '2026-12-14',
+          fundingSource: 'CASH_BOX',
+          fromAccountId: '',
+          fromAccountName: 'PHYSICAL CASH BOX',
+          toAccountId: 'acct_sofi_176',
+          toAccountName: 'SOFI B',
+          amountUSD: 500,
+          amountFC: 0,
+          feeUSD: 0, // waived
+          feeFC: 0,
+        },
+        {
+          date: '2026-12-14',
+          fundingSource: 'EXTERNAL',
+          fromAccountId: '',
+          fromAccountName: 'EXTERNAL CASH / CAPITAL INJECTION',
+          toAccountId: 'acct_sofi_176',
+          toAccountName: 'SOFI B',
+          amountUSD: 0,
+          amountFC: 500,
+          feeUSD: 0,
+          feeFC: sofiFcFee.feeFC,
+        },
+      ],
+      targetDate: '2026-12-14',
+    });
+
+    const whishL = ledgers176.find((l) => l._id === 'acct_whish_176');
+    const sofiL = ledgers176.find((l) => l._id === 'acct_sofi_176');
+    assert(
+      whishL && whishL.openingBalanceUSD === 200 && whishL.liveBalanceUSD === 1160 && whishL.dayInUSD === 960,
+      `WHISH external deposit ($1,000 - 4% fee) updates liveBalance to $1,160 without altering openingBalance $200 (got live=${whishL?.liveBalanceUSD}, open=${whishL?.openingBalanceUSD})`
+    );
+    assert(
+      sofiL && sofiL.openingBalanceUSD === 500 && sofiL.liveBalanceUSD === 1000 && sofiL.openingBalanceFC === 1000 && sofiL.liveBalanceFC === 1490,
+      `SOFI B waived USD deposit (+$500) & FC deposit (+500 - 10 fee) update liveBalance to $1,000 / FC 1,490 without altering openingBalance (got $${sofiL?.liveBalanceUSD} / FC ${sofiL?.liveBalanceFC})`
+    );
+
+    const bankMgrSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js'), 'utf8');
+    const bankRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/bankAccountRoutes.js'), 'utf8');
+    assert(
+      bankMgrSrc.includes('+ Deposit / Top-Up') &&
+      bankMgrSrc.includes('External Cash / Capital Injection') &&
+      bankMgrSrc.includes('Transfer from Physical Cash Box') &&
+      bankMgrSrc.includes('Apply Account Deposit Fee') &&
+      bankRoutesSrc.includes("router.post('/bank-transfers'"),
+      'BankAccountsManager.js & bankAccountRoutes.js wire + Deposit / Top-Up UI, fee toggle, and /bank-transfers API'
+    );
+  }
+
+  // Group 2ae: Zayn Daily Finance Report Standing Auto-Send & Hands-Free Approval Replies (Rule 177)
+  console.log('\n[Group 2ae: Zayn Daily Finance Report Standing Auto-Send & Hands-Free Approval Replies (Rule 177)]');
+  {
+    const os = require('os');
+    const zaynCandidates = [
+      process.env.ZAYN_BOT_DIR,
+      path.join(os.homedir(), 'whatsapp-gemini-bot'),
+      'C:\\Users\\GG\\whatsapp-gemini-bot'
+    ].filter(Boolean);
+    const zaynDir = zaynCandidates.find((p) => fs.existsSync(path.join(p, 'standingApprovalPolicy.js')));
+    assert(Boolean(zaynDir), 'Zayn bot workspace (standingApprovalPolicy.js + approvalReplyParser.js) is accessible for Rule 177 verification');
+
+    if (zaynDir) {
+      const standingPolicy = require(path.join(zaynDir, 'standingApprovalPolicy'));
+      const approvalParser = require(path.join(zaynDir, 'approvalReplyParser'));
+      const dailyAuto = require(path.join(zaynDir, 'dailyAutomation'));
+      const orchestrator = require(path.join(zaynDir, 'agents', 'orchestrator'));
+      const tmpDir177 = fs.mkdtempSync(path.join(os.tmpdir(), 'gg-rule177-'));
+      const tmpPolicy177 = path.join(tmpDir177, 'standing_approval_policies.json');
+      const tmpSched177 = path.join(tmpDir177, 'dispatch_schedule_rules.json');
+      const fakePdf177 = path.join(tmpDir177, 'daily_eod_2026-12-14.pdf');
+      fs.writeFileSync(fakePdf177, '%PDF-1.4\n%rule177\n', 'utf8');
+
+      try {
+        // (a) Daily Finance & Stock Report standing auto-send bypasses EXPLICIT_CEO_APPROVAL_REQUIRED & dispatches directly
+        assert(
+          standingPolicy.isTaskStandingAutoApproved('DAILY_FINANCE_STOCK_REPORT', { policyFilePath: tmpPolicy177, scheduleRulesPath: tmpSched177 }) === true &&
+          standingPolicy.isTaskStandingAutoApproved('18:30_FINANCE_REPORT', { policyFilePath: tmpPolicy177, scheduleRulesPath: tmpSched177 }) === true,
+          'DAILY_FINANCE_STOCK_REPORT / 18:30_FINANCE_REPORT defaults to standing auto-send = true'
+        );
+
+        const emails177 = [];
+        const bossWa177 = [];
+        const prevEnv177 = process.env.AUTO_SEND_DAILY_FINANCE_REPORT;
+        delete process.env.AUTO_SEND_DAILY_FINANCE_REPORT;
+        let reportRes177 = null;
+        try {
+          reportRes177 = await dailyAuto.sendDailyFinanceStockReport({
+            targetDate: '2026-12-14',
+            skipDedup: true,
+            policyFilePath: tmpPolicy177,
+            scheduleRulesPath: tmpSched177,
+            safeGetRowsFn: async () => ({ ok: true, rows: [] }),
+            fetchEmailsFn: async () => ({ received: [], sentToday: [] }),
+            fetchAbsentFn: async () => ({ posted: true, totalAbsent: 0, absentRows: [] }),
+            generatePdfFn: async () => ({ filePath: fakePdf177, filename: 'daily_eod_2026-12-14.pdf', referenceNumber: 'GG-EOD-177' }),
+            sendEmailFn: async (p) => { emails177.push(p); return { ok: true, messageId: 'msg_eod_177' }; },
+            sendWhatsAppOverride: async (w) => { bossWa177.push(w); return { ok: true, messageId: 'wa_eod_177' }; }
+          });
+        } finally {
+          if (prevEnv177 !== undefined) process.env.AUTO_SEND_DAILY_FINANCE_REPORT = prevEnv177;
+        }
+        assert(
+          reportRes177 && reportRes177.ok === true && reportRes177.mode === 'AUTO_SENT' &&
+          reportRes177.bypassedApprovalGate === true && reportRes177.bossNotified === true &&
+          emails177.length === 1 && bossWa177.length === 1 && bossWa177[0].filePath === fakePdf177,
+          'Daily Finance & Stock Report standing auto-send bypasses EXPLICIT_CEO_APPROVAL_REQUIRED, dispatches email directly, and sends Boss WhatsApp PDF confirmation'
+        );
+
+        // (b) Hands-free / voice-friendly simple replies ("Approve", "Yes", "Decline", "Revise fix total") resolve without APR-XXXXXXX
+        const quotedCard177 = '[Zayn — CEO Approval Needed]\nDirector: Makati\nTask: Supplier Quote\nApproval ID: APR-QUOTE177\n\nReply "Approve", "Decline", or "Revise <notes>" (no code needed).';
+        const singlePending177 = [{ id: 'APR-LATEST177', agentCity: 'Shanghai', title: 'Bosch RFQ' }];
+        const multiPending177 = [
+          { id: 'APR-M1', agentCity: 'Shanghai', title: 'Bosch RFQ' },
+          { id: 'APR-M2', agentCity: 'Geneva', title: 'NDA Draft' }
+        ];
+
+        const qApprove = approvalParser.resolveApprovalReplyTarget({ text: 'Approve', quotedText: quotedCard177, pendingApprovals: multiPending177 });
+        const qYes = approvalParser.resolveApprovalReplyTarget({ text: 'Yes', quotedText: quotedCard177, pendingApprovals: multiPending177 });
+        const qDecline = approvalParser.resolveApprovalReplyTarget({ text: 'Decline', quotedText: quotedCard177, pendingApprovals: multiPending177 });
+        const qRevise = approvalParser.resolveApprovalReplyTarget({ text: 'Revise fix total', quotedText: quotedCard177, pendingApprovals: multiPending177 });
+        const uYes = approvalParser.resolveApprovalReplyTarget({ text: 'Yes', quotedText: '', pendingApprovals: singlePending177 });
+        const uRevise = approvalParser.resolveApprovalReplyTarget({ text: 'Revise fix total', quotedText: '', pendingApprovals: singlePending177 });
+        const uMulti = approvalParser.resolveApprovalReplyTarget({ text: 'Approve', quotedText: '', pendingApprovals: multiPending177 });
+        const uPick1 = approvalParser.resolveApprovalReplyTarget({ text: 'Approve 1', quotedText: '', pendingApprovals: multiPending177 });
+
+        assert(
+          qApprove.status === 'MATCHED' && qApprove.action === 'approve' && qApprove.aprId === 'APR-QUOTE177' &&
+          qYes.status === 'MATCHED' && qYes.action === 'approve' && qYes.aprId === 'APR-QUOTE177' &&
+          qDecline.status === 'MATCHED' && qDecline.action === 'decline' && qDecline.aprId === 'APR-QUOTE177' &&
+          qRevise.status === 'MATCHED' && qRevise.action === 'revise' && qRevise.aprId === 'APR-QUOTE177' && qRevise.notes === 'fix total',
+          'Quoted simple replies ("Approve", "Yes", "Decline", "Revise fix total") resolve APR-* automatically without requiring code'
+        );
+        assert(
+          uYes.status === 'MATCHED' && uYes.action === 'approve' && uYes.aprId === 'APR-LATEST177' &&
+          uRevise.status === 'MATCHED' && uRevise.action === 'revise' && uRevise.aprId === 'APR-LATEST177' && uRevise.notes === 'fix total' &&
+          uMulti.status === 'AMBIGUOUS_MULTIPLE' && uMulti.replyText.includes('1. Bosch RFQ') &&
+          uPick1.status === 'MATCHED' && uPick1.action === 'approve' && uPick1.aprId === 'APR-M1',
+          'Unquoted simple replies resolve latest pending approval (or numbered 1/2/3 disambiguation) without APR-XXXXXXX'
+        );
+        assert(
+          orchestrator.checkCeoApprovalTurnAuthorization({ incomingUserText: 'Yes', approvalId: 'APR-LATEST177' }).allowed === true &&
+          orchestrator.checkCeoApprovalTurnAuthorization({ incomingUserText: 'Approve', approvalId: 'APR-SELF177', createdApprovalIdsInTurn: ['APR-SELF177'] }).code === 'SAME_TURN_SELF_APPROVAL_BLOCKED',
+          'checkCeoApprovalTurnAuthorization accepts simple hands-free replies while still blocking same-turn self-approval'
+        );
+      } finally {
+        fs.rmSync(tmpDir177, { recursive: true, force: true });
+      }
+    }
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

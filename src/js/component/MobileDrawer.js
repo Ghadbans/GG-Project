@@ -30,6 +30,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import ReceiptIcon from '@mui/icons-material/Receipt';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import BadgeIcon from '@mui/icons-material/Badge';
@@ -244,6 +245,16 @@ function MobileDrawer({ open, onClose }) {
                 <MonetizationOnIcon fontSize="small" />
               </ListItemIcon>
               <ListItemText primary="Daily Expenses" primaryTypographyProps={{ fontSize: '0.9rem' }} />
+            </ListItemButton>
+          )}
+
+          {/* 6b. Finance (Exchange Rates, Bank & Mobile Money Accounts, POS Terminals) */}
+          {canAccess('Rate') && (
+            <ListItemButton onClick={() => handleNav('/RateViewAdmin')} sx={{ py: 1, px: 2 }}>
+              <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
+                <CurrencyExchangeIcon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText primary="Finance" primaryTypographyProps={{ fontSize: '0.9rem' }} />
             </ListItemButton>
           )}
 

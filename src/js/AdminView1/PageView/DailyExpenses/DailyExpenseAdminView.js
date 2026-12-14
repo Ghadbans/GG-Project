@@ -206,8 +206,9 @@ function DailyExpenseAdminView() {
   const [factorySales, setFactorySales] = useState([]);
   const [posTerminals, setPosTerminals] = useState([]);
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
-  // Rule 169: Auto-calculated, locked Bank & Mobile Money balances (opening + payments - expenses/purchases/payroll)
+  // Rule 169 / Rule 176: Auto-calculated, locked Bank & Mobile Money balances + same-day deposits/transfers
   const [bankBalances, setBankBalances] = useState([]);
+  const [bankTransfers, setBankTransfers] = useState([]);
 
   const fetchCashData = async () => {
     try {
@@ -300,17 +301,25 @@ function DailyExpenseAdminView() {
     fetchItemPurchaseForDate(startDate);
   }, [startDate, fetchItemPurchaseForDate]); // startDate is always defined (initialized at top)
 
-  // Rule 169: fetch auto-calculated bank balances for the selected day (re-run when transactions change)
+  // Rule 169 & Rule 176: fetch auto-calculated bank balances + same-day deposits/transfers for the selected day
   useEffect(() => {
     let mounted = true;
     const loadBankBalances = async () => {
+      const isoDay = dayjs(startDate).format('YYYY-MM-DD');
       try {
-        const res = await axios.get(
-          `${ENDPOINT_URL}/bank-accounts/balances?date=${dayjs(startDate).format('YYYY-MM-DD')}&activeOnly=true`
-        );
-        if (mounted) setBankBalances(Array.isArray(res.data?.data) ? res.data.data : []);
+        const [balRes, trRes] = await Promise.all([
+          axios.get(`${ENDPOINT_URL}/bank-accounts/balances?date=${isoDay}&activeOnly=true`),
+          axios.get(`${ENDPOINT_URL}/bank-transfers?date=${isoDay}&limit=100`).catch(() => ({ data: { data: [] } })),
+        ]);
+        if (mounted) {
+          setBankBalances(Array.isArray(balRes.data?.data) ? balRes.data.data : []);
+          setBankTransfers(Array.isArray(trRes.data?.data) ? trRes.data.data : []);
+        }
       } catch (err) {
-        if (mounted) setBankBalances([]);
+        if (mounted) {
+          setBankBalances([]);
+          setBankTransfers([]);
+        }
       }
     };
     loadBankBalances();
@@ -836,20 +845,62 @@ function DailyExpenseAdminView() {
     };
   }, [filterTotal2, cashScope, bankBalances]);
 
+  // Rule 176: External Deposits & Physical Cash Box -> Bank Transfers reconciliation
+  // - CASH_BOX transfers deduct Physical Cash Box (CASH & ALL scopes) and credit Bank (BANK & ALL scopes)
+  // - EXTERNAL deposits credit Bank (BANK & ALL scopes) and leave Physical Cash Box (CASH scope) untouched
+  const cashBoxTransferOutUSD = useMemo(
+    () =>
+      cashScope === 'BANK'
+        ? 0
+        : (bankTransfers || [])
+            .filter((t) => t?.fundingSource === 'CASH_BOX')
+            .reduce((sum, t) => Math.round((sum + (parseFloat(t?.amountUSD) || 0)) * 100) / 100, 0),
+    [bankTransfers, cashScope]
+  );
+  const cashBoxTransferOutFC = useMemo(
+    () =>
+      cashScope === 'BANK'
+        ? 0
+        : (bankTransfers || [])
+            .filter((t) => t?.fundingSource === 'CASH_BOX')
+            .reduce((sum, t) => Math.round((sum + (parseFloat(t?.amountFC) || 0)) * 100) / 100, 0),
+    [bankTransfers, cashScope]
+  );
+  const bankDepositInUSD = useMemo(
+    () =>
+      cashScope === 'CASH'
+        ? 0
+        : (bankTransfers || []).reduce(
+            (sum, t) => Math.round((sum + (parseFloat(t?.amountUSD) || 0)) * 100) / 100,
+            0
+          ),
+    [bankTransfers, cashScope]
+  );
+  const bankDepositInFC = useMemo(
+    () =>
+      cashScope === 'CASH'
+        ? 0
+        : (bankTransfers || []).reduce(
+            (sum, t) => Math.round((sum + (parseFloat(t?.amountFC) || 0)) * 100) / 100,
+            0
+          ),
+    [bankTransfers, cashScope]
+  );
+
   const totalCashUSD = openingCashSummary.totalUSD;
   const totalCashFC = openingCashSummary.totalFC;
   const totalItemPurchase = itemPurchaseFiltered.length > 0 ? itemPurchaseFiltered.reduce((sum, row) => sum + (parseFloat(row.paymentUSD) || 0), 0) : 0
   const totalItemPurchaseFC = itemPurchaseFiltered.length > 0 ? itemPurchaseFiltered.reduce((sum, row) => sum + (parseFloat(row.paymentFC) || 0), 0) : 0
   const totalPayRollDaily = scopedPayRollFiltered.length > 0 ? scopedPayRollFiltered.reduce((sum, row) => Math.round((sum + (parseFloat(row.amountPayUSD) || 0)) * 100) / 100, 0) : 0
   const totalPayRollDailyFC = scopedPayRollFiltered.length > 0 ? scopedPayRollFiltered.reduce((sum, row) => Math.round((sum + (parseFloat(row.amountPayFC) || 0)) * 100) / 100, 0) : 0
-  const totalExpensesFC = Number(totalDayFC) + Number(totalItemPurchaseFC) + Number(totalPayRollDailyFC)
+  const totalExpensesFC = Number(totalDayFC) + Number(totalItemPurchaseFC) + Number(totalPayRollDailyFC) + Number(cashBoxTransferOutFC)
 
-  const totalEnterFc = isNaN(totalPaymentFC) ? 0 : totalPaymentFC
+  const totalEnterFc = (isNaN(totalPaymentFC) ? 0 : totalPaymentFC) + Number(bankDepositInFC)
 
   const RemainingFC = isNaN((Number(totalCashFC) + Number(totalEnterFc)) - totalExpensesFC) ? 0 : parseFloat(((Number(totalCashFC) + Number(totalEnterFc)) - totalExpensesFC))
-  const totalExpensesD = Number(totalDay) + Number(totalItemPurchase) + Number(totalPayRollDaily)
+  const totalExpensesD = Number(totalDay) + Number(totalItemPurchase) + Number(totalPayRollDaily) + Number(cashBoxTransferOutUSD)
 
-  const totalEnter = isNaN(totalPaymentUSD) ? totalPaymentUSDTotal : totalPaymentUSD
+  const totalEnter = (isNaN(totalPaymentUSD) ? totalPaymentUSDTotal : totalPaymentUSD) + Number(bankDepositInUSD)
 
   const RemainingUSD = isNaN((Number(totalEnter) + Number(totalCashUSD)) - totalExpensesD) ? 0 : parseFloat(((Number(totalEnter) + Number(totalCashUSD)) - totalExpensesD))
   const returnAmountFC = Number(returnFC) + Number(restInfoFC)
@@ -1178,6 +1229,48 @@ function DailyExpenseAdminView() {
                       </tr>
                     </tbody>
                   </table>
+
+                  {/* SECTION 1B: BANK DEPOSITS & PHYSICAL CASH BOX TRANSFERS (Rule 176) */}
+                  {(bankTransfers || []).length > 0 && (
+                    <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="bank transfers">
+                      <thead>
+                        <tr>
+                          <th style={{ border: '1px solid #94a3b8', backgroundColor: '#15803d', color: 'white', textAlign: 'center', padding: '5px' }} colSpan={7}>
+                            Bank Deposits &amp; Cash Box Transfers
+                          </th>
+                        </tr>
+                        <tr style={{ backgroundColor: '#f1f5f9' }}>
+                          <th style={{ ...cellStyle, width: '90px' }}>Ref #</th>
+                          <th style={{ ...cellStyle, width: '140px' }}>Source</th>
+                          <th style={{ ...cellStyle, width: '120px' }}>Target Account</th>
+                          <th style={cellStyle} colSpan={2}>Reference / Description</th>
+                          <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total FC</th>
+                          <th style={{ ...cellStyle, width: '130px', textAlign: 'right' }}>Total $</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {bankTransfers
+                          .filter((t) => (cashScope === 'CASH' ? t.fundingSource === 'CASH_BOX' : true))
+                          .map((t) => (
+                            <tr key={t._id} style={{ backgroundColor: t.fundingSource === 'CASH_BOX' ? '#fffbeb' : '#f0fdf4' }}>
+                              <td style={cellStyle}><strong>{t.transferNumber || 'DEP'}</strong></td>
+                              <td style={cellStyle}>{t.fundingSource === 'CASH_BOX' ? 'Cash Box → Bank' : 'External Cash'}</td>
+                              <td style={cellStyle}><strong>{t.toAccountName}</strong></td>
+                              <td style={cellStyle} colSpan={2}>
+                                {t.description || (t.fundingSource === 'CASH_BOX' ? 'Transfer from Physical Cash Box' : 'External Cash / Capital Injection')}
+                                {((Number(t.feeUSD) || 0) > 0 || (Number(t.feeFC) || 0) > 0) && (
+                                  <span style={{ color: '#b45309', marginLeft: '6px', fontSize: '11px' }}>
+                                    (Fee: {(Number(t.feeUSD) || 0) > 0 ? formatUSD(t.feeUSD) : formatFC(t.feeFC)})
+                                  </span>
+                                )}
+                              </td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(t.amountFC || 0)}</td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(t.amountUSD || 0)}</td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  )}
 
                   {/* SECTION 2: EXPENSES (Independent Table) */}
                   <table className="daily-section-table" style={{ width: '100%', borderCollapse: 'collapse', color: '#334155', marginBottom: '10px' }} aria-label="expenses">

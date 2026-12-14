@@ -149,7 +149,7 @@ function SidebarDashE2({ onView, isSubmenu }) {
             <ListItemIcon sx={{ color: 'gray' }} style={isActive('/RateViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>
               <CurrencyExchange />
             </ListItemIcon>
-            <ListItemText primary="Rate" />
+            <ListItemText primary="Finance" />
           </ListItemButton>
           <ListItemButton disabled={loadingAccess || (user.data?.userName !== 'GG' && FleetInfo.length === 0)} sx={{ color: 'gray' }} component={NavLink} to="/FleetViewAdmin" onClick={handleNavClick} style={isActive('/FleetViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>
             <ListItemIcon sx={{ color: 'gray' }} style={isActive('/FleetViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>

@@ -1516,7 +1516,7 @@ Route.route("/create-pos").post(async (req, res, next) => {
     if (!posScope.terminal) {
       return res.status(403).json({
         status: 403,
-        message: "No POS Terminal is assigned to your account. Ask Admin to assign you a POS Terminal in Rate -> POS Terminals."
+        message: "No POS Terminal is assigned to your account. Ask Admin to assign you a POS Terminal in Finance -> POS Terminals."
       });
     }
     resolvedTerminalId = String(posScope.terminal._id);
@@ -2482,7 +2482,7 @@ Route.route("/create-cash").post(async (req, res, next) => {
       return res.status(400).json({
         status: 400,
         code: 'BANK_ACCOUNT_AUTO_MANAGED',
-        message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Rate -> Bank & Mobile Money Accounts Manager.`,
+        message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Finance -> Bank & Mobile Money Accounts Manager.`,
       });
     }
 
@@ -2586,7 +2586,7 @@ Route.route("/update-cash/:id").put(async (req, res, next) => {
         return res.status(400).json({
           status: 400,
           code: 'BANK_ACCOUNT_AUTO_MANAGED',
-          message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Rate -> Bank & Mobile Money Accounts Manager.`,
+          message: `Manual Bank / Mobile Money entries (${forbiddenBankRows.join(', ')}) are not allowed in Today's Cash. Manage opening balances in Finance -> Bank & Mobile Money Accounts Manager.`,
         });
       }
       const normalizedAmount = normalizeCashAmountRows(updatePayload.amount, updatePayload.rate);

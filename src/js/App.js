@@ -481,6 +481,7 @@ function App() {
             <Route path='InspectionReportForm/:id' element={<InspectionReportForm />}></Route>
             <Route path='InspectionReportPrintView/:id' element={<InspectionReportPrintView />}></Route>
             <Route path='RateViewAdmin' element={<RateViewAdmin />}></Route>
+            <Route path='rate' element={<RateViewAdmin />}></Route>
             <Route path='RolePermission' element={<RolePermission />}></Route>
             <Route path='UserAccount' element={<UserAccount />}></Route>
             <Route path='CompanyProfile' element={<CompanyProfile />}></Route>

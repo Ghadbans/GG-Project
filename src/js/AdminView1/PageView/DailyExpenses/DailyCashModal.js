@@ -770,7 +770,7 @@ function DailyCashModal({
           BANK_ACCOUNT_KEYWORDS.some((kw) => trimmed === kw || trimmed.startsWith(`${kw} `))
         ) {
           toast.warning(
-            'Bank / Mobile Money balances are auto-calculated. Manage them in Rate → Bank & Mobile Money Accounts Manager.'
+            'Bank / Mobile Money balances are auto-calculated. Manage them in Finance → Bank & Mobile Money Accounts Manager.'
           );
           current.note = '';
         }
@@ -804,7 +804,7 @@ function DailyCashModal({
     const blockedBank = rows.find((r) => isBankMobileRow(r));
     if (blockedBank) {
       toast.error(
-        'Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Rate → Bank & Mobile Money Accounts Manager).'
+        'Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Finance → Bank & Mobile Money Accounts Manager).'
       );
       return;
     }
@@ -1138,7 +1138,7 @@ function DailyCashModal({
                 sx={{ bgcolor: '#ede9fe', color: '#5b21b6', fontWeight: 700, fontSize: '11px' }}
               />
               <Typography variant="caption" sx={{ color: '#64748b', fontStyle: 'italic' }}>
-                Managed in Rate &rarr; Bank &amp; Mobile Money Accounts Manager
+                Managed in Finance &rarr; Bank &amp; Mobile Money Accounts Manager
               </Typography>
             </Box>
 

@@ -4568,7 +4568,7 @@ function DailyCashModal(_ref) {
           current.accountType = 'POS';
           current.bankAccountId = '';
         } else if (matchedActiveBank || BANK_ACCOUNT_KEYWORDS.some(kw => trimmed === kw || trimmed.startsWith("".concat(kw, " ")))) {
-          react_toastify_esm/* toast */.oR.warning('Bank / Mobile Money balances are auto-calculated. Manage them in Rate → Bank & Mobile Money Accounts Manager.');
+          react_toastify_esm/* toast */.oR.warning('Bank / Mobile Money balances are auto-calculated. Manage them in Finance → Bank & Mobile Money Accounts Manager.');
           current.note = '';
         }
       }
@@ -4593,7 +4593,7 @@ function DailyCashModal(_ref) {
       }
       var blockedBank = rows.find(r => isBankMobileRow(r));
       if (blockedBank) {
-        react_toastify_esm/* toast */.oR.error('Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Rate → Bank & Mobile Money Accounts Manager).');
+        react_toastify_esm/* toast */.oR.error('Bank / Mobile Money rows are not allowed in Today\'s Cash (auto-calculated in Finance → Bank & Mobile Money Accounts Manager).');
         return;
       }
       setSaving(true);
@@ -4899,7 +4899,7 @@ function DailyCashModal(_ref) {
       color: '#64748b',
       fontStyle: 'italic'
     }
-  }, "Managed in Rate \u2192 Bank & Mobile Money Accounts Manager")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+  }, "Managed in Finance \u2192 Bank & Mobile Money Accounts Manager")), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
     sx: {
       minHeight: 240,
       maxHeight: 400,
