@@ -1098,7 +1098,7 @@ function MobileDashboardContent() {
       )}
 
       {/* ── 5. INTERACTIVE MONTH & YEAR PICKER MODAL ── */}
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         PaperProps={{

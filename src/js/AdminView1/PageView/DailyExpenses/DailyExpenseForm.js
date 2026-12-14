@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
 import SmartTextInput from '../../../component/SmartTextInput';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -49,6 +49,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile } from '../../../utils/isMobile';
 import { Button, Card, Chip } from '@mui/material';
 import { isDualCurrencyEmployee, hasMixedEmployeeCurrencies } from '../../../utils/employeeCurrencyUtils';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 
@@ -521,7 +522,7 @@ function DailyExpenseForm() {
       }
     } catch (error) {
       if (error) {
-        alert('An error as Occur');
+        notifyError('An error as Occur');
       }
     }
   }
@@ -590,6 +591,18 @@ function DailyExpenseForm() {
       }
     }
   }
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                          {children}
+                          <div>
+                            <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                              ADD NEW CATEGORY
+                            </button>
+                          </div>
+                        </Box>
+                      ), [user?.data?.role]);
+
   if (isMobile) {
     return (
       <Box sx={{ width: '100%', minHeight: '100vh', backgroundColor: '#F8FAFC', pb: 'calc(90px + env(safe-area-inset-bottom, 0px))' }}>
@@ -732,7 +745,7 @@ function DailyExpenseForm() {
         </Box>
 
         {/* Loading Modal */}
-        <Modal open={loadingOpenModal} onClose={handleClose}>
+        <Modal disableEnforceFocus disableRestoreFocus open={loadingOpenModal} onClose={handleClose}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             {loading ? <Loader /> : (
               <div>
@@ -747,7 +760,7 @@ function DailyExpenseForm() {
         </Modal>
 
         {/* Error Modal */}
-        <Modal open={ErrorOpenModal} onClose={handleCloseError}>
+        <Modal disableEnforceFocus disableRestoreFocus open={ErrorOpenModal} onClose={handleCloseError}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             <CancelIcon sx={{ color: 'red', fontSize: 48, mb: 1 }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Error Occurred</Typography>
@@ -847,17 +860,7 @@ function DailyExpenseForm() {
                       value={Object.keys(expenseCategory).length === 0 ? null : expenseCategory}
                       onChange={(e, newValue) => setExpenseCategory(newValue || {})}
                       sx={{ width: '100%', backgroundColor: 'white' }}
-                      PaperComponent={({ children, ...other }) => (
-
-                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                          {children}
-                          <div>
-                            <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                              ADD NEW CATEGORY
-                            </button>
-                          </div>
-                        </Box>
-                      )}
+                      PaperComponent={AutocompletePaper_1}
                       renderInput={(params) => <TextField {...params} label="Category" required />}
                     />
                   </Grid>
@@ -1486,7 +1489,7 @@ function DailyExpenseForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1513,7 +1516,7 @@ function DailyExpenseForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1543,7 +1546,7 @@ function DailyExpenseForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1570,7 +1573,7 @@ function DailyExpenseForm() {
           )}
         </Box>
       </Modal>
-      {/*<Modal
+      {/*<Modal disableEnforceFocus disableRestoreFocus
       open={openAutocomplete1}
       onClose={handleCloseOpenAutocomplete1}
       aria-labelledby="modal-modal-title"
@@ -1588,7 +1591,7 @@ function DailyExpenseForm() {
         </div>
       </Box>
                 </Modal>*/}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseOpenAutocomplete2}
         BackdropComponent={Backdrop}
@@ -1616,7 +1619,7 @@ function DailyExpenseForm() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"

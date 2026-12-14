@@ -44,6 +44,7 @@ import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { toast } from 'react-toastify';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from './AssetControlReportSection';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -633,7 +634,7 @@ function MaintenanceFormClone() {
         handleOpen();
         setIdRes(res.data.data._id)
       } else {
-        alert('An Error as Occur');
+        notifyError('An Error as Occur');
       }
     } catch (error) {
       if (error) {
@@ -1236,7 +1237,7 @@ function MaintenanceFormClone() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1263,7 +1264,7 @@ function MaintenanceFormClone() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1293,7 +1294,7 @@ function MaintenanceFormClone() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenNavigateConvertInvoice}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -1330,7 +1331,7 @@ function MaintenanceFormClone() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1356,7 +1357,7 @@ function MaintenanceFormClone() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -1374,7 +1375,7 @@ function MaintenanceFormClone() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1392,7 +1393,7 @@ function MaintenanceFormClone() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseUpdateItem1}
         aria-labelledby="modal-modal-title"

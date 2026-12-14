@@ -1638,7 +1638,7 @@ function EstimateViewAdminAll() {
               )} </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1665,7 +1665,7 @@ function EstimateViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

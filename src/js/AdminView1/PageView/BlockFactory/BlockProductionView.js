@@ -38,6 +38,7 @@ import {
     DEFAULT_POS_RATE,
     DEFAULT_MIXER_RATE,
 } from '../../../utils/blockFactoryCalc';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 dayjs.extend(customParseFormat);
 
@@ -851,7 +852,7 @@ function BlockProductionView() {
                                                         <TableCell align="right">
                                                             <IconButton size="small" color="primary" onClick={() => setProductionData(r)}><EditIcon fontSize="small" /></IconButton>
                                                             <IconButton size="small" color="error" onClick={async () => {
-                                                                if (window.confirm("Delete this record?")) {
+                                                                if (await confirmAction("Delete this record?")) {
                                                                     const serverId = r._id || r.id;
                                                                     
                                                                     // Optimistically update UI

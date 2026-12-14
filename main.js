@@ -161,9 +161,43 @@ function attachSafeUnloadHandler(targetWin) {
     });
     if (choice === 0) {
       event.preventDefault();
+    } else if (targetWin && !targetWin.isDestroyed()) {
+      setTimeout(() => {
+        if (targetWin && !targetWin.isDestroyed()) {
+          targetWin.focus();
+          targetWin.webContents.focus();
+        }
+      }, 30);
     }
   });
 }
+
+function attachElectronFocusRecovery(targetWin) {
+  if (!targetWin || targetWin.isDestroyed()) return;
+  const restoreWebContentsFocus = () => {
+    if (targetWin && !targetWin.isDestroyed() && !targetWin.isMinimized()) {
+      try {
+        targetWin.webContents.focus();
+      } catch (_) {}
+    }
+  };
+  targetWin.webContents.on('did-finish-load', restoreWebContentsFocus);
+  targetWin.webContents.on('did-navigate-in-page', () => {
+    setTimeout(restoreWebContentsFocus, 25);
+  });
+  targetWin.on('focus', restoreWebContentsFocus);
+  targetWin.on('show', restoreWebContentsFocus);
+  targetWin.on('restore', restoreWebContentsFocus);
+}
+
+ipcMain.on('restore-focus', (event) => {
+  try {
+    const senderWin = BrowserWindow.fromWebContents(event.sender);
+    if (senderWin && !senderWin.isDestroyed() && !senderWin.isMinimized()) {
+      senderWin.webContents.focus();
+    }
+  } catch (_) {}
+});
 
 function createWindow() {
   win = new BrowserWindow({
@@ -180,11 +214,7 @@ function createWindow() {
   win.maximize();
   setupWebContentsSpellcheck(win);
   attachSafeUnloadHandler(win);
-  win.webContents.on('did-finish-load', () => {
-    if (win && !win.isDestroyed()) {
-      win.webContents.focus();
-    }
-  });
+  attachElectronFocusRecovery(win);
   win.loadURL(url.format({
     pathname: path.join(__dirname, 'index.html'),
     protocol: 'file:',
@@ -273,11 +303,7 @@ function createNewWindow() {
   newWin.maximize();
   setupWebContentsSpellcheck(newWin);
   attachSafeUnloadHandler(newWin);
-  newWin.webContents.on('did-finish-load', () => {
-    if (newWin && !newWin.isDestroyed()) {
-      newWin.webContents.focus();
-    }
-  });
+  attachElectronFocusRecovery(newWin);
   newWin.loadURL(url.format({
     pathname: path.join(__dirname, 'index.html'),
     protocol: 'file:',
@@ -979,6 +1005,14 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       defaultPath: path.join(app.getPath('downloads'), defaultName),
       filters: [{ name: 'MP4 Video', extensions: ['mp4'] }],
     });
+    if (win && !win.isDestroyed()) {
+      setTimeout(() => {
+        if (win && !win.isDestroyed()) {
+          win.focus();
+          win.webContents.focus();
+        }
+      }, 30);
+    }
     if (saveRes.canceled || !saveRes.filePath) {
       return { success: false, canceled: true };
     }

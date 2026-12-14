@@ -617,7 +617,7 @@ function DeliveryNoteViewAdmin() {
       </Box>
 
       {/* Delete Confirmation Modal */}
-      <Modal open={openDelete} onClose={handleCloseDelete}>
+      <Modal disableEnforceFocus disableRestoreFocus open={openDelete} onClose={handleCloseDelete}>
         <Box sx={modalStyle}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
             <Typography variant="h6">Delete Delivery Note</Typography>

@@ -20,6 +20,7 @@ import Logout from '../../../component/NetworkLogoutIcon';
 import { Close, RemoveCircleOutline } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import dayjs from 'dayjs';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 
@@ -259,7 +260,7 @@ function ItemUpdateView2({ id, onClose }) {
       }
     } catch (error) {
       if (error) {
-        alert('An error as Occur');
+        notifyError('An error as Occur');
       }
     }
   }
@@ -599,7 +600,7 @@ function ItemUpdateView2({ id, onClose }) {
           </Grid>
         </Grid>
       </form>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -639,7 +640,7 @@ function ItemUpdateView2({ id, onClose }) {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={onClose}
         closeAfterTransition
@@ -666,7 +667,7 @@ function ItemUpdateView2({ id, onClose }) {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -691,7 +692,7 @@ function ItemUpdateView2({ id, onClose }) {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -726,7 +727,7 @@ function ItemUpdateView2({ id, onClose }) {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseOpenAutocomplete2}
         BackdropComponent={Backdrop}

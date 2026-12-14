@@ -2215,7 +2215,7 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2242,7 +2242,7 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

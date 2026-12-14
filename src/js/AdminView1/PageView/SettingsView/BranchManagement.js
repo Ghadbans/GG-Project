@@ -345,7 +345,7 @@ function BranchManagement() {
       </div>
 
       {/* Edit Dialog */}
-      <Dialog open={editDialogOpen} onClose={() => setEditDialogOpen(false)}>
+      <Dialog disableEnforceFocus disableRestoreFocus open={editDialogOpen} onClose={() => setEditDialogOpen(false)}>
         <DialogTitle>Edit Branch</DialogTitle>
         <DialogContent sx={{ minWidth: 600, pt: 2 }}>
           <Grid container spacing={2} sx={{ mt: 1 }}>
@@ -395,7 +395,7 @@ function BranchManagement() {
       </Dialog>
 
       {/* Delete/Transfer Dialog */}
-      <Dialog open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
+      <Dialog disableEnforceFocus disableRestoreFocus open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
         <DialogTitle>Delete Branch</DialogTitle>
         <DialogContent sx={{ minWidth: 400 }}>
           <Typography gutterBottom>

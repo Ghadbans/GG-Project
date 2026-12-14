@@ -250,7 +250,7 @@ export default function GlobalUnsavedGuard() {
   if (!active && !dialogOpen) return null;
 
   return (
-    <Dialog
+    <Dialog disableEnforceFocus disableRestoreFocus
       open={dialogOpen}
       onClose={handleCancel}
       maxWidth="xs"

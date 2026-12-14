@@ -619,7 +619,7 @@ function ExpensesViewAdminAll() {
             </Grid>
           </div>
         )}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -646,7 +646,7 @@ function ExpensesViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

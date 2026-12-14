@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
 import SmartTextInput from '../../../component/SmartTextInput';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -583,6 +583,18 @@ function DailyExpenseUpdate() {
     }
   }
 
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                {children}
+                                <div>
+                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                    ADD NEW CATEGORY
+                                  </button>
+                                </div>
+                              </Box>
+                            ), [user?.data?.role]);
+
   if (isMobile) {
     return (
       <Box sx={{ width: '100%', minHeight: '100vh', backgroundColor: '#F8FAFC', pb: 'calc(90px + env(safe-area-inset-bottom, 0px))' }}>
@@ -725,7 +737,7 @@ function DailyExpenseUpdate() {
         </Box>
 
         {/* Loading Modal */}
-        <Modal open={loadingOpenModal} onClose={handleClose}>
+        <Modal disableEnforceFocus disableRestoreFocus open={loadingOpenModal} onClose={handleClose}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             {loading ? <Loader /> : (
               <div>
@@ -740,7 +752,7 @@ function DailyExpenseUpdate() {
         </Modal>
 
         {/* Error Modal */}
-        <Modal open={ErrorOpenModal} onClose={handleCloseError}>
+        <Modal disableEnforceFocus disableRestoreFocus open={ErrorOpenModal} onClose={handleCloseError}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             <CancelIcon sx={{ color: 'red', fontSize: 48, mb: 1 }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Error Occurred</Typography>
@@ -863,17 +875,7 @@ function DailyExpenseUpdate() {
                             getOptionLabel={(Option) => Option.expensesCategory}
                             onChange={(e, newValue) => setExpenseCategory(newValue)}
                             sx={{ width: '100%', backgroundColor: 'white' }}
-                            PaperComponent={({ children, ...other }) => (
-
-                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                {children}
-                                <div>
-                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                    ADD NEW CATEGORY
-                                  </button>
-                                </div>
-                              </Box>
-                            )}
+                            PaperComponent={AutocompletePaper_1}
                             renderInput={(params) => <TextField {...params} label="Category" required />}
                           />
                         )
@@ -1548,7 +1550,7 @@ function DailyExpenseUpdate() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1575,7 +1577,7 @@ function DailyExpenseUpdate() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1602,7 +1604,7 @@ function DailyExpenseUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1627,7 +1629,7 @@ function DailyExpenseUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open2}
         onClose={handleCloseUpdateReason}
         aria-labelledby="modal-modal-title"

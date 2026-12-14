@@ -33,6 +33,7 @@ import Close from '@mui/icons-material/Close';
 import { RemoveCircleOutline } from '@mui/icons-material';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const BlackTooltip = styled(({ className, ...props }) => (
@@ -325,7 +326,7 @@ function ItemFormClone() {
       }
     } catch (error) {
       if (error) {
-        alert('An error as Occur');
+        notifyError('An error as Occur');
       }
     }
   }
@@ -724,7 +725,7 @@ function ItemFormClone() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -751,7 +752,7 @@ function ItemFormClone() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -781,7 +782,7 @@ function ItemFormClone() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -807,7 +808,7 @@ function ItemFormClone() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -842,7 +843,7 @@ function ItemFormClone() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseOpenAutocomplete2}
         BackdropComponent={Backdrop}

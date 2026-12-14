@@ -43,6 +43,7 @@ import ItemFormView2 from '../ItemView/ItemFormView2';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -673,7 +674,7 @@ function ItemOutViewForm() {
         await handleUpdatePurchase();
         handleOpen();
       } else {
-        alert('An Error as Occur');
+        notifyError('An Error as Occur');
       }
     } catch (error) {
       if (error) {
@@ -1272,7 +1273,7 @@ function ItemOutViewForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1299,7 +1300,7 @@ function ItemOutViewForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1329,7 +1330,7 @@ function ItemOutViewForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1354,7 +1355,7 @@ function ItemOutViewForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition

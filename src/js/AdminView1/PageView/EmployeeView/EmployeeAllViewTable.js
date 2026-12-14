@@ -16,6 +16,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { useDispatch, useSelector } from 'react-redux';
 import { logOut, selectCurrentUser, setUser } from '../../../features/auth/authSlice';
 import Loader from '../../../component/Loader';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
 ))(({ theme }) => ({
@@ -131,7 +132,7 @@ const handleDelete = async () => {
       handleOpenModal();
     }
   } catch (error) {
-    alert(error);
+    notifyError(error);
   }
 };
   return (
@@ -214,7 +215,7 @@ const handleDelete = async () => {
     </TableContainer>
   </div>
   <ConfirmDeleteModal open={open} handleClose={handleClose} handleDelete={handleDelete} itemName={employee.find(e => e._id === DeleteId)?.employeeName || "this employee"} />
-    <Modal
+    <Modal disableEnforceFocus disableRestoreFocus
       open={modalOpenLoading}
       onClose={handleCloseModal}
       BackdropComponent={Backdrop}

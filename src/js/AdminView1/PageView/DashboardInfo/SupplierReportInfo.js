@@ -299,7 +299,7 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
                 </Table>
             </TableContainer>
 
-            <Dialog
+            <Dialog disableEnforceFocus disableRestoreFocus
                 fullScreen
                 open={openDetails}
                 onClose={handleCloseDetails}

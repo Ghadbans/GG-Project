@@ -60,6 +60,7 @@ import SidebarDashE2 from '../../../component/SidebarDashE2';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
 import Logout from '../../../component/NetworkLogoutIcon';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const drawerWidth = 240;
 
@@ -561,7 +562,7 @@ function MarketingViewAdmin() {
 
     const externalCount = buildWhatsappNumbers().split(',').filter(Boolean).length - 1;
     if (targetPlatforms.whatsapp && externalCount > 0) {
-      const ok = window.confirm(
+      const ok = await confirmAction(
         `The flyer will be sent on WhatsApp to Global Gate plus up to ${externalCount} other number(s), one by one with a 8-20 second pause between messages (this can take several minutes).\n\nContinue?`
       );
       if (!ok) return;
@@ -990,7 +991,7 @@ function MarketingViewAdmin() {
                       />
                     </Box>
 
-                    <Dialog open={pickerOpen} onClose={() => setPickerOpen(false)} fullWidth maxWidth="sm">
+                    <Dialog disableEnforceFocus disableRestoreFocus open={pickerOpen} onClose={() => setPickerOpen(false)} fullWidth maxWidth="sm">
                       <DialogTitle sx={{ fontWeight: 700, color: '#202a5a', display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1 }}>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                           <span>Select WhatsApp Recipients</span>
@@ -1147,7 +1148,7 @@ function MarketingViewAdmin() {
                     </Dialog>
 
                     {/* WhatsApp Cloud Master Pairing Dialog (Unified 24/7 Engine on Railway) */}
-                    <Dialog
+                    <Dialog disableEnforceFocus disableRestoreFocus
                       open={openCloudQrDialog}
                       onClose={() => setOpenCloudQrDialog(false)}
                       maxWidth="xs"

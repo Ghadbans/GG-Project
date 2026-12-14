@@ -1017,7 +1017,7 @@ const toggleDrawer = () => {
       }
     </Box>   
      </Container></Box></Box>
-     <Modal
+     <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -1043,7 +1043,7 @@ const toggleDrawer = () => {
         
         </Box>
       </Modal>  
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
       open={modalDeleteOpenLoading}
       onClose={handleDeleteCloseLoading}
       BackdropComponent={Backdrop}
@@ -1071,7 +1071,7 @@ const toggleDrawer = () => {
                 </div> 
       </Box>
     </Modal> 
-    <Modal  
+    <Modal disableEnforceFocus disableRestoreFocus  
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -1110,7 +1110,7 @@ const toggleDrawer = () => {
           </form>
         </Box>
       </Modal> 
-      <Modal 
+      <Modal disableEnforceFocus disableRestoreFocus 
            open={loadingOpenModal}
            onClose={handleCloseModal}
            closeAfterTransition

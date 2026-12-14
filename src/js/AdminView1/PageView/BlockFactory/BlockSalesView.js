@@ -30,6 +30,7 @@ import { ENDPOINT_URL } from '../../../apiConfig';
 import { toast } from 'react-toastify';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 dayjs.extend(customParseFormat);
 
 // Global helper to parse dates robustly across formats
@@ -323,7 +324,7 @@ function BlockSalesView() {
             toast.error("You don't have permission to delete Factory Sales.");
             return;
         }
-        if (window.confirm("Are you sure you want to delete this sales record?")) {
+        if (await confirmAction("Are you sure you want to delete this sales record?")) {
             const serverId = r._id || r.id;
             try {
                 await axios.post(`${ENDPOINT_URL}/delete-block-sales`, { id: serverId });

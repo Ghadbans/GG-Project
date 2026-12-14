@@ -455,7 +455,7 @@ function PointOfSale() {
         </Box>
       </Box>
       {selectedItem && (
-        <Dialog open={openModal} onClose={handleCloseModal}>
+        <Dialog disableEnforceFocus disableRestoreFocus open={openModal} onClose={handleCloseModal}>
           <DialogTitle>{(selectedItem.itemName || '').toUpperCase()}</DialogTitle>
           <DialogContent>
             <Box display="flex" justifyContent="center" alignItems="center">
@@ -484,7 +484,7 @@ function PointOfSale() {
           </DialogActions>
         </Dialog>
       )}
-      <Dialog open={openCart} onClose={handleCloseCart}>
+      <Dialog disableEnforceFocus disableRestoreFocus open={openCart} onClose={handleCloseCart}>
         <DialogTitle>Shopping Cart</DialogTitle>
         <DialogContent>
           {cart.length === 0 ? (

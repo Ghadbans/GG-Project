@@ -44,6 +44,7 @@ import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import ProjectFormView2 from '../ProjectView/ProjectFormView2';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -611,7 +612,7 @@ function MakePurchaseConvertToProject() {
         // Notification is non-blocking
         try { handleCreateNotification(ReferenceInfo, ReferenceInfoNumber); } catch (e) { console.warn('Notification failed:', e); }
       } else {
-        alert('An Error as Occur');
+        notifyError('An Error as Occur');
       }
     } catch (error) {
       if (error) {
@@ -1038,7 +1039,7 @@ function MakePurchaseConvertToProject() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1064,7 +1065,7 @@ function MakePurchaseConvertToProject() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1091,7 +1092,7 @@ function MakePurchaseConvertToProject() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1117,7 +1118,7 @@ function MakePurchaseConvertToProject() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -1135,7 +1136,7 @@ function MakePurchaseConvertToProject() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1153,7 +1154,7 @@ function MakePurchaseConvertToProject() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

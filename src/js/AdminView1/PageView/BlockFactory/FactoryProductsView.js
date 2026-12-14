@@ -23,6 +23,7 @@ import Logout from '../../../component/NetworkLogoutIcon';
 import { styled } from '@mui/material/styles';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { toast } from 'react-toastify';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const drawerWidth = 240;
 
@@ -205,7 +206,7 @@ function FactoryProductsView() {
   };
 
   const handleDelete = async (prod) => {
-    if (!window.confirm(`Delete "${prod.name}"? (Products with existing production/sales history cannot be deleted and should be deactivated instead.)`)) {
+    if (!await confirmAction(`Delete "${prod.name}"? (Products with existing production/sales history cannot be deleted and should be deactivated instead.)`)) {
       return;
     }
     try {
@@ -420,7 +421,7 @@ function FactoryProductsView() {
         </Container>
       </MainContent>
 
-      <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="md" fullWidth>
+      <Dialog disableEnforceFocus disableRestoreFocus open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="md" fullWidth>
         <DialogTitle sx={{ fontWeight: 700, color: '#30368a' }}>
           {editingId ? `Edit Factory Product — ${form.name}` : 'Create New Factory Product'}
         </DialogTitle>

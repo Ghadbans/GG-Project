@@ -548,7 +548,7 @@ function InspectionReportView() {
           </Menu>
 
           {/* Delete Confirmation Dialog */}
-          <Dialog open={deleteOpen} onClose={() => setDeleteOpen(false)}>
+          <Dialog disableEnforceFocus disableRestoreFocus open={deleteOpen} onClose={() => setDeleteOpen(false)}>
             <DialogTitle sx={{ fontWeight: 700 }}>Confirm Deletion</DialogTitle>
             <DialogContent>
               <Typography variant="body2" sx={{ color: '#475569' }}>

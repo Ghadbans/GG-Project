@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -858,6 +858,31 @@ function MaintenanceFormView() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                          {children}
+                          <div>
+                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                              ADD NEW CUSTOMER
+                            </button>
+                          </div>
+                        </Box>
+                      ), [canCreateItem]);
+  const AutocompletePaper_2 = useCallback(({ children, ...other }) => (
+
+                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                            {children}
+                                                            {canViewCosts && (
+                                                              <div>
+                                                                <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                  ADD NEW Item
+                                                                </button>
+                                                              </div>
+                                                            )}
+                                                          </Box>
+                                                        ), [canCreateItem, canViewCosts]);
+
   if (isMobile) {
     return (
       <Box sx={{ width: '100%', minHeight: '100vh', backgroundColor: '#F8FAFC', pb: 'calc(90px + env(safe-area-inset-bottom, 0px))' }}>
@@ -1444,7 +1469,7 @@ function MaintenanceFormView() {
         </Box>
 
         {/* Loading Modal */}
-        <Modal open={loadingOpenModal} onClose={handleClose}>
+        <Modal disableEnforceFocus disableRestoreFocus open={loadingOpenModal} onClose={handleClose}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             {loading ? <Loader /> : (
               <div>
@@ -1459,7 +1484,7 @@ function MaintenanceFormView() {
         </Modal>
 
         {/* Error Modal */}
-        <Modal open={ErrorOpenModal} onClose={handleCloseError}>
+        <Modal disableEnforceFocus disableRestoreFocus open={ErrorOpenModal} onClose={handleCloseError}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             <CancelIcon sx={{ color: 'red', fontSize: 48, mb: 1 }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Error Occurred</Typography>
@@ -1585,17 +1610,7 @@ function MaintenanceFormView() {
                       onChange={(e, newValue) => {
                         handleChangeCustomer(newValue);
                       }}
-                      PaperComponent={({ children, ...other }) => (
-
-                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                          {children}
-                          <div>
-                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                              ADD NEW CUSTOMER
-                            </button>
-                          </div>
-                        </Box>
-                      )}
+                      PaperComponent={AutocompletePaper_1}
                       renderInput={(params) => <TextField {...params} label="Customer Name" required />}
                     />
                   </Grid>
@@ -1900,19 +1915,7 @@ function MaintenanceFormView() {
                                                         }}
                                                         onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                         size="small"
-                                                        PaperComponent={({ children, ...other }) => (
-
-                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                            {children}
-                                                            {canViewCosts && (
-                                                              <div>
-                                                                <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                  ADD NEW Item
-                                                                </button>
-                                                              </div>
-                                                            )}
-                                                          </Box>
-                                                        )}
+                                                        PaperComponent={AutocompletePaper_2}
                                                         sx={{ width: '470px', backgroundColor: 'white' }}
                                                       />
                                                       <BlackTooltip title="Clear" placement='top'>
@@ -2113,7 +2116,7 @@ function MaintenanceFormView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -2140,7 +2143,7 @@ function MaintenanceFormView() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2170,7 +2173,7 @@ function MaintenanceFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenNavigateConvertInvoice}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -2207,7 +2210,7 @@ function MaintenanceFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2233,7 +2236,7 @@ function MaintenanceFormView() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -2251,7 +2254,7 @@ function MaintenanceFormView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -2269,7 +2272,7 @@ function MaintenanceFormView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseUpdateItem1}
         aria-labelledby="modal-modal-title"

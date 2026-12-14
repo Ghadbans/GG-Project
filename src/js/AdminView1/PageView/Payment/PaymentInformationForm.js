@@ -1,5 +1,5 @@
 import SmartTextInput from '../../../component/SmartTextInput';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -24,7 +24,7 @@ import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { invalidateCache } from '../../../utils/apiCache';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import dayjs from 'dayjs';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -42,6 +42,7 @@ import { Button, Card } from '@mui/material';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 
 import { v4 } from 'uuid';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 const BlackTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -148,12 +149,14 @@ function PaymentInformationForm() {
 
 
   const [customer, setCustomer] = useState([]);
+  const customerOptions = useMemo(() => (Array.isArray(customer) ? customer : []), [customer]);
 
   useEffect(() => {
     const fetchCustomer = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/customer`)
-        setCustomer(res.data.data.reverse());
+        const res = await cachedGet(`${ENDPOINT_URL}/customer`, { ttlMs: 60000 })
+        const list = Array.isArray(res?.data?.data) ? [...res.data.data].reverse() : [];
+        setCustomer(list);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -603,7 +606,7 @@ function PaymentInformationForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (modes === 'Credit-Account' && PaymentInfo > oldCredit) {
-      alert(`Cannot apply $${PaymentInfo.toFixed(2)}. Customer only has $${oldCredit.toFixed(2)} in available credit.`);
+      notifyWarning(`Cannot apply $${PaymentInfo.toFixed(2)}. Customer only has $${oldCredit.toFixed(2)} in available credit.`);
       return;
     }
     setSaving('true')
@@ -1009,7 +1012,7 @@ function PaymentInformationForm() {
         </Box>
 
         {/* Loading Modal */}
-        <Modal open={loadingOpenModal} onClose={handleClose}>
+        <Modal disableEnforceFocus disableRestoreFocus open={loadingOpenModal} onClose={handleClose}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             {loading ? <Loader /> : (
               <div>
@@ -1024,7 +1027,7 @@ function PaymentInformationForm() {
         </Modal>
 
         {/* Error Modal */}
-        <Modal open={ErrorOpenModal} onClose={handleCloseError}>
+        <Modal disableEnforceFocus disableRestoreFocus open={ErrorOpenModal} onClose={handleCloseError}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             <CancelIcon sx={{ color: 'red', fontSize: 48, mb: 1 }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Error Occurred</Typography>
@@ -1138,10 +1141,13 @@ function PaymentInformationForm() {
                         (
                           <Autocomplete
                             disableClearable
-                            options={customer}
-                            getOptionLabel={(option) => option.Customer}
+                            openOnFocus
+                            autoHighlight
+                            options={customerOptions}
+                            getOptionLabel={(option) => (option?.Customer || option?.customerName || option?.customerFullName || '')}
+                            isOptionEqualToValue={(opt, val) => Boolean(opt && val && (opt._id === val._id || (opt.Customer && opt.Customer === val.Customer)))}
                             onChange={(e, newValue) => handleChangeCustomer(newValue)}
-                            renderInput={(params) => <TextField {...params} label="Customer Name" required />}
+                            renderInput={(params) => <TextField {...params} label="Customer Name" required autoFocus />}
                           />
                         )
                     }
@@ -1654,7 +1660,7 @@ function PaymentInformationForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1681,7 +1687,7 @@ function PaymentInformationForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1711,7 +1717,7 @@ function PaymentInformationForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

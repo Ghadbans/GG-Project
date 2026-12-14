@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import SideMaintenance2 from '../../../component/SideMaintenance2';
 import '../../view.css';
 import '../Chartview.css';
@@ -47,6 +47,7 @@ import SupplierForm2 from '../Supplier/SupplierForm2';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import { findMatchingPurchaseLine, resolvePurchaseLineUnitCostUSD } from '../../../utils/cogsUtils';
 import { evaluatePurchaseLinePriceGuard } from '../../../utils/purchasePriceGuard';
+import { notifyError, notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -813,7 +814,7 @@ const handleUpdatePurchase = async () => {
     }
   } catch (error) {
     console.error('Error in handleUpdatePurchase (Safe Merge):', error);
-    alert('An error occurred while updating linked records. Please check the data integrity.');
+    notifyWarning('An error occurred while updating linked records. Please check the data integrity.');
   }
 }
 {/** purchase end */}
@@ -835,7 +836,7 @@ const handleUpdatePurchase = async () => {
       const res = await Promise.all(getRequestId);
       res.forEach((resp, index)=> { QtyUpdate[`id${index+1}`] = {ids: resp.data.data._id ,data : { itemQuantity: (Number(resp.data?.data?.itemQuantity || resp.data?.itemQuantity || 0)) + Number(QtyNew[index])}}})
      }catch (error) {
-      alert('An error as occur');
+      notifyError('An error as occur');
     }// Update Value 
     const updateRequest = Object.values(QtyUpdate).map(({ids, data})=>{
       return axios.put(`${ENDPOINT_URL}/update-item/${ids}`,data)
@@ -843,7 +844,7 @@ const handleUpdatePurchase = async () => {
      try {
        await Promise.all(updateRequest);
      }catch (error) {
-      alert('An error as occur');
+      notifyError('An error as occur');
     }
   } 
   {/** update Item Qty End */}
@@ -1095,7 +1096,7 @@ const handleQty = async () => {
       }
     } catch (error) {
       if (error) {
-        alert("CRITICAL ERROR: " + (error.response?.data?.message || error.response?.data || error.message || String(error)));
+        notifyError("CRITICAL ERROR: " + (error.response?.data?.message || error.response?.data || error.message || String(error)));
         setSaving('')
         handleError();
       }
@@ -1201,17 +1202,7 @@ const handleQty = async () => {
                     setAutocompleteSearch(newInputValue);
                   }}
                   filterOptions={(x) => x} // Disable built-in filtering since we do it on server
-                  PaperComponent={({ children, ...other }) => (
-
-                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                      {children}
-                      <div>
-                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                          ADD NEW Item
-                        </button>
-                      </div>
-                    </Box>
-                  )}
+                  PaperComponent={AutocompletePaper_1}
                   sx={{ width: '300px', backgroundColor: 'white' }}
                 />
               </div>
@@ -1350,17 +1341,7 @@ const handleQty = async () => {
                       setAutocompleteSearch(newInputValue);
                     }}
                     filterOptions={(x) => x} // Disable built-in filtering since we do it on server
-                    PaperComponent={({ children, ...other }) => (
-
-                      <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                        {children}
-                        <div>
-                          <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                            ADD NEW Item
-                          </button>
-                        </div>
-                      </Box>
-                    )}
+                    PaperComponent={AutocompletePaper_1}
                     sx={{ width: '300px', backgroundColor: 'white' }}
                   />
                 </div>
@@ -1444,6 +1425,18 @@ const handleQty = async () => {
     });
 
      
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                      {children}
+                      <div>
+                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                          ADD NEW Item
+                        </button>
+                      </div>
+                    </Box>
+                  ), [user?.data?.role]);
+
   return (
     <div className='Homeemployee'>
 
@@ -2057,7 +2050,7 @@ const handleQty = async () => {
  </Container>
   </Box>
   </Box>
- <Modal  
+ <Modal disableEnforceFocus disableRestoreFocus  
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -2084,7 +2077,7 @@ const handleQty = async () => {
         </Grid> 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
       open={openAutocomplete1}
       onClose={handleCloseOpenAutocomplete1}
       aria-labelledby="modal-modal-title"
@@ -2102,7 +2095,7 @@ const handleQty = async () => {
         </div>
       </Box>
     </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
       open={openAutocomplete2}
       onClose={handleCloseOpenAutocomplete2}
       aria-labelledby="modal-modal-title"
@@ -2121,7 +2114,7 @@ const handleQty = async () => {
       </Box>
     </Modal>
     
- <Modal 
+ <Modal disableEnforceFocus disableRestoreFocus 
            open={loadingOpenModal}
            onClose={handleClose}
            closeAfterTransition
@@ -2151,7 +2144,7 @@ const handleQty = async () => {
                 )}
           </Box>
           </Modal>
-        <Modal 
+        <Modal disableEnforceFocus disableRestoreFocus 
            open={ErrorOpenModal}
            onClose={handleCloseError}
            closeAfterTransition
@@ -2176,7 +2169,7 @@ const handleQty = async () => {
                 )}
           </Box>
           </Modal>
-          <Modal 
+          <Modal disableEnforceFocus disableRestoreFocus 
            open={loadingOpenModalUpdate}
            onClose={handleCloseUpdate}
            closeAfterTransition

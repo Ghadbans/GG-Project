@@ -68,6 +68,7 @@ import ExcelJS from 'exceljs'
 import { saveAs } from 'file-saver';
 import { Explicit } from '@mui/icons-material';
 import Send from '@mui/icons-material/Send';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 const palette = ['red', 'blue', 'green'];
@@ -889,11 +890,11 @@ function InvoiceViewAdminAll() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (PaymentInfo > oldCredit) {
-      alert(`Cannot apply $${PaymentInfo.toFixed(2)}. Customer only has $${oldCredit.toFixed(2)} in available credit.`);
+      notifyWarning(`Cannot apply $${PaymentInfo.toFixed(2)}. Customer only has $${oldCredit.toFixed(2)} in available credit.`);
       return;
     }
     if (PaymentInfo <= 0) {
-      alert("Please enter a valid payment amount to apply.");
+      notifyWarning("Please enter a valid payment amount to apply.");
       return;
     }
     const data = {
@@ -2700,7 +2701,7 @@ function InvoiceViewAdminAll() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2727,7 +2728,7 @@ function InvoiceViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenPayment}
         onClose={handlePaymentClose}
         closeAfterTransition
@@ -2758,7 +2759,7 @@ function InvoiceViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2783,7 +2784,7 @@ function InvoiceViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openPayment}
         onClose={handleClosePayment}
         aria-labelledby="modal-modal-title"
@@ -2997,7 +2998,7 @@ function InvoiceViewAdminAll() {
         documentNumber={invoiceNumber ? ('INV-' + String(invoiceNumber).padStart(6, '0')) : ''}
         onAttachmentCountChange={(count) => setAttachmentCount(count)}
       />
-      <Dialog open={printDialogOpen} onClose={() => setPrintDialogOpen(false)} maxWidth="xs" fullWidth>
+      <Dialog disableEnforceFocus disableRestoreFocus open={printDialogOpen} onClose={() => setPrintDialogOpen(false)} maxWidth="xs" fullWidth>
         <DialogTitle sx={{ bgcolor: '#093170', color: 'white', fontWeight: 700, fontSize: '1rem' }}>
           Print Invoice ({pendingPrintLang === 'fr' ? 'French' : 'English'})
         </DialogTitle>

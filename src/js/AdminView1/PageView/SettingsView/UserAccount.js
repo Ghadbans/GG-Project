@@ -38,6 +38,7 @@ import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -271,7 +272,7 @@ function UserAccount() {
         handleOpenModal();
       }
     } catch (error) {
-      alert('try again');
+      notifyError('try again');
     }
   };
   {/** Update Start */ }
@@ -475,7 +476,7 @@ function UserAccount() {
               </Box>
             </div>
           </Container></Box></Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -495,7 +496,7 @@ function UserAccount() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -523,7 +524,7 @@ function UserAccount() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -637,7 +638,7 @@ function UserAccount() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseLoading}
         closeAfterTransition
@@ -664,7 +665,7 @@ function UserAccount() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalError}
         onClose={handleCloseLoadingError}
         closeAfterTransition
@@ -691,7 +692,7 @@ function UserAccount() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

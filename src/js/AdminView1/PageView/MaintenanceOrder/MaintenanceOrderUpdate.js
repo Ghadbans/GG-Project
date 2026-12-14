@@ -49,6 +49,7 @@ import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from '../MaintenanceView/AssetControlReportSection';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 
@@ -849,7 +850,7 @@ function MaintenanceOrderUpdate() {
       assetControlReport
     };
     if (converted === true || converted === 'true') {
-      alert("Cannot edit maintenance order while it is converted to an invoice. Please delete the linked invoice first.");
+      notifyWarning("Cannot edit maintenance order while it is converted to an invoice. Please delete the linked invoice first.");
       return;
     }
     try {
@@ -2154,7 +2155,7 @@ function MaintenanceOrderUpdate() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -2181,7 +2182,7 @@ function MaintenanceOrderUpdate() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2208,7 +2209,7 @@ function MaintenanceOrderUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2233,7 +2234,7 @@ function MaintenanceOrderUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -2271,7 +2272,7 @@ function MaintenanceOrderUpdate() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenNavigateConvertInvoice}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -2322,7 +2323,7 @@ function MaintenanceOrderUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -2340,7 +2341,7 @@ function MaintenanceOrderUpdate() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseUpdateItem1}
         aria-labelledby="modal-modal-title"

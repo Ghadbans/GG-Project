@@ -1950,6 +1950,111 @@ async function runTests() {
     );
   }
 
+  // Group 2ai: Global Input Focus & Non-Blocking UI Audit (Rule 181)
+  console.log('\n[Group 2ai: Global Input Focus & Non-Blocking UI Audit (Rule 181)]');
+  {
+    const srcDir181 = path.join(__dirname, '../src');
+    const walkSrc181 = (dir, out = []) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walkSrc181(p, out);
+        else if (/\.(js|jsx)$/.test(e.name)) out.push(p);
+      }
+      return out;
+    };
+    const findTagEnd181 = (src, startIdx) => {
+      let i = startIdx, depth = 0, q = null;
+      while (i < src.length) {
+        const c = src[i];
+        if (q) { if (c === '\\') { i += 2; continue; } if (c === q) q = null; i++; continue; }
+        if (c === '"' || c === "'" || c === '`') { q = c; i++; continue; }
+        if (c === '{') depth++;
+        else if (c === '}') depth = Math.max(0, depth - 1);
+        else if (depth === 0 && c === '>') return i;
+        i++;
+      }
+      return -1;
+    };
+
+    const allSrcFiles181 = walkSrc181(srcDir181);
+    const remainingAlerts = [];
+    const missingFocusProps = [];
+
+    for (const f of allSrcFiles181) {
+      const content = fs.readFileSync(f, 'utf8');
+      const rel = path.relative(path.join(__dirname, '..'), f);
+      content.split(/\r?\n/).forEach((line, idx) => {
+        if (/^\s*\/\//.test(line) || /^\s*\*/.test(line)) return;
+        if (/(^|[^.\w$])(?:window\.)?(alert|confirm)\s*\(/.test(line)) {
+          remainingAlerts.push(`${rel}:${idx + 1}`);
+        }
+      });
+
+      const tagRe = /<(Dialog|Modal)(?=[\s/>])/g;
+      let m;
+      while ((m = tagRe.exec(content)) !== null) {
+        const end = findTagEnd181(content, m.index + 1 + m[1].length);
+        if (end === -1) continue;
+        const tagText = content.slice(m.index, end + 1);
+        if (!/\bdisableEnforceFocus\b/.test(tagText) || !/\bdisableRestoreFocus\b/.test(tagText)) {
+          missingFocusProps.push(`${rel} <${m[1]}>`);
+        }
+        tagRe.lastIndex = end + 1;
+      }
+    }
+
+    assert(
+      remainingAlerts.length === 0,
+      `Zero blocking window.alert()/window.confirm() calls remain in src/ (found ${remainingAlerts.length}${remainingAlerts.length ? ': ' + remainingAlerts.slice(0, 3).join(', ') : ''})`
+    );
+    assert(
+      missingFocusProps.length === 0,
+      `100% of MUI <Dialog> and <Modal> components in src/ include disableEnforceFocus & disableRestoreFocus (missing: ${missingFocusProps.length}${missingFocusProps.length ? ': ' + missingFocusProps.slice(0, 3).join(', ') : ''})`
+    );
+
+    const mainJsSrc181 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+    const preloadJsSrc181 = fs.readFileSync(path.join(__dirname, '../preload.js'), 'utf8');
+    assert(
+      mainJsSrc181.includes('attachElectronFocusRecovery') &&
+      mainJsSrc181.includes('did-navigate-in-page') &&
+      mainJsSrc181.includes('webContents.focus()') &&
+      mainJsSrc181.includes("ipcMain.on('restore-focus'") &&
+      preloadJsSrc181.includes("restoreFocus: () => ipcRenderer.send('restore-focus')"),
+      'Electron main.js & preload.js restore webContents.focus() on did-navigate-in-page, window focus/show, dialog close, and restore-focus IPC'
+    );
+
+    const appJsSrc181 = fs.readFileSync(path.join(__dirname, '../src/js/App.js'), 'utf8');
+    assert(
+      appJsSrc181.includes('GlobalConfirmDialog') &&
+      !appJsSrc181.includes('disableEnforceFocus: false') &&
+      appJsSrc181.includes('MuiAutocomplete') &&
+      appJsSrc181.includes('openOnFocus: true') &&
+      appJsSrc181.includes('visibilitychange'),
+      'App.js sets MuiModal/MuiDialog disableEnforceFocus: true, MuiAutocomplete openOnFocus: true, mounts GlobalConfirmDialog, and guards route/visibility focus'
+    );
+
+    const payFormSrc181 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/Payment/PaymentInformationForm.js'),
+      'utf8'
+    );
+    const invFormSrc181 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceForm.js'),
+      'utf8'
+    );
+    const dailyFormSrc181 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseForm.js'),
+      'utf8'
+    );
+    assert(
+      payFormSrc181.includes('customerOptions') &&
+      payFormSrc181.includes('openOnFocus') &&
+      payFormSrc181.includes('autoFocus') &&
+      !invFormSrc181.includes('PaperComponent={({ children, ...other }) => (') &&
+      !dailyFormSrc181.includes('PaperComponent={({ children, ...other }) => ('),
+      'PaymentInformationForm memoizes customerOptions with openOnFocus/autoFocus and core forms hoist inline Autocomplete PaperComponent via useCallback'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

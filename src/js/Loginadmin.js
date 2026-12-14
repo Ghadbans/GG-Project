@@ -261,7 +261,7 @@ function Loginadmin() {
 				</div>
 			</div>
 
-			<Modal
+			<Modal disableEnforceFocus disableRestoreFocus
 				open={showBranchModal}
 				onClose={() => {}}
 				aria-labelledby="branch-modal-title"

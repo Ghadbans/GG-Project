@@ -2,6 +2,7 @@ const { ipcRenderer, contextBridge } = require('electron');
 
 const electronAPI = {
   sendNotification: (message) => ipcRenderer.send('notify', message),
+  restoreFocus: () => ipcRenderer.send('restore-focus'),
   runMarketing: (payload) => ipcRenderer.invoke('run-marketing', payload),
   exportMarketingMp4: (payload) => ipcRenderer.invoke('export-marketing-mp4', payload),
   sendInvoiceWhatsApp: (payload) => ipcRenderer.invoke('send-invoice-whatsapp', payload),

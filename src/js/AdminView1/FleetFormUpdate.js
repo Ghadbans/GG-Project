@@ -25,6 +25,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
 import { evaluateFleetCompliance, getEffectiveVehicleColor, STANDARD_VEHICLE_COLORS, isColorWord, isTruckVehicle, resolveColorHex } from '../utils/fleetUtils';
+import { confirmAction } from '../utils/nonBlockingDialog';
 
 const drawerWidth = 240;
 const AppBar = styled(MuiAppBar, { shouldForwardProp: (prop) => prop !== 'open' })(({ theme, open }) => ({
@@ -184,7 +185,7 @@ export default function FleetFormUpdate() {
   };
 
   const handleUnlinkOrder = async (maintenanceId, serviceName) => {
-    if (window.confirm(`Are you sure you want to unlink order ${serviceName} from this vehicle?`)) {
+    if (await confirmAction(`Are you sure you want to unlink order ${serviceName} from this vehicle?`)) {
       try {
         const res = await axios.delete(`${ENDPOINT_URL}/fleet/${id}/maintenance/${maintenanceId}`);
         toast.success(res.data.message || 'Order unlinked successfully.');
@@ -329,7 +330,7 @@ export default function FleetFormUpdate() {
   };
 
   const handleDeleteCar = async () => {
-    if (window.confirm("Are you sure you want to delete this vehicle and all its records?")) {
+    if (await confirmAction("Are you sure you want to delete this vehicle and all its records?")) {
       try {
         await axios.delete(`${ENDPOINT_URL}/fleet/${id}`);
         toast.success('Vehicle deleted successfully');
@@ -391,7 +392,7 @@ export default function FleetFormUpdate() {
   };
 
   const handleRemovePhoto = async () => {
-    if (window.confirm('Are you sure you want to remove the vehicle photo?')) {
+    if (await confirmAction('Are you sure you want to remove the vehicle photo?')) {
       try {
         await axios.put(`${ENDPOINT_URL}/fleet/${id}`, { vehicleImage: '' });
         setFleet(prev => ({ ...prev, vehicleImage: '' }));
@@ -420,7 +421,7 @@ export default function FleetFormUpdate() {
   };
 
   const handleDeleteDocument = async (docId) => {
-    if (window.confirm("Are you sure you want to delete this document?")) {
+    if (await confirmAction("Are you sure you want to delete this document?")) {
       try {
         await axios.delete(`${ENDPOINT_URL}/fleet/${id}/documents/${docId}`);
         toast.success('Document deleted');
@@ -449,7 +450,7 @@ export default function FleetFormUpdate() {
   };
 
   const handleDeleteOilChange = async (oilId) => {
-    if (window.confirm("Are you sure you want to delete this oil change log?")) {
+    if (await confirmAction("Are you sure you want to delete this oil change log?")) {
       try {
         await axios.delete(`${ENDPOINT_URL}/fleet/${id}/oilChanges/${oilId}`);
         toast.success('Oil change deleted');
@@ -1334,7 +1335,7 @@ export default function FleetFormUpdate() {
       </Box>
 
       {/* Edit Vehicle Details Modal */}
-      <Modal open={carModal} onClose={() => setCarModal(false)}>
+      <Modal disableEnforceFocus disableRestoreFocus open={carModal} onClose={() => setCarModal(false)}>
         <Box sx={modalStyle}>
           <Typography variant="h6" mb={2}>Edit Vehicle Details</Typography>
           <TextField fullWidth label="Make" size="small" sx={{ mb: 2 }} value={carData.carMake} onChange={e => setCarData({...carData, carMake: e.target.value})} />
@@ -1417,7 +1418,7 @@ export default function FleetFormUpdate() {
       </Modal>
 
       {/* Add Document Modal */}
-        <Modal open={docModal} onClose={() => setDocModal(false)}>
+        <Modal disableEnforceFocus disableRestoreFocus open={docModal} onClose={() => setDocModal(false)}>
           <Box sx={modalStyle}>
             <Typography variant="h6" mb={2}>{isEditDoc ? 'Edit Document Payment Log' : 'Add Document Payment Log'}</Typography>
             <Autocomplete
@@ -1457,7 +1458,7 @@ export default function FleetFormUpdate() {
       </Modal>
 
       {/* Add Oil Change Modal */}
-      <Modal open={oilModal} onClose={() => setOilModal(false)}>
+      <Modal disableEnforceFocus disableRestoreFocus open={oilModal} onClose={() => setOilModal(false)}>
         <Box sx={modalStyle}>
           <Typography variant="h6" mb={2}>Log Oil Change</Typography>
           <TextField fullWidth type="date" label="Date" size="small" InputLabelProps={{ shrink: true }} sx={{ mb: 2 }} value={oilData.date} onChange={e => setOilData({...oilData, date: e.target.value})} />
@@ -1468,7 +1469,7 @@ export default function FleetFormUpdate() {
       </Modal>
 
       {/* Link Maintenance Order Modal */}
-      <Dialog open={linkModalOpen} onClose={() => setLinkModalOpen(false)} maxWidth="xs" fullWidth>
+      <Dialog disableEnforceFocus disableRestoreFocus open={linkModalOpen} onClose={() => setLinkModalOpen(false)} maxWidth="xs" fullWidth>
         <DialogTitle sx={{ fontWeight: 700, color: '#202a5a', display: 'flex', alignItems: 'center', gap: 1 }}>
           <LinkIcon /> Link Maintenance Order
         </DialogTitle>
@@ -1505,7 +1506,7 @@ export default function FleetFormUpdate() {
       </Dialog>
 
       {/* Maintenance Slip View & Print Dialog */}
-      <Dialog open={slipModalOpen} onClose={() => setSlipModalOpen(false)} maxWidth="md" fullWidth>
+      <Dialog disableEnforceFocus disableRestoreFocus open={slipModalOpen} onClose={() => setSlipModalOpen(false)} maxWidth="md" fullWidth>
         <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2e8f0', pb: 1.5 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <ReceiptLongIcon sx={{ color: '#202a5a' }} />

@@ -199,7 +199,7 @@ export default function DocumentWhatsAppModal({
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog disableEnforceFocus disableRestoreFocus open={open} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', bgcolor: '#093170', color: 'white' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <WhatsAppIcon sx={{ color: '#25D366' }} />

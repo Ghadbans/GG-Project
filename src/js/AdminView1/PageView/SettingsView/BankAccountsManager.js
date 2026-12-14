@@ -50,6 +50,7 @@ import {
   formatFeeRuleLabel,
   formatSupportedCurrenciesLabel,
 } from '../../../utils/bankFeeClientUtils';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const EMPTY_FORM = {
   name: '',
@@ -304,7 +305,7 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
 
   const handleDeleteTransfer = async (tr) => {
     if (!canManage) return;
-    if (!window.confirm(`Delete ${tr.transferNumber || 'deposit'} (${tr.toAccountName})? This will reverse its balance impact and remove any linked BANK FEES expense.`)) {
+    if (!await confirmAction(`Delete ${tr.transferNumber || 'deposit'} (${tr.toAccountName})? This will reverse its balance impact and remove any linked BANK FEES expense.`)) {
       return;
     }
     try {
@@ -339,7 +340,7 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const handleSyncFromTodaysCash = async () => {
     if (!canManage) return;
     if (
-      !window.confirm(
+      !await confirmAction(
         "Sync Opening Balances from the most recent Today's Cash sheet? This sets each matched account's Opening Balance ($ / FC) and Effective Date once so future transactions auto-calculate cleanly."
       )
     ) {
@@ -410,7 +411,7 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
 
   const handleDelete = async (acct) => {
     if (!canManage) return;
-    if (!window.confirm(`Delete bank account "${acct.name}"? (Blocked if historical transactions exist.)`)) {
+    if (!await confirmAction(`Delete bank account "${acct.name}"? (Blocked if historical transactions exist.)`)) {
       return;
     }
     try {

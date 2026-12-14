@@ -35,6 +35,7 @@ import { toast } from 'react-toastify';
 import dayjs from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
@@ -545,7 +546,7 @@ function BlockDamageView() {
                                                                 <EditIcon fontSize="small" />
                                                             </IconButton>
                                                             <IconButton size="small" color="error" onClick={async () => {
-                                                                if (window.confirm('Delete this damage record?')) {
+                                                                if (await confirmAction('Delete this damage record?')) {
                                                                     const serverId = d._id || d.id;
                                                                     const backup = [...rawDamages];
                                                                     try {

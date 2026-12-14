@@ -40,6 +40,7 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import { isNativeMobile, useIsMobile } from '../utils/isMobile';
 import MobileCardList from '../component/MobileCardList';
+import { notifyWarning } from '../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -486,7 +487,7 @@ function ProjectViewAdmin() {
       }
     } catch (error) {
       console.log('an error as occur ', error);
-      alert("Error deleting projects. Please try again.");
+      notifyWarning("Error deleting projects. Please try again.");
     }
   };
   const handleDelete = async () => {
@@ -900,7 +901,7 @@ function ProjectViewAdmin() {
             }</Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -920,7 +921,7 @@ function ProjectViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -941,7 +942,7 @@ function ProjectViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -976,7 +977,7 @@ function ProjectViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition
@@ -1003,7 +1004,7 @@ function ProjectViewAdmin() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -1031,7 +1032,7 @@ function ProjectViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

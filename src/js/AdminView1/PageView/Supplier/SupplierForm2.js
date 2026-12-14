@@ -216,7 +216,7 @@ function SupplierForm2({ onCreateOption, onClose }) {
           </Grid>
         </Grid>
       </form>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={onClose}
         closeAfterTransition
@@ -243,7 +243,7 @@ function SupplierForm2({ onCreateOption, onClose }) {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

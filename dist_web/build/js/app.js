@@ -82884,6 +82884,8 @@ function MessageAdminView(_ref) {
     },
     className: "btnCustomer6"
   }, replyingTo ? 'Send Reply' : 'Save'))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: loadingOpenModal,
     onClose: handleCloseModale,
     closeAfterTransition: true,
@@ -82918,6 +82920,8 @@ function MessageAdminView(_ref) {
     onClick: handleCloseModale,
     className: "btnCustomer"
   }, "Close"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: ErrorOpenModal,
     onClose: handleCloseError,
     closeAfterTransition: true,
@@ -82946,6 +82950,8 @@ function MessageAdminView(_ref) {
     className: "btnCustomer",
     onClick: handleCloseError
   }, "Try Again")))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: openDelete,
     onClose: handleCloseDElete,
     "aria-labelledby": "modal-modal-title",
@@ -98372,6 +98378,84 @@ var popAndDismiss = () => {
   hasActiveModal,
   popAndDismiss
 })));
+
+/***/ },
+
+/***/ 46542
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   KQ: () => (/* binding */ notifyWarning),
+/* harmony export */   UG: () => (/* binding */ notifyError),
+/* harmony export */   VX: () => (/* binding */ notifySuccess),
+/* harmony export */   cP: () => (/* binding */ registerConfirmListener),
+/* harmony export */   fN: () => (/* binding */ confirmAction),
+/* harmony export */   uA: () => (/* binding */ notifyInfo)
+/* harmony export */ });
+/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(99571);
+
+var confirmListener = null;
+function registerConfirmListener(fn) {
+  confirmListener = typeof fn === 'function' ? fn : null;
+  return () => {
+    if (confirmListener === fn) confirmListener = null;
+  };
+}
+function toText(msg) {
+  if (msg == null) return '';
+  if (typeof msg === 'string') return msg;
+  if (msg instanceof Error) return msg.message || String(msg);
+  if (typeof msg === 'object' && msg.message) return String(msg.message);
+  return String(msg);
+}
+function notifyError(message) {
+  react_toastify__WEBPACK_IMPORTED_MODULE_0__/* .toast */ .oR.error(toText(message) || 'An error occurred.', {
+    autoClose: 5000
+  });
+}
+function notifyWarning(message) {
+  react_toastify__WEBPACK_IMPORTED_MODULE_0__/* .toast */ .oR.warn(toText(message), {
+    autoClose: 4500
+  });
+}
+function notifyInfo(message) {
+  react_toastify__WEBPACK_IMPORTED_MODULE_0__/* .toast */ .oR.info(toText(message), {
+    autoClose: 4000
+  });
+}
+function notifySuccess(message) {
+  react_toastify__WEBPACK_IMPORTED_MODULE_0__/* .toast */ .oR.success(toText(message), {
+    autoClose: 3500
+  });
+}
+
+/**
+ * Non-blocking confirmation dialog backed by <GlobalConfirmDialog /> in App.js.
+ * Replaces native window.confirm() which steals keyboard focus in Electron Windows.
+ * @param {string | { title?: string, message: string, confirmText?: string, cancelText?: string, severity?: 'error'|'warning'|'info' }} input
+ * @returns {Promise<boolean>}
+ */
+function confirmAction(input) {
+  var opts = typeof input === 'string' ? {
+    message: input
+  } : input || {
+    message: 'Are you sure you want to continue?'
+  };
+  if (typeof confirmListener === 'function') {
+    return new Promise(resolve => {
+      confirmListener({
+        title: opts.title || 'Confirm Action',
+        message: toText(opts.message || 'Are you sure you want to continue?'),
+        confirmText: opts.confirmText || 'Confirm',
+        cancelText: opts.cancelText || 'Cancel',
+        severity: opts.severity || 'warning',
+        resolve
+      });
+    });
+  }
+  return Promise.resolve(false);
+}
 
 /***/ },
 
@@ -128132,7 +128216,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.84"};
+module.exports = {"rE":"3.7.85"};
 
 /***/ },
 
@@ -128264,7 +128348,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"8932e81049eae590af97","116":"f28b23f2c5581051f1b4","118":"c637a74fdee59e63aedd","223":"739de408d73b996d40a5","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"3652c631ba8d0497d4de","441":"e52268e7d197de07105e","457":"b820e9e3103ef6858cd5","483":"86067c05aaae41ce2403","590":"bd5baf68cff0a9c4b737","712":"785ed5edd0e225a2feab","742":"00cebf44d05d250c0fc3","778":"92ce5882ca5899156566","808":"9bcb2423734f5251e67f","864":"1e5dcba848ae4b88415e","885":"fa0139fbedb3a9afda72","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"1048e225e4bb54a84593","1168":"b2f690e1d5399977dcaf","1195":"cdda758828ac9cd590e8","1223":"1ae4101230767c8e7424","1251":"b554f70073e808097238","1364":"149d1d8732097879d561","1390":"a0b0dc840553562655b2","1500":"92d000de379f256c47ec","1624":"6d420f1d2907641b33f1","1645":"40f27194be033244ddad","1679":"e48216d69e9f988ab59f","1722":"4ece63dfe881bd5135b8","1853":"0651d79d5d0853f7f460","1861":"2100b9e6f6e18d418bbf","1919":"15b8fe80ac84d5f3b7c2","1985":"1309dde3aa9a37f455b2","2120":"0e93f3312cb72246dfe4","2122":"c2906f31cd4a688eaee9","2153":"aa79e4a38e016b956ee3","2400":"da4d04b5fd1e875eb98d","2410":"e6f6ff6a08ed81845301","2495":"a69e19d3cfb4703b04bc","2517":"41ad854abfe9d517e073","2529":"4b7dbf602a5a1bfd3ec2","2533":"1917f8309fe705410e24","2572":"9d344ec47b004012416c","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"7ba597d1a872704f27e5","2757":"37b9ffcea8df7a64ba31","2778":"edf80ee8a1a19755c8e0","2821":"633db345a28de4bcc998","2835":"2d9e25315ecbb0f44347","2982":"6487c8fcedf39742e301","2992":"0127d911b92a2af93fba","2993":"421711477632aa69ac44","3009":"b33df478acadfde40bc9","3058":"ac4f2922343fc19288a0","3094":"e52e8bbbd567632ee550","3229":"55d437b9da633f13ca04","3426":"eb7c44703c5411b91655","3502":"8d5842b5e6609c964218","3547":"af85ed1b60adcb0767b8","3636":"58b8f957f250abda043b","3697":"dfa2a10ea409c0163fac","3741":"f25d632c89802b21ef26","3808":"e53321145e1f5fe449c8","3970":"9022729f45915dfbc26c","3976":"64d9d57ca1581dd3912a","4001":"9d8f1c39b888e361d957","4006":"991ffd86c914156ca61f","4107":"3782b7830a1c4ad9922e","4184":"3f59dde5882e430b3b45","4237":"ae9e77c6d4f5a70c297a","4270":"84318250c68d0b60de0f","4369":"f654fb06a4ebb8200313","4444":"03258c242315ee7255bd","4783":"84410fcb0c8fe019e1da","4796":"3c7e2461de7f9dbce4af","4841":"f4a5db8f053196096c7e","5059":"794c8c72bb61ec558c08","5194":"f786a71c6df27d77c9cb","5391":"3dc466c890e1ce2515ef","5394":"34c215961975dc8f30cb","5646":"ff9c7d3825779f5c71b5","5754":"61649cbcaf4acb21a411","5824":"2924819e74b52cc42673","5881":"efce7292bf80a807dc58","5910":"ade4f6bf3b7975a27940","5919":"f08408f5f94852bfc63c","5934":"d3e18e01b7be9dd2a72d","6155":"dd196ef1bf394879ae57","6226":"38c1e4679a00db4b26fc","6619":"8bc717118234b4d6f2c3","6671":"4e0e486e5af4f6721773","6685":"9f23c1ba25b9408f8318","6725":"54d63147b60ed044a73e","6744":"883c1063e15c8ebc6913","7120":"cad218a1f129c867bf4f","7171":"33980eadc62e3673564a","7269":"017325eaa6677e263104","7270":"2b7627bfff525d09d93b","7384":"769e6eef43c4cc058522","7405":"c8e4e5f1115890e13a73","7444":"b53c12d6ba889fd7ff49","7445":"d487b394505187f24f25","7539":"2316ef1fd5c5dc960f6a","7592":"cf568e0223197b5f7b4c","7612":"9ec406440561a0784066","7645":"407619d9e428cd84cb0a","7757":"77dbbd31b132c5e2e9e4","7801":"9cc527806abd82f585e3","7897":"b8ada60396c5f9686994","7941":"f9f72a7f9d80d6239b9f","7997":"eb4d982c40d04a0dfb63","8011":"cdbc3abdd51cd925ad8a","8017":"d0edf98b8dd0c68d58d2","8027":"b029271c3d72e7d8a9a3","8060":"733874cb974e90bbd1f1","8083":"2b16dc66ec40f9555df5","8117":"8e1f21c085da871b77aa","8282":"cd1bc8462e097693cda3","8354":"2659beecbc4d37fb883b","8442":"bd06ed2982981a94a539","8520":"ddece2da75e91301c443","8646":"138d907a776ce6e219b9","8685":"668e75089eaab7ca5d74","8838":"51060aca6b1360ec64fd","8849":"78f0617e009c9fbb36ed","8970":"19822178310cdd701e53","8979":"bedb7b18cf89bf6a7ec9","9220":"4181006d8c7543128350","9246":"abad5d6393c100c6a8de","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"26720f90e4d9e8465b0d","9528":"f27c4acb7274d2a6872a","9564":"8bd4cbf15084eef09210","9573":"237ad2c0ec746c429514","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"af872a0c3fe808c5ba15","9773":"5fa8e87dd2b0bcbc3c05","9846":"511e157fd76e5f705c75","9971":"1c3642c38b8f6db1ac77","9998":"13876674ee6f87d6cb14"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"e7ad88d41f8d915fc33d","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"25a4fa5154b03bc8bf36","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"64da888bd34471a9dd39","441":"1b70f5ea0df759144f15","457":"dd94089f3003945f6217","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"c7871c45325eb4027f35","742":"8baf8da18224b8d5eb84","778":"92ce5882ca5899156566","808":"6b15901320597cd485d2","864":"45a1dea2f858ca469c5f","885":"ab5ed9cc864d04f3c01e","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"131b47dfa0e2f5b5010a","1168":"b2f690e1d5399977dcaf","1195":"eb68f3b2eb3df3631bf0","1223":"4d025ba77ae56b8065a7","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"a65feb9b9892845faedc","1500":"9638c4108038c62b4792","1624":"0622934cdabc3fcd2dd7","1645":"46c46b0bbe4a179f6e0d","1679":"cb663a0a287ab4bb36d3","1722":"d2b02b49e660606f2e0d","1853":"78ed526ed5d1a7e72468","1861":"5f634c49935443feeafd","1919":"6731d35e0019e6fbaea5","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"80e720ec89e28f1fcaab","2400":"da4d04b5fd1e875eb98d","2410":"1a75abaca2052a1a298f","2495":"361ee46d5e4856301b0e","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"090773c56cd805a1e94a","2572":"c2d3c890e60f8bacf944","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"a5db730f681f8adf408f","2757":"37b9ffcea8df7a64ba31","2778":"735de8c7fb71a8764f13","2821":"0b4fa415ad4bdf421bcc","2835":"b0653282f08120081ada","2982":"416e1898ae4633f21a14","2992":"ac77dbc801c555596ccc","2993":"adacac27d85d669874df","3009":"5b7195a192f9cc0d322d","3058":"59246c5d0c43319b8df3","3094":"4c6f16c18e7756afc641","3229":"cb91e8678e3d2e7150e4","3426":"b9317d598d933f4f32d9","3502":"53edcb83183dcfebdf37","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"a30d7994c1d016119334","3808":"c8a52100a4637e0fa45f","3970":"a4c0e4061370bc0cc3e6","3976":"c2b0bd59fb0415035aa3","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"fe0ecaaa489bb5b624a6","4369":"fcc7b4ab3e72d6a62a61","4444":"a69b68f0bb5b6cfc1f90","4783":"4b18fc7ff66d962c069c","4796":"a016e0cc0dbc1d74fa74","4841":"1a44b29d427575497697","5059":"a87b229124a4750a3844","5194":"5580b254dc8bb79d2e63","5391":"cdaad96c10d3e0c4b147","5394":"bb64a8d83ad072f723f4","5646":"454579352d686c76cb23","5754":"5821cad96d539c38a61c","5824":"af16a607ed0bb115d6d9","5881":"c18ad50e255ab0a46001","5910":"34c01aebb740c8d5ca41","5919":"f52833ef67b810281435","5934":"d3e18e01b7be9dd2a72d","6155":"68b3cd624d9bd4ce1421","6226":"291dc85591dea555dc60","6619":"2e9029c60e286b55bcd7","6671":"bb2605acaa948454f47e","6685":"3f3d86ca08b68fcf8ad4","6725":"53c38dd6030da05e391c","6744":"e57b713ef934f3bfa4fb","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"99a71d8fc9b7fe6bd5bf","7270":"5291d1810725a5f69f66","7384":"e74a502ececead9b7a9f","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"3a04916e8edcb4dea1f6","7539":"1f64a0c5c0eddd9b8fd5","7592":"4795aa470775fa14b74b","7612":"5d342a124081e189edc9","7645":"02c17d1b6148b4c5a74e","7757":"1c06c4bd658b2accf3d1","7801":"dfd60bcfcb5d4f4b1ee5","7897":"de5ec04b5f09f2a8ddd1","7941":"027930f4c0c667f70b23","7997":"c0269ce67a64233d7c2a","8011":"6ce9bace8c40fdd4b8f5","8017":"654f14469730f740fc99","8027":"dd5972480acd23cffefc","8060":"714f4bfa143b102d1adc","8083":"3ea556879116770f15b7","8117":"8e1f21c085da871b77aa","8282":"7f854d491a9898a884da","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"3a03fa5c9de69f1361ff","8646":"fa4a7cf454a5ed03700d","8685":"668e75089eaab7ca5d74","8838":"2a4c3d13af737efb4cb6","8849":"a306a21795f9412dc822","8970":"6b0895a6fba6286a8225","8979":"7940a864e6075d593d83","9220":"4181006d8c7543128350","9246":"44dc24f6436159430ea7","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"8130ca3cab4b78429dcd","9573":"1d669a6c99dae80fa80a","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"1f4cd0f4ad6116e6c404","9773":"cb26e2ffcfc669a303a2","9846":"419c379743a0c46b96f5","9971":"e3706a9d15d078dd5110","9998":"4c9e1f08cd53f95e4b21"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -132045,6 +132129,8 @@ function Loginadmin() {
       background: 'rgba(26, 35, 126, 0.08)'
     }
   }, "\uD83D\uDCF1 DOWNLOAD MOBILE & DESKTOP APP"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: showBranchModal,
     onClose: () => {},
     "aria-labelledby": "branch-modal-title"
@@ -132359,6 +132445,8 @@ function Loginemployee() {
       background: 'rgba(26, 35, 126, 0.08)'
     }
   }, "\uD83D\uDCF1 DOWNLOAD MOBILE & DESKTOP APP"))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: showBranchModal,
     onClose: () => {},
     "aria-labelledby": "branch-modal-title"
@@ -134342,6 +134430,8 @@ function MobileDashboardContent() {
       fontSize: '0.9rem'
     }
   })))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: pickerOpen,
     onClose: () => setPickerOpen(false),
     PaperProps: {
@@ -139171,6 +139261,8 @@ function DashboardAuditDrilldown(_ref) {
 }
 // EXTERNAL MODULE: ./src/js/utils/authUtils.js
 var authUtils = __webpack_require__(24841);
+// EXTERNAL MODULE: ./src/js/utils/nonBlockingDialog.js
+var nonBlockingDialog = __webpack_require__(46542);
 // EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/js/AdminView1/Dashboard.css
 var Dashboard = __webpack_require__(34997);
 ;// ./src/js/AdminView1/Dashboard.css
@@ -139221,6 +139313,7 @@ function AdminHome_extends() { return AdminHome_extends = Object.assign ? Object
 function AdminHome_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = AdminHome_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function AdminHome_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -139576,7 +139669,7 @@ function AdminHome() {
           phase: ''
         });
         var serverMsg = (err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || err.message;
-        alert('Backup failed: ' + serverMsg);
+        (0,nonBlockingDialog/* notifyError */.UG)('Backup failed: ' + serverMsg);
       }
     });
     return function handleDownloadBackup() {
@@ -142383,6 +142476,8 @@ function AdminHome() {
       color: activeVat.netVat >= 0 ? '#1d4ed8' : '#b91c1c'
     }
   }, fmtUsd(Math.abs(activeVat.netVat)), " (", activeVat.status, ")"))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: periodPickerOpen,
     onClose: () => setPeriodPickerOpen(false),
     fullWidth: true,
@@ -144563,6 +144658,8 @@ function NativeBackHandler() {
     }
   };
   return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: exitDialogOpen,
     onClose: () => setExitDialogOpen(false),
     PaperProps: {
@@ -144637,6 +144734,8 @@ function NativeBackHandler() {
       }
     }
   }, "Exit App"))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: discardDialogOpen,
     onClose: () => setDiscardDialogOpen(false),
     PaperProps: {
@@ -144997,6 +145096,8 @@ function AppUpdateModal() {
     return null;
   }
   return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: open,
     onClose: mandatory ? undefined : handleLater,
     disableEscapeKeyDown: mandatory,
@@ -145384,6 +145485,8 @@ function GlobalUnsavedGuard() {
   }, []);
   if (!active && !dialogOpen) return null;
   return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
     open: dialogOpen,
     onClose: handleCancel,
     maxWidth: "xs",
@@ -145464,10 +145567,97 @@ function GlobalUnsavedGuard() {
     }
   }, "Save Changes")));
 }
+;// ./src/js/component/GlobalConfirmDialog.js
+function GlobalConfirmDialog_slicedToArray(r, e) { return GlobalConfirmDialog_arrayWithHoles(r) || GlobalConfirmDialog_iterableToArrayLimit(r, e) || GlobalConfirmDialog_unsupportedIterableToArray(r, e) || GlobalConfirmDialog_nonIterableRest(); }
+function GlobalConfirmDialog_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function GlobalConfirmDialog_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return GlobalConfirmDialog_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? GlobalConfirmDialog_arrayLikeToArray(r, a) : void 0; } }
+function GlobalConfirmDialog_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function GlobalConfirmDialog_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function GlobalConfirmDialog_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+function GlobalConfirmDialog() {
+  var _useState = (0,react.useState)(null),
+    _useState2 = GlobalConfirmDialog_slicedToArray(_useState, 2),
+    req = _useState2[0],
+    setReq = _useState2[1];
+  (0,react.useEffect)(() => {
+    return (0,nonBlockingDialog/* registerConfirmListener */.cP)(nextReq => {
+      setReq(prev => {
+        if (prev && typeof prev.resolve === 'function') {
+          try {
+            prev.resolve(false);
+          } catch (_) {}
+        }
+        return nextReq;
+      });
+    });
+  }, []);
+  var handleClose = confirmed => {
+    var _window$electron;
+    var current = req;
+    setReq(null);
+    if (current && typeof current.resolve === 'function') {
+      current.resolve(Boolean(confirmed));
+    }
+    if (typeof window !== 'undefined' && (_window$electron = window.electron) !== null && _window$electron !== void 0 && _window$electron.restoreFocus) {
+      setTimeout(() => window.electron.restoreFocus(), 20);
+    }
+  };
+  return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: Boolean(req),
+    onClose: () => handleClose(false),
+    maxWidth: "xs",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      fontWeight: 700,
+      fontSize: '1.05rem'
+    }
+  }, /*#__PURE__*/react.createElement(WarningAmber/* default */.A, {
+    color: (req === null || req === void 0 ? void 0 : req.severity) === 'error' ? 'error' : 'warning'
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "span"
+  }, (req === null || req === void 0 ? void 0 : req.title) || 'Confirm Action')), /*#__PURE__*/react.createElement(DialogContent/* default */.A, null, /*#__PURE__*/react.createElement(DialogContentText/* default */.A, {
+    sx: {
+      whiteSpace: 'pre-line',
+      color: '#1e293b',
+      fontSize: '0.92rem'
+    }
+  }, (req === null || req === void 0 ? void 0 : req.message) || '')), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+    sx: {
+      px: 2.5,
+      pb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => handleClose(false),
+    variant: "outlined",
+    color: "inherit",
+    sx: {
+      textTransform: 'none'
+    }
+  }, (req === null || req === void 0 ? void 0 : req.cancelText) || 'Cancel'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => handleClose(true),
+    variant: "contained",
+    color: (req === null || req === void 0 ? void 0 : req.severity) === 'error' ? 'error' : 'primary',
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, (req === null || req === void 0 ? void 0 : req.confirmText) || 'Confirm')));
+}
 // EXTERNAL MODULE: ./src/js/ErrorBoundary.js
 var ErrorBoundary = __webpack_require__(54168);
 ;// ./src/js/App.js
 /* unused harmony import specifier */ var App_React;
+
 
 
 
@@ -145512,14 +145702,20 @@ var globalMuiTheme = (0,createTheme/* default */.A)({
       defaultProps: {
         disableRestoreFocus: true,
         disableAutoFocus: true,
-        disableEnforceFocus: false
+        disableEnforceFocus: true
       }
     },
     MuiDialog: {
       defaultProps: {
         disableRestoreFocus: true,
         disableAutoFocus: true,
-        disableEnforceFocus: false
+        disableEnforceFocus: true
+      }
+    },
+    MuiAutocomplete: {
+      defaultProps: {
+        openOnFocus: true,
+        autoHighlight: true
       }
     }
   }
@@ -145530,7 +145726,48 @@ function AppLayoutWrapper(_ref) {
   var location = (0,dist/* useLocation */.zy)();
   (0,react.useEffect)(() => {
     (0,useModuleSearchState/* syncModuleRoute */.$m)(location.pathname);
+
+    // Electron / Web route-change focus recovery: clear detached activeElement or stale MUI aria-hidden trap
+    var recoverFocus = () => {
+      try {
+        var _window$electron;
+        var rootEl = document.getElementById('root');
+        if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
+          rootEl.removeAttribute('aria-hidden');
+        }
+        var active = document.activeElement;
+        if (active && active !== document.body && !document.contains(active)) {
+          if (typeof active.blur === 'function') active.blur();
+        }
+        if (typeof window !== 'undefined' && (_window$electron = window.electron) !== null && _window$electron !== void 0 && _window$electron.restoreFocus) {
+          window.electron.restoreFocus();
+        }
+      } catch (_) {}
+    };
+    var timer = setTimeout(recoverFocus, 35);
+    return () => clearTimeout(timer);
   }, [location.pathname]);
+  (0,react.useEffect)(() => {
+    var handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'hidden') return;
+      try {
+        var _window$electron2;
+        var rootEl = document.getElementById('root');
+        if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
+          rootEl.removeAttribute('aria-hidden');
+        }
+        if (typeof window !== 'undefined' && (_window$electron2 = window.electron) !== null && _window$electron2 !== void 0 && _window$electron2.restoreFocus) {
+          window.electron.restoreFocus();
+        }
+      } catch (_) {}
+    };
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, []);
   (0,react.useEffect)(() => {
     if (typeof document !== 'undefined') {
       if (isMobile) {
@@ -146244,7 +146481,7 @@ function App_App() {
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "BlockMixerView",
     element: /*#__PURE__*/react.createElement(BlockMixerView, null)
-  }))))))), /*#__PURE__*/react.createElement(react_toastify_esm/* ToastContainer */.N9, {
+  }))))))), /*#__PURE__*/react.createElement(GlobalConfirmDialog, null), /*#__PURE__*/react.createElement(react_toastify_esm/* ToastContainer */.N9, {
     position: "bottom-right",
     autoClose: 5000,
     hideProgressBar: false,

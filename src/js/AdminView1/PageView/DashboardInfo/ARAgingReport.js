@@ -305,7 +305,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                 </Table>
             </TableContainer>
 
-            <Dialog open={Boolean(selectedCustomer)} onClose={() => setSelectedCustomer(null)} maxWidth="md" fullWidth>
+            <Dialog disableEnforceFocus disableRestoreFocus open={Boolean(selectedCustomer)} onClose={() => setSelectedCustomer(null)} maxWidth="md" fullWidth>
                 <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#f8f9fa' }}>
                     <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
                         Statement of Accounts - {selectedCustomer?.name}

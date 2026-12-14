@@ -2513,7 +2513,7 @@ const isItemMatch = (item1, item2) => {
             </div>
           </Grid> : ""
       }
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2540,7 +2540,7 @@ const isItemMatch = (item1, item2) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

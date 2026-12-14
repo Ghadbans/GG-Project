@@ -441,7 +441,7 @@ function SupplierFormUpdate() {
         </Box>
 
         {/* Loading Modal */}
-        <Modal open={loadingOpenModal} onClose={handleClose}>
+        <Modal disableEnforceFocus disableRestoreFocus open={loadingOpenModal} onClose={handleClose}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             {loading ? <Loader /> : (
               <div>
@@ -456,7 +456,7 @@ function SupplierFormUpdate() {
         </Modal>
 
         {/* Error Modal */}
-        <Modal open={ErrorOpenModal} onClose={handleCloseError}>
+        <Modal disableEnforceFocus disableRestoreFocus open={ErrorOpenModal} onClose={handleCloseError}>
           <Box sx={{ ...style, width: '90%', maxWidth: 400, borderRadius: 4, textAlign: 'center', p: 3 }}>
             <CancelIcon sx={{ color: 'red', fontSize: 48, mb: 1 }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>Error Occurred</Typography>
@@ -592,7 +592,7 @@ function SupplierFormUpdate() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -620,7 +620,7 @@ function SupplierFormUpdate() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -647,7 +647,7 @@ function SupplierFormUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -672,7 +672,7 @@ function SupplierFormUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"

@@ -921,7 +921,7 @@ function DailyExpenses() {
                 </div>)
             }
           </Container></Box></Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -941,7 +941,7 @@ function DailyExpenses() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -962,7 +962,7 @@ function DailyExpenses() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -997,7 +997,7 @@ function DailyExpenses() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -1025,7 +1025,7 @@ function DailyExpenses() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -1062,7 +1062,7 @@ function DailyExpenses() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView}
         onClose={handleCloseView}
         aria-labelledby="modal-modal-title"
@@ -1309,7 +1309,7 @@ function DailyExpenses() {
           }
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1347,7 +1347,7 @@ function DailyExpenses() {
           fetchAndSaveData();
         }}
       />
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition
@@ -1374,7 +1374,7 @@ function DailyExpenses() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

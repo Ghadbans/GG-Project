@@ -20,6 +20,7 @@ import Logout from '../../../component/NetworkLogoutIcon';
 import { v4 } from 'uuid';
 import dayjs from 'dayjs';
 import Close from '@mui/icons-material/Close';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const BlackTooltip = styled(({ className, ...props }) => (
@@ -204,7 +205,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
       }
     } catch (error) {
       if (error) {
-        alert('An error as Occur');
+        notifyError('An error as Occur');
       }
     }
   }
@@ -255,7 +256,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
         handleOpen();
         onCreateOption(res.data.data)
       } else {
-        alert('Failed To Save Form Data')
+        notifyError('Failed To Save Form Data')
       }
     } catch (error) {
       if (error) {
@@ -478,7 +479,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
           </Grid>
         </Grid>
       </form>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={onClose}
         closeAfterTransition
@@ -505,7 +506,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -530,7 +531,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -565,7 +566,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseOpenAutocomplete2}
         BackdropComponent={Backdrop}

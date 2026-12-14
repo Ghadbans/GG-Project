@@ -120,7 +120,7 @@ export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
   };
 
   return (
-    <Dialog
+    <Dialog disableEnforceFocus disableRestoreFocus
       open={open}
       onClose={onClose}
       maxWidth="lg"

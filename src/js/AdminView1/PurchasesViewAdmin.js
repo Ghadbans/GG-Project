@@ -762,7 +762,7 @@ function PurchasesViewAdmin() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -782,7 +782,7 @@ function PurchasesViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -803,7 +803,7 @@ function PurchasesViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -838,7 +838,7 @@ function PurchasesViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -866,7 +866,7 @@ function PurchasesViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -906,7 +906,7 @@ function PurchasesViewAdmin() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition

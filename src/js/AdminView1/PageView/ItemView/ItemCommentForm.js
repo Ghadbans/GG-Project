@@ -173,7 +173,7 @@ function ItemCommentForm({onCreateOption,onId}) {
             </Grid>
 
         </form> 
-        <Modal 
+        <Modal disableEnforceFocus disableRestoreFocus 
            open={loadingOpenModal}
            onClose={handleClose}
            closeAfterTransition
@@ -200,7 +200,7 @@ function ItemCommentForm({onCreateOption,onId}) {
                 )}
           </Box>
           </Modal>
-        <Modal 
+        <Modal disableEnforceFocus disableRestoreFocus 
            open={ErrorOpenModal}
            onClose={handleCloseError}
            closeAfterTransition

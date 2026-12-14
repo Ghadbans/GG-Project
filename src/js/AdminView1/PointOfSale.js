@@ -39,6 +39,7 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import { notifyWarning } from '../utils/nonBlockingDialog';
 
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -266,7 +267,7 @@ function PointOfSale() {
   const handleAddToCart = (item) => {
     if (!item) return;
     if ((parseFloat(item.itemQuantity) || 0) <= 0) {
-      alert(`Out of stock: "${item.itemName}" has 0 available.`);
+      notifyWarning(`Out of stock: "${item.itemName}" has 0 available.`);
       return;
     }
     setCart((prev) => {
@@ -436,7 +437,7 @@ function PointOfSale() {
         </Box>
       </Box>
       {selectedItem && (
-        <Dialog open={openModal} onClose={handleCloseModal}>
+        <Dialog disableEnforceFocus disableRestoreFocus open={openModal} onClose={handleCloseModal}>
           <DialogTitle>{(selectedItem.itemName || '').toUpperCase()}</DialogTitle>
           <DialogContent>
             <Box display="flex" justifyContent="center" alignItems="center">
@@ -463,7 +464,7 @@ function PointOfSale() {
           </DialogActions>
         </Dialog>
       )}
-      <Dialog open={openCart} onClose={handleCloseCart}>
+      <Dialog disableEnforceFocus disableRestoreFocus open={openCart} onClose={handleCloseCart}>
         <DialogTitle>Shopping Cart</DialogTitle>
         <DialogContent>
           {cart.length === 0 ? (

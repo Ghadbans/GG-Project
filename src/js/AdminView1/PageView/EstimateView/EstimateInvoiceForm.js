@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
@@ -882,6 +882,29 @@ The GLOBAL GATE Team`;
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                          {children}
+                          <div>
+                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                              ADD NEW CUSTOMER
+                            </button>
+                          </div>
+                        </Box>
+                      ), [user?.data?.role]);
+  const AutocompletePaper_2 = useCallback(({ children, ...other }) => (
+
+                                                                <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                                  {children}
+                                                                  <div>
+                                                                    <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                      ADD NEW Item
+                                                                    </button>
+                                                                  </div>
+                                                                </Box>
+                                                              ), [user?.data?.role]);
+
   if (isMobile) {
     const formatMoney = (amount) => {
       const num = Number(amount) || 0;
@@ -1290,17 +1313,7 @@ The GLOBAL GATE Team`;
                       onChange={(e, newValue) => {
                         handleChangeCustomer(newValue);
                       }}
-                      PaperComponent={({ children, ...other }) => (
-
-                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                          {children}
-                          <div>
-                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                              ADD NEW CUSTOMER
-                            </button>
-                          </div>
-                        </Box>
-                      )}
+                      PaperComponent={AutocompletePaper_1}
                       renderInput={(params) => <TextField {...params} label="Customer Name" required />}
                     />
                   </Grid>
@@ -1514,17 +1527,7 @@ The GLOBAL GATE Team`;
                                                               }}
                                                               onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                               size="small"
-                                                              PaperComponent={({ children, ...other }) => (
-
-                                                                <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                                  {children}
-                                                                  <div>
-                                                                    <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                      ADD NEW Item
-                                                                    </button>
-                                                                  </div>
-                                                                </Box>
-                                                              )}
+                                                              PaperComponent={AutocompletePaper_2}
                                                               sx={{ width: '470px', backgroundColor: 'white' }}
                                                             />
                                                             <BlackTooltip title="Clear" placement='top'>
@@ -1733,17 +1736,7 @@ The GLOBAL GATE Team`;
                                                             }}
                                                             onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                             size="small"
-                                                            PaperComponent={({ children, ...other }) => (
-
-                                                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                                {children}
-                                                                <div>
-                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                    ADD NEW Item
-                                                                  </button>
-                                                                </div>
-                                                              </Box>
-                                                            )}
+                                                            PaperComponent={AutocompletePaper_2}
                                                             sx={{ width: '470px', backgroundColor: 'white' }}
                                                           />
                                                           <BlackTooltip title="Clear" placement='top'>
@@ -1994,7 +1987,7 @@ The GLOBAL GATE Team`;
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -2021,7 +2014,7 @@ The GLOBAL GATE Team`;
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2150,7 +2143,7 @@ The GLOBAL GATE Team`;
           </>
         )}
       </SideDrawer>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2175,7 +2168,7 @@ The GLOBAL GATE Team`;
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -2193,7 +2186,7 @@ The GLOBAL GATE Team`;
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -2211,7 +2204,7 @@ The GLOBAL GATE Team`;
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

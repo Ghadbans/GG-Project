@@ -1,5 +1,5 @@
 import { useDocumentLock } from '../../../hooks/useDocumentLock';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
@@ -50,6 +50,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { toast } from 'react-toastify';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from './AssetControlReportSection';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 
@@ -926,7 +927,7 @@ function MaintenanceUpdateView() {
     };
 
     if (converted === true || converted === 'true') {
-      alert("Cannot edit maintenance order while it is converted to an invoice. Please delete the linked invoice first.");
+      notifyWarning("Cannot edit maintenance order while it is converted to an invoice. Please delete the linked invoice first.");
       return;
     }
     try {
@@ -986,6 +987,20 @@ function MaintenanceUpdateView() {
       </div>
     );
   }
+
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                                                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                              {children}
+                                                              {canViewCosts && (
+                                                                <div>
+                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                    ADD NEW Item
+                                                                  </button>
+                                                                </div>
+                                                              )}
+                                                            </Box>
+                                                          ), [canCreateItem, canViewCosts]);
 
   if (isMobile) {
     return (
@@ -2211,19 +2226,7 @@ function MaintenanceUpdateView() {
                                                           }}
                                                           onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                           size="small"
-                                                          PaperComponent={({ children, ...other }) => (
-
-                                                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                              {children}
-                                                              {canViewCosts && (
-                                                                <div>
-                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                    ADD NEW Item
-                                                                  </button>
-                                                                </div>
-                                                              )}
-                                                            </Box>
-                                                          )}
+                                                          PaperComponent={AutocompletePaper_1}
                                                           sx={{ width: '470px', backgroundColor: 'white' }}
                                                         />
                                                         <BlackTooltip title="Clear" placement='top'>
@@ -2440,7 +2443,7 @@ function MaintenanceUpdateView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -2476,7 +2479,7 @@ function MaintenanceUpdateView() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2503,7 +2506,7 @@ function MaintenanceUpdateView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2528,7 +2531,7 @@ function MaintenanceUpdateView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -2566,7 +2569,7 @@ function MaintenanceUpdateView() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenNavigateConvertInvoice}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -2617,7 +2620,7 @@ function MaintenanceUpdateView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -2635,7 +2638,7 @@ function MaintenanceUpdateView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseUpdateItem1}
         aria-labelledby="modal-modal-title"

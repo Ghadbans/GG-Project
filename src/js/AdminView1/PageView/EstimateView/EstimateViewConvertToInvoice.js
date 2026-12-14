@@ -1428,7 +1428,7 @@ function EstimateViewConvertToInvoice() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1455,7 +1455,7 @@ function EstimateViewConvertToInvoice() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -1481,7 +1481,7 @@ function EstimateViewConvertToInvoice() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1507,7 +1507,7 @@ function EstimateViewConvertToInvoice() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1526,7 +1526,7 @@ function EstimateViewConvertToInvoice() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

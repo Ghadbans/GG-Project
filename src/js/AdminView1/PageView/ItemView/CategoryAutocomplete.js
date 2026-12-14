@@ -3,6 +3,7 @@ import { Autocomplete, TextField, IconButton, Modal, Box, Typography, Grid } fro
 import { Edit, Delete, Close } from '@mui/icons-material';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const style = {
   position: 'absolute',
@@ -48,7 +49,7 @@ const CategoryAutocomplete = ({ value, onChange, required = true, disabled = fal
   };
 
   const handleDelete = async (category) => {
-    if (window.confirm(`Are you sure you want to delete ${category.categoryName}?`)) {
+    if (await confirmAction(`Are you sure you want to delete ${category.categoryName}?`)) {
       try {
         await axios.delete(`${ENDPOINT_URL}/delete-itemCategory/${category._id}`);
         fetchCategories();
@@ -128,7 +129,7 @@ const CategoryAutocomplete = ({ value, onChange, required = true, disabled = fal
         renderInput={(params) => <TextField {...params} label="Category" required={required} />}
       />
 
-      <Modal open={modalOpen} onClose={() => setModalOpen(false)}>
+      <Modal disableEnforceFocus disableRestoreFocus open={modalOpen} onClose={() => setModalOpen(false)}>
         <Box sx={style}>
           <IconButton onClick={() => setModalOpen(false)} sx={{ position: 'absolute', right: 8, top: 8 }}>
             <Close />

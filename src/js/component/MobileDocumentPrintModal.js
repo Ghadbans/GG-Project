@@ -234,7 +234,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
           }
         }
       `}</style>
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={onClose}
         fullScreen

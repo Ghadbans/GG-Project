@@ -44,6 +44,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -788,7 +789,7 @@ function PurchaseForm() {
         handleCreateNotification(ReferenceInfo, ReferenceInfoNumber)
         handleOpen();
       } else {
-        alert('An Error as Occur');
+        notifyError('An Error as Occur');
       }
     } catch (error) {
       if (error) {
@@ -1459,7 +1460,7 @@ function PurchaseForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1486,7 +1487,7 @@ function PurchaseForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1516,7 +1517,7 @@ function PurchaseForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1541,7 +1542,7 @@ function PurchaseForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition

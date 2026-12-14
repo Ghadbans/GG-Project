@@ -108,7 +108,7 @@ function NativeBackHandler() {
   return (
     <>
       {/* ── 1. EXIT APP CONFIRMATION DIALOG ── */}
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={exitDialogOpen}
         onClose={() => setExitDialogOpen(false)}
         PaperProps={{
@@ -168,7 +168,7 @@ function NativeBackHandler() {
       </Dialog>
 
       {/* ── 2. DISCARD UNSAVED CHANGES DIALOG ── */}
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={discardDialogOpen}
         onClose={() => setDiscardDialogOpen(false)}
         PaperProps={{

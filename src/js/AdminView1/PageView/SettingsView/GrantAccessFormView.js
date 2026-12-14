@@ -34,6 +34,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { invalidateCache } from '../../../utils/apiCache';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -284,7 +285,7 @@ function GrantAccessFormView() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (user.data.userName !== 'GG') {
-      alert('Only GG can grant access.');
+      notifyWarning('Only GG can grant access.');
       return;
     }
     const data = {
@@ -619,7 +620,7 @@ function GrantAccessFormView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -649,7 +650,7 @@ function GrantAccessFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

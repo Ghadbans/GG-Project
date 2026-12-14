@@ -608,7 +608,7 @@ function PurchaseOrderViewAdmin() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -630,7 +630,7 @@ function PurchaseOrderViewAdmin() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalDeleteOpenLoading}
         onClose={handleDeleteCloseLoading}
         BackdropComponent={Backdrop}
@@ -660,7 +660,7 @@ function PurchaseOrderViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView}
         onClose={handleCloseView}
         aria-labelledby="modal-modal-title"
@@ -918,7 +918,7 @@ function PurchaseOrderViewAdmin() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

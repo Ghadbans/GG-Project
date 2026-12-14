@@ -313,7 +313,7 @@ if (relatedDay) {
         </TableContainer>
 
       </div>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView}
         onClose={handleCloseView}
         aria-labelledby="modal-modal-title"
@@ -402,7 +402,7 @@ if (relatedDay) {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition

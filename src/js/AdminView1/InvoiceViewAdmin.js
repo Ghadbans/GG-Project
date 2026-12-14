@@ -1635,7 +1635,7 @@ function InvoiceViewAdmin() {
                       )
                     }
                   </Box>
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={open}
                     onClose={handleClose}
                     aria-labelledby="modal-modal-title"
@@ -1656,7 +1656,7 @@ function InvoiceViewAdmin() {
                     </Box>
                   </Modal>
 
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={modalDeleteOpenLoading}
                     onClose={handleDeleteCloseLoading}
                     aria-labelledby="modal-modal-title"
@@ -1679,7 +1679,7 @@ function InvoiceViewAdmin() {
                     </Box>
                   </Modal>
 
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={openDeleteAll}
                     onClose={handleCloseAll}
                     aria-labelledby="modal-modal-title"
@@ -1714,7 +1714,7 @@ function InvoiceViewAdmin() {
                       </div>
                     </Box>
                   </Modal>
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={openReasonDelete}
                     onClose={handleCloseReasonDelete}
                     aria-labelledby="modal-modal-title"
@@ -1755,7 +1755,7 @@ function InvoiceViewAdmin() {
                     </Box>
                   </Modal>
 
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={open1}
                     onClose={handleCloseUpdate}
                     aria-labelledby="modal-modal-title"
@@ -1789,7 +1789,7 @@ function InvoiceViewAdmin() {
 
                     </Box>
                   </Modal>
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={loadingOpenModal}
                     onClose={handleCloseLoading}
                     aria-labelledby="modal-modal-title"
@@ -1811,7 +1811,7 @@ function InvoiceViewAdmin() {
                       </div>
                     </Box>
                   </Modal>
-                  <Modal
+                  <Modal disableEnforceFocus disableRestoreFocus
                     open={ErrorOpenModal}
                     onClose={() => setErrorOpenModal(false)}
                     aria-labelledby="modal-modal-title"
@@ -1831,7 +1831,7 @@ function InvoiceViewAdmin() {
                   </Modal>
 
                   {/* WhatsApp Invoices Dispatch Dialog with Send Queue and 3-Month History */}
-                  <Dialog
+                  <Dialog disableEnforceFocus disableRestoreFocus
                     open={openWhatsAppModal}
                     onClose={() => !dispatchingWhatsApp && setOpenWhatsAppModal(false)}
                     maxWidth="lg"
@@ -2310,7 +2310,7 @@ function InvoiceViewAdmin() {
                   </Dialog>
 
                   {/* Cloud WhatsApp QR Pairing Dialog */}
-                  <Dialog
+                  <Dialog disableEnforceFocus disableRestoreFocus
                     open={openQrDialog}
                     onClose={() => setOpenQrDialog(false)}
                     maxWidth="xs"

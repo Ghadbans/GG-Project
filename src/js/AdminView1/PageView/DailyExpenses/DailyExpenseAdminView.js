@@ -2141,7 +2141,7 @@ function DailyExpenseAdminView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2168,7 +2168,7 @@ function DailyExpenseAdminView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2207,7 +2207,7 @@ function DailyExpenseAdminView() {
           await fetchCashData();
         }}
       />
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openOption}
         onClose={handleCloseViewOption}
         aria-labelledby="modal-modal-title"
@@ -2234,7 +2234,7 @@ function DailyExpenseAdminView() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openStatus}
         onClose={handleCloseViewStatus}
         aria-labelledby="modal-modal-title"

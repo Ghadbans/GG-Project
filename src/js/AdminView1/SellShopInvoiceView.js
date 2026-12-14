@@ -44,6 +44,7 @@ import NotificationVIewInfo from './NotificationVIewInfo';
 import { isNativeMobile } from '../utils/isMobile';
 
 import { useReactToPrint } from 'react-to-print';
+import { notifyWarning } from '../utils/nonBlockingDialog';
 
 
 const RefundTooltip = styled(({ className, ...props }) => (
@@ -616,7 +617,7 @@ function SellShopInvoiceView() {
       }
     } catch (error) {
       console.log(error);
-      alert("Error deleting POS invoices. Please try again.");
+      notifyWarning("Error deleting POS invoices. Please try again.");
     }
   }
   {/** End Delete Function */ }
@@ -1104,7 +1105,7 @@ function SellShopInvoiceView() {
         </Box>
       </Box>
       {/** Modal for Deciding to Delete Invoice Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -1128,7 +1129,7 @@ function SellShopInvoiceView() {
       </Modal>
       {/** Modal for Deciding to Delete Invoice End */}
       {/** Modal for Updating Invoice Status Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -1178,7 +1179,7 @@ function SellShopInvoiceView() {
       </Modal>
       {/** Modal for Updating Invoice Status End */}
       {/** Modal for loading Update Status Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseLoading}
         closeAfterTransition
@@ -1207,7 +1208,7 @@ function SellShopInvoiceView() {
       </Modal>
       {/** Modal for loading Update Status End */}
       {/** Modal for loading Delete Invoice Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -1228,7 +1229,7 @@ function SellShopInvoiceView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -1263,7 +1264,7 @@ function SellShopInvoiceView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalDeleteOpenLoading}
         onClose={handleDeleteCloseLoading}
         BackdropComponent={Backdrop}
@@ -1291,7 +1292,7 @@ function SellShopInvoiceView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView}
         onClose={handleCloseView}
         aria-labelledby="modal-modal-title"
@@ -1446,7 +1447,7 @@ function SellShopInvoiceView() {
         </Box>
       </Modal>
       {/** Modal for loading Delete Invoice End */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

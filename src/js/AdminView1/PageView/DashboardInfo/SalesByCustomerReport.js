@@ -471,7 +471,7 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [], se
                     </TableHead>
                 </Table>
             </TableContainer>
-            <Dialog
+            <Dialog disableEnforceFocus disableRestoreFocus
                 fullScreen
                 open={openDetails}
                 onClose={handleCloseDetails}

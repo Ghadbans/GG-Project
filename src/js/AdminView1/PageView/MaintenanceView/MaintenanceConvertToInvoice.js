@@ -1608,7 +1608,7 @@ function MaintenanceConvertToInvoice() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1634,7 +1634,7 @@ function MaintenanceConvertToInvoice() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={showModal}
         onClose={handleCloseRowId}
         aria-labelledby="modal-modal-title"
@@ -1676,7 +1676,7 @@ function MaintenanceConvertToInvoice() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -1702,7 +1702,7 @@ function MaintenanceConvertToInvoice() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1727,7 +1727,7 @@ function MaintenanceConvertToInvoice() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition
@@ -1754,7 +1754,7 @@ function MaintenanceConvertToInvoice() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1772,7 +1772,7 @@ function MaintenanceConvertToInvoice() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

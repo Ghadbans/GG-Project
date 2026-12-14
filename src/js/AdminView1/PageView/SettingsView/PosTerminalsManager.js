@@ -35,6 +35,7 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const EMPTY_FORM = {
   name: '',
@@ -182,7 +183,7 @@ function PosTerminalsManager({ userName = 'Admin' }) {
   };
 
   const handleDelete = async (term) => {
-    if (!window.confirm(`Delete POS Terminal "${term.name}"? (Blocked if historical POS tickets or Cash floats exist.)`)) {
+    if (!await confirmAction(`Delete POS Terminal "${term.name}"? (Blocked if historical POS tickets or Cash floats exist.)`)) {
       return;
     }
     try {
@@ -329,7 +330,7 @@ function PosTerminalsManager({ userName = 'Admin' }) {
         </Table>
       </TableContainer>
 
-      <Modal open={modalOpen} onClose={handleClose}>
+      <Modal disableEnforceFocus disableRestoreFocus open={modalOpen} onClose={handleClose}>
         <Box sx={modalStyle}>
           <Box
             sx={{

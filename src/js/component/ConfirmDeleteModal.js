@@ -41,7 +41,7 @@ const ConfirmDeleteModal = ({ open, handleClose, handleDelete, itemName }) => {
     };
 
     return (
-        <Modal
+        <Modal disableEnforceFocus disableRestoreFocus
             open={open}
             onClose={onClose}
             aria-labelledby="confirm-delete-title"

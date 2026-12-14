@@ -1720,7 +1720,7 @@ function ItemInformationVIew() {
           : ''
         }
       </Grid>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1747,7 +1747,7 @@ function ItemInformationVIew() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1774,7 +1774,7 @@ function ItemInformationVIew() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalPicture}
         onClose={handleClosePicture}
         closeAfterTransition
@@ -1801,7 +1801,7 @@ function ItemInformationVIew() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalDelete}
         onClose={handleCloseDelete}
         closeAfterTransition
@@ -1828,7 +1828,7 @@ function ItemInformationVIew() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView}
         onClose={handleCloseView}
         aria-labelledby="modal-modal-title"
@@ -1935,7 +1935,7 @@ function ItemInformationVIew() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openView2}
         onClose={handleCloseView2}
         aria-labelledby="modal-modal-title"
@@ -2023,7 +2023,7 @@ function ItemInformationVIew() {
       </Modal>
 
       {/* Transfer Item Modal */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openTransferModal}
         onClose={() => setOpenTransferModal(false)}
         aria-labelledby="transfer-modal-title"

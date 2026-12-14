@@ -44,6 +44,7 @@ import EmployeeAttendanceSheet from './PageView/EmployeeView/EmployeeAttendanceS
 import EmployeePlaningView from './PageView/EmployeeView/EmployeePlaningView';
 import { useIsMobile } from '../utils/isMobile';
 import MobileCardList from '../component/MobileCardList';
+import { notifyError, notifyWarning } from '../utils/nonBlockingDialog';
 
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -301,7 +302,7 @@ function TewmViewAdmin() {
         handleOpenModal();
       }
     } catch (error) {
-      alert(error);
+      notifyError(error);
     }
   };
   const [EmployeeDeleted, setEmployeeDeleted] = useState([])
@@ -359,7 +360,7 @@ function TewmViewAdmin() {
       }
     } catch (error) {
       console.log(error);
-      alert("Error deleting employees. Please try again.");
+      notifyWarning("Error deleting employees. Please try again.");
     }
   }
   {/** search start */ }
@@ -795,7 +796,7 @@ function TewmViewAdmin() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition
@@ -822,7 +823,7 @@ function TewmViewAdmin() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -842,7 +843,7 @@ function TewmViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -863,7 +864,7 @@ function TewmViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -898,7 +899,7 @@ function TewmViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -926,7 +927,7 @@ function TewmViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

@@ -43,6 +43,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import SupplierForm2 from '../Supplier/SupplierForm2';
 import { invalidateCache } from '../../../utils/apiCache';
 import { findMatchingPurchaseLine, resolvePurchaseLineUnitCostUSD } from '../../../utils/cogsUtils';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -661,7 +662,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
       const res = await Promise.all(getRequestId);
       res.forEach((resp, index)=> { QtyUpdate[`id${index+1}`] = {ids: resp.data.data._id ,data : { itemQuantity: (Number(resp.data?.data?.itemQuantity || resp.data?.itemQuantity || 0)) + Number(QtyNew[index])}}})
      }catch (error) {
-      alert('An error as occur');
+      notifyError('An error as occur');
     }// Update Value 
     const updateRequest = Object.values(QtyUpdate).map(({ids, data})=>{
       return axios.put(`${ENDPOINT_URL}/update-item/${ids}`,data)
@@ -669,7 +670,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
      try {
        await Promise.all(updateRequest);
      }catch (error) {
-      alert('An error as occur');
+      notifyError('An error as occur');
     }
   } 
   {/** update Item Qty End */}
@@ -824,7 +825,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
       }
     } catch (error) {
       if (error) {
-        alert("CRITICAL ERROR IN CONVERT: " + (error.response?.data?.message || error.response?.data || error.message || String(error)));
+        notifyError("CRITICAL ERROR IN CONVERT: " + (error.response?.data?.message || error.response?.data || error.message || String(error)));
         setSaving('')
         handleError();
       }
@@ -1645,7 +1646,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1672,7 +1673,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1690,7 +1691,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -1708,7 +1709,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1735,7 +1736,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1760,7 +1761,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition

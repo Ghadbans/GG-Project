@@ -1908,7 +1908,7 @@ function EmployeeViewAdminAll() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1935,7 +1935,7 @@ function EmployeeViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalPicture}
         onClose={handleClosePicture}
         closeAfterTransition
@@ -1962,7 +1962,7 @@ function EmployeeViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalDelete}
         onClose={handleClosePicture}
         closeAfterTransition
@@ -1989,7 +1989,7 @@ function EmployeeViewAdminAll() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

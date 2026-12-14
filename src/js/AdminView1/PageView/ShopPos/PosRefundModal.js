@@ -235,7 +235,7 @@ export default function PosRefundModal({ open, handleClose, posId }) {
   };
 
   return (
-    <Modal open={open} onClose={() => handleClose(false)}>
+    <Modal disableEnforceFocus disableRestoreFocus open={open} onClose={() => handleClose(false)}>
       <Box sx={style}>
         <IconButton onClick={() => handleClose(false)} sx={{ position: 'absolute', right: 8, top: 8 }}>
           <CloseIcon />

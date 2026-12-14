@@ -1523,7 +1523,7 @@ function InvoiceFormClone() {
          </Container>
     </Box>
     </Box>
-         <Modal  
+         <Modal disableEnforceFocus disableRestoreFocus  
           open={open1}
           onClose={handleCloseBack}
           aria-labelledby="modal-modal-title"
@@ -1549,7 +1549,7 @@ function InvoiceFormClone() {
           </Grid>
           </Box>
         </Modal>
-         <Modal 
+         <Modal disableEnforceFocus disableRestoreFocus 
              open={loadingOpenModal}
              onClose={handleClose}
              closeAfterTransition
@@ -1579,7 +1579,7 @@ function InvoiceFormClone() {
                   )}
             </Box>
             </Modal>
-          <Modal 
+          <Modal disableEnforceFocus disableRestoreFocus 
              open={ErrorOpenModal}
              onClose={handleCloseError}
              closeAfterTransition
@@ -1604,7 +1604,7 @@ function InvoiceFormClone() {
                   )}
             </Box>
             </Modal>
-            <Modal 
+            <Modal disableEnforceFocus disableRestoreFocus 
              open={loadingOpenModalUpdate}
              onClose={handleCloseUpdate}
              closeAfterTransition
@@ -1631,7 +1631,7 @@ function InvoiceFormClone() {
                   )}
             </Box>
             </Modal>
-            <Modal
+            <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -1649,7 +1649,7 @@ function InvoiceFormClone() {
           </div>
         </Box>
       </Modal>
-            <Modal
+            <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1667,7 +1667,7 @@ function InvoiceFormClone() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

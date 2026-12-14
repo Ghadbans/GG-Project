@@ -1,5 +1,5 @@
 import { useDocumentLock } from '../../../hooks/useDocumentLock';
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import SideMaintenance2 from '../../../component/SideMaintenance2';
 import '../../view.css';
 import '../Chartview.css';
@@ -1451,17 +1451,7 @@ function ItemPurchaseUpdateForm() {
                     setAutocompleteSearch(newInputValue);
                   }}
                   filterOptions={(x) => x}
-                  PaperComponent={({ children, ...other }) => (
-
-                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                      {children}
-                      <div>
-                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                          ADD NEW Item
-                        </button>
-                      </div>
-                    </Box>
-                  )}
+                  PaperComponent={AutocompletePaper_1}
                   sx={{ width: '300px', backgroundColor: 'white' }}
                 />
               </div>
@@ -1593,17 +1583,7 @@ function ItemPurchaseUpdateForm() {
                     setAutocompleteSearch(newInputValue);
                   }}
                   filterOptions={(x) => x}
-                  PaperComponent={({ children, ...other }) => (
-
-                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                      {children}
-                      <div>
-                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                          ADD NEW Item
-                        </button>
-                      </div>
-                    </Box>
-                  )}
+                  PaperComponent={AutocompletePaper_1}
                   sx={{ width: '300px', backgroundColor: 'white' }}
                 />
               </div>
@@ -1706,6 +1686,28 @@ function ItemPurchaseUpdateForm() {
       </div>
     );
   }
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                      {children}
+                      <div>
+                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                          ADD NEW Item
+                        </button>
+                      </div>
+                    </Box>
+                  ), [user?.data?.role]);
+  const AutocompletePaper_2 = useCallback(({ children, ...other }) => (
+                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                              {children}
+                              <div>
+                                <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                  ADD NEW SUPPLIER
+                                </button>
+                              </div>
+                            </Box>
+                          ), [user?.data?.role]);
+
   return (
     <div>
       <Box sx={{ display: 'flex' }}>
@@ -1855,16 +1857,7 @@ function ItemPurchaseUpdateForm() {
                               return supp.includes(lower) || store.includes(lower) || desc.includes(lower);
                             })
                           }}
-                          PaperComponent={({ children, ...other }) => (
-                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                              {children}
-                              <div>
-                                <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                  ADD NEW SUPPLIER
-                                </button>
-                              </div>
-                            </Box>
-                          )}
+                          PaperComponent={AutocompletePaper_2}
                           renderInput={(params) => <TextField {...params} label="Manufacturer" required />}
                         />
                       )
@@ -2210,7 +2203,7 @@ function ItemPurchaseUpdateForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -2237,7 +2230,7 @@ function ItemPurchaseUpdateForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -2255,7 +2248,7 @@ function ItemPurchaseUpdateForm() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -2273,7 +2266,7 @@ function ItemPurchaseUpdateForm() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2300,7 +2293,7 @@ function ItemPurchaseUpdateForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -2325,7 +2318,7 @@ function ItemPurchaseUpdateForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition
@@ -2352,7 +2345,7 @@ function ItemPurchaseUpdateForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open2}
         onClose={handleCloseUpdateReason}
         aria-labelledby="modal-modal-title"

@@ -28,6 +28,7 @@ import { cachedGet } from '../../../utils/apiCache';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { confirmAction } from '../../../utils/nonBlockingDialog';
 
 const drawerWidth = 240;
 
@@ -202,7 +203,7 @@ function BlockMixerView() {
     };
 
     const handleDelete = async (id, serverId) => {
-        if (!window.confirm("Remove this worker from mixer team?")) return;
+        if (!await confirmAction("Remove this worker from mixer team?")) return;
         try {
             if (serverId) {
                 await axios.post(`${ENDPOINT_URL}/delete-block-mixer`, { id: serverId });

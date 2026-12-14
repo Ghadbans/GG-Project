@@ -39,6 +39,7 @@ import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import EditIcon from '@mui/icons-material/Edit';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -272,7 +273,7 @@ function RolePermission() {
         handleOpenModal();
       }
     } catch (error) {
-      alert('try again');
+      notifyError('try again');
     }
   };
 
@@ -620,7 +621,7 @@ function RolePermission() {
               </Grid>
             </div>
           </Container></Box></Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -660,7 +661,7 @@ function RolePermission() {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}

@@ -44,6 +44,7 @@ import ItemFormView2 from '../ItemView/ItemFormView2';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 
@@ -307,7 +308,7 @@ function ItemOutViewUpdate() {
         };
         SetItemsQtyArray(updatedItems);
       } else {
-        alert('Not enough stock');
+        notifyWarning('Not enough stock');
       }
     } else {
       // Item does not exist, add new
@@ -1192,7 +1193,7 @@ function ItemOutViewUpdate() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1219,7 +1220,7 @@ function ItemOutViewUpdate() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1246,7 +1247,7 @@ function ItemOutViewUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1271,7 +1272,7 @@ function ItemOutViewUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition
@@ -1298,7 +1299,7 @@ function ItemOutViewUpdate() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open2}
         onClose={handleCloseUpdateReason}
         aria-labelledby="modal-modal-title"

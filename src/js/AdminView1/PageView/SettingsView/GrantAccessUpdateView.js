@@ -34,6 +34,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { invalidateCache } from '../../../utils/apiCache';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -348,7 +349,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (user.data.userName !== 'GG') {
-      alert('Only GG can modify access.');
+      notifyWarning('Only GG can modify access.');
       return;
     }
     const data = {
@@ -683,7 +684,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -713,7 +714,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

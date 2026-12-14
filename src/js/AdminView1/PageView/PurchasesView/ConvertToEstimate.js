@@ -33,6 +33,7 @@ import ItemUpdateView2 from '../ItemView/ItemUpdateView2';
 import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -577,7 +578,7 @@ const handleCreateItem = (newItem)=> {
             //Reset form
   
           }else{
-            alert('An Error as Occur');
+            notifyError('An Error as Occur');
           }
         }catch(error){
           if (error) {
@@ -1055,7 +1056,7 @@ const handleCreateItem = (newItem)=> {
              </Grid>
          </form>
          </div>
-         <Modal  
+         <Modal disableEnforceFocus disableRestoreFocus  
         open={showModal}
         onClose={handleCloseRowId}
         aria-labelledby="modal-modal-title"
@@ -1098,7 +1099,7 @@ const handleCreateItem = (newItem)=> {
         </Grid>
         </Box>
       </Modal>
-         <Modal  
+         <Modal disableEnforceFocus disableRestoreFocus  
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -1124,7 +1125,7 @@ const handleCreateItem = (newItem)=> {
         </Grid>
         </Box>
       </Modal>
-         <Modal 
+         <Modal disableEnforceFocus disableRestoreFocus 
            open={loadingOpenModal}
            closeAfterTransition
            BackdropComponent={Backdrop}
@@ -1150,7 +1151,7 @@ const handleCreateItem = (newItem)=> {
                 )}
           </Box>
           </Modal>
-        <Modal 
+        <Modal disableEnforceFocus disableRestoreFocus 
            open={ErrorOpenModal}
            onClose={handleCloseError}
            closeAfterTransition
@@ -1175,7 +1176,7 @@ const handleCreateItem = (newItem)=> {
                 )}
           </Box>
           </Modal>
-          <Modal
+          <Modal disableEnforceFocus disableRestoreFocus
       open={openAutocomplete2}
       onClose={handleCloseOpenAutocomplete2}
       aria-labelledby="modal-modal-title"
@@ -1193,7 +1194,7 @@ const handleCreateItem = (newItem)=> {
         </div>
       </Box>
     </Modal>
-    <Modal
+    <Modal disableEnforceFocus disableRestoreFocus
       open={openItemUpdate}
       onClose={handleCloseItemUpdate}
       aria-labelledby="modal-modal-title"

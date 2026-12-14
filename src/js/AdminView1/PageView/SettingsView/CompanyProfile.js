@@ -13,6 +13,7 @@ import { ENDPOINT_URL } from '../../../apiConfig';
 import { Add } from '@mui/icons-material';
 import { Edit} from '@mui/icons-material';
 import { NavLink } from 'react-router-dom';
+import { notifyError, notifyWarning } from '../../../utils/nonBlockingDialog';
 function CompanyProfile() {
   const [profile,setProfile]= useState([]);
   const [show1, setShow1] = useState(false);
@@ -75,7 +76,7 @@ function CompanyProfile() {
         })
         .catch((error) => {
           console.error('Error updating profile:', error);
-          alert('Update failed! Please ensure the backend has an /update-companyProfile/:id route.');
+          notifyWarning('Update failed! Please ensure the backend has an /update-companyProfile/:id route.');
         });
     } else {
       // Create new
@@ -263,7 +264,7 @@ function CompanyProfile() {
             <NavLink to="/BranchManagement" className='ItemsName'>
               <button className='btnCustomer' style={{ backgroundColor: '#202a5a', color: 'white' }}>Manage Branches</button>
             </NavLink>
-            <Edit className='btnCustomer' style={{ cursor: 'pointer' }} onClick={() => profile.data && profile.data.length > 0 ? handleEditClick(profile.data[0]) : alert('No profile to edit')} />
+            <Edit className='btnCustomer' style={{ cursor: 'pointer' }} onClick={() => profile.data && profile.data.length > 0 ? handleEditClick(profile.data[0]) : notifyError('No profile to edit')} />
           </div>
         </div>
 

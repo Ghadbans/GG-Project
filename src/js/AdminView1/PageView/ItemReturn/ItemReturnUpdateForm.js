@@ -146,6 +146,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 function ItemReturnUpdateForm() {
   const navigate = useNavigate();
@@ -658,7 +659,7 @@ function ItemReturnUpdateForm() {
         //Update Item Qty
         //handleUpdateQty();
       } else {
-        alert('An Error as Occur');
+        notifyError('An Error as Occur');
       }
     } catch (error) {
       if (error) {
@@ -1212,7 +1213,7 @@ function ItemReturnUpdateForm() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openBack}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1239,7 +1240,7 @@ function ItemReturnUpdateForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1269,7 +1270,7 @@ function ItemReturnUpdateForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1294,7 +1295,7 @@ function ItemReturnUpdateForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition

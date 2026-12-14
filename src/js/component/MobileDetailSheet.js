@@ -42,6 +42,7 @@ import Badge from '@mui/material/Badge';
 import DocumentAttachmentsModal from './DocumentAttachmentsModal';
 import AttachmentPreviewDialog from './AttachmentPreviewDialog';
 import MobileDocumentPrintModal from './MobileDocumentPrintModal';
+import { notifyWarning } from '../utils/nonBlockingDialog';
 
 function safeText(val, fallback = '') {
   if (val === null || val === undefined) return fallback;
@@ -559,7 +560,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
     const handleEdit = () => {
       if (!id) return;
       if (isConverted) {
-        alert("This maintenance order has been converted to an invoice. You cannot edit it until the converted invoice is deleted.");
+        notifyWarning("This maintenance order has been converted to an invoice. You cannot edit it until the converted invoice is deleted.");
         return;
       }
       onClose();
@@ -578,7 +579,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
     // Handle Convert Action
     const handleConvert = () => {
       if (isConverted) {
-        alert("This maintenance order has already been converted to an invoice.");
+        notifyWarning("This maintenance order has already been converted to an invoice.");
         return;
       }
       onClose();

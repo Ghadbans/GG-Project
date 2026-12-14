@@ -10,6 +10,7 @@ import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { Add } from '@mui/icons-material';
 import dayjs from 'dayjs';
+import { notifyInfo } from '../../../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -63,7 +64,7 @@ const handleDelete = async (id) => {
   try {
     const res = await axios.delete(`${ENDPOINT_URL}/delete-recurringinvoice/${id}`);
     console.log(res.data.msg); // This will be the deleted document
-    alert(res.data.msg); // This will be the deleted document
+    notifyInfo(res.data.msg); // This will be the deleted document
   } catch (error) {
     console.error(error);
   }

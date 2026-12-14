@@ -41,6 +41,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { isNativeMobile, useIsMobile } from '../../../utils/isMobile';
 import MobileCardList from '../../../component/MobileCardList';
 import { renderStatusBadge } from '../../../utils/formatUtils';
+import { notifyError, notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -416,7 +417,7 @@ function MaintenanceOrderAdmin() {
         handleDeleteOpenLoading();
       }
     } catch (error) {
-      alert("try again");
+      notifyError("try again");
     }
   };
   const [MaintenanceDeleted, setMaintenanceDeleted] = useState([])
@@ -460,7 +461,7 @@ function MaintenanceOrderAdmin() {
     if (e && e.preventDefault) e.preventDefault()
     const input = document.getElementById("confirmDeleteBulk");
     if (input && input.value !== "DELETE") {
-      alert("Please type DELETE to confirm");
+      notifyWarning("Please type DELETE to confirm");
       return;
     }
     const deletePromises = selectedRows.map(async (idToDelete) => {
@@ -479,7 +480,7 @@ function MaintenanceOrderAdmin() {
       }
     } catch (error) {
       console.log(error);
-      alert("Error deleting records. Please try again.");
+      notifyWarning("Error deleting records. Please try again.");
     }
   }
   {/** search start */ }
@@ -870,7 +871,7 @@ function MaintenanceOrderAdmin() {
         </Box>
       </Box>
       <ConfirmDeleteModal open={open} handleClose={handleClose} handleDelete={handleDelete} itemName={maintenance.find(m => m._id === DeleteId)?.serviceNumber || "this maintenance record"} />
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -891,7 +892,7 @@ function MaintenanceOrderAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -929,7 +930,7 @@ function MaintenanceOrderAdmin() {
 
       {/** Modal for Deciding to Delete Invoice End */}
       {/** Modal for Updating Invoice Status Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -976,7 +977,7 @@ function MaintenanceOrderAdmin() {
       </Modal>
       {/** Modal for Updating Invoice Status End */}
       {/** Modal for loading Update Status Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseLoading}
         closeAfterTransition
@@ -1005,7 +1006,7 @@ function MaintenanceOrderAdmin() {
       </Modal>
       {/** Modal for loading Update Status End */}
       {/** Modal for loading Delete Invoice Start */}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalDeleteOpenLoading}
         onClose={handleDeleteCloseLoading}
         BackdropComponent={Backdrop}
@@ -1033,7 +1034,7 @@ function MaintenanceOrderAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -1079,7 +1080,7 @@ function MaintenanceOrderAdmin() {
                     const input = document.getElementById("confirmDeleteBulk");
                     if (input && input.value !== "DELETE") {
                       e.preventDefault();
-                      alert("Please type DELETE to confirm");
+                      notifyWarning("Please type DELETE to confirm");
                     }
                   }}
                 >

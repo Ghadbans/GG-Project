@@ -256,7 +256,7 @@ export default function AppUpdateModal() {
   }
 
   return (
-    <Dialog
+    <Dialog disableEnforceFocus disableRestoreFocus
       open={open}
       onClose={mandatory ? undefined : handleLater}
       disableEscapeKeyDown={mandatory}

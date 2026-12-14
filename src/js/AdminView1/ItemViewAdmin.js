@@ -36,6 +36,7 @@ import MobileCardList from '../component/MobileCardList';
 
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import ExcelJS from 'exceljs';
+import { notifyError, notifyInfo, notifySuccess, notifyWarning } from '../utils/nonBlockingDialog';
 
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -362,7 +363,7 @@ function ItemViewAdmin() {
         handleOpenModal();
       }
     } catch (error) {
-      alert('try again');
+      notifyError('try again');
     }
   };
 
@@ -424,7 +425,7 @@ function ItemViewAdmin() {
       }
     } catch (error) {
       console.log(error);
-      alert("Error deleting items. Please try again.");
+      notifyWarning("Error deleting items. Please try again.");
     }
   };
 
@@ -636,14 +637,14 @@ function ItemViewAdmin() {
   const handleExportToExcel = async () => {
     try {
       setLoading(true);
-      alert("Preparing Full Catalog Export (All Items). Downloading in batches... Please stay on this screen.");
+      notifyInfo("Preparing Full Catalog Export (All Items). Downloading in batches... Please stay on this screen.");
 
       // 1. Get the total count of items first
       const countRes = await axios.get(`${ENDPOINT_URL}/item-Information?page=1&limit=1`);
       const totalItems = countRes.data.totalItem || 0;
 
       if (totalItems === 0) {
-        alert("No items found to export.");
+        notifyError("No items found to export.");
         setLoading(false);
         return;
       }
@@ -734,10 +735,10 @@ function ItemViewAdmin() {
       document.body.removeChild(link);
       
       setLoading(false);
-      alert("Export Successful!");
+      notifySuccess("Export Successful!");
     } catch (error) {
       console.error('Export Error:', error);
-      alert("An error occurred during export. This usually means the system is very busy. Please try again.");
+      notifyWarning("An error occurred during export. This usually means the system is very busy. Please try again.");
       setLoading(false);
     }
   };
@@ -1038,7 +1039,7 @@ function ItemViewAdmin() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -1058,7 +1059,7 @@ function ItemViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -1079,7 +1080,7 @@ function ItemViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -1114,7 +1115,7 @@ function ItemViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         aria-labelledby="modal-modal-title"
@@ -1141,7 +1142,7 @@ function ItemViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition
@@ -1168,7 +1169,7 @@ function ItemViewAdmin() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

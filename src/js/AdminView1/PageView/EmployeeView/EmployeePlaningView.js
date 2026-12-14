@@ -483,7 +483,7 @@ function EmployeePlaningView({ user }) {
           </TableBody>
         </Table>
       </TableContainer>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -503,7 +503,7 @@ function EmployeePlaningView({ user }) {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -543,7 +543,7 @@ function EmployeePlaningView({ user }) {
 
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalDeleteOpenLoading}
         onClose={handleDeleteCloseLoading}
         BackdropComponent={Backdrop}

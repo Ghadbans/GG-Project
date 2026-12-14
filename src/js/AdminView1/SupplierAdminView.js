@@ -40,6 +40,7 @@ import NotificationVIewInfo from './NotificationVIewInfo';
 import { Close } from '@mui/icons-material';
 import { isNativeMobile, useIsMobile } from '../utils/isMobile';
 import MobileCardList from '../component/MobileCardList';
+import { notifyWarning } from '../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -382,7 +383,7 @@ function SupplierAdminView() {
       }
     } catch (error) {
       console.log(error);
-      alert("Error deleting suppliers. Please try again.");
+      notifyWarning("Error deleting suppliers. Please try again.");
     }
   }
   const [filterModel, setFilterModel] = React.useState({
@@ -648,7 +649,7 @@ function SupplierAdminView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -668,7 +669,7 @@ function SupplierAdminView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -689,7 +690,7 @@ function SupplierAdminView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -724,7 +725,7 @@ function SupplierAdminView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModal}
         closeAfterTransition
@@ -751,7 +752,7 @@ function SupplierAdminView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalOpenLoading}
         onClose={handleCloseModal}
         BackdropComponent={Backdrop}
@@ -779,7 +780,7 @@ function SupplierAdminView() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

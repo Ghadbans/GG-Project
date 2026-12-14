@@ -62,6 +62,7 @@ import VatAccountView from './PageView/DashboardInfo/VatAccountView';
 import NotificationReportInfo from './PageView/DashboardInfo/NotificationReportInfo';
 import DashboardAuditDrilldown from './PageView/DashboardInfo/DashboardAuditDrilldown';
 import { handleUserLogout } from '../utils/authUtils';
+import { notifyError } from '../utils/nonBlockingDialog';
 
 const ViewTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -297,7 +298,7 @@ function AdminHome() {
       setBackupLoading(false);
       setBackupProgress({ done: 0, total: 0, phase: '' });
       const serverMsg = err?.response?.data?.error || err.message;
-      alert('Backup failed: ' + serverMsg);
+      notifyError('Backup failed: ' + serverMsg);
     }
   };
   // ────────────────────────────────────────────────────────────────
@@ -2079,7 +2080,7 @@ function AdminHome() {
                             </Grid>
 
                             {/* Interactive Month / Year Picker Dialog (matches Mobile) */}
-                            <Dialog
+                            <Dialog disableEnforceFocus disableRestoreFocus
                               open={periodPickerOpen}
                               onClose={() => setPeriodPickerOpen(false)}
                               fullWidth

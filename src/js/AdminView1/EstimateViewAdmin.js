@@ -42,6 +42,7 @@ import { isNativeMobile, useIsMobile } from '../utils/isMobile';
 import MobileCardList from '../component/MobileCardList';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import DocumentWhatsAppModal from '../component/DocumentWhatsAppModal';
+import { notifyError, notifyWarning } from '../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -409,9 +410,9 @@ function EstimateViewAdmin() {
         }
       } catch (error) {
         if (error.response && error.response.data && error.response.data.error) {
-          alert(error.response.data.error);
+          notifyError(error.response.data.error);
         } else {
-          alert('An error as Occur');
+          notifyError('An error as Occur');
         }
       }
     };
@@ -471,7 +472,7 @@ function EstimateViewAdmin() {
         }
       } catch (error) {
         console.error('Error deleting items:', error);
-        alert("Error deleting quotations. Please try again.");
+        notifyWarning("Error deleting quotations. Please try again.");
       }
     }
   {/** DElete End */ }
@@ -1022,7 +1023,7 @@ function EstimateViewAdmin() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
@@ -1044,7 +1045,7 @@ function EstimateViewAdmin() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -1088,7 +1089,7 @@ function EstimateViewAdmin() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteMultiple}
         onClose={handleCloseMultiple}
         aria-labelledby="modal-modal-title"
@@ -1109,7 +1110,7 @@ function EstimateViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDeleteAll}
         onClose={handleCloseAll}
         aria-labelledby="modal-modal-title"
@@ -1145,7 +1146,7 @@ function EstimateViewAdmin() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseLoading}
         closeAfterTransition
@@ -1172,7 +1173,7 @@ function EstimateViewAdmin() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={modalDeleteOpenLoading}
         onClose={handleDeleteCloseLoading}
         BackdropComponent={Backdrop}
@@ -1200,7 +1201,7 @@ function EstimateViewAdmin() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"

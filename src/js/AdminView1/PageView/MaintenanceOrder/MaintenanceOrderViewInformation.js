@@ -2037,7 +2037,7 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -2064,7 +2064,7 @@ const Row2 = ({ totalAmountPlaning, totalAmount2 }) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

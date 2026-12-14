@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
 import '../Chartview.css';
@@ -101,6 +101,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -248,6 +249,7 @@ function PayRollFormView() {
   const [daysOpen, setDaysOpen] = useState(0);
   const [Lops, setLops] = useState(0);
   const [employee, setEmployee] = useState([])
+  const employeeOptions = useMemo(() => (Array.isArray(employee) ? employee : []), [employee]);
   const [employeeName, setEmployeeName] = useState({});
   const [employeeRole, setEmployeeRole] = useState("");
   const [bankName, setBankName] = useState("");
@@ -615,7 +617,7 @@ function PayRollFormView() {
     setSaving('true')
     if (employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY')) {
       if (!weekFrom || !weekTo) {
-        alert("Please select the Work Period (From/To) for this Factory employee.");
+        notifyWarning("Please select the Work Period (From/To) for this Factory employee.");
         setSaving('');
         return;
       }
@@ -639,7 +641,7 @@ function PayRollFormView() {
         });
 
         if (overlap) {
-          alert(`This employee has already been paid for the period: ${dayjs(overlap.weekFrom).format('DD/MM/YYYY')} to ${dayjs(overlap.weekTo).format('DD/MM/YYYY')}. Please choose a different range.`);
+          notifyWarning(`This employee has already been paid for the period: ${dayjs(overlap.weekFrom).format('DD/MM/YYYY')} to ${dayjs(overlap.weekTo).format('DD/MM/YYYY')}. Please choose a different range.`);
           setSaving('');
           return;
         }
@@ -819,9 +821,12 @@ function PayRollFormView() {
                   <Grid item xs={12}>
                     <Autocomplete
                       disableClearable
-                      options={employee}
-                      getOptionLabel={(option) => option.employeeName || ""}
-                      value={employee.find(e => e._id === employeeName.id) || null}
+                      openOnFocus
+                      autoHighlight
+                      options={employeeOptions}
+                      getOptionLabel={(option) => option?.employeeName || ""}
+                      isOptionEqualToValue={(opt, val) => Boolean(opt && val && opt._id === val._id)}
+                      value={employeeOptions.find(e => e._id === employeeName.id) || null}
                       renderOption={(props, option) => (<Box {...props}>{option.employeeName}</Box>)}
                       renderInput={(params) => <TextField {...params} label="Employee Name" required />}
                       onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
@@ -1169,7 +1174,7 @@ function PayRollFormView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1196,7 +1201,7 @@ function PayRollFormView() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1226,7 +1231,7 @@ function PayRollFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

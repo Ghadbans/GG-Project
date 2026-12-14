@@ -683,7 +683,7 @@ function BlockConfigView() {
             </MainContent>
 
             {/* --- SMART CHECK DIALOG --- */}
-            <Dialog open={openSmartCheck} onClose={() => setOpenSmartCheck(false)} maxWidth="sm" fullWidth>
+            <Dialog disableEnforceFocus disableRestoreFocus open={openSmartCheck} onClose={() => setOpenSmartCheck(false)} maxWidth="sm" fullWidth>
                 <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'warning.main', fontWeight: 'bold' }}>
                     <WarningIcon /> Worker Name Smart Check
                 </DialogTitle>

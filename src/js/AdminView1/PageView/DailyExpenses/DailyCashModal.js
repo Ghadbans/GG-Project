@@ -943,7 +943,7 @@ function DailyCashModal({
   };
 
   return (
-    <Modal open={open} onClose={onClose} aria-labelledby="daily-cash-modal-title">
+    <Modal disableEnforceFocus disableRestoreFocus open={open} onClose={onClose} aria-labelledby="daily-cash-modal-title">
       <Box sx={modalBoxStyle}>
         {/* Header */}
         <Box

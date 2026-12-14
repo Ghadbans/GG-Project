@@ -18,6 +18,7 @@ import MobileLayout from './component/MobileLayout';
 import NativeBackHandler from './component/NativeBackHandler';
 import AppUpdateModal from './component/AppUpdateModal';
 import GlobalUnsavedGuard from './component/GlobalUnsavedGuard';
+import GlobalConfirmDialog from './component/GlobalConfirmDialog';
 import ErrorBoundary from './ErrorBoundary';
 
 import { isNativeMobile, useIsMobile } from './utils/isMobile';
@@ -46,14 +47,20 @@ const globalMuiTheme = createTheme({
       defaultProps: {
         disableRestoreFocus: true,
         disableAutoFocus: true,
-        disableEnforceFocus: false,
+        disableEnforceFocus: true,
       },
     },
     MuiDialog: {
       defaultProps: {
         disableRestoreFocus: true,
         disableAutoFocus: true,
-        disableEnforceFocus: false,
+        disableEnforceFocus: true,
+      },
+    },
+    MuiAutocomplete: {
+      defaultProps: {
+        openOnFocus: true,
+        autoHighlight: true,
       },
     },
   },
@@ -65,7 +72,48 @@ function AppLayoutWrapper({ children }) {
 
   useEffect(() => {
     syncModuleRoute(location.pathname);
+
+    // Electron / Web route-change focus recovery: clear detached activeElement or stale MUI aria-hidden trap
+    const recoverFocus = () => {
+      try {
+        const rootEl = document.getElementById('root');
+        if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
+          rootEl.removeAttribute('aria-hidden');
+        }
+        const active = document.activeElement;
+        if (active && active !== document.body && !document.contains(active)) {
+          if (typeof active.blur === 'function') active.blur();
+        }
+        if (typeof window !== 'undefined' && window.electron?.restoreFocus) {
+          window.electron.restoreFocus();
+        }
+      } catch (_) {}
+    };
+
+    const timer = setTimeout(recoverFocus, 35);
+    return () => clearTimeout(timer);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'hidden') return;
+      try {
+        const rootEl = document.getElementById('root');
+        if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
+          rootEl.removeAttribute('aria-hidden');
+        }
+        if (typeof window !== 'undefined' && window.electron?.restoreFocus) {
+          window.electron.restoreFocus();
+        }
+      } catch (_) {}
+    };
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+    return () => {
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -528,6 +576,7 @@ function App() {
           </Suspense>
         </AppLayoutWrapper>
       </Router>
+      <GlobalConfirmDialog />
       <ToastContainer
         position="bottom-right"
         autoClose={5000}

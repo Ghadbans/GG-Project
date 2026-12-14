@@ -680,7 +680,7 @@ function RateViewAdmin() {
         </Box>
       </Box>
       )}
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseUpdate}
         aria-labelledby="modal-modal-title"
@@ -714,7 +714,7 @@ function RateViewAdmin() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open2}
         onClose={handleCloseUpdatePayment}
         aria-labelledby="modal-modal-title"
@@ -748,7 +748,7 @@ function RateViewAdmin() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open3}
         onClose={handleCloseUpdateReturn}
         aria-labelledby="modal-modal-title"
@@ -782,7 +782,7 @@ function RateViewAdmin() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openCategoryModal}
         onClose={handleCloseCategoryModal}
         aria-labelledby="modal-category-title"
@@ -821,7 +821,7 @@ function RateViewAdmin() {
           </form>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseLoading}
         closeAfterTransition

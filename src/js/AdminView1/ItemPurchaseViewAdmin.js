@@ -44,6 +44,7 @@ import PrintHeader from '../component/PrintHeader';
 import PrintFooter from '../component/PrintFooter';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
+import { confirmAction, notifyError, notifyWarning } from '../utils/nonBlockingDialog';
 
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -552,7 +553,7 @@ function ItemPurchaseViewAdmin() {
       }
     } catch (error) {
       console.error('Error deleting item purchase:', error);
-      alert('Failed to delete item purchase. Please check the console for details.');
+      notifyWarning('Failed to delete item purchase. Please check the console for details.');
     } finally {
       handleCloseReasonDelete();
     }
@@ -637,7 +638,7 @@ function ItemPurchaseViewAdmin() {
 
       // VALIDATION: Prevent payment from exceeding total amount (allow $0.05 float tolerance)
       if (currentPaidUSD + thisPaymentTotalUSD > totalWithTax + 0.05) {
-        alert("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
+        notifyWarning("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
         setLoading(false);
         return;
       }
@@ -672,14 +673,14 @@ function ItemPurchaseViewAdmin() {
       handleDeleteOpenLoading();
     } catch (error) {
       console.error('Error saving payment:', error);
-      alert('Failed to save payment.');
+      notifyError('Failed to save payment.');
     } finally {
       setLoading(false);
     }
   };
 
   const handleDeletePayment = async (paymentId) => {
-    if (!window.confirm('Are you sure you want to delete this payment record?')) return;
+    if (!await confirmAction('Are you sure you want to delete this payment record?')) return;
     setLoading(true);
 
     try {
@@ -905,8 +906,8 @@ function ItemPurchaseViewAdmin() {
             : "this item purchase"
         }
       />
-      <Modal open={modalDeleteOpenLoading} onClose={handleDeleteCloseLoading}><Box sx={{ ...style, width: 500 }}>{loading ? <Loader /> : (<div style={{ textAlign:'center' }}><p><CheckCircleIcon style={{ color: 'green', height: '40px', width: '40px' }} /></p><h2>Data successfully {updateS ? 'Updated' : 'deleted'}</h2><button onClick={handleDeleteCloseLoading} className='btnCustomer'>Close</button></div>)}</Box></Modal>
-      <Modal open={openView} onClose={handleCloseView} aria-labelledby="modal-modal-title" aria-describedby="modal-modal-description">
+      <Modal disableEnforceFocus disableRestoreFocus open={modalDeleteOpenLoading} onClose={handleDeleteCloseLoading}><Box sx={{ ...style, width: 500 }}>{loading ? <Loader /> : (<div style={{ textAlign:'center' }}><p><CheckCircleIcon style={{ color: 'green', height: '40px', width: '40px' }} /></p><h2>Data successfully {updateS ? 'Updated' : 'deleted'}</h2><button onClick={handleDeleteCloseLoading} className='btnCustomer'>Close</button></div>)}</Box></Modal>
+      <Modal disableEnforceFocus disableRestoreFocus open={openView} onClose={handleCloseView} aria-labelledby="modal-modal-title" aria-describedby="modal-modal-description">
         <Box sx={{ ...style, width: { xs: '100%', md: 950 }, maxHeight: '90vh', overflowY: 'auto', '@media print': { width: '100%', height: 'auto', maxHeight: 'none', overflow: 'visible', boxShadow: 'none', border: 'none' } }}>
           <Box sx={{ display: 'flex', justifyContent: 'flex-end', width: '100%', mb: 1, position: 'relative', zIndex: 1000, '@media print': { display: 'none' } }}>
             <ViewTooltip title="Print" placement='bottom'>
@@ -1088,7 +1089,7 @@ function ItemPurchaseViewAdmin() {
           }
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openReasonDelete}
         onClose={handleCloseReasonDelete}
         aria-labelledby="modal-modal-title"
@@ -1134,7 +1135,7 @@ function ItemPurchaseViewAdmin() {
                     const input = document.getElementById('confirmDeleteIP');
                     if (input && input.value !== 'DELETE') {
                       e.preventDefault();
-                      alert('Please type DELETE to confirm');
+                      notifyWarning('Please type DELETE to confirm');
                     }
                   }}
                 >
@@ -1147,7 +1148,7 @@ function ItemPurchaseViewAdmin() {
       </Modal>
 
       {/* --- Add Payment Modal --- */}
-      <Modal open={openAddPayment} onClose={() => setOpenAddPayment(false)}>
+      <Modal disableEnforceFocus disableRestoreFocus open={openAddPayment} onClose={() => setOpenAddPayment(false)}>
         <Box sx={{ ...style, width: 500 }}>
           <Typography variant="h6" sx={{ mb: 2, fontWeight: 'bold' }}>Record Payment for IP-{selectedPurchase?.itemPurchaseNumber}</Typography>
           <form onSubmit={handleSavePayment}>
@@ -1212,7 +1213,7 @@ function ItemPurchaseViewAdmin() {
       </Modal>
 
       {/* --- Payment History Modal --- */}
-      <Modal open={openPaymentHistory} onClose={() => setOpenPaymentHistory(false)}>
+      <Modal disableEnforceFocus disableRestoreFocus open={openPaymentHistory} onClose={() => setOpenPaymentHistory(false)}>
         <Box sx={{ ...style, width: 700, maxHeight: '80vh', overflowY: 'auto' }}>
           <Typography variant="h6" sx={{ mb: 2, fontWeight: 'normal' }}>Payment History - IP-{selectedPurchase?.itemPurchaseNumber}</Typography>
           <TableContainer component={Paper}>

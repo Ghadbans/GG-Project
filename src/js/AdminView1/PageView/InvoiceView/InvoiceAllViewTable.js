@@ -11,6 +11,7 @@ import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { Add } from '@mui/icons-material';
 import dayjs from 'dayjs';
+import { notifySuccess } from '../../../utils/nonBlockingDialog';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -101,7 +102,7 @@ axios.get(`${ENDPOINT_URL}/dailyexpense`)
       }
       const res = await axios.delete(`${ENDPOINT_URL}/delete-invoice/${id}`);
       if (res) {
-        alert("Invoice deleted successfully");
+        notifySuccess("Invoice deleted successfully");
         setInvoice(invoice.filter((inv) => inv._id !== id));
       }
     } catch (error) {

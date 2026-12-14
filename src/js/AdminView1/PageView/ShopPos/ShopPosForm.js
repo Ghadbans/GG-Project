@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import SideShop from '../../../component/SideShop';
 import '../../view.css';
@@ -49,6 +49,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import NoImage from '../../../img/no-data.png';
+import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
 const TAX_RATE = 0.16;
@@ -799,7 +800,7 @@ function ShopPosForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (unassignedTerminalBlock) {
-      alert("No POS Terminal is assigned to your account. Contact Admin to assign a POS Terminal first.");
+      notifyError("No POS Terminal is assigned to your account. Contact Admin to assign a POS Terminal first.");
       return;
     }
     const custName = customerName?.customerName || (typeof customerName === 'string' ? customerName : '');
@@ -855,6 +856,29 @@ function ShopPosForm() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                {children}
+                                <div>
+                                  <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                    ADD NEW CUSTOMER
+                                  </button>
+                                </div>
+                              </Box>
+                            ), [user?.data?.role]);
+  const AutocompletePaper_2 = useCallback(({ children, ...other }) => (
+
+                                                                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                                      {children}
+                                                                      <div>
+                                                                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                          ADD NEW Item
+                                                                        </button>
+                                                                      </div>
+                                                                    </Box>
+                                                                  ), [user?.data?.role]);
+
   return (
     <div className='Homeemployee'>
       <Box sx={{ display: 'flex' }}>
@@ -945,17 +969,7 @@ function ShopPosForm() {
                             onChange={(e, newValue) => {
                               handleChangeCustomer(newValue);
                             }}
-                            PaperComponent={({ children, ...other }) => (
-
-                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                {children}
-                                <div>
-                                  <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                    ADD NEW CUSTOMER
-                                  </button>
-                                </div>
-                              </Box>
-                            )}
+                            PaperComponent={AutocompletePaper_1}
                             renderInput={(params) => <TextField {...params} label="Customer Name" required sx={{ '& .MuiInputBase-input': { fontSize: '15px' }, '& .MuiInputLabel-root': { fontSize: '15px' } }} />}
                           />
                         </Grid>
@@ -1156,17 +1170,7 @@ function ShopPosForm() {
                                                                   }}
                                                                   onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                                   size="small"
-                                                                  PaperComponent={({ children, ...other }) => (
-
-                                                                    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                                      {children}
-                                                                      <div>
-                                                                        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                          ADD NEW Item
-                                                                        </button>
-                                                                      </div>
-                                                                    </Box>
-                                                                  )}
+                                                                  PaperComponent={AutocompletePaper_2}
                                                                   sx={{ width: '300px', backgroundColor: 'white', '& .MuiInputBase-input': { fontSize: '15px' } }}
                                                                 />
                                                               </div>
@@ -1608,7 +1612,7 @@ function ShopPosForm() {
           </Container>
         </Box>
       </Box >
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1634,7 +1638,7 @@ function ShopPosForm() {
           </Grid>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1664,7 +1668,7 @@ function ShopPosForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1689,7 +1693,7 @@ function ShopPosForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModalUpdate}
         onClose={handleCloseUpdate}
         closeAfterTransition
@@ -1716,7 +1720,7 @@ function ShopPosForm() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete1}
         onClose={handleCloseOpenAutocomplete1}
         aria-labelledby="modal-modal-title"
@@ -1734,7 +1738,7 @@ function ShopPosForm() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openAutocomplete2}
         onClose={handleCloseOpenAutocomplete2}
         aria-labelledby="modal-modal-title"
@@ -1752,7 +1756,7 @@ function ShopPosForm() {
           </div>
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openItemUpdate}
         onClose={handleCloseItemUpdate}
         aria-labelledby="modal-modal-title"

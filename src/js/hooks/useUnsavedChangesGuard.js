@@ -151,7 +151,7 @@ export function useUnsavedChangesGuard({ isDirty, onSave, entityLabel = 'changes
   }, [onSave]);
 
   const UnsavedDialog = (
-    <Dialog
+    <Dialog disableEnforceFocus disableRestoreFocus
       open={dialogOpen}
       onClose={handleCancel}
       maxWidth="xs"

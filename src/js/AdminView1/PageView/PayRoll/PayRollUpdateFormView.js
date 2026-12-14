@@ -53,6 +53,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 const uniqueById = (arr) => {
     const seen = new Set();
@@ -593,7 +594,7 @@ function PayRollUpdateFormView() {
     const isFactoryDept = Boolean(employeeDepartment && employeeDepartment.toUpperCase().includes('FACTORY'));
     if (isFactoryDept) {
       if (!weekFrom || !weekTo) {
-        alert("Please select the Work Period (From/To) for this Factory employee.");
+        notifyWarning("Please select the Work Period (From/To) for this Factory employee.");
         return;
       }
     }
@@ -1124,7 +1125,7 @@ function PayRollUpdateFormView() {
           </Container>
         </Box>
       </Box>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open1}
         onClose={handleCloseBack}
         aria-labelledby="modal-modal-title"
@@ -1151,7 +1152,7 @@ function PayRollUpdateFormView() {
         </Box>
       </Modal>
 
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleClose}
         closeAfterTransition
@@ -1178,7 +1179,7 @@ function PayRollUpdateFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -1203,7 +1204,7 @@ function PayRollUpdateFormView() {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={open2}
         onClose={handleCloseUpdateReason}
         aria-labelledby="modal-modal-title"

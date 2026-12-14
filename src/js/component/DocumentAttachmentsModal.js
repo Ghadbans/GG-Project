@@ -224,7 +224,7 @@ export default function DocumentAttachmentsModal({
 
   return (
     <>
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={open}
         onClose={onClose}
         maxWidth="sm"
@@ -552,7 +552,7 @@ export default function DocumentAttachmentsModal({
       </Dialog>
 
       {/* Delete Confirmation Dialog */}
-      <Dialog
+      <Dialog disableEnforceFocus disableRestoreFocus
         open={Boolean(deleteConfirmId)}
         onClose={() => setDeleteConfirmId(null)}
         maxWidth="xs"

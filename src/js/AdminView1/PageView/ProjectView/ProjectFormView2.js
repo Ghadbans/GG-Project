@@ -398,7 +398,7 @@ const ProjectFormView2 = ({ onCreateOption, onClose, onId, onEstimate }) => {
           </Grid>
         </Grid>
       </form>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={onClose}
         closeAfterTransition
@@ -425,7 +425,7 @@ const ProjectFormView2 = ({ onCreateOption, onClose, onId, onEstimate }) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

@@ -395,7 +395,7 @@ const CustomerFormView2 = ({ onCreateOption, onClose }) => {
           </Grid>
         </Grid>
       </form>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={onClose}
         closeAfterTransition
@@ -422,7 +422,7 @@ const CustomerFormView2 = ({ onCreateOption, onClose }) => {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition

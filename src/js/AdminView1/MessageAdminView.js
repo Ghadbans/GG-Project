@@ -499,7 +499,7 @@ function MessageAdminView({ name, role }) {
           </section>
         </Box>
       </Popover>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={loadingOpenModal}
         onClose={handleCloseModale}
         closeAfterTransition
@@ -534,7 +534,7 @@ function MessageAdminView({ name, role }) {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={ErrorOpenModal}
         onClose={handleCloseError}
         closeAfterTransition
@@ -559,7 +559,7 @@ function MessageAdminView({ name, role }) {
           )}
         </Box>
       </Modal>
-      <Modal
+      <Modal disableEnforceFocus disableRestoreFocus
         open={openDelete}
         onClose={handleCloseDElete}
         aria-labelledby="modal-modal-title"
