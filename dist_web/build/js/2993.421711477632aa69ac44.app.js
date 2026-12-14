@@ -243,6 +243,10 @@ var TableRow = __webpack_require__(86798);
 var TableCell = __webpack_require__(70691);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
 var TableBody = __webpack_require__(43884);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
+var Dialog = __webpack_require__(77037);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
+var DialogContent = __webpack_require__(22477);
 // EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
 var FormControl = __webpack_require__(50779);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
@@ -432,7 +436,7 @@ function BankAccountsManager(_ref) {
     saving = _useState16[0],
     setSaving = _useState16[1];
 
-  // + Deposit / Top-Up Modal State (Rule 176)
+  // + Deposit / Top-Up Modal State (Rule 176 & Rule 178)
   var _useState17 = (0,react.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
     depositOpen = _useState18[0],
@@ -441,7 +445,17 @@ function BankAccountsManager(_ref) {
     _useState20 = _slicedToArray(_useState19, 2),
     depositSaving = _useState20[0],
     setDepositSaving = _useState20[1];
-  var _useState21 = (0,react.useState)({
+  var _useState21 = (0,react.useState)(null),
+    _useState22 = _slicedToArray(_useState21, 2),
+    editingTransferId = _useState22[0],
+    setEditingTransferId = _useState22[1];
+  var _useState23 = (0,react.useState)(''),
+    _useState24 = _slicedToArray(_useState23, 2),
+    editingTransferNumber = _useState24[0],
+    setEditingTransferNumber = _useState24[1];
+  var amountUsdInputRef = (0,react.useRef)(null);
+  var amountFcInputRef = (0,react.useRef)(null);
+  var _useState25 = (0,react.useState)({
       toAccountId: '',
       fundingSource: 'EXTERNAL',
       date: new Date().toISOString().slice(0, 10),
@@ -450,9 +464,9 @@ function BankAccountsManager(_ref) {
       applyDepositFee: true,
       description: ''
     }),
-    _useState22 = _slicedToArray(_useState21, 2),
-    depositForm = _useState22[0],
-    setDepositForm = _useState22[1];
+    _useState26 = _slicedToArray(_useState25, 2),
+    depositForm = _useState26[0],
+    setDepositForm = _useState26[1];
   var fetchAccounts = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
     setLoading(true);
     try {
@@ -514,6 +528,9 @@ function BankAccountsManager(_ref) {
   var handleOpenDeposit = () => {
     if (!canManage) return;
     var defaultAcct = activeAccounts[0] || accounts[0] || null;
+    setDepositSaving(false);
+    setEditingTransferId(null);
+    setEditingTransferNumber('');
     setDepositForm({
       toAccountId: defaultAcct ? String(defaultAcct._id) : '',
       fundingSource: 'EXTERNAL',
@@ -525,10 +542,42 @@ function BankAccountsManager(_ref) {
     });
     setDepositOpen(true);
   };
+  var handleOpenEditTransfer = tr => {
+    if (!canManage || !tr) return;
+    setDepositSaving(false);
+    setEditingTransferId(tr._id);
+    setEditingTransferNumber(tr.transferNumber || 'DEP');
+    var matchedAcct = accounts.find(a => String(a._id) === String(tr.toAccountId)) || accounts.find(a => String(a.name || '').toUpperCase() === String(tr.toAccountName || '').toUpperCase());
+    setDepositForm({
+      toAccountId: matchedAcct ? String(matchedAcct._id) : String(tr.toAccountId || ''),
+      fundingSource: tr.fundingSource === 'CASH_BOX' ? 'CASH_BOX' : 'EXTERNAL',
+      date: toInputDate(tr.date) || new Date().toISOString().slice(0, 10),
+      amountUSD: Number(tr.amountUSD) > 0 ? String(tr.amountUSD) : '',
+      amountFC: Number(tr.amountFC) > 0 ? String(tr.amountFC) : '',
+      applyDepositFee: Boolean(tr.applyDepositFee),
+      description: tr.description || ''
+    });
+    setDepositOpen(true);
+  };
   var handleCloseDeposit = () => {
     setDepositOpen(false);
+    setDepositSaving(false);
+    setEditingTransferId(null);
+    setEditingTransferNumber('');
   };
   var selectedDepositAcct = accounts.find(a => String(a._id) === String(depositForm.toAccountId)) || null;
+
+  // Rule 178: Guarantee instant keyboard focus inside Amount input when opening/reopening Dialog in Electron Windows
+  (0,react.useEffect)(() => {
+    if (!depositOpen) return;
+    var timer = setTimeout(() => {
+      var targetRef = (selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies) === 'FC' ? amountFcInputRef.current : amountUsdInputRef.current;
+      if (targetRef && typeof targetRef.focus === 'function') {
+        targetRef.focus();
+      }
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [depositOpen, editingTransferId, selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies]);
   var depositGrossUSD = Math.max(0, Number(depositForm.amountUSD) || 0);
   var depositGrossFC = Math.max(0, Number(depositForm.amountFC) || 0);
   var depositFeeCalc = depositForm.applyDepositFee ? (0,bankFeeClientUtils/* computeClientBankFee */.bZ)(selectedDepositAcct, 'deposit', depositGrossUSD, depositGrossFC) : {
@@ -552,7 +601,7 @@ function BankAccountsManager(_ref) {
       setDepositSaving(true);
       try {
         var _res$data, _res$data2;
-        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-transfers"), {
+        var payload = {
           toAccountId: depositForm.toAccountId,
           fundingSource: depositForm.fundingSource,
           date: depositForm.date,
@@ -561,19 +610,20 @@ function BankAccountsManager(_ref) {
           applyDepositFee: Boolean(depositForm.applyDepositFee),
           description: String(depositForm.description || '').trim(),
           person: userName
-        });
+        };
+        var res = editingTransferId ? yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-transfers/").concat(editingTransferId), payload) : yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-transfers"), payload);
         (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
         (0,apiCache/* invalidateCache */.gm)('/bank-transfers');
         (0,apiCache/* invalidateCache */.gm)('/expense');
         if (Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.balances)) {
           setAccounts(res.data.balances);
         }
-        yield fetchAccounts();
-        react_toastify_esm/* toast */.oR.success(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || 'Deposit / Top-Up recorded.');
         handleCloseDeposit();
+        yield fetchAccounts();
+        react_toastify_esm/* toast */.oR.success(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || (editingTransferId ? 'Deposit / Transfer updated.' : 'Deposit / Top-Up recorded.'));
       } catch (err) {
         var _err$response;
-        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to record deposit / top-up.');
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save deposit / top-up.');
       } finally {
         setDepositSaving(false);
       }
@@ -1189,8 +1239,22 @@ function BankAccountsManager(_ref) {
         whiteSpace: 'nowrap'
       }
     }, ((_tr$Create = tr.Create) === null || _tr$Create === void 0 ? void 0 : _tr$Create.person) || 'Admin'), canManage && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      align: "center"
+      align: "center",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
     }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Edit Deposit / Transfer"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleOpenEditTransfer(tr)
+    }, /*#__PURE__*/react.createElement(esm_Edit/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#1e3a8a',
+        fontSize: 16
+      }
+    }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
       title: "Delete / Reverse Deposit"
     }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       size: "small",
@@ -1202,16 +1266,23 @@ function BankAccountsManager(_ref) {
         fontSize: 16
       }
     })))));
-  }))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
     open: depositOpen,
-    onClose: handleCloseDeposit
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, modalStyle), {}, {
-      width: {
-        xs: '95vw',
-        sm: 620
+    onClose: handleCloseDeposit,
+    fullWidth: true,
+    maxWidth: "sm",
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
+    PaperProps: {
+      sx: {
+        borderRadius: '12px',
+        boxShadow: '0 20px 50px rgba(15, 23, 42, 0.25)'
       }
-    })
+    }
+  }, /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    sx: {
+      p: 3
+    }
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
@@ -1219,7 +1290,7 @@ function BankAccountsManager(_ref) {
       alignItems: 'center',
       pb: 1.5,
       mb: 2,
-      borderBottom: '2px solid #15803d'
+      borderBottom: "2px solid ".concat(editingTransferId ? '#1e3a8a' : '#15803d')
     }
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
@@ -1229,15 +1300,15 @@ function BankAccountsManager(_ref) {
     }
   }, /*#__PURE__*/react.createElement(Savings, {
     sx: {
-      color: '#15803d'
+      color: editingTransferId ? '#1e3a8a' : '#15803d'
     }
   }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "h6",
     sx: {
       fontWeight: 800,
-      color: '#15803d'
+      color: editingTransferId ? '#1e3a8a' : '#15803d'
     }
-  }, "Deposit / Top-Up Bank or Mobile Money")), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, editingTransferId ? "Edit Deposit / Transfer \u2014 ".concat(editingTransferNumber) : 'Deposit / Top-Up Bank or Mobile Money')), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     onClick: handleCloseDeposit,
     size: "small"
   }, /*#__PURE__*/react.createElement(Close/* default */.A, null))), /*#__PURE__*/react.createElement("form", {
@@ -1311,6 +1382,8 @@ function BankAccountsManager(_ref) {
     fullWidth: true,
     size: "small",
     type: "number",
+    autoFocus: (selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies) !== 'FC',
+    inputRef: amountUsdInputRef,
     inputProps: {
       step: '0.01',
       min: 0
@@ -1329,6 +1402,8 @@ function BankAccountsManager(_ref) {
     fullWidth: true,
     size: "small",
     type: "number",
+    autoFocus: (selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies) === 'FC',
+    inputRef: amountFcInputRef,
     inputProps: {
       step: '1',
       min: 0
@@ -1425,17 +1500,19 @@ function BankAccountsManager(_ref) {
     variant: "contained",
     disabled: depositSaving || depositGrossUSD <= 0 && depositGrossFC <= 0,
     sx: {
-      bgcolor: '#15803d',
+      bgcolor: editingTransferId ? '#1e3a8a' : '#15803d',
       '&:hover': {
-        bgcolor: '#166534'
+        bgcolor: editingTransferId ? '#172554' : '#166534'
       },
       textTransform: 'none',
       fontWeight: 700,
       px: 3
     }
-  }, depositSaving ? 'Recording...' : 'Confirm Deposit')))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, depositSaving ? 'Saving...' : editingTransferId ? 'Save Changes' : 'Confirm Deposit')))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
     open: modalOpen,
-    onClose: handleClose
+    onClose: handleClose,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: modalStyle
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {

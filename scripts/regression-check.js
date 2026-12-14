@@ -1662,6 +1662,115 @@ async function runTests() {
     }
   }
 
+  // Group 2af: Bank Deposit Edit Route (PUT /bank-transfers/:id) & Electron Modal Focus Fix (Rule 178)
+  console.log('\n[Group 2af: Bank Deposit Edit Route (PUT /bank-transfers/:id) & Electron Modal Focus Fix (Rule 178)]');
+  {
+    const { computeBankAccountLedgersPure } = require('../server/utils/bankBalanceUtils');
+    const { calculateBankFee } = require('../server/utils/bankFeeUtils');
+
+    const bankMgr178 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js'), 'utf8');
+    const bankRoutes178 = fs.readFileSync(path.join(__dirname, '../server/routes/bankAccountRoutes.js'), 'utf8');
+
+    assert(
+      bankMgr178.includes('<Dialog') &&
+      bankMgr178.includes('disableEnforceFocus') &&
+      bankMgr178.includes('disableRestoreFocus') &&
+      bankMgr178.includes('autoFocus=') &&
+      bankMgr178.includes('amountUsdInputRef'),
+      'BankAccountsManager.js uses focus-safe <Dialog disableEnforceFocus disableRestoreFocus> + autoFocus/ref for Electron Windows'
+    );
+    assert(
+      bankMgr178.includes('handleOpenEditTransfer') &&
+      bankMgr178.includes('Edit Deposit / Transfer') &&
+      bankMgr178.includes('/bank-transfers/${editingTransferId}'),
+      'BankAccountsManager.js provides Edit (pencil) action on Recent Deposits & Cash Box Transfers wired to PUT /bank-transfers/:id'
+    );
+    assert(
+      bankRoutes178.includes("router.put('/bank-transfers/:id', requireManageBankAccounts") &&
+      bankRoutes178.includes('existingExpenseId: current.linkedFeeExpenseId || null') &&
+      bankRoutes178.includes('normalizeFundingSource'),
+      'bankAccountRoutes.js exposes PUT /endpoint/bank-transfers/:id protected by requireManageBankAccounts with in-place BANK FEES sync'
+    );
+
+    // Verify edit recalculation math: initial $1,000 (4% = $40 -> +$960) -> edited to $1,500 (4% = $60 -> +$1,440) -> edited to waive fee (+$1,500)
+    const whish178 = {
+      _id: 'acct_whish_178',
+      name: 'WHISH',
+      accountType: 'Mobile Money',
+      supportedCurrencies: 'USD',
+      depositFeeType: 'PERCENT',
+      depositFeePercent: 4,
+      openingBalanceUSD: 200,
+      openingBalanceFC: 0,
+    };
+
+    const editedFee = calculateBankFee(whish178, 'deposit', 1500, 0);
+    assert(editedFee.feeUSD === 60, `Recalculated WHISH 4% deposit fee on edited $1,500 = $60 (got ${editedFee.feeUSD})`);
+
+    const ledgerEditedWithFee = computeBankAccountLedgersPure({
+      accounts: [whish178],
+      payments: [],
+      expenses: [
+        // Updated mirror BANK FEES expense with sourceRef must NOT be double-counted
+        {
+          expenseDate: '2026-12-14',
+          amount: 0,
+          total: 60,
+          paidFromAccountId: 'acct_whish_178',
+          paidFromAccountName: 'WHISH',
+          isAutoBankFee: true,
+          sourceRef: { type: 'bankTransfer', id: 'tr_178', number: 'DEP-0001' },
+        },
+      ],
+      itemPurchases: [],
+      payrolls: [],
+      transfers: [
+        {
+          date: '2026-12-14',
+          fundingSource: 'EXTERNAL',
+          toAccountId: 'acct_whish_178',
+          toAccountName: 'WHISH',
+          amountUSD: 1500,
+          amountFC: 0,
+          feeUSD: editedFee.feeUSD,
+          feeFC: 0,
+        },
+      ],
+      targetDate: '2026-12-14',
+    });
+    const whishAfterEdit1 = ledgerEditedWithFee.find((l) => l._id === 'acct_whish_178');
+    assert(
+      whishAfterEdit1 && whishAfterEdit1.openingBalanceUSD === 200 && whishAfterEdit1.liveBalanceUSD === 1640 && whishAfterEdit1.dayInUSD === 1440,
+      `Edited deposit ($1,500 - $60 fee) recalculates WHISH LIVE AVAILABLE BALANCE to $1,640 without double-counting fee (got ${whishAfterEdit1?.liveBalanceUSD})`
+    );
+
+    const ledgerEditedWaived = computeBankAccountLedgersPure({
+      accounts: [whish178],
+      payments: [],
+      expenses: [], // linked BANK FEES deleted when fee waived
+      itemPurchases: [],
+      payrolls: [],
+      transfers: [
+        {
+          date: '2026-12-14',
+          fundingSource: 'CASH_BOX',
+          toAccountId: 'acct_whish_178',
+          toAccountName: 'WHISH',
+          amountUSD: 1500,
+          amountFC: 0,
+          feeUSD: 0,
+          feeFC: 0,
+        },
+      ],
+      targetDate: '2026-12-14',
+    });
+    const whishAfterEdit2 = ledgerEditedWaived.find((l) => l._id === 'acct_whish_178');
+    assert(
+      whishAfterEdit2 && whishAfterEdit2.openingBalanceUSD === 200 && whishAfterEdit2.liveBalanceUSD === 1700 && whishAfterEdit2.dayInUSD === 1500,
+      `Edited deposit with waived fee ($1,500, $0 fee) recalculates WHISH LIVE AVAILABLE BALANCE to $1,700 (got ${whishAfterEdit2?.liveBalanceUSD})`
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

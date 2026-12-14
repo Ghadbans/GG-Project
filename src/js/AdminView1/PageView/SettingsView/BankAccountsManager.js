@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import {
   Box,
   Paper,
@@ -13,6 +13,8 @@ import {
   TableContainer,
   Chip,
   Modal,
+  Dialog,
+  DialogContent,
   Grid,
   TextField,
   FormControl,
@@ -113,9 +115,13 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
 
-  // + Deposit / Top-Up Modal State (Rule 176)
+  // + Deposit / Top-Up Modal State (Rule 176 & Rule 178)
   const [depositOpen, setDepositOpen] = useState(false);
   const [depositSaving, setDepositSaving] = useState(false);
+  const [editingTransferId, setEditingTransferId] = useState(null);
+  const [editingTransferNumber, setEditingTransferNumber] = useState('');
+  const amountUsdInputRef = useRef(null);
+  const amountFcInputRef = useRef(null);
   const [depositForm, setDepositForm] = useState({
     toAccountId: '',
     fundingSource: 'EXTERNAL',
@@ -187,6 +193,9 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const handleOpenDeposit = () => {
     if (!canManage) return;
     const defaultAcct = activeAccounts[0] || accounts[0] || null;
+    setDepositSaving(false);
+    setEditingTransferId(null);
+    setEditingTransferNumber('');
     setDepositForm({
       toAccountId: defaultAcct ? String(defaultAcct._id) : '',
       fundingSource: 'EXTERNAL',
@@ -199,11 +208,50 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
     setDepositOpen(true);
   };
 
+  const handleOpenEditTransfer = (tr) => {
+    if (!canManage || !tr) return;
+    setDepositSaving(false);
+    setEditingTransferId(tr._id);
+    setEditingTransferNumber(tr.transferNumber || 'DEP');
+    const matchedAcct =
+      accounts.find((a) => String(a._id) === String(tr.toAccountId)) ||
+      accounts.find((a) => String(a.name || '').toUpperCase() === String(tr.toAccountName || '').toUpperCase());
+    setDepositForm({
+      toAccountId: matchedAcct ? String(matchedAcct._id) : String(tr.toAccountId || ''),
+      fundingSource: tr.fundingSource === 'CASH_BOX' ? 'CASH_BOX' : 'EXTERNAL',
+      date: toInputDate(tr.date) || new Date().toISOString().slice(0, 10),
+      amountUSD: Number(tr.amountUSD) > 0 ? String(tr.amountUSD) : '',
+      amountFC: Number(tr.amountFC) > 0 ? String(tr.amountFC) : '',
+      applyDepositFee: Boolean(tr.applyDepositFee),
+      description: tr.description || '',
+    });
+    setDepositOpen(true);
+  };
+
   const handleCloseDeposit = () => {
     setDepositOpen(false);
+    setDepositSaving(false);
+    setEditingTransferId(null);
+    setEditingTransferNumber('');
   };
 
   const selectedDepositAcct = accounts.find((a) => String(a._id) === String(depositForm.toAccountId)) || null;
+
+  // Rule 178: Guarantee instant keyboard focus inside Amount input when opening/reopening Dialog in Electron Windows
+  useEffect(() => {
+    if (!depositOpen) return;
+    const timer = setTimeout(() => {
+      const targetRef =
+        selectedDepositAcct?.supportedCurrencies === 'FC'
+          ? amountFcInputRef.current
+          : amountUsdInputRef.current;
+      if (targetRef && typeof targetRef.focus === 'function') {
+        targetRef.focus();
+      }
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [depositOpen, editingTransferId, selectedDepositAcct?.supportedCurrencies]);
+
   const depositGrossUSD = Math.max(0, Number(depositForm.amountUSD) || 0);
   const depositGrossFC = Math.max(0, Number(depositForm.amountFC) || 0);
   const depositFeeCalc = depositForm.applyDepositFee
@@ -225,7 +273,7 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
     }
     setDepositSaving(true);
     try {
-      const res = await axios.post(`${ENDPOINT_URL}/bank-transfers`, {
+      const payload = {
         toAccountId: depositForm.toAccountId,
         fundingSource: depositForm.fundingSource,
         date: depositForm.date,
@@ -234,18 +282,21 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
         applyDepositFee: Boolean(depositForm.applyDepositFee),
         description: String(depositForm.description || '').trim(),
         person: userName,
-      });
+      };
+      const res = editingTransferId
+        ? await axios.put(`${ENDPOINT_URL}/bank-transfers/${editingTransferId}`, payload)
+        : await axios.post(`${ENDPOINT_URL}/bank-transfers`, payload);
       invalidateCache('/bank-accounts');
       invalidateCache('/bank-transfers');
       invalidateCache('/expense');
       if (Array.isArray(res.data?.balances)) {
         setAccounts(res.data.balances);
       }
-      await fetchAccounts();
-      toast.success(res.data?.message || 'Deposit / Top-Up recorded.');
       handleCloseDeposit();
+      await fetchAccounts();
+      toast.success(res.data?.message || (editingTransferId ? 'Deposit / Transfer updated.' : 'Deposit / Top-Up recorded.'));
     } catch (err) {
-      toast.error(err?.response?.data?.message || 'Failed to record deposit / top-up.');
+      toast.error(err?.response?.data?.message || 'Failed to save deposit / top-up.');
     } finally {
       setDepositSaving(false);
     }
@@ -689,7 +740,12 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                           {tr.Create?.person || 'Admin'}
                         </TableCell>
                         {canManage && (
-                          <TableCell align="center">
+                          <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
+                            <Tooltip title="Edit Deposit / Transfer">
+                              <IconButton size="small" onClick={() => handleOpenEditTransfer(tr)}>
+                                <EditIcon fontSize="small" sx={{ color: '#1e3a8a', fontSize: 16 }} />
+                              </IconButton>
+                            </Tooltip>
                             <Tooltip title="Delete / Reverse Deposit">
                               <IconButton size="small" onClick={() => handleDeleteTransfer(tr)}>
                                 <DeleteIcon fontSize="small" sx={{ color: '#dc2626', fontSize: 16 }} />
@@ -707,9 +763,22 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
         </Box>
       )}
 
-      {/* + Deposit / Top-Up Modal (Rule 176 — Desktop/Web & Mobile) */}
-      <Modal open={depositOpen} onClose={handleCloseDeposit}>
-        <Box sx={{ ...modalStyle, width: { xs: '95vw', sm: 620 } }}>
+      {/* + Deposit / Top-Up & Edit Transfer Dialog (Rule 176 & Rule 178 — Electron Focus-Safe) */}
+      <Dialog
+        open={depositOpen}
+        onClose={handleCloseDeposit}
+        fullWidth
+        maxWidth="sm"
+        disableEnforceFocus
+        disableRestoreFocus
+        PaperProps={{
+          sx: {
+            borderRadius: '12px',
+            boxShadow: '0 20px 50px rgba(15, 23, 42, 0.25)',
+          },
+        }}
+      >
+        <DialogContent sx={{ p: 3 }}>
           <Box
             sx={{
               display: 'flex',
@@ -717,13 +786,15 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
               alignItems: 'center',
               pb: 1.5,
               mb: 2,
-              borderBottom: '2px solid #15803d',
+              borderBottom: `2px solid ${editingTransferId ? '#1e3a8a' : '#15803d'}`,
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <DepositIcon sx={{ color: '#15803d' }} />
-              <Typography variant="h6" sx={{ fontWeight: 800, color: '#15803d' }}>
-                Deposit / Top-Up Bank or Mobile Money
+              <DepositIcon sx={{ color: editingTransferId ? '#1e3a8a' : '#15803d' }} />
+              <Typography variant="h6" sx={{ fontWeight: 800, color: editingTransferId ? '#1e3a8a' : '#15803d' }}>
+                {editingTransferId
+                  ? `Edit Deposit / Transfer — ${editingTransferNumber}`
+                  : 'Deposit / Top-Up Bank or Mobile Money'}
               </Typography>
             </Box>
             <IconButton onClick={handleCloseDeposit} size="small">
@@ -789,6 +860,8 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                   fullWidth
                   size="small"
                   type="number"
+                  autoFocus={selectedDepositAcct?.supportedCurrencies !== 'FC'}
+                  inputRef={amountUsdInputRef}
                   inputProps={{ step: '0.01', min: 0 }}
                   label="Amount ($)"
                   disabled={selectedDepositAcct?.supportedCurrencies === 'FC'}
@@ -801,6 +874,8 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                   fullWidth
                   size="small"
                   type="number"
+                  autoFocus={selectedDepositAcct?.supportedCurrencies === 'FC'}
+                  inputRef={amountFcInputRef}
                   inputProps={{ step: '1', min: 0 }}
                   label="Amount (FC)"
                   disabled={selectedDepositAcct?.supportedCurrencies === 'USD'}
@@ -895,18 +970,28 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                   type="submit"
                   variant="contained"
                   disabled={depositSaving || (depositGrossUSD <= 0 && depositGrossFC <= 0)}
-                  sx={{ bgcolor: '#15803d', '&:hover': { bgcolor: '#166534' }, textTransform: 'none', fontWeight: 700, px: 3 }}
+                  sx={{
+                    bgcolor: editingTransferId ? '#1e3a8a' : '#15803d',
+                    '&:hover': { bgcolor: editingTransferId ? '#172554' : '#166534' },
+                    textTransform: 'none',
+                    fontWeight: 700,
+                    px: 3,
+                  }}
                 >
-                  {depositSaving ? 'Recording...' : 'Confirm Deposit'}
+                  {depositSaving
+                    ? 'Saving...'
+                    : editingTransferId
+                    ? 'Save Changes'
+                    : 'Confirm Deposit'}
                 </Button>
               </Grid>
             </Grid>
           </form>
-        </Box>
-      </Modal>
+        </DialogContent>
+      </Dialog>
 
       {/* Add / Edit Account Modal */}
-      <Modal open={modalOpen} onClose={handleClose}>
+      <Modal open={modalOpen} onClose={handleClose} disableEnforceFocus disableRestoreFocus>
         <Box sx={modalStyle}>
           <Box
             sx={{
