@@ -3,6 +3,7 @@ const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter, isMasterOrCEO } = require("../Middleware/auth");
 const { resolveNormalizedUnitCostUSD, evaluatePurchaseLinePriceGuard } = require("../utils/purchasePriceGuard");
+const { buildExactProjectCodeRegex, buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -902,14 +903,24 @@ Route.route("/itemOut", cors(corsOptionsDelegate)).get(
           );
         }
         if (req.query.projectName) {
-          const rawName = req.query.projectName.trim();
-          const escapedName = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          orConditions.push(
-            { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
-            { 'reference.referenceName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'reference': new RegExp('^' + escapedName + '$', 'i') }
-          );
+          const rawName = String(req.query.projectName).trim();
+          if (rawName && rawName !== 'null' && rawName !== 'undefined') {
+            const escapedName = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const nameCond = {
+              $or: [
+                { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
+                { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
+                { 'reference.referenceName': new RegExp('^' + escapedName + '$', 'i') },
+                { 'reference': new RegExp('^' + escapedName + '$', 'i') }
+              ]
+            };
+            // Rule 180: Legacy exact-name fallback ONLY when no explicit reference._id / projectName._id exists
+            if (pIds.length > 0) {
+              orConditions.push({ $and: [buildMissingFieldCondition('reference._id'), buildMissingFieldCondition('projectName._id'), nameCond] });
+            } else {
+              orConditions.push(nameCond);
+            }
+          }
         }
         if (orConditions.length > 0) {
           filter['$or'] = orConditions;
@@ -1069,14 +1080,24 @@ Route.route("/itemReturn", cors(corsOptionsDelegate)).get(
           );
         }
         if (req.query.projectName) {
-          const rawName = req.query.projectName.trim();
-          const escapedName = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          orConditions.push(
-            { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
-            { 'reference.referenceName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'reference': new RegExp('^' + escapedName + '$', 'i') }
-          );
+          const rawName = String(req.query.projectName).trim();
+          if (rawName && rawName !== 'null' && rawName !== 'undefined') {
+            const escapedName = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const nameCond = {
+              $or: [
+                { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
+                { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
+                { 'reference.referenceName': new RegExp('^' + escapedName + '$', 'i') },
+                { 'reference': new RegExp('^' + escapedName + '$', 'i') }
+              ]
+            };
+            // Rule 180: Legacy exact-name fallback ONLY when no explicit reference._id / projectName._id exists
+            if (pIds.length > 0) {
+              orConditions.push({ $and: [buildMissingFieldCondition('reference._id'), buildMissingFieldCondition('projectName._id'), nameCond] });
+            } else {
+              orConditions.push(nameCond);
+            }
+          }
         }
         if (orConditions.length > 0) {
           filter['$or'] = orConditions;
@@ -1231,28 +1252,33 @@ Route.route("/itemPurchase", cors(corsOptionsDelegate)).get(
             { 'reference': { $in: allRefIds } }
           );
         }
+        const noExplicitIdGuards = allRefIds.length > 0
+          ? [buildMissingFieldCondition('projectName._id'), buildMissingFieldCondition('reference._id'), buildMissingFieldCondition('POID')]
+          : [];
         if (req.query.projectName) {
           const rawName = String(req.query.projectName).trim();
           if (rawName && rawName !== 'null' && rawName !== 'undefined') {
             const escapedName = rawName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            orConditions.push(
-              { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
-              { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
-              { 'projectName': new RegExp('^' + escapedName + '$', 'i') }
-            );
-            if (rawName.length >= 3) {
-              orConditions.push({ 'description': new RegExp(escapedName, 'i') });
-            }
+            const nameCond = {
+              $or: [
+                { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
+                { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
+                { 'projectName': new RegExp('^' + escapedName + '$', 'i') }
+              ]
+            };
+            orConditions.push(noExplicitIdGuards.length > 0 ? { $and: [...noExplicitIdGuards, nameCond] } : nameCond);
           }
         }
-        const pNum = Number(req.query.projectNumber);
-        if (!isNaN(pNum) && pNum > 0) {
-          const pNumRegex = new RegExp(`\\bP-?0*${pNum}\\b`, 'i');
-          orConditions.push(
-            { 'description': pNumRegex },
-            { 'projectName.projectName': pNumRegex },
-            { 'projectName': pNumRegex }
-          );
+        const pNumRegex = buildExactProjectCodeRegex(req.query.projectNumber);
+        if (pNumRegex) {
+          const codeCond = {
+            $or: [
+              { 'description': pNumRegex },
+              { 'projectName.projectName': pNumRegex },
+              { 'projectName': pNumRegex }
+            ]
+          };
+          orConditions.push(noExplicitIdGuards.length > 0 ? { $and: [...noExplicitIdGuards, codeCond] } : codeCond);
         }
         if (orConditions.length > 0) {
           filter['$or'] = orConditions;

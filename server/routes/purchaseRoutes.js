@@ -7,6 +7,7 @@ function branchFilter(req) {
 }
 const { authenticate } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
+const { buildStrictPurchaseProjectFilter } = require("../utils/projectIsolationUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -217,42 +218,14 @@ Route.route("/purchase", cors(corsOptionsDelegate)).get(
           filter.branchId = req.query.branchId;
         }
       }
-      const cleanProjectId = cleanParamString(req.query.projectId);
-      const cleanProjectName = cleanParamString(req.query.projectName);
-      const cleanProjectNumber = cleanParamString(req.query.projectNumber);
-
-      if (cleanProjectId || cleanProjectName || cleanProjectNumber) {
-        let pConditions = [];
-        if (cleanProjectId) {
-          const objectId = toSafeObjectId(cleanProjectId);
-          const pIds = objectId ? [cleanProjectId, objectId] : [cleanProjectId];
-          pConditions.push(
-            { 'projectName._id': { $in: pIds } },
-            { 'ReferenceName2': { $in: pIds } },
-            { 'projectName': { $in: pIds } }
-          );
-        }
-        if (cleanProjectName) {
-          const escapedName = cleanProjectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          pConditions.push(
-            { 'projectName.projectName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'projectName.name': new RegExp('^' + escapedName + '$', 'i') },
-            { 'projectName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'ReferenceName': new RegExp('^' + escapedName + '$', 'i') }
-          );
-        }
-        if (cleanProjectNumber) {
-          const pNum = Number(cleanProjectNumber);
-          if (!isNaN(pNum)) {
-            pConditions.push(
-              { 'ReferenceName': 'P-' + String(pNum).padStart(6, '0') },
-              { 'ReferenceName': 'P-' + pNum }
-            );
-          }
-        }
-        if (pConditions.length > 0) {
-          andConditions.push({ $or: pConditions });
-        }
+      // Rule 180: Strict 1-to-1 project isolation (never cross-match by bare numeric suffix, customerName, or conflicting projectId)
+      const strictProjFilter = buildStrictPurchaseProjectFilter({
+        projectId: req.query.projectId,
+        projectName: req.query.projectName,
+        projectNumber: req.query.projectNumber
+      });
+      if (strictProjFilter) {
+        andConditions.push(strictProjFilter);
       }
       if (andConditions.length === 1) {
         Object.assign(filter, andConditions[0]);

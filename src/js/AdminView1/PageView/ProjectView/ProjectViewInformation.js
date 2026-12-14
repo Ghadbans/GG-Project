@@ -274,7 +274,20 @@ function ProjectViewInformation() {
       const pNameQuery = targetPName ? `&projectName=${encodeURIComponent(targetPName)}` : '';
       const pNumQuery = targetPNum ? `&projectNumber=${targetPNum}` : '';
       const resPurchases = await axios.get(`${ENDPOINT_URL}/purchase?summary=true${pIdQuery}${pNameQuery}${pNumQuery}`);
-      const relatedPurchases = resPurchases.data?.data || [];
+      // Rule 180: Strict 1-to-1 project isolation — reject any PO whose explicit projectName._id belongs to another project
+      const rawPurchases = resPurchases.data?.data || [];
+      const relatedPurchases = rawPurchases.filter((po) => {
+        if (!po) return false;
+        const poProjId = String(
+          typeof po.projectName === 'object' && po.projectName !== null
+            ? (po.projectName._id || '')
+            : (typeof po.projectName === 'string' && /^[a-f0-9]{24}$/i.test(po.projectName.trim()) ? po.projectName.trim() : '')
+        ).trim();
+        if (poProjId && /^[a-f0-9]{24}$/i.test(poProjId) && safeTargetId) {
+          return poProjId === safeTargetId;
+        }
+        return true;
+      });
       const projectPurchaseIds = [...new Set(relatedPurchases.map(p => p._id).map(v => String(v || '').trim()).filter(isCleanId))];
       const linkedInvoiceAndRefIds = [...new Set(
         relatedPurchases
@@ -322,7 +335,20 @@ function ProjectViewInformation() {
         axios.get(`${ENDPOINT_URL}/expense?summary=true&projectId=${targetId}${pNameQuery}`)
       ]);
       setCategories(resExpCat.data?.data || []);
-      setExpensesInfo((resExpenses.data?.data || []).map((row) => ({
+      // Rule 180: Strict 1-to-1 project isolation for Daily Expenses (never mix expenses from another project's _id)
+      const safeExpTargetId = isCleanId(targetId) ? String(targetId).trim() : '';
+      const rawExpenses = (resExpenses.data?.data || []).filter((row) => {
+        const expProjId = String(
+          typeof row?.accountNameInfo === 'object' && row?.accountNameInfo !== null
+            ? (row.accountNameInfo._id || '')
+            : (typeof row?.accountNameInfo === 'string' && /^[a-f0-9]{24}$/i.test(row.accountNameInfo.trim()) ? row.accountNameInfo.trim() : '')
+        ).trim();
+        if (expProjId && /^[a-f0-9]{24}$/i.test(expProjId) && safeExpTargetId) {
+          return expProjId === safeExpTargetId;
+        }
+        return true;
+      });
+      setExpensesInfo(rawExpenses.map((row) => ({
         _id: row._id,
         category: row.expenseCategory?.expensesCategory || (typeof row.expenseCategory === 'string' ? row.expenseCategory : ''),
         total: row.total,
@@ -435,20 +461,26 @@ const isItemMatch = (item1, item2) => {
         axios.get(`${ENDPOINT_URL}/itemPurchase?projectId=${targetId}${pNameQuery}${pNumQuery}`)
       ]);
 
+      // Rule 180: Strict 1-to-1 project isolation on Item Out / Item Return / Item Purchase movements
       const isMatchingProjectOrPurchase = (row) => {
         if (!row) return false;
-        const refId = String(row.reference?._id || row.reference || row.POID || row.projectName?._id || row.projectName || '');
-        if (refId && String(targetId) && refId === String(targetId)) return true;
+        const safeTarget = String(targetId || '').trim();
+        const refId = String(row.reference?._id || row.reference || row.POID || row.projectName?._id || row.projectName || '').trim();
+        if (refId && /^[a-f0-9]{24}$/i.test(refId)) {
+          return Boolean(safeTarget && refId === safeTarget);
+        }
 
         const pName = targetPName || '';
-        const pNum = targetPNum || 0;
+        const pNum = Number(targetPNum) || 0;
 
-        const rowPName = String(row.projectName?.projectName || row.projectName?.name || (typeof row.projectName === 'string' ? row.projectName : '') || '');
+        const rowPName = String(row.projectName?.projectName || row.projectName?.name || (typeof row.projectName === 'string' ? row.projectName : '') || '').trim();
         if (pName && rowPName && cleanStr(rowPName) === cleanStr(pName)) return true;
 
-        const desc = cleanStr(row.description || rowPName || '');
-        if (pName && cleanStr(pName).length >= 4 && desc.includes(cleanStr(pName))) return true;
-        if (pNum && (desc.includes(`p${pNum}`) || desc.includes(`p-${pNum}`))) return true;
+        // Legacy fallback ONLY with explicit `P-000XXX` / `P-XXX` prefix (never bare numeric suffix or `PUR-XXX` or substring match)
+        const rawDesc = String(row.description || rowPName || '');
+        if (pNum > 0 && new RegExp(`(^|[^A-Za-z0-9])P-0*${pNum}(?![0-9])`, 'i').test(rawDesc)) {
+          return true;
+        }
         return false;
       };
 

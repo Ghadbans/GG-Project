@@ -1832,6 +1832,124 @@ async function runTests() {
     );
   }
 
+  // Group 2ah: Strict 1-to-1 Project Isolation (projectId / P-000XXX) (Rule 180)
+  console.log('\n[Group 2ah: Strict 1-to-1 Project Isolation (projectId / P-000XXX) (Rule 180)]');
+  {
+    const {
+      buildExactProjectCodeRegex,
+      buildStrictPurchaseProjectFilter,
+      buildStrictExpenseProjectFilter,
+      purchaseBelongsToProject,
+      expenseBelongsToProject
+    } = require('../server/utils/projectIsolationUtils');
+
+    const p159 = {
+      projectId: '6a468800fcaf2e6570c8988b',
+      projectName: 'KREAM | PHASE DECOR RENOVATION',
+      projectNumber: 159
+    };
+    const p178 = {
+      projectId: '6a9713b2726da7d2897b5040',
+      projectName: 'KREAM | AIR-CONDITIONER',
+      projectNumber: 178
+    };
+
+    // (a) P-000159 must NEVER match PUR-000159 by numeric suffix alone
+    const pur159OtherProject = {
+      _id: '6a50a9ea869cd81fa802d132',
+      purchaseNumber: 159,
+      purchaseName: 'PUR-000159',
+      ReferenceName: 'PUR-000159',
+      projectName: { _id: '6a50a989869cd81fa802d12f', projectName: 'ELECTRIC ROOM CONSTRUCTION' }
+    };
+    const pur157ValidP159 = {
+      _id: '6a4fcce5adf4aa8c0bd0c4f9',
+      purchaseNumber: 157,
+      purchaseName: 'PUR-000157',
+      projectName: { _id: '6a468800fcaf2e6570c8988b', projectName: 'KREAM | PHASE DECOR RENOVATION' }
+    };
+    assert(
+      purchaseBelongsToProject(pur159OtherProject, p159) === false,
+      'P-000159 NEVER matches PUR-000159 from another project by numeric suffix alone'
+    );
+    assert(
+      purchaseBelongsToProject(pur157ValidP159, p159) === true,
+      'P-000159 matches its own authoritative PUR-000157 by projectName._id'
+    );
+
+    const p159Regex = buildExactProjectCodeRegex(159);
+    assert(
+      p159Regex.test('P-000159') &&
+      p159Regex.test('Project P-159 materials') &&
+      !p159Regex.test('PUR-000159') &&
+      !p159Regex.test('IP-000159') &&
+      !p159Regex.test('P-0001590') &&
+      !p159Regex.test('159'),
+      'buildExactProjectCodeRegex(159) matches P-000159/P-159 and rejects PUR-000159, IP-000159, P-0001590, and bare 159'
+    );
+
+    // (b) Multiple projects under the same client (KREAM RESTAURANT) never mix POs or Daily Expenses
+    const purKream178 = {
+      _id: '6a9713b2726da7d2897b5099',
+      purchaseNumber: 175,
+      purchaseName: 'PUR-000175',
+      customerName: { _id: '65c71b99943fe854a395a5bd', customerName: 'KREAM RESTAURANT' },
+      projectName: { _id: p178.projectId, projectName: p178.projectName }
+    };
+    assert(
+      purchaseBelongsToProject(purKream178, p159) === false &&
+      purchaseBelongsToProject(purKream178, p178) === true,
+      'Same-client KREAM projects (P-000159 vs P-000178) never mix Purchase Orders'
+    );
+
+    const expKream178 = {
+      _id: '6a9713b2726da7d2897b5111',
+      accountName: 'Project',
+      accountNameInfo: { _id: p178.projectId, name: p178.projectName },
+      total: 100
+    };
+    const expKream159 = {
+      _id: '6a468800fcaf2e6570c89999',
+      accountName: 'Project',
+      accountNameInfo: { _id: p159.projectId, name: p159.projectName },
+      total: 411.95
+    };
+    assert(
+      expenseBelongsToProject(expKream178, p159) === false &&
+      expenseBelongsToProject(expKream159, p159) === true &&
+      expenseBelongsToProject(expKream178, p178) === true,
+      'Same-client KREAM projects (P-000159 vs P-000178) never mix Daily Expenses'
+    );
+
+    // Verify backend filters enforce legacy-only guard when projectId is provided
+    const purFilter = buildStrictPurchaseProjectFilter(p159);
+    const expFilter = buildStrictExpenseProjectFilter(p159);
+    assert(
+      JSON.stringify(purFilter).includes('projectName._id') &&
+      JSON.stringify(purFilter).includes('$exists') &&
+      JSON.stringify(expFilter).includes('accountNameInfo._id') &&
+      JSON.stringify(expFilter).includes('$exists'),
+      'Backend purchase & expense project filters restrict name/P-code fallback strictly to legacy docs missing projectId'
+    );
+
+    // Verify backend routes & frontend ProjectViewInformation.js wire Rule 180 strict isolation
+    const purRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+    const expRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/expenseRoutes.js'), 'utf8');
+    const itemRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+    const projViewSrc180 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'),
+      'utf8'
+    );
+    assert(
+      purRouteSrc.includes('buildStrictPurchaseProjectFilter') &&
+      expRouteSrc.includes('buildStrictExpenseProjectFilter') &&
+      itemRouteSrc.includes('buildExactProjectCodeRegex') &&
+      !projViewSrc180.includes('desc.includes(`p${pNum}`)') &&
+      !projViewSrc180.includes('desc.includes(cleanStr(pName))'),
+      'purchaseRoutes, expenseRoutes, itemRoutes, and ProjectViewInformation.js enforce Rule 180 strict project isolation with zero loose substring/suffix matching'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

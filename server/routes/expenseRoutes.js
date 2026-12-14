@@ -12,6 +12,7 @@ function branchFilter(req) {
 }
 const { authenticate, isMasterOrCEO } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
+const { buildStrictExpenseProjectFilter } = require("../utils/projectIsolationUtils");
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const { getUtcDayRange } = require("../utils/cashUtils");
 const cors = require("cors");
@@ -290,30 +291,15 @@ Route.route("/expense", cors(corsOptionsDelegate)).get(
       const summary = req.query.summary === 'true';
       const projection = {};
       const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
-      const cleanProjectId = cleanParamString(req.query.projectId);
-      const cleanProjectName = cleanParamString(req.query.projectName);
       const cleanMaintenanceId = cleanParamString(req.query.maintenanceId);
 
-      if (cleanProjectId || cleanProjectName) {
-        let eConditions = [];
-        if (cleanProjectId) {
-          const objectId = toSafeObjectId(cleanProjectId);
-          const pIds = objectId ? [cleanProjectId, objectId] : [cleanProjectId];
-          eConditions.push(
-            { 'accountNameInfo._id': { $in: pIds } },
-            { 'accountNameInfo': { $in: pIds } }
-          );
-        }
-        if (cleanProjectName) {
-          const escapedName = cleanProjectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          eConditions.push(
-            { 'accountNameInfo.name': new RegExp('^' + escapedName + '$', 'i') },
-            { 'accountName': new RegExp('^' + escapedName + '$', 'i') }
-          );
-        }
-        if (eConditions.length > 0) {
-          filter['$or'] = eConditions;
-        }
+      // Rule 180: Strict 1-to-1 project isolation for Daily Expenses (authoritative accountNameInfo._id first; legacy name fallback only when _id is missing)
+      const strictExpenseProjFilter = buildStrictExpenseProjectFilter({
+        projectId: req.query.projectId,
+        projectName: req.query.projectName
+      });
+      if (strictExpenseProjFilter) {
+        Object.assign(filter, strictExpenseProjFilter);
       }
       if (cleanMaintenanceId) {
         const objectId = toSafeObjectId(cleanMaintenanceId);

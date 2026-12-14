@@ -1693,7 +1693,16 @@ function ProjectViewInformation() {
         var pNameQuery = targetPName ? "&projectName=".concat(encodeURIComponent(targetPName)) : '';
         var pNumQuery = targetPNum ? "&projectNumber=".concat(targetPNum) : '';
         var resPurchases = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/purchase?summary=true").concat(pIdQuery).concat(pNameQuery).concat(pNumQuery));
-        var relatedPurchases = ((_resPurchases$data = resPurchases.data) === null || _resPurchases$data === void 0 ? void 0 : _resPurchases$data.data) || [];
+        // Rule 180: Strict 1-to-1 project isolation — reject any PO whose explicit projectName._id belongs to another project
+        var rawPurchases = ((_resPurchases$data = resPurchases.data) === null || _resPurchases$data === void 0 ? void 0 : _resPurchases$data.data) || [];
+        var relatedPurchases = rawPurchases.filter(po => {
+          if (!po) return false;
+          var poProjId = String(typeof po.projectName === 'object' && po.projectName !== null ? po.projectName._id || '' : typeof po.projectName === 'string' && /^[a-f0-9]{24}$/i.test(po.projectName.trim()) ? po.projectName.trim() : '').trim();
+          if (poProjId && /^[a-f0-9]{24}$/i.test(poProjId) && safeTargetId) {
+            return poProjId === safeTargetId;
+          }
+          return true;
+        });
         var projectPurchaseIds = [...new Set(relatedPurchases.map(p => p._id).map(v => String(v || '').trim()).filter(isCleanId))];
         var linkedInvoiceAndRefIds = [...new Set(relatedPurchases.flatMap(p => [p.ReferenceName2, p.ReferenceName]).map(v => typeof v === 'object' && v !== null ? v._id : v).map(v => String(v || '').trim()).filter(v => isCleanId(v) && /^[a-f0-9]{24}$/i.test(v)))];
         var projectPurchaseNames = [...new Set(relatedPurchases.flatMap(p => [p.purchaseName, p.purchaseNumber !== undefined && p.purchaseNumber !== null ? "PUR-".concat(String(p.purchaseNumber).padStart(6, '0')) : null, p.purchaseNumber !== undefined && p.purchaseNumber !== null ? "PUR-00".concat(p.purchaseNumber) : null]).map(v => String(v || '').trim()).filter(isCleanId))];
@@ -1732,7 +1741,16 @@ function ProjectViewInformation() {
           resExpCat = _yield$Promise$all6[0],
           resExpenses = _yield$Promise$all6[1];
         setCategories(((_resExpCat$data = resExpCat.data) === null || _resExpCat$data === void 0 ? void 0 : _resExpCat$data.data) || []);
-        setExpensesInfo((((_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.data) || []).map(row => {
+        // Rule 180: Strict 1-to-1 project isolation for Daily Expenses (never mix expenses from another project's _id)
+        var safeExpTargetId = isCleanId(targetId) ? String(targetId).trim() : '';
+        var rawExpenses = (((_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.data) || []).filter(row => {
+          var expProjId = String(typeof (row === null || row === void 0 ? void 0 : row.accountNameInfo) === 'object' && (row === null || row === void 0 ? void 0 : row.accountNameInfo) !== null ? row.accountNameInfo._id || '' : typeof (row === null || row === void 0 ? void 0 : row.accountNameInfo) === 'string' && /^[a-f0-9]{24}$/i.test(row.accountNameInfo.trim()) ? row.accountNameInfo.trim() : '').trim();
+          if (expProjId && /^[a-f0-9]{24}$/i.test(expProjId) && safeExpTargetId) {
+            return expProjId === safeExpTargetId;
+          }
+          return true;
+        });
+        setExpensesInfo(rawExpenses.map(row => {
           var _row$expenseCategory;
           return {
             _id: row._id,
@@ -1859,18 +1877,26 @@ function ProjectViewInformation() {
           resOut = _yield$Promise$all8[0],
           resReturn = _yield$Promise$all8[1],
           resPrec = _yield$Promise$all8[2];
+
+        // Rule 180: Strict 1-to-1 project isolation on Item Out / Item Return / Item Purchase movements
         var isMatchingProjectOrPurchase = row => {
           var _row$reference, _row$projectName, _row$projectName2, _row$projectName3;
           if (!row) return false;
-          var refId = String(((_row$reference = row.reference) === null || _row$reference === void 0 ? void 0 : _row$reference._id) || row.reference || row.POID || ((_row$projectName = row.projectName) === null || _row$projectName === void 0 ? void 0 : _row$projectName._id) || row.projectName || '');
-          if (refId && String(targetId) && refId === String(targetId)) return true;
+          var safeTarget = String(targetId || '').trim();
+          var refId = String(((_row$reference = row.reference) === null || _row$reference === void 0 ? void 0 : _row$reference._id) || row.reference || row.POID || ((_row$projectName = row.projectName) === null || _row$projectName === void 0 ? void 0 : _row$projectName._id) || row.projectName || '').trim();
+          if (refId && /^[a-f0-9]{24}$/i.test(refId)) {
+            return Boolean(safeTarget && refId === safeTarget);
+          }
           var pName = targetPName || '';
-          var pNum = targetPNum || 0;
-          var rowPName = String(((_row$projectName2 = row.projectName) === null || _row$projectName2 === void 0 ? void 0 : _row$projectName2.projectName) || ((_row$projectName3 = row.projectName) === null || _row$projectName3 === void 0 ? void 0 : _row$projectName3.name) || (typeof row.projectName === 'string' ? row.projectName : '') || '');
+          var pNum = Number(targetPNum) || 0;
+          var rowPName = String(((_row$projectName2 = row.projectName) === null || _row$projectName2 === void 0 ? void 0 : _row$projectName2.projectName) || ((_row$projectName3 = row.projectName) === null || _row$projectName3 === void 0 ? void 0 : _row$projectName3.name) || (typeof row.projectName === 'string' ? row.projectName : '') || '').trim();
           if (pName && rowPName && cleanStr(rowPName) === cleanStr(pName)) return true;
-          var desc = cleanStr(row.description || rowPName || '');
-          if (pName && cleanStr(pName).length >= 4 && desc.includes(cleanStr(pName))) return true;
-          if (pNum && (desc.includes("p".concat(pNum)) || desc.includes("p-".concat(pNum)))) return true;
+
+          // Legacy fallback ONLY with explicit `P-000XXX` / `P-XXX` prefix (never bare numeric suffix or `PUR-XXX` or substring match)
+          var rawDesc = String(row.description || rowPName || '');
+          if (pNum > 0 && new RegExp("(^|[^A-Za-z0-9])P-0*".concat(pNum, "(?![0-9])"), 'i').test(rawDesc)) {
+            return true;
+          }
           return false;
         };
         var matchedOut = (((_resOut$data = resOut.data) === null || _resOut$data === void 0 ? void 0 : _resOut$data.data) || []).filter(isMatchingProjectOrPurchase).map(row => _objectSpread(_objectSpread({}, row), {}, {

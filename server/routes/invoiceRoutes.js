@@ -3,6 +3,7 @@ const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
+const { buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -186,22 +187,31 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
             );
           }
         }
+        const legacyInvNoProjIdGuard = cleanProjectId
+          ? { $and: [buildMissingFieldCondition('projectId'), buildMissingFieldCondition('Ref._id')] }
+          : null;
         if (cleanProjectName) {
           const escapedName = cleanProjectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          orConditions.push(
-            { 'Ref.projectName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'ReferenceName': new RegExp('^' + escapedName + '$', 'i') },
-            { 'invoiceSubject': new RegExp('^' + escapedName + '$', 'i') }
-          );
+          const nameCond = {
+            $or: [
+              { 'Ref.projectName': new RegExp('^' + escapedName + '$', 'i') },
+              { 'ReferenceName': new RegExp('^' + escapedName + '$', 'i') },
+              { 'invoiceSubject': new RegExp('^' + escapedName + '$', 'i') }
+            ]
+          };
+          orConditions.push(legacyInvNoProjIdGuard ? { $and: [legacyInvNoProjIdGuard, nameCond] } : nameCond);
         }
         if (cleanProjectNumber) {
           const pNum = Number(cleanProjectNumber);
-          if (!isNaN(pNum)) {
-            orConditions.push(
-              { 'ReferenceName': 'P-' + String(pNum).padStart(6, '0') },
-              { 'ReferenceName': 'P-00' + pNum },
-              { 'ReferenceName': 'P-' + pNum }
-            );
+          if (!isNaN(pNum) && pNum > 0) {
+            const codeCond = {
+              $or: [
+                { 'ReferenceName': 'P-' + String(pNum).padStart(6, '0') },
+                { 'ReferenceName': 'P-00' + pNum },
+                { 'ReferenceName': 'P-' + pNum }
+              ]
+            };
+            orConditions.push(legacyInvNoProjIdGuard ? { $and: [legacyInvNoProjIdGuard, codeCond] } : codeCond);
           }
         }
         if (orConditions.length > 0) {
