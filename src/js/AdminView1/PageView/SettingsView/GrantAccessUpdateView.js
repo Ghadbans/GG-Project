@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import '../Chartview.css'
 import SidebarDashE3 from '../../../component/SidebarDashE3'
 import SearchIcon from '@mui/icons-material/Search';
@@ -161,6 +161,7 @@ function GrantAccessUpdateView() {
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
+  const memoBranchOptions = useMemo(() => (Array.isArray(branchOptions) ? branchOptions : []), [branchOptions]);
 
   useEffect(() => {
     const fetchBranches = async () => {
@@ -546,7 +547,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                     <Typography variant="h6" sx={{ mb: 2 }}>Assigned Branches:</Typography>
                     <Autocomplete
                       multiple
-                      options={branchOptions}
+                      options={memoBranchOptions}
                       value={branches}
                       onChange={(event, newValue) => {
                         setBranches(newValue);

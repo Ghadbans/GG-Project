@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import SideMaintenance from '../../../component/SideMaintenance';
 import '../../view.css';
 import '../Chartview.css';
@@ -265,6 +265,17 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
     }
 
   };
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
+
+                <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                  {children}
+                  <div>
+                    <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                      ADD NEW Unit
+                    </button>
+                  </div>
+                </Box>
+              ), [user?.data?.role]);
   return (
     <div>
       <form onSubmit={handleSubmit}>
@@ -314,17 +325,7 @@ const ItemFormView2 = ({ onCreateOption, onClose }) => {
               getOptionLabel={(Option) => Option.itemUnit.toUpperCase()}
               onChange={(e, newValue) => setUnit(newValue)}
               sx={{ width: '100%', backgroundColor: 'white' }}
-              PaperComponent={({ children, ...other }) => (
-
-                <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                  {children}
-                  <div>
-                    <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                      ADD NEW Unit
-                    </button>
-                  </div>
-                </Box>
-              )}
+              PaperComponent={AutoPaper1}
               renderInput={(params) => <TextField {...params} label="Unit" required />}
             />
           </Grid>

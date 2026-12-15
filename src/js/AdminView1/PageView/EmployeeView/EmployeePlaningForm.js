@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
 import '../Chartview.css';
@@ -168,11 +168,13 @@ function EmployeePlaningForm() {
   const [employeeAttendance, setEmployeeAttendance] = useState([]);
   const [employee, setEmployee] = useState([]);
   const [projects, setProject] = useState([]);
+  const projectOptions = useMemo(() => (Array.isArray(projects) ? projects : []), [projects]);
   const [projectName, setProjectName] = useState({});
   const [rate, setRate] = useState(0);
   const [employeeArray, setEmployeeArray] = useState([])
   const [planing, setPlaning] = useState([]);
   const [maintenance, setMaintenance] = useState([]);
+  const maintenanceOptions = useMemo(() => (Array.isArray(maintenance) ? maintenance : []), [maintenance]);
   const [inputValue2, setInputValue2] = React.useState('');
   useEffect(() => {
     const fetchEmployee = async () => {
@@ -473,7 +475,7 @@ function EmployeePlaningForm() {
                   {
                     reason === "Project" && (
                       <Autocomplete
-                        options={projects}
+                        options={projectOptions}
                         getOptionLabel={(option) => 'P-' + String(option?.projectNumber || '').padStart(6, '0') + ' | ' + (option?.projectName || '')}
                         renderOption={(props, option) => {
                           const cust = typeof option?.customerName === 'object' ? (option?.customerName?.customerName || option?.customerName?.Customer || '') : (option?.customerName || '');
@@ -507,7 +509,7 @@ function EmployeePlaningForm() {
                   {
                     reason === "Maintenance" && (
                       <Autocomplete
-                        options={maintenance}
+                        options={maintenanceOptions}
                         getOptionLabel={(option) => option?.serviceName || ''}
                         renderOption={(props, option) => {
                           const cust = typeof option?.customerName === 'object' ? (option?.customerName?.customerName || option?.customerName?.Customer || '') : (option?.customerName || '');

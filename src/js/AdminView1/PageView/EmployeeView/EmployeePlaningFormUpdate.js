@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
 import '../Chartview.css';
@@ -169,7 +169,9 @@ function EmployeePlaningFormUpdate() {
   const [inputValueProject, setInputValueProject] = React.useState('');
   const [employeeAttendance, setEmployeeAttendance] = useState([]);
   const [employee, setEmployee] = useState([]);
+  const employeeOptions = useMemo(() => (Array.isArray(employee) ? employee : []), [employee]);
   const [projects, setProject] = useState([]);
+  const projectOptions = useMemo(() => (Array.isArray(projects) ? projects : []), [projects]);
   const [employeeName, setEmployeeName] = useState("");
   const [projectName, setProjectName] = useState({});
   const [dayPayUSd, setDayPayUSd] = useState(0);
@@ -182,6 +184,7 @@ function EmployeePlaningFormUpdate() {
   const [reason, setReason] = useState("");
   const [inputValue2, setInputValue2] = React.useState('');
   const [maintenance, setMaintenance] = useState([]);
+  const maintenanceOptions = useMemo(() => (Array.isArray(maintenance) ? maintenance : []), [maintenance]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -463,9 +466,11 @@ function EmployeePlaningFormUpdate() {
                       (
                         <Autocomplete
                           disableClearable
-                          options={employee}
-                          getOptionLabel={(option) => option.employeeName}
-                          renderOption={(props, option) => (<Box {...props} sx={{ backgroundColor: '#f2f2f2' }}>{option.employeeName}</Box>)}
+                          openOnFocus
+                          autoHighlight
+                          options={employeeOptions}
+                          getOptionLabel={(option) => option?.employeeName || ''}
+                          renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName} sx={{ backgroundColor: '#f2f2f2' }}>{option?.employeeName || ''}</Box>)}
                           renderInput={(params) =>
                             <TextField {...params} required
                             />}
@@ -517,9 +522,9 @@ function EmployeePlaningFormUpdate() {
                             :
                             (
                               <Autocomplete
-                                options={projects}
-                                getOptionLabel={(option) => 'P-' + String(option.projectNumber || '').padStart(6, '0') + ' | ' + option.projectName}
-                                renderOption={(props, option) => (<Box {...props}> {'P-' + String(option.projectNumber || '').padStart(6, '0')} | {option.customerName.customerName} | {option.projectName} | {option.description}</Box>)}
+                                options={projectOptions}
+                                getOptionLabel={(option) => 'P-' + String(option?.projectNumber || '').padStart(6, '0') + ' | ' + (option?.projectName || '')}
+                                renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.projectNumber}> {'P-' + String(option?.projectNumber || '').padStart(6, '0')} | {typeof option?.customerName === 'object' ? (option?.customerName?.customerName || option?.customerName?.Customer || '') : (option?.customerName || '')} | {option?.projectName || ''} | {option?.description || ''}</Box>)}
                                 renderInput={(params) => <TextField {...params} label="Project Name" />}
                                 onChange={(e, newValue) => handleChangeProject(newValue ? newValue : 0)}
                                 inputValue={inputValueProject}
@@ -567,7 +572,7 @@ function EmployeePlaningFormUpdate() {
                             :
                             (
                               <Autocomplete
-                                options={maintenance}
+                                options={maintenanceOptions}
                                 getOptionLabel={(option) => option?.serviceName || ''}
                                 renderOption={(props, option) => {
                                   const cust = typeof option?.customerName === 'object' ? (option?.customerName?.customerName || option?.customerName?.Customer || '') : (option?.customerName || '');

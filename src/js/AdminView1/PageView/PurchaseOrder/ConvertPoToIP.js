@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import SideMaintenance2 from '../../../component/SideMaintenance2';
 import '../../view.css';
 import '../Chartview.css';
@@ -848,6 +848,32 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
 
   const tableRows = reason !== 'Other' ? newArray2.map((Item, i) => {
     const related = itemArray.find((row) => row.idRow === Item.idRow)
+    const AutoPaper1 = useCallback(({ children, ...other }) => (
+                    <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
+                      {children}
+                      <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                        ADD NEW Item
+                      </button>
+                    </Box>
+                  ), [user?.data?.role]);
+    const AutoPaper2 = useCallback(({ children, ...other }) => (
+                    <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
+                      {children}
+                      <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                        ADD NEW Item
+                      </button>
+                    </Box>
+                  ), [user?.data?.role]);
+    const AutoPaper3 = useCallback(({ children, ...other }) => (
+                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                              {children}
+                              <div>
+                                <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                  ADD NEW SUPPLIER
+                                </button>
+                              </div>
+                            </Box>
+                          ), [user?.data?.role]);
     return (
       <tr key={Item.idRow}>
         <td ><DragIndicatorRounded /></td>
@@ -912,14 +938,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                         option.itemDescription.toLowerCase().includes(inputValue.toLowerCase())
                     )
                   }}
-                  PaperComponent={({ children, ...other }) => (
-                    <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
-                      {children}
-                      <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                        ADD NEW Item
-                      </button>
-                    </Box>
-                  )}
+                  PaperComponent={AutoPaper1}
                   sx={{ width: '300px', backgroundColor: 'white' }}
                 />
               </div>
@@ -1050,14 +1069,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                         option.itemDescription.toLowerCase().includes(inputValue.toLowerCase())
                     )
                   }}
-                  PaperComponent={({ children, ...other }) => (
-                    <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
-                      {children}
-                      <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                        ADD NEW Item
-                      </button>
-                    </Box>
-                  )}
+                  PaperComponent={AutoPaper2}
                   sx={{ width: '300px', backgroundColor: 'white' }}
                 />
               </div>
@@ -1281,16 +1293,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                               return supp.includes(lower) || store.includes(lower) || desc.includes(lower);
                             })
                           }}
-                          PaperComponent={({ children, ...other }) => (
-                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                              {children}
-                              <div>
-                                <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                  ADD NEW SUPPLIER
-                                </button>
-                              </div>
-                            </Box>
-                          )}
+                          PaperComponent={AutoPaper3}
                           renderInput={(params) => <TextField {...params} label="Manufacturer" required />}
                         />
                       )

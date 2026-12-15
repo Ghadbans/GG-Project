@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
 import '../Chartview.css';
@@ -251,6 +251,13 @@ function PayRollFormView() {
   const [employee, setEmployee] = useState([])
   const employeeOptions = useMemo(() => (Array.isArray(employee) ? employee : []), [employee]);
   const [employeeName, setEmployeeName] = useState({});
+  const selectedEmployeeOption = useMemo(
+    () => employeeOptions.find((e) => e && e._id === employeeName.id) || null,
+    [employeeOptions, employeeName.id]
+  );
+  const userEditedDateRef = useRef(false);
+  const userEditedMonthRef = useRef(false);
+  const lastAttendanceKeyRef = useRef('');
   const [employeeRole, setEmployeeRole] = useState("");
   const [bankName, setBankName] = useState("");
   const [bankNo, setBankNo] = useState("");
@@ -288,8 +295,8 @@ function PayRollFormView() {
         const res = await axios.get(`${ENDPOINT_URL}/get-last-saved-payRoll`);
         const num = res.data && res.data.payNumber ? (parseInt(res.data?.data?.payNumber || res.data?.payNumber || 0)) : 0;
         setPayNumber(num + 1);
-        if (res.data?.payDate) setPayDate(res.data.payDate);
-        if (res.data?.month) setMonth(res.data.month);
+        if (res.data?.payDate && !userEditedDateRef.current) setPayDate(res.data.payDate);
+        if (res.data?.month && !userEditedMonthRef.current) setMonth(res.data.month);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -300,9 +307,10 @@ function PayRollFormView() {
   useEffect(() => {
     const handleFetch = async () => {
       try {
-        const resEmployee = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(resEmployee.data?.data?.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
-        const resPRate = await axios.get(`${ENDPOINT_URL}/paymentRate`);
+        const resEmployee = await cachedGet(`${ENDPOINT_URL}/employee`)
+        const empList = Array.isArray(resEmployee.data?.data) ? resEmployee.data.data : [];
+        setEmployee(empList.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
+        const resPRate = await cachedGet(`${ENDPOINT_URL}/paymentRate`);
         (resPRate.data?.data || []).map((row) => setRate(row.paymentRate));
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -371,10 +379,14 @@ function PayRollFormView() {
         setItemLost(Math.round(sums.lost * 100) / 100);
         setBonus(Math.round(sums.bonus * 100) / 100);
 
-        // Attendance Filtering
-        const attArray = allAttendance.filter(row => row.id === employeeName.id && inRange(row.timeIn));
-        const nbreOfDay = attArray.filter(item => item.observation === 'P' || item.observation === 'H').reduce((sum, item) => sum + (item.daysWN || 0), 0);
-        setDaysW(nbreOfDay);
+        // Attendance Filtering: only overwrite PAID DAYS when employee/period changes (never while typing Rate)
+        const attendanceKey = `${employeeName.id}|${dayjs(month).format('MM/YYYY')}|${weekFrom || ''}|${weekTo || ''}`;
+        if (lastAttendanceKeyRef.current !== attendanceKey) {
+          lastAttendanceKeyRef.current = attendanceKey;
+          const attArray = allAttendance.filter(row => row.id === employeeName.id && inRange(row.timeIn));
+          const nbreOfDay = attArray.filter(item => item.observation === 'P' || item.observation === 'H').reduce((sum, item) => sum + (item.daysWN || 0), 0);
+          setDaysW(nbreOfDay);
+        }
 
         // Determine calculation mode: Prioritize range if both dates are chosen
         const isRangeMode = fromD && toD && fromD.isBefore(toD.add(1, 'day'));
@@ -587,9 +599,10 @@ function PayRollFormView() {
     setErrorOpenModal(false);
   }
   const handleDecision = (decision) => {
-    //Navigate Based on th Decision
+    // Close modal before navigating so no focus/aria-hidden trap remains
     if (decision === 'previous') {
-      window.history.back();
+      setLoadingOpenModal(false);
+      navigate('/PayRollViewAdmin');
     } else if (decision === 'stay') {
       handleClose();
     }
@@ -796,7 +809,7 @@ function PayRollFormView() {
                           name='payDate'
                           label='Date'
                           value={dayjs(payDate)}
-                          onChange={(date) => setPayDate(date)}
+                          onChange={(date) => { userEditedDateRef.current = true; setPayDate(date); }}
                           sx={{ width: '100%', backgroundColor: 'white' }}
                           format='DD/MM/YYYY'
                         />
@@ -812,7 +825,7 @@ function PayRollFormView() {
                           label='Month of Payment'
                           value={dayjs(month)}
                           views={['month', 'year']}
-                          onChange={(date) => setMonth(date)}
+                          onChange={(date) => { userEditedMonthRef.current = true; setMonth(date); }}
                           sx={{ width: '100%', backgroundColor: 'white' }}
                         />
                       </DemoContainer>
@@ -826,8 +839,8 @@ function PayRollFormView() {
                       options={employeeOptions}
                       getOptionLabel={(option) => option?.employeeName || ""}
                       isOptionEqualToValue={(opt, val) => Boolean(opt && val && opt._id === val._id)}
-                      value={employeeOptions.find(e => e._id === employeeName.id) || null}
-                      renderOption={(props, option) => (<Box {...props}>{option.employeeName}</Box>)}
+                      value={selectedEmployeeOption}
+                      renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName}>{option?.employeeName || ""}</Box>)}
                       renderInput={(params) => <TextField {...params} label="Employee Name" required />}
                       onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
                       size='small'
@@ -1124,7 +1137,7 @@ function PayRollFormView() {
                           <td style={{ padding: '5px', border: '1px solid #DDD', textAlign: 'center' }}><TextField
                             required
                             size='small'
-                            id='rate'
+                            id='rate-paid'
                             value={rate !== 0 ? rate : ''}
                             placeholder='Rate'
                             onChange={(e) => setRate(e.target.value)}
@@ -1147,7 +1160,7 @@ function PayRollFormView() {
                           <td style={{ padding: '5px', border: '1px solid #DDD', textAlign: 'center' }}><TextField
                             required
                             size='small'
-                            id='rate'
+                            id='rate-credit'
                             value={rate !== 0 ? rate : ''}
                             placeholder='Rate'
                             onChange={(e) => setRate(e.target.value)}
@@ -1192,7 +1205,7 @@ function PayRollFormView() {
               <p><span className="txt2" style={{ color: 'red' }}>Note :</span> <span className="txt2"> If you stop creating without saving, all your changes will be lost</span></p>  </Grid>
             <br />
             <Grid item xs={6}>
-              <button type='submit' onClick={() => navigate('/PayRollViewAdmin')} className='btnCustomer' style={{ width: '100%' }}>Yes</button>
+              <button type='submit' onClick={() => { setOpen1(false); navigate('/PayRollViewAdmin'); }} className='btnCustomer' style={{ width: '100%' }}>Yes</button>
             </Grid>
             <Grid item xs={6}>
               <button type='submit' onClick={handleCloseBack} className='btnCustomer' style={{ width: '100%' }}>No</button>

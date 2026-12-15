@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css'
 import '../Chartview.css'
@@ -849,6 +849,28 @@ function MaintenanceConvertToInvoice() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
+
+                                                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                                {children}
+                                                                <div>
+                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                    ADD NEW Item
+                                                                  </button>
+                                                                </div>
+                                                              </Box>
+                                                            ), [user?.data?.role]);
+  const AutoPaper2 = useCallback(({ children, ...other }) => (
+
+                                                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                                {children}
+                                                                <div>
+                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                    ADD NEW Item
+                                                                  </button>
+                                                                </div>
+                                                              </Box>
+                                                            ), [user?.data?.role]);
   return (
     <div className='Homeemployee'>
       <Box sx={{ display: 'flex' }}>
@@ -1158,17 +1180,7 @@ function MaintenanceConvertToInvoice() {
                                                             }}
                                                             onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                             size="small"
-                                                            PaperComponent={({ children, ...other }) => (
-
-                                                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                                {children}
-                                                                <div>
-                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                    ADD NEW Item
-                                                                  </button>
-                                                                </div>
-                                                              </Box>
-                                                            )}
+                                                            PaperComponent={AutoPaper1}
                                                             sx={{ width: '470px', backgroundColor: 'white' }}
                                                           />
                                                           <BlackTooltip title="Clear" placement='top'>
@@ -1360,17 +1372,7 @@ function MaintenanceConvertToInvoice() {
                                                             }}
                                                             onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                             size="small"
-                                                            PaperComponent={({ children, ...other }) => (
-
-                                                              <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                                {children}
-                                                                <div>
-                                                                  <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                    ADD NEW Item
-                                                                  </button>
-                                                                </div>
-                                                              </Box>
-                                                            )}
+                                                            PaperComponent={AutoPaper2}
                                                             sx={{ width: '470px', backgroundColor: 'white' }}
                                                           />
                                                           <BlackTooltip title="Clear" placement='top'>

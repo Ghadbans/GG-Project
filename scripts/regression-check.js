@@ -2108,6 +2108,102 @@ async function runTests() {
     );
   }
 
+  // Group 2ak: HashRouter Back-Navigation Focus & More-Submodules Audit (Rule 183)
+  console.log('\n[Group 2ak: HashRouter Back-Navigation Focus & More-Submodules Audit (Rule 183)]');
+  {
+    const appSrc183 = fs.readFileSync(path.join(__dirname, '../src/js/App.js'), 'utf8');
+    assert(
+      appSrc183.includes('location.hash') &&
+      appSrc183.includes("addEventListener('hashchange'") &&
+      appSrc183.includes("addEventListener('popstate'") &&
+      appSrc183.includes('window.electron.restoreFocus()'),
+      'App.js listens to location.hash, hashchange, and popstate for Electron restoreFocus on HashRouter back navigation'
+    );
+
+    const mainSrc183 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+    assert(
+      mainSrc183.includes('targetWin.focus();') &&
+      mainSrc183.includes('targetWin.webContents.focus();') &&
+      mainSrc183.includes('senderWin.focus();') &&
+      mainSrc183.includes('senderWin.webContents.focus();'),
+      'main.js performs full Windows Chromium focus cycle (win.focus() + webContents.focus()) in attachElectronFocusRecovery & restore-focus IPC'
+    );
+
+    assert(
+      mainSrc183.includes("appendSwitch('disable-gpu-shader-disk-cache')") &&
+      mainSrc183.includes("app.on('render-process-gone'") &&
+      mainSrc183.includes("app.on('child-process-gone'") &&
+      !mainSrc183.includes('requestSingleInstanceLock('),
+      'main.js includes GPU shader cache switch + render-process-gone/child-process-gone recovery without requestSingleInstanceLock (preserving multi-window support)'
+    );
+
+    const payrollForm183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollFormView.js'),
+      'utf8'
+    );
+    const payrollUpdate183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/PayRoll/PayRollUpdateFormView.js'),
+      'utf8'
+    );
+    const empForm183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeFormView.js'),
+      'utf8'
+    );
+    const empUpdate183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeUpdateView.js'),
+      'utf8'
+    );
+    const userAccForm183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/UserAccountForm.js'),
+      'utf8'
+    );
+    const grantForm183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'),
+      'utf8'
+    );
+    const grantUpdate183 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'),
+      'utf8'
+    );
+    assert(
+      payrollForm183.includes('employeeOptions = useMemo') &&
+      payrollForm183.includes('selectedEmployeeOption = useMemo') &&
+      payrollForm183.includes('userEditedDateRef') &&
+      payrollForm183.includes('lastAttendanceKeyRef') &&
+      payrollUpdate183.includes('employeeOptions = useMemo') &&
+      empForm183.includes('unitOptions = useMemo') &&
+      empForm183.includes('DepartmentPaper = useCallback') &&
+      empUpdate183.includes('unitOptions = useMemo') &&
+      empUpdate183.includes('DepartmentPaper = useCallback') &&
+      userAccForm183.includes('employeeOptions = useMemo') &&
+      grantForm183.includes('accountOptions = useMemo') &&
+      grantForm183.includes('memoBranchOptions = useMemo') &&
+      grantUpdate183.includes('memoBranchOptions = useMemo'),
+      'PayRoll & More sub-modules (PayRollFormView, PayRollUpdateFormView, Employee, UserAccount, GrantAccess) have memoized Autocomplete options & non-blocking focus safety'
+    );
+
+    const srcDir183 = path.join(__dirname, '../src');
+    const walkSrc183 = (dir, out = []) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walkSrc183(p, out);
+        else if (/\.(js|jsx)$/.test(e.name)) out.push(p);
+      }
+      return out;
+    };
+    const inlinePaperLeft = [];
+    for (const f of walkSrc183(srcDir183)) {
+      const c = fs.readFileSync(f, 'utf8');
+      if (/PaperComponent=\{\s*(?:\(|function)/.test(c)) {
+        inlinePaperLeft.push(path.relative(path.join(__dirname, '..'), f));
+      }
+    }
+    assert(
+      inlinePaperLeft.length === 0,
+      `Zero inline PaperComponent definitions remain across entire src/ codebase (found ${inlinePaperLeft.length}${inlinePaperLeft.length ? ': ' + inlinePaperLeft.slice(0, 5).join(', ') : ''})`
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

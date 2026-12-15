@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css';
 import '../Chartview.css';
@@ -824,6 +824,28 @@ function EstimateConvertToMaintenance() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
+
+                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                          {children}
+                          <div>
+                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={!canCreateCustomer} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                              ADD NEW CUSTOMER
+                            </button>
+                          </div>
+                        </Box>
+                      ), []);
+  const AutoPaper2 = useCallback(({ children, ...other }) => (
+
+                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                            {children}
+                                                            <div>
+                                                              <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                ADD NEW Item
+                                                              </button>
+                                                            </div>
+                                                          </Box>
+                                                        ), []);
   return (
     <div className='Homeemployee'>
       <Box sx={{ display: 'flex' }}>
@@ -937,17 +959,7 @@ function EstimateConvertToMaintenance() {
                       onChange={(e, newValue) => {
                         handleChangeCustomer(newValue);
                       }}
-                      PaperComponent={({ children, ...other }) => (
-
-                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                          {children}
-                          <div>
-                            <button onClick={(e) => handleOpenOpenAutocomplete1(e)} disabled={!canCreateCustomer} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                              ADD NEW CUSTOMER
-                            </button>
-                          </div>
-                        </Box>
-                      )}
+                      PaperComponent={AutoPaper1}
                       renderInput={(params) => <TextField {...params} label="Customer Name" required />}
                     />
                   </Grid>
@@ -1241,17 +1253,7 @@ function EstimateConvertToMaintenance() {
                                                         }}
                                                         onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                         size="small"
-                                                        PaperComponent={({ children, ...other }) => (
-
-                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                            {children}
-                                                            <div>
-                                                              <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={!canCreateItem} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                ADD NEW Item
-                                                              </button>
-                                                            </div>
-                                                          </Box>
-                                                        )}
+                                                        PaperComponent={AutoPaper2}
                                                         sx={{ width: '470px', backgroundColor: 'white' }}
                                                       />
                                                       <BlackTooltip title="Clear" placement='top'>

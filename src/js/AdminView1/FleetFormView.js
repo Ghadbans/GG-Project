@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import './view.css';
 import SidebarDash from '../component/SidebarDash';
 import { NavLink, useNavigate } from 'react-router-dom';
@@ -128,6 +128,7 @@ export default function FleetFormView() {
     }
   };
 
+  const vehicleColorOptions = useMemo(() => STANDARD_VEHICLE_COLORS.map(c => c.name), []);
   return (
     <div style={{ backgroundColor: '#f9f9f9', height: '100vh', width: '100%', overflowX: 'hidden' }}>
       <ToastContainer position="top-center" autoClose={3000} />
@@ -168,7 +169,7 @@ export default function FleetFormView() {
                     freeSolo
                     autoSelect
                     clearOnBlur={false}
-                    options={STANDARD_VEHICLE_COLORS.map(c => c.name)}
+                    options={vehicleColorOptions}
                     value={vehicleColor}
                     onChange={(event, newValue) => {
                       const val = typeof newValue === 'string' ? newValue : (newValue?.name || '');

@@ -212,6 +212,10 @@ function ItemPurchaseUpdateForm() {
   const [projectName, setProjectName] = useState({});
   const [supplier, setSupplier] = useState([]);
   const [autocompleteOptions, setAutocompleteOptions] = useState([]);
+  const availableAutocompleteOptions = useMemo(
+    () => (Array.isArray(autocompleteOptions) ? autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id)) : []),
+    [autocompleteOptions, items]
+  );
   const [autocompleteLoading, setAutocompleteLoading] = useState(false);
   const [autocompleteSearch, setAutocompleteSearch] = useState('');
   const [inputValue2, setInputValue2] = useState('');
@@ -1433,7 +1437,7 @@ function ItemPurchaseUpdateForm() {
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <Autocomplete
                   disableClearable
-                  options={autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id))}
+                  options={availableAutocompleteOptions}
                   getOptionLabel={(option) => (option.itemName || "") + (option.itemBrand ? '/' + option.itemBrand : "")}
                   renderOption={(props, option) => (<Box {...props} sx={{ backgroundColor: '#f2f2f2' }}>{option.itemName + (option.itemBrand ? '/' + option.itemBrand : "")}</Box>)}
                   renderInput={(params) =>
@@ -1565,7 +1569,7 @@ function ItemPurchaseUpdateForm() {
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <Autocomplete
                   disableClearable
-                  options={autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id))}
+                  options={availableAutocompleteOptions}
                   getOptionLabel={(option) => (option.itemName || "") + (option.itemBrand ? '/' + option.itemBrand : "")}
                   renderOption={(props, option) => (<Box {...props} sx={{ backgroundColor: '#f2f2f2' }}>{option.itemName + (option.itemBrand ? '/' + option.itemBrand : "")}</Box>)}
                   renderInput={(params) =>

@@ -1,6 +1,6 @@
 import { cachedGet } from '../../../utils/apiCache';
 import { useDocumentLock } from '../../../hooks/useDocumentLock';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
@@ -1911,6 +1911,17 @@ function MaintenanceOrderUpdate() {
                                   <Draggable key={Item.idRow} draggableId={`droppable${Item.idRow}`} index={i}>
                                     {(provided, snapshot) => {
                                       const related = serviceItem.find((row1) => row1._id === Item.itemName._id)
+                                      const AutoPaper1 = useCallback(({ children, ...other }) => (
+
+                                                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                              {children}
+                                                              <div>
+                                                                <button onClick={(e) => handleOpenOpenAutocomplete2(e)} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                  ADD NEW Item
+                                                                </button>
+                                                              </div>
+                                                            </Box>
+                                                          ), []);
                                       return (
                                         <tr
                                           ref={provided.innerRef}
@@ -1995,17 +2006,7 @@ function MaintenanceOrderUpdate() {
                                                           }}
                                                           onChange={(e, newValue) => handleChangeItem(Item.idRow, newValue)}
                                                           size="small"
-                                                          PaperComponent={({ children, ...other }) => (
-
-                                                            <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                              {children}
-                                                              <div>
-                                                                <button onClick={(e) => handleOpenOpenAutocomplete2(e)} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                  ADD NEW Item
-                                                                </button>
-                                                              </div>
-                                                            </Box>
-                                                          )}
+                                                          PaperComponent={AutoPaper1}
                                                           sx={{ width: '470px', backgroundColor: 'white' }}
                                                         />
                                                         <BlackTooltip title="Clear" placement='top'>

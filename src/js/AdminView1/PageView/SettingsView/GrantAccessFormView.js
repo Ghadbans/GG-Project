@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import '../Chartview.css'
 import SidebarDashE3 from '../../../component/SidebarDashE3'
 import SearchIcon from '@mui/icons-material/Search';
@@ -147,6 +147,7 @@ function GrantAccessFormView() {
     setSideBar(!sideBar);
   };
   const [account, setAccount] = useState([]);
+  const accountOptions = useMemo(() => (Array.isArray(account) ? account : []), [account]);
   const [userName, setUserName] = useState('');
   const [userID, setUserId] = useState('');
   const [modules, setModules] = useState([
@@ -190,6 +191,7 @@ function GrantAccessFormView() {
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
+  const memoBranchOptions = useMemo(() => (Array.isArray(branchOptions) ? branchOptions : []), [branchOptions]);
 
   useEffect(() => {
     const fetchBranches = async () => {
@@ -401,9 +403,11 @@ function GrantAccessFormView() {
                 <Grid item xs={6}>
                   <Autocomplete
                     disableClearable
-                    options={account}
-                    getOptionLabel={(option) => option.employeeName}
-                    renderOption={(props, option) => (<Box {...props}>{option.employeeName}</Box>)}
+                    openOnFocus
+                    autoHighlight
+                    options={accountOptions}
+                    getOptionLabel={(option) => option?.employeeName || ''}
+                    renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName}>{option?.employeeName || ''}</Box>)}
                     renderInput={(params) => <TextField required {...params} label="User Name" />}
                     onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
                     size="small"
@@ -491,7 +495,7 @@ function GrantAccessFormView() {
                     <Typography variant="h6" sx={{ mb: 2 }}>Assigned Branches:</Typography>
                     <Autocomplete
                       multiple
-                      options={branchOptions}
+                      options={memoBranchOptions}
                       value={branches}
                       onChange={(event, newValue) => {
                         setBranches(newValue);

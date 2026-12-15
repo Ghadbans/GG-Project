@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
 import '../Chartview.css';
@@ -217,6 +217,7 @@ function PayRollUpdateFormView() {
   const [daysOpen, setDaysOpen] = useState(0);
   const [Lops, setLops] = useState(0);
   const [employee, setEmployee] = useState([])
+  const employeeOptions = useMemo(() => (Array.isArray(employee) ? employee : []), [employee]);
   const [employeeName, setEmployeeName] = useState({});
   const [employeeRole, setEmployeeRole] = useState("");
   const [bankName, setBankName] = useState("");
@@ -804,9 +805,12 @@ function PayRollUpdateFormView() {
                       ) : (
                         <Autocomplete
                           disableClearable
-                          options={employee}
-                          getOptionLabel={(option) => option.employeeName}
-                          renderOption={(props, option) => (<Box {...props}>{option.employeeName}</Box>)}
+                          openOnFocus
+                          autoHighlight
+                          options={employeeOptions}
+                          getOptionLabel={(option) => option?.employeeName || ""}
+                          isOptionEqualToValue={(opt, val) => Boolean(opt && val && opt._id === val._id)}
+                          renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName}>{option?.employeeName || ""}</Box>)}
                           renderInput={(params) => <TextField {...params} label="Employee Name" required />}
                           onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
                           size='small'

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useState, useEffect } from 'react';
 import { Autocomplete, TextField, IconButton, Modal, Box, Typography, Grid } from '@mui/material';
 import { Edit, Delete, Close } from '@mui/icons-material';
 import axios from 'axios';
@@ -79,6 +79,23 @@ const CategoryAutocomplete = ({ value, onChange, required = true, disabled = fal
 
   const selectedOption = categories.find((c) => c.categoryName === value) || null;
 
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
+          <Box {...other} sx={{ backgroundColor: 'white', marginTop: '10px' }}>
+            {children}
+            <div>
+              <button 
+                type="button"
+                onClick={handleOpenAdd} 
+                onMouseDown={(e) => e.preventDefault()} 
+                className='btnCustomer7' 
+                style={{ width: '100%', padding: '10px', backgroundColor: '#202a5a', color: 'white', border: 'none', cursor: 'pointer' }}
+              >
+                ADD NEW CATEGORY
+              </button>
+            </div>
+          </Box>
+        ), []);
+
   return (
     <>
       <Autocomplete
@@ -110,22 +127,7 @@ const CategoryAutocomplete = ({ value, onChange, required = true, disabled = fal
             </div>
           </li>
         )}
-        PaperComponent={({ children, ...other }) => (
-          <Box {...other} sx={{ backgroundColor: 'white', marginTop: '10px' }}>
-            {children}
-            <div>
-              <button 
-                type="button"
-                onClick={handleOpenAdd} 
-                onMouseDown={(e) => e.preventDefault()} 
-                className='btnCustomer7' 
-                style={{ width: '100%', padding: '10px', backgroundColor: '#202a5a', color: 'white', border: 'none', cursor: 'pointer' }}
-              >
-                ADD NEW CATEGORY
-              </button>
-            </div>
-          </Box>
-        )}
+        PaperComponent={AutoPaper1}
         renderInput={(params) => <TextField {...params} label="Category" required={required} />}
       />
 

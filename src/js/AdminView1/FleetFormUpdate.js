@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import './view.css';
 import SidebarDash from '../component/SidebarDash';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -41,6 +41,15 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 const modalStyle = { position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: 500, bgcolor: 'background.paper', boxShadow: 24, p: 4, borderRadius: '8px' };
 
 export default function FleetFormUpdate() {
+  const vehicleColorOptions = useMemo(() => STANDARD_VEHICLE_COLORS.map(c => c.name), []);
+  const fleetDocTypeOptions = useMemo(() => [
+    "CARTE ROSE (VEHICLE REGISTRATION CARD)",
+    "CONTRÔLE TECHNIQUE (ROADWORTHINESS CERTIFICATE)",
+    "STATIONNEMENT",
+    "VIGNETTE",
+    "ATTESTATION D'ASSURANCE (INSURANCE CERTIFICATE)",
+    "AUTORISATION TRANSPORT (ONLY FOR TRUCKS)"
+  ], []);
   const { id } = useParams();
   const [sideBar, setSideBar] = useState(false);
   const [fleet, setFleet] = useState(null);
@@ -1345,7 +1354,7 @@ export default function FleetFormUpdate() {
             freeSolo
             autoSelect
             clearOnBlur={false}
-            options={STANDARD_VEHICLE_COLORS.map(c => c.name)}
+            options={vehicleColorOptions}
             value={carData.vehicleColor || ''}
             onChange={(event, newValue) => {
               const val = typeof newValue === 'string' ? newValue : (newValue?.name || '');
@@ -1423,14 +1432,7 @@ export default function FleetFormUpdate() {
             <Typography variant="h6" mb={2}>{isEditDoc ? 'Edit Document Payment Log' : 'Add Document Payment Log'}</Typography>
             <Autocomplete
               freeSolo
-              options={[
-                "CARTE ROSE (VEHICLE REGISTRATION CARD)",
-                "CONTRÔLE TECHNIQUE (ROADWORTHINESS CERTIFICATE)",
-                "STATIONNEMENT",
-                "VIGNETTE",
-                "ATTESTATION D'ASSURANCE (INSURANCE CERTIFICATE)",
-                "AUTORISATION TRANSPORT (ONLY FOR TRUCKS)"
-              ]}
+              options={fleetDocTypeOptions}
               value={docData.documentName || ''}
               onChange={(event, newValue) => {
                 setDocData({ ...docData, documentName: newValue || '' });

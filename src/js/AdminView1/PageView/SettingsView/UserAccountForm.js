@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import '../Chartview.css'
 import SidebarDashE3 from '../../../component/SidebarDashE3'
 import SearchIcon from '@mui/icons-material/Search';
@@ -137,6 +137,7 @@ function UserAccountForm() {
   };
 
   const [employee, setEmployee] = useState([])
+  const employeeOptions = useMemo(() => (Array.isArray(employee) ? employee : []), [employee]);
   useEffect(() => {
     const fetchE = async () => {
       try {
@@ -320,9 +321,11 @@ function UserAccountForm() {
                   <Grid item xs={10}>
                     <Autocomplete
                       disableClearable
-                      options={employee}
-                      getOptionLabel={(option) => option.employeeName}
-                      renderOption={(props, option) => (<Box {...props}>{option.employeeName}</Box>)}
+                      openOnFocus
+                      autoHighlight
+                      options={employeeOptions}
+                      getOptionLabel={(option) => option?.employeeName || ''}
+                      renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName}>{option?.employeeName || ''}</Box>)}
                       renderInput={(params) => <TextField {...params} label="User Name" inputProps={{ ...params.inputProps, style: { textTransform: 'none' } }} />}
                       onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
                       size="small"

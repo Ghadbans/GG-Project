@@ -159,6 +159,13 @@ function BlockProductionView() {
 
     const [configs, setConfigs] = useState(null);
     const [factoryProducts, setFactoryProducts] = useState([]);
+    const productTypeOptions = useMemo(() => (
+        factoryProducts.length > 0
+            ? factoryProducts
+                .filter(p => p.isActive !== false || p.name === productionData.blockType)
+                .map(p => p.name)
+            : ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]
+    ), [factoryProducts, productionData.blockType]);
     const [rawRecentProductions, setRawRecentProductions] = useState([]);
     const [allMixerRecords, setAllMixerRecords] = useState([]);
     const [dailyProductions, setDailyProductions] = useState([]);
@@ -626,13 +633,7 @@ function BlockProductionView() {
                                     <Grid item xs={12} sm={4}>
                                         <Autocomplete
                                             fullWidth
-                                            options={
-                                                factoryProducts.length > 0
-                                                    ? factoryProducts
-                                                        .filter(p => p.isActive !== false || p.name === productionData.blockType)
-                                                        .map(p => p.name)
-                                                    : ["Block 50", "Block 33", "Block 20", "Block 15", "Block 10", "Block 14", "Block 12"]
-                                            }
+                                            options={productTypeOptions}
                                             value={productionData.blockType || null}
                                             onChange={(e, newValue) => handlePersonnelChange('blockType', newValue || "")}
                                             renderInput={(params) => <TextField {...params} label="Product" />}

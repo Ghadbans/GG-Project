@@ -73,7 +73,8 @@ function AppLayoutWrapper({ children }) {
   useEffect(() => {
     syncModuleRoute(location.pathname);
 
-    // Electron / Web route-change focus recovery: clear detached activeElement or stale MUI aria-hidden trap
+    // Electron / Web route-change focus recovery (HashRouter pathname + hash + key):
+    // clear detached activeElement or stale MUI aria-hidden trap and restore Electron webContents focus
     const recoverFocus = () => {
       try {
         const rootEl = document.getElementById('root');
@@ -90,11 +91,16 @@ function AppLayoutWrapper({ children }) {
       } catch (_) {}
     };
 
-    const timer = setTimeout(recoverFocus, 35);
-    return () => clearTimeout(timer);
-  }, [location.pathname]);
+    const timer1 = setTimeout(recoverFocus, 35);
+    const timer2 = setTimeout(recoverFocus, 120);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, [location.pathname, location.hash, location.search, location.key]);
 
   useEffect(() => {
+    let navTimer = null;
     const handleVisibilityOrFocus = () => {
       if (document.visibilityState === 'hidden') return;
       try {
@@ -102,15 +108,28 @@ function AppLayoutWrapper({ children }) {
         if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
           rootEl.removeAttribute('aria-hidden');
         }
+        const active = document.activeElement;
+        if (active && active !== document.body && !document.contains(active)) {
+          if (typeof active.blur === 'function') active.blur();
+        }
         if (typeof window !== 'undefined' && window.electron?.restoreFocus) {
           window.electron.restoreFocus();
         }
       } catch (_) {}
     };
+    const handleHashOrPopstate = () => {
+      if (navTimer) clearTimeout(navTimer);
+      navTimer = setTimeout(handleVisibilityOrFocus, 40);
+    };
     window.addEventListener('focus', handleVisibilityOrFocus);
+    window.addEventListener('hashchange', handleHashOrPopstate);
+    window.addEventListener('popstate', handleHashOrPopstate);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
+      if (navTimer) clearTimeout(navTimer);
       window.removeEventListener('focus', handleVisibilityOrFocus);
+      window.removeEventListener('hashchange', handleHashOrPopstate);
+      window.removeEventListener('popstate', handleHashOrPopstate);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, []);

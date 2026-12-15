@@ -1,4 +1,4 @@
-import React, { useEffect,useState } from 'react';
+import React, { useCallback, useEffect,useState } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
 import '../Chartview.css';
@@ -587,6 +587,18 @@ const handleCreateItem = (newItem)=> {
         }
     };
    
+  const AutoPaper1 = useCallback(({children, ...other})=>(
+                          
+                          <Box {...other} sx={{backgroundColor:'white', left:'0',marginTop:'10px'}}>
+                              {children}
+                              <div>
+                              <button onClick={(e)=>handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e)=>e.preventDefault()} className='btnCustomer7' style={{width:'100%'}}>
+                                ADD NEW Item
+                              </button>
+                              </div>
+                            </Box>
+                           ), [user?.data?.role]);
+   
   return (
     <div className='Homeemployee'>
          <div className='sidemnuandcontent'>
@@ -816,17 +828,7 @@ const handleCreateItem = (newItem)=> {
                          }}
                          onChange={(e,newValue)=>handleChangeItem(Item.idRow, newValue)}
                          size="small"
-                         PaperComponent={({children, ...other})=>(
-                          
-                          <Box {...other} sx={{backgroundColor:'white', left:'0',marginTop:'10px'}}>
-                              {children}
-                              <div>
-                              <button onClick={(e)=>handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e)=>e.preventDefault()} className='btnCustomer7' style={{width:'100%'}}>
-                                ADD NEW Item
-                              </button>
-                              </div>
-                            </Box>
-                           )}
+                         PaperComponent={AutoPaper1}
                          sx={{ width: '470px', backgroundColor:'white' }} 
                        />
                           <BlackTooltip title="Clear" placement='top'>

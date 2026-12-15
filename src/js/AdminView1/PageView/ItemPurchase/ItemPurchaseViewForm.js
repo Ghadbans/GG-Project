@@ -222,6 +222,10 @@ function ItemPurchaseViewForm() {
     const [invoiceInfo,setInvoiceInfo] = useState([]);
     const [itemArray,setItemArray] = useState([])
     const [autocompleteOptions, setAutocompleteOptions] = useState([]);
+    const availableAutocompleteOptions = useMemo(
+      () => (Array.isArray(autocompleteOptions) ? autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id)) : []),
+      [autocompleteOptions, items]
+    );
     const [autocompleteLoading, setAutocompleteLoading] = useState(false);
     const [autocompleteSearch, setAutocompleteSearch] = useState('');
       {/** Item Info Start */}
@@ -1184,7 +1188,7 @@ const handleQty = async () => {
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 <Autocomplete
                   disableClearable
-                  options={autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id))}
+                  options={availableAutocompleteOptions}
                   getOptionLabel={(option) => (option.itemName || "") + (option.itemBrand ? '/' + option.itemBrand : "")}
                   renderOption={(props, option) => (<Box {...props} sx={{ backgroundColor: '#f2f2f2' }}>{option.itemName + (option.itemBrand ? '/' + option.itemBrand : "")}</Box>)}
                   renderInput={(params) =>
@@ -1323,7 +1327,7 @@ const handleQty = async () => {
                 <div style={{ display: 'flex', alignItems: 'center' }}>
                   <Autocomplete
                     disableClearable
-                    options={autocompleteOptions.filter(option => !items.find((row) => option._id === row.itemName?._id))}
+                    options={availableAutocompleteOptions}
                     getOptionLabel={(option) => (option.itemName || "") + (option.itemBrand ? '/' + option.itemBrand : "")}
                     renderOption={(props, option) => (<Box {...props} sx={{ backgroundColor: '#f2f2f2' }}>{option.itemName + (option.itemBrand ? '/' + option.itemBrand : "")}</Box>)}
                     renderInput={(params) =>
@@ -1436,6 +1440,17 @@ const handleQty = async () => {
                       </div>
                     </Box>
                   ), [user?.data?.role]);
+
+  const AutoPaper1 = useCallback(({children, ...other})=>(
+                          <Box {...other} sx={{backgroundColor:'white', left:'0',marginTop:'10px'}}>
+                              {children}
+                              <div>
+                                  <button onClick={(e)=>handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e)=>e.preventDefault()} className='btnCustomer7' style={{width:'100%'}}>
+                                ADD NEW SUPPLIER
+                              </button>
+                              </div>
+                            </Box>
+                           ), [user?.data?.role]);
 
   return (
     <div className='Homeemployee'>
@@ -1567,16 +1582,7 @@ const handleQty = async () => {
                            return supp.includes(lower) || store.includes(lower) || desc.includes(lower);
                          })
                         }}
-                        PaperComponent={({children, ...other})=>(
-                          <Box {...other} sx={{backgroundColor:'white', left:'0',marginTop:'10px'}}>
-                              {children}
-                              <div>
-                                  <button onClick={(e)=>handleOpenOpenAutocomplete1(e)} disabled={user.data.role === 'User'} onMouseDown={(e)=>e.preventDefault()} className='btnCustomer7' style={{width:'100%'}}>
-                                ADD NEW SUPPLIER
-                              </button>
-                              </div>
-                            </Box>
-                           )}
+                        PaperComponent={AutoPaper1}
                        renderInput={(params) => <TextField {...params} label="Manufacturer" required/>}
                 />
                </Grid>

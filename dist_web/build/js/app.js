@@ -128313,7 +128313,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.86"};
+module.exports = {"rE":"3.7.87"};
 
 /***/ },
 
@@ -128445,7 +128445,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"e7ad88d41f8d915fc33d","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"25a4fa5154b03bc8bf36","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"64da888bd34471a9dd39","441":"1b70f5ea0df759144f15","457":"dd94089f3003945f6217","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"c7871c45325eb4027f35","742":"8baf8da18224b8d5eb84","778":"92ce5882ca5899156566","808":"6b15901320597cd485d2","864":"45a1dea2f858ca469c5f","885":"ab5ed9cc864d04f3c01e","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"131b47dfa0e2f5b5010a","1168":"b2f690e1d5399977dcaf","1195":"eb68f3b2eb3df3631bf0","1223":"4d025ba77ae56b8065a7","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"a65feb9b9892845faedc","1500":"9638c4108038c62b4792","1624":"0622934cdabc3fcd2dd7","1645":"46c46b0bbe4a179f6e0d","1679":"cb663a0a287ab4bb36d3","1722":"d2b02b49e660606f2e0d","1853":"78ed526ed5d1a7e72468","1861":"5f634c49935443feeafd","1919":"6731d35e0019e6fbaea5","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"80e720ec89e28f1fcaab","2400":"da4d04b5fd1e875eb98d","2410":"1a75abaca2052a1a298f","2495":"361ee46d5e4856301b0e","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"090773c56cd805a1e94a","2572":"c2d3c890e60f8bacf944","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"a396bee9f5ffd935c18f","2756":"a5db730f681f8adf408f","2757":"37b9ffcea8df7a64ba31","2778":"735de8c7fb71a8764f13","2821":"0b4fa415ad4bdf421bcc","2835":"b0653282f08120081ada","2982":"416e1898ae4633f21a14","2992":"ac77dbc801c555596ccc","2993":"adacac27d85d669874df","3009":"5b7195a192f9cc0d322d","3058":"59246c5d0c43319b8df3","3094":"4c6f16c18e7756afc641","3229":"cb91e8678e3d2e7150e4","3426":"b9317d598d933f4f32d9","3502":"53edcb83183dcfebdf37","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"a30d7994c1d016119334","3808":"c8a52100a4637e0fa45f","3970":"a4c0e4061370bc0cc3e6","3976":"c2b0bd59fb0415035aa3","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"fe0ecaaa489bb5b624a6","4369":"fcc7b4ab3e72d6a62a61","4444":"a69b68f0bb5b6cfc1f90","4783":"4b18fc7ff66d962c069c","4796":"a016e0cc0dbc1d74fa74","4841":"1a44b29d427575497697","5059":"a87b229124a4750a3844","5194":"5580b254dc8bb79d2e63","5391":"cdaad96c10d3e0c4b147","5394":"bb64a8d83ad072f723f4","5646":"454579352d686c76cb23","5754":"5821cad96d539c38a61c","5824":"af16a607ed0bb115d6d9","5881":"c18ad50e255ab0a46001","5910":"34c01aebb740c8d5ca41","5919":"f52833ef67b810281435","5934":"d3e18e01b7be9dd2a72d","6155":"68b3cd624d9bd4ce1421","6226":"291dc85591dea555dc60","6619":"2e9029c60e286b55bcd7","6671":"bb2605acaa948454f47e","6685":"3f3d86ca08b68fcf8ad4","6725":"53c38dd6030da05e391c","6744":"e57b713ef934f3bfa4fb","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"99a71d8fc9b7fe6bd5bf","7270":"5291d1810725a5f69f66","7384":"e74a502ececead9b7a9f","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"3a04916e8edcb4dea1f6","7539":"1f64a0c5c0eddd9b8fd5","7592":"4795aa470775fa14b74b","7612":"5d342a124081e189edc9","7645":"02c17d1b6148b4c5a74e","7757":"1c06c4bd658b2accf3d1","7801":"dfd60bcfcb5d4f4b1ee5","7897":"de5ec04b5f09f2a8ddd1","7941":"027930f4c0c667f70b23","7997":"c0269ce67a64233d7c2a","8011":"6ce9bace8c40fdd4b8f5","8017":"654f14469730f740fc99","8027":"dd5972480acd23cffefc","8060":"714f4bfa143b102d1adc","8083":"3ea556879116770f15b7","8117":"7b7f5f47f4512147a9b4","8282":"7f854d491a9898a884da","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"3a03fa5c9de69f1361ff","8646":"fa4a7cf454a5ed03700d","8685":"668e75089eaab7ca5d74","8838":"2a4c3d13af737efb4cb6","8849":"a306a21795f9412dc822","8970":"6b0895a6fba6286a8225","8979":"7940a864e6075d593d83","9220":"4181006d8c7543128350","9246":"44dc24f6436159430ea7","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"8130ca3cab4b78429dcd","9573":"1d669a6c99dae80fa80a","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"1f4cd0f4ad6116e6c404","9773":"cb26e2ffcfc669a303a2","9846":"419c379743a0c46b96f5","9971":"e3706a9d15d078dd5110","9998":"4c9e1f08cd53f95e4b21"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"e7ad88d41f8d915fc33d","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"ce9be63227917966dd62","296":"7ed5df9cc6d66c7aa203","302":"45e748df7f61588a4931","327":"64da888bd34471a9dd39","441":"e12ae30b623dc86cffaa","457":"dd94089f3003945f6217","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"c7871c45325eb4027f35","742":"0de9a7c5c5c7025b0bb4","778":"92ce5882ca5899156566","808":"3b5cc0557d107b93fe58","864":"45a1dea2f858ca469c5f","885":"3a8190d20e86bc7857fd","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"345ff38036319021e4cc","1168":"b2f690e1d5399977dcaf","1195":"eb68f3b2eb3df3631bf0","1223":"4276c639143f04555c19","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"a65feb9b9892845faedc","1500":"225afaa74c1d65325815","1624":"0622934cdabc3fcd2dd7","1645":"46c46b0bbe4a179f6e0d","1679":"4cd48deb880dd02e0ade","1722":"efb7cecf0452fa8f3c39","1853":"5b6ae099754b88141dca","1861":"5f634c49935443feeafd","1919":"6731d35e0019e6fbaea5","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"5746d19f20a994141fef","2400":"da4d04b5fd1e875eb98d","2410":"1c0bce8c85eb7db24a86","2495":"50d35f225e79ce8ed9f6","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"72eec04d2c787e5c7dfe","2572":"c2d3c890e60f8bacf944","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"3fed6ce430841d351308","2821":"0b4fa415ad4bdf421bcc","2835":"b5abbfcd387b10afdaf5","2982":"6cde4eef43e9d25970d4","2992":"6e8ee6366687c2098db9","2993":"adacac27d85d669874df","3009":"5b7195a192f9cc0d322d","3058":"59246c5d0c43319b8df3","3094":"4c6f16c18e7756afc641","3229":"3edca95f7f9e49b63b4d","3426":"b9317d598d933f4f32d9","3502":"87c057ee1232afe8eca1","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"a30d7994c1d016119334","3808":"c8a52100a4637e0fa45f","3970":"c63346db1c92e85eed4c","3976":"ee18880fd8c355c2668e","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"fe0ecaaa489bb5b624a6","4369":"fcc7b4ab3e72d6a62a61","4444":"a69b68f0bb5b6cfc1f90","4783":"7976cfbf6834c9cd9595","4796":"a016e0cc0dbc1d74fa74","4841":"1a44b29d427575497697","5059":"ed77c132b6c06b604118","5194":"5580b254dc8bb79d2e63","5391":"cdaad96c10d3e0c4b147","5394":"bb64a8d83ad072f723f4","5646":"454579352d686c76cb23","5754":"5821cad96d539c38a61c","5824":"af16a607ed0bb115d6d9","5881":"e35ab4cfebb41bd09447","5910":"29aca6fc8ad51d1ba330","5919":"f52833ef67b810281435","5934":"d3e18e01b7be9dd2a72d","6155":"68b3cd624d9bd4ce1421","6226":"b682f491c7a3ac76b496","6619":"4a36a39f6378051bffe6","6671":"bb2605acaa948454f47e","6685":"f20c79d8169b8827316c","6725":"7c483def4e531ee9d178","6744":"e57b713ef934f3bfa4fb","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"5f8f42a71586cb1ac672","7270":"5291d1810725a5f69f66","7384":"e74a502ececead9b7a9f","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"3a04916e8edcb4dea1f6","7539":"dbadfbe73fe645768896","7592":"7ebf44f7d1e6a0cf814b","7612":"5d342a124081e189edc9","7645":"7862873db0ef301f6e06","7757":"1c06c4bd658b2accf3d1","7801":"1d216309edacb0bc7da6","7897":"de5ec04b5f09f2a8ddd1","7941":"99690f1fc4081a60ec42","7997":"c0269ce67a64233d7c2a","8011":"99e92014eaf3df320240","8017":"654f14469730f740fc99","8027":"dd5972480acd23cffefc","8060":"714f4bfa143b102d1adc","8083":"3ea556879116770f15b7","8117":"7b7f5f47f4512147a9b4","8282":"4e1fba91e60b076a1005","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"fa4a7cf454a5ed03700d","8685":"668e75089eaab7ca5d74","8838":"08c2ca6cb0248ad255e9","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"7940a864e6075d593d83","9220":"4181006d8c7543128350","9246":"3471c54ddfc9d834ef7a","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e430ee0152a55e547688","9573":"1d669a6c99dae80fa80a","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"104f42e799d293680ec9","9773":"cb26e2ffcfc669a303a2","9846":"6c3e02ec414b6b40865b","9971":"e3706a9d15d078dd5110","9998":"4c9e1f08cd53f95e4b21"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -145824,7 +145824,8 @@ function AppLayoutWrapper(_ref) {
   (0,react.useEffect)(() => {
     (0,useModuleSearchState/* syncModuleRoute */.$m)(location.pathname);
 
-    // Electron / Web route-change focus recovery: clear detached activeElement or stale MUI aria-hidden trap
+    // Electron / Web route-change focus recovery (HashRouter pathname + hash + key):
+    // clear detached activeElement or stale MUI aria-hidden trap and restore Electron webContents focus
     var recoverFocus = () => {
       try {
         var _window$electron;
@@ -145841,10 +145842,15 @@ function AppLayoutWrapper(_ref) {
         }
       } catch (_) {}
     };
-    var timer = setTimeout(recoverFocus, 35);
-    return () => clearTimeout(timer);
-  }, [location.pathname]);
+    var timer1 = setTimeout(recoverFocus, 35);
+    var timer2 = setTimeout(recoverFocus, 120);
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+    };
+  }, [location.pathname, location.hash, location.search, location.key]);
   (0,react.useEffect)(() => {
+    var navTimer = null;
     var handleVisibilityOrFocus = () => {
       if (document.visibilityState === 'hidden') return;
       try {
@@ -145853,15 +145859,28 @@ function AppLayoutWrapper(_ref) {
         if (rootEl && rootEl.getAttribute('aria-hidden') === 'true' && !document.querySelector('.MuiModal-root, .MuiDialog-root')) {
           rootEl.removeAttribute('aria-hidden');
         }
+        var active = document.activeElement;
+        if (active && active !== document.body && !document.contains(active)) {
+          if (typeof active.blur === 'function') active.blur();
+        }
         if (typeof window !== 'undefined' && (_window$electron2 = window.electron) !== null && _window$electron2 !== void 0 && _window$electron2.restoreFocus) {
           window.electron.restoreFocus();
         }
       } catch (_) {}
     };
+    var handleHashOrPopstate = () => {
+      if (navTimer) clearTimeout(navTimer);
+      navTimer = setTimeout(handleVisibilityOrFocus, 40);
+    };
     window.addEventListener('focus', handleVisibilityOrFocus);
+    window.addEventListener('hashchange', handleHashOrPopstate);
+    window.addEventListener('popstate', handleHashOrPopstate);
     document.addEventListener('visibilitychange', handleVisibilityOrFocus);
     return () => {
+      if (navTimer) clearTimeout(navTimer);
       window.removeEventListener('focus', handleVisibilityOrFocus);
+      window.removeEventListener('hashchange', handleHashOrPopstate);
+      window.removeEventListener('popstate', handleHashOrPopstate);
       document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
     };
   }, []);

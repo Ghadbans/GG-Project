@@ -144,6 +144,53 @@ function setupWebContentsSpellcheck(targetWin) {
 
 let isInstallingUpdate = false;
 
+// Rule 183: Prevent Windows GPU shader disk-cache corruption / white-screen flicker
+// while preserving unrestricted multi-window support.
+app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+
+let lastGpuReloadAt = 0;
+app.on('render-process-gone', (_event, webContents, details) => {
+  try {
+    const reason = details?.reason || 'unknown';
+    console.warn(`[Electron Recovery] render-process-gone (reason=${reason}, exitCode=${details?.exitCode})`);
+    if (reason === 'clean-exit') return;
+    const crashedWin = BrowserWindow.fromWebContents(webContents);
+    if (crashedWin && !crashedWin.isDestroyed()) {
+      setTimeout(() => {
+        if (crashedWin && !crashedWin.isDestroyed()) {
+          crashedWin.webContents.reload();
+        }
+      }, 250);
+    }
+  } catch (err) {
+    console.error('[Electron Recovery] render-process-gone handler error:', err.message);
+  }
+});
+
+app.on('child-process-gone', (_event, details) => {
+  try {
+    const type = details?.type || 'unknown';
+    const reason = details?.reason || 'unknown';
+    console.warn(`[Electron Recovery] child-process-gone (type=${type}, reason=${reason})`);
+    if (type === 'GPU' || reason === 'crashed') {
+      const now = Date.now();
+      if (now - lastGpuReloadAt < 5000) return;
+      lastGpuReloadAt = now;
+      BrowserWindow.getAllWindows().forEach((w) => {
+        if (w && !w.isDestroyed() && !w.isMinimized()) {
+          setTimeout(() => {
+            if (w && !w.isDestroyed()) {
+              w.webContents.reload();
+            }
+          }, 300);
+        }
+      });
+    }
+  } catch (err) {
+    console.error('[Electron Recovery] child-process-gone handler error:', err.message);
+  }
+});
+
 function attachSafeUnloadHandler(targetWin) {
   if (!targetWin || targetWin.isDestroyed()) return;
   targetWin.webContents.on('will-prevent-unload', (event) => {
@@ -177,6 +224,7 @@ function attachElectronFocusRecovery(targetWin) {
   const restoreWebContentsFocus = () => {
     if (targetWin && !targetWin.isDestroyed() && !targetWin.isMinimized()) {
       try {
+        targetWin.focus();
         targetWin.webContents.focus();
       } catch (_) {}
     }
@@ -185,7 +233,13 @@ function attachElectronFocusRecovery(targetWin) {
   targetWin.webContents.on('did-navigate-in-page', () => {
     setTimeout(restoreWebContentsFocus, 25);
   });
-  targetWin.on('focus', restoreWebContentsFocus);
+  targetWin.on('focus', () => {
+    if (targetWin && !targetWin.isDestroyed() && !targetWin.isMinimized()) {
+      try {
+        targetWin.webContents.focus();
+      } catch (_) {}
+    }
+  });
   targetWin.on('show', restoreWebContentsFocus);
   targetWin.on('restore', restoreWebContentsFocus);
 }
@@ -194,6 +248,7 @@ ipcMain.on('restore-focus', (event) => {
   try {
     const senderWin = BrowserWindow.fromWebContents(event.sender);
     if (senderWin && !senderWin.isDestroyed() && !senderWin.isMinimized()) {
+      senderWin.focus();
       senderWin.webContents.focus();
     }
   } catch (_) {}

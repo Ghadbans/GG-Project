@@ -1,5 +1,5 @@
 import SmartTextInput from '../../../component/SmartTextInput';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
@@ -187,6 +187,17 @@ function EmployeeUpdateView() {
   const [reason1, setReason1] = useState("");
   const [reason, setReason] = useState("");
   const [unitInfo, setUnitInfo] = useState([]);
+  const unitOptions = useMemo(() => (Array.isArray(unitInfo) ? unitInfo : []), [unitInfo]);
+  const DepartmentPaper = useCallback(({ children, ...other }) => (
+    <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+      {children}
+      <div>
+        <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+          Add New Department
+        </button>
+      </div>
+    </Box>
+  ), [user.data.role]);
   const [departmentInfo, setDepartmentInfo] = useState('');
 
   useEffect(() => {
@@ -809,21 +820,13 @@ function EmployeeUpdateView() {
                           <div style={{ display: 'flex', gap: '10px' }}>
                             <Autocomplete
                               id="department"
-                              options={unitInfo}
-                              getOptionLabel={(Option) => Option.department.toUpperCase()}
-                              onChange={(e, newValue) => setDepartment(newValue.department)}
+                              openOnFocus
+                              autoHighlight
+                              options={unitOptions}
+                              getOptionLabel={(Option) => (Option?.department ? Option.department.toUpperCase() : '')}
+                              onChange={(e, newValue) => setDepartment(newValue?.department || '')}
                               sx={{ width: '100%', backgroundColor: 'white' }}
-                              PaperComponent={({ children, ...other }) => (
-
-                                <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                  {children}
-                                  <div>
-                                    <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                      Add New Department
-                                    </button>
-                                  </div>
-                                </Box>
-                              )}
+                              PaperComponent={DepartmentPaper}
                               renderInput={(params) => <TextField {...params} label="Department" required />}
                             />
                           </div>
