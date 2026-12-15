@@ -7583,3 +7583,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2al: Raw Base64 Image src Normalization (Rule 184)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.88` (`versionCode 30788`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (280/280 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.88.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.88.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+### Rule 185 (v3.7.89 - Hotfix: Fix `[500] POST /endpoint/create-maintenance — estimationSchema is not defined` When Converting Quotation to Maintenance & Route Model Audit):
+1. **Fix Missing `estimationSchema` Import in Maintenance Routes (`server/routes/maintenanceRoutes.js`) & Route Model Audit (`server/routes/Routes.js`)**:
+   - In `POST /endpoint/create-maintenance`, line 421 checked `await estimationSchema.findById(ReferenceName)` to guard against duplicate `Quotation -> Maintenance` conversions (`Convert To Maintenance` from e.g. `Q-001774`), but `estimationSchema` was missing from the top-level imports in `server/routes/maintenanceRoutes.js`, throwing `ReferenceError: estimationSchema is not defined` (`500`).
+   - Added `let estimationSchema = require("../model/estimationSchema");` in `server/routes/maintenanceRoutes.js` so creating a Maintenance order directly OR converting a Quotation (`Convert To Maintenance`) saves cleanly and enforces duplicate-conversion protection (`409 ALREADY_CONVERTED`) without error.
+   - Audited all 29 route files in `server/routes/*.js` (including `invoiceRoutes.js`, `projectRoutes.js`, `purchaseRoutes.js`, `estimationRoutes.js`, and `maintenanceRoutes.js`) to verify every `*Schema` reference is properly imported, and fixed a latent `estimateSchema` -> `estimationSchema` typo in `server/routes/Routes.js`.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.89`)**:
+   - Added `[Group 2am: Quotation-to-Maintenance Conversion & Route Model Audit (Rule 185)]` in `scripts/regression-check.js`, verifying model imports across all conversion route files and executing an end-to-end authenticated HTTP `POST /endpoint/create-maintenance` test with a source Quotation `ReferenceName` (confirming `200 OK` on valid conversion and `409 ALREADY_CONVERTED` on duplicate conversion).
+   - Synchronized `3.7.89` (`versionCode 30789`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (288/288 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.89.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.89.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

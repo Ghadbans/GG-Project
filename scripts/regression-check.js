@@ -2347,6 +2347,95 @@ async function runTests() {
     }
   }
 
+  // Group 2am: Quotation-to-Maintenance Conversion & Route Model Audit (Rule 185)
+  console.log('\n[Group 2am: Quotation-to-Maintenance Conversion & Route Model Audit (Rule 185)]');
+  {
+    const routeModelFiles = [
+      'maintenanceRoutes.js',
+      'invoiceRoutes.js',
+      'projectRoutes.js',
+      'purchaseRoutes.js',
+      'estimationRoutes.js',
+    ];
+    for (const rf of routeModelFiles) {
+      const src = fs.readFileSync(path.join(__dirname, '../server/routes', rf), 'utf8');
+      assert(
+        /estimationSchema\s*=\s*require\(['"]\.\.\/model\/estimationSchema['"]\)/.test(src),
+        `${rf} imports estimationSchema from ../model/estimationSchema`
+      );
+    }
+    const routesJs185 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    assert(
+      !/\bestimateSchema\./.test(routesJs185),
+      'Routes.js contains zero undefined estimateSchema references (uses estimationSchema)'
+    );
+
+    // End-to-end authenticated HTTP verification of POST /endpoint/create-maintenance with source Quotation ReferenceName
+    const probeToken185 = jwt.sign(
+      { userId: '507f1f77bcf86cd799439011', employeeName: 'GG', role: 'CEO' },
+      getJwtSecret(),
+      { expiresIn: '1h' }
+    );
+    const probeHeaders185 = {
+      Authorization: `Bearer ${probeToken185}`,
+      'Content-Type': 'application/json',
+    };
+    const estModel = require('../server/model/estimationSchema');
+    const maintModel = require('../server/model/maintenanceSchema');
+    const origEstFindById = estModel.findById;
+    const origMaintAggregate = maintModel.aggregate;
+    const origMaintCreate = maintModel.create;
+
+    let stubEstStatus = 'Sent';
+    estModel.findById = () => ({
+      select: () => ({
+        lean: async () => ({ _id: '507f1f77bcf86cd799439099', status: stubEstStatus, estimateName: 'Q-001774' }),
+      }),
+    });
+    maintModel.aggregate = async () => [{ _id: null, maxNum: 1773 }];
+    maintModel.create = async (doc) => ({ _id: '507f1f77bcf86cd799439088', ...doc });
+
+    try {
+      const payload185 = JSON.stringify({
+        customerName: { _id: '507f1f77bcf86cd799439022', customerName: 'TEST CLIENT' },
+        serviceDate: '2026-12-15',
+        status: 'Open',
+        ReferenceName: '507f1f77bcf86cd799439099',
+        items: [],
+        branchId: 'HQ',
+      });
+
+      const okRes = await request({
+        path: '/endpoint/create-maintenance',
+        method: 'POST',
+        headers: probeHeaders185,
+      }, payload185);
+      let okJson = null;
+      try { okJson = JSON.parse(okRes.body); } catch (_) {}
+      assert(
+        (okRes.statusCode === 200 || okRes.statusCode === 201) && okJson && okJson.data && okJson.data.serviceName === 'M-001774',
+        `POST /endpoint/create-maintenance with source Quotation ReferenceName returns 200/201 (got ${okRes.statusCode}: ${String(okRes.body || '').slice(0, 120)})`
+      );
+
+      stubEstStatus = 'Converted';
+      const dupRes = await request({
+        path: '/endpoint/create-maintenance',
+        method: 'POST',
+        headers: probeHeaders185,
+      }, payload185);
+      let dupJson = null;
+      try { dupJson = JSON.parse(dupRes.body); } catch (_) {}
+      assert(
+        dupRes.statusCode === 409 && dupJson && dupJson.code === 'ALREADY_CONVERTED',
+        `POST /endpoint/create-maintenance rejects already-converted Quotation with 409 ALREADY_CONVERTED (got ${dupRes.statusCode})`
+      );
+    } finally {
+      estModel.findById = origEstFindById;
+      maintModel.aggregate = origMaintAggregate;
+      maintModel.create = origMaintCreate;
+    }
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

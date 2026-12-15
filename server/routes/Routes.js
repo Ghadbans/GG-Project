@@ -3377,8 +3377,8 @@ Route.route("/estimate-Information").get(async (req, res) => {
       }
       query.$or = orConditions;
     }
-    const itemI = await estimateSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
-    const totalItem = await estimateSchema.countDocuments(query);
+    const itemI = await estimationSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
+    const totalItem = await estimationSchema.countDocuments(query);
     res.status(200).json({ itemI, totalItem, totalPages: Math.ceil(totalItem / Number(limit)) });
   } catch (error) { res.status(500).json({ message: error.message }); }
 });
