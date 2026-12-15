@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import '../Chartview.css'
 import { MenuItem, Grid, IconButton, Paper, TextField, FormControl, InputLabel, Select, Typography, styled, FormLabel, RadioGroup, FormControlLabel, Radio, Input, OutlinedInput, InputAdornment, Modal, Backdrop, Fade, Box, Autocomplete, Button, Menu, Divider, Tab, Card, CardContent, Table, TableBody, TableHead, TableCell, TableRow, TableContainer } from '@mui/material'
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
@@ -1097,7 +1098,7 @@ function ItemInformationVIew() {
                                                 imagesURL !== null ?
                                                   (
                                                     <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                                                      <img src={imagesURL} alt={row.itemName} onError={() => setImagesURL(null)} style={{ maxWidth: '100%', maxHeight: '250px', objectFit: 'contain' }} />
+                                                      <img src={normalizeImageSrc(imagesURL)} alt={row.itemName} onError={() => setImagesURL(null)} style={{ maxWidth: '100%', maxHeight: '250px', objectFit: 'contain' }} />
                                                     </div>
                                                   )
                                                   : (
@@ -1105,7 +1106,7 @@ function ItemInformationVIew() {
                                                       {uploadedImage ?
                                                         <>
                                                           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-around' }}>
-                                                            <img width={400} height={200} src={uploadedImage} />
+                                                            <img width={400} height={200} src={normalizeImageSrc(uploadedImage)} />
                                                             <BlackTooltip title="Clear" placement='left' style={{ position: 'absolute' }}>
                                                               <IconButton onClick={handleShowInput} style={{ position: 'relative', float: 'right' }}>
                                                                 <RemoveCircleOutline style={{ color: '#202a5a' }} />

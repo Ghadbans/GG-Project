@@ -1,4 +1,5 @@
 import { API_BASE_URL } from '../apiConfig';
+import { normalizeImageSrc } from './imageSrcUtils';
 
 const DEFAULT_MAX_DIMENSION = 1400;
 const DEFAULT_QUALITY = 0.78;
@@ -109,12 +110,13 @@ export function resolveInspectionPhotoUrl(url) {
   if (!url || typeof url !== 'string') return '';
   const trimmed = url.trim();
   if (!trimmed) return '';
+  const maybeDataUrl = normalizeImageSrc(trimmed);
   if (
-    trimmed.startsWith('data:') ||
-    trimmed.startsWith('blob:') ||
-    /^https?:\/\//i.test(trimmed)
+    maybeDataUrl.startsWith('data:') ||
+    maybeDataUrl.startsWith('blob:') ||
+    /^https?:\/\//i.test(maybeDataUrl)
   ) {
-    return trimmed;
+    return maybeDataUrl;
   }
   const base = String(API_BASE_URL || '').replace(/\/+$/, '');
   const normalizedPath = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;

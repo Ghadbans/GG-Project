@@ -4,6 +4,7 @@ import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../apiConfig';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
 
 // In-memory module cache + in-flight deduplication + bounded concurrency queue
 // Prevents ERR_INSUFFICIENT_RESOURCES when many rows render simultaneously.
@@ -127,7 +128,7 @@ const ItemThumbnail = ({ itemId, initialData, initialType }) => {
     <span ref={containerRef} style={{ display: 'inline-flex' }}>
       <Avatar
         variant="rounded"
-        src={src || undefined}
+        src={normalizeImageSrc(src) || undefined}
         imgProps={{ onError: () => setSrc(null) }}
         sx={{ width: 80, height: 80, backgroundColor: '#f0f0f0', border: '1px solid #ddd' }}
       >

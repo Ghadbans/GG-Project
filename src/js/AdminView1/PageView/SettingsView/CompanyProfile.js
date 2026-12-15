@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import '../Chartview.css'
 import SidebarDashE2 from '../../../component/SidebarDashE2'
 import SearchIcon from '@mui/icons-material/Search';
@@ -158,7 +159,7 @@ function CompanyProfile() {
                     <label htmlFor='logo'>Logo</label>
                     <div style={{ width: '100%', height: '50px', backgroundColor: '#202a5a', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', position: 'relative', marginTop: '10px' }}>
                       {logoBase64 ? (
-                        <img src={logoBase64} alt="Company Logo" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                        <img src={normalizeImageSrc(logoBase64)} alt="Company Logo" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
                       ) : (
                         <Typography variant="body2">Choose File</Typography>
                       )}

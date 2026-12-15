@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import './view.css';
 import './PageView/Chartview.css';
 import SidebarDash from '../component/SidebarDash';
@@ -169,7 +170,7 @@ export default function FleetViewAdmin() {
         return (
           <Avatar
             variant="rounded"
-            src={img || undefined}
+            src={normalizeImageSrc(img) || undefined}
             sx={{
               width: 38,
               height: 38,

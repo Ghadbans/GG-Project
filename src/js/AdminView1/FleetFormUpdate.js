@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import './view.css';
 import SidebarDash from '../component/SidebarDash';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -584,7 +585,7 @@ export default function FleetFormUpdate() {
                   >
                     {fleet.vehicleImage ? (
                       <img
-                        src={fleet.vehicleImage}
+                        src={normalizeImageSrc(fleet.vehicleImage)}
                         alt="Vehicle"
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />

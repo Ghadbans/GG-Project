@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import axios from 'axios';
 import {
   Dialog,
@@ -312,7 +313,7 @@ export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
               </Box>
             )}
             <img
-              src={fileUrl}
+              src={normalizeImageSrc(fileUrl)}
               alt={fileName}
               onLoad={() => setLoading(false)}
               style={{

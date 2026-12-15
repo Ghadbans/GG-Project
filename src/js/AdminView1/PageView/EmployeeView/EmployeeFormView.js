@@ -1,4 +1,5 @@
 import SmartTextInput from '../../../component/SmartTextInput';
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import SidebarDashE3 from '../../../component/SidebarDashE3';
 import '../../view.css';
@@ -998,7 +999,7 @@ function EmployeeFormView() {
                           </IconButton>
                         </BlackTooltip>
                         <div style={{ width: '100%', display: 'flex', justifyContent: 'space-around' }}>
-                          <img  src={images} />
+                          <img src={normalizeImageSrc(images)} />
                         </div>
                       </>
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { API_BASE_URL } from '../apiConfig';
+import { normalizeImageSrc } from './imageSrcUtils';
 
 /**
  * Global Gate Enterprise Defensive Formatting & Extraction Utility
@@ -103,8 +104,9 @@ export const resolveAssetUrl = (url) => {
   if (!url || typeof url !== 'string') return null;
   const trimmed = url.trim();
   if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
-  if (trimmed.startsWith('data:image/') || trimmed.startsWith('data:') || trimmed.startsWith('blob:')) {
-    return trimmed;
+  const maybeDataUrl = normalizeImageSrc(trimmed);
+  if (maybeDataUrl.startsWith('data:image/') || maybeDataUrl.startsWith('data:') || maybeDataUrl.startsWith('blob:')) {
+    return maybeDataUrl;
   }
   if (/^http:\/\/api\.globalgate\.sarl/i.test(trimmed)) {
     const upgraded = trimmed.replace(/^http:\/\//i, 'https://');
@@ -124,7 +126,8 @@ export const normalizeImageDataUrl = (raw, contentType) => {
   if (typeof raw === 'string') {
     const trimmed = raw.trim();
     if (trimmed.length < 4 || trimmed === 'undefined' || trimmed === 'null') return null;
-    if (trimmed.startsWith('data:') || trimmed.startsWith('blob:')) return trimmed;
+    const maybeDataUrl = normalizeImageSrc(trimmed, ct);
+    if (maybeDataUrl.startsWith('data:') || maybeDataUrl.startsWith('blob:')) return maybeDataUrl;
     if (
       /^https?:\/\//i.test(trimmed) ||
       trimmed.startsWith('/uploads/') ||

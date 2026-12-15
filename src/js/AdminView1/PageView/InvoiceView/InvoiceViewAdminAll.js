@@ -1,4 +1,5 @@
 import useLayoutConfig from '../../../hooks/useLayoutConfig';
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
 import React, { useEffect, useState, useRef, useMemo } from 'react'
@@ -1919,8 +1920,8 @@ function InvoiceViewAdminAll() {
                                                     {printSignedStamped && (
                                                       <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '14px', paddingRight: '40px', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
                                                         <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                                                          <img src={signatureImg} alt="Authorized Signature" style={{ height: '72px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
-                                                          <img src={stampImg} alt="Company Stamp" style={{ height: '64px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                                                          <img src={normalizeImageSrc(signatureImg, 'image/png')} alt="Authorized Signature" style={{ height: '72px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
+                                                          <img src={normalizeImageSrc(stampImg, 'image/png')} alt="Company Stamp" style={{ height: '64px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
                                                         </div>
                                                       </div>
                                                     )}

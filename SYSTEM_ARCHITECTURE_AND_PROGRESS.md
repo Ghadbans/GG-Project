@@ -7569,3 +7569,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2ak: HashRouter Back-Navigation Focus & More-Submodules Audit (Rule 183)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.87` (`versionCode 30787`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (272 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (276/276 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.87.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.87.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+### Rule 184 (v3.7.88 - Hotfix: Fix Raw Base64 JPEG Strings Missing `data:image/jpeg;base64,` Prefix Causing `[404] GET /9j/...` Requests):
+1. **Root Cause & Shared `normalizeImageSrc(val)` Helper (`src/js/utils/imageSrcUtils.js`, `formatUtils.js`, `inspectionPhotoUtils.js`)**:
+   - Raw Base64-encoded JPEG strings always begin with `/9j/` (Base64 of JPEG magic bytes `FF D8 FF`). Previously, `normalizeImageDataUrl()` and `resolveAssetUrl()` in `src/js/utils/formatUtils.js` (and `resolveInspectionPhotoUrl()` in `src/js/utils/inspectionPhotoUtils.js`) checked `trimmed.startsWith('/')` before detecting raw Base64 payloads, turning `/9j/4AAQ...` into `https://api.globalgate.sarl/9j/4AAQ...` and generating `[404] GET /9j/...` errors on Railway alongside broken images.
+   - Created `src/js/utils/imageSrcUtils.js` exporting `detectRawBase64Mime()` and `normalizeImageSrc(val, fallbackMime)` which detects raw JPEG (`/9j/`), PNG (`iVBOR`), GIF (`R0lGOD`), WebP (`UklGR`), SVG (`PHN2Zy`/`PD94bW`), and long raw Base64 strings and prepends `data:<mime>;base64,` while preserving existing `data:`, `blob:`, `http(s)://`, and `/uploads/` server paths untouched.
+   - Wired `normalizeImageSrc()` into `resolveAssetUrl()`, `normalizeImageDataUrl()`, `resolveInspectionPhotoUrl()`, and across avatar, item, fleet, receipt/attachment, logo, marketing, and signature/stamp `<img>` / `<Avatar>` components (`ItemThumbnail.js`, `ItemInformationVIew.js`, `FleetFormUpdate.js`, `FleetViewAdmin.js`, `EmployeeFormView.js`, `EmployeeViewAdminAll.js`, `InvoiceViewAdminAll.js`, `CompanyProfile.js`, `PrintHeader.js`, `AttachmentPreviewDialog.js`, `MarketingViewAdmin.js`).
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.88`)**:
+   - Added `[Group 2al: Raw Base64 Image src Normalization (Rule 184)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.88` (`versionCode 30788`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (280/280 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.88.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.88.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

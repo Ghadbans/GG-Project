@@ -2204,6 +2204,56 @@ async function runTests() {
     );
   }
 
+  // Group 2al: Raw Base64 Image src Normalization (Rule 184)
+  console.log('\n[Group 2al: Raw Base64 Image src Normalization (Rule 184)]');
+  {
+    const imgUtilsSrc = fs.readFileSync(path.join(__dirname, '../src/js/utils/imageSrcUtils.js'), 'utf8');
+    // Evaluate pure normalizeImageSrc in CommonJS sandbox without needing ESM loader
+    const cjsCode = imgUtilsSrc
+      .replace(/export\s+default\s+normalizeImageSrc;?/g, '')
+      .replace(/export\s+function\s+/g, 'function ') + '\nmodule.exports = { normalizeImageSrc, detectRawBase64Mime };';
+    const mod184 = { exports: {} };
+    new Function('module', 'exports', cjsCode)(mod184, mod184.exports);
+    const { normalizeImageSrc } = mod184.exports;
+
+    const rawJpeg = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRof';
+    const normJpeg = normalizeImageSrc(rawJpeg);
+    assert(
+      normJpeg === `data:image/jpeg;base64,${rawJpeg}`,
+      `normalizeImageSrc('/9j/4AAQ...') prepends data:image/jpeg;base64, (prevents [404] GET /9j/...)`
+    );
+
+    const rawPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk';
+    const normPng = normalizeImageSrc(rawPng);
+    assert(
+      normPng === `data:image/png;base64,${rawPng}`,
+      `normalizeImageSrc('iVBOR...') prepends data:image/png;base64,`
+    );
+
+    assert(
+      normalizeImageSrc('data:image/jpeg;base64,/9j/4AAQ') === 'data:image/jpeg;base64,/9j/4AAQ' &&
+      normalizeImageSrc('https://api.globalgate.sarl/uploads/test.jpg') === 'https://api.globalgate.sarl/uploads/test.jpg' &&
+      normalizeImageSrc('/uploads/inspection-reports/photo.jpg') === '/uploads/inspection-reports/photo.jpg' &&
+      normalizeImageSrc('') === '' &&
+      normalizeImageSrc(null) === '',
+      'normalizeImageSrc preserves data:/https:// and /uploads/ paths and safely handles empty/null values'
+    );
+
+    const formatUtilsSrc184 = fs.readFileSync(path.join(__dirname, '../src/js/utils/formatUtils.js'), 'utf8');
+    const inspUtilsSrc184 = fs.readFileSync(path.join(__dirname, '../src/js/utils/inspectionPhotoUtils.js'), 'utf8');
+    const itemThumbSrc184 = fs.readFileSync(path.join(__dirname, '../src/js/component/ItemThumbnail.js'), 'utf8');
+    const invAllSrc184 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+    const attachPrevSrc184 = fs.readFileSync(path.join(__dirname, '../src/js/component/AttachmentPreviewDialog.js'), 'utf8');
+    assert(
+      formatUtilsSrc184.includes('normalizeImageSrc') &&
+      inspUtilsSrc184.includes('normalizeImageSrc') &&
+      itemThumbSrc184.includes('normalizeImageSrc') &&
+      invAllSrc184.includes('normalizeImageSrc(signatureImg') &&
+      attachPrevSrc184.includes('normalizeImageSrc(fileUrl)'),
+      'formatUtils, inspectionPhotoUtils, ItemThumbnail, InvoiceViewAdminAll, and AttachmentPreviewDialog wire normalizeImageSrc'
+    );
+  }
+
   // 3. Boot / Connect Server & Obtain Valid Auth Token
   await ensureServerRunning();
 

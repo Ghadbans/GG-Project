@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import { Player } from '@remotion/player';
 import { toPng } from 'html-to-image';
 import { MarketingFlyerComposition, MarketingFlyerStill } from './MarketingFlyerComposition';
@@ -931,7 +932,7 @@ function MarketingViewAdmin() {
                         >
                           <Box
                             component="img"
-                            src={productImage}
+                            src={normalizeImageSrc(productImage)}
                             alt="Product Thumbnail"
                             sx={{
                               width: 60,
@@ -1711,7 +1712,7 @@ function MarketingViewAdmin() {
                                 {isFullFlyer ? 'Ready-Made Flyer Graphic (Direct Broadcast)' : 'Generated Studio Flyer (1080x1080)'}
                               </Typography>
                               <img
-                                src={result.flyerBase64 || productImage}
+                                src={normalizeImageSrc(result.flyerBase64 || productImage)}
                                 alt="Flyer Preview"
                                 style={{
                                   width: '100%',

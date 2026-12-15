@@ -1,4 +1,5 @@
 import PrintHeader from '../../../component/PrintHeader';
+import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import PrintFooter from '../../../component/PrintFooter';
 ﻿import React, { useEffect, useState } from 'react'
 import SidebarDashE2 from '../../../component/SidebarDashE2';
@@ -1443,7 +1444,7 @@ function EmployeeViewAdminAll() {
                                                     </DeleteTooltip>
                                                   </section>
                                                   <section>
-                                                    <img  src={imagesURL} alt={images.fileName} />
+                                                    <img src={normalizeImageSrc(imagesURL)} alt={images.fileName} />
                                                   </section>
                                                 </div>
                                               ) : (
@@ -1451,7 +1452,7 @@ function EmployeeViewAdminAll() {
                                                   {uploadedImage ?
                                                     <>
                                                       <div style={{ width: '100%', display: 'flex', justifyContent: 'space-around' }}>
-                                                        <img width={400} height={200} src={uploadedImage} />
+                                                        <img width={400} height={200} src={normalizeImageSrc(uploadedImage)} />
                                                         <BlackTooltip title="Clear" placement='left' style={{ position: 'absolute' }}>
                                                           <IconButton onClick={handleShowInput} style={{ position: 'relative', float: 'right' }}>
                                                             <RemoveCircleOutline style={{ color: '#202a5a' }} />
