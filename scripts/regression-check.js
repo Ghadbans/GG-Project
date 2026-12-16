@@ -2888,6 +2888,83 @@ async function runTests() {
     }
   }
 
+  // Group 2ap: Frontend AutoPaper* & ConvertPoToIP Undefined-Reference Audit (Rule 188)
+  console.log('\n[Group 2ap: Frontend AutoPaper* & ConvertPoToIP Undefined-Reference Audit (Rule 188)]');
+  {
+    const babelParser188 = require('@babel/parser');
+    const babelTraverse188 = require('@babel/traverse').default;
+
+    const convertPoPath = path.join(__dirname, '../src/js/AdminView1/PageView/PurchaseOrder/ConvertPoToIP.js');
+    const convertPoSrc = fs.readFileSync(convertPoPath, 'utf8');
+    assert(
+      /\bconst\s+AutoPaper1\s*=\s*useCallback\(/.test(convertPoSrc) &&
+      /\bconst\s+AutoPaper2\s*=\s*useCallback\(/.test(convertPoSrc) &&
+      /\bconst\s+AutoPaper3\s*=\s*useCallback\(/.test(convertPoSrc),
+      'ConvertPoToIP.js defines AutoPaper1, AutoPaper2, and AutoPaper3 via useCallback'
+    );
+
+    const walkSrc188 = (dir, out = []) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walkSrc188(full, out);
+        else if (/\.(js|jsx)$/.test(entry.name)) out.push(full);
+      }
+      return out;
+    };
+
+    const srcFiles188 = walkSrc188(path.join(__dirname, '../src'));
+    const undefAutoPapers188 = [];
+    const nestedAutoPapers188 = [];
+
+    for (const file of srcFiles188) {
+      const code = fs.readFileSync(file, 'utf8');
+      if (!code.includes('AutoPaper') && !code.includes('PaperComponent')) continue;
+      const ast = babelParser188.parse(code, {
+        sourceType: 'unambiguous',
+        plugins: ['jsx', 'classProperties', 'optionalChaining', 'nullishCoalescingOperator']
+      });
+      const rel = path.relative(path.join(__dirname, '..'), file);
+      babelTraverse188(ast, {
+        Identifier(p) {
+          const name = p.node.name;
+          if (!/^AutoPaper\d*$/.test(name)) return;
+          if (!p.isReferencedIdentifier()) return;
+          if (!p.scope.hasBinding(name)) {
+            undefAutoPapers188.push(`${rel}:${p.node.loc?.start.line || '?'} (${name})`);
+          }
+        },
+        JSXAttribute(p) {
+          if (p.node.name && p.node.name.name === 'PaperComponent') {
+            const val = p.node.value;
+            if (val && val.type === 'JSXExpressionContainer' && val.expression.type === 'Identifier') {
+              const name = val.expression.name;
+              if (!p.scope.hasBinding(name)) {
+                undefAutoPapers188.push(`${rel}:${p.node.loc?.start.line || '?'} (PaperComponent={${name}})`);
+              }
+            }
+          }
+        },
+        VariableDeclarator(p) {
+          if (p.node.id && p.node.id.type === 'Identifier' && /^AutoPaper\d*$/.test(p.node.id.name)) {
+            const fnParent = p.getFunctionParent();
+            if (fnParent && fnParent.parentPath && fnParent.parentPath.isCallExpression()) {
+              nestedAutoPapers188.push(`${rel}:${p.node.loc?.start.line || '?'} (${p.node.id.name})`);
+            }
+          }
+        }
+      });
+    }
+
+    assert(
+      srcFiles188.length >= 250 && undefAutoPapers188.length === 0,
+      `Frontend AST audit confirms 0 undeclared AutoPaper* / PaperComponent references across ${srcFiles188.length} src files${undefAutoPapers188.length ? ' (found: ' + undefAutoPapers188.slice(0, 5).join(', ') + ')' : ''}`
+    );
+    assert(
+      nestedAutoPapers188.length === 0,
+      `Frontend AST audit confirms 0 AutoPaper* useCallback hooks nested inside callbacks/.map()${nestedAutoPapers188.length ? ' (found: ' + nestedAutoPapers188.slice(0, 5).join(', ') + ')' : ''}`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

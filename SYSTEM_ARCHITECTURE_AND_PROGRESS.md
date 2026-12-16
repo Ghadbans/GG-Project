@@ -7638,3 +7638,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2ao: Conversion Unlock on Child Deletion (Rule 187)]` in `scripts/regression-check.js` testing all 6 rollback paths (`Quotation -> Maintenance/Invoice/Project`, `Invoice -> Purchase`, `Project Purchase -> Invoice/Delivery Note`) plus the multi-child guard.
    - Synchronized `3.7.91` (`versionCode 30791`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (302/302 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.91.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.91.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+
+### Rule 188 (v3.7.92 - Hotfix & Frontend Undefined-Identifier Audit: Fix `ReferenceError: AutoPaper3 is not defined` in `ConvertPoToIP.js` & Full `src/**/*.js` `AutoPaper*` / `PaperComponent` AST Scope Audit):
+1. **Fix `AutoPaper1` / `AutoPaper2` / `AutoPaper3` Scope & Rules-of-Hooks Bug (`src/js/AdminView1/PageView/PurchaseOrder/ConvertPoToIP.js`)**:
+   - During Rule 183 `PaperComponent` hoisting (`e8856e32`), `AutoPaper1`, `AutoPaper2`, and `AutoPaper3` (`useCallback`) were inadvertently placed inside the `newArray2.map((Item, i) => { ... })` callback, leaving `AutoPaper2` (line 1072, `reason === 'Other'` branch) and `AutoPaper3` (line 1296, Manufacturer/Supplier `<Autocomplete>`) out of scope and crashing `OPTIONS -> Convert to Item Purchase` (e.g. `PO-000762`) with `ReferenceError: AutoPaper3 is not defined`.
+   - Hoisted `AutoPaper1`, `AutoPaper2`, and `AutoPaper3` out of `newArray2.map()` to the top level of `ConvertPoToIP` right before `const tableRows = ...`, eliminating both the `ReferenceError` crash and the React Rules-of-Hooks violation.
+2. **Full Frontend Static AST Scope Audit Across All 275 `src/**/*.js` Files (`scripts/regression-check.js`)**:
+   - Added `[Group 2ap: Frontend AutoPaper* & ConvertPoToIP Undefined-Reference Audit (Rule 188)]` using `@babel/parser` + `@babel/traverse` to verify `ConvertPoToIP.js` defines `AutoPaper1`/`AutoPaper2`/`AutoPaper3` via `useCallback`, 0 undeclared `AutoPaper*` / `PaperComponent` identifiers exist across all 275 `src/**/*.js` files, and 0 `AutoPaper*` `useCallback` hooks are nested inside `.map()` / callback functions.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.92`)**:
+   - Synchronized `3.7.92` (`versionCode 30792`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (305/305 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.92.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.92.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

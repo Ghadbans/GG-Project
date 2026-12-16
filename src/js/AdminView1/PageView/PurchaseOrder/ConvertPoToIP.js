@@ -846,9 +846,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
     Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())
   ) : items
 
-  const tableRows = reason !== 'Other' ? newArray2.map((Item, i) => {
-    const related = itemArray.find((row) => row.idRow === Item.idRow)
-    const AutoPaper1 = useCallback(({ children, ...other }) => (
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
                     <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
                       {children}
                       <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
@@ -856,7 +854,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                       </button>
                     </Box>
                   ), [user?.data?.role]);
-    const AutoPaper2 = useCallback(({ children, ...other }) => (
+  const AutoPaper2 = useCallback(({ children, ...other }) => (
                     <Box {...other} sx={{ backgroundColor: 'white', zIndex: 10 }}>
                       {children}
                       <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
@@ -864,7 +862,7 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                       </button>
                     </Box>
                   ), [user?.data?.role]);
-    const AutoPaper3 = useCallback(({ children, ...other }) => (
+  const AutoPaper3 = useCallback(({ children, ...other }) => (
                             <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
                               {children}
                               <div>
@@ -874,6 +872,9 @@ const arrayItemRelated = items.filter((row) => row.itemQty !== 0 || row.newDescr
                               </div>
                             </Box>
                           ), [user?.data?.role]);
+
+  const tableRows = reason !== 'Other' ? newArray2.map((Item, i) => {
+    const related = itemArray.find((row) => row.idRow === Item.idRow)
     return (
       <tr key={Item.idRow}>
         <td ><DragIndicatorRounded /></td>
