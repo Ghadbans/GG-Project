@@ -725,7 +725,7 @@ Route.route("/update-item/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-item/:id").delete(async (req, res) => {
+Route.route("/delete-item/:id").delete(async (req, res, next) => {
   await itemSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -738,7 +738,7 @@ Route.route("/delete-item/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-item").delete(async (req, res) => {
+Route.route("/remove-item").delete(async (req, res, next) => {
   await itemSchema
     .findByIdAndRemove(req.params._id)
     .then(() => {
@@ -846,7 +846,7 @@ Route.route("/update-itemCode/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-itemCode/:id").delete(async (req, res) => {
+Route.route("/delete-itemCode/:id").delete(async (req, res, next) => {
   await itemCodeSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -859,7 +859,7 @@ Route.route("/delete-itemCode/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-itemCode").delete(async (req, res) => {
+Route.route("/remove-itemCode").delete(async (req, res, next) => {
   await itemCodeSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1036,7 +1036,7 @@ Route.route("/delete-itemOut/:id").delete(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-itemOut").delete(async (req, res) => {
+Route.route("/remove-itemOut").delete(async (req, res, next) => {
   await itemOutSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1219,7 +1219,7 @@ Route.route("/delete-itemReturn/:id").delete(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-itemReturn").delete(async (req, res) => {
+Route.route("/remove-itemReturn").delete(async (req, res, next) => {
   await itemReturnSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1903,7 +1903,7 @@ Route.route("/delete-itemPurchase/:id").post(deleteItemPurchaseHandler).delete(d
 
 Route.route("/delete-itemPurchase").post(deleteItemPurchaseHandler).delete(deleteItemPurchaseHandler);
 
-Route.route("/remove-itemPurchase").delete(async (req, res) => {
+Route.route("/remove-itemPurchase").delete(async (req, res, next) => {
   await itemPurchaseSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1916,7 +1916,7 @@ Route.route("/remove-itemPurchase").delete(async (req, res) => {
     });
 });
 
-Route.route('/upload-image-item/:id').put(upload.single('image'), async (req, res)=> {
+Route.route('/upload-image-item/:id').put(upload.single('image'), async (req, res, next)=> {
   const contentType = req.file.mimetype
   const data = req.file.buffer
     await itemSchema

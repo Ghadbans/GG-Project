@@ -2436,6 +2436,154 @@ async function runTests() {
     }
   }
 
+  // Group 2an: Delivery Note Creation & Full Backend Undefined-Reference Audit (Rule 186)
+  console.log('\n[Group 2an: Delivery Note Creation & Full Backend Undefined-Reference Audit (Rule 186)]');
+  {
+    const dnRouteSrc186 = fs.readFileSync(path.join(__dirname, '../server/routes/deliveryNoteRoutes.js'), 'utf8');
+    assert(
+      /const\s*\{[^}]*\btoSafeObjectId\b[^}]*\}\s*=\s*require\(['"]\.\.\/utils\/objectIdUtils['"]\)/.test(dnRouteSrc186),
+      'deliveryNoteRoutes.js imports toSafeObjectId from ../utils/objectIdUtils'
+    );
+
+    // (a) Live authenticated HTTP verification of POST /endpoint/create-deliveryNote & PUT /endpoint/update-deliveryNote/:id
+    const probeToken186 = jwt.sign(
+      { userId: '507f1f77bcf86cd799439011', employeeName: 'GG', role: 'CEO' },
+      getJwtSecret(),
+      { expiresIn: '1h' }
+    );
+    const probeHeaders186 = {
+      Authorization: `Bearer ${probeToken186}`,
+      'Content-Type': 'application/json',
+    };
+    const dnModel = require('../server/model/deliveryNoteSchema');
+    const origDnFind = dnModel.find;
+    const origDnFindById = dnModel.findById;
+    const origDnAggregate = dnModel.aggregate;
+    const origDnCreate = dnModel.create;
+    const origDnFindByIdAndUpdate = dnModel.findByIdAndUpdate;
+
+    dnModel.find = () => ({
+      select: () => ({
+        lean: async () => [],
+      }),
+    });
+    dnModel.findById = () => ({
+      lean: async () => ({
+        _id: '507f1f77bcf86cd799439077',
+        reference: { _id: '507f1f77bcf86cd799439066', referenceName: 'Invoice', referenceNumber: 'INV-002560' },
+        status: 'Dispatched',
+      }),
+    });
+    dnModel.aggregate = async () => [{ _id: null, maxNum: 1 }];
+    dnModel.create = async (doc) => ({ _id: '507f1f77bcf86cd799439077', ...doc });
+    dnModel.findByIdAndUpdate = async (id, update) => ({ _id: id, ...(update && update.$set ? update.$set : update) });
+
+    try {
+      const createDnPayload = JSON.stringify({
+        customerName: { _id: '507f1f77bcf86cd799439022', customerName: 'TEST CLIENT' },
+        reference: { _id: '507f1f77bcf86cd799439066', referenceName: 'Invoice', referenceNumber: 'INV-002560' },
+        deliveryDate: '2026-12-16',
+        status: 'Dispatched',
+        branchId: 'HQ',
+        itemsQtyArray: [
+          {
+            itemName: { _id: '507f1f77bcf86cd799439055', itemName: 'SOLAR PANEL 550W' },
+            itemDescription: 'SOLAR PANEL 550W',
+            orderedQty: 10,
+            deliverQty: 4,
+          },
+        ],
+      });
+
+      const createDnRes = await request({
+        path: '/endpoint/create-deliveryNote',
+        method: 'POST',
+        headers: probeHeaders186,
+      }, createDnPayload);
+      let createDnJson = null;
+      try { createDnJson = JSON.parse(createDnRes.body); } catch (_) {}
+      assert(
+        (createDnRes.statusCode === 200 || createDnRes.statusCode === 201) &&
+          createDnJson &&
+          createDnJson.data &&
+          createDnJson.data.deliveryName === 'DN-000002' &&
+          !String(createDnRes.body || '').includes('toSafeObjectId is not defined'),
+        `POST /endpoint/create-deliveryNote returns 200/201 with DN-000002 (got ${createDnRes.statusCode}: ${String(createDnRes.body || '').slice(0, 120)})`
+      );
+
+      const updateDnRes = await request({
+        path: '/endpoint/update-deliveryNote/507f1f77bcf86cd799439077',
+        method: 'PUT',
+        headers: probeHeaders186,
+      }, createDnPayload);
+      let updateDnJson = null;
+      try { updateDnJson = JSON.parse(updateDnRes.body); } catch (_) {}
+      assert(
+        updateDnRes.statusCode === 200 && updateDnJson && updateDnJson.data,
+        `PUT /endpoint/update-deliveryNote/:id returns 200 OK with excludeDnId validation (got ${updateDnRes.statusCode})`
+      );
+    } finally {
+      dnModel.find = origDnFind;
+      dnModel.findById = origDnFindById;
+      dnModel.aggregate = origDnAggregate;
+      dnModel.create = origDnCreate;
+      dnModel.findByIdAndUpdate = origDnFindByIdAndUpdate;
+    }
+
+    // (b) Full static AST undefined-reference audit across all active server/routes/*.js and server/utils/*.js
+    const babelParser186 = require('@babel/parser');
+    const babelTraverse186 = require('@babel/traverse').default;
+    const NODE_GLOBALS_186 = new Set([
+      'Array', 'ArrayBuffer', 'BigInt', 'Boolean', 'Buffer', 'DataView', 'Date', 'Error', 'EvalError',
+      'Float32Array', 'Float64Array', 'Function', 'Infinity', 'Int8Array', 'Int16Array', 'Int32Array',
+      'Intl', 'JSON', 'Map', 'Math', 'NaN', 'Number', 'Object', 'Promise', 'Proxy', 'RangeError',
+      'ReferenceError', 'Reflect', 'RegExp', 'Set', 'SharedArrayBuffer', 'String', 'Symbol', 'SyntaxError',
+      'TypeError', 'URIError', 'Uint8Array', 'Uint8ClampedArray', 'Uint16Array', 'Uint32Array',
+      'WeakMap', 'WeakSet', 'URL', 'URLSearchParams', 'TextEncoder', 'TextDecoder', 'AbortController',
+      'AbortSignal', 'Event', 'EventTarget', 'fetch', 'Headers', 'Request', 'Response', 'FormData', 'Blob', 'File',
+      'atob', 'btoa', 'structuredClone', 'crypto', 'performance', 'queueMicrotask',
+      'console', 'process', 'global', 'globalThis', 'module', 'exports', 'require', '__filename', '__dirname',
+      'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'setImmediate', 'clearImmediate',
+      'parseInt', 'parseFloat', 'isNaN', 'isFinite', 'encodeURI', 'decodeURI', 'encodeURIComponent', 'decodeURIComponent',
+      'escape', 'unescape', 'eval', 'undefined', 'arguments'
+    ]);
+    const BACKUP_ROUTE_FILES_186 = new Set(['Routes.backup.js', 'Routes_fixed.js']);
+    const auditDirs186 = [
+      path.join(__dirname, '../server/routes'),
+      path.join(__dirname, '../server/utils'),
+    ];
+    const undefRefs186 = [];
+    let auditedFileCount186 = 0;
+
+    for (const dir of auditDirs186) {
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) {
+        if (BACKUP_ROUTE_FILES_186.has(file)) continue;
+        auditedFileCount186++;
+        const fullPath = path.join(dir, file);
+        const code = fs.readFileSync(fullPath, 'utf8');
+        const ast = babelParser186.parse(code, {
+          sourceType: 'script',
+          allowReturnOutsideFunction: true,
+          plugins: ['optionalChaining', 'nullishCoalescingOperator', 'objectRestSpread'],
+        });
+        babelTraverse186(ast, {
+          ReferencedIdentifier(p) {
+            const name = p.node.name;
+            if (NODE_GLOBALS_186.has(name) || p.scope.hasBinding(name)) return;
+            if (p.parent.type === 'UnaryExpression' && p.parent.operator === 'typeof') return;
+            const line = p.node.loc ? p.node.loc.start.line : '?';
+            undefRefs186.push(`${path.basename(dir)}/${file}:${line} (${name})`);
+          },
+        });
+      }
+    }
+    assert(
+      auditedFileCount186 >= 35 && undefRefs186.length === 0,
+      `Static AST audit confirms 0 undefined function/variable references across ${auditedFileCount186} active server/routes & server/utils files${undefRefs186.length ? ' (found: ' + undefRefs186.slice(0, 5).join(', ') + ')' : ''}`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

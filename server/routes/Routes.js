@@ -243,7 +243,7 @@ Route.route("/update-message/:id").put(async (req, res, next) => {
       return next(err);
     });
 });
-Route.route("/delete-message/:id").delete(async (req, res) => {
+Route.route("/delete-message/:id").delete(async (req, res, next) => {
   await messageSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -465,7 +465,7 @@ Route.route("/update-dailyreport/:id").put(async (req, res, next) => {
 
 // Delete single dailyreport
 
-Route.route("/delete-dailyreport/:id").delete(async (req, res) => {
+Route.route("/delete-dailyreport/:id").delete(async (req, res, next) => {
   await dailyReportSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -481,7 +481,7 @@ Route.route("/delete-dailyreport/:id").delete(async (req, res) => {
 
 // Delete all dailyreport
 
-Route.route("/remove-dailyreport").delete(async (req, res) => {
+Route.route("/remove-dailyreport").delete(async (req, res, next) => {
   await dailyReportSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1107,7 +1107,7 @@ Route.route("/delete-payment/:id").delete(async (req, res, next) => {
 
 // Delete all payment
 
-Route.route("/remove-payment").delete(async (req, res) => {
+Route.route("/remove-payment").delete(async (req, res, next) => {
   await paymentSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1281,7 +1281,7 @@ Route.route("/delete-companyProfile/:id").delete(requireCEO, async (req, res, ne
 
 // Delete all companyProfile
 
-Route.route("/remove-companyProfile").delete(async (req, res) => {
+Route.route("/remove-companyProfile").delete(async (req, res, next) => {
   await companyProfileSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1738,7 +1738,7 @@ Route.route("/delete-pos/:id").delete(async (req, res, next) => {
 
 // Delete all pos
 
-Route.route("/remove-pos").delete(async (req, res) => {
+Route.route("/remove-pos").delete(async (req, res, next) => {
   await posSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2088,7 +2088,7 @@ Route.route("/delete-paymentRate/:id").delete(requireCEOOrAdmin, async (req, res
 
 // Delete all paymentRate
 
-Route.route("/remove-paymentRate").delete(async (req, res) => {
+Route.route("/remove-paymentRate").delete(async (req, res, next) => {
   await paymentRateSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2387,7 +2387,7 @@ Route.route("/update-comment/:id").put(async (req, res, next) => {
 
 // Delete single comment
 
-Route.route("/delete-comment/:id").delete(async (req, res) => {
+Route.route("/delete-comment/:id").delete(async (req, res, next) => {
   await commentSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2403,7 +2403,7 @@ Route.route("/delete-comment/:id").delete(async (req, res) => {
 
 // Delete all comment
 
-Route.route("/remove-comment").delete(async (req, res) => {
+Route.route("/remove-comment").delete(async (req, res, next) => {
   await commentSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2700,7 +2700,7 @@ Route.route("/create-hidden").post(async (req, res, next) => {
 
 // Delete single hidden
 
-Route.route("/delete-hidden/:id").delete(async (req, res) => {
+Route.route("/delete-hidden/:id").delete(async (req, res, next) => {
   await hiddenSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -2774,7 +2774,7 @@ Route.route("/get-image/:name").get(async (req, res, next) => {
 
 // Delete single image
 
-Route.route("/delete-image/:id").delete(async (req, res) => {
+Route.route("/delete-image/:id").delete(async (req, res, next) => {
   await imageSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {

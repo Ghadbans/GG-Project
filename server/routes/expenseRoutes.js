@@ -170,7 +170,7 @@ Route.route("/update-dailyexpense/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-dailyexpense/:id").delete(async (req, res) => {
+Route.route("/delete-dailyexpense/:id").delete(async (req, res, next) => {
   await dailyExpenseSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -183,7 +183,7 @@ Route.route("/delete-dailyexpense/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-dailyexpense").delete(async (req, res) => {
+Route.route("/remove-dailyexpense").delete(async (req, res, next) => {
   await dailyExpenseSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -259,7 +259,7 @@ Route.route("/update-expensesMonthlyTotal/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-expensesMonthlyTotal/:id").delete(async (req, res) => {
+Route.route("/delete-expensesMonthlyTotal/:id").delete(async (req, res, next) => {
   await dailyExpensesMonthlyTotalSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -272,7 +272,7 @@ Route.route("/delete-expensesMonthlyTotal/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-expensesMonthlyTotal").delete(async (req, res) => {
+Route.route("/remove-expensesMonthlyTotal").delete(async (req, res, next) => {
   await dailyExpensesMonthlyTotalSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -721,7 +721,7 @@ Route.route("/delete-expensesCategory/:id").delete(async (req, res, next) => {
   }
 });
 
-Route.route("/remove-expensesCategory").delete(async (req, res) => {
+Route.route("/remove-expensesCategory").delete(async (req, res, next) => {
   await dailyExpensesCategorySchema
     .findByIdAndRemove(req.params.id)
     .then(() => {

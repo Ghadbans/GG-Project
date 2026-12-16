@@ -913,7 +913,7 @@ Route.route("/delete-invoice/:id").delete(async (req, res, next) => {
     }
 });
 
-Route.route("/remove-invoice").delete(async (req, res) => {
+Route.route("/remove-invoice").delete(async (req, res, next) => {
   await invoiceSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -989,7 +989,7 @@ Route.route("/update-recurringinvoice/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-recurringinvoice/:id").delete(async (req, res) => {
+Route.route("/delete-recurringinvoice/:id").delete(async (req, res, next) => {
   await recurringInvoiceSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1002,7 +1002,7 @@ Route.route("/delete-recurringinvoice/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-recurringinvoice").delete(async (req, res) => {
+Route.route("/remove-recurringinvoice").delete(async (req, res, next) => {
   await recurringInvoiceSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1078,7 +1078,7 @@ Route.route("/update-retainerinvoice/:id").put(async (req, res, next) => {
     });
 });
 
-Route.route("/delete-retainerinvoice/:id").delete(async (req, res) => {
+Route.route("/delete-retainerinvoice/:id").delete(async (req, res, next) => {
   await retainerInvoiceSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {
@@ -1091,7 +1091,7 @@ Route.route("/delete-retainerinvoice/:id").delete(async (req, res) => {
     });
 });
 
-Route.route("/remove-retainerinvoice").delete(async (req, res) => {
+Route.route("/remove-retainerinvoice").delete(async (req, res, next) => {
   await retainerInvoiceSchema
     .findByIdAndRemove(req.params.id)
     .then(() => {

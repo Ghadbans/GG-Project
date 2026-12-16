@@ -1,7 +1,7 @@
 const express = require("express");
 const Route = express.Router();
 const deliveryNoteSchema = require("../model/deliveryNoteSchema");
-const { isValidObjectId, cleanParamString } = require("../utils/objectIdUtils");
+const { isValidObjectId, toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 
 function branchFilter(req) {
   const { branchId } = req.query;

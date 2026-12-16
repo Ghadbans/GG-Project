@@ -7597,3 +7597,24 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2am: Quotation-to-Maintenance Conversion & Route Model Audit (Rule 185)]` in `scripts/regression-check.js`, verifying model imports across all conversion route files and executing an end-to-end authenticated HTTP `POST /endpoint/create-maintenance` test with a source Quotation `ReferenceName` (confirming `200 OK` on valid conversion and `409 ALREADY_CONVERTED` on duplicate conversion).
    - Synchronized `3.7.89` (`versionCode 30789`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (288/288 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.89.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.89.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+### Rule 186 (v3.7.90 - Hotfix & Full Backend Route Helper Audit: Fix `[500] POST /endpoint/create-deliveryNote — toSafeObjectId is not defined` & Zero Undefined References Across All Backend Routes):
+1. **Fix Missing `toSafeObjectId` Import in Delivery Note Routes (`server/routes/deliveryNoteRoutes.js`)**:
+   - In `validateDeliveryNoteOverDelivery()`, lines 190 and 194 invoked `toSafeObjectId(refId)` and `toSafeObjectId(excludeDnId)`, but line 4 only imported `{ isValidObjectId, cleanParamString }` from `../utils/objectIdUtils`, throwing `[500] ReferenceError: toSafeObjectId is not defined` whenever creating (`POST /endpoint/create-deliveryNote`) or updating (`PUT /endpoint/update-deliveryNote/:id`) a Delivery Note linked to an Invoice/Project/Maintenance reference (e.g., `DN-000002` from `INV-002560`).
+   - Added `toSafeObjectId` to the `require("../utils/objectIdUtils")` destructuring import in `server/routes/deliveryNoteRoutes.js` so creating, updating, and viewing Delivery Notes succeeds cleanly (`200 OK`) with full over-delivery validation.
+2. **Full Static Lexical-Scope AST Audit Across All Active Backend Route & Utility Files (`server/routes/*.js`, `server/utils/*.js`)**:
+   - Audited all **27 active** `server/routes/*.js` files (leaving historical backup files `Routes.backup.js` and `Routes_fixed.js` untouched) and all **12** `server/utils/*.js` files (39 files total) using `@babel/parser` + `@babel/traverse`.
+   - Fixed **29** Express route handlers across 4 active route files that called `return next(err);` inside `async (req, res) =>` without `next` in the handler parameter list (which would throw `ReferenceError: next is not defined` on any error path):
+     - `server/routes/Routes.js` (11 handlers)
+     - `server/routes/expenseRoutes.js` (5 handlers)
+     - `server/routes/invoiceRoutes.js` (5 handlers)
+     - `server/routes/itemRoutes.js` (8 handlers)
+   - Verified **0** undefined identifier references remain across all 39 active backend route and utility files.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.90`)**:
+   - Added `[Group 2an: Delivery Note Creation & Full Backend Undefined-Reference Audit (Rule 186)]` in `scripts/regression-check.js`, verifying live authenticated HTTP `POST /endpoint/create-deliveryNote` (`200 OK`, `DN-000002`) and `PUT /endpoint/update-deliveryNote/:id` (`200 OK`), plus an automated `@babel/parser` + `@babel/traverse` lexical-scope AST check enforcing 0 undefined references across all active `server/routes/*.js` and `server/utils/*.js` files.
+   - Synchronized `3.7.90` (`versionCode 30790`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (292/292 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.90.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.90.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
