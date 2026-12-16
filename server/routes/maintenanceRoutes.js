@@ -25,6 +25,7 @@ let commentSchema = require("../model/commentSchema");
 let notificationSchema = require("../model/notificationSchema");
 let expenseSchema = require("../model/ExpenseSchema");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
+const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
 
 // CORS OPTIONS
 var whitelist = ["http://localhost:8080", "http://localhost:4000"];
@@ -697,7 +698,10 @@ Route.route("/delete-maintenance/:id").delete(async (req, res, next) => {
       });
     }
 
+    const maint = await maintenanceSchema.findById(id).lean();
     await maintenanceSchema.findByIdAndRemove(id);
+    // Rule 187: Unlock source Quotation if no other active converted document remains linked
+    await unlockQuotationIfOrphaned([maint && maint.ReferenceName], id);
     res.json({ msg: "Data successfully deleted." });
   } catch (err) {
     return next(err);

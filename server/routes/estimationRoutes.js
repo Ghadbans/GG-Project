@@ -264,8 +264,19 @@ Route.route("/update-estimation/:id").put(async (req, res, next) => {
             }
         }
         const est = await estimationSchema.findById(req.params.id);
-        if (est && (est.ReferenceName || (est.Ref && est.Ref._id))) {
+        const effectiveRefName = 'ReferenceName' in updatePayload ? updatePayload.ReferenceName : (est && est.ReferenceName);
+        const effectiveRefId = 'Ref' in updatePayload ? (updatePayload.Ref && updatePayload.Ref._id) : (est && est.Ref && est.Ref._id);
+        if (est && (effectiveRefName || effectiveRefId)) {
             updatePayload.status = 'Converted';
+        }
+        // Rule 187: Snapshot pre-conversion status before marking Quotation as Converted
+        if (est && /^converted$/i.test(String(updatePayload.status || ''))) {
+            if (!est.previousStatus && !/^converted$/i.test(String(est.status || ''))) {
+                updatePayload.previousStatus = est.status || 'Sent';
+            }
+            if (effectiveRefName && !updatePayload.convertedRef) {
+                updatePayload.convertedRef = String(effectiveRefName);
+            }
         }
         
         const result = await estimationSchema.findByIdAndUpdate(req.params.id, {

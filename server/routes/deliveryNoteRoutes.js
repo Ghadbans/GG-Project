@@ -2,6 +2,7 @@ const express = require("express");
 const Route = express.Router();
 const deliveryNoteSchema = require("../model/deliveryNoteSchema");
 const { isValidObjectId, toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
+const { unlockDeliveryNoteSourceIfOrphaned } = require("../utils/conversionUnlockUtils");
 
 function branchFilter(req) {
   const { branchId } = req.query;
@@ -317,7 +318,10 @@ Route.route("/delete-deliveryNote/:id").delete(async (req, res, next) => {
     if (!isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: "Invalid Delivery Note ID." });
     }
+    const dnDoc = await deliveryNoteSchema.findById(req.params.id).lean();
     await deliveryNoteSchema.findByIdAndDelete(req.params.id);
+    // Rule 187: Unlock source Purchase / Project / Invoice if locked by this Delivery Note
+    await unlockDeliveryNoteSourceIfOrphaned(dnDoc);
     res.json({ msg: "Data successfully deleted." });
   } catch (err) {
     return next(err);

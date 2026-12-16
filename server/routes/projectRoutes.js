@@ -6,6 +6,8 @@ function branchFilter(req) {
   return branchId && branchId !== 'ALL' ? { branchId } : {};
 }
 const { authenticate } = require("../Middleware/auth");
+const { isValidObjectId } = require("../utils/objectIdUtils");
+const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -206,18 +208,26 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
   }
 });
 
-Route.route("/delete-projects/:id").delete(async (req, res, next) => {
-  await projectSchema
-    .findByIdAndRemove(req.params.id)
-    .then(() => {
-      res.json({
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+const handleDeleteProject = async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: "Invalid Project ID." });
+    }
+    const proj = await projectSchema.findById(id).lean();
+    await projectSchema.findByIdAndRemove(id);
+    // Rule 187: Unlock source Quotation if no other active converted document remains linked
+    await unlockQuotationIfOrphaned([proj && proj.ReferenceName, proj && proj.ReferenceName2], id);
+    res.json({
+      msg: "Data successfully deleted.",
     });
-});
+  } catch (err) {
+    return next(err);
+  }
+};
+
+Route.route("/delete-projects/:id").delete(handleDeleteProject);
+Route.route("/delete-project/:id").delete(handleDeleteProject);
 
 Route.route("/remove-projects").delete(async (req, res, next) => {
   return res.status(400).json({ error: "Project ID is required." });

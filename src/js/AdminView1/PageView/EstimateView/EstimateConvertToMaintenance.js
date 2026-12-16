@@ -773,7 +773,9 @@ function EstimateConvertToMaintenance() {
   const handleSubmitUpdateStatus = async (ReferenceInfo2) => {
     const updateData = {
       status: 'Converted',
-      ReferenceName: ReferenceInfo2
+      ReferenceName: ReferenceInfo2,
+      convertedTo: 'Maintenance',
+      convertedRef: ReferenceInfo2
     };
     try {
       await axios.put(`${ENDPOINT_URL}/update-estimation/${id}`, { ...updateData, branchId: localStorage.getItem("selectedBranch") || "HQ" })

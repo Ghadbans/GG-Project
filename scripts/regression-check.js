@@ -2584,6 +2584,310 @@ async function runTests() {
     );
   }
 
+  // Group 2ao: Conversion Unlock on Child Deletion (Rule 187)
+  console.log('\n[Group 2ao: Conversion Unlock on Child Deletion (Rule 187)]');
+  {
+    const probeToken187 = jwt.sign(
+      { userId: '507f1f77bcf86cd799439011', employeeName: 'GG', role: 'CEO' },
+      getJwtSecret(),
+      { expiresIn: '1h' }
+    );
+    const probeHeaders187 = {
+      Authorization: `Bearer ${probeToken187}`,
+      'Content-Type': 'application/json',
+    };
+
+    const estModel187 = require('../server/model/estimationSchema');
+    const maintModel187 = require('../server/model/maintenanceSchema');
+    const invModel187 = require('../server/model/invoiceSchema');
+    const projModel187 = require('../server/model/projectSchema');
+    const purModel187 = require('../server/model/purchaseSchema');
+    const dnModel187 = require('../server/model/deliveryNoteSchema');
+    const payModel187 = require('../server/model/paymentSchema');
+    const itemOutModel187 = require('../server/model/itemOutSchema');
+    const itemRetModel187 = require('../server/model/itemReturnSchema');
+    const expModel187 = require('../server/model/ExpenseSchema');
+    const itemPurModel187 = require('../server/model/itemPurchaseSchema');
+    const poModel187 = require('../server/model/purchaseOrderSchema');
+
+    const originals187 = {
+      estFindById: estModel187.findById,
+      estFind: estModel187.find,
+      estFindByIdAndUpdate: estModel187.findByIdAndUpdate,
+      maintFindById: maintModel187.findById,
+      maintFindOne: maintModel187.findOne,
+      maintFindByIdAndRemove: maintModel187.findByIdAndRemove,
+      invFind: invModel187.find,
+      invFindById: invModel187.findById,
+      invFindOne: invModel187.findOne,
+      invFindOneAndDelete: invModel187.findOneAndDelete,
+      invFindByIdAndUpdate: invModel187.findByIdAndUpdate,
+      projFindById: projModel187.findById,
+      projFind: projModel187.find,
+      projFindOne: projModel187.findOne,
+      projFindByIdAndRemove: projModel187.findByIdAndRemove,
+      projFindByIdAndUpdate: projModel187.findByIdAndUpdate,
+      purFindById: purModel187.findById,
+      purFind: purModel187.find,
+      purFindOne: purModel187.findOne,
+      purFindByIdAndRemove: purModel187.findByIdAndRemove,
+      purFindByIdAndUpdate: purModel187.findByIdAndUpdate,
+      dnFindById: dnModel187.findById,
+      dnFindOne: dnModel187.findOne,
+      dnFindByIdAndDelete: dnModel187.findByIdAndDelete,
+      payFindOne: payModel187.findOne,
+      itemOutFindOne: itemOutModel187.findOne,
+      itemRetFindOne: itemRetModel187.findOne,
+      expFindOne: expModel187.findOne,
+      itemPurFindOne: itemPurModel187.findOne,
+      poFindOne: poModel187.findOne,
+    };
+
+    const leanNull = () => ({ select: () => ({ lean: async () => null }), lean: async () => null });
+    const wrapDoc = (doc) => ({
+      ...doc,
+      select: () => ({ lean: async () => doc }),
+      lean: async () => doc,
+    });
+
+    const qId = '507f1f77bcf86cd799439101';
+    const maintId = '507f1f77bcf86cd799439102';
+    const invId = '507f1f77bcf86cd799439103';
+    const projId = '507f1f77bcf86cd799439104';
+    const purId = '507f1f77bcf86cd799439105';
+    const dnId = '507f1f77bcf86cd799439106';
+
+    let estUpdates = [];
+    let invUpdates = [];
+    let purUpdates = [];
+    let mockEstDoc = { _id: qId, status: 'Approved', estimateName: 'Q-001774', ReferenceName: '' };
+    let mockInvDoc = { _id: invId, status: 'Sent', invoicePurchase: '', ReferenceName2: '' };
+    let mockPurDoc = { _id: purId, status: 'Draft', statusInfo: 'On-Going', ReferenceName2: '' };
+    let mockMaintDoc = { _id: maintId, ReferenceName: qId };
+    let mockProjDoc = { _id: projId, ReferenceName: qId };
+    let mockDnDoc = { _id: dnId, reference: { _id: purId }, status: 'Dispatched' };
+    let extraActiveChild = false;
+
+    try {
+      // Neutralize referential-integrity guards so deletes proceed
+      payModel187.findOne = leanNull;
+      itemOutModel187.findOne = leanNull;
+      itemRetModel187.findOne = leanNull;
+      expModel187.findOne = leanNull;
+      itemPurModel187.findOne = leanNull;
+      poModel187.findOne = leanNull;
+
+      estModel187.findById = async () => mockEstDoc;
+      estModel187.find = () => ({ lean: async () => [mockEstDoc] });
+      estModel187.findByIdAndUpdate = async (id, upd) => {
+        const setObj = upd && upd.$set ? upd.$set : upd;
+        estUpdates.push({ id: String(id), set: setObj });
+        mockEstDoc = { ...mockEstDoc, ...setObj };
+        return mockEstDoc;
+      };
+
+      maintModel187.findById = () => wrapDoc(mockMaintDoc);
+      maintModel187.findOne = () => ({ select: () => ({ lean: async () => (extraActiveChild ? { _id: '507f1f77bcf86cd799439199' } : null) }) });
+      maintModel187.findByIdAndRemove = async () => mockMaintDoc;
+
+      invModel187.find = async () => [mockInvDoc];
+      invModel187.findById = () => wrapDoc(mockInvDoc);
+      invModel187.findOne = () => ({ select: () => ({ lean: async () => null }) });
+      invModel187.findOneAndDelete = async () => mockInvDoc;
+      invModel187.findByIdAndUpdate = async (id, upd) => {
+        const setObj = upd && upd.$set ? upd.$set : upd;
+        invUpdates.push({ id: String(id), set: setObj });
+        mockInvDoc = { ...mockInvDoc, ...setObj };
+        return mockInvDoc;
+      };
+
+      projModel187.findById = () => wrapDoc(mockProjDoc);
+      projModel187.find = () => ({ lean: async () => [] });
+      projModel187.findOne = () => ({ select: () => ({ lean: async () => null }) });
+      projModel187.findByIdAndRemove = async () => mockProjDoc;
+      projModel187.findByIdAndUpdate = async (id, upd) => ({ _id: id, ...(upd && upd.$set ? upd.$set : upd) });
+
+      purModel187.findById = () => wrapDoc(mockPurDoc);
+      purModel187.find = () => ({ lean: async () => [mockPurDoc] });
+      purModel187.findOne = () => ({ select: () => ({ lean: async () => null }) });
+      purModel187.findByIdAndRemove = async () => mockPurDoc;
+      purModel187.findByIdAndUpdate = async (id, upd) => {
+        const setObj = upd && upd.$set ? upd.$set : upd;
+        purUpdates.push({ id: String(id), set: setObj });
+        mockPurDoc = { ...mockPurDoc, ...setObj };
+        return mockPurDoc;
+      };
+
+      dnModel187.findById = () => wrapDoc(mockDnDoc);
+      dnModel187.findOne = () => ({ select: () => ({ lean: async () => null }) });
+      dnModel187.findByIdAndDelete = async () => mockDnDoc;
+
+      // 1. Quotation -> Maintenance: PUT saves previousStatus ('Approved'), DELETE reverts to 'Approved'
+      const convEstRes = await request({
+        path: `/endpoint/update-estimation/${qId}`,
+        method: 'PUT',
+        headers: probeHeaders187,
+      }, JSON.stringify({ status: 'Converted', ReferenceName: maintId, convertedTo: 'Maintenance', convertedRef: maintId }));
+      assert(
+        convEstRes.statusCode === 200 && mockEstDoc.status === 'Converted' && mockEstDoc.previousStatus === 'Approved',
+        `PUT /update-estimation/:id saves previousStatus ('Approved') when marking Converted (got ${convEstRes.statusCode}, prev=${mockEstDoc.previousStatus})`
+      );
+
+      estUpdates = [];
+      const delMaintRes = await request({
+        path: `/endpoint/delete-maintenance/${maintId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delMaintRes.statusCode === 200 && estUpdates.length === 1 && estUpdates[0].set.status === 'Approved' && estUpdates[0].set.ReferenceName === '' && estUpdates[0].set.convertedTo === '',
+        `DELETE /delete-maintenance/:id unlocks Quotation back to previousStatus 'Approved' (got ${delMaintRes.statusCode}, status=${estUpdates[0]?.set?.status})`
+      );
+
+      // 1b. Legacy Converted Quotation (no previousStatus saved, like Q-001774) defaults back to 'Sent'
+      mockEstDoc = { _id: qId, status: 'Converted', estimateName: 'Q-001774', ReferenceName: maintId };
+      estUpdates = [];
+      const delMaintLegacyRes = await request({
+        path: `/endpoint/delete-maintenance/${maintId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delMaintLegacyRes.statusCode === 200 && estUpdates.length === 1 && estUpdates[0].set.status === 'Sent' && estUpdates[0].set.ReferenceName === '',
+        `DELETE /delete-maintenance/:id defaults legacy Converted Quotation (no previousStatus) to 'Sent' (got status=${estUpdates[0]?.set?.status})`
+      );
+
+      // 2. Quotation -> Invoice delete rollback
+      mockEstDoc = { _id: qId, status: 'Converted', previousStatus: 'Pending', ReferenceName: invId };
+      mockInvDoc = { _id: invId, Position: 'Second', ReferenceName: qId, ReferenceName2: '', customerName: {} };
+      estUpdates = [];
+      const delEstInvRes = await request({
+        path: `/endpoint/delete-invoice/${invId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delEstInvRes.statusCode === 200 && estUpdates.length === 1 && estUpdates[0].set.status === 'Pending' && estUpdates[0].set.ReferenceName === '',
+        `DELETE /delete-invoice/:id unlocks Quotation back to previousStatus 'Pending' (got ${delEstInvRes.statusCode}, status=${estUpdates[0]?.set?.status})`
+      );
+
+      // 3. Quotation -> Project delete rollback
+      mockEstDoc = { _id: qId, status: 'Converted', previousStatus: 'Draft', ReferenceName: projId };
+      mockProjDoc = { _id: projId, ReferenceName: qId };
+      estUpdates = [];
+      const delProjRes = await request({
+        path: `/endpoint/delete-projects/${projId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delProjRes.statusCode === 200 && estUpdates.length === 1 && estUpdates[0].set.status === 'Draft' && estUpdates[0].set.ReferenceName === '',
+        `DELETE /delete-projects/:id unlocks Quotation back to previousStatus 'Draft' (got ${delProjRes.statusCode}, status=${estUpdates[0]?.set?.status})`
+      );
+
+      // 4. Invoice -> Purchase delete rollback
+      mockInvDoc = { _id: invId, status: 'Sent', invoicePurchase: 'Make', ReferenceName2: purId, convertedTo: 'Purchase', convertedRef: purId };
+      mockPurDoc = { _id: purId, ReferenceName: '', ReferenceName2: invId };
+      invModel187.find = () => ({ lean: async () => [mockInvDoc] });
+      invUpdates = [];
+      const delPurRes = await request({
+        path: `/endpoint/delete-purchase/${purId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delPurRes.statusCode === 200 && invUpdates.length === 1 && invUpdates[0].set.invoicePurchase === '' && invUpdates[0].set.ReferenceName2 === '' && invUpdates[0].set.convertedTo === '',
+        `DELETE /delete-purchase/:id unlocks source Invoice (clears invoicePurchase/ReferenceName2) (got ${delPurRes.statusCode}, invoicePurchase='${invUpdates[0]?.set?.invoicePurchase}')`
+      );
+
+      // 5. Project Purchase -> Invoice conversion & delete rollback
+      mockPurDoc = { _id: purId, status: 'Estimated', statusInfo: 'On-Going', ReferenceName2: '' };
+      purUpdates = [];
+      const lockPurRes = await request({
+        path: `/endpoint/update-purchase/${purId}`,
+        method: 'PUT',
+        headers: probeHeaders187,
+      }, JSON.stringify({ status: 'Invoiced', statusInfo: 'Completed', ReferenceName2: invId, convertedTo: 'Invoice', convertedRef: invId }));
+      assert(
+        lockPurRes.statusCode === 200 && mockPurDoc.previousStatus === 'Estimated' && mockPurDoc.previousStatusInfo === 'On-Going',
+        `PUT /update-purchase/:id snapshots previousStatus ('Estimated') and previousStatusInfo ('On-Going') on Invoiced lock (got ${lockPurRes.statusCode})`
+      );
+
+      mockInvDoc = { _id: invId, Position: 'Last', ReferenceName2: purId, customerName: {} };
+      invModel187.find = async () => [mockInvDoc];
+      purUpdates = [];
+      const delPurInvRes = await request({
+        path: `/endpoint/delete-invoice/${invId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delPurInvRes.statusCode === 200 && purUpdates.length === 1 && purUpdates[0].set.status === 'Estimated' && purUpdates[0].set.statusInfo === 'On-Going' && purUpdates[0].set.ReferenceName2 === '',
+        `DELETE /delete-invoice/:id unlocks Project Purchase from Invoiced/Completed back to Estimated/On-Going (got ${delPurInvRes.statusCode}, status=${purUpdates[0]?.set?.status})`
+      );
+
+      // 6. Project Purchase -> Delivery Note delete rollback
+      mockPurDoc = { _id: purId, status: 'Converted', previousStatus: 'Sent', statusInfo: 'Completed', previousStatusInfo: 'On-Going', convertedTo: 'DeliveryNote', convertedRef: dnId };
+      mockDnDoc = { _id: dnId, reference: { _id: purId }, status: 'Dispatched' };
+      invModel187.find = () => ({ lean: async () => [] });
+      purUpdates = [];
+      const delDnRes = await request({
+        path: `/endpoint/delete-deliveryNote/${dnId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delDnRes.statusCode === 200 && purUpdates.length === 1 && purUpdates[0].set.status === 'Sent' && purUpdates[0].set.convertedTo === '' && purUpdates[0].set.convertedRef === '',
+        `DELETE /delete-deliveryNote/:id unlocks linked Project Purchase back to 'Sent' (got ${delDnRes.statusCode}, status=${purUpdates[0]?.set?.status})`
+      );
+
+      // 7. Guard test: if another active converted child remains linked, do NOT unlock source Quotation
+      mockEstDoc = { _id: qId, status: 'Converted', previousStatus: 'Sent', ReferenceName: maintId };
+      extraActiveChild = true;
+      estUpdates = [];
+      const delWithSiblingRes = await request({
+        path: `/endpoint/delete-maintenance/${maintId}`,
+        method: 'DELETE',
+        headers: probeHeaders187,
+      });
+      assert(
+        delWithSiblingRes.statusCode === 200 && estUpdates.length === 0,
+        `DELETE /delete-maintenance/:id keeps Quotation locked when another active converted child remains (updates=${estUpdates.length})`
+      );
+    } finally {
+      estModel187.findById = originals187.estFindById;
+      estModel187.find = originals187.estFind;
+      estModel187.findByIdAndUpdate = originals187.estFindByIdAndUpdate;
+      maintModel187.findById = originals187.maintFindById;
+      maintModel187.findOne = originals187.maintFindOne;
+      maintModel187.findByIdAndRemove = originals187.maintFindByIdAndRemove;
+      invModel187.find = originals187.invFind;
+      invModel187.findById = originals187.invFindById;
+      invModel187.findOne = originals187.invFindOne;
+      invModel187.findOneAndDelete = originals187.invFindOneAndDelete;
+      invModel187.findByIdAndUpdate = originals187.invFindByIdAndUpdate;
+      projModel187.findById = originals187.projFindById;
+      projModel187.find = originals187.projFind;
+      projModel187.findOne = originals187.projFindOne;
+      projModel187.findByIdAndRemove = originals187.projFindByIdAndRemove;
+      projModel187.findByIdAndUpdate = originals187.projFindByIdAndUpdate;
+      purModel187.findById = originals187.purFindById;
+      purModel187.find = originals187.purFind;
+      purModel187.findOne = originals187.purFindOne;
+      purModel187.findByIdAndRemove = originals187.purFindByIdAndRemove;
+      purModel187.findByIdAndUpdate = originals187.purFindByIdAndUpdate;
+      dnModel187.findById = originals187.dnFindById;
+      dnModel187.findOne = originals187.dnFindOne;
+      dnModel187.findByIdAndDelete = originals187.dnFindByIdAndDelete;
+      payModel187.findOne = originals187.payFindOne;
+      itemOutModel187.findOne = originals187.itemOutFindOne;
+      itemRetModel187.findOne = originals187.itemRetFindOne;
+      expModel187.findOne = originals187.expFindOne;
+      itemPurModel187.findOne = originals187.itemPurFindOne;
+      poModel187.findOne = originals187.poFindOne;
+    }
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

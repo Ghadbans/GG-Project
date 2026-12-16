@@ -840,7 +840,9 @@ function ConvertToInvoice() {
     const data = {
       status: statusPurchase,
       ReferenceName2: ReferenceInfo,
-      statusInfo: 'Completed'
+      statusInfo: 'Completed',
+      convertedTo: 'Invoice',
+      convertedRef: ReferenceInfo
     };
     try {
       await axios.put(`${ENDPOINT_URL}/update-purchase/${id}`, data)

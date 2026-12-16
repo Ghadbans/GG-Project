@@ -72,6 +72,26 @@ const purchaseSchema = new Schema(
         trim: true }, Position: {
         type: String,
         trim: true },
+      previousStatus: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      previousStatusInfo: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      convertedTo: {
+        type: String,
+        trim: true,
+        default: ''
+      },
+      convertedRef: {
+        type: String,
+        trim: true,
+        default: ''
+      },
    
     branchId: { type: String, default: 'HQ' } },
   {

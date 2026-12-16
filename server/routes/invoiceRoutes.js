@@ -4,6 +4,7 @@ const Route = express.Router();
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const { buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
+const { unlockQuotationIfOrphaned, unlockPurchaseIfOrphaned } = require("../utils/conversionUnlockUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -792,6 +793,22 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
         updatePayload.invoiceName = 'INV-' + String(num).padStart(6, '0');
       }
     }
+    // Rule 187: Snapshot pre-conversion status when locking Invoice for Purchase conversion
+    if (
+      /^(make|purchased)$/i.test(String(updatePayload.invoicePurchase || '')) ||
+      /^converted$/i.test(String(updatePayload.status || ''))
+    ) {
+      const existingInv = await invoiceSchema.findById(req.params.id).select('status previousStatus').lean();
+      if (existingInv && !existingInv.previousStatus && !/^converted$/i.test(String(existingInv.status || ''))) {
+        updatePayload.previousStatus = existingInv.status || 'Sent';
+      }
+      if (updatePayload.ReferenceName2 && !updatePayload.convertedRef) {
+        updatePayload.convertedRef = String(updatePayload.ReferenceName2);
+      }
+      if (!updatePayload.convertedTo && /^(make|purchased)$/i.test(String(updatePayload.invoicePurchase || ''))) {
+        updatePayload.convertedTo = 'Purchase';
+      }
+    }
     let result = await invoiceSchema.findByIdAndUpdate(
       req.params.id,
       { $set: updatePayload },
@@ -879,10 +896,7 @@ Route.route("/delete-invoice/:id").delete(async (req, res, next) => {
           if (row.ReferenceName === undefined && row.invoicePurchase === '') {
             await purchaseSchema.findOneAndDelete({ ReferenceName2: row._id });
           } else if (row.Position === 'Last') {
-            await purchaseSchema.findOneAndUpdate(
-              { ReferenceName2: { $in: [String(row._id), row._id] } },
-              { $set: { status: 'Estimated', statusInfo: 'On-Going', ReferenceName2: '' } }
-            );
+            await unlockPurchaseIfOrphaned([row.ReferenceName2], row._id);
           } else if (row.Position === 'Maintenance') {
             const maintOr = [{ ReferenceName: String(row._id) }];
             if (isValidObjectId(row.ReferenceName)) {
@@ -893,10 +907,15 @@ Route.route("/delete-invoice/:id").delete(async (req, res, next) => {
               { $set: { Converted: false, ReferenceName: '', status: 'Close' } }
             );
           } else if (row.Position === 'Second' && (!row.ReferenceName2 || row.ReferenceName2 === 'null')) {
-            await estimationSchema.findOneAndUpdate(
-              { ReferenceName: { $in: [String(row._id), row._id] } },
-              { $set: { status: 'Approved', ReferenceName: '' } }
-            );
+            await unlockQuotationIfOrphaned([row.ReferenceName], row._id);
+          } else {
+            // Rule 187: Fallback unlock for any Invoice linked to a Quotation or Project Purchase
+            if (row.ReferenceName && row.Position !== 'Maintenance') {
+              await unlockQuotationIfOrphaned([row.ReferenceName], row._id);
+            }
+            if (row.ReferenceName2 && row.ReferenceName2 !== 'null') {
+              await unlockPurchaseIfOrphaned([row.ReferenceName2], row._id);
+            }
           }
 
           const deletedInvCustId = extractCustomerId(row.customerName);

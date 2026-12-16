@@ -62,6 +62,21 @@ const projectSchema = new Schema(
       type: Boolean,
       default: false
     },
+    previousStatus: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedTo: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedRef: {
+      type: String,
+      trim: true,
+      default: ''
+    },
     branchId: { type: String, default: 'HQ' }
   },
   {

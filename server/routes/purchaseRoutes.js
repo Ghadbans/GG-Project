@@ -8,6 +8,7 @@ function branchFilter(req) {
 const { authenticate } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { buildStrictPurchaseProjectFilter } = require("../utils/projectIsolationUtils");
+const { unlockQuotationIfOrphaned, unlockInvoiceIfOrphaned } = require("../utils/conversionUnlockUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -356,29 +357,46 @@ Route.route("/get-purchase/:id").get(async (req, res, next) => {
 });
 
 Route.route("/update-purchase/:id").put(async (req, res, next) => {
-  if (req.body.items) {
-    req.body.items = uppercaseItemsList(req.body.items);
-  }
-  if (req.body.purchaseNumber !== undefined && req.body.purchaseNumber !== null && req.body.purchaseNumber !== '') {
-    const num = Number(req.body.purchaseNumber);
-    if (!isNaN(num) && num > 0) {
-      req.body.purchaseNumber = num;
-      req.body.purchaseName = 'PUR-' + String(num).padStart(6, '0');
+  try {
+    const updatePayload = { ...req.body };
+    if (updatePayload.items) {
+      updatePayload.items = uppercaseItemsList(updatePayload.items);
     }
-  }
-  await purchaseSchema
-    .findByIdAndUpdate(req.params.id, {
-      $set: req.body,
-    })
-    .then((result) => {
-      res.json({
-        data: result,
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+    if (updatePayload.purchaseNumber !== undefined && updatePayload.purchaseNumber !== null && updatePayload.purchaseNumber !== '') {
+      const num = Number(updatePayload.purchaseNumber);
+      if (!isNaN(num) && num > 0) {
+        updatePayload.purchaseNumber = num;
+        updatePayload.purchaseName = 'PUR-' + String(num).padStart(6, '0');
+      }
+    }
+    // Rule 187: Snapshot pre-conversion status & statusInfo when locking Project Purchase
+    if (/^(invoiced|make|converted)$/i.test(String(updatePayload.status || ''))) {
+      const existingPur = await purchaseSchema.findById(req.params.id).select('status statusInfo previousStatus previousStatusInfo').lean();
+      if (existingPur) {
+        if (!existingPur.previousStatus && !/^(invoiced|make|converted)$/i.test(String(existingPur.status || ''))) {
+          updatePayload.previousStatus = existingPur.status || 'Sent';
+        }
+        if (!existingPur.previousStatusInfo && !/^completed$/i.test(String(existingPur.statusInfo || ''))) {
+          updatePayload.previousStatusInfo = existingPur.statusInfo || 'On-Going';
+        }
+      }
+      if (updatePayload.ReferenceName2 && !updatePayload.convertedRef) {
+        updatePayload.convertedRef = String(updatePayload.ReferenceName2);
+      }
+      if (!updatePayload.convertedTo && /^invoiced$/i.test(String(updatePayload.status || ''))) {
+        updatePayload.convertedTo = 'Invoice';
+      }
+    }
+    const result = await purchaseSchema.findByIdAndUpdate(req.params.id, {
+      $set: updatePayload,
+    }, { new: true });
+    res.json({
+      data: result,
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 Route.route("/delete-purchase/:id").delete(async (req, res, next) => {
@@ -401,15 +419,13 @@ Route.route("/delete-purchase/:id").delete(async (req, res, next) => {
         if (invoiceLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Invoices. Please delete the Invoices first." });
         if (poLink) return res.status(400).json({ error: "Cannot delete Purchase Request because it has linked Purchase Orders. Please delete the Purchase Orders first." });
 
-        const purchase = await purchaseSchema.findById(id);
-        if (purchase && purchase.ReferenceName && isValidObjectId(purchase.ReferenceName)) {
-            await estimationSchema.findByIdAndUpdate(purchase.ReferenceName, {
-                $set: { status: 'Approved' },
-                $unset: { ReferenceName: 1 }
-            });
-        }
-
+        const purchase = await purchaseSchema.findById(id).lean();
         await purchaseSchema.findByIdAndRemove(id);
+        // Rule 187: Unlock source Quotation and/or Invoice if no other active converted document remains linked
+        await Promise.all([
+            unlockQuotationIfOrphaned([purchase && purchase.ReferenceName], id),
+            unlockInvoiceIfOrphaned([purchase && purchase.ReferenceName2], id)
+        ]);
         res.json({ msg: "Data successfully deleted." });
     } catch (err) {
         return res.status(500).json({ error: err.message });

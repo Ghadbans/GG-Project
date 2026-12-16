@@ -182,6 +182,21 @@ const invoiceSchema = new Schema(
     Position: {
       type: String,
       trim: true
+    },
+    previousStatus: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedTo: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedRef: {
+      type: String,
+      trim: true,
+      default: ''
     }
   },
   {

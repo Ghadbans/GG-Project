@@ -110,6 +110,21 @@ const estimationSchema = new Schema(
     },ReferenceName: {
       type: String,
       trim: true },
+    previousStatus: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedTo: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    convertedRef: {
+      type: String,
+      trim: true,
+      default: ''
+    },
     attachedLetter: {
       type: String,
       trim: true },

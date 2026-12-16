@@ -557,7 +557,9 @@ function MakePurchaseConvertToProject() {
   const handleSubmitStatusUpdate = async (ReferenceInfo) => {
     const data = {
       status: 'Converted',
-      ReferenceName: ReferenceInfo
+      ReferenceName: ReferenceInfo,
+      convertedTo: 'Project',
+      convertedRef: ReferenceInfo
     };
     try {
       await axios.put(`${ENDPOINT_URL}/update-estimation/${id}`, data)

@@ -544,6 +544,8 @@ const handleCreateItem = (newItem)=> {
       const data = {
         invoicePurchase,
         ReferenceName2: ReferenceInfo,
+        convertedTo: 'Purchase',
+        convertedRef: ReferenceInfo,
         ...(pId ? { projectId: pId, Ref: { _id: pId, projectName: pTitle } } : {})
       }; 
       return axios.put(`${ENDPOINT_URL}/update-invoice/${id}`, data, {
