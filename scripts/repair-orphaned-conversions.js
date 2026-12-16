@@ -131,31 +131,38 @@ async function main() {
       est.Ref && est.Ref._id
     ]);
 
+    const rawRefStr = String(est.ReferenceName || "").trim();
+    const isNonOidRef = Boolean(rawRefStr && !isObjectIdHex(rawRefStr));
+
     const [hasInv, hasPur, hasProj, hasMaint] = await Promise.all([
       invCol.findOne({
         status: { $nin: ["Void", "Voided"] },
         $or: [
           { ReferenceName: { $in: qVariants } },
-          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : [])
+          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : []),
+          ...(isNonOidRef ? [{ invoiceName: rawRefStr }] : [])
         ]
       }, { projection: { _id: 1, invoiceName: 1 } }),
       purCol.findOne({
         $or: [
           { ReferenceName: { $in: qVariants } },
-          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : [])
+          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : []),
+          ...(isNonOidRef ? [{ purchaseName: rawRefStr }] : [])
         ]
       }, { projection: { _id: 1, purchaseName: 1 } }),
       projCol.findOne({
         $or: [
           { ReferenceName: { $in: qVariants } },
           { ReferenceName2: { $in: qVariants } },
-          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : [])
+          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : []),
+          ...(isNonOidRef ? [{ projectName: rawRefStr }] : [])
         ]
       }, { projection: { _id: 1, projectName: 1 } }),
       maintCol.findOne({
         $or: [
           { ReferenceName: { $in: qVariants } },
-          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : [])
+          ...(forwardIds.length ? [{ _id: { $in: forwardIds } }] : []),
+          ...(isNonOidRef ? [{ serviceName: rawRefStr }] : [])
         ]
       }, { projection: { _id: 1, serviceName: 1 } })
     ]);
@@ -165,12 +172,12 @@ async function main() {
     }
   }
 
-  // 2. Scan Invoices locked via Invoice -> Purchase ('Make') or status='Converted'
+  // 2. Scan Invoices locked via Invoice -> Purchase (must have non-empty ReferenceName2/convertedRef or status='Converted')
   const lockedInvoices = await invCol.find({
     $or: [
-      { invoicePurchase: /^make$/i },
-      { status: /^converted$/i },
-      { convertedTo: /^purchase$/i }
+      { invoicePurchase: /^make$/i, ReferenceName2: { $exists: true, $nin: ["", null, "null", "undefined"] } },
+      { convertedRef: { $exists: true, $nin: ["", null, "null", "undefined"] } },
+      { status: /^converted$/i }
     ]
   }).toArray();
   console.log(`[SCAN] Found ${lockedInvoices.length} Invoices converted to Purchase. Checking links...`);
