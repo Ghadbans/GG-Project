@@ -1572,7 +1572,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay
   };
 });
 function ItemPurchaseUpdateForm() {
-  var _user$data3, _user$data4;
+  var _user$data, _user$data2;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_42__/* .useParams */ .g)(),
     id = _useParams.id;
   var _useDocumentLock = (0,_hooks_useDocumentLock__WEBPACK_IMPORTED_MODULE_0__/* .useDocumentLock */ .o)(id, 'itemPurchase'),
@@ -3433,9 +3433,47 @@ function ItemPurchaseUpdateForm() {
       }
     }))))));
   });
+  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref28 => {
+    var children = _ref28.children,
+      other = _objectWithoutProperties(_ref28, _excluded5);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, _extends({}, other, {
+      sx: {
+        backgroundColor: 'white',
+        left: '0',
+        marginTop: '10px'
+      }
+    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("button", {
+      onClick: e => handleOpenOpenAutocomplete2(e),
+      disabled: user.data.role === 'User',
+      onMouseDown: e => e.preventDefault(),
+      className: "btnCustomer7",
+      style: {
+        width: '100%'
+      }
+    }, "ADD NEW Item")));
+  }, [user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role]);
+  var AutocompletePaper_2 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref29 => {
+    var children = _ref29.children,
+      other = _objectWithoutProperties(_ref29, _excluded6);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, _extends({}, other, {
+      sx: {
+        backgroundColor: 'white',
+        left: '0',
+        marginTop: '10px'
+      }
+    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("button", {
+      onClick: e => handleOpenOpenAutocomplete1(e),
+      disabled: user.data.role === 'User',
+      onMouseDown: e => e.preventDefault(),
+      className: "btnCustomer7",
+      style: {
+        width: '100%'
+      }
+    }, "ADD NEW SUPPLIER")));
+  }, [user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role]);
   if (isLocked) {
-    var _user$data, _user$data2;
-    var isCEO = ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role) || '').toUpperCase() === 'CEO' || ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').toUpperCase() === 'GG';
+    var _user$data3, _user$data4;
+    var isCEO = ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) || '').toUpperCase() === 'CEO' || ((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || '').toUpperCase() === 'GG';
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", {
       style: {
         display: 'flex',
@@ -3497,44 +3535,6 @@ function ItemPurchaseUpdateForm() {
       }
     }, "Force Unlock / Take Over")));
   }
-  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref28 => {
-    var children = _ref28.children,
-      other = _objectWithoutProperties(_ref28, _excluded5);
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, _extends({}, other, {
-      sx: {
-        backgroundColor: 'white',
-        left: '0',
-        marginTop: '10px'
-      }
-    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("button", {
-      onClick: e => handleOpenOpenAutocomplete2(e),
-      disabled: user.data.role === 'User',
-      onMouseDown: e => e.preventDefault(),
-      className: "btnCustomer7",
-      style: {
-        width: '100%'
-      }
-    }, "ADD NEW Item")));
-  }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role]);
-  var AutocompletePaper_2 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref29 => {
-    var children = _ref29.children,
-      other = _objectWithoutProperties(_ref29, _excluded6);
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, _extends({}, other, {
-      sx: {
-        backgroundColor: 'white',
-        left: '0',
-        marginTop: '10px'
-      }
-    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("button", {
-      onClick: e => handleOpenOpenAutocomplete1(e),
-      disabled: user.data.role === 'User',
-      onMouseDown: e => e.preventDefault(),
-      className: "btnCustomer7",
-      style: {
-        width: '100%'
-      }
-    }, "ADD NEW SUPPLIER")));
-  }, [user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role]);
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       display: 'flex'

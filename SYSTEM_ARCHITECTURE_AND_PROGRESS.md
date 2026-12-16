@@ -7653,3 +7653,26 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.92`)**:
    - Synchronized `3.7.92` (`versionCode 30792`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (305/305 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.92.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.92.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+
+### Rule 189 (v3.7.93 - Hotfix & Full-Frontend React Rules-of-Hooks Audit: Fix `Minified React error #300` on Edit-Lock `409` Across All Edit Views & Full 275-File AST Gate):
+1. **Fix Hook Ordering After Conditional Early Returns (`if (isLocked)` / `if (isMobile)`) Across 8 Components (9 Violations)**:
+   - When opening an Edit view while another user held the edit lock (`POST /api/locks/acquire` → `409`), `if (isLocked) return (...)` exited before `useCallback` hooks (`AutocompletePaper_1` / `AutocompletePaper_2`) declared below it, throwing `Minified React error #300` ("Rendered fewer hooks than expected") instead of rendering the "Force Unlock / Take Over / Go Back" dialog.
+   - Hoisted all 9 late `useCallback` hooks unconditionally above the first early `return` across all 8 affected files:
+     - `src/js/AdminView1/PageView/EstimateView/EstimateInvoiceFormUpdate.js` (`AutocompletePaper_1`)
+     - `src/js/AdminView1/PageView/InvoiceView/InvoiceFormUpdate.js` (`AutocompletePaper_1`)
+     - `src/js/AdminView1/PageView/ItemPurchase/ItemPurchaseUpdateForm.js` (`AutocompletePaper_1`, `AutocompletePaper_2`)
+     - `src/js/AdminView1/PageView/MaintenanceView/MaintenanceUpdateView.js` (`AutocompletePaper_1`)
+     - `src/js/AdminView1/PageView/ProjectView/ProjectUpdateView.js` (`AutocompletePaper_1`)
+     - `src/js/AdminView1/PageView/PurchasesView/PurchaseFormUpdate.js` (`AutocompletePaper_1`)
+     - `src/js/AdminView1/PageView/ItemView/ItemForm.js` (`AutoPaper1`, above `if (isMobile)`)
+     - `src/js/AdminView1/PageView/ItemView/ItemFormUpdate.js` (`AutoPaper1`, above `if (isMobile)`)
+2. **Full-Frontend Automated AST Rules-of-Hooks Gate (`scripts/regression-check.js`)**:
+   - Added `[Group 2aq: React Rules-of-Hooks Top-Level Ordering Audit (Rule 189)]` scanning all **275** `src/**/*.{js,jsx}` files via `@babel/parser` + `@babel/traverse` to guarantee **0** React hooks (`useState`, `useEffect`, `useMemo`, `useCallback`, `useRef`, and custom `use*` hooks) execute after conditional early `return` statements or inside conditional blocks/loops.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.93`)**:
+   - Synchronized `3.7.93` (`versionCode 30793`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (307/307 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.93.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.93.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

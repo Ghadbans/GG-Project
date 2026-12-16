@@ -1670,26 +1670,6 @@ function ItemPurchaseUpdateForm() {
     )
   });
 
-  if (isLocked) {
-    const isCEO = (user?.data?.role || '').toUpperCase() === 'CEO' || (user?.data?.userName || '').toUpperCase() === 'GG';
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', flexDirection: 'column', backgroundColor: 'rgba(0,0,0,0.85)', color: 'white', position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 9999 }}>
-        <h2 style={{ marginBottom: '10px' }}>{lockError || 'This document is currently being edited by another user.'}</h2>
-        <p style={{ color: '#ccc', marginBottom: '20px' }}>
-          {isCEO 
-            ? 'Please wait until they are finished, or force unlock if you need immediate access.' 
-            : 'Please wait until they are finished editing this document.'}
-        </p>
-        <div style={{ display: 'flex', gap: '15px' }}>
-          <Button variant="contained" color="primary" onClick={() => { window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved')); if (window.history.length > 1) navigate(-1); else navigate('/ItemPurchaseViewAdmin'); }}>Go Back</Button>
-          <Button variant="outlined" onClick={retryLock} sx={{ borderColor: '#93c5fd', color: '#93c5fd', '&:hover': { bgcolor: 'rgba(147, 197, 253, 0.1)', borderColor: '#60a5fa' } }}>Retry</Button>
-          {isCEO && (
-            <Button variant="outlined" color="error" onClick={forceRelease} sx={{ borderColor: '#ef4444', color: '#ef4444', '&:hover': { bgcolor: 'rgba(239, 68, 68, 0.1)', borderColor: '#dc2626' } }}>Force Unlock / Take Over</Button>
-          )}
-        </div>
-      </div>
-    );
-  }
   const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
 
                     <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
@@ -1711,6 +1691,27 @@ function ItemPurchaseUpdateForm() {
                               </div>
                             </Box>
                           ), [user?.data?.role]);
+
+  if (isLocked) {
+    const isCEO = (user?.data?.role || '').toUpperCase() === 'CEO' || (user?.data?.userName || '').toUpperCase() === 'GG';
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', flexDirection: 'column', backgroundColor: 'rgba(0,0,0,0.85)', color: 'white', position: 'fixed', top: 0, left: 0, width: '100%', zIndex: 9999 }}>
+        <h2 style={{ marginBottom: '10px' }}>{lockError || 'This document is currently being edited by another user.'}</h2>
+        <p style={{ color: '#ccc', marginBottom: '20px' }}>
+          {isCEO 
+            ? 'Please wait until they are finished, or force unlock if you need immediate access.' 
+            : 'Please wait until they are finished editing this document.'}
+        </p>
+        <div style={{ display: 'flex', gap: '15px' }}>
+          <Button variant="contained" color="primary" onClick={() => { window.dispatchEvent(new CustomEvent('gg-force-bypass-unsaved')); if (window.history.length > 1) navigate(-1); else navigate('/ItemPurchaseViewAdmin'); }}>Go Back</Button>
+          <Button variant="outlined" onClick={retryLock} sx={{ borderColor: '#93c5fd', color: '#93c5fd', '&:hover': { bgcolor: 'rgba(147, 197, 253, 0.1)', borderColor: '#60a5fa' } }}>Retry</Button>
+          {isCEO && (
+            <Button variant="outlined" color="error" onClick={forceRelease} sx={{ borderColor: '#ef4444', color: '#ef4444', '&:hover': { bgcolor: 'rgba(239, 68, 68, 0.1)', borderColor: '#dc2626' } }}>Force Unlock / Take Over</Button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>

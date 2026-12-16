@@ -1747,7 +1747,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .Ay
   };
 });
 function EstimateInvoiceFormUpdate() {
-  var _user$data3;
+  var _user$data;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_45__/* .useParams */ .g)(),
     id = _useParams.id;
   var _useDocumentLock = (0,_hooks_useDocumentLock__WEBPACK_IMPORTED_MODULE_38__/* .useDocumentLock */ .o)(id, 'estimation'),
@@ -2670,9 +2670,28 @@ function EstimateInvoiceFormUpdate() {
     setSearch2(value);
   };
   var newArray2 = search2 !== '' ? items.filter(Item => Item.itemName && Item.itemName.itemName.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())) : items;
+  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(_ref18 => {
+    var children = _ref18.children,
+      other = _objectWithoutProperties(_ref18, _excluded6);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, other, {
+      sx: {
+        backgroundColor: 'white',
+        left: '0',
+        marginTop: '10px'
+      }
+    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+      onClick: e => handleOpenOpenAutocomplete2(e),
+      disabled: user.data.role === 'User',
+      onMouseDown: e => e.preventDefault(),
+      className: "btnCustomer7",
+      style: {
+        width: '100%'
+      }
+    }, "ADD NEW Item")));
+  }, [user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role]);
   if (isLocked) {
-    var _user$data, _user$data2;
-    var isCEO = ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role) || '').toUpperCase() === 'CEO' || ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').toUpperCase() === 'GG';
+    var _user$data2, _user$data3;
+    var isCEO = ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || '').toUpperCase() === 'CEO' || ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').toUpperCase() === 'GG';
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         display: 'flex',
@@ -2734,25 +2753,6 @@ function EstimateInvoiceFormUpdate() {
       }
     }, "Force Unlock / Take Over")));
   }
-  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(_ref18 => {
-    var children = _ref18.children,
-      other = _objectWithoutProperties(_ref18, _excluded6);
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, other, {
-      sx: {
-        backgroundColor: 'white',
-        left: '0',
-        marginTop: '10px'
-      }
-    }), children, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-      onClick: e => handleOpenOpenAutocomplete2(e),
-      disabled: user.data.role === 'User',
-      onMouseDown: e => e.preventDefault(),
-      className: "btnCustomer7",
-      style: {
-        width: '100%'
-      }
-    }, "ADD NEW Item")));
-  }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role]);
   if (isMobile) {
     var formatMoney = amount => {
       var num = Number(amount) || 0;

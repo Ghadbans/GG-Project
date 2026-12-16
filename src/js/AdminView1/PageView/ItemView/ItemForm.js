@@ -361,6 +361,18 @@ function ItemForm() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const AutoPaper1 = useCallback(({ children, ...other }) => (
+
+                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                          {children}
+                          <div>
+                            <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                              ADD NEW Unit
+                            </button>
+                          </div>
+                        </Box>
+                      ), [user?.data?.role]);
+
   if (isMobile) {
     return (
       <Box sx={{ width: '100%', minHeight: '100vh', backgroundColor: '#F8FAFC', pb: 'calc(90px + env(safe-area-inset-bottom, 0px))' }}>
@@ -600,17 +612,6 @@ function ItemForm() {
     );
   }
 
-  const AutoPaper1 = useCallback(({ children, ...other }) => (
-
-                        <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                          {children}
-                          <div>
-                            <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                              ADD NEW Unit
-                            </button>
-                          </div>
-                        </Box>
-                      ), [user?.data?.role]);
 
   return (
     <div className='Homeemployee'>

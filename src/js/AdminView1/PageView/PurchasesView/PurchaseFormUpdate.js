@@ -895,6 +895,18 @@ function PurchaseFormUpdate() {
     Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())
   ) : items, [items, search2])
 
+  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
+
+                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
+                                                            {children}
+                                                            <div>
+                                                              <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
+                                                                ADD NEW Item
+                                                              </button>
+                                                            </div>
+                                                          </Box>
+                                                        ), [user?.data?.role]);
+
   if (isLocked) {
     const isCEO = (user?.data?.role || '').toUpperCase() === 'CEO' || (user?.data?.userName || '').toUpperCase() === 'GG';
     return (
@@ -917,17 +929,6 @@ function PurchaseFormUpdate() {
   }
 
 
-  const AutocompletePaper_1 = useCallback(({ children, ...other }) => (
-
-                                                          <Box {...other} sx={{ backgroundColor: 'white', left: '0', marginTop: '10px' }}>
-                                                            {children}
-                                                            <div>
-                                                              <button onClick={(e) => handleOpenOpenAutocomplete2(e)} disabled={user.data.role === 'User'} onMouseDown={(e) => e.preventDefault()} className='btnCustomer7' style={{ width: '100%' }}>
-                                                                ADD NEW Item
-                                                              </button>
-                                                            </div>
-                                                          </Box>
-                                                        ), [user?.data?.role]);
 
   return (
 

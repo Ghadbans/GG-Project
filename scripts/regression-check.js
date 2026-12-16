@@ -2965,6 +2965,151 @@ async function runTests() {
     );
   }
 
+  // Group 2aq: React Rules-of-Hooks Top-Level Ordering Audit (Rule 189)
+  console.log('\n[Group 2aq: React Rules-of-Hooks Top-Level Ordering Audit (Rule 189)]');
+  {
+    const babelParser189 = require('@babel/parser');
+    const babelTraverse189 = require('@babel/traverse').default;
+
+    const CORE_HOOKS_189 = new Set([
+      'useState', 'useEffect', 'useLayoutEffect', 'useMemo', 'useCallback',
+      'useRef', 'useReducer', 'useContext', 'useImperativeHandle', 'useDebugValue',
+      'useId', 'useTransition', 'useDeferredValue', 'useSyncExternalStore'
+    ]);
+    const getHookName189 = (callee) => {
+      if (!callee) return null;
+      if (callee.type === 'Identifier' && (CORE_HOOKS_189.has(callee.name) || /^use[A-Z]/.test(callee.name))) {
+        return callee.name;
+      }
+      if (
+        callee.type === 'MemberExpression' &&
+        !callee.computed &&
+        callee.object.type === 'Identifier' &&
+        callee.object.name === 'React' &&
+        callee.property.type === 'Identifier' &&
+        (CORE_HOOKS_189.has(callee.property.name) || /^use[A-Z]/.test(callee.property.name))
+      ) {
+        return callee.property.name;
+      }
+      return null;
+    };
+    const containsReturn189 = (stmt) => {
+      if (!stmt) return false;
+      switch (stmt.type) {
+        case 'ReturnStatement': return true;
+        case 'BlockStatement': return stmt.body.some(containsReturn189);
+        case 'IfStatement': return containsReturn189(stmt.consequent) || containsReturn189(stmt.alternate);
+        case 'SwitchStatement': return stmt.cases.some((c) => c.consequent.some(containsReturn189));
+        case 'TryStatement':
+          return (
+            containsReturn189(stmt.block) ||
+            containsReturn189(stmt.handler && stmt.handler.body) ||
+            containsReturn189(stmt.finalizer)
+          );
+        case 'ForStatement':
+        case 'ForInStatement':
+        case 'ForOfStatement':
+        case 'WhileStatement':
+        case 'DoWhileStatement':
+          return containsReturn189(stmt.body);
+        default:
+          return false;
+      }
+    };
+    const collectHooks189 = (node, fnNode, results, insideCond) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) {
+        for (const item of node) collectHooks189(item, fnNode, results, insideCond);
+        return;
+      }
+      if (
+        node !== fnNode &&
+        (node.type === 'FunctionDeclaration' || node.type === 'FunctionExpression' || node.type === 'ArrowFunctionExpression')
+      ) {
+        return;
+      }
+      if (node.type === 'CallExpression') {
+        const hName = getHookName189(node.callee);
+        if (hName) {
+          results.push({ hook: hName, line: node.loc ? node.loc.start.line : 0, conditional: insideCond });
+        }
+      }
+      const nextCond =
+        insideCond ||
+        node.type === 'IfStatement' ||
+        node.type === 'ConditionalExpression' ||
+        node.type === 'LogicalExpression' ||
+        node.type === 'SwitchStatement' ||
+        node.type === 'ForStatement' ||
+        node.type === 'ForInStatement' ||
+        node.type === 'ForOfStatement' ||
+        node.type === 'WhileStatement' ||
+        node.type === 'DoWhileStatement';
+      for (const key of Object.keys(node)) {
+        if (key === 'loc' || key === 'start' || key === 'end' || key === 'leadingComments' || key === 'trailingComments' || key === 'innerComments') continue;
+        const val = node[key];
+        if (!val || typeof val !== 'object') continue;
+        if (
+          (node.type === 'LogicalExpression' && key === 'left') ||
+          ((node.type === 'IfStatement' || node.type === 'ConditionalExpression') && key === 'test')
+        ) {
+          collectHooks189(val, fnNode, results, insideCond);
+        } else {
+          collectHooks189(val, fnNode, results, nextCond);
+        }
+      }
+    };
+
+    const walkSrc189 = (dir, out = []) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walkSrc189(full, out);
+        else if (/\.(js|jsx)$/.test(entry.name)) out.push(full);
+      }
+      return out;
+    };
+
+    const srcFiles189 = walkSrc189(path.join(__dirname, '../src'));
+    const hooksAfterReturn189 = [];
+    const hooksInCond189 = [];
+
+    for (const file of srcFiles189) {
+      const code = fs.readFileSync(file, 'utf8');
+      const ast = babelParser189.parse(code, {
+        sourceType: 'unambiguous',
+        plugins: ['jsx', 'classProperties', 'optionalChaining', 'nullishCoalescingOperator']
+      });
+      const rel = path.relative(path.join(__dirname, '..'), file);
+      babelTraverse189(ast, {
+        'FunctionDeclaration|FunctionExpression|ArrowFunctionExpression'(p) {
+          const body = p.node.body;
+          if (!body || body.type !== 'BlockStatement') return;
+          let seenEarlyReturn = false;
+          for (const stmt of body.body) {
+            const calls = [];
+            collectHooks189(stmt, p.node, calls, false);
+            for (const c of calls) {
+              if (c.conditional) hooksInCond189.push(`${rel}:${c.line} (${c.hook})`);
+              if (seenEarlyReturn) hooksAfterReturn189.push(`${rel}:${c.line} (${c.hook})`);
+            }
+            if (!seenEarlyReturn && stmt.type !== 'ReturnStatement' && containsReturn189(stmt)) {
+              seenEarlyReturn = true;
+            }
+          }
+        }
+      });
+    }
+
+    assert(
+      srcFiles189.length >= 250 && hooksAfterReturn189.length === 0,
+      `AST Rules-of-Hooks audit confirms 0 hooks called after conditional early returns across ${srcFiles189.length} src files${hooksAfterReturn189.length ? ' (found: ' + hooksAfterReturn189.slice(0, 5).join(', ') + ')' : ''}`
+    );
+    assert(
+      hooksInCond189.length === 0,
+      `AST Rules-of-Hooks audit confirms 0 hooks called inside conditional blocks/loops across ${srcFiles189.length} src files${hooksInCond189.length ? ' (found: ' + hooksInCond189.slice(0, 5).join(', ') + ')' : ''}`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
