@@ -388,17 +388,121 @@ function ConvertToInvoice() {
     }
     fetchlastNumber()
   }, [])
+  // Rule 190: Strict per-row Item Purchase (IP-) unit cost resolver for Services & EMPTY items
+  const cleanMatchStr = (str) => String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  const isEmptyCatalogRow = (row) => {
+    const rawName = typeof row?.itemName === 'string' ? row.itemName : (row?.itemName?.itemName || '');
+    const id = row?.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+    const norm = String(rawName || '').trim().toLowerCase();
+    return !id || norm === '' || norm === 'empty';
+  };
+
+  const isLinkedIpItemMatch = (ipItem, prRow) => {
+    if (!ipItem || !prRow) return false;
+    const r1 = String(ipItem.idRow || '').trim();
+    const r2 = String(prRow.idRow || '').trim();
+    if (r1 && r2 && r1 === r2) return true;
+
+    const id1 = String(ipItem.itemName?._id || (typeof ipItem.itemName === 'string' && ipItem.itemName.length === 24 ? ipItem.itemName : '') || '');
+    const id2 = String(prRow.itemName?._id || (typeof prRow.itemName === 'string' && prRow.itemName.length === 24 ? prRow.itemName : '') || '');
+    if (id1 && id2 && id1 !== id2) return false;
+
+    const d1 = cleanMatchStr(ipItem.itemDescription || ipItem.newDescription || '');
+    const d2 = cleanMatchStr(prRow.itemDescription || prRow.newDescription || '');
+    if (d1 && d2) {
+      if (d1 === d2) return true;
+      if (d1.length >= 4 && d2.length >= 4 && (d1.includes(d2) || d2.includes(d1))) return true;
+      return false;
+    }
+
+    if (id1 && id2 && id1 === id2) return true;
+    const n1 = cleanMatchStr(typeof ipItem.itemName === 'string' ? ipItem.itemName : (ipItem.itemName?.itemName || ''));
+    const n2 = cleanMatchStr(typeof prRow.itemName === 'string' ? prRow.itemName : (prRow.itemName?.itemName || ''));
+    return Boolean(n1 && n2 && n1 !== 'empty' && n2 !== 'empty' && n1 === n2);
+  };
+
+  const findLinkedItemPurchaseUnitCost = (prRow, projectItemPurchases) => {
+    if (!prRow || !Array.isArray(projectItemPurchases) || projectItemPurchases.length === 0) return 0;
+    const matchedLines = projectItemPurchases.flatMap((ip) =>
+      (ip.items || ip.itemsQtyArray || []).filter((it) => isLinkedIpItemMatch(it, prRow))
+    );
+    if (matchedLines.length === 0) return 0;
+    let totalQty = 0;
+    let totalCost = 0;
+    matchedLines.forEach((it) => {
+      const q = parseFloat(it.itemQty || it.newItemOut || 0);
+      const unitFallback = parseFloat(it.itemRate || it.cost || it.itemCost || 0);
+      const tot = parseFloat(it.totalAmountUSD || it.totalAmount || (q * unitFallback) || 0);
+      if (q > 0) totalQty += q;
+      if (tot > 0) totalCost += tot;
+    });
+    if (totalQty > 0 && totalCost > 0) {
+      return Math.round(((totalCost / totalQty) + Number.EPSILON) * 100) / 100;
+    }
+    const firstUnit = parseFloat(matchedLines[0]?.cost || matchedLines[0]?.itemRate || matchedLines[0]?.itemCost || 0);
+    return !isNaN(firstUnit) && firstUnit > 0 ? Math.round((firstUnit + Number.EPSILON) * 100) / 100 : 0;
+  };
+
   useEffect(() => {
     const fetchItem = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/item`)
-        setItemInformation(res.data.data.reverse())
+        const requests = [
+          axios.get(`${ENDPOINT_URL}/item`),
+          axios.get(`${ENDPOINT_URL}/expensesCategory`),
+          axios.get(`${ENDPOINT_URL}/expense?summary=true`),
+          axios.get(`${ENDPOINT_URL}/planing`),
+        ];
+        if (projectId) {
+          requests.push(axios.get(`${ENDPOINT_URL}/itemPurchase?projectId=${projectId}`));
+        }
+        const [res, resCategory, resExpenses, resPlaning, resItemPurchase] = await Promise.all(requests);
+
+        const catalogList = res.data?.data || [];
+        const categoryList = resCategory.data?.data || [];
+        setItemInformation([...catalogList].reverse());
+        setCategories(categoryList);
+
+        // Strict 1-to-1 project isolation for linked Item Purchases (Rule 180 / Rule 190)
+        const safePid = String(projectId || '').trim();
+        const projectItemPurchases = safePid
+          ? (resItemPurchase?.data?.data || []).filter((ip) => {
+              const refId = String(ip.reference?._id || ip.reference || ip.POID || ip.projectName?._id || ip.projectName || '').trim();
+              if (refId && /^[a-f0-9]{24}$/i.test(refId)) return refId === safePid;
+              return false;
+            })
+          : [];
+
+        const expenseCatSet = new Set(categoryList.map((cat) => String(cat.expensesCategory || '').toUpperCase()));
+
         SetItems(items => items.map((row) => {
-          const isDivider = Boolean(row?.newDescription && String(row.newDescription).trim() !== '' && (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName))); if (isDivider) return row;
-          const related = res.data?.data?.find((row2) => row.itemName !== undefined && row2._id === row.itemName?._id);
-          
+          const isDivider = Boolean(row?.newDescription && String(row.newDescription).trim() !== '' && (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName)));
+          if (isDivider) return row;
+
+          // Preserve appended EMPLOYEE & Daily Expense summary rows untouched
+          const descUpper = String(row.itemDescription || '').toUpperCase();
+          if (descUpper === 'EMPLOYEE' || (isEmptyCatalogRow(row) && expenseCatSet.has(descUpper))) {
+            return row;
+          }
+
+          const related = catalogList.find((row2) => row.itemName !== undefined && row2._id === row.itemName?._id);
+          const isService = Boolean(related && String(related.typeItem || '').trim().toLowerCase() === 'services');
+          const isEmpty = isEmptyCatalogRow(row);
+
           let rate = 0;
-          if (related && Number(related.itemSellingPrice) > 0) {
+          if (isEmpty || isService) {
+            // Rule 190: For Services & EMPTY rows, NEVER use generic catalog itemSellingPrice.
+            // Always use this row's own linked IP- unit cost, falling back to PR row itemCost.
+            const linkedIpCost = findLinkedItemPurchaseUnitCost(row, projectItemPurchases);
+            const prRowCost = parseFloat(row.itemCost);
+            if (linkedIpCost > 0) {
+              rate = linkedIpCost;
+            } else if (!isNaN(prRowCost) && prRowCost > 0) {
+              rate = Math.round((prRowCost + Number.EPSILON) * 100) / 100;
+            } else {
+              rate = getProjectItemRate(row);
+            }
+          } else if (related && Number(related.itemSellingPrice) > 0) {
             rate = Number(related.itemSellingPrice);
           } else {
             rate = getProjectItemRate(row);
@@ -419,11 +523,8 @@ function ConvertToInvoice() {
             percentage: percentage,
             itemAmount: itemAmount,
           };
-        }))
-        const resCategory = await axios.get(`${ENDPOINT_URL}/expensesCategory`)
-        setCategories(resCategory.data.data);
-        const resExpenses = await axios.get(`${ENDPOINT_URL}/expense?summary=true`)
-        const resPlaning = await axios.get(`${ENDPOINT_URL}/planing`)
+        }));
+
         if (projectId) {
           const result = resExpenses.data?.data?.filter((row) => row.accountNameInfo !== undefined && row.accountNameInfo._id === projectId)
           setExpensesInfo(result)

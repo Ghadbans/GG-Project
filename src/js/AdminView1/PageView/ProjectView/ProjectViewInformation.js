@@ -551,13 +551,57 @@ const isItemMatch = (item1, item2) => {
   const [notification, setNotification] = useState([]);
   const [advances, setAdvances] = useState([]);
 
-  // Rule 162: Project-level canonical material cost rollup directly from (Item Out - Item Return)
-  // per catalog item + direct non-stock/service Item Purchase lines (eliminates multi-PR double-counting & includes ad-hoc outs)
+  // Rule 162 & Rule 190: Project-level canonical material cost rollup directly from (Item Out - Item Return)
+  // per catalog item + direct non-stock/service Item Purchase lines (eliminates multi-PR double-counting,
+  // includes ad-hoc outs, and isolates multi-variant / Services rows sharing one catalog _id by idRow/description).
   const totalGeneralOutCost = useMemo(() => {
     const costByKey = new Map();
+    const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+
+    // Identify catalog _ids that appear across multiple distinct PR rows (different cost/description)
+    // or belong to Services so each subcontracted/custom line keeps its own unit cost & quantity bucket.
+    const prRowsByCatalogId = new Map();
+    (items || []).forEach((row) => {
+      const id = row?.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+      if (!id || id.length !== 24) return;
+      if (!prRowsByCatalogId.has(id)) prRowsByCatalogId.set(id, []);
+      prRowsByCatalogId.get(id).push(row);
+    });
+
+    const multiVariantIds = new Set();
+    prRowsByCatalogId.forEach((rows, id) => {
+      const catItem = itemMap[id];
+      const isService = String(catItem?.typeItem || '').trim().toLowerCase() === 'services';
+      if (isService) {
+        multiVariantIds.add(id);
+        return;
+      }
+      if (rows.length > 1) {
+        const distinctCosts = new Set(rows.map((r) => round2(parseFloat(r?.itemCost) || 0)));
+        const distinctDescs = new Set(rows.map((r) => cleanStr(r?.itemDescription || r?.newDescription || '')).filter(Boolean));
+        if (distinctCosts.size > 1 || distinctDescs.size > 1) {
+          multiVariantIds.add(id);
+        }
+      }
+    });
+
     const getKey = (entry) => {
       const id = entry?.itemName && typeof entry.itemName === 'object' ? String(entry.itemName._id || '').trim() : '';
-      if (id && id.length === 24) return `id:${id}`;
+      if (id && id.length === 24) {
+        if (multiVariantIds.has(id)) {
+          const candidatePrRows = prRowsByCatalogId.get(id) || [];
+          const matchedPr = candidatePrRows.find((prRow) => isItemMatch(entry, prRow));
+          if (matchedPr) {
+            const prRowKey = String(matchedPr.idRow || '').trim() || cleanStr(matchedPr.itemDescription || matchedPr.newDescription || '');
+            if (prRowKey) return `id:${id}|row:${prRowKey}`;
+          }
+          const entryRowKey = String(entry?.idRow || '').trim();
+          const entryDescKey = cleanStr(entry?.itemDescription || entry?.newDescription || '');
+          if (entryDescKey) return `id:${id}|ds:${entryDescKey}`;
+          if (entryRowKey) return `id:${id}|row:${entryRowKey}`;
+        }
+        return `id:${id}`;
+      }
       const nm = cleanStr(typeof entry?.itemName === 'string' ? entry.itemName : (entry?.itemName?.itemName || ''));
       if (nm && nm !== 'empty') return `nm:${nm}`;
       const ds = cleanStr(entry?.itemDescription || entry?.newDescription || '');
@@ -615,27 +659,27 @@ const isItemMatch = (item1, item2) => {
         const netQ = Math.max(0, rawQty);
         if (netQ > 0) {
           const uCost = unitCostByKey.get(k) || 0;
-          total += netQ * uCost;
+          total += round2(netQ * uCost);
           costByKey.set(k, true);
         }
       });
       // Include direct service / non-stock Item Purchases that never go through Item Out
       purchaseTotalByKey.forEach((tot, k) => {
         if (!costByKey.has(k) && tot > 0 && !k.startsWith('id:')) {
-          total += tot;
+          total += round2(tot);
         }
       });
-      return Math.round(total * 100) / 100;
+      return round2(total);
     }
 
     // Legacy fallback when project has no Item Out/Return docs yet
-    return (items || []).reduce((sum, row) => {
+    return round2((items || []).reduce((sum, row) => {
       const legacyOut = parseFloat(row?.itemOut) || 0;
       const uCost = parseFloat(row?.itemCost) || 0;
       const tBuy = parseFloat(row?.totalGenerale) || 0;
-      return sum + (getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
-    }, 0);
-  }, [items, itemOut, itemReturn, itemPurchase]);
+      return sum + round2(getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
+    }, 0));
+  }, [items, itemOut, itemReturn, itemPurchase, itemMap]);
 
   // Rule 179: Per-Purchase-Order subtotal helper (strictly that PO's own items: Total-Need, Total-Buy, Total-Cost)
   const computePurchaseCardSubtotals = (poRow) => {
@@ -681,13 +725,13 @@ const isItemMatch = (item1, item2) => {
         .reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
       const netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : (parseFloat(Item.itemOut) || 0);
       const unitCost = parseFloat(Item.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
-      poTotalCostOut += getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0;
+      poTotalCostOut += Math.round((((getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0) + Number.EPSILON)) * 100) / 100;
     });
 
     return {
       poTotalNeed: poTotalNeed > 0 ? poTotalNeed : (parseFloat(poRow?.purchaseAmount1) || 0),
       poTotalBuy: poTotalBuy > 0 ? poTotalBuy : (parseFloat(poRow?.purchaseAmount2) || 0),
-      poTotalCostOut: Math.round(poTotalCostOut * 100) / 100
+      poTotalCostOut: Math.round((poTotalCostOut + Number.EPSILON) * 100) / 100
     };
   };
 

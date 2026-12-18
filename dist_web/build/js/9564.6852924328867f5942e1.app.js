@@ -3369,22 +3369,115 @@ function ConvertToInvoice() {
     }();
     fetchlastNumber();
   }, []);
+  // Rule 190: Strict per-row Item Purchase (IP-) unit cost resolver for Services & EMPTY items
+  var cleanMatchStr = str => String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  var isEmptyCatalogRow = row => {
+    var _row$itemName;
+    var rawName = typeof (row === null || row === void 0 ? void 0 : row.itemName) === 'string' ? row.itemName : (row === null || row === void 0 || (_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName.itemName) || '';
+    var id = row !== null && row !== void 0 && row.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+    var norm = String(rawName || '').trim().toLowerCase();
+    return !id || norm === '' || norm === 'empty';
+  };
+  var isLinkedIpItemMatch = (ipItem, prRow) => {
+    var _ipItem$itemName, _prRow$itemName, _ipItem$itemName2, _prRow$itemName2;
+    if (!ipItem || !prRow) return false;
+    var r1 = String(ipItem.idRow || '').trim();
+    var r2 = String(prRow.idRow || '').trim();
+    if (r1 && r2 && r1 === r2) return true;
+    var id1 = String(((_ipItem$itemName = ipItem.itemName) === null || _ipItem$itemName === void 0 ? void 0 : _ipItem$itemName._id) || (typeof ipItem.itemName === 'string' && ipItem.itemName.length === 24 ? ipItem.itemName : '') || '');
+    var id2 = String(((_prRow$itemName = prRow.itemName) === null || _prRow$itemName === void 0 ? void 0 : _prRow$itemName._id) || (typeof prRow.itemName === 'string' && prRow.itemName.length === 24 ? prRow.itemName : '') || '');
+    if (id1 && id2 && id1 !== id2) return false;
+    var d1 = cleanMatchStr(ipItem.itemDescription || ipItem.newDescription || '');
+    var d2 = cleanMatchStr(prRow.itemDescription || prRow.newDescription || '');
+    if (d1 && d2) {
+      if (d1 === d2) return true;
+      if (d1.length >= 4 && d2.length >= 4 && (d1.includes(d2) || d2.includes(d1))) return true;
+      return false;
+    }
+    if (id1 && id2 && id1 === id2) return true;
+    var n1 = cleanMatchStr(typeof ipItem.itemName === 'string' ? ipItem.itemName : ((_ipItem$itemName2 = ipItem.itemName) === null || _ipItem$itemName2 === void 0 ? void 0 : _ipItem$itemName2.itemName) || '');
+    var n2 = cleanMatchStr(typeof prRow.itemName === 'string' ? prRow.itemName : ((_prRow$itemName2 = prRow.itemName) === null || _prRow$itemName2 === void 0 ? void 0 : _prRow$itemName2.itemName) || '');
+    return Boolean(n1 && n2 && n1 !== 'empty' && n2 !== 'empty' && n1 === n2);
+  };
+  var findLinkedItemPurchaseUnitCost = (prRow, projectItemPurchases) => {
+    var _matchedLines$, _matchedLines$2, _matchedLines$3;
+    if (!prRow || !Array.isArray(projectItemPurchases) || projectItemPurchases.length === 0) return 0;
+    var matchedLines = projectItemPurchases.flatMap(ip => (ip.items || ip.itemsQtyArray || []).filter(it => isLinkedIpItemMatch(it, prRow)));
+    if (matchedLines.length === 0) return 0;
+    var totalQty = 0;
+    var totalCost = 0;
+    matchedLines.forEach(it => {
+      var q = parseFloat(it.itemQty || it.newItemOut || 0);
+      var unitFallback = parseFloat(it.itemRate || it.cost || it.itemCost || 0);
+      var tot = parseFloat(it.totalAmountUSD || it.totalAmount || q * unitFallback || 0);
+      if (q > 0) totalQty += q;
+      if (tot > 0) totalCost += tot;
+    });
+    if (totalQty > 0 && totalCost > 0) {
+      return Math.round((totalCost / totalQty + Number.EPSILON) * 100) / 100;
+    }
+    var firstUnit = parseFloat(((_matchedLines$ = matchedLines[0]) === null || _matchedLines$ === void 0 ? void 0 : _matchedLines$.cost) || ((_matchedLines$2 = matchedLines[0]) === null || _matchedLines$2 === void 0 ? void 0 : _matchedLines$2.itemRate) || ((_matchedLines$3 = matchedLines[0]) === null || _matchedLines$3 === void 0 ? void 0 : _matchedLines$3.itemCost) || 0);
+    return !isNaN(firstUnit) && firstUnit > 0 ? Math.round((firstUnit + Number.EPSILON) * 100) / 100 : 0;
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchItem = /*#__PURE__*/function () {
       var _ref12 = _asyncToGenerator(function* () {
         try {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/item"));
-          setItemInformation(res.data.data.reverse());
+          var _res$data3, _resCategory$data, _resItemPurchase$data;
+          var requests = [axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/item")), axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/expensesCategory")), axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/expense?summary=true")), axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/planing"))];
+          if (projectId) {
+            requests.push(axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/itemPurchase?projectId=").concat(projectId)));
+          }
+          var _yield$Promise$all3 = yield Promise.all(requests),
+            _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 5),
+            res = _yield$Promise$all4[0],
+            resCategory = _yield$Promise$all4[1],
+            resExpenses = _yield$Promise$all4[2],
+            resPlaning = _yield$Promise$all4[3],
+            resItemPurchase = _yield$Promise$all4[4];
+          var catalogList = ((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) || [];
+          var categoryList = ((_resCategory$data = resCategory.data) === null || _resCategory$data === void 0 ? void 0 : _resCategory$data.data) || [];
+          setItemInformation([...catalogList].reverse());
+          setCategories(categoryList);
+
+          // Strict 1-to-1 project isolation for linked Item Purchases (Rule 180 / Rule 190)
+          var safePid = String(projectId || '').trim();
+          var projectItemPurchases = safePid ? ((resItemPurchase === null || resItemPurchase === void 0 || (_resItemPurchase$data = resItemPurchase.data) === null || _resItemPurchase$data === void 0 ? void 0 : _resItemPurchase$data.data) || []).filter(ip => {
+            var _ip$reference, _ip$projectName;
+            var refId = String(((_ip$reference = ip.reference) === null || _ip$reference === void 0 ? void 0 : _ip$reference._id) || ip.reference || ip.POID || ((_ip$projectName = ip.projectName) === null || _ip$projectName === void 0 ? void 0 : _ip$projectName._id) || ip.projectName || '').trim();
+            if (refId && /^[a-f0-9]{24}$/i.test(refId)) return refId === safePid;
+            return false;
+          }) : [];
+          var expenseCatSet = new Set(categoryList.map(cat => String(cat.expensesCategory || '').toUpperCase()));
           SetItems(items => items.map(row => {
-            var _res$data3;
             var isDivider = Boolean((row === null || row === void 0 ? void 0 : row.newDescription) && String(row.newDescription).trim() !== '' && (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName)));
             if (isDivider) return row;
-            var related = (_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.find(row2 => {
-              var _row$itemName;
-              return row.itemName !== undefined && row2._id === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id);
+
+            // Preserve appended EMPLOYEE & Daily Expense summary rows untouched
+            var descUpper = String(row.itemDescription || '').toUpperCase();
+            if (descUpper === 'EMPLOYEE' || isEmptyCatalogRow(row) && expenseCatSet.has(descUpper)) {
+              return row;
+            }
+            var related = catalogList.find(row2 => {
+              var _row$itemName2;
+              return row.itemName !== undefined && row2._id === ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id);
             });
+            var isService = Boolean(related && String(related.typeItem || '').trim().toLowerCase() === 'services');
+            var isEmpty = isEmptyCatalogRow(row);
             var rate = 0;
-            if (related && Number(related.itemSellingPrice) > 0) {
+            if (isEmpty || isService) {
+              // Rule 190: For Services & EMPTY rows, NEVER use generic catalog itemSellingPrice.
+              // Always use this row's own linked IP- unit cost, falling back to PR row itemCost.
+              var linkedIpCost = findLinkedItemPurchaseUnitCost(row, projectItemPurchases);
+              var prRowCost = parseFloat(row.itemCost);
+              if (linkedIpCost > 0) {
+                rate = linkedIpCost;
+              } else if (!isNaN(prRowCost) && prRowCost > 0) {
+                rate = Math.round((prRowCost + Number.EPSILON) * 100) / 100;
+              } else {
+                rate = getProjectItemRate(row);
+              }
+            } else if (related && Number(related.itemSellingPrice) > 0) {
               rate = Number(related.itemSellingPrice);
             } else {
               rate = getProjectItemRate(row);
@@ -3403,10 +3496,6 @@ function ConvertToInvoice() {
               itemAmount: itemAmount
             });
           }));
-          var resCategory = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/expensesCategory"));
-          setCategories(resCategory.data.data);
-          var resExpenses = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/expense?summary=true"));
-          var resPlaning = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/planing"));
           if (projectId) {
             var _resExpenses$data, _resPlaning$data;
             var result = (_resExpenses$data = resExpenses.data) === null || _resExpenses$data === void 0 || (_resExpenses$data = _resExpenses$data.data) === null || _resExpenses$data === void 0 ? void 0 : _resExpenses$data.filter(row => row.accountNameInfo !== undefined && row.accountNameInfo._id === projectId);
@@ -3619,8 +3708,8 @@ function ConvertToInvoice() {
     SetItems(newItems);
   };
   var filterItemInformation = ItemInformation.filter(option => !items.find(row => {
-    var _row$itemName2;
-    return option._id === ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id) && option.typeItem === "Goods";
+    var _row$itemName3;
+    return option._id === ((_row$itemName3 = row.itemName) === null || _row$itemName3 === void 0 ? void 0 : _row$itemName3._id) && option.typeItem === "Goods";
   }));
   {/** Modal Item Show */}
   var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
@@ -3755,8 +3844,8 @@ function ConvertToInvoice() {
         try {
           var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/get-item/").concat(idItem));
           SetItems(items => items.map(row => {
-            var _row$itemName3;
-            return ((_row$itemName3 = row.itemName) === null || _row$itemName3 === void 0 ? void 0 : _row$itemName3._id) === res.data.data._id ? _objectSpread(_objectSpread({}, row), {}, {
+            var _row$itemName4;
+            return ((_row$itemName4 = row.itemName) === null || _row$itemName4 === void 0 ? void 0 : _row$itemName4._id) === res.data.data._id ? _objectSpread(_objectSpread({}, row), {}, {
               itemName: {
                 _id: res.data.data._id,
                 itemName: res.data.data.itemName

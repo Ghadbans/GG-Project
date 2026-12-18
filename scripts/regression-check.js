@@ -3110,6 +3110,178 @@ async function runTests() {
     );
   }
 
+  // Group 2ar: Project Consolidated Summary Multi-Variant Services & ConvertToInvoice Per-Row IP Cost Audit (Rule 190)
+  console.log('\n[Group 2ar: Project Consolidated Summary & ConvertToInvoice Per-Row IP Cost Audit (Rule 190)]');
+  {
+    const projViewSrc190 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'),
+      'utf8'
+    );
+    const convInvSrc190 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/PurchasesView/ConvertToInvoice.js'),
+      'utf8'
+    );
+
+    // 1. Source-level assertions
+    assert(
+      projViewSrc190.includes('multiVariantIds') &&
+      projViewSrc190.includes('id:${id}|row:${prRowKey}') &&
+      projViewSrc190.includes('id:${id}|ds:${entryDescKey}') &&
+      projViewSrc190.includes('Number.EPSILON'),
+      'ProjectViewInformation.js isolates multi-variant / Services rows by idRow/description and applies consistent EPSILON rounding'
+    );
+    assert(
+      convInvSrc190.includes('findLinkedItemPurchaseUnitCost') &&
+      convInvSrc190.includes('isEmptyCatalogRow') &&
+      convInvSrc190.includes('isLinkedIpItemMatch') &&
+      convInvSrc190.includes('/itemPurchase?projectId=${projectId}') &&
+      convInvSrc190.includes("typeItem || '').trim().toLowerCase() === 'services'"),
+      'ConvertToInvoice.js fetches project Item Purchases and prices Services & EMPTY rows from their own linked IP- cost'
+    );
+
+    // 2. Executable simulation of P-000177 / PUR-000174 exact math
+    const cleanStr190 = (s) => String(s || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    const round2_190 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+    const alumId = '6a7f1df694ed24d0853f9391';
+    const catalog190 = [
+      { _id: '6a72010ecd8d7ac4af44be78', typeItem: 'Goods', itemSellingPrice: 14, itemCostPrice: 12 },
+      { _id: '660d7a188e482db2efb8e953', typeItem: 'Goods', itemSellingPrice: 7, itemCostPrice: 5 },
+      { _id: '665b336c04b3d1754613b639', typeItem: 'Goods', itemSellingPrice: 25, itemCostPrice: 13.5 },
+      { _id: alumId, typeItem: 'Services', itemSellingPrice: 180, itemCostPrice: 6000 },
+      { _id: '67e68245b3d5b13a75663b27', typeItem: 'Goods', itemSellingPrice: 4.5, itemCostPrice: 1.05 },
+      { _id: '67e6760ab3d5b13a75662fd5', typeItem: 'Goods', itemSellingPrice: 4.5, itemCostPrice: 0.81 },
+      { _id: '67e6a621dd5f4ec29903b669', typeItem: 'Goods', itemSellingPrice: 4.5, itemCostPrice: 0.7 },
+      { _id: '67e6806fb3d5b13a756638fc', typeItem: 'Goods', itemSellingPrice: 4.2, itemCostPrice: 0.6 },
+      { _id: '6607f6501399a9ffaaacc26d', typeItem: 'Goods', itemSellingPrice: 9.5, itemCostPrice: 3.42 },
+      { _id: '67e7bc2faee3303552ff54ce', typeItem: 'Goods', itemSellingPrice: 1.6, itemCostPrice: 0.17 },
+      { _id: '68ff97a9685c63c112512740', typeItem: 'Goods', itemSellingPrice: 20, itemCostPrice: 14.35 }
+    ];
+    const prItems190 = [
+      { idRow: 'r1', itemName: { _id: '6a72010ecd8d7ac4af44be78', itemName: 'TILES 60X30' }, itemQty: 13, itemCost: 12, itemRate: 14 },
+      { idRow: 'r2', itemName: { _id: '660d7a188e482db2efb8e953', itemName: 'CEMENT COL 20KG' }, itemQty: 10, itemCost: 5, itemRate: 7 },
+      { idRow: 'r3', itemName: { _id: '665b336c04b3d1754613b639', itemName: 'TILE GROUT WHITE' }, itemQty: 1, itemCost: 13.5, itemRate: 25 },
+      { idRow: 'r4', itemName: { itemName: 'EMPTY' }, itemDescription: 'TOILET SEAT ', itemQty: 1, itemCost: 140, itemRate: 0 },
+      { idRow: 'r5', itemName: { itemName: 'EMPTY' }, itemDescription: 'WATER FLELXBLE ', itemQty: 3, itemCost: 1.7, itemRate: 0 },
+      { idRow: 'r6', itemName: { itemName: 'EMPTY' }, itemDescription: 'VAN 1 WAY ', itemQty: 2, itemCost: 2.6, itemRate: 0 },
+      { idRow: 'r7', itemName: { itemName: 'EMPTY' }, itemDescription: 'VAN 2 WAY ', itemQty: 1, itemCost: 3.2, itemRate: 0 },
+      { idRow: 'r8', itemName: { itemName: 'EMPTY' }, itemDescription: 'SHATTAF ', itemQty: 1, itemCost: 8.4, itemRate: 0 },
+      { idRow: 'r9', itemName: { itemName: 'EMPTY' }, itemDescription: 'WATER MIXER 569', itemQty: 1, itemCost: 18.47, itemRate: 0 },
+      { idRow: 'r10', itemName: { itemName: 'EMPTY' }, itemDescription: "WATER MIXER ''DOUSHE ''", itemQty: 1, itemCost: 36.95, itemRate: 0 },
+      { idRow: 'r11', itemName: { itemName: 'EMPTY' }, itemDescription: 'SIFON MAGIC ', itemQty: 1, itemCost: 1.7, itemRate: 0 },
+      { idRow: 'r12', itemName: { itemName: 'EMPTY' }, itemDescription: 'LAVABO', itemQty: 1, itemCost: 52.17, itemRate: 0 },
+      { idRow: 'r13', itemName: { _id: alumId, itemName: 'ALUMINUM FABRICATION / INSTALLATION' }, itemDescription: '3 DOORS DEVIS :599 $720', itemQty: 1, itemCost: 720, itemRate: 180 },
+      { idRow: 'r14', itemName: { _id: alumId, itemName: 'ALUMINUM FABRICATION / INSTALLATION' }, itemDescription: 'WINDOW + DOOR $390', itemQty: 1, itemCost: 390, itemRate: 180 },
+      { idRow: 'r15', itemName: { _id: alumId, itemName: 'ALUMINUM FABRICATION / INSTALLATION' }, itemDescription: '1 DOOR DIVES:637 $220', itemQty: 1, itemCost: 220, itemRate: 180 },
+      { idRow: 'r16', itemName: { _id: '67e68245b3d5b13a75663b27', itemName: 'SWITCH 2 WAY' }, itemQty: 1, itemCost: 1.05, itemRate: 4.5 },
+      { idRow: 'r17', itemName: { _id: '67e6760ab3d5b13a75662fd5', itemName: 'SOCKET 1M' }, itemQty: 1, itemCost: 0.81, itemRate: 4.5 },
+      { idRow: 'r18', itemName: { _id: '67e6a621dd5f4ec29903b669', itemName: 'COVER PLATE' }, itemQty: 1, itemCost: 0.7, itemRate: 4.5 },
+      { idRow: 'r19', itemName: { _id: '67e6806fb3d5b13a756638fc', itemName: 'SUPPORT FRAME' }, itemQty: 1, itemCost: 0.6, itemRate: 4.2 },
+      { idRow: 'r20', itemName: { _id: '6607f6501399a9ffaaacc26d', itemName: 'LED PANEL 20W' }, itemQty: 1, itemCost: 3.42, itemRate: 9.5 },
+      { idRow: 'r21', itemName: { _id: '67e7bc2faee3303552ff54ce', itemName: 'BLANK MODULE' }, itemQty: 1, itemCost: 0.17, itemRate: 1.6 },
+      { idRow: 'r22', itemName: { _id: '68ff97a9685c63c112512740', itemName: 'CEMENT WHITE' }, itemQty: 1, itemCost: 14.35, itemRate: 20 }
+    ];
+    const itemOuts190 = [{
+      itemsQtyArray: [
+        { itemName: { _id: '6a72010ecd8d7ac4af44be78' }, newItemOut: 10.5 },
+        { itemName: { _id: '660d7a188e482db2efb8e953' }, newItemOut: 10 },
+        { idRow: 'r13', itemName: { _id: alumId }, itemDescription: '3 DOORS DEVIS :599 $720', newItemOut: 1 },
+        { idRow: 'r14', itemName: { _id: alumId }, itemDescription: 'WINDOW + DOOR $390', newItemOut: 1 },
+        { idRow: 'r15', itemName: { _id: alumId }, itemDescription: '1 DOOR DIVES:637 $220', newItemOut: 1 },
+        { itemName: { _id: '67e68245b3d5b13a75663b27' }, newItemOut: 1 },
+        { itemName: { _id: '67e6760ab3d5b13a75662fd5' }, newItemOut: 1 },
+        { itemName: { _id: '67e6a621dd5f4ec29903b669' }, newItemOut: 1 },
+        { itemName: { _id: '67e6806fb3d5b13a756638fc' }, newItemOut: 1 },
+        { itemName: { _id: '6607f6501399a9ffaaacc26d' }, newItemOut: 1 },
+        { itemName: { _id: '67e7bc2faee3303552ff54ce' }, newItemOut: 1 },
+        { itemName: { _id: '68ff97a9685c63c112512740' }, newItemOut: 0.5 }
+      ]
+    }];
+    const itemPurchases190 = [
+      { items: [{ idRow: 'r13', itemName: { _id: alumId }, itemDescription: '3 DOORS DEVIS :599', itemQty: 1, totalAmountUSD: 720 }] },
+      { items: [{ idRow: 'other-uuid', itemName: { _id: alumId }, itemDescription: 'WINDOW + DOOR', itemQty: 1, totalAmountUSD: 390 }] },
+      { items: [{ idRow: 'r15', itemName: { _id: alumId }, itemDescription: '1 DOOR DIVES:637', itemQty: 1, totalAmountUSD: 220 }] },
+      {
+        items: prItems190.slice(3, 12).map((r) => ({
+          itemName: { itemName: 'EMPTY' },
+          itemDescription: r.itemDescription,
+          itemQty: r.itemQty,
+          totalAmountUSD: round2_190(r.itemQty * r.itemCost)
+        }))
+      }
+    ];
+
+    // Verify Consolidated Summary (multi-variant keying)
+    const isMatch190 = (a, b) => {
+      if (a.idRow && b.idRow && a.idRow === b.idRow) return true;
+      const id1 = a.itemName?._id || '';
+      const id2 = b.itemName?._id || '';
+      if (id1 && id2 && id1 !== id2) return false;
+      const d1 = cleanStr190(a.itemDescription);
+      const d2 = cleanStr190(b.itemDescription);
+      if (d1 && d2) return d1 === d2 || (d1.length >= 4 && d2.length >= 4 && (d1.includes(d2) || d2.includes(d1)));
+      return Boolean(id1 && id2 && id1 === id2);
+    };
+    const prById190 = new Map();
+    prItems190.forEach((r) => {
+      const id = r.itemName?._id;
+      if (id) {
+        if (!prById190.has(id)) prById190.set(id, []);
+        prById190.get(id).push(r);
+      }
+    });
+    const multiIds190 = new Set([alumId]);
+    const getKey190 = (entry) => {
+      const id = entry.itemName?._id || '';
+      if (id && id.length === 24) {
+        if (multiIds190.has(id)) {
+          const matched = (prById190.get(id) || []).find((pr) => isMatch190(entry, pr));
+          if (matched) return `id:${id}|row:${matched.idRow}`;
+        }
+        return `id:${id}`;
+      }
+      return `ds:${cleanStr190(entry.itemDescription)}`;
+    };
+    const uCost190 = new Map();
+    prItems190.forEach((r) => { const k = getKey190(r); if (r.itemCost > 0 && !uCost190.has(k)) uCost190.set(k, r.itemCost); });
+    const netQ190 = new Map();
+    itemOuts190.forEach((o) => o.itemsQtyArray.forEach((it) => { const k = getKey190(it); netQ190.set(k, (netQ190.get(k) || 0) + it.newItemOut); }));
+    const ipTot190 = new Map();
+    itemPurchases190.forEach((ip) => ip.items.forEach((it) => { const k = getKey190(it); ipTot190.set(k, (ipTot190.get(k) || 0) + it.totalAmountUSD); }));
+    let matTotal190 = 0;
+    const seen190 = new Set();
+    netQ190.forEach((q, k) => { matTotal190 += round2_190(q * (uCost190.get(k) || 0)); seen190.add(k); });
+    ipTot190.forEach((tot, k) => { if (!seen190.has(k) && !k.startsWith('id:')) matTotal190 += round2_190(tot); });
+    matTotal190 = round2_190(matTotal190);
+    const totalGenerale190 = round2_190(matTotal190 + 82.44 + 59.38);
+
+    assert(
+      matTotal190 === 1791.12 && totalGenerale190 === 1932.94,
+      `P-000177 Consolidated Summary simulation yields MATERIALS=$1,791.12 & TOTAL GENERALE=$1,932.94 (got $${matTotal190.toFixed(2)} / $${totalGenerale190.toFixed(2)})`
+    );
+
+    // Verify ConvertToInvoice per-row IP cost for Services & EMPTY + Goods selling price
+    const invItemsSum190 = prItems190.reduce((sum, row) => {
+      const related = catalog190.find((c) => c._id === row.itemName?._id);
+      const isEmpty = !row.itemName?._id || String(row.itemName?.itemName || '').toLowerCase() === 'empty';
+      const isService = Boolean(related && related.typeItem.toLowerCase() === 'services');
+      let rate = 0;
+      if (isEmpty || isService) {
+        const matchedIps = itemPurchases190.flatMap((ip) => ip.items.filter((it) => isMatch190(it, row)));
+        const totQ = matchedIps.reduce((s, it) => s + it.itemQty, 0);
+        const totC = matchedIps.reduce((s, it) => s + it.totalAmountUSD, 0);
+        rate = totQ > 0 && totC > 0 ? round2_190(totC / totQ) : row.itemCost;
+      } else {
+        rate = related.itemSellingPrice;
+      }
+      return sum + round2_190(row.itemQty * rate);
+    }, 0);
+    const invGrandTotal190 = round2_190(invItemsSum190 + 82.44 + 59.38);
+    assert(
+      invGrandTotal190 === 2068.81,
+      `P-000177 ConvertToInvoice simulation yields INV-2822 total = $2,068.81 (got $${invGrandTotal190.toFixed(2)})`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

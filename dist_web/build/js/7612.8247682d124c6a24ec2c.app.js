@@ -2021,14 +2021,56 @@ function ProjectViewInformation() {
     advances = _useState48[0],
     setAdvances = _useState48[1];
 
-  // Rule 162: Project-level canonical material cost rollup directly from (Item Out - Item Return)
-  // per catalog item + direct non-stock/service Item Purchase lines (eliminates multi-PR double-counting & includes ad-hoc outs)
+  // Rule 162 & Rule 190: Project-level canonical material cost rollup directly from (Item Out - Item Return)
+  // per catalog item + direct non-stock/service Item Purchase lines (eliminates multi-PR double-counting,
+  // includes ad-hoc outs, and isolates multi-variant / Services rows sharing one catalog _id by idRow/description).
   var totalGeneralOutCost = (0,react__WEBPACK_IMPORTED_MODULE_2__.useMemo)(() => {
     var costByKey = new Map();
+    var round2 = v => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+
+    // Identify catalog _ids that appear across multiple distinct PR rows (different cost/description)
+    // or belong to Services so each subcontracted/custom line keeps its own unit cost & quantity bucket.
+    var prRowsByCatalogId = new Map();
+    (items || []).forEach(row => {
+      var id = row !== null && row !== void 0 && row.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+      if (!id || id.length !== 24) return;
+      if (!prRowsByCatalogId.has(id)) prRowsByCatalogId.set(id, []);
+      prRowsByCatalogId.get(id).push(row);
+    });
+    var multiVariantIds = new Set();
+    prRowsByCatalogId.forEach((rows, id) => {
+      var catItem = itemMap[id];
+      var isService = String((catItem === null || catItem === void 0 ? void 0 : catItem.typeItem) || '').trim().toLowerCase() === 'services';
+      if (isService) {
+        multiVariantIds.add(id);
+        return;
+      }
+      if (rows.length > 1) {
+        var distinctCosts = new Set(rows.map(r => round2(parseFloat(r === null || r === void 0 ? void 0 : r.itemCost) || 0)));
+        var distinctDescs = new Set(rows.map(r => cleanStr((r === null || r === void 0 ? void 0 : r.itemDescription) || (r === null || r === void 0 ? void 0 : r.newDescription) || '')).filter(Boolean));
+        if (distinctCosts.size > 1 || distinctDescs.size > 1) {
+          multiVariantIds.add(id);
+        }
+      }
+    });
     var getKey = entry => {
       var _entry$itemName;
       var id = entry !== null && entry !== void 0 && entry.itemName && typeof entry.itemName === 'object' ? String(entry.itemName._id || '').trim() : '';
-      if (id && id.length === 24) return "id:".concat(id);
+      if (id && id.length === 24) {
+        if (multiVariantIds.has(id)) {
+          var candidatePrRows = prRowsByCatalogId.get(id) || [];
+          var matchedPr = candidatePrRows.find(prRow => isItemMatch(entry, prRow));
+          if (matchedPr) {
+            var prRowKey = String(matchedPr.idRow || '').trim() || cleanStr(matchedPr.itemDescription || matchedPr.newDescription || '');
+            if (prRowKey) return "id:".concat(id, "|row:").concat(prRowKey);
+          }
+          var entryRowKey = String((entry === null || entry === void 0 ? void 0 : entry.idRow) || '').trim();
+          var entryDescKey = cleanStr((entry === null || entry === void 0 ? void 0 : entry.itemDescription) || (entry === null || entry === void 0 ? void 0 : entry.newDescription) || '');
+          if (entryDescKey) return "id:".concat(id, "|ds:").concat(entryDescKey);
+          if (entryRowKey) return "id:".concat(id, "|row:").concat(entryRowKey);
+        }
+        return "id:".concat(id);
+      }
       var nm = cleanStr(typeof (entry === null || entry === void 0 ? void 0 : entry.itemName) === 'string' ? entry.itemName : (entry === null || entry === void 0 || (_entry$itemName = entry.itemName) === null || _entry$itemName === void 0 ? void 0 : _entry$itemName.itemName) || '');
       if (nm && nm !== 'empty') return "nm:".concat(nm);
       var ds = cleanStr((entry === null || entry === void 0 ? void 0 : entry.itemDescription) || (entry === null || entry === void 0 ? void 0 : entry.newDescription) || '');
@@ -2084,27 +2126,27 @@ function ProjectViewInformation() {
         var netQ = Math.max(0, rawQty);
         if (netQ > 0) {
           var uCost = unitCostByKey.get(k) || 0;
-          total += netQ * uCost;
+          total += round2(netQ * uCost);
           costByKey.set(k, true);
         }
       });
       // Include direct service / non-stock Item Purchases that never go through Item Out
       purchaseTotalByKey.forEach((tot, k) => {
         if (!costByKey.has(k) && tot > 0 && !k.startsWith('id:')) {
-          total += tot;
+          total += round2(tot);
         }
       });
-      return Math.round(total * 100) / 100;
+      return round2(total);
     }
 
     // Legacy fallback when project has no Item Out/Return docs yet
-    return (items || []).reduce((sum, row) => {
+    return round2((items || []).reduce((sum, row) => {
       var legacyOut = parseFloat(row === null || row === void 0 ? void 0 : row.itemOut) || 0;
       var uCost = parseFloat(row === null || row === void 0 ? void 0 : row.itemCost) || 0;
       var tBuy = parseFloat(row === null || row === void 0 ? void 0 : row.totalGenerale) || 0;
-      return sum + (getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
-    }, 0);
-  }, [items, itemOut, itemReturn, itemPurchase]);
+      return sum + round2(getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
+    }, 0));
+  }, [items, itemOut, itemReturn, itemPurchase, itemMap]);
 
   // Rule 179: Per-Purchase-Order subtotal helper (strictly that PO's own items: Total-Need, Total-Buy, Total-Cost)
   var computePurchaseCardSubtotals = poRow => {
@@ -2130,12 +2172,12 @@ function ProjectViewInformation() {
       var matchedReturnQty = (itemReturn || []).flatMap(ir => (ir.itemsQtyArray || []).filter(it => isItemMatch(it, Item))).reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
       var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : parseFloat(Item.itemOut) || 0;
       var unitCost = parseFloat(Item.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
-      poTotalCostOut += getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0;
+      poTotalCostOut += Math.round(((getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0) + Number.EPSILON) * 100) / 100;
     });
     return {
       poTotalNeed: poTotalNeed > 0 ? poTotalNeed : parseFloat(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount1) || 0,
       poTotalBuy: poTotalBuy > 0 ? poTotalBuy : parseFloat(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount2) || 0,
-      poTotalCostOut: Math.round(poTotalCostOut * 100) / 100
+      poTotalCostOut: Math.round((poTotalCostOut + Number.EPSILON) * 100) / 100
     };
   };
   var newOutR = [...itemPurchase, ...itemOut, ...itemReturn];

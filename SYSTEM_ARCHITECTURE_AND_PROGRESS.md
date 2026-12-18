@@ -7676,3 +7676,20 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.93`)**:
    - Synchronized `3.7.93` (`versionCode 30793`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (307/307 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.93.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.93.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+
+
+### Rule 190 (v3.7.94 - Fix Project Consolidated Summary Multi-Variant Services Key Collision & Convert To Invoice Per-Row `IP-` Cost Pricing for `Services` & `EMPTY` Items):
+1. **Fix `totalGeneralOutCost` Key Collision & Rounding Parity (`src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js`)**:
+   - Previously, `totalGeneralOutCost` keyed all catalog items strictly by `id:${entry.itemName._id}`, collapsing multiple distinct `Services` / custom-costed rows sharing one catalog `_id` (e.g., 3 `ALUMINUM FABRICATION / INSTALLATION` rows on `P-000177` / `PUR-000174` at `$720`, `$390`, and `$220`) into a single bucket priced at the first row's cost (`3 × $720 = $2,160` instead of `$1,330`), inflating `MATERIALS TOTAL-COST` by `+$829.99` (`$2,621.11` vs `$1,791.12`).
+   - Updated `totalGeneralOutCost` to detect multi-variant / `Services` catalog `_id`s and key them by `id:${id}|row:${prRowKey}` (via `isItemMatch`) / `id:${id}|ds:${entryDescKey}` while preserving single-key `id:${id}` deduplication for standard `Goods`, and applied consistent `Math.round((v + Number.EPSILON) * 100) / 100` per-line rounding in both `totalGeneralOutCost` and `computePurchaseCardSubtotals` so `MATERIALS TOTAL-COST` = `$1,791.12` and `TOTAL GENERALE` = `$1,932.94` identically across Consolidated Summary, Project Overview, Excel, and Print views.
+2. **Per-Row `IP-` (Item Purchase) Cost Pricing for `Services` & `EMPTY` Items in `Convert To Invoice` (`src/js/AdminView1/PageView/PurchasesView/ConvertToInvoice.js`)**:
+   - Previously, `fetchItem()` unconditionally overwrote `itemRate` with `related.itemSellingPrice` whenever `> 0`, causing generic catalog service prices (e.g., `$180` on `ALUMINUM FABRICATION / INSTALLATION`) to clobber actual per-job subcontract costs (`$720`, `$390`, `$220` — dropping `INV-2822` to `$1,278.81`).
+   - Updated `ConvertToInvoice.js` to fetch `/endpoint/itemPurchase?projectId=${projectId}` (with strict Rule 180 1-to-1 project isolation) and resolve each `Services` and `EMPTY` row's rate from its own linked `IP-` unit cost (`findLinkedItemPurchaseUnitCost`), falling back to the PR row's `itemCost` only if no `IP-` is linked (never using generic catalog `itemSellingPrice`), while keeping standard `Goods` at `related.itemSellingPrice`, preserving `itemQty` (`TOTAL-NEED`) quantities, and preserving appended `EMPLOYEE` & Daily Expense summary rows (bringing `INV-2822` from `$1,278.81` to `$2,068.81`).
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.94`)**:
+   - Added `[Group 2ar: Project Consolidated Summary & ConvertToInvoice Per-Row IP Cost Audit (Rule 190)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.94` (`versionCode 30794`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (273 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (311/311 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.94.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.94.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
