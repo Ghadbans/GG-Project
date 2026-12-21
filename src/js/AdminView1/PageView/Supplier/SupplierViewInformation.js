@@ -54,6 +54,9 @@ import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import ReactToPrint, { useReactToPrint } from 'react-to-print';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
+import Explicit from '@mui/icons-material/Explicit';
+import ExcelJS from 'exceljs';
+import { saveAs } from 'file-saver';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
 
@@ -889,6 +892,151 @@ function SupplierViewInformation() {
     pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
   });
 
+  // Rule 196: Dedicated unclipped multi-page A4 print handler (all groups auto-expanded) & Excel export for ITEM-SUMMARY
+  const itemSummaryPrintRef = useRef(null);
+  const handlePrintItemSummary = useReactToPrint({
+    content: () => itemSummaryPrintRef.current,
+    documentTitle: `Item Summary - ${StoreName || 'Supplier'}`,
+    pageStyle: `
+      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }
+      @media print {
+        html, body { height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .item-summary-print-root, .item-summary-print-root * { max-height: none !important; overflow: visible !important; }
+        .item-summary-print-root thead { display: table-header-group; }
+        .item-summary-print-root tr { page-break-inside: avoid; break-inside: avoid; }
+        .item-summary-print-group-header { page-break-after: avoid; break-after: avoid; }
+        .no-print { display: none !important; }
+      }
+    `,
+  });
+
+  const handleExportItemSummaryExcel = async () => {
+    try {
+      const workbook = new ExcelJS.Workbook();
+      const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+      const safeSupName = String(StoreName || 'Supplier').replace(/[\\/:*?"<>|]/g, '_').trim() || 'Supplier';
+
+      // Sheet 1: Grouped Summary
+      const ws1 = workbook.addWorksheet('Grouped Summary');
+      ws1.columns = [
+        { header: '#', key: 'idx', width: 6 },
+        { header: 'ITEM / MODEL', key: 'item', width: 32 },
+        { header: 'DESCRIPTION', key: 'desc', width: 28 },
+        { header: 'ENTRIES COUNT', key: 'entries', width: 15 },
+        { header: 'TOTAL QTY', key: 'qty', width: 13 },
+        { header: 'UNIT', key: 'unit', width: 10 },
+        { header: 'LAST PRICE ($)', key: 'lastPrice', width: 15 },
+        { header: 'AVG PRICE ($)', key: 'avgPrice', width: 15 },
+        { header: 'TOTAL PAID (FC)', key: 'paidFC', width: 18 },
+        { header: 'TOTAL PAID ($)', key: 'paidUSD', width: 16 },
+        { header: 'TOTAL ($)', key: 'totalUSD', width: 16 },
+      ];
+      ws1.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+      ws1.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF093170' } };
+
+      let grandEntries = 0;
+      let grandQty = 0;
+      let grandPaidFC = 0;
+      let grandPaidUSD = 0;
+      let grandTotalUSD = 0;
+
+      groupedItemSummary.forEach((grp, idx) => {
+        grandEntries += grp.entryCount;
+        grandQty = round2(grandQty + grp.totalQty);
+        grandPaidFC = round2(grandPaidFC + grp.totalAmountFC);
+        grandPaidUSD = round2(grandPaidUSD + grp.totalAmountUSD);
+        grandTotalUSD = round2(grandTotalUSD + grp.totalConvertedUSD);
+        ws1.addRow({
+          idx: idx + 1,
+          item: grp.displayName,
+          desc: grp.itemDescription || '',
+          entries: grp.entryCount,
+          qty: grp.totalQty,
+          unit: grp.unitStr || '',
+          lastPrice: round2(grp.latestPrice),
+          avgPrice: round2(grp.avgPrice),
+          paidFC: round2(grp.totalAmountFC),
+          paidUSD: round2(grp.totalAmountUSD),
+          totalUSD: round2(grp.totalConvertedUSD),
+        });
+      });
+
+      const totalRow1 = ws1.addRow({
+        idx: '',
+        item: 'GRAND TOTAL',
+        desc: '',
+        entries: grandEntries,
+        qty: grandQty,
+        unit: '',
+        lastPrice: '',
+        avgPrice: '',
+        paidFC: grandPaidFC,
+        paidUSD: grandPaidUSD,
+        totalUSD: grandTotalUSD,
+      });
+      totalRow1.font = { bold: true };
+      totalRow1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8F1FF' } };
+
+      // Sheet 2: Full Purchase History
+      const ws2 = workbook.addWorksheet('Full Purchase History');
+      ws2.columns = [
+        { header: 'ITEM / MODEL', key: 'item', width: 32 },
+        { header: 'DESCRIPTION', key: 'desc', width: 26 },
+        { header: 'REF / IP #', key: 'ipRef', width: 16 },
+        { header: 'DATE', key: 'date', width: 14 },
+        { header: 'QTY', key: 'qty', width: 11 },
+        { header: 'UNIT', key: 'unit', width: 10 },
+        { header: 'PRICE ($)', key: 'price', width: 14 },
+        { header: 'AMOUNT PAID (FC)', key: 'paidFC', width: 18 },
+        { header: 'RATE', key: 'rate', width: 12 },
+        { header: 'AMOUNT PAID ($)', key: 'paidUSD', width: 16 },
+        { header: 'TOTAL ($)', key: 'totalUSD', width: 16 },
+      ];
+      ws2.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+      ws2.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF093170' } };
+
+      groupedItemSummary.forEach((grp) => {
+        grp.entries.forEach((entry) => {
+          ws2.addRow({
+            item: grp.displayName,
+            desc: entry.itemDescription || grp.itemDescription || '',
+            ipRef: entry.ipRef || '',
+            date: entry.date ? dayjs(entry.date).format('DD/MM/YYYY') : '',
+            qty: Number(entry.itemQty || 0),
+            unit: grp.unitStr || '',
+            price: round2(entry.itemRate || 0),
+            paidFC: round2(entry.totalAmountFC || 0),
+            rate: Number(entry.Taux || 0),
+            paidUSD: round2(entry.totalAmount || 0),
+            totalUSD: round2(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : (entry.totalAmount || 0)),
+          });
+        });
+      });
+
+      const totalRow2 = ws2.addRow({
+        item: 'GRAND TOTAL',
+        desc: '',
+        ipRef: '',
+        date: '',
+        qty: grandQty,
+        unit: '',
+        price: '',
+        paidFC: grandPaidFC,
+        rate: '',
+        paidUSD: grandPaidUSD,
+        totalUSD: grandTotalUSD,
+      });
+      totalRow2.font = { bold: true };
+      totalRow2.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE8F1FF' } };
+
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      saveAs(blob, `${safeSupName}_Item_Summary_${dayjs().format('YYYY-MM-DD')}.xlsx`);
+    } catch (err) {
+      console.error('Error exporting Supplier Item Summary Excel:', err);
+    }
+  };
+
   const transactionYears = new Date(startDate).getFullYear();
   const sortedPurchases = [...itemPurchase]
     .filter((p) => {
@@ -1120,10 +1268,25 @@ function SupplierViewInformation() {
                                       </NavLink>
                                     </MenuItem>
                                     <Divider />
-                                    <MenuItem onClick={() => { handlePrint(); handleCloseMenu(); }}>
+                                    <MenuItem onClick={() => {
+                                      if (value3 === '3') {
+                                        handlePrintItemSummary();
+                                      } else if (value3 === '4') {
+                                        handlePrintStatement();
+                                      } else {
+                                        handlePrint();
+                                      }
+                                      handleCloseMenu();
+                                    }}>
                                       <div style={{ display: 'flex', gap: '20px', alignItems: 'center', color: 'gray' }}>
                                         <LocalPrintshop />
                                         <Typography>Print</Typography>
+                                      </div>
+                                    </MenuItem>
+                                    <MenuItem onClick={() => { handleExportItemSummaryExcel(); handleCloseMenu(); }}>
+                                      <div style={{ display: 'flex', gap: '20px', alignItems: 'center', color: '#15803d' }}>
+                                        <Explicit />
+                                        <Typography>Export Excel (Item Summary)</Typography>
                                       </div>
                                     </MenuItem>
                                     <Divider />
@@ -1306,13 +1469,137 @@ function SupplierViewInformation() {
                                               }
                                             </tbody>
                                           </table>
+
+                                          {/* Dedicated Multi-Page A4 Printable ITEM-SUMMARY (All Groups Auto-Expanded, Rule 196) */}
+                                          <div style={{ display: 'none' }}>
+                                            <div ref={itemSummaryPrintRef} className="item-summary-print-root" style={{ width: '100%', padding: '8px 12px', backgroundColor: '#ffffff', color: '#0f172a', fontFamily: 'Arial, sans-serif' }}>
+                                              <PrintHeader branchId={row?.branchId || ''} />
+                                              <div style={{ borderTop: '2px solid #093170', borderBottom: '1px solid #cbd5e1', padding: '8px 0', margin: '10px 0 14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                                                <div>
+                                                  <div style={{ fontSize: '15px', fontWeight: 800, color: '#093170', letterSpacing: '0.4px' }}>
+                                                    SUPPLIER ITEM-SUMMARY — FULL PURCHASE HISTORY
+                                                  </div>
+                                                  <div style={{ fontSize: '12px', fontWeight: 700, color: '#1e293b', marginTop: '2px' }}>
+                                                    SUPPLIER: {String(row.storeName || StoreName || '').toUpperCase()}
+                                                  </div>
+                                                  {search4 && String(search4).trim() && (
+                                                    <div style={{ fontSize: '10px', color: '#64748b', marginTop: '2px' }}>
+                                                      Filter Applied: "{search4}"
+                                                    </div>
+                                                  )}
+                                                </div>
+                                                <div style={{ textAlign: 'right', fontSize: '10.5px', color: '#475569' }}>
+                                                  <div><strong>Date:</strong> {dayjs().format('DD/MM/YYYY')}</div>
+                                                  <div><strong>Items:</strong> {groupedItemSummary.length} &nbsp;|&nbsp; <strong>Entries:</strong> {groupedItemSummary.reduce((s, g) => s + g.entryCount, 0)}</div>
+                                                </div>
+                                              </div>
+
+                                              {groupedItemSummary.map((group, gIdx) => {
+                                                const fmtPrintNum = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                                return (
+                                                  <div key={`print-${group.groupKey}`} style={{ marginBottom: '14px' }}>
+                                                    <div
+                                                      className="item-summary-print-group-header"
+                                                      style={{
+                                                        backgroundColor: '#e8f1ff',
+                                                        border: '1px solid #93c5fd',
+                                                        borderBottom: 'none',
+                                                        padding: '6px 10px',
+                                                        display: 'flex',
+                                                        justifyContent: 'space-between',
+                                                        alignItems: 'center',
+                                                        fontSize: '11px'
+                                                      }}
+                                                    >
+                                                      <div>
+                                                        <strong style={{ color: '#093170' }}>{gIdx + 1}. {group.displayName}</strong>
+                                                        {group.itemDescription ? <span style={{ color: '#475569', marginLeft: '6px' }}>({group.itemDescription})</span> : null}
+                                                        <span style={{ marginLeft: '8px', fontSize: '10px', fontWeight: 700, color: '#30368a' }}>
+                                                          [{group.entryCount} {group.entryCount === 1 ? 'entry' : 'entries'}]
+                                                        </span>
+                                                      </div>
+                                                      <div style={{ fontWeight: 700, color: '#093170', whiteSpace: 'nowrap' }}>
+                                                        Qty: {group.totalQty} {group.unitStr} &nbsp;|&nbsp; Last: ${fmtPrintNum(group.latestPrice)} &nbsp;|&nbsp; Total: ${fmtPrintNum(group.totalConvertedUSD)}
+                                                      </div>
+                                                    </div>
+                                                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '10px' }}>
+                                                      <thead>
+                                                        <tr style={{ backgroundColor: '#f8fafc' }}>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'left' }}>REF / IP #</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'left' }}>DATE</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'center' }}>QTY</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'right' }}>PRICE ($)</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'right' }}>AMOUNT PAID (FC)</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'right' }}>RATE</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'right' }}>AMOUNT PAID ($)</th>
+                                                          <th style={{ border: '1px solid #cbd5e1', padding: '4px 6px', textAlign: 'right' }}>TOTAL ($)</th>
+                                                        </tr>
+                                                      </thead>
+                                                      <tbody>
+                                                        {group.entries.map((entry, eIdx) => (
+                                                          <tr key={`print-${group.groupKey}-e-${eIdx}`}>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', fontWeight: 600, color: '#30368a' }}>{entry.ipRef || '—'}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px' }}>{entry.date ? dayjs(entry.date).format('DD/MM/YYYY') : '—'}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'center' }}>{entry.itemQty} {group.unitStr}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'right' }}>${fmtPrintNum(entry.itemRate || 0)}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'right' }}>FC {entry.totalAmountFC !== undefined ? Number(entry.totalAmountFC).toLocaleString('en-US') : 0}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'right' }}>{entry.Taux !== undefined ? Number(entry.Taux).toLocaleString('en-US') : 0}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'right' }}>${fmtPrintNum(entry.totalAmount || 0)}</td>
+                                                            <td style={{ border: '1px solid #cbd5e1', padding: '3px 6px', textAlign: 'right', fontWeight: 700 }}>${fmtPrintNum(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : (entry.totalAmount || 0))}</td>
+                                                          </tr>
+                                                        ))}
+                                                      </tbody>
+                                                    </table>
+                                                  </div>
+                                                );
+                                              })}
+
+                                              {(() => {
+                                                const fmtPrintNum = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                                                const sumFC = groupedItemSummary.reduce((s, g) => s + g.totalAmountFC, 0);
+                                                const sumPaidUSD = groupedItemSummary.reduce((s, g) => s + g.totalAmountUSD, 0);
+                                                const sumTotalUSD = groupedItemSummary.reduce((s, g) => s + g.totalConvertedUSD, 0);
+                                                const sumQty = Math.round((groupedItemSummary.reduce((s, g) => s + g.totalQty, 0) + Number.EPSILON) * 100) / 100;
+                                                return (
+                                                  <div style={{ marginTop: '14px', padding: '8px 12px', backgroundColor: '#f1f5f9', border: '1.5px solid #093170', display: 'flex', justifyContent: 'space-between', fontSize: '11px', fontWeight: 800, color: '#093170', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
+                                                    <span>GRAND TOTAL ({groupedItemSummary.length} Items / {groupedItemSummary.reduce((s, g) => s + g.entryCount, 0)} Entries)</span>
+                                                    <span>Qty: {sumQty} &nbsp;|&nbsp; Paid FC: FC {Number(sumFC).toLocaleString('en-US')} &nbsp;|&nbsp; Paid $: ${fmtPrintNum(sumPaidUSD)} &nbsp;|&nbsp; Total: ${fmtPrintNum(sumTotalUSD)}</span>
+                                                  </div>
+                                                );
+                                              })()}
+
+                                              <div style={{ marginTop: '20px' }}>
+                                                <PrintFooter branchId={row?.branchId || ''} />
+                                              </div>
+                                            </div>
+                                          </div>
                                         </CardContent>
                                       </Card>
                                     </TabPanel>
                                     <TabPanel value='3' sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
                                       <Card>
                                         <CardContent>
-                                          <section style={{ position: 'relative', float: 'right', padding: '10px' }}>
+                                          <Box className="no-print" sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, mb: 1.5 }}>
+                                            <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
+                                              <Button
+                                                variant="outlined"
+                                                size="small"
+                                                startIcon={<LocalPrintshop />}
+                                                onClick={handlePrintItemSummary}
+                                                sx={{ textTransform: 'none', color: '#093170', borderColor: '#093170', fontWeight: 600 }}
+                                              >
+                                                Print All Expanded
+                                              </Button>
+                                              <Button
+                                                variant="outlined"
+                                                size="small"
+                                                startIcon={<Explicit />}
+                                                onClick={handleExportItemSummaryExcel}
+                                                sx={{ textTransform: 'none', color: '#15803d', borderColor: '#15803d', fontWeight: 600 }}
+                                              >
+                                                Export Excel
+                                              </Button>
+                                            </Box>
                                             <TextField
                                               label='search'
                                               id='search4'
@@ -1320,7 +1607,7 @@ function SupplierViewInformation() {
                                               variant="standard"
                                               onChange={(e) => setSearch4(e.target.value)}
                                             />
-                                          </section>
+                                          </Box>
                                           <table className="secondTable" style={{ width: '100%', fontSize: '80%', marginBottom: '5px', border: '1px solid #DDD', borderCollapse: 'collapse' }}>
                                             <thead>
                                               <tr>

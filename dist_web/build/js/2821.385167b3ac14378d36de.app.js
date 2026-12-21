@@ -1,6 +1,26 @@
 "use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2821],{
 
+/***/ 74513
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-4 6h-4v2h4v2h-4v2h4v2H9V7h6z"
+}), 'Explicit');
+
+/***/ },
+
 /***/ 9483
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -429,6 +449,13 @@ var ItemThumbnail = __webpack_require__(87793);
 var lib = __webpack_require__(57240);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/LocalPrintshop.js
 var LocalPrintshop = __webpack_require__(8659);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Explicit.js
+var Explicit = __webpack_require__(74513);
+// EXTERNAL MODULE: ./node_modules/exceljs/dist/exceljs.min.js
+var exceljs_min = __webpack_require__(24974);
+var exceljs_min_default = /*#__PURE__*/__webpack_require__.n(exceljs_min);
+// EXTERNAL MODULE: ./node_modules/file-saver/dist/FileSaver.min.js
+var FileSaver_min = __webpack_require__(4213);
 // EXTERNAL MODULE: ./src/js/component/PrintHeader.js
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
@@ -457,6 +484,9 @@ function SupplierViewInformation_extends() { return SupplierViewInformation_exte
 function SupplierViewInformation_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = SupplierViewInformation_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function SupplierViewInformation_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
+
+
 
 
 
@@ -1567,6 +1597,243 @@ function SupplierViewInformation() {
     documentTitle: "Statement - ".concat(StoreName || 'Supplier'),
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
+
+  // Rule 196: Dedicated unclipped multi-page A4 print handler (all groups auto-expanded) & Excel export for ITEM-SUMMARY
+  var itemSummaryPrintRef = (0,react.useRef)(null);
+  var handlePrintItemSummary = (0,lib.useReactToPrint)({
+    content: () => itemSummaryPrintRef.current,
+    documentTitle: "Item Summary - ".concat(StoreName || 'Supplier'),
+    pageStyle: "\n      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }\n      @media print {\n        html, body { height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n        .item-summary-print-root, .item-summary-print-root * { max-height: none !important; overflow: visible !important; }\n        .item-summary-print-root thead { display: table-header-group; }\n        .item-summary-print-root tr { page-break-inside: avoid; break-inside: avoid; }\n        .item-summary-print-group-header { page-break-after: avoid; break-after: avoid; }\n        .no-print { display: none !important; }\n      }\n    "
+  });
+  var handleExportItemSummaryExcel = /*#__PURE__*/function () {
+    var _ref20 = SupplierViewInformation_asyncToGenerator(function* () {
+      try {
+        var workbook = new (exceljs_min_default()).Workbook();
+        var round2 = v => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+        var safeSupName = String(StoreName || 'Supplier').replace(/[\\/:*?"<>|]/g, '_').trim() || 'Supplier';
+
+        // Sheet 1: Grouped Summary
+        var ws1 = workbook.addWorksheet('Grouped Summary');
+        ws1.columns = [{
+          header: '#',
+          key: 'idx',
+          width: 6
+        }, {
+          header: 'ITEM / MODEL',
+          key: 'item',
+          width: 32
+        }, {
+          header: 'DESCRIPTION',
+          key: 'desc',
+          width: 28
+        }, {
+          header: 'ENTRIES COUNT',
+          key: 'entries',
+          width: 15
+        }, {
+          header: 'TOTAL QTY',
+          key: 'qty',
+          width: 13
+        }, {
+          header: 'UNIT',
+          key: 'unit',
+          width: 10
+        }, {
+          header: 'LAST PRICE ($)',
+          key: 'lastPrice',
+          width: 15
+        }, {
+          header: 'AVG PRICE ($)',
+          key: 'avgPrice',
+          width: 15
+        }, {
+          header: 'TOTAL PAID (FC)',
+          key: 'paidFC',
+          width: 18
+        }, {
+          header: 'TOTAL PAID ($)',
+          key: 'paidUSD',
+          width: 16
+        }, {
+          header: 'TOTAL ($)',
+          key: 'totalUSD',
+          width: 16
+        }];
+        ws1.getRow(1).font = {
+          bold: true,
+          color: {
+            argb: 'FFFFFFFF'
+          }
+        };
+        ws1.getRow(1).fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: {
+            argb: 'FF093170'
+          }
+        };
+        var grandEntries = 0;
+        var grandQty = 0;
+        var grandPaidFC = 0;
+        var grandPaidUSD = 0;
+        var grandTotalUSD = 0;
+        groupedItemSummary.forEach((grp, idx) => {
+          grandEntries += grp.entryCount;
+          grandQty = round2(grandQty + grp.totalQty);
+          grandPaidFC = round2(grandPaidFC + grp.totalAmountFC);
+          grandPaidUSD = round2(grandPaidUSD + grp.totalAmountUSD);
+          grandTotalUSD = round2(grandTotalUSD + grp.totalConvertedUSD);
+          ws1.addRow({
+            idx: idx + 1,
+            item: grp.displayName,
+            desc: grp.itemDescription || '',
+            entries: grp.entryCount,
+            qty: grp.totalQty,
+            unit: grp.unitStr || '',
+            lastPrice: round2(grp.latestPrice),
+            avgPrice: round2(grp.avgPrice),
+            paidFC: round2(grp.totalAmountFC),
+            paidUSD: round2(grp.totalAmountUSD),
+            totalUSD: round2(grp.totalConvertedUSD)
+          });
+        });
+        var totalRow1 = ws1.addRow({
+          idx: '',
+          item: 'GRAND TOTAL',
+          desc: '',
+          entries: grandEntries,
+          qty: grandQty,
+          unit: '',
+          lastPrice: '',
+          avgPrice: '',
+          paidFC: grandPaidFC,
+          paidUSD: grandPaidUSD,
+          totalUSD: grandTotalUSD
+        });
+        totalRow1.font = {
+          bold: true
+        };
+        totalRow1.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: {
+            argb: 'FFE8F1FF'
+          }
+        };
+
+        // Sheet 2: Full Purchase History
+        var ws2 = workbook.addWorksheet('Full Purchase History');
+        ws2.columns = [{
+          header: 'ITEM / MODEL',
+          key: 'item',
+          width: 32
+        }, {
+          header: 'DESCRIPTION',
+          key: 'desc',
+          width: 26
+        }, {
+          header: 'REF / IP #',
+          key: 'ipRef',
+          width: 16
+        }, {
+          header: 'DATE',
+          key: 'date',
+          width: 14
+        }, {
+          header: 'QTY',
+          key: 'qty',
+          width: 11
+        }, {
+          header: 'UNIT',
+          key: 'unit',
+          width: 10
+        }, {
+          header: 'PRICE ($)',
+          key: 'price',
+          width: 14
+        }, {
+          header: 'AMOUNT PAID (FC)',
+          key: 'paidFC',
+          width: 18
+        }, {
+          header: 'RATE',
+          key: 'rate',
+          width: 12
+        }, {
+          header: 'AMOUNT PAID ($)',
+          key: 'paidUSD',
+          width: 16
+        }, {
+          header: 'TOTAL ($)',
+          key: 'totalUSD',
+          width: 16
+        }];
+        ws2.getRow(1).font = {
+          bold: true,
+          color: {
+            argb: 'FFFFFFFF'
+          }
+        };
+        ws2.getRow(1).fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: {
+            argb: 'FF093170'
+          }
+        };
+        groupedItemSummary.forEach(grp => {
+          grp.entries.forEach(entry => {
+            ws2.addRow({
+              item: grp.displayName,
+              desc: entry.itemDescription || grp.itemDescription || '',
+              ipRef: entry.ipRef || '',
+              date: entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '',
+              qty: Number(entry.itemQty || 0),
+              unit: grp.unitStr || '',
+              price: round2(entry.itemRate || 0),
+              paidFC: round2(entry.totalAmountFC || 0),
+              rate: Number(entry.Taux || 0),
+              paidUSD: round2(entry.totalAmount || 0),
+              totalUSD: round2(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : entry.totalAmount || 0)
+            });
+          });
+        });
+        var totalRow2 = ws2.addRow({
+          item: 'GRAND TOTAL',
+          desc: '',
+          ipRef: '',
+          date: '',
+          qty: grandQty,
+          unit: '',
+          price: '',
+          paidFC: grandPaidFC,
+          rate: '',
+          paidUSD: grandPaidUSD,
+          totalUSD: grandTotalUSD
+        });
+        totalRow2.font = {
+          bold: true
+        };
+        totalRow2.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: {
+            argb: 'FFE8F1FF'
+          }
+        };
+        var buffer = yield workbook.xlsx.writeBuffer();
+        var blob = new Blob([buffer], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        });
+        (0,FileSaver_min.saveAs)(blob, "".concat(safeSupName, "_Item_Summary_").concat(dayjs_min_default()().format('YYYY-MM-DD'), ".xlsx"));
+      } catch (err) {
+        console.error('Error exporting Supplier Item Summary Excel:', err);
+      }
+    });
+    return function handleExportItemSummaryExcel() {
+      return _ref20.apply(this, arguments);
+    };
+  }();
   var transactionYears = new Date(startDate).getFullYear();
   var sortedPurchases = [...itemPurchase].filter(p => {
     var st = String(p.status || '').trim().toLowerCase();
@@ -1817,7 +2084,13 @@ function SupplierViewInformation() {
       }
     }, /*#__PURE__*/react.createElement(Edit/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Edit"))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
       onClick: () => {
-        handlePrint();
+        if (value3 === '3') {
+          handlePrintItemSummary();
+        } else if (value3 === '4') {
+          handlePrintStatement();
+        } else {
+          handlePrint();
+        }
         handleCloseMenu();
       }
     }, /*#__PURE__*/react.createElement("div", {
@@ -1827,7 +2100,19 @@ function SupplierViewInformation() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Print"))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    }, /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Print"))), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+      onClick: () => {
+        handleExportItemSummaryExcel();
+        handleCloseMenu();
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        display: 'flex',
+        gap: '20px',
+        alignItems: 'center',
+        color: '#15803d'
+      }
+    }, /*#__PURE__*/react.createElement(Explicit/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, null, "Export Excel (Item Summary)"))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
       onClick: () => handleShow(2)
     }, " ", /*#__PURE__*/react.createElement("span", {
       style: {
@@ -2120,6 +2405,242 @@ function SupplierViewInformation() {
       row: row1,
       index: i,
       filterPaid: filterPaid
+    })))), /*#__PURE__*/react.createElement("div", {
+      style: {
+        display: 'none'
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      ref: itemSummaryPrintRef,
+      className: "item-summary-print-root",
+      style: {
+        width: '100%',
+        padding: '8px 12px',
+        backgroundColor: '#ffffff',
+        color: '#0f172a',
+        fontFamily: 'Arial, sans-serif'
+      }
+    }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
+      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
+    }), /*#__PURE__*/react.createElement("div", {
+      style: {
+        borderTop: '2px solid #093170',
+        borderBottom: '1px solid #cbd5e1',
+        padding: '8px 0',
+        margin: '10px 0 14px 0',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end'
+      }
+    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '15px',
+        fontWeight: 800,
+        color: '#093170',
+        letterSpacing: '0.4px'
+      }
+    }, "SUPPLIER ITEM-SUMMARY \u2014 FULL PURCHASE HISTORY"), /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '12px',
+        fontWeight: 700,
+        color: '#1e293b',
+        marginTop: '2px'
+      }
+    }, "SUPPLIER: ", String(row.storeName || StoreName || '').toUpperCase()), search4 && String(search4).trim() && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '10px',
+        color: '#64748b',
+        marginTop: '2px'
+      }
+    }, "Filter Applied: \"", search4, "\"")), /*#__PURE__*/react.createElement("div", {
+      style: {
+        textAlign: 'right',
+        fontSize: '10.5px',
+        color: '#475569'
+      }
+    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Date:"), " ", dayjs_min_default()().format('DD/MM/YYYY')), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Items:"), " ", groupedItemSummary.length, " \xA0|\xA0 ", /*#__PURE__*/react.createElement("strong", null, "Entries:"), " ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0)))), groupedItemSummary.map((group, gIdx) => {
+      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      return /*#__PURE__*/react.createElement("div", {
+        key: "print-".concat(group.groupKey),
+        style: {
+          marginBottom: '14px'
+        }
+      }, /*#__PURE__*/react.createElement("div", {
+        className: "item-summary-print-group-header",
+        style: {
+          backgroundColor: '#e8f1ff',
+          border: '1px solid #93c5fd',
+          borderBottom: 'none',
+          padding: '6px 10px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '11px'
+        }
+      }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", {
+        style: {
+          color: '#093170'
+        }
+      }, gIdx + 1, ". ", group.displayName), group.itemDescription ? /*#__PURE__*/react.createElement("span", {
+        style: {
+          color: '#475569',
+          marginLeft: '6px'
+        }
+      }, "(", group.itemDescription, ")") : null, /*#__PURE__*/react.createElement("span", {
+        style: {
+          marginLeft: '8px',
+          fontSize: '10px',
+          fontWeight: 700,
+          color: '#30368a'
+        }
+      }, "[", group.entryCount, " ", group.entryCount === 1 ? 'entry' : 'entries', "]")), /*#__PURE__*/react.createElement("div", {
+        style: {
+          fontWeight: 700,
+          color: '#093170',
+          whiteSpace: 'nowrap'
+        }
+      }, "Qty: ", group.totalQty, " ", group.unitStr, " \xA0|\xA0 Last: $", fmtPrintNum(group.latestPrice), " \xA0|\xA0 Total: $", fmtPrintNum(group.totalConvertedUSD))), /*#__PURE__*/react.createElement("table", {
+        style: {
+          width: '100%',
+          borderCollapse: 'collapse',
+          fontSize: '10px'
+        }
+      }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
+        style: {
+          backgroundColor: '#f8fafc'
+        }
+      }, /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'left'
+        }
+      }, "REF / IP #"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'left'
+        }
+      }, "DATE"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'center'
+        }
+      }, "QTY"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "PRICE ($)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "AMOUNT PAID (FC)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "RATE"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "AMOUNT PAID ($)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "TOTAL ($)"))), /*#__PURE__*/react.createElement("tbody", null, group.entries.map((entry, eIdx) => /*#__PURE__*/react.createElement("tr", {
+        key: "print-".concat(group.groupKey, "-e-").concat(eIdx)
+      }, /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          fontWeight: 600,
+          color: '#30368a'
+        }
+      }, entry.ipRef || '—'), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px'
+        }
+      }, entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '—'), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'center'
+        }
+      }, entry.itemQty, " ", group.unitStr), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "$", fmtPrintNum(entry.itemRate || 0)), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "FC ", entry.totalAmountFC !== undefined ? Number(entry.totalAmountFC).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, entry.Taux !== undefined ? Number(entry.Taux).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "$", fmtPrintNum(entry.totalAmount || 0)), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right',
+          fontWeight: 700
+        }
+      }, "$", fmtPrintNum(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : entry.totalAmount || 0)))))));
+    }), (() => {
+      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      var sumFC = groupedItemSummary.reduce((s, g) => s + g.totalAmountFC, 0);
+      var sumPaidUSD = groupedItemSummary.reduce((s, g) => s + g.totalAmountUSD, 0);
+      var sumTotalUSD = groupedItemSummary.reduce((s, g) => s + g.totalConvertedUSD, 0);
+      var sumQty = Math.round((groupedItemSummary.reduce((s, g) => s + g.totalQty, 0) + Number.EPSILON) * 100) / 100;
+      return /*#__PURE__*/react.createElement("div", {
+        style: {
+          marginTop: '14px',
+          padding: '8px 12px',
+          backgroundColor: '#f1f5f9',
+          border: '1.5px solid #093170',
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontSize: '11px',
+          fontWeight: 800,
+          color: '#093170',
+          pageBreakInside: 'avoid',
+          breakInside: 'avoid'
+        }
+      }, /*#__PURE__*/react.createElement("span", null, "GRAND TOTAL (", groupedItemSummary.length, " Items / ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0), " Entries)"), /*#__PURE__*/react.createElement("span", null, "Qty: ", sumQty, " \xA0|\xA0 Paid FC: FC ", Number(sumFC).toLocaleString('en-US'), " \xA0|\xA0 Paid $: $", fmtPrintNum(sumPaidUSD), " \xA0|\xA0 Total: $", fmtPrintNum(sumTotalUSD)));
+    })(), /*#__PURE__*/react.createElement("div", {
+      style: {
+        marginTop: '20px'
+      }
+    }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
+      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
     }))))))), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
       value: "3",
       sx: {
@@ -2127,13 +2648,45 @@ function SupplierViewInformation() {
         overflow: 'hidden',
         overflowY: 'auto'
       }
-    }, /*#__PURE__*/react.createElement(Card/* default */.A, null, /*#__PURE__*/react.createElement(CardContent/* default */.A, null, /*#__PURE__*/react.createElement("section", {
-      style: {
-        position: 'relative',
-        float: 'right',
-        padding: '10px'
+    }, /*#__PURE__*/react.createElement(Card/* default */.A, null, /*#__PURE__*/react.createElement(CardContent/* default */.A, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      className: "no-print",
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexWrap: 'wrap',
+        gap: 1.5,
+        mb: 1.5
       }
-    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        gap: 1,
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+      variant: "outlined",
+      size: "small",
+      startIcon: /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null),
+      onClick: handlePrintItemSummary,
+      sx: {
+        textTransform: 'none',
+        color: '#093170',
+        borderColor: '#093170',
+        fontWeight: 600
+      }
+    }, "Print All Expanded"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+      variant: "outlined",
+      size: "small",
+      startIcon: /*#__PURE__*/react.createElement(Explicit/* default */.A, null),
+      onClick: handleExportItemSummaryExcel,
+      sx: {
+        textTransform: 'none',
+        color: '#15803d',
+        borderColor: '#15803d',
+        fontWeight: 600
+      }
+    }, "Export Excel")), /*#__PURE__*/react.createElement(TextField/* default */.A, {
       label: "search",
       id: "search4",
       value: search4,

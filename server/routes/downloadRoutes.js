@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.99';
+const APP_VERSION = '3.7.100';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix & Enhancement (v3.7.100): Fixed Supplier Information -> ITEM-SUMMARY multi-page A4 printing so all grouped items auto-expand with full Purchase History without scroll-container clipping, hidden UI controls, and clean corporate header/footer; added 2-sheet Excel (.xlsx) export (Grouped Summary + Full Purchase History) respecting the active search filter.',
   'Supplier Information Enhancement (v3.7.99): Grouped duplicate item rows by catalog item/model inside Supplier Information -> ITEM-SUMMARY (SupplierViewInformation.js) into one summary row per item showing expand/collapse chevron, item thumbnail & description, entries count badge, Total Qty, Last/Avg Price ($), Total Paid (FC), Total Paid ($), and Total ($); clicking any grouped row expands a nested purchase-history sub-table sorted newest-first with REF / IP #, Date, Qty, Price ($), Amount Paid (FC), Rate, Amount Paid ($), and Total ($).',
-  'Hotfix (v3.7.98): Updated WhatsApp Invoice PDF generation (server/services/invoicePdfGenerator.js & invoiceWhatsAppRoutes.js) so invoices with Attach / Print Optional Cover Letter enabled (includeLetter: true + non-empty attachedLetter) append the full corporate cover letter page (header, date, recipient, subject, letter body, management signature, and footer) to the PDF sent over WhatsApp, while omitting it when unchecked; and added a + Cover Letter badge in the Send Invoices via WhatsApp modal.',
-  'Hotfix (v3.7.97): Removed hardcoded LIKASI / LUBUMBASHI / HQ - KOLWEZI branch dropdown options from Technical Inspection Reports (InspectionReportForm.js), loaded real branches dynamically from Branch Management (/companyProfile), auto-assigned and locked single-branch users to their assigned branch, limited multi-branch users to their assigned branches defaulting to the active top-bar branch, and scoped the optional client-document linking queries by the active branch.'
+  'Hotfix (v3.7.98): Updated WhatsApp Invoice PDF generation (server/services/invoicePdfGenerator.js & invoiceWhatsAppRoutes.js) so invoices with Attach / Print Optional Cover Letter enabled (includeLetter: true + non-empty attachedLetter) append the full corporate cover letter page (header, date, recipient, subject, letter body, management signature, and footer) to the PDF sent over WhatsApp, while omitting it when unchecked; and added a + Cover Letter badge in the Send Invoices via WhatsApp modal.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

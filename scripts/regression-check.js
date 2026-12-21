@@ -3616,6 +3616,31 @@ async function runTests() {
     );
   }
 
+  // Group 2ax: Supplier Information ITEM-SUMMARY Multi-Page Print & Excel Export (Rule 196)
+  console.log('\n[Group 2ax: Supplier Information ITEM-SUMMARY Multi-Page Print & Excel Export (Rule 196)]');
+  {
+    const supViewSrc196 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js'),
+      'utf8'
+    );
+    assert(
+      supViewSrc196.includes('itemSummaryPrintRef') &&
+      supViewSrc196.includes('handlePrintItemSummary') &&
+      supViewSrc196.includes('item-summary-print-root') &&
+      supViewSrc196.includes('overflow: visible !important') &&
+      supViewSrc196.includes('SUPPLIER ITEM-SUMMARY — FULL PURCHASE HISTORY') &&
+      supViewSrc196.includes("if (value3 === '3') {"),
+      'SupplierViewInformation.js provides dedicated unclipped multi-page A4 print view with all groups auto-expanded for ITEM-SUMMARY'
+    );
+    assert(
+      supViewSrc196.includes('handleExportItemSummaryExcel') &&
+      supViewSrc196.includes("addWorksheet('Grouped Summary')") &&
+      supViewSrc196.includes("addWorksheet('Full Purchase History')") &&
+      supViewSrc196.includes('Export Excel'),
+      'SupplierViewInformation.js provides 2-sheet ExcelJS export (Grouped Summary & Full Purchase History) for ITEM-SUMMARY'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
