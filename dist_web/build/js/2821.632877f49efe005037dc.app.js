@@ -2405,242 +2405,6 @@ function SupplierViewInformation() {
       row: row1,
       index: i,
       filterPaid: filterPaid
-    })))), /*#__PURE__*/react.createElement("div", {
-      style: {
-        display: 'none'
-      }
-    }, /*#__PURE__*/react.createElement("div", {
-      ref: itemSummaryPrintRef,
-      className: "item-summary-print-root",
-      style: {
-        width: '100%',
-        padding: '8px 12px',
-        backgroundColor: '#ffffff',
-        color: '#0f172a',
-        fontFamily: 'Arial, sans-serif'
-      }
-    }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
-      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
-    }), /*#__PURE__*/react.createElement("div", {
-      style: {
-        borderTop: '2px solid #093170',
-        borderBottom: '1px solid #cbd5e1',
-        padding: '8px 0',
-        margin: '10px 0 14px 0',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-end'
-      }
-    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
-      style: {
-        fontSize: '15px',
-        fontWeight: 800,
-        color: '#093170',
-        letterSpacing: '0.4px'
-      }
-    }, "SUPPLIER ITEM-SUMMARY \u2014 FULL PURCHASE HISTORY"), /*#__PURE__*/react.createElement("div", {
-      style: {
-        fontSize: '12px',
-        fontWeight: 700,
-        color: '#1e293b',
-        marginTop: '2px'
-      }
-    }, "SUPPLIER: ", String(row.storeName || StoreName || '').toUpperCase()), search4 && String(search4).trim() && /*#__PURE__*/react.createElement("div", {
-      style: {
-        fontSize: '10px',
-        color: '#64748b',
-        marginTop: '2px'
-      }
-    }, "Filter Applied: \"", search4, "\"")), /*#__PURE__*/react.createElement("div", {
-      style: {
-        textAlign: 'right',
-        fontSize: '10.5px',
-        color: '#475569'
-      }
-    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Date:"), " ", dayjs_min_default()().format('DD/MM/YYYY')), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Items:"), " ", groupedItemSummary.length, " \xA0|\xA0 ", /*#__PURE__*/react.createElement("strong", null, "Entries:"), " ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0)))), groupedItemSummary.map((group, gIdx) => {
-      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-      return /*#__PURE__*/react.createElement("div", {
-        key: "print-".concat(group.groupKey),
-        style: {
-          marginBottom: '14px'
-        }
-      }, /*#__PURE__*/react.createElement("div", {
-        className: "item-summary-print-group-header",
-        style: {
-          backgroundColor: '#e8f1ff',
-          border: '1px solid #93c5fd',
-          borderBottom: 'none',
-          padding: '6px 10px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          fontSize: '11px'
-        }
-      }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", {
-        style: {
-          color: '#093170'
-        }
-      }, gIdx + 1, ". ", group.displayName), group.itemDescription ? /*#__PURE__*/react.createElement("span", {
-        style: {
-          color: '#475569',
-          marginLeft: '6px'
-        }
-      }, "(", group.itemDescription, ")") : null, /*#__PURE__*/react.createElement("span", {
-        style: {
-          marginLeft: '8px',
-          fontSize: '10px',
-          fontWeight: 700,
-          color: '#30368a'
-        }
-      }, "[", group.entryCount, " ", group.entryCount === 1 ? 'entry' : 'entries', "]")), /*#__PURE__*/react.createElement("div", {
-        style: {
-          fontWeight: 700,
-          color: '#093170',
-          whiteSpace: 'nowrap'
-        }
-      }, "Qty: ", group.totalQty, " ", group.unitStr, " \xA0|\xA0 Last: $", fmtPrintNum(group.latestPrice), " \xA0|\xA0 Total: $", fmtPrintNum(group.totalConvertedUSD))), /*#__PURE__*/react.createElement("table", {
-        style: {
-          width: '100%',
-          borderCollapse: 'collapse',
-          fontSize: '10px'
-        }
-      }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
-        style: {
-          backgroundColor: '#f8fafc'
-        }
-      }, /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'left'
-        }
-      }, "REF / IP #"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'left'
-        }
-      }, "DATE"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'center'
-        }
-      }, "QTY"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'right'
-        }
-      }, "PRICE ($)"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'right'
-        }
-      }, "AMOUNT PAID (FC)"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'right'
-        }
-      }, "RATE"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'right'
-        }
-      }, "AMOUNT PAID ($)"), /*#__PURE__*/react.createElement("th", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '4px 6px',
-          textAlign: 'right'
-        }
-      }, "TOTAL ($)"))), /*#__PURE__*/react.createElement("tbody", null, group.entries.map((entry, eIdx) => /*#__PURE__*/react.createElement("tr", {
-        key: "print-".concat(group.groupKey, "-e-").concat(eIdx)
-      }, /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          fontWeight: 600,
-          color: '#30368a'
-        }
-      }, entry.ipRef || '—'), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px'
-        }
-      }, entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '—'), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'center'
-        }
-      }, entry.itemQty, " ", group.unitStr), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'right'
-        }
-      }, "$", fmtPrintNum(entry.itemRate || 0)), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'right'
-        }
-      }, "FC ", entry.totalAmountFC !== undefined ? Number(entry.totalAmountFC).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'right'
-        }
-      }, entry.Taux !== undefined ? Number(entry.Taux).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'right'
-        }
-      }, "$", fmtPrintNum(entry.totalAmount || 0)), /*#__PURE__*/react.createElement("td", {
-        style: {
-          border: '1px solid #cbd5e1',
-          padding: '3px 6px',
-          textAlign: 'right',
-          fontWeight: 700
-        }
-      }, "$", fmtPrintNum(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : entry.totalAmount || 0)))))));
-    }), (() => {
-      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-      var sumFC = groupedItemSummary.reduce((s, g) => s + g.totalAmountFC, 0);
-      var sumPaidUSD = groupedItemSummary.reduce((s, g) => s + g.totalAmountUSD, 0);
-      var sumTotalUSD = groupedItemSummary.reduce((s, g) => s + g.totalConvertedUSD, 0);
-      var sumQty = Math.round((groupedItemSummary.reduce((s, g) => s + g.totalQty, 0) + Number.EPSILON) * 100) / 100;
-      return /*#__PURE__*/react.createElement("div", {
-        style: {
-          marginTop: '14px',
-          padding: '8px 12px',
-          backgroundColor: '#f1f5f9',
-          border: '1.5px solid #093170',
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontSize: '11px',
-          fontWeight: 800,
-          color: '#093170',
-          pageBreakInside: 'avoid',
-          breakInside: 'avoid'
-        }
-      }, /*#__PURE__*/react.createElement("span", null, "GRAND TOTAL (", groupedItemSummary.length, " Items / ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0), " Entries)"), /*#__PURE__*/react.createElement("span", null, "Qty: ", sumQty, " \xA0|\xA0 Paid FC: FC ", Number(sumFC).toLocaleString('en-US'), " \xA0|\xA0 Paid $: $", fmtPrintNum(sumPaidUSD), " \xA0|\xA0 Total: $", fmtPrintNum(sumTotalUSD)));
-    })(), /*#__PURE__*/react.createElement("div", {
-      style: {
-        marginTop: '20px'
-      }
-    }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
-      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
     }))))))), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
       value: "3",
       sx: {
@@ -3623,7 +3387,243 @@ function SupplierViewInformation() {
       }
     }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
       branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ""
-    }))))))))))));
+    })))))))))), /*#__PURE__*/react.createElement("div", {
+      style: {
+        display: 'none'
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      ref: itemSummaryPrintRef,
+      className: "item-summary-print-root",
+      style: {
+        width: '100%',
+        padding: '8px 12px',
+        backgroundColor: '#ffffff',
+        color: '#0f172a',
+        fontFamily: 'Arial, sans-serif'
+      }
+    }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
+      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
+    }), /*#__PURE__*/react.createElement("div", {
+      style: {
+        borderTop: '2px solid #093170',
+        borderBottom: '1px solid #cbd5e1',
+        padding: '8px 0',
+        margin: '10px 0 14px 0',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-end'
+      }
+    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '15px',
+        fontWeight: 800,
+        color: '#093170',
+        letterSpacing: '0.4px'
+      }
+    }, "SUPPLIER ITEM-SUMMARY \u2014 FULL PURCHASE HISTORY"), /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '12px',
+        fontWeight: 700,
+        color: '#1e293b',
+        marginTop: '2px'
+      }
+    }, "SUPPLIER: ", String(row.storeName || StoreName || '').toUpperCase()), search4 && String(search4).trim() && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '10px',
+        color: '#64748b',
+        marginTop: '2px'
+      }
+    }, "Filter Applied: \"", search4, "\"")), /*#__PURE__*/react.createElement("div", {
+      style: {
+        textAlign: 'right',
+        fontSize: '10.5px',
+        color: '#475569'
+      }
+    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Date:"), " ", dayjs_min_default()().format('DD/MM/YYYY')), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Items:"), " ", groupedItemSummary.length, " \xA0|\xA0 ", /*#__PURE__*/react.createElement("strong", null, "Entries:"), " ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0)))), groupedItemSummary.map((group, gIdx) => {
+      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      return /*#__PURE__*/react.createElement("div", {
+        key: "print-".concat(group.groupKey),
+        style: {
+          marginBottom: '14px'
+        }
+      }, /*#__PURE__*/react.createElement("div", {
+        className: "item-summary-print-group-header",
+        style: {
+          backgroundColor: '#e8f1ff',
+          border: '1px solid #93c5fd',
+          borderBottom: 'none',
+          padding: '6px 10px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          fontSize: '11px'
+        }
+      }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", {
+        style: {
+          color: '#093170'
+        }
+      }, gIdx + 1, ". ", group.displayName), group.itemDescription ? /*#__PURE__*/react.createElement("span", {
+        style: {
+          color: '#475569',
+          marginLeft: '6px'
+        }
+      }, "(", group.itemDescription, ")") : null, /*#__PURE__*/react.createElement("span", {
+        style: {
+          marginLeft: '8px',
+          fontSize: '10px',
+          fontWeight: 700,
+          color: '#30368a'
+        }
+      }, "[", group.entryCount, " ", group.entryCount === 1 ? 'entry' : 'entries', "]")), /*#__PURE__*/react.createElement("div", {
+        style: {
+          fontWeight: 700,
+          color: '#093170',
+          whiteSpace: 'nowrap'
+        }
+      }, "Qty: ", group.totalQty, " ", group.unitStr, " \xA0|\xA0 Last: $", fmtPrintNum(group.latestPrice), " \xA0|\xA0 Total: $", fmtPrintNum(group.totalConvertedUSD))), /*#__PURE__*/react.createElement("table", {
+        style: {
+          width: '100%',
+          borderCollapse: 'collapse',
+          fontSize: '10px'
+        }
+      }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
+        style: {
+          backgroundColor: '#f8fafc'
+        }
+      }, /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'left'
+        }
+      }, "REF / IP #"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'left'
+        }
+      }, "DATE"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'center'
+        }
+      }, "QTY"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "PRICE ($)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "AMOUNT PAID (FC)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "RATE"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "AMOUNT PAID ($)"), /*#__PURE__*/react.createElement("th", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '4px 6px',
+          textAlign: 'right'
+        }
+      }, "TOTAL ($)"))), /*#__PURE__*/react.createElement("tbody", null, group.entries.map((entry, eIdx) => /*#__PURE__*/react.createElement("tr", {
+        key: "print-".concat(group.groupKey, "-e-").concat(eIdx)
+      }, /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          fontWeight: 600,
+          color: '#30368a'
+        }
+      }, entry.ipRef || '—'), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px'
+        }
+      }, entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '—'), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'center'
+        }
+      }, entry.itemQty, " ", group.unitStr), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "$", fmtPrintNum(entry.itemRate || 0)), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "FC ", entry.totalAmountFC !== undefined ? Number(entry.totalAmountFC).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, entry.Taux !== undefined ? Number(entry.Taux).toLocaleString('en-US') : 0), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right'
+        }
+      }, "$", fmtPrintNum(entry.totalAmount || 0)), /*#__PURE__*/react.createElement("td", {
+        style: {
+          border: '1px solid #cbd5e1',
+          padding: '3px 6px',
+          textAlign: 'right',
+          fontWeight: 700
+        }
+      }, "$", fmtPrintNum(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : entry.totalAmount || 0)))))));
+    }), (() => {
+      var fmtPrintNum = n => Number(n || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      var sumFC = groupedItemSummary.reduce((s, g) => s + g.totalAmountFC, 0);
+      var sumPaidUSD = groupedItemSummary.reduce((s, g) => s + g.totalAmountUSD, 0);
+      var sumTotalUSD = groupedItemSummary.reduce((s, g) => s + g.totalConvertedUSD, 0);
+      var sumQty = Math.round((groupedItemSummary.reduce((s, g) => s + g.totalQty, 0) + Number.EPSILON) * 100) / 100;
+      return /*#__PURE__*/react.createElement("div", {
+        style: {
+          marginTop: '14px',
+          padding: '8px 12px',
+          backgroundColor: '#f1f5f9',
+          border: '1.5px solid #093170',
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontSize: '11px',
+          fontWeight: 800,
+          color: '#093170',
+          pageBreakInside: 'avoid',
+          breakInside: 'avoid'
+        }
+      }, /*#__PURE__*/react.createElement("span", null, "GRAND TOTAL (", groupedItemSummary.length, " Items / ", groupedItemSummary.reduce((s, g) => s + g.entryCount, 0), " Entries)"), /*#__PURE__*/react.createElement("span", null, "Qty: ", sumQty, " \xA0|\xA0 Paid FC: FC ", Number(sumFC).toLocaleString('en-US'), " \xA0|\xA0 Paid $: $", fmtPrintNum(sumPaidUSD), " \xA0|\xA0 Total: $", fmtPrintNum(sumTotalUSD)));
+    })(), /*#__PURE__*/react.createElement("div", {
+      style: {
+        marginTop: '20px'
+      }
+    }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
+      branchId: (row === null || row === void 0 ? void 0 : row.branchId) || ''
+    }))))));
   }), /*#__PURE__*/react.createElement("div", null)))), show === 2 ? /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 3

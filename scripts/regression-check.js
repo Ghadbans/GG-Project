@@ -3641,6 +3641,21 @@ async function runTests() {
     );
   }
 
+  // Group 2ay: Supplier ITEM-SUMMARY Print Ref Always Mounted Outside TabContext (Rule 197)
+  console.log('\n[Group 2ay: Supplier ITEM-SUMMARY Print Ref Always Mounted Outside TabContext (Rule 197)]');
+  {
+    const supViewSrc197 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js'),
+      'utf8'
+    );
+    const tabContextCloseIdx = supViewSrc197.indexOf('</TabContext>');
+    const printRefJsxIdx = supViewSrc197.indexOf('ref={itemSummaryPrintRef}');
+    assert(
+      tabContextCloseIdx > 0 && printRefJsxIdx > tabContextCloseIdx,
+      'SupplierViewInformation.js mounts ref={itemSummaryPrintRef} outside </TabContext> so react-to-print never receives a null content ref on any tab'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
