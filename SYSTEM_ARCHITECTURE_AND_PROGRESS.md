@@ -7731,3 +7731,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2at: Grant Access Inspection-Report CRUD Row & Required Assigned Branches (Rule 192)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.96` (`versionCode 30796`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (334/334 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.96.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.96.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 193 (v3.7.97 - Hotfix: Remove Hardcoded `LIKASI` Branch Dropdown in Technical Inspection Reports & Auto-Scope to Assigned Branch):
+1. **Dynamic Branch Loading & Assigned-Branch Auto-Scoping (`src/js/AdminView1/PageView/InspectionReport/InspectionReportForm.js`)**:
+   - Removed the hardcoded branch dropdown options (`HQ - KOLWEZI`, `LUBUMBASHI`, `LIKASI`) completely and loaded real company branches dynamically from `GET /endpoint/companyProfile` (`cachedGet`).
+   - Filtered available branches to the logged-in user's assigned branches from Grant Access (`allowedBranches`, with full branch list for `GG` / CEO / Admin).
+   - Auto-assigned `branchId` to the user's single assigned branch as read-only when `allowedBranches.length <= 1`, and defaulted multi-branch users to their currently selected top-bar branch (`selectedBranch`) while showing only their actual assigned branches in the selector.
+   - Scoped the `"Link to Existing Document (Optional)"` parallel fetch (`estimation`, `invoice`, `projects`, `maintenance`) by `&branchId=${encodeURIComponent(effectiveBranchId)}` so users only see documents belonging to their active branch for the selected client.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.97`)**:
+   - Added `[Group 2au: Inspection Report Dynamic Branch Scoping & Removal of Hardcoded LIKASI (Rule 193)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.97` (`versionCode 30797`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (337/337 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.97.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.97.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

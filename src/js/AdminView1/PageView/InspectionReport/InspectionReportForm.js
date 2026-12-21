@@ -43,30 +43,73 @@ function InspectionReportForm() {
 
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
   const [accessLoaded, setAccessLoaded] = useState(false);
+  const [companyBranches, setCompanyBranches] = useState([]);
 
   useEffect(() => {
-    const fetchGrant = async () => {
+    const fetchGrantAndBranches = async () => {
       try {
         const storesUserId = localStorage.getItem('user');
-        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        const list = res?.data?.data || [];
+        const [grantRes, profileRes] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/companyProfile`).catch(() => ({ data: { data: [] } }))
+        ]);
+        const list = grantRes?.data?.data || [];
         const matched = list.find(
           (row) =>
             row.userID === (user?.data?.id || storesUserId) ||
             (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
         );
         setGrantAccessDoc(matched || null);
+
+        const profile = Array.isArray(profileRes?.data?.data) ? profileRes.data.data[0] : null;
+        const rawBranches = Array.isArray(profile?.branches) ? profile.branches : [];
+        const normalized = rawBranches
+          .map((b) => {
+            const bId = String(b?.branchId || b?.branchCode || b?.branchName || '').trim();
+            const bName = String(b?.branchName || b?.branchId || '').trim();
+            return bId ? { branchId: bId, branchName: bName || bId } : null;
+          })
+          .filter(Boolean);
+        setCompanyBranches(normalized.length > 0 ? normalized : [{ branchId: 'HQ', branchName: 'HEADQUARTERS' }]);
       } catch (err) {
-        console.error('Error loading grantAccess in InspectionReportForm:', err);
+        console.error('Error loading grantAccess/branches in InspectionReportForm:', err);
+        setCompanyBranches([{ branchId: 'HQ', branchName: 'HEADQUARTERS' }]);
       } finally {
         setAccessLoaded(true);
       }
     };
-    fetchGrant();
+    fetchGrantAndBranches();
   }, [user?.data?.id, user?.data?.userName]);
 
   const irPerms = getInspectionReportPermissions(user?.data || user, grantAccessDoc);
   const canSaveReport = isEditing ? irPerms.canEdit : irPerms.canCreate;
+
+  const allowedBranches = useMemo(() => {
+    const allBranches = companyBranches.length > 0 ? companyBranches : [{ branchId: 'HQ', branchName: 'HEADQUARTERS' }];
+    const uName = user?.data?.userName || '';
+    if (uName === 'GG') return allBranches;
+
+    const assignedRaw = Array.isArray(grantAccessDoc?.branches)
+      ? grantAccessDoc.branches.map((b) => String(b || '').trim()).filter(Boolean)
+      : [];
+
+    if (assignedRaw.length > 0) {
+      const assignedLower = new Set(assignedRaw.map((b) => b.toLowerCase()));
+      const matched = allBranches.filter(
+        (b) => assignedLower.has(b.branchId.toLowerCase()) || assignedLower.has(b.branchName.toLowerCase())
+      );
+      if (matched.length > 0) return matched;
+      return assignedRaw.map((b) => ({ branchId: b, branchName: b }));
+    }
+
+    const roleUpper = String(user?.data?.role || '').trim().toUpperCase();
+    if (roleUpper === 'CEO' || roleUpper === 'ADMIN') return allBranches;
+
+    const saved = localStorage.getItem('selectedBranch');
+    const fallbackId = saved && saved !== 'ALL' && saved !== 'All' ? saved : allBranches[0].branchId;
+    const found = allBranches.find((b) => b.branchId === fallbackId || b.branchName === fallbackId);
+    return found ? [found] : [allBranches[0]];
+  }, [companyBranches, grantAccessDoc, user?.data?.userName, user?.data?.role]);
 
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
@@ -90,6 +133,37 @@ function InspectionReportForm() {
     const saved = localStorage.getItem('selectedBranch');
     return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
   });
+
+  // Rule 193: Auto-assign branch to logged-in user's active / assigned branch
+  useEffect(() => {
+    if (!allowedBranches || allowedBranches.length === 0) return;
+    if (allowedBranches.length === 1) {
+      if (!isEditing) {
+        setBranchId(allowedBranches[0].branchId);
+      }
+      return;
+    }
+    if (!isEditing) {
+      const saved = localStorage.getItem('selectedBranch');
+      const activeMatch = saved && saved !== 'ALL' && saved !== 'All'
+        ? allowedBranches.find((b) => b.branchId === saved || b.branchName === saved)
+        : null;
+      if (activeMatch) {
+        setBranchId(activeMatch.branchId);
+      } else if (!allowedBranches.some((b) => b.branchId === branchId)) {
+        setBranchId(allowedBranches[0].branchId);
+      }
+    }
+  }, [allowedBranches, isEditing]);
+
+  const effectiveBranchId = useMemo(() => {
+    if (allowedBranches.length === 1 && !isEditing) {
+      return allowedBranches[0].branchId;
+    }
+    const found = allowedBranches.find((b) => b.branchId === branchId || b.branchName === branchId);
+    if (found) return found.branchId;
+    return branchId || allowedBranches[0]?.branchId || 'HQ';
+  }, [allowedBranches, branchId, isEditing]);
   const [status, setStatus] = useState('DRAFT');
 
   // Optional Module Linking (Rule 191)
@@ -185,11 +259,15 @@ function InspectionReportForm() {
     const fetchClientDocs = async () => {
       setLoadingClientDocs(true);
       try {
+        const branchQuery =
+          effectiveBranchId && effectiveBranchId !== 'ALL' && effectiveBranchId !== 'All'
+            ? `&branchId=${encodeURIComponent(effectiveBranchId)}`
+            : '';
         const [estRes, invRes, projRes, maintRes] = await Promise.all([
-          cachedGet(`${ENDPOINT_URL}/estimation?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/invoice?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/projects?customerId=${encodeURIComponent(cleanId)}`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/maintenance?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } }))
+          cachedGet(`${ENDPOINT_URL}/estimation?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/invoice?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/projects?customerId=${encodeURIComponent(cleanId)}${branchQuery}`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/maintenance?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}`).catch(() => ({ data: { data: [] } }))
         ]);
 
         if (cancelled) return;
@@ -247,7 +325,7 @@ function InspectionReportForm() {
     return () => {
       cancelled = true;
     };
-  }, [customerId]);
+  }, [customerId, effectiveBranchId]);
 
   const selectedLinkedDoc = useMemo(() => {
     if (!linkedModule || !linkedRecordId) return null;
@@ -412,7 +490,7 @@ function InspectionReportForm() {
         customerName,
         customerAddress,
         customerPhone,
-        branchId,
+        branchId: effectiveBranchId,
         status,
         linkedModule: cleanLinkedRecordId ? linkedModule : '',
         linkedRecordId: cleanLinkedRecordId,
@@ -720,18 +798,40 @@ function InspectionReportForm() {
               />
             </Grid>
             <Grid item xs={12} sm={3}>
-              <TextField
-                fullWidth
-                size="small"
-                select
-                label="Branch"
-                value={branchId}
-                onChange={(e) => setBranchId(e.target.value)}
-              >
-                <MenuItem value="HQ">HQ - KOLWEZI</MenuItem>
-                <MenuItem value="LUBUMBASHI">LUBUMBASHI</MenuItem>
-                <MenuItem value="LIKASI">LIKASI</MenuItem>
-              </TextField>
+              {allowedBranches.length <= 1 ? (
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="Branch"
+                  value={
+                    allowedBranches[0]
+                      ? (allowedBranches[0].branchId === allowedBranches[0].branchName
+                          ? allowedBranches[0].branchId
+                          : `${allowedBranches[0].branchId} — ${allowedBranches[0].branchName}`)
+                      : effectiveBranchId
+                  }
+                  InputProps={{ readOnly: true }}
+                  disabled
+                />
+              ) : (
+                <TextField
+                  fullWidth
+                  size="small"
+                  select
+                  label="Branch"
+                  value={effectiveBranchId}
+                  onChange={(e) => setBranchId(e.target.value)}
+                >
+                  {allowedBranches.map((b) => (
+                    <MenuItem key={b.branchId} value={b.branchId}>
+                      {b.branchId === b.branchName ? b.branchId : `${b.branchId} — ${b.branchName}`}
+                    </MenuItem>
+                  ))}
+                  {!allowedBranches.some((b) => b.branchId === effectiveBranchId) && effectiveBranchId && (
+                    <MenuItem value={effectiveBranchId}>{effectiveBranchId}</MenuItem>
+                  )}
+                </TextField>
+              )}
             </Grid>
             <Grid item xs={12} sm={3}>
               <TextField

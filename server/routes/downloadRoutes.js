@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.96';
+const APP_VERSION = '3.7.97';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.97): Removed hardcoded LIKASI / LUBUMBASHI / HQ - KOLWEZI branch dropdown options from Technical Inspection Reports (InspectionReportForm.js), loaded real branches dynamically from Branch Management (/companyProfile), auto-assigned and locked single-branch users to their assigned branch, limited multi-branch users to their assigned branches defaulting to the active top-bar branch, and scoped the optional client-document linking queries by the active branch.',
   'Grant Access Enhancement (v3.7.96): Converted Inspection Report from a Special Permissions toggle into a standard Inspection-Report CRUD module row (READ / CREATE / VIEW / EDIT / DELETE) directly below Delivery-Note with granular enforcement across sidebars, Inspection Report screens, and backend routes; and made Assigned Branches mandatory on both Grant Access Create and Edit (blocking save with inline highlight & 400 validation if no branch is assigned).',
-  'Feature Release (v3.7.95): Added optional module linking on Technical Inspection Reports (link any report to a client\'s existing Quotation, Invoice, Project, or Maintenance Order with clickable jump-to badges in the Registry & Report View while keeping standalone reports seamless), and implemented editable Optional Cover Letter carry-over & print toggle checkboxes across Quotation -> Invoice, Quotation -> Maintenance -> Invoice, and Quotation -> Project -> Invoice conversions.',
-  'Project Consolidated Summary & Convert To Invoice Per-Row IP Cost Fix (v3.7.94): Fixed totalGeneralOutCost key collision in ProjectViewInformation.js so multiple Services/custom-costed rows sharing one catalog _id (e.g. ALUMINUM FABRICATION / INSTALLATION) stay isolated by idRow/description with consistent EPSILON rounding (fixing the +$829.99 overstatement on P-000177 so Materials Total-Cost = $1,791.12 and Total Generale = $1,932.94 across Consolidated Summary, Overview, Excel, and Print); and updated ConvertToInvoice.js to price both Services and EMPTY rows from their own linked Item Purchase (IP-) unit cost (falling back to PR itemCost, never generic catalog itemSellingPrice) while keeping standard Goods at catalog selling price and itemQty quantities (bringing INV-2822 from $1,278.81 to $2,068.81).'
+  'Feature Release (v3.7.95): Added optional module linking on Technical Inspection Reports (link any report to a client\'s existing Quotation, Invoice, Project, or Maintenance Order with clickable jump-to badges in the Registry & Report View while keeping standalone reports seamless), and implemented editable Optional Cover Letter carry-over & print toggle checkboxes across Quotation -> Invoice, Quotation -> Maintenance -> Invoice, and Quotation -> Project -> Invoice conversions.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

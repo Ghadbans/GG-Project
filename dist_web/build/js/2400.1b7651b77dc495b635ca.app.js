@@ -111,7 +111,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function InspectionReportForm() {
-  var _user$data3, _user$data4;
+  var _user$data3, _user$data4, _user$data7, _user$data8;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useNavigate */ .Zp)();
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useParams */ .g)(),
     id = _useParams.id;
@@ -125,175 +125,262 @@ function InspectionReportForm() {
     _useState4 = _slicedToArray(_useState3, 2),
     accessLoaded = _useState4[0],
     setAccessLoaded = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState6 = _slicedToArray(_useState5, 2),
+    companyBranches = _useState6[0],
+    setCompanyBranches = _useState6[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchGrant = /*#__PURE__*/function () {
+    var fetchGrantAndBranches = /*#__PURE__*/function () {
       var _ref = _asyncToGenerator(function* () {
         try {
-          var _res$data;
+          var _grantRes$data, _profileRes$data;
           var storesUserId = localStorage.getItem('user');
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-          var list = (res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/grantAccess")).catch(() => ({
+              data: {
+                data: []
+              }
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/companyProfile")).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
+            grantRes = _yield$Promise$all2[0],
+            profileRes = _yield$Promise$all2[1];
+          var list = (grantRes === null || grantRes === void 0 || (_grantRes$data = grantRes.data) === null || _grantRes$data === void 0 ? void 0 : _grantRes$data.data) || [];
           var matched = list.find(row => {
             var _user$data, _user$data2;
             return row.userID === ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || storesUserId) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
           });
           setGrantAccessDoc(matched || null);
+          var profile = Array.isArray(profileRes === null || profileRes === void 0 || (_profileRes$data = profileRes.data) === null || _profileRes$data === void 0 ? void 0 : _profileRes$data.data) ? profileRes.data.data[0] : null;
+          var rawBranches = Array.isArray(profile === null || profile === void 0 ? void 0 : profile.branches) ? profile.branches : [];
+          var normalized = rawBranches.map(b => {
+            var bId = String((b === null || b === void 0 ? void 0 : b.branchId) || (b === null || b === void 0 ? void 0 : b.branchCode) || (b === null || b === void 0 ? void 0 : b.branchName) || '').trim();
+            var bName = String((b === null || b === void 0 ? void 0 : b.branchName) || (b === null || b === void 0 ? void 0 : b.branchId) || '').trim();
+            return bId ? {
+              branchId: bId,
+              branchName: bName || bId
+            } : null;
+          }).filter(Boolean);
+          setCompanyBranches(normalized.length > 0 ? normalized : [{
+            branchId: 'HQ',
+            branchName: 'HEADQUARTERS'
+          }]);
         } catch (err) {
-          console.error('Error loading grantAccess in InspectionReportForm:', err);
+          console.error('Error loading grantAccess/branches in InspectionReportForm:', err);
+          setCompanyBranches([{
+            branchId: 'HQ',
+            branchName: 'HEADQUARTERS'
+          }]);
         } finally {
           setAccessLoaded(true);
         }
       });
-      return function fetchGrant() {
+      return function fetchGrantAndBranches() {
         return _ref.apply(this, arguments);
       };
     }();
-    fetchGrant();
+    fetchGrantAndBranches();
   }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName]);
   var irPerms = (0,_utils_permissionUtils__WEBPACK_IMPORTED_MODULE_27__/* .getInspectionReportPermissions */ .XN)((user === null || user === void 0 ? void 0 : user.data) || user, grantAccessDoc);
   var canSaveReport = isEditing ? irPerms.canEdit : irPerms.canCreate;
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isEditing),
-    _useState6 = _slicedToArray(_useState5, 2),
-    loading = _useState6[0],
-    setLoading = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+  var allowedBranches = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var _user$data5, _user$data6;
+    var allBranches = companyBranches.length > 0 ? companyBranches : [{
+      branchId: 'HQ',
+      branchName: 'HEADQUARTERS'
+    }];
+    var uName = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '';
+    if (uName === 'GG') return allBranches;
+    var assignedRaw = Array.isArray(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.branches) ? grantAccessDoc.branches.map(b => String(b || '').trim()).filter(Boolean) : [];
+    if (assignedRaw.length > 0) {
+      var assignedLower = new Set(assignedRaw.map(b => b.toLowerCase()));
+      var matched = allBranches.filter(b => assignedLower.has(b.branchId.toLowerCase()) || assignedLower.has(b.branchName.toLowerCase()));
+      if (matched.length > 0) return matched;
+      return assignedRaw.map(b => ({
+        branchId: b,
+        branchName: b
+      }));
+    }
+    var roleUpper = String((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || '').trim().toUpperCase();
+    if (roleUpper === 'CEO' || roleUpper === 'ADMIN') return allBranches;
+    var saved = localStorage.getItem('selectedBranch');
+    var fallbackId = saved && saved !== 'ALL' && saved !== 'All' ? saved : allBranches[0].branchId;
+    var found = allBranches.find(b => b.branchId === fallbackId || b.branchName === fallbackId);
+    return found ? [found] : [allBranches[0]];
+  }, [companyBranches, grantAccessDoc, user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName, user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.role]);
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isEditing),
     _useState8 = _slicedToArray(_useState7, 2),
-    saving = _useState8[0],
-    setSaving = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    loading = _useState8[0],
+    setLoading = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState0 = _slicedToArray(_useState9, 2),
-    errorMessage = _useState0[0],
-    setErrorMessage = _useState0[1];
+    saving = _useState0[0],
+    setSaving = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState10 = _slicedToArray(_useState1, 2),
-    successMessage = _useState10[0],
-    setSuccessMessage = _useState10[1];
+    errorMessage = _useState10[0],
+    setErrorMessage = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState12 = _slicedToArray(_useState11, 2),
+    successMessage = _useState12[0],
+    setSuccessMessage = _useState12[1];
 
   // Client Selection List
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState12 = _slicedToArray(_useState11, 2),
-    customers = _useState12[0],
-    setCustomers = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState14 = _slicedToArray(_useState13, 2),
+    customers = _useState14[0],
+    setCustomers = _useState14[1];
 
   // Form Fields
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Technical Inspection & Corrective Action Report'),
-    _useState14 = _slicedToArray(_useState13, 2),
-    reportTitle = _useState14[0],
-    setReportTitle = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Technical Inspection & Corrective Action Report'),
     _useState16 = _slicedToArray(_useState15, 2),
-    subject = _useState16[0],
-    setSubject = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_23___default()().format('YYYY-MM-DD')),
+    reportTitle = _useState16[0],
+    setReportTitle = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState18 = _slicedToArray(_useState17, 2),
-    date = _useState18[0],
-    setDate = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    subject = _useState18[0],
+    setSubject = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_23___default()().format('YYYY-MM-DD')),
     _useState20 = _slicedToArray(_useState19, 2),
-    location = _useState20[0],
-    setLocation = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Global Gate Technical Team'),
+    date = _useState20[0],
+    setDate = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState22 = _slicedToArray(_useState21, 2),
-    preparedBy = _useState22[0],
-    setPreparedBy = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    location = _useState22[0],
+    setLocation = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Global Gate Technical Team'),
     _useState24 = _slicedToArray(_useState23, 2),
-    customerId = _useState24[0],
-    setCustomerId = _useState24[1];
+    preparedBy = _useState24[0],
+    setPreparedBy = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState26 = _slicedToArray(_useState25, 2),
-    customerName = _useState26[0],
-    setCustomerName = _useState26[1];
+    customerId = _useState26[0],
+    setCustomerId = _useState26[1];
   var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState28 = _slicedToArray(_useState27, 2),
-    customerAddress = _useState28[0],
-    setCustomerAddress = _useState28[1];
+    customerName = _useState28[0],
+    setCustomerName = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState30 = _slicedToArray(_useState29, 2),
-    customerPhone = _useState30[0],
-    setCustomerPhone = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    customerAddress = _useState30[0],
+    setCustomerAddress = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState32 = _slicedToArray(_useState31, 2),
+    customerPhone = _useState32[0],
+    setCustomerPhone = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var saved = localStorage.getItem('selectedBranch');
       return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
     }),
-    _useState32 = _slicedToArray(_useState31, 2),
-    branchId = _useState32[0],
-    setBranchId = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('DRAFT'),
     _useState34 = _slicedToArray(_useState33, 2),
-    status = _useState34[0],
-    setStatus = _useState34[1];
+    branchId = _useState34[0],
+    setBranchId = _useState34[1];
+
+  // Rule 193: Auto-assign branch to logged-in user's active / assigned branch
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!allowedBranches || allowedBranches.length === 0) return;
+    if (allowedBranches.length === 1) {
+      if (!isEditing) {
+        setBranchId(allowedBranches[0].branchId);
+      }
+      return;
+    }
+    if (!isEditing) {
+      var saved = localStorage.getItem('selectedBranch');
+      var activeMatch = saved && saved !== 'ALL' && saved !== 'All' ? allowedBranches.find(b => b.branchId === saved || b.branchName === saved) : null;
+      if (activeMatch) {
+        setBranchId(activeMatch.branchId);
+      } else if (!allowedBranches.some(b => b.branchId === branchId)) {
+        setBranchId(allowedBranches[0].branchId);
+      }
+    }
+  }, [allowedBranches, isEditing]);
+  var effectiveBranchId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
+    var _allowedBranches$;
+    if (allowedBranches.length === 1 && !isEditing) {
+      return allowedBranches[0].branchId;
+    }
+    var found = allowedBranches.find(b => b.branchId === branchId || b.branchName === branchId);
+    if (found) return found.branchId;
+    return branchId || ((_allowedBranches$ = allowedBranches[0]) === null || _allowedBranches$ === void 0 ? void 0 : _allowedBranches$.branchId) || 'HQ';
+  }, [allowedBranches, branchId, isEditing]);
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('DRAFT'),
+    _useState36 = _slicedToArray(_useState35, 2),
+    status = _useState36[0],
+    setStatus = _useState36[1];
 
   // Optional Module Linking (Rule 191)
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState36 = _slicedToArray(_useState35, 2),
-    linkedModule = _useState36[0],
-    setLinkedModule = _useState36[1];
   var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState38 = _slicedToArray(_useState37, 2),
-    linkedRecordId = _useState38[0],
-    setLinkedRecordId = _useState38[1];
+    linkedModule = _useState38[0],
+    setLinkedModule = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
-    linkedRecordNumber = _useState40[0],
-    setLinkedRecordNumber = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    linkedRecordId = _useState40[0],
+    setLinkedRecordId = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState42 = _slicedToArray(_useState41, 2),
-    clientDocuments = _useState42[0],
-    setClientDocuments = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    linkedRecordNumber = _useState42[0],
+    setLinkedRecordNumber = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState44 = _slicedToArray(_useState43, 2),
-    loadingClientDocs = _useState44[0],
-    setLoadingClientDocs = _useState44[1];
+    clientDocuments = _useState44[0],
+    setClientDocuments = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState46 = _slicedToArray(_useState45, 2),
+    loadingClientDocs = _useState46[0],
+    setLoadingClientDocs = _useState46[1];
 
   // Section 1: Findings (Clean & Empty)
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState46 = _slicedToArray(_useState45, 2),
-    findingsIntro = _useState46[0],
-    setFindingsIntro = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState48 = _slicedToArray(_useState47, 2),
+    findingsIntro = _useState48[0],
+    setFindingsIntro = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
       title: '',
       description: ''
     }]),
-    _useState48 = _slicedToArray(_useState47, 2),
-    findings = _useState48[0],
-    setFindings = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState50 = _slicedToArray(_useState49, 2),
-    photosSection1 = _useState50[0],
-    setPhotosSection1 = _useState50[1];
+    findings = _useState50[0],
+    setFindings = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState52 = _slicedToArray(_useState51, 2),
+    photosSection1 = _useState52[0],
+    setPhotosSection1 = _useState52[1];
 
   // Section 2: Solutions & Action Plan Table (Clean & Empty)
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState52 = _slicedToArray(_useState51, 2),
-    solutionIntro = _useState52[0],
-    setSolutionIntro = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState54 = _slicedToArray(_useState53, 2),
+    solutionIntro = _useState54[0],
+    setSolutionIntro = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
       actionItem: '',
       scope: ''
     }]),
-    _useState54 = _slicedToArray(_useState53, 2),
-    actionItems = _useState54[0],
-    setActionItems = _useState54[1];
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState56 = _slicedToArray(_useState55, 2),
-    photosSection2 = _useState56[0],
-    setPhotosSection2 = _useState56[1];
+    actionItems = _useState56[0],
+    setActionItems = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState58 = _slicedToArray(_useState57, 2),
+    photosSection2 = _useState58[0],
+    setPhotosSection2 = _useState58[1];
 
   // Next steps
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState58 = _slicedToArray(_useState57, 2),
-    nextSteps = _useState58[0],
-    setNextSteps = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState60 = _slicedToArray(_useState59, 2),
+    nextSteps = _useState60[0],
+    setNextSteps = _useState60[1];
 
   // Fetch Customers (Newest to Oldest) & Initial Report if editing
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchCustomers = /*#__PURE__*/function () {
       var _ref2 = _asyncToGenerator(function* () {
         try {
-          var _res$data2;
+          var _res$data;
           var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/customer"));
-          var list = Array.isArray(res.data) ? res.data : ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || [];
+          var list = Array.isArray(res.data) ? res.data : ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
           // Reverse array so newest registered clients appear at top of dropdown
           setCustomers(list.slice().reverse());
         } catch (err) {
@@ -369,28 +456,29 @@ function InspectionReportForm() {
         setLoadingClientDocs(true);
         try {
           var _estRes$data, _invRes$data, _projRes$data, _maintRes$data;
-          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/estimation?customerId=").concat(encodeURIComponent(cleanId), "&summary=true")).catch(() => ({
+          var branchQuery = effectiveBranchId && effectiveBranchId !== 'ALL' && effectiveBranchId !== 'All' ? "&branchId=".concat(encodeURIComponent(effectiveBranchId)) : '';
+          var _yield$Promise$all3 = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/estimation?customerId=").concat(encodeURIComponent(cleanId), "&summary=true").concat(branchQuery)).catch(() => ({
               data: {
                 data: []
               }
-            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/invoice?customerId=").concat(encodeURIComponent(cleanId), "&summary=true")).catch(() => ({
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/invoice?customerId=").concat(encodeURIComponent(cleanId), "&summary=true").concat(branchQuery)).catch(() => ({
               data: {
                 data: []
               }
-            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/projects?customerId=").concat(encodeURIComponent(cleanId))).catch(() => ({
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/projects?customerId=").concat(encodeURIComponent(cleanId)).concat(branchQuery)).catch(() => ({
               data: {
                 data: []
               }
-            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/maintenance?customerId=").concat(encodeURIComponent(cleanId), "&summary=true")).catch(() => ({
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/maintenance?customerId=").concat(encodeURIComponent(cleanId), "&summary=true").concat(branchQuery)).catch(() => ({
               data: {
                 data: []
               }
             }))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
-            estRes = _yield$Promise$all2[0],
-            invRes = _yield$Promise$all2[1],
-            projRes = _yield$Promise$all2[2],
-            maintRes = _yield$Promise$all2[3];
+            _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 4),
+            estRes = _yield$Promise$all4[0],
+            invRes = _yield$Promise$all4[1],
+            projRes = _yield$Promise$all4[2],
+            maintRes = _yield$Promise$all4[3];
           if (cancelled) return;
           var quotations = ((estRes === null || estRes === void 0 || (_estRes$data = estRes.data) === null || _estRes$data === void 0 ? void 0 : _estRes$data.data) || []).map(q => ({
             module: 'quotation',
@@ -444,7 +532,7 @@ function InspectionReportForm() {
     return () => {
       cancelled = true;
     };
-  }, [customerId]);
+  }, [customerId, effectiveBranchId]);
   var selectedLinkedDoc = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     if (!linkedModule || !linkedRecordId) return null;
     var found = clientDocuments.find(d => d.module === linkedModule && String(d.id) === String(linkedRecordId));
@@ -618,7 +706,7 @@ function InspectionReportForm() {
           customerName,
           customerAddress,
           customerPhone,
-          branchId,
+          branchId: effectiveBranchId,
           status,
           linkedModule: cleanLinkedRecordId ? linkedModule : '',
           linkedRecordId: cleanLinkedRecordId,
@@ -975,20 +1063,28 @@ function InspectionReportForm() {
     item: true,
     xs: 12,
     sm: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+  }, allowedBranches.length <= 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    fullWidth: true,
+    size: "small",
+    label: "Branch",
+    value: allowedBranches[0] ? allowedBranches[0].branchId === allowedBranches[0].branchName ? allowedBranches[0].branchId : "".concat(allowedBranches[0].branchId, " \u2014 ").concat(allowedBranches[0].branchName) : effectiveBranchId,
+    InputProps: {
+      readOnly: true
+    },
+    disabled: true
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     fullWidth: true,
     size: "small",
     select: true,
     label: "Branch",
-    value: branchId,
+    value: effectiveBranchId,
     onChange: e => setBranchId(e.target.value)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    value: "HQ"
-  }, "HQ - KOLWEZI"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    value: "LUBUMBASHI"
-  }, "LUBUMBASHI"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    value: "LIKASI"
-  }, "LIKASI"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+  }, allowedBranches.map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    key: b.branchId,
+    value: b.branchId
+  }, b.branchId === b.branchName ? b.branchId : "".concat(b.branchId, " \u2014 ").concat(b.branchName))), !allowedBranches.some(b => b.branchId === effectiveBranchId) && effectiveBranchId && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    value: effectiveBranchId
+  }, effectiveBranchId))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
     sm: 3

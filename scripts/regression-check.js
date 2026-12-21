@@ -3492,6 +3492,34 @@ async function runTests() {
     );
   }
 
+  // Group 2au: Inspection Report Dynamic Branch Scoping & Removal of Hardcoded LIKASI (Rule 193)
+  console.log('\n[Group 2au: Inspection Report Dynamic Branch Scoping & Removal of Hardcoded LIKASI (Rule 193)]');
+  {
+    const irFormSrc193 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportForm.js'),
+      'utf8'
+    );
+    assert(
+      !irFormSrc193.includes('LIKASI') && !irFormSrc193.includes('HQ - KOLWEZI'),
+      'InspectionReportForm.js contains ZERO hardcoded LIKASI or HQ - KOLWEZI branch options'
+    );
+    assert(
+      irFormSrc193.includes('/companyProfile') &&
+      irFormSrc193.includes('allowedBranches') &&
+      irFormSrc193.includes('effectiveBranchId') &&
+      irFormSrc193.includes('allowedBranches.length <= 1'),
+      'InspectionReportForm.js loads real branches from /companyProfile, filters to user assigned branches, and locks single-branch users read-only'
+    );
+    assert(
+      irFormSrc193.includes('&branchId=${encodeURIComponent(effectiveBranchId)}') &&
+      irFormSrc193.includes('/estimation?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}') &&
+      irFormSrc193.includes('/invoice?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}') &&
+      irFormSrc193.includes('/projects?customerId=${encodeURIComponent(cleanId)}${branchQuery}') &&
+      irFormSrc193.includes('/maintenance?customerId=${encodeURIComponent(cleanId)}&summary=true${branchQuery}'),
+      'InspectionReportForm.js scopes parallel client-document linking queries by effectiveBranchId'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
