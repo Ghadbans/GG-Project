@@ -20,14 +20,41 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import LinkIcon from '@mui/icons-material/Link';
 import dayjs from 'dayjs';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../../../features/auth/authSlice';
+import { cachedGet } from '../../../utils/apiCache';
+import { getInspectionReportPermissions } from '../../../utils/permissionUtils';
 import { resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
 import defaultLogo from '../../../img/images.png';
 
 function InspectionReportPrintView() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const user = useSelector(selectCurrentUser);
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+
+  useEffect(() => {
+    const fetchGrant = async () => {
+      try {
+        const storesUserId = localStorage.getItem('user');
+        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
+        const list = res?.data?.data || [];
+        const matched = list.find(
+          (row) =>
+            row.userID === (user?.data?.id || storesUserId) ||
+            (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        setGrantAccessDoc(matched || null);
+      } catch (err) {
+        console.error('Error loading grantAccess in InspectionReportPrintView:', err);
+      }
+    };
+    fetchGrant();
+  }, [user?.data?.id, user?.data?.userName]);
+
+  const irPerms = getInspectionReportPermissions(user?.data || user, grantAccessDoc);
 
   useEffect(() => {
     const fetchReport = async () => {
@@ -152,14 +179,16 @@ function InspectionReportPrintView() {
           Back to Reports
         </Button>
         <Box sx={{ display: 'flex', gap: 1.5 }}>
-          <Button
-            variant="outlined"
-            startIcon={<EditIcon />}
-            onClick={() => navigate(`/InspectionReportForm/${report._id}`)}
-            sx={{ textTransform: 'none', color: '#30368a', borderColor: '#30368a' }}
-          >
-            Edit Report
-          </Button>
+          {irPerms.canEdit && (
+            <Button
+              variant="outlined"
+              startIcon={<EditIcon />}
+              onClick={() => navigate(`/InspectionReportForm/${report._id}`)}
+              sx={{ textTransform: 'none', color: '#30368a', borderColor: '#30368a' }}
+            >
+              Edit Report
+            </Button>
+          )}
           {linkedRoute && (
             <Button
               variant="outlined"
@@ -170,7 +199,7 @@ function InspectionReportPrintView() {
               Linked: {report.linkedRecordNumber || report.linkedModule?.toUpperCase()}
             </Button>
           )}
-          {report.status !== 'COMPLETED' && report.status !== 'SENT TO CLIENT' && report.status !== 'CONVERTED TO QUOTE' && (
+          {irPerms.canEdit && report.status !== 'COMPLETED' && report.status !== 'SENT TO CLIENT' && report.status !== 'CONVERTED TO QUOTE' && (
             <Button
               variant="outlined"
               startIcon={<CheckCircleOutlineIcon />}
@@ -188,7 +217,7 @@ function InspectionReportPrintView() {
           >
             Send to Client (WhatsApp)
           </Button>
-          {report.status !== 'CONVERTED TO QUOTE' ? (
+          {irPerms.canEdit && (report.status !== 'CONVERTED TO QUOTE' ? (
             <Button
               variant="outlined"
               startIcon={<RequestQuoteIcon />}
@@ -206,7 +235,7 @@ function InspectionReportPrintView() {
             >
               {report.linkedQuotationNumber ? `Quotation: ${report.linkedQuotationNumber}` : 'Quotation Generated'}
             </Button>
-          )}
+          ))}
           <Button
             variant="contained"
             startIcon={<PrintIcon />}

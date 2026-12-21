@@ -535,6 +535,16 @@ function GrantAccessFormView() {
         editM: false,
         deleteM: false
       }
+    }, {
+      id: 29,
+      moduleName: 'Inspection-Report',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
     }]),
     _useState8 = _slicedToArray(_useState7, 2),
     modules = _useState8[0],
@@ -545,44 +555,48 @@ function GrantAccessFormView() {
     setBranches = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    costVisibility = _useState10[0],
-    setCostVisibility = _useState10[1];
+    branchesError = _useState10[0],
+    setBranchesError = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    notificationVisibility = _useState12[0],
-    setNotificationVisibility = _useState12[1];
+    costVisibility = _useState12[0],
+    setCostVisibility = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState14 = _slicedToArray(_useState13, 2),
-    messageVisibility = _useState14[0],
-    setMessageVisibility = _useState14[1];
+    notificationVisibility = _useState14[0],
+    setNotificationVisibility = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState16 = _slicedToArray(_useState15, 2),
-    backupVisibility = _useState16[0],
-    setBackupVisibility = _useState16[1];
+    messageVisibility = _useState16[0],
+    setMessageVisibility = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    marketing = _useState18[0],
-    setMarketing = _useState18[1];
+    backupVisibility = _useState18[0],
+    setBackupVisibility = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    whatsappInvoice = _useState20[0],
-    setWhatsappInvoice = _useState20[1];
+    marketing = _useState20[0],
+    setMarketing = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
-    invoiceSignStamp = _useState22[0],
-    setInvoiceSignStamp = _useState22[1];
+    whatsappInvoice = _useState22[0],
+    setWhatsappInvoice = _useState22[1];
   var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState24 = _slicedToArray(_useState23, 2),
-    posViewAllTerminals = _useState24[0],
-    setPosViewAllTerminals = _useState24[1];
+    invoiceSignStamp = _useState24[0],
+    setInvoiceSignStamp = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    manageBankAccounts = _useState26[0],
-    setManageBankAccounts = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    posViewAllTerminals = _useState26[0],
+    setPosViewAllTerminals = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    branchOptions = _useState28[0],
-    setBranchOptions = _useState28[1];
+    manageBankAccounts = _useState28[0],
+    setManageBankAccounts = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState30 = _slicedToArray(_useState29, 2),
+    branchOptions = _useState30[0],
+    setBranchOptions = _useState30[1];
   var memoBranchOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => Array.isArray(branchOptions) ? branchOptions : [], [branchOptions]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchBranches = /*#__PURE__*/function () {
@@ -634,18 +648,18 @@ function GrantAccessFormView() {
     updateModule[i].access[type] = !updateModule[i].access[type];
     setModules(updateModule);
   };
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState30 = _slicedToArray(_useState29, 2),
-    loading = _useState30[0],
-    setLoading = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState32 = _slicedToArray(_useState31, 2),
-    loadingOpenModal = _useState32[0],
-    setLoadingOpenModal = _useState32[1];
+    loading = _useState32[0],
+    setLoading = _useState32[1];
   var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState34 = _slicedToArray(_useState33, 2),
-    ErrorOpenModal = _useState34[0],
-    setErrorOpenModal = _useState34[1];
+    loadingOpenModal = _useState34[0],
+    setLoadingOpenModal = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState36 = _slicedToArray(_useState35, 2),
+    ErrorOpenModal = _useState36[0],
+    setErrorOpenModal = _useState36[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -693,10 +707,10 @@ function GrantAccessFormView() {
       return _ref0.apply(this, arguments);
     };
   }();
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState36 = _slicedToArray(_useState35, 2),
-    saving = _useState36[0],
-    setSaving = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState38 = _slicedToArray(_useState37, 2),
+    saving = _useState38[0],
+    setSaving = _useState38[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -704,6 +718,12 @@ function GrantAccessFormView() {
         (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can grant access.');
         return;
       }
+      if (!Array.isArray(branches) || branches.length === 0) {
+        setBranchesError(true);
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Please assign at least one branch before saving.');
+        return;
+      }
+      setBranchesError(false);
       var data = {
         employeeName: userName,
         userID,
@@ -932,7 +952,7 @@ function GrantAccessFormView() {
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
-      border: '1px solid #ccc',
+      border: branchesError ? '1px solid #d32f2f' : '1px solid #ccc',
       padding: 2,
       borderRadius: 1,
       mt: 2
@@ -940,18 +960,24 @@ function GrantAccessFormView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     variant: "h6",
     sx: {
-      mb: 2
+      mb: 2,
+      color: branchesError ? '#d32f2f' : 'inherit'
     }
-  }, "Assigned Branches:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+  }, "Assigned Branches: *"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     multiple: true,
     options: memoBranchOptions,
     value: branches,
     onChange: (event, newValue) => {
       setBranches(newValue);
+      if (Array.isArray(newValue) && newValue.length > 0) {
+        setBranchesError(false);
+      }
     },
     renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, params, {
       variant: "outlined",
-      label: "Select Branches"
+      label: "Select Branches",
+      error: branchesError,
+      helperText: branchesError ? 'Please assign at least one branch before saving.' : ''
     })),
     sx: {
       mb: 3

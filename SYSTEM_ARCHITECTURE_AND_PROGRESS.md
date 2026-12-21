@@ -7715,3 +7715,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2as: Inspection Report Optional Module Linking & Cover Letter Carry-Over (Rule 191)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.95` (`versionCode 30795`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (327/327 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.95.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.95.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 192 (v3.7.96 - Grant Access `INSPECTION-REPORT` Standard CRUD Row & Mandatory `Assigned Branches` Validation):
+1. **Convert `Inspection Report` to Standard `READ / CREATE / VIEW / EDIT / DELETE` Module Row (`GrantAccessFormView.js`, `GrantAccessUpdateView.js`, `RolePermission.js`, `permissionUtils.js`, `SidebarDash.js`, `SidebarDashE2.js`, `MobileDrawer.js`, `MobileDashboard.js`, `InspectionReportView.js`, `InspectionReportForm.js`, `InspectionReportPrintView.js`, `server/routes/inspectionReportRoutes.js`)**:
+   - Removed `Inspection Report: Granted / Denied` from the **Special Permissions** section in `GrantAccessUpdateView.js` and `RolePermission.js`.
+   - Added **`Inspection-Report`** as a standard CRUD module row (`READ / CREATE / VIEW / EDIT / DELETE`) directly below **`Delivery-Note`** in both `GrantAccessFormView.js` and `GrantAccessUpdateView.js` (hydrating existing records seamlessly from legacy `inspectionReport: true` only when the new module row has not yet been saved, and keeping the legacy boolean synced on save for backward compatibility).
+   - Added `getInspectionReportPermissions(user, grantAccessDoc)` and `ROUTE_PERMISSION_MAP` entries in `src/js/utils/permissionUtils.js`, updated sidebars and mobile menus (`SidebarDash.js`, `SidebarDashE2.js`, `MobileDrawer.js`, `MobileDashboard.js`), gated `New` (`createM`), `View/Print` (`viewM`), `Edit/Status/Convert` (`editM`), and `Delete` (`deleteM`) actions in `InspectionReportView.js`, `InspectionReportForm.js`, and `InspectionReportPrintView.js`, and added `requireInspectionPermission(action)` middleware in `server/routes/inspectionReportRoutes.js`.
+2. **Require At Least One `Assigned Branch` Before Saving Grant Access (`GrantAccessFormView.js`, `GrantAccessUpdateView.js`, `server/routes/Routes.js`)**:
+   - Blocked saving on both Create and Edit when `branches.length === 0`, showing `"Please assign at least one branch before saving."` and highlighting the `Select Branches` field and container in error state.
+   - Enforced the same validation server-side on `POST /endpoint/create-grantAccess` and `PUT /endpoint/update-grantAccess/:id` (`400 ASSIGNED_BRANCHES_REQUIRED`).
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.96`)**:
+   - Added `[Group 2at: Grant Access Inspection-Report CRUD Row & Required Assigned Branches (Rule 192)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.96` (`versionCode 30796`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (334/334 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.96.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.96.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

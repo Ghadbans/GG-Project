@@ -888,9 +888,6 @@ function RolePermission() {
     label: 'Send WhatsApp (Inv / Pay / Quote)',
     val: Boolean(item.whatsappInvoice)
   }, {
-    label: 'Inspection Report',
-    val: Boolean(item.inspectionReport)
-  }, {
     label: 'Sign & Stamp Invoice',
     val: Boolean(item.invoiceSignStamp)
   }].map(perm => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .Ay, {

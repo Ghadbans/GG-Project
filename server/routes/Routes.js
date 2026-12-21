@@ -2188,8 +2188,21 @@ Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res,
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
   const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, branchId } = req.body;
+  const cleanBranches = Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [];
+  if (cleanBranches.length === 0) {
+    return res.status(400).json({
+      code: 'ASSIGNED_BRANCHES_REQUIRED',
+      message: 'Please assign at least one branch before saving.',
+    });
+  }
+  const irMod = Array.isArray(modules)
+    ? modules.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport')
+    : null;
+  const resolvedInspectionFlag = irMod && irMod.access
+    ? Boolean(irMod.access.readM || irMod.access.createM || irMod.access.viewM || irMod.access.editM || irMod.access.deleteM)
+    : Boolean(inspectionReport);
   await grantAccessSchema
-    .create({ employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: Boolean(inspectionReport), posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), branchId })
+    .create({ employeeName, userID, modules, branches: cleanBranches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: resolvedInspectionFlag, posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -2224,11 +2237,29 @@ Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next
 
 Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
   const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, branchId } = req.body;
+  if (branches !== undefined) {
+    const cleanBranches = Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [];
+    if (cleanBranches.length === 0) {
+      return res.status(400).json({
+        code: 'ASSIGNED_BRANCHES_REQUIRED',
+        message: 'Please assign at least one branch before saving.',
+      });
+    }
+  }
+  const cleanBranchesVal = branches !== undefined
+    ? (Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [])
+    : undefined;
+  const irMod = Array.isArray(modules)
+    ? modules.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport')
+    : null;
+  const resolvedInspectionFlag = irMod && irMod.access
+    ? Boolean(irMod.access.readM || irMod.access.createM || irMod.access.viewM || irMod.access.editM || irMod.access.deleteM)
+    : (inspectionReport !== undefined ? Boolean(inspectionReport) : undefined);
   const setFields = {
     ...(employeeName !== undefined && { employeeName }),
     ...(userID !== undefined && { userID }),
     ...(modules !== undefined && { modules }),
-    ...(branches !== undefined && { branches }),
+    ...(cleanBranchesVal !== undefined && { branches: cleanBranchesVal }),
     ...(costVisibility !== undefined && { costVisibility: Boolean(costVisibility) }),
     ...(notificationVisibility !== undefined && { notificationVisibility: Boolean(notificationVisibility) }),
     ...(messageVisibility !== undefined && { messageVisibility: Boolean(messageVisibility) }),
@@ -2236,7 +2267,7 @@ Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, n
     ...(marketing !== undefined && { marketing: Boolean(marketing) }),
     ...(whatsappInvoice !== undefined && { whatsappInvoice: Boolean(whatsappInvoice) }),
     ...(invoiceSignStamp !== undefined && { invoiceSignStamp: Boolean(invoiceSignStamp) }),
-    ...(inspectionReport !== undefined && { inspectionReport: Boolean(inspectionReport) }),
+    ...(resolvedInspectionFlag !== undefined && { inspectionReport: resolvedInspectionFlag }),
     ...(posViewAllTerminals !== undefined && { posViewAllTerminals: Boolean(posViewAllTerminals) }),
     ...(manageBankAccounts !== undefined && { manageBankAccounts: Boolean(manageBankAccounts) }),
     ...(branchId !== undefined && { branchId }),

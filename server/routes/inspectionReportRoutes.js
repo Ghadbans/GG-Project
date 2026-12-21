@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
 const InspectionReport = require('../model/inspectionReportSchema');
+const grantAccessSchema = require('../model/grantAccessSchema');
 const axios = require('axios');
 const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
 const { getAuthorizedBranchFilter } = require('../Middleware/auth');
@@ -31,10 +32,69 @@ function mergeBranchFilter(baseFilter, branchFilter) {
 }
 
 /**
+ * Rule 192: Granular CRUD permission guard for Inspection-Report module.
+ * - Master account GG always bypasses.
+ * - If user's Grant-Access doc has the standard `Inspection-Report` row in `modules`,
+ *   enforce its exact `readM` / `createM` / `viewM` / `editM` / `deleteM` flag.
+ * - Backward-compatible fallback ONLY when the `Inspection-Report` row is not saved yet:
+ *   allow if legacy `inspectionReport === true` or role is CEO/ADMIN.
+ */
+function requireInspectionPermission(action) {
+  const actionKeyMap = {
+    read: 'readM',
+    create: 'createM',
+    view: 'viewM',
+    edit: 'editM',
+    delete: 'deleteM'
+  };
+  const key = actionKeyMap[action] || 'readM';
+  return async (req, res, next) => {
+    try {
+      const u = req.user || {};
+      const userName = String(u.employeeName || u.userName || '').trim();
+      if (userName === 'GG') return next();
+
+      const uid = String(u.userId || u._id || u.id || '').trim();
+      const orClauses = [];
+      if (uid) orClauses.push({ userID: uid });
+      if (userName) orClauses.push({ employeeName: new RegExp(`^${userName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') });
+
+      const grantDoc = orClauses.length > 0
+        ? await grantAccessSchema.findOne({ $or: orClauses }).lean()
+        : null;
+
+      const modules = Array.isArray(grantDoc?.modules) ? grantDoc.modules : [];
+      const irMod = modules.find(
+        (m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport'
+      );
+
+      let allowed = false;
+      if (irMod && irMod.access) {
+        allowed = Boolean(irMod.access[key]);
+      } else {
+        const roleUpper = String(u.role || '').trim().toUpperCase();
+        allowed = Boolean(grantDoc?.inspectionReport) || roleUpper === 'CEO' || roleUpper === 'ADMIN';
+      }
+
+      if (!allowed) {
+        return res.status(403).json({
+          success: false,
+          code: 'INSPECTION_REPORT_FORBIDDEN',
+          error: `You do not have permission to ${action} Technical Inspection Reports.`
+        });
+      }
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  };
+}
+
+/**
  * 1. GET /endpoint/inspection-reports
  * List reports with optional search, status filtering, and branch isolation.
  */
-router.get('/', async (req, res) => {
+router.get('/', requireInspectionPermission('read'), async (req, res) => {
   try {
     const { branchId, search, status, page = 1, limit = 50 } = req.query;
     const branchFilter = buildAuthorizedReportBranchFilter(req, branchId);
@@ -83,7 +143,7 @@ router.get('/', async (req, res) => {
  * 2. GET /endpoint/inspection-reports/:id
  * Retrieve a single report by ID.
  */
-router.get('/:id', async (req, res) => {
+router.get('/:id', requireInspectionPermission('view'), async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidObjectId(id)) {
@@ -105,7 +165,7 @@ router.get('/:id', async (req, res) => {
  * 3. POST /endpoint/inspection-reports
  * Create a new report with auto-generated sequential number (e.g. IR-0001).
  */
-router.post('/', async (req, res) => {
+router.post('/', requireInspectionPermission('create'), async (req, res) => {
   try {
     const {
       reportTitle,
@@ -219,7 +279,7 @@ router.post('/', async (req, res) => {
  * 4. PUT /endpoint/inspection-reports/:id
  * Update an existing inspection report.
  */
-router.put('/:id', async (req, res) => {
+router.put('/:id', requireInspectionPermission('edit'), async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidObjectId(id)) {
@@ -295,7 +355,7 @@ router.put('/:id', async (req, res) => {
  * 5. DELETE /endpoint/inspection-reports/:id
  * Delete an inspection report.
  */
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', requireInspectionPermission('delete'), async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidObjectId(id)) {
@@ -333,7 +393,7 @@ router.delete('/:id', async (req, res) => {
  * 6. POST /endpoint/inspection-reports/:id/convert-quote
  * Mark report as CONVERTED TO QUOTE and optionally link quotation number and ID.
  */
-router.post('/:id/convert-quote', async (req, res) => {
+router.post('/:id/convert-quote', requireInspectionPermission('edit'), async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidObjectId(id)) {
@@ -367,7 +427,7 @@ router.post('/:id/convert-quote', async (req, res) => {
  * 7. PATCH /endpoint/inspection-reports/:id/status
  * Update report status (DRAFT, COMPLETED, SENT TO CLIENT, CONVERTED TO QUOTE) and optional quotation link.
  */
-router.patch('/:id/status', async (req, res) => {
+router.patch('/:id/status', requireInspectionPermission('edit'), async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidObjectId(id)) {

@@ -601,7 +601,6 @@ function RolePermission() {
                             { label: 'Backup', val: Boolean(item.backupVisibility) },
                             { label: 'Marketing', val: Boolean(item.marketing) },
                             { label: 'Send WhatsApp (Inv / Pay / Quote)', val: Boolean(item.whatsappInvoice) },
-                            { label: 'Inspection Report', val: Boolean(item.inspectionReport) },
                             { label: 'Sign & Stamp Invoice', val: Boolean(item.invoiceSignStamp) },
                           ].map((perm) => (
                             <Grid item xs={12} sm={6} md={3} key={perm.label} sx={{ display: 'flex', alignItems: 'center' }}>

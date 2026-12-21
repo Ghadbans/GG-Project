@@ -202,10 +202,10 @@ function MobileDashboardContent() {
           (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
         );
         if (isMounted && userAccess) {
-          if (Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
-          }
-          setHasInspectionReport(userAccess.inspectionReport === true);
+          const mods = Array.isArray(userAccess.modules) ? userAccess.modules : [];
+          setGrantAccess(mods);
+          const irMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+          setHasInspectionReport(irMod ? Boolean(irMod.access?.readM) : userAccess.inspectionReport === true);
         }
       } catch (err) {
         console.error('Error loading grantAccess in MobileDashboard:', err);
@@ -516,7 +516,7 @@ function MobileDashboardContent() {
         color: '#E0F2FE'
       },
       {
-        module: 'Inspection Report',
+        module: 'Inspection-Report',
         specialFlag: hasInspectionReport,
         title: 'Inspection Reports',
         desc: 'Field site inspections & technical reports',

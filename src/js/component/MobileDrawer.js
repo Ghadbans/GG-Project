@@ -60,10 +60,10 @@ function MobileDrawer({ open, onClose }) {
           (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
         );
         if (userAccess) {
-          if (Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
-          }
-          setHasInspectionReport(userAccess.inspectionReport === true);
+          const mods = Array.isArray(userAccess.modules) ? userAccess.modules : [];
+          setGrantAccess(mods);
+          const irMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+          setHasInspectionReport(irMod ? Boolean(irMod.access?.readM) : userAccess.inspectionReport === true);
         }
       } catch (err) {
         console.error('Error loading grantAccess in drawer:', err);
@@ -271,7 +271,7 @@ function MobileDrawer({ open, onClose }) {
           <Divider sx={{ my: 0.5 }} />
 
           {/* Inspection Report */}
-          {(user?.data?.userName === 'GG' || user?.data?.role === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && (
+          {(user?.data?.userName === 'GG' || hasInspectionReport) && (
             <ListItemButton onClick={() => handleNav('/InspectionReportView')} sx={{ py: 1, px: 2 }}>
               <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                 <AssignmentIcon fontSize="small" />

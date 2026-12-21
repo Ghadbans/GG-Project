@@ -93769,7 +93769,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function MobileDrawer(_ref) {
-  var _user$data4, _user$data5, _user$data6, _user$data7;
+  var _user$data4, _user$data5, _user$data6;
   var open = _ref.open,
     onClose = _ref.onClose;
   var navigate = (0,dist/* useNavigate */.Zp)();
@@ -93808,10 +93808,11 @@ function MobileDrawer(_ref) {
             return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').trim().toLowerCase();
           });
           if (userAccess) {
-            if (Array.isArray(userAccess.modules)) {
-              setGrantAccess(userAccess.modules);
-            }
-            setHasInspectionReport(userAccess.inspectionReport === true);
+            var _irMod$access;
+            var mods = Array.isArray(userAccess.modules) ? userAccess.modules : [];
+            setGrantAccess(mods);
+            var irMod = mods.find(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+            setHasInspectionReport(irMod ? Boolean((_irMod$access = irMod.access) === null || _irMod$access === void 0 ? void 0 : _irMod$access.readM) : userAccess.inspectionReport === true);
           }
         } catch (err) {
           console.error('Error loading grantAccess in drawer:', err);
@@ -94140,7 +94141,7 @@ function MobileDrawer(_ref) {
     sx: {
       my: 0.5
     }
-  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) === 'CEO' || hasInspectionReport || canAccess('Inspection Report')) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || hasInspectionReport) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     onClick: () => handleNav('/InspectionReportView'),
     sx: {
       py: 1,
@@ -96493,7 +96494,10 @@ function SidebarDash(_ref) {
   var BlockFactoryInfo = grantAccess.filter(row => (row.moduleName === "Block-Factory" || row.moduleName === "Factory") && row.access.readM === true);
   var POSInfo = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   var StoreInfo = grantAccess.filter(row => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
-  var MoreInfo = grantAccess.filter(row => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing") && row.access.readM === true);
+  var MoreInfo = grantAccess.filter(row => {
+    var _row$access;
+    return (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing" || row.moduleName === "Inspection-Report" || row.moduleName === "Inspection Report") && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.readM) === true;
+  });
   var hasMoreSpecialAccess = Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing);
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
     sx: {
@@ -96935,7 +96939,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function SidebarDashE2(_ref) {
-  var _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _user$data8;
+  var _user$data3, _user$data4, _inspectionReportRow$, _user$data5, _user$data6, _user$data7, _user$data8;
   var onView = _ref.onView,
     isSubmenu = _ref.isSubmenu;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .useNavigate */ .Zp)();
@@ -97042,8 +97046,8 @@ function SidebarDashE2(_ref) {
   var MainInfo = grantAccess.filter(row => row.moduleName === "Main" && row.access.readM === true);
   var MarketingInfo = grantAccess.filter(row => row.moduleName === "Marketing" && row.access.readM === true);
   var hasMarketingAccess = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing) || MarketingInfo.length > 0;
-  var InspectionReportInfo = grantAccess.filter(row => row.moduleName === "Inspection Report" && row.access.readM === true);
-  var hasInspectionReportAccess = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || InspectionReportInfo.length > 0;
+  var inspectionReportRow = grantAccess.find(row => String((row === null || row === void 0 ? void 0 : row.moduleName) || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "inspectionreport");
+  var hasInspectionReportAccess = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) === 'GG' || (inspectionReportRow ? Boolean((_inspectionReportRow$ = inspectionReportRow.access) === null || _inspectionReportRow$ === void 0 ? void 0 : _inspectionReportRow$.readM) : Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport));
   var RateInfo = grantAccess.filter(row => row.moduleName === "Rate" && row.access.readM === true);
   var EmployeeInfo = grantAccess.filter(row => row.moduleName === "Employee" && row.access.readM === true);
   var FleetInfo = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.readM === true);
@@ -98619,6 +98623,7 @@ function confirmAction(input) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   XN: () => (/* binding */ getInspectionReportPermissions),
 /* harmony export */   jI: () => (/* binding */ canAccessModule),
 /* harmony export */   ru: () => (/* binding */ getRoutePermission),
 /* harmony export */   wN: () => (/* binding */ fetchUserGrantAccess)
@@ -98649,6 +98654,8 @@ function normalizeModuleName() {
   if (n === 'purchaseorder' || n === 'po') return 'purchase-order';
   if (n === 'grantaccess' || n === 'rolepermission') return 'grant-access';
   if (n === 'dailyexpense' || n === 'dailyexpenses' || n === 'expenses' || n === 'expense') return 'expenses';
+  if (n === 'deliverynote' || n === 'deliverynotes') return 'delivery-note';
+  if (n === 'inspectionreport' || n === 'inspectionreports') return 'inspection-report';
   return name.trim();
 }
 
@@ -99152,6 +99159,24 @@ var ROUTE_PERMISSION_MAP = [
   module: 'Marketing',
   action: 'read'
 },
+// Technical Inspection Reports (Rule 192)
+{
+  pattern: /^\/inspectionreportform\/.+/i,
+  module: 'Inspection-Report',
+  action: 'edit'
+}, {
+  pattern: /^\/inspectionreportform/i,
+  module: 'Inspection-Report',
+  action: 'create'
+}, {
+  pattern: /^\/inspectionreportprintview/i,
+  module: 'Inspection-Report',
+  action: 'view'
+}, {
+  pattern: /^\/inspectionreportview/i,
+  module: 'Inspection-Report',
+  action: 'read'
+},
 // Settings & Access Control
 {
   pattern: /^\/rolepermission/i,
@@ -99233,6 +99258,61 @@ function canAccessMarketing(user) {
     if (mod && ((_mod$access = mod.access) !== null && _mod$access !== void 0 && _mod$access.readM || (_mod$access2 = mod.access) !== null && _mod$access2 !== void 0 && _mod$access2.createM)) return true;
   }
   return false;
+}
+
+/**
+ * Resolve granular CRUD permissions for the Technical Inspection Reports module (Rule 192).
+ * - Master account GG always has full access.
+ * - When the standard `Inspection-Report` module row exists in `grantAccessDoc.modules`,
+ *   enforce its exact `readM`, `createM`, `viewM`, `editM`, `deleteM` flags.
+ * - Backward-compatible fallback ONLY when the `Inspection-Report` module row has not yet been saved:
+ *   falls back to legacy `grantAccessDoc.inspectionReport === true` or full-access roles (CEO / ADMIN).
+ */
+function getInspectionReportPermissions(user) {
+  var _user$data3, _user$data4;
+  var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+  if (!user) {
+    return {
+      canRead: false,
+      canCreate: false,
+      canView: false,
+      canEdit: false,
+      canDelete: false
+    };
+  }
+  var userName = user.userName || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '';
+  if (userName === 'GG') {
+    return {
+      canRead: true,
+      canCreate: true,
+      canView: true,
+      canEdit: true,
+      canDelete: true
+    };
+  }
+  var modulesList = Array.isArray(grantAccessDoc) ? grantAccessDoc : Array.isArray(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.modules) ? grantAccessDoc.modules : [];
+  var irMod = modulesList.find(m => normalizeModuleName((m === null || m === void 0 ? void 0 : m.moduleName) || (m === null || m === void 0 ? void 0 : m.name) || '').toLowerCase() === 'inspection-report');
+  if (irMod && irMod.access) {
+    return {
+      canRead: Boolean(irMod.access.readM),
+      canCreate: Boolean(irMod.access.createM),
+      canView: Boolean(irMod.access.viewM),
+      canEdit: Boolean(irMod.access.editM),
+      canDelete: Boolean(irMod.access.deleteM)
+    };
+  }
+
+  // Backward-compatible fallback only when Inspection-Report module row is not saved yet
+  var roleUpper = String(user.role || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '').trim().toUpperCase();
+  var legacyGranted = Boolean(grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.inspectionReport === true);
+  var fallbackAllow = legacyGranted || roleUpper === 'CEO' || roleUpper === 'ADMIN';
+  return {
+    canRead: fallbackAllow,
+    canCreate: fallbackAllow,
+    canView: fallbackAllow,
+    canEdit: fallbackAllow,
+    canDelete: fallbackAllow
+  };
 }
 
 /***/ },
@@ -128371,7 +128451,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.95"};
+module.exports = {"rE":"3.7.96"};
 
 /***/ },
 
@@ -128503,7 +128583,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"ce9be63227917966dd62","296":"7ed5df9cc6d66c7aa203","302":"d20faef675e28d291849","327":"64da888bd34471a9dd39","441":"f7465a503f696aaafbc5","457":"ee9c7ad9812b50a79183","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"24c44eda17bef432337e","742":"1853be485289146488ab","778":"92ce5882ca5899156566","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"5d2025defd2b16284f96","1223":"8fc0d637949689d87e47","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"dd6062e106ff93b3afc5","1500":"225afaa74c1d65325815","1624":"0622934cdabc3fcd2dd7","1645":"d15b0a71ea43a8f77a11","1679":"419c84494e2408a3f311","1722":"cfeb368e1ed48ca44a75","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"5746d19f20a994141fef","2400":"a8c1234db3619c82f300","2410":"bbe5a063899e1294e218","2495":"50d35f225e79ce8ed9f6","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"280f3330b65983b176e4","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"31fc941cea046ab0a07e","2835":"ecf773bdf1cb7991a4f3","2982":"540d990659c964c88721","2992":"fb3062cebf181031bba5","2993":"adacac27d85d669874df","3009":"5b7195a192f9cc0d322d","3058":"46b8dfbddee6fbae1717","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"a30d7994c1d016119334","3808":"0d916b738d7d8a37c450","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"72ffb31c8bbb6a21f244","4369":"fcc7b4ab3e72d6a62a61","4444":"cc7493a9ffb3dee2f121","4783":"1b1bbda18a60d664bbcf","4796":"2d57f9f984f964ea9d51","4841":"e0e113c7bce7a8ef04cc","5059":"ed77c132b6c06b604118","5194":"a2ad9ddca9e5bdfc669b","5391":"564b6de18e5228e4629a","5394":"67bc1dfc0b07e619b7a9","5646":"434d548201d59fbfeed9","5754":"d569ad3d1d34dc2e60e0","5824":"ef3278ec799e975570bb","5881":"fb7174147743ce562c11","5910":"29aca6fc8ad51d1ba330","5919":"a74a9df4f9e65ac52246","5934":"004fb60480a5fdeb4e77","6155":"68b3cd624d9bd4ce1421","6226":"ffc254588c29655f1838","6619":"da68aa9d2dc681459215","6671":"1bf3167da72776610831","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"0e417395637ec5055328","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"8461dd67481baa133a6c","7539":"1fb9845d2883da30af7c","7592":"5dba79e0fefb6a12f7b6","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"c22621c6568b0c8d94f7","7801":"7dc39833e63625d68d02","7897":"c44dfa6cf826e9e7d020","7941":"66e7b828195b2f43a21c","7997":"c0269ce67a64233d7c2a","8011":"a9f19c157337fac98738","8017":"58c74293dac82742b3ab","8027":"adea75ae413de950a65e","8060":"f3eb9540bd9558d2cae8","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"e1308dde643899100832","9220":"4181006d8c7543128350","9246":"3471c54ddfc9d834ef7a","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"6a33e7aa7ea3dd0dc187","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"86f285573268302cf3b7","9773":"02c8677376fe7e41183b","9846":"6db8aa44510bc98fb18a","9971":"e3706a9d15d078dd5110","9998":"1a93c994a488ac4c92c2"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"ce9be63227917966dd62","296":"7ed5df9cc6d66c7aa203","302":"d20faef675e28d291849","327":"64da888bd34471a9dd39","441":"f7465a503f696aaafbc5","457":"ee9c7ad9812b50a79183","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"24c44eda17bef432337e","742":"1853be485289146488ab","778":"92ce5882ca5899156566","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"5d2025defd2b16284f96","1223":"8fc0d637949689d87e47","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"dd6062e106ff93b3afc5","1500":"69a01fb05fb8283ecabf","1624":"0622934cdabc3fcd2dd7","1645":"d15b0a71ea43a8f77a11","1679":"419c84494e2408a3f311","1722":"cfeb368e1ed48ca44a75","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"5746d19f20a994141fef","2400":"dad07b01f1fbd9b50e5e","2410":"bbe5a063899e1294e218","2495":"4b5605ff164489500284","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"280f3330b65983b176e4","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"31fc941cea046ab0a07e","2835":"ecf773bdf1cb7991a4f3","2982":"540d990659c964c88721","2992":"fb3062cebf181031bba5","2993":"adacac27d85d669874df","3009":"5b7195a192f9cc0d322d","3058":"46b8dfbddee6fbae1717","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"0d916b738d7d8a37c450","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"72ffb31c8bbb6a21f244","4369":"fcc7b4ab3e72d6a62a61","4444":"cc7493a9ffb3dee2f121","4783":"1b1bbda18a60d664bbcf","4796":"2d57f9f984f964ea9d51","4841":"e0e113c7bce7a8ef04cc","5059":"ed77c132b6c06b604118","5194":"a2ad9ddca9e5bdfc669b","5391":"564b6de18e5228e4629a","5394":"67bc1dfc0b07e619b7a9","5646":"434d548201d59fbfeed9","5754":"d569ad3d1d34dc2e60e0","5824":"ef3278ec799e975570bb","5881":"fb7174147743ce562c11","5910":"29aca6fc8ad51d1ba330","5919":"a74a9df4f9e65ac52246","5934":"df6810d7a19cdee3627a","6155":"68b3cd624d9bd4ce1421","6226":"ffc254588c29655f1838","6619":"da68aa9d2dc681459215","6671":"1bf3167da72776610831","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"0e417395637ec5055328","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"8461dd67481baa133a6c","7539":"1fb9845d2883da30af7c","7592":"5dba79e0fefb6a12f7b6","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"c22621c6568b0c8d94f7","7801":"7dc39833e63625d68d02","7897":"c44dfa6cf826e9e7d020","7941":"66e7b828195b2f43a21c","7997":"c0269ce67a64233d7c2a","8011":"a9f19c157337fac98738","8017":"58c74293dac82742b3ab","8027":"adea75ae413de950a65e","8060":"f3eb9540bd9558d2cae8","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"0300c14c49c10fda1101","9220":"4181006d8c7543128350","9246":"3471c54ddfc9d834ef7a","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"6a33e7aa7ea3dd0dc187","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"86f285573268302cf3b7","9773":"02c8677376fe7e41183b","9846":"6db8aa44510bc98fb18a","9971":"e3706a9d15d078dd5110","9998":"1a93c994a488ac4c92c2"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -133157,10 +133237,11 @@ function MobileDashboardContent() {
             return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '').trim().toLowerCase();
           });
           if (isMounted && userAccess) {
-            if (Array.isArray(userAccess.modules)) {
-              setGrantAccess(userAccess.modules);
-            }
-            setHasInspectionReport(userAccess.inspectionReport === true);
+            var _irMod$access;
+            var mods = Array.isArray(userAccess.modules) ? userAccess.modules : [];
+            setGrantAccess(mods);
+            var irMod = mods.find(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+            setHasInspectionReport(irMod ? Boolean((_irMod$access = irMod.access) === null || _irMod$access === void 0 ? void 0 : _irMod$access.readM) : userAccess.inspectionReport === true);
           }
         } catch (err) {
           console.error('Error loading grantAccess in MobileDashboard:', err);
@@ -133585,7 +133666,7 @@ function MobileDashboardContent() {
       path: '/EmployeeViewAdminAll',
       color: '#E0F2FE'
     }, {
-      module: 'Inspection Report',
+      module: 'Inspection-Report',
       specialFlag: hasInspectionReport,
       title: 'Inspection Reports',
       desc: 'Field site inspections & technical reports',

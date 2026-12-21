@@ -18,6 +18,8 @@ export function normalizeModuleName(name = '') {
   if (n === 'purchaseorder' || n === 'po') return 'purchase-order';
   if (n === 'grantaccess' || n === 'rolepermission') return 'grant-access';
   if (n === 'dailyexpense' || n === 'dailyexpenses' || n === 'expenses' || n === 'expense') return 'expenses';
+  if (n === 'deliverynote' || n === 'deliverynotes') return 'delivery-note';
+  if (n === 'inspectionreport' || n === 'inspectionreports') return 'inspection-report';
   return name.trim();
 }
 
@@ -217,6 +219,12 @@ const ROUTE_PERMISSION_MAP = [
   // Marketing
   { pattern: /^\/marketingviewadmin/i, module: 'Marketing', action: 'read' },
 
+  // Technical Inspection Reports (Rule 192)
+  { pattern: /^\/inspectionreportform\/.+/i, module: 'Inspection-Report', action: 'edit' },
+  { pattern: /^\/inspectionreportform/i, module: 'Inspection-Report', action: 'create' },
+  { pattern: /^\/inspectionreportprintview/i, module: 'Inspection-Report', action: 'view' },
+  { pattern: /^\/inspectionreportview/i, module: 'Inspection-Report', action: 'read' },
+
   // Settings & Access Control
   { pattern: /^\/rolepermission/i, module: 'Grant-Access', action: 'read', ggOnly: true },
   { pattern: /^\/grantaccess/i, module: 'Grant-Access', action: 'read', ggOnly: true },
@@ -270,4 +278,52 @@ export function canAccessMarketing(user, grantAccess = {}) {
   }
 
   return false;
+}
+
+/**
+ * Resolve granular CRUD permissions for the Technical Inspection Reports module (Rule 192).
+ * - Master account GG always has full access.
+ * - When the standard `Inspection-Report` module row exists in `grantAccessDoc.modules`,
+ *   enforce its exact `readM`, `createM`, `viewM`, `editM`, `deleteM` flags.
+ * - Backward-compatible fallback ONLY when the `Inspection-Report` module row has not yet been saved:
+ *   falls back to legacy `grantAccessDoc.inspectionReport === true` or full-access roles (CEO / ADMIN).
+ */
+export function getInspectionReportPermissions(user, grantAccessDoc = null) {
+  if (!user) {
+    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+  }
+  const userName = user.userName || user.data?.userName || '';
+  if (userName === 'GG') {
+    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true };
+  }
+
+  const modulesList = Array.isArray(grantAccessDoc)
+    ? grantAccessDoc
+    : (Array.isArray(grantAccessDoc?.modules) ? grantAccessDoc.modules : []);
+
+  const irMod = modulesList.find(
+    (m) => normalizeModuleName(m?.moduleName || m?.name || '').toLowerCase() === 'inspection-report'
+  );
+
+  if (irMod && irMod.access) {
+    return {
+      canRead: Boolean(irMod.access.readM),
+      canCreate: Boolean(irMod.access.createM),
+      canView: Boolean(irMod.access.viewM),
+      canEdit: Boolean(irMod.access.editM),
+      canDelete: Boolean(irMod.access.deleteM)
+    };
+  }
+
+  // Backward-compatible fallback only when Inspection-Report module row is not saved yet
+  const roleUpper = String(user.role || user.data?.role || '').trim().toUpperCase();
+  const legacyGranted = Boolean(grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.inspectionReport === true);
+  const fallbackAllow = legacyGranted || roleUpper === 'CEO' || roleUpper === 'ADMIN';
+  return {
+    canRead: fallbackAllow,
+    canCreate: fallbackAllow,
+    canView: fallbackAllow,
+    canEdit: fallbackAllow,
+    canDelete: fallbackAllow
+  };
 }

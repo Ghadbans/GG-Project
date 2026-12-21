@@ -150,6 +150,7 @@ function GrantAccessUpdateView() {
   const [userName, setUserName] = useState('');
   const [modules, setModules] = useState([])
   const [branches, setBranches] = useState([]);
+  const [branchesError, setBranchesError] = useState(false);
   const [costVisibility, setCostVisibility] = useState(false);
   const [notificationVisibility, setNotificationVisibility] = useState(false);
   const [messageVisibility, setMessageVisibility] = useState(false);
@@ -157,7 +158,6 @@ function GrantAccessUpdateView() {
   const [marketing, setMarketing] = useState(false);
   const [whatsappInvoice, setWhatsappInvoice] = useState(false);
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
-  const [inspectionReport, setInspectionReport] = useState(false);
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
@@ -192,10 +192,10 @@ function GrantAccessUpdateView() {
         setMarketing(res.data.data.marketing || false);
         setWhatsappInvoice(res.data.data.whatsappInvoice || false);
         setInvoiceSignStamp(res.data.data.invoiceSignStamp || false);
-        setInspectionReport(res.data.data.inspectionReport || false);
+        const legacyInspectionReportFlag = Boolean(res.data.data.inspectionReport);
         setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
         setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
-        let fetchedModules = res.data.data.modules;
+        let fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
 
         
         if (!fetchedModules.find(m => m.moduleName === 'Purchase-Order')) {
@@ -225,6 +225,34 @@ function GrantAccessUpdateView() {
             moduleName: 'Delivery-Note',
             access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false }
           });
+        }
+
+        // Rule 192: Ensure Inspection-Report standard CRUD row appears right below Delivery-Note
+        const existingIrIdx = fetchedModules.findIndex(
+          (m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport'
+        );
+        let irEntry = null;
+        if (existingIrIdx !== -1) {
+          irEntry = { ...fetchedModules[existingIrIdx], moduleName: 'Inspection-Report' };
+          fetchedModules.splice(existingIrIdx, 1);
+        } else {
+          irEntry = {
+            id: 29,
+            moduleName: 'Inspection-Report',
+            access: {
+              readM: legacyInspectionReportFlag,
+              createM: legacyInspectionReportFlag,
+              viewM: legacyInspectionReportFlag,
+              editM: legacyInspectionReportFlag,
+              deleteM: legacyInspectionReportFlag
+            }
+          };
+        }
+        const delIdx = fetchedModules.findIndex((m) => m.moduleName === 'Delivery-Note');
+        if (delIdx !== -1) {
+          fetchedModules.splice(delIdx + 1, 0, irEntry);
+        } else {
+          fetchedModules.push(irEntry);
         }
 
         // Ensure Reports module is present even for old records
@@ -353,6 +381,18 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
       notifyWarning('Only GG can modify access.');
       return;
     }
+    if (!Array.isArray(branches) || branches.length === 0) {
+      setBranchesError(true);
+      notifyWarning('Please assign at least one branch before saving.');
+      return;
+    }
+    setBranchesError(false);
+    const irMod = (modules || []).find(
+      (m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport'
+    );
+    const derivedInspectionFlag = Boolean(
+      irMod?.access?.readM || irMod?.access?.createM || irMod?.access?.viewM || irMod?.access?.editM || irMod?.access?.deleteM
+    );
     const data = {
       modules,
       branches,
@@ -363,7 +403,7 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
       marketing,
       whatsappInvoice,
       invoiceSignStamp,
-      inspectionReport,
+      inspectionReport: derivedInspectionFlag,
       posViewAllTerminals,
       manageBankAccounts
     };
@@ -543,20 +583,25 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                   </table>
                 </Grid>
                 <Grid item xs={12}>
-                  <Box sx={{ border: '1px solid #ccc', padding: 2, borderRadius: 1, mt: 2 }}>
-                    <Typography variant="h6" sx={{ mb: 2 }}>Assigned Branches:</Typography>
+                  <Box sx={{ border: branchesError ? '1px solid #d32f2f' : '1px solid #ccc', padding: 2, borderRadius: 1, mt: 2 }}>
+                    <Typography variant="h6" sx={{ mb: 2, color: branchesError ? '#d32f2f' : 'inherit' }}>Assigned Branches: *</Typography>
                     <Autocomplete
                       multiple
                       options={memoBranchOptions}
                       value={branches}
                       onChange={(event, newValue) => {
                         setBranches(newValue);
+                        if (Array.isArray(newValue) && newValue.length > 0) {
+                          setBranchesError(false);
+                        }
                       }}
                       renderInput={(params) => (
                         <TextField
                           {...params}
                           variant="outlined"
                           label="Select Branches"
+                          error={branchesError}
+                          helperText={branchesError ? 'Please assign at least one branch before saving.' : ''}
                         />
                       )}
                       sx={{ mb: 3 }}
@@ -650,17 +695,6 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                             />
                           }
                           label={`Send WhatsApp (Inv / Pay / Quote): ${whatsappInvoice ? 'Granted' : 'Denied'}`}
-                        />
-                      </Grid>
-                      <Grid item xs={12} sm={6} md={3}>
-                        <FormControlLabel
-                          control={
-                            <Checkbox
-                              checked={inspectionReport}
-                              onChange={(e) => setInspectionReport(e.target.checked)}
-                            />
-                          }
-                          label={`Inspection Report: ${inspectionReport ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

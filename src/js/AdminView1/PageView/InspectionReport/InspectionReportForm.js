@@ -26,6 +26,9 @@ import SaveIcon from '@mui/icons-material/Save';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import dayjs from 'dayjs';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { useSelector } from 'react-redux';
+import { selectCurrentUser } from '../../../features/auth/authSlice';
+import { getInspectionReportPermissions } from '../../../utils/permissionUtils';
 import {
   compressImageFile,
   compressDataUrlIfLarge,
@@ -36,6 +39,34 @@ function InspectionReportForm() {
   const navigate = useNavigate();
   const { id } = useParams();
   const isEditing = Boolean(id);
+  const user = useSelector(selectCurrentUser);
+
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  const [accessLoaded, setAccessLoaded] = useState(false);
+
+  useEffect(() => {
+    const fetchGrant = async () => {
+      try {
+        const storesUserId = localStorage.getItem('user');
+        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
+        const list = res?.data?.data || [];
+        const matched = list.find(
+          (row) =>
+            row.userID === (user?.data?.id || storesUserId) ||
+            (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        setGrantAccessDoc(matched || null);
+      } catch (err) {
+        console.error('Error loading grantAccess in InspectionReportForm:', err);
+      } finally {
+        setAccessLoaded(true);
+      }
+    };
+    fetchGrant();
+  }, [user?.data?.id, user?.data?.userName]);
+
+  const irPerms = getInspectionReportPermissions(user?.data || user, grantAccessDoc);
+  const canSaveReport = isEditing ? irPerms.canEdit : irPerms.canCreate;
 
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
@@ -329,6 +360,10 @@ function InspectionReportForm() {
 
   // Save / Submit Form
   const handleSubmit = async (andView = false) => {
+    if (accessLoaded && !canSaveReport) {
+      setErrorMessage(`You do not have permission to ${isEditing ? 'edit' : 'create'} Technical Inspection Reports.`);
+      return;
+    }
     if (!subject.trim()) {
       setErrorMessage('Report Subject is required.');
       return;

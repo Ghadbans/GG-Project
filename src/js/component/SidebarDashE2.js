@@ -106,8 +106,8 @@ function SidebarDashE2({ onView, isSubmenu }) {
   const MainInfo = grantAccess.filter((row) => row.moduleName === "Main" && row.access.readM === true);
   const MarketingInfo = grantAccess.filter((row) => row.moduleName === "Marketing" && row.access.readM === true);
   const hasMarketingAccess = user.data?.userName === 'GG' || Boolean(grantAccessDoc?.marketing) || MarketingInfo.length > 0;
-  const InspectionReportInfo = grantAccess.filter((row) => row.moduleName === "Inspection Report" && row.access.readM === true);
-  const hasInspectionReportAccess = user.data?.userName === 'GG' || Boolean(grantAccessDoc?.inspectionReport) || InspectionReportInfo.length > 0;
+  const inspectionReportRow = grantAccess.find((row) => String(row?.moduleName || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "inspectionreport");
+  const hasInspectionReportAccess = user.data?.userName === 'GG' || (inspectionReportRow ? Boolean(inspectionReportRow.access?.readM) : Boolean(grantAccessDoc?.inspectionReport));
   const RateInfo = grantAccess.filter((row) => row.moduleName === "Rate" && row.access.readM === true);
   const EmployeeInfo = grantAccess.filter((row) => row.moduleName === "Employee" && row.access.readM === true);
   const FleetInfo = grantAccess.filter((row) => row.moduleName === "Fleet Management" && row.access.readM === true);

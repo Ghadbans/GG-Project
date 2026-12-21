@@ -258,36 +258,36 @@ function GrantAccessUpdateView() {
     setBranches = _useState6[1];
   var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState8 = _slicedToArray(_useState7, 2),
-    costVisibility = _useState8[0],
-    setCostVisibility = _useState8[1];
+    branchesError = _useState8[0],
+    setBranchesError = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState0 = _slicedToArray(_useState9, 2),
-    notificationVisibility = _useState0[0],
-    setNotificationVisibility = _useState0[1];
+    costVisibility = _useState0[0],
+    setCostVisibility = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    messageVisibility = _useState10[0],
-    setMessageVisibility = _useState10[1];
+    notificationVisibility = _useState10[0],
+    setNotificationVisibility = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    backupVisibility = _useState12[0],
-    setBackupVisibility = _useState12[1];
+    messageVisibility = _useState12[0],
+    setMessageVisibility = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState14 = _slicedToArray(_useState13, 2),
-    marketing = _useState14[0],
-    setMarketing = _useState14[1];
+    backupVisibility = _useState14[0],
+    setBackupVisibility = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState16 = _slicedToArray(_useState15, 2),
-    whatsappInvoice = _useState16[0],
-    setWhatsappInvoice = _useState16[1];
+    marketing = _useState16[0],
+    setMarketing = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    invoiceSignStamp = _useState18[0],
-    setInvoiceSignStamp = _useState18[1];
+    whatsappInvoice = _useState18[0],
+    setWhatsappInvoice = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    inspectionReport = _useState20[0],
-    setInspectionReport = _useState20[1];
+    invoiceSignStamp = _useState20[0],
+    setInvoiceSignStamp = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
     posViewAllTerminals = _useState22[0],
@@ -336,10 +336,10 @@ function GrantAccessUpdateView() {
           setMarketing(res.data.data.marketing || false);
           setWhatsappInvoice(res.data.data.whatsappInvoice || false);
           setInvoiceSignStamp(res.data.data.invoiceSignStamp || false);
-          setInspectionReport(res.data.data.inspectionReport || false);
+          var legacyInspectionReportFlag = Boolean(res.data.data.inspectionReport);
           setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
           setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
-          var fetchedModules = res.data.data.modules;
+          var fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
           if (!fetchedModules.find(m => m.moduleName === 'Purchase-Order')) {
             fetchedModules.push({
               id: 17,
@@ -391,6 +391,34 @@ function GrantAccessUpdateView() {
                 deleteM: false
               }
             });
+          }
+
+          // Rule 192: Ensure Inspection-Report standard CRUD row appears right below Delivery-Note
+          var existingIrIdx = fetchedModules.findIndex(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+          var irEntry = null;
+          if (existingIrIdx !== -1) {
+            irEntry = _objectSpread(_objectSpread({}, fetchedModules[existingIrIdx]), {}, {
+              moduleName: 'Inspection-Report'
+            });
+            fetchedModules.splice(existingIrIdx, 1);
+          } else {
+            irEntry = {
+              id: 29,
+              moduleName: 'Inspection-Report',
+              access: {
+                readM: legacyInspectionReportFlag,
+                createM: legacyInspectionReportFlag,
+                viewM: legacyInspectionReportFlag,
+                editM: legacyInspectionReportFlag,
+                deleteM: legacyInspectionReportFlag
+              }
+            };
+          }
+          var delIdx = fetchedModules.findIndex(m => m.moduleName === 'Delivery-Note');
+          if (delIdx !== -1) {
+            fetchedModules.splice(delIdx + 1, 0, irEntry);
+          } else {
+            fetchedModules.push(irEntry);
           }
 
           // Ensure Reports module is present even for old records
@@ -570,11 +598,20 @@ function GrantAccessUpdateView() {
   }();
   var handleSubmit = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (e) {
+      var _irMod$access, _irMod$access2, _irMod$access3, _irMod$access4, _irMod$access5;
       e.preventDefault();
       if (user.data.userName !== 'GG') {
         (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can modify access.');
         return;
       }
+      if (!Array.isArray(branches) || branches.length === 0) {
+        setBranchesError(true);
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Please assign at least one branch before saving.');
+        return;
+      }
+      setBranchesError(false);
+      var irMod = (modules || []).find(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+      var derivedInspectionFlag = Boolean((irMod === null || irMod === void 0 || (_irMod$access = irMod.access) === null || _irMod$access === void 0 ? void 0 : _irMod$access.readM) || (irMod === null || irMod === void 0 || (_irMod$access2 = irMod.access) === null || _irMod$access2 === void 0 ? void 0 : _irMod$access2.createM) || (irMod === null || irMod === void 0 || (_irMod$access3 = irMod.access) === null || _irMod$access3 === void 0 ? void 0 : _irMod$access3.viewM) || (irMod === null || irMod === void 0 || (_irMod$access4 = irMod.access) === null || _irMod$access4 === void 0 ? void 0 : _irMod$access4.editM) || (irMod === null || irMod === void 0 || (_irMod$access5 = irMod.access) === null || _irMod$access5 === void 0 ? void 0 : _irMod$access5.deleteM));
       var data = {
         modules,
         branches,
@@ -585,7 +622,7 @@ function GrantAccessUpdateView() {
         marketing,
         whatsappInvoice,
         invoiceSignStamp,
-        inspectionReport,
+        inspectionReport: derivedInspectionFlag,
         posViewAllTerminals,
         manageBankAccounts
       };
@@ -781,7 +818,7 @@ function GrantAccessUpdateView() {
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
-      border: '1px solid #ccc',
+      border: branchesError ? '1px solid #d32f2f' : '1px solid #ccc',
       padding: 2,
       borderRadius: 1,
       mt: 2
@@ -789,18 +826,24 @@ function GrantAccessUpdateView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     variant: "h6",
     sx: {
-      mb: 2
+      mb: 2,
+      color: branchesError ? '#d32f2f' : 'inherit'
     }
-  }, "Assigned Branches:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+  }, "Assigned Branches: *"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     multiple: true,
     options: memoBranchOptions,
     value: branches,
     onChange: (event, newValue) => {
       setBranches(newValue);
+      if (Array.isArray(newValue) && newValue.length > 0) {
+        setBranchesError(false);
+      }
     },
     renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, _extends({}, params, {
       variant: "outlined",
-      label: "Select Branches"
+      label: "Select Branches",
+      error: branchesError,
+      helperText: branchesError ? 'Please assign at least one branch before saving.' : ''
     })),
     sx: {
       mb: 3
@@ -905,17 +948,6 @@ function GrantAccessUpdateView() {
       onChange: e => setWhatsappInvoice(e.target.checked)
     }),
     label: "Send WhatsApp (Inv / Pay / Quote): ".concat(whatsappInvoice ? 'Granted' : 'Denied')
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12,
-    sm: 6,
-    md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      checked: inspectionReport,
-      onChange: e => setInspectionReport(e.target.checked)
-    }),
-    label: "Inspection Report: ".concat(inspectionReport ? 'Granted' : 'Denied')
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,

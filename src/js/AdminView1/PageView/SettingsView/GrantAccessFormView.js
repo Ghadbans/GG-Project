@@ -179,8 +179,10 @@ function GrantAccessFormView() {
       { id: 26, moduleName: 'Maintenance-Order', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
     { id: 27, moduleName: 'Marketing', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
     { id: 28, moduleName: 'Delivery-Note', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
+    { id: 29, moduleName: 'Inspection-Report', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
   ])
   const [branches, setBranches] = useState([]);
+  const [branchesError, setBranchesError] = useState(false);
   const [costVisibility, setCostVisibility] = useState(false);
   const [notificationVisibility, setNotificationVisibility] = useState(false);
   const [messageVisibility, setMessageVisibility] = useState(false);
@@ -290,6 +292,12 @@ function GrantAccessFormView() {
       notifyWarning('Only GG can grant access.');
       return;
     }
+    if (!Array.isArray(branches) || branches.length === 0) {
+      setBranchesError(true);
+      notifyWarning('Please assign at least one branch before saving.');
+      return;
+    }
+    setBranchesError(false);
     const data = {
       employeeName: userName,
       userID,
@@ -491,20 +499,25 @@ function GrantAccessFormView() {
                   </table>
                 </Grid>
                 <Grid item xs={12}>
-                  <Box sx={{ border: '1px solid #ccc', padding: 2, borderRadius: 1, mt: 2 }}>
-                    <Typography variant="h6" sx={{ mb: 2 }}>Assigned Branches:</Typography>
+                  <Box sx={{ border: branchesError ? '1px solid #d32f2f' : '1px solid #ccc', padding: 2, borderRadius: 1, mt: 2 }}>
+                    <Typography variant="h6" sx={{ mb: 2, color: branchesError ? '#d32f2f' : 'inherit' }}>Assigned Branches: *</Typography>
                     <Autocomplete
                       multiple
                       options={memoBranchOptions}
                       value={branches}
                       onChange={(event, newValue) => {
                         setBranches(newValue);
+                        if (Array.isArray(newValue) && newValue.length > 0) {
+                          setBranchesError(false);
+                        }
                       }}
                       renderInput={(params) => (
                         <TextField
                           {...params}
                           variant="outlined"
                           label="Select Branches"
+                          error={branchesError}
+                          helperText={branchesError ? 'Please assign at least one branch before saving.' : ''}
                         />
                       )}
                       sx={{ mb: 3 }}

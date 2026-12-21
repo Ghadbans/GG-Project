@@ -76,10 +76,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(13561);
 /* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(32005);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(71510);
-/* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(34687);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(95236);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(83818);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(40301);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(46986);
+/* harmony import */ var _utils_permissionUtils__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(13266);
+/* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(34687);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(95236);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(83818);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(40301);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -94,6 +96,8 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
+
 
 
 
@@ -167,7 +171,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .Ay
   };
 });
 function InspectionReportView() {
-  var _user$data, _user$data2;
+  var _user$data3, _user$data4, _user$data5, _user$data6;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .useNavigate */ .Zp)();
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_47__/* .useDispatch */ .wA)();
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_47__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__/* .selectCurrentUser */ .xu);
@@ -204,10 +208,44 @@ function InspectionReportView() {
     _useState14 = _slicedToArray(_useState13, 2),
     deleting = _useState14[0],
     setDeleting = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    grantAccessDoc = _useState16[0],
+    setGrantAccessDoc = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    accessLoaded = _useState18[0],
+    setAccessLoaded = _useState18[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchGrant = /*#__PURE__*/function () {
+      var _ref3 = _asyncToGenerator(function* () {
+        try {
+          var _res$data;
+          var storesUserId = localStorage.getItem('user');
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_50__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var list = (res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+          var matched = list.find(row => {
+            var _user$data, _user$data2;
+            return row.userID === ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || storesUserId) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
+          });
+          setGrantAccessDoc(matched || null);
+        } catch (err) {
+          console.error('Error loading grantAccess in InspectionReportView:', err);
+        } finally {
+          setAccessLoaded(true);
+        }
+      });
+      return function fetchGrant() {
+        return _ref3.apply(this, arguments);
+      };
+    }();
+    fetchGrant();
+  }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName]);
+  var irPerms = (0,_utils_permissionUtils__WEBPACK_IMPORTED_MODULE_51__/* .getInspectionReportPermissions */ .XN)((user === null || user === void 0 ? void 0 : user.data) || user, grantAccessDoc);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
-      var _ref3 = _asyncToGenerator(function* () {
+      var _ref4 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
             var res = yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
@@ -226,7 +264,7 @@ function InspectionReportView() {
         }
       });
       return function fetchUser() {
-        return _ref3.apply(this, arguments);
+        return _ref4.apply(this, arguments);
       };
     }();
     fetchUser();
@@ -236,7 +274,7 @@ function InspectionReportView() {
     navigate('/');
   };
   var fetchReports = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* () {
+    var _ref5 = _asyncToGenerator(function* () {
       setLoading(true);
       try {
         var params = {};
@@ -255,7 +293,7 @@ function InspectionReportView() {
       }
     });
     return function fetchReports() {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
@@ -270,7 +308,7 @@ function InspectionReportView() {
     setDeleteOpen(true);
   };
   var handleConfirmDelete = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* () {
+    var _ref6 = _asyncToGenerator(function* () {
       if (!deleteId) return;
       setDeleting(true);
       try {
@@ -285,11 +323,11 @@ function InspectionReportView() {
       }
     });
     return function handleConfirmDelete() {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
   var handleConvertToQuote = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(function* (row) {
+    var _ref7 = _asyncToGenerator(function* (row) {
       try {
         yield axios__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(row._id, "/convert-quote"));
         setReports(prev => prev.map(r => r._id === row._id ? _objectSpread(_objectSpread({}, r), {}, {
@@ -310,19 +348,19 @@ function InspectionReportView() {
       });
     });
     return function handleConvertToQuote(_x) {
-      return _ref6.apply(this, arguments);
+      return _ref7.apply(this, arguments);
     };
   }();
 
   // Quick Status Menu State & Handler
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState16 = _slicedToArray(_useState15, 2),
-    statusMenuAnchor = _useState16[0],
-    setStatusMenuAnchor = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState18 = _slicedToArray(_useState17, 2),
-    selectedReportForStatus = _useState18[0],
-    setSelectedReportForStatus = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState20 = _slicedToArray(_useState19, 2),
+    statusMenuAnchor = _useState20[0],
+    setStatusMenuAnchor = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState22 = _slicedToArray(_useState21, 2),
+    selectedReportForStatus = _useState22[0],
+    setSelectedReportForStatus = _useState22[1];
   var handleOpenStatusMenu = (e, row) => {
     e.stopPropagation();
     setStatusMenuAnchor(e.currentTarget);
@@ -333,7 +371,7 @@ function InspectionReportView() {
     setSelectedReportForStatus(null);
   };
   var handleUpdateStatus = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(function* (newStatus) {
+    var _ref8 = _asyncToGenerator(function* (newStatus) {
       if (!selectedReportForStatus) return;
       var targetId = selectedReportForStatus._id;
       var quoteNum = selectedReportForStatus.linkedQuotationNumber || '';
@@ -359,7 +397,7 @@ function InspectionReportView() {
       }
     });
     return function handleUpdateStatus(_x2) {
-      return _ref7.apply(this, arguments);
+      return _ref8.apply(this, arguments);
     };
   }();
   var getLinkedDocRoute = (mod, recId) => {
@@ -463,13 +501,13 @@ function InspectionReportView() {
       flexGrow: 1,
       fontWeight: 600
     }
-  }, "Technical Inspection Reports"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
-    name: (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '',
-    role: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) || ''
+  }, "Technical Inspection Reports"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+    name: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '',
+    role: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || ''
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -491,7 +529,7 @@ function InspectionReportView() {
     sx: {
       height: '700px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     component: "main",
     sx: {
       backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
@@ -528,7 +566,7 @@ function InspectionReportView() {
     sx: {
       color: '#64748b'
     }
-  }, "Engineering surveys, diagnostic root causes, and remediation action plans")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+  }, "Engineering surveys, diagnostic root causes, and remediation action plans")), irPerms.canCreate && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     variant: "contained",
     component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
     to: "/InspectionReportForm",
@@ -770,20 +808,22 @@ function InspectionReportView() {
       color: '#64748b'
     }
   }, row.location || '-'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
-    title: "Click to change status"
+    title: irPerms.canEdit ? 'Click to change status' : 'Status'
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    onClick: e => handleOpenStatusMenu(e, row),
+    onClick: e => {
+      if (irPerms.canEdit) handleOpenStatusMenu(e, row);
+    },
     sx: {
       display: 'inline-flex',
       alignItems: 'center',
-      cursor: 'pointer'
+      cursor: irPerms.canEdit ? 'pointer' : 'default'
     }
   }, getStatusChip(row.status, row)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
     sx: {
       textAlign: 'center',
       whiteSpace: 'nowrap'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  }, irPerms.canView && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
     title: "View & Print Official PDF"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     size: "small",
@@ -793,7 +833,7 @@ function InspectionReportView() {
     onClick: () => navigate("/InspectionReportPrintView/".concat(row._id))
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
     fontSize: "small"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  }))), irPerms.canEdit && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
     title: "Edit Report"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     size: "small",
@@ -803,7 +843,7 @@ function InspectionReportView() {
     onClick: () => navigate("/InspectionReportForm/".concat(row._id))
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
     fontSize: "small"
-  }))), row.status !== 'CONVERTED TO QUOTE' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  }))), irPerms.canEdit && (row.status !== 'CONVERTED TO QUOTE' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
     title: "Convert to Quotation"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     size: "small",
@@ -823,7 +863,7 @@ function InspectionReportView() {
     onClick: () => navigate('/EstimateViewAdmin')
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_RequestQuote__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
     fontSize: "small"
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  })))), irPerms.canDelete && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
     title: "Delete Report"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     size: "small",

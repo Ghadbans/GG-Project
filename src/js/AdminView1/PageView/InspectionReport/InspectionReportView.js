@@ -49,6 +49,8 @@ import dayjs from 'dayjs';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectCurrentUser, logOut, setUser } from '../../../features/auth/authSlice';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { cachedGet } from '../../../utils/apiCache';
+import { getInspectionReportPermissions } from '../../../utils/permissionUtils';
 import SidebarDashE2 from '../../../component/SidebarDashE2';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
@@ -115,6 +117,31 @@ function InspectionReportView() {
   const [deleteId, setDeleteId] = useState(null);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  const [accessLoaded, setAccessLoaded] = useState(false);
+
+  useEffect(() => {
+    const fetchGrant = async () => {
+      try {
+        const storesUserId = localStorage.getItem('user');
+        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
+        const list = res?.data?.data || [];
+        const matched = list.find(
+          (row) =>
+            row.userID === (user?.data?.id || storesUserId) ||
+            (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        setGrantAccessDoc(matched || null);
+      } catch (err) {
+        console.error('Error loading grantAccess in InspectionReportView:', err);
+      } finally {
+        setAccessLoaded(true);
+      }
+    };
+    fetchGrant();
+  }, [user?.data?.id, user?.data?.userName]);
+
+  const irPerms = getInspectionReportPermissions(user?.data || user, grantAccessDoc);
 
   useEffect(() => {
     const storesUserId = localStorage.getItem('user');
@@ -351,22 +378,24 @@ function InspectionReportView() {
                 Engineering surveys, diagnostic root causes, and remediation action plans
               </Typography>
             </Box>
-            <Button
-              variant="contained"
-              component={NavLink}
-              to="/InspectionReportForm"
-              startIcon={<AddIcon />}
-              sx={{
-                backgroundColor: '#30368a',
-                '&:hover': { backgroundColor: '#1e2468' },
-                textTransform: 'none',
-                fontWeight: 600,
-                px: 3,
-                py: 1
-              }}
-            >
-              New Inspection Report
-            </Button>
+            {irPerms.canCreate && (
+              <Button
+                variant="contained"
+                component={NavLink}
+                to="/InspectionReportForm"
+                startIcon={<AddIcon />}
+                sx={{
+                  backgroundColor: '#30368a',
+                  '&:hover': { backgroundColor: '#1e2468' },
+                  textTransform: 'none',
+                  fontWeight: 600,
+                  px: 3,
+                  py: 1
+                }}
+              >
+                New Inspection Report
+              </Button>
+            )}
           </Box>
 
           {/* Search & Filter Bar */}
@@ -499,35 +528,39 @@ function InspectionReportView() {
                         {row.location || '-'}
                       </TableCell>
                       <TableCell>
-                        <Tooltip title="Click to change status">
+                        <Tooltip title={irPerms.canEdit ? 'Click to change status' : 'Status'}>
                           <Box
-                            onClick={(e) => handleOpenStatusMenu(e, row)}
-                            sx={{ display: 'inline-flex', alignItems: 'center', cursor: 'pointer' }}
+                            onClick={(e) => { if (irPerms.canEdit) handleOpenStatusMenu(e, row); }}
+                            sx={{ display: 'inline-flex', alignItems: 'center', cursor: irPerms.canEdit ? 'pointer' : 'default' }}
                           >
                             {getStatusChip(row.status, row)}
                           </Box>
                         </Tooltip>
                       </TableCell>
                       <TableCell sx={{ textAlign: 'center', whiteSpace: 'nowrap' }}>
-                        <Tooltip title="View & Print Official PDF">
-                          <IconButton
-                            size="small"
-                            sx={{ color: '#0284c7' }}
-                            onClick={() => navigate(`/InspectionReportPrintView/${row._id}`)}
-                          >
-                            <VisibilityIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        <Tooltip title="Edit Report">
-                          <IconButton
-                            size="small"
-                            sx={{ color: '#d97706' }}
-                            onClick={() => navigate(`/InspectionReportForm/${row._id}`)}
-                          >
-                            <EditIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        {row.status !== 'CONVERTED TO QUOTE' ? (
+                        {irPerms.canView && (
+                          <Tooltip title="View & Print Official PDF">
+                            <IconButton
+                              size="small"
+                              sx={{ color: '#0284c7' }}
+                              onClick={() => navigate(`/InspectionReportPrintView/${row._id}`)}
+                            >
+                              <VisibilityIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                        {irPerms.canEdit && (
+                          <Tooltip title="Edit Report">
+                            <IconButton
+                              size="small"
+                              sx={{ color: '#d97706' }}
+                              onClick={() => navigate(`/InspectionReportForm/${row._id}`)}
+                            >
+                              <EditIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        )}
+                        {irPerms.canEdit && (row.status !== 'CONVERTED TO QUOTE' ? (
                           <Tooltip title="Convert to Quotation">
                             <IconButton
                               size="small"
@@ -547,16 +580,18 @@ function InspectionReportView() {
                               <RequestQuoteIcon fontSize="small" />
                             </IconButton>
                           </Tooltip>
+                        ))}
+                        {irPerms.canDelete && (
+                          <Tooltip title="Delete Report">
+                            <IconButton
+                              size="small"
+                              sx={{ color: '#dc2626' }}
+                              onClick={() => handleOpenDelete(row._id)}
+                            >
+                              <DeleteIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
                         )}
-                        <Tooltip title="Delete Report">
-                          <IconButton
-                            size="small"
-                            sx={{ color: '#dc2626' }}
-                            onClick={() => handleOpenDelete(row._id)}
-                          >
-                            <DeleteIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
                       </TableCell>
                     </TableRow>
                   ))

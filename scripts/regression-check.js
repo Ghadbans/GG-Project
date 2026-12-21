@@ -3401,6 +3401,97 @@ async function runTests() {
     }
   }
 
+  // Group 2at: Grant Access Inspection-Report CRUD Row & Required Assigned Branches (Rule 192)
+  console.log('\n[Group 2at: Grant Access Inspection-Report CRUD Row & Required Assigned Branches (Rule 192)]');
+  {
+    const gaFormSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'),
+      'utf8'
+    );
+    const gaUpdateSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'),
+      'utf8'
+    );
+    const rolePermSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/RolePermission.js'),
+      'utf8'
+    );
+    const routesSrc192 = fs.readFileSync(
+      path.join(__dirname, '../server/routes/Routes.js'),
+      'utf8'
+    );
+    const irRouteSrc192 = fs.readFileSync(
+      path.join(__dirname, '../server/routes/inspectionReportRoutes.js'),
+      'utf8'
+    );
+    const permUtilsSrc192 = fs.readFileSync(
+      path.join(__dirname, '../src/js/utils/permissionUtils.js'),
+      'utf8'
+    );
+
+    // 1. Inspection-Report appears right below Delivery-Note in Grant Access create & edit, and NOT in Special Permissions
+    assert(
+      gaFormSrc.indexOf("moduleName: 'Delivery-Note'") !== -1 &&
+      gaFormSrc.indexOf("moduleName: 'Inspection-Report'") > gaFormSrc.indexOf("moduleName: 'Delivery-Note'") &&
+      !gaFormSrc.includes('Inspection Report:'),
+      'GrantAccessFormView.js lists Inspection-Report as a standard CRUD row right below Delivery-Note and NOT in Special Permissions'
+    );
+    assert(
+      gaUpdateSrc.includes("moduleName: 'Inspection-Report'") &&
+      gaUpdateSrc.includes("fetchedModules.splice(delIdx + 1, 0, irEntry)") &&
+      !gaUpdateSrc.includes('Inspection Report: ${'),
+      'GrantAccessUpdateView.js places Inspection-Report right below Delivery-Note and removes it from Special Permissions'
+    );
+    assert(
+      !rolePermSrc.includes("{ label: 'Inspection Report'"),
+      'RolePermission.js removes Inspection Report from Special Permissions display'
+    );
+
+    // 2. Assigned Branches required validation on frontend (Create & Edit) and backend (POST & PUT)
+    assert(
+      gaFormSrc.includes('Please assign at least one branch before saving.') &&
+      gaFormSrc.includes('branchesError') &&
+      gaUpdateSrc.includes('Please assign at least one branch before saving.') &&
+      gaUpdateSrc.includes('branchesError'),
+      'GrantAccessFormView.js & GrantAccessUpdateView.js block save with inline highlight + warning when Assigned Branches is empty'
+    );
+    assert(
+      routesSrc192.includes("code: 'ASSIGNED_BRANCHES_REQUIRED'") &&
+      routesSrc192.includes("message: 'Please assign at least one branch before saving.'"),
+      'server/routes/Routes.js enforces non-empty Assigned Branches on POST /create-grantAccess & PUT /update-grantAccess/:id (400 ASSIGNED_BRANCHES_REQUIRED)'
+    );
+
+    // 3. Inspection Report granular CRUD enforcement on frontend & backend
+    assert(
+      permUtilsSrc192.includes('getInspectionReportPermissions') &&
+      permUtilsSrc192.includes("module: 'Inspection-Report'") &&
+      irRouteSrc192.includes('requireInspectionPermission'),
+      'permissionUtils.js & inspectionReportRoutes.js enforce granular READ/CREATE/VIEW/EDIT/DELETE permissions for Inspection-Report'
+    );
+
+    // 4. Direct unit simulation of backend /create-grantAccess empty branches guard
+    const mockRes192 = () => {
+      const r = { statusCode: 200, body: null };
+      r.status = (c) => { r.statusCode = c; return r; };
+      r.json = (b) => { r.body = b; return r; };
+      return r;
+    };
+    const emptyBranchesCheck = (branches) => {
+      const clean = Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [];
+      const res = mockRes192();
+      if (clean.length === 0) {
+        return res.status(400).json({ code: 'ASSIGNED_BRANCHES_REQUIRED', message: 'Please assign at least one branch before saving.' });
+      }
+      return res.status(200).json({ ok: true, branches: clean });
+    };
+    const rEmpty = emptyBranchesCheck([]);
+    const rValid = emptyBranchesCheck(['HQ']);
+    assert(
+      rEmpty.statusCode === 400 && rEmpty.body?.code === 'ASSIGNED_BRANCHES_REQUIRED' && rValid.statusCode === 200,
+      'Assigned Branches validator rejects [] with 400 ASSIGNED_BRANCHES_REQUIRED and accepts ["HQ"]'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

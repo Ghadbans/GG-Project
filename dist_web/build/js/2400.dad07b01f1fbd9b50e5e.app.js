@@ -75,7 +75,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_23__);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(71510);
-/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(61667);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(32005);
+/* harmony import */ var _utils_permissionUtils__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(13266);
+/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(61667);
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -104,153 +107,193 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+
 function InspectionReportForm() {
+  var _user$data3, _user$data4;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useNavigate */ .Zp)();
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useParams */ .g)(),
     id = _useParams.id;
   var isEditing = Boolean(id);
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isEditing),
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_25__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_26__/* .selectCurrentUser */ .xu);
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState2 = _slicedToArray(_useState, 2),
-    loading = _useState2[0],
-    setLoading = _useState2[1];
+    grantAccessDoc = _useState2[0],
+    setGrantAccessDoc = _useState2[1];
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState4 = _slicedToArray(_useState3, 2),
-    saving = _useState4[0],
-    setSaving = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    accessLoaded = _useState4[0],
+    setAccessLoaded = _useState4[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchGrant = /*#__PURE__*/function () {
+      var _ref = _asyncToGenerator(function* () {
+        try {
+          var _res$data;
+          var storesUserId = localStorage.getItem('user');
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_3__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var list = (res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+          var matched = list.find(row => {
+            var _user$data, _user$data2;
+            return row.userID === ((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || storesUserId) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
+          });
+          setGrantAccessDoc(matched || null);
+        } catch (err) {
+          console.error('Error loading grantAccess in InspectionReportForm:', err);
+        } finally {
+          setAccessLoaded(true);
+        }
+      });
+      return function fetchGrant() {
+        return _ref.apply(this, arguments);
+      };
+    }();
+    fetchGrant();
+  }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName]);
+  var irPerms = (0,_utils_permissionUtils__WEBPACK_IMPORTED_MODULE_27__/* .getInspectionReportPermissions */ .XN)((user === null || user === void 0 ? void 0 : user.data) || user, grantAccessDoc);
+  var canSaveReport = isEditing ? irPerms.canEdit : irPerms.canCreate;
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isEditing),
     _useState6 = _slicedToArray(_useState5, 2),
-    errorMessage = _useState6[0],
-    setErrorMessage = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    loading = _useState6[0],
+    setLoading = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState8 = _slicedToArray(_useState7, 2),
-    successMessage = _useState8[0],
-    setSuccessMessage = _useState8[1];
+    saving = _useState8[0],
+    setSaving = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    errorMessage = _useState0[0],
+    setErrorMessage = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState10 = _slicedToArray(_useState1, 2),
+    successMessage = _useState10[0],
+    setSuccessMessage = _useState10[1];
 
   // Client Selection List
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState0 = _slicedToArray(_useState9, 2),
-    customers = _useState0[0],
-    setCustomers = _useState0[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState12 = _slicedToArray(_useState11, 2),
+    customers = _useState12[0],
+    setCustomers = _useState12[1];
 
   // Form Fields
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Technical Inspection & Corrective Action Report'),
-    _useState10 = _slicedToArray(_useState1, 2),
-    reportTitle = _useState10[0],
-    setReportTitle = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState12 = _slicedToArray(_useState11, 2),
-    subject = _useState12[0],
-    setSubject = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_23___default()().format('YYYY-MM-DD')),
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Technical Inspection & Corrective Action Report'),
     _useState14 = _slicedToArray(_useState13, 2),
-    date = _useState14[0],
-    setDate = _useState14[1];
+    reportTitle = _useState14[0],
+    setReportTitle = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    location = _useState16[0],
-    setLocation = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Global Gate Technical Team'),
+    subject = _useState16[0],
+    setSubject = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_23___default()().format('YYYY-MM-DD')),
     _useState18 = _slicedToArray(_useState17, 2),
-    preparedBy = _useState18[0],
-    setPreparedBy = _useState18[1];
+    date = _useState18[0],
+    setDate = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState20 = _slicedToArray(_useState19, 2),
-    customerId = _useState20[0],
-    setCustomerId = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    location = _useState20[0],
+    setLocation = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('Global Gate Technical Team'),
     _useState22 = _slicedToArray(_useState21, 2),
-    customerName = _useState22[0],
-    setCustomerName = _useState22[1];
+    preparedBy = _useState22[0],
+    setPreparedBy = _useState22[1];
   var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState24 = _slicedToArray(_useState23, 2),
-    customerAddress = _useState24[0],
-    setCustomerAddress = _useState24[1];
+    customerId = _useState24[0],
+    setCustomerId = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState26 = _slicedToArray(_useState25, 2),
-    customerPhone = _useState26[0],
-    setCustomerPhone = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    customerName = _useState26[0],
+    setCustomerName = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState28 = _slicedToArray(_useState27, 2),
+    customerAddress = _useState28[0],
+    setCustomerAddress = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState30 = _slicedToArray(_useState29, 2),
+    customerPhone = _useState30[0],
+    setCustomerPhone = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
       var saved = localStorage.getItem('selectedBranch');
       return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
     }),
-    _useState28 = _slicedToArray(_useState27, 2),
-    branchId = _useState28[0],
-    setBranchId = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('DRAFT'),
-    _useState30 = _slicedToArray(_useState29, 2),
-    status = _useState30[0],
-    setStatus = _useState30[1];
+    _useState32 = _slicedToArray(_useState31, 2),
+    branchId = _useState32[0],
+    setBranchId = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('DRAFT'),
+    _useState34 = _slicedToArray(_useState33, 2),
+    status = _useState34[0],
+    setStatus = _useState34[1];
 
   // Optional Module Linking (Rule 191)
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState32 = _slicedToArray(_useState31, 2),
-    linkedModule = _useState32[0],
-    setLinkedModule = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState34 = _slicedToArray(_useState33, 2),
-    linkedRecordId = _useState34[0],
-    setLinkedRecordId = _useState34[1];
   var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState36 = _slicedToArray(_useState35, 2),
-    linkedRecordNumber = _useState36[0],
-    setLinkedRecordNumber = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    linkedModule = _useState36[0],
+    setLinkedModule = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState38 = _slicedToArray(_useState37, 2),
-    clientDocuments = _useState38[0],
-    setClientDocuments = _useState38[1];
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    linkedRecordId = _useState38[0],
+    setLinkedRecordId = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
-    loadingClientDocs = _useState40[0],
-    setLoadingClientDocs = _useState40[1];
+    linkedRecordNumber = _useState40[0],
+    setLinkedRecordNumber = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState42 = _slicedToArray(_useState41, 2),
+    clientDocuments = _useState42[0],
+    setClientDocuments = _useState42[1];
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState44 = _slicedToArray(_useState43, 2),
+    loadingClientDocs = _useState44[0],
+    setLoadingClientDocs = _useState44[1];
 
   // Section 1: Findings (Clean & Empty)
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState42 = _slicedToArray(_useState41, 2),
-    findingsIntro = _useState42[0],
-    setFindingsIntro = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState46 = _slicedToArray(_useState45, 2),
+    findingsIntro = _useState46[0],
+    setFindingsIntro = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
       title: '',
       description: ''
     }]),
-    _useState44 = _slicedToArray(_useState43, 2),
-    findings = _useState44[0],
-    setFindings = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState46 = _slicedToArray(_useState45, 2),
-    photosSection1 = _useState46[0],
-    setPhotosSection1 = _useState46[1];
+    _useState48 = _slicedToArray(_useState47, 2),
+    findings = _useState48[0],
+    setFindings = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState50 = _slicedToArray(_useState49, 2),
+    photosSection1 = _useState50[0],
+    setPhotosSection1 = _useState50[1];
 
   // Section 2: Solutions & Action Plan Table (Clean & Empty)
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState48 = _slicedToArray(_useState47, 2),
-    solutionIntro = _useState48[0],
-    setSolutionIntro = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState52 = _slicedToArray(_useState51, 2),
+    solutionIntro = _useState52[0],
+    setSolutionIntro = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
       actionItem: '',
       scope: ''
     }]),
-    _useState50 = _slicedToArray(_useState49, 2),
-    actionItems = _useState50[0],
-    setActionItems = _useState50[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState52 = _slicedToArray(_useState51, 2),
-    photosSection2 = _useState52[0],
-    setPhotosSection2 = _useState52[1];
+    _useState54 = _slicedToArray(_useState53, 2),
+    actionItems = _useState54[0],
+    setActionItems = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState56 = _slicedToArray(_useState55, 2),
+    photosSection2 = _useState56[0],
+    setPhotosSection2 = _useState56[1];
 
   // Next steps
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState54 = _slicedToArray(_useState53, 2),
-    nextSteps = _useState54[0],
-    setNextSteps = _useState54[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState58 = _slicedToArray(_useState57, 2),
+    nextSteps = _useState58[0],
+    setNextSteps = _useState58[1];
 
   // Fetch Customers (Newest to Oldest) & Initial Report if editing
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchCustomers = /*#__PURE__*/function () {
-      var _ref = _asyncToGenerator(function* () {
+      var _ref2 = _asyncToGenerator(function* () {
         try {
-          var _res$data;
+          var _res$data2;
           var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/customer"));
-          var list = Array.isArray(res.data) ? res.data : ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || [];
+          var list = Array.isArray(res.data) ? res.data : ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || [];
           // Reverse array so newest registered clients appear at top of dropdown
           setCustomers(list.slice().reverse());
         } catch (err) {
@@ -258,13 +301,13 @@ function InspectionReportForm() {
         }
       });
       return function fetchCustomers() {
-        return _ref.apply(this, arguments);
+        return _ref2.apply(this, arguments);
       };
     }();
     fetchCustomers();
     if (isEditing) {
       var fetchReport = /*#__PURE__*/function () {
-        var _ref2 = _asyncToGenerator(function* () {
+        var _ref3 = _asyncToGenerator(function* () {
           try {
             var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_24__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(id));
             if (res.data && res.data.success) {
@@ -305,7 +348,7 @@ function InspectionReportForm() {
           }
         });
         return function fetchReport() {
-          return _ref2.apply(this, arguments);
+          return _ref3.apply(this, arguments);
         };
       }();
       fetchReport();
@@ -322,7 +365,7 @@ function InspectionReportForm() {
     }
     var cancelled = false;
     var fetchClientDocs = /*#__PURE__*/function () {
-      var _ref3 = _asyncToGenerator(function* () {
+      var _ref4 = _asyncToGenerator(function* () {
         setLoadingClientDocs(true);
         try {
           var _estRes$data, _invRes$data, _projRes$data, _maintRes$data;
@@ -394,7 +437,7 @@ function InspectionReportForm() {
         }
       });
       return function fetchClientDocs() {
-        return _ref3.apply(this, arguments);
+        return _ref4.apply(this, arguments);
       };
     }();
     fetchClientDocs();
@@ -461,14 +504,14 @@ function InspectionReportForm() {
 
   // Photo Upload Handler (Resizes via HTML5 Canvas to max 1400px & compresses to JPEG 0.78)
   var handlePhotoUpload = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (e, section) {
+    var _ref5 = _asyncToGenerator(function* (e, section) {
       var files = Array.from(e.target.files || []);
       e.target.value = '';
       if (files.length === 0) return;
       var processedPhotos = [];
       for (var file of files) {
         try {
-          var compressedUrl = yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__/* .compressImageFile */ .QZ)(file, {
+          var compressedUrl = yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__/* .compressImageFile */ .QZ)(file, {
             maxDimension: 1400,
             quality: 0.78
           });
@@ -490,7 +533,7 @@ function InspectionReportForm() {
       }
     });
     return function handlePhotoUpload(_x, _x2) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   var handleUpdatePhotoCaption = (index, caption, section) => {
@@ -518,8 +561,12 @@ function InspectionReportForm() {
 
   // Save / Submit Form
   var handleSubmit = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* () {
+    var _ref6 = _asyncToGenerator(function* () {
       var andView = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+      if (accessLoaded && !canSaveReport) {
+        setErrorMessage("You do not have permission to ".concat(isEditing ? 'edit' : 'create', " Technical Inspection Reports."));
+        return;
+      }
       if (!subject.trim()) {
         setErrorMessage('Report Subject is required.');
         return;
@@ -534,29 +581,29 @@ function InspectionReportForm() {
       try {
         // Compress any oversized legacy Base64 photos before transmitting to API
         var optimizedPhotosSection1 = yield Promise.all((photosSection1 || []).map(/*#__PURE__*/function () {
-          var _ref6 = _asyncToGenerator(function* (photo) {
+          var _ref7 = _asyncToGenerator(function* (photo) {
             return _objectSpread(_objectSpread({}, photo), {}, {
-              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
+              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
                 maxDimension: 1400,
                 quality: 0.78
               })
             });
           });
           return function (_x3) {
-            return _ref6.apply(this, arguments);
+            return _ref7.apply(this, arguments);
           };
         }()));
         var optimizedPhotosSection2 = yield Promise.all((photosSection2 || []).map(/*#__PURE__*/function () {
-          var _ref7 = _asyncToGenerator(function* (photo) {
+          var _ref8 = _asyncToGenerator(function* (photo) {
             return _objectSpread(_objectSpread({}, photo), {}, {
-              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
+              url: yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__/* .compressDataUrlIfLarge */ .cD)(photo === null || photo === void 0 ? void 0 : photo.url, {
                 maxDimension: 1400,
                 quality: 0.78
               })
             });
           });
           return function (_x4) {
-            return _ref7.apply(this, arguments);
+            return _ref8.apply(this, arguments);
           };
         }()));
         var cleanCustomerId = customerId && String(customerId).trim() && String(customerId).trim() !== 'null' && String(customerId).trim() !== 'undefined' ? String(customerId).trim() : null;
@@ -607,7 +654,7 @@ function InspectionReportForm() {
       }
     });
     return function handleSubmit() {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
   if (loading) {
@@ -1117,7 +1164,7 @@ function InspectionReportForm() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     component: "img",
-    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption,
     sx: {
       width: '100%',
@@ -1310,7 +1357,7 @@ function InspectionReportForm() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     component: "img",
-    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_25__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_28__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption,
     sx: {
       width: '100%',
