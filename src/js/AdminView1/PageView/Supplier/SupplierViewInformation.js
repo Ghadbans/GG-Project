@@ -534,6 +534,10 @@ function SupplierViewInformation() {
 
   const [search, setSearch] = useState('');
   const [search4, setSearch4] = useState('');
+  const [expandedItemGroups, setExpandedItemGroups] = useState({});
+  const toggleItemGroup = (groupKey) => {
+    setExpandedItemGroups((prev) => ({ ...prev, [groupKey]: !prev[groupKey] }));
+  };
 
   useEffect(() => {
     const result = null; // localStorage.getItem('QuickFilterItemPurchaseItemSupplier-Summary')
@@ -622,19 +626,98 @@ function SupplierViewInformation() {
   }, {}) : null
 
   const relatedItemPurchases2 = []
-  itemPurchase.filter((Item) => isMatchingSupplier(Item)).map((Item) => (Item.items || []).filter((item) => parseFloat(item.itemQty) >= 0 || Boolean(item.newDescription && String(item.newDescription).trim() !== '')).map((row) => { relatedItemPurchases2.push({ ...row, date: Item.itemPurchaseDate }) }))
+  itemPurchase.filter((Item) => isMatchingSupplier(Item)).map((Item) => (Item.items || []).filter((item) => parseFloat(item.itemQty) >= 0 || Boolean(item.newDescription && String(item.newDescription).trim() !== '')).map((row) => {
+    const ipRef = Item.itemPurchaseNumber !== undefined && Item.itemPurchaseNumber !== null && String(Item.itemPurchaseNumber).trim() !== ''
+      ? 'IP-' + String(Item.itemPurchaseNumber).padStart(6, '0')
+      : (Item.manufacturerNumber || '');
+    relatedItemPurchases2.push({
+      ...row,
+      date: Item.itemPurchaseDate,
+      ipId: Item._id,
+      ipNumber: Item.itemPurchaseNumber,
+      ipRef,
+      manufacturerNumber: Item.manufacturerNumber || ''
+    });
+  }))
 
   const newArray2 = search4 !== '' ? relatedItemPurchases2.filter((row) => {
     const dName = getItemDisplayName(row);
     const desc = row.itemDescription || '';
     const newDesc = row.newDescription || '';
     const dateStr = row.date ? dayjs(row.date).format('DD/MM/YYYY') : '';
+    const ipRefStr = String(row.ipRef || '').toLowerCase();
     const s = search4.toLowerCase();
     return dName.toLowerCase().includes(s) ||
            desc.toLowerCase().includes(s) ||
            newDesc.toLowerCase().includes(s) ||
+           ipRefStr.includes(s) ||
            dateStr.includes(search4);
   }) : relatedItemPurchases2;
+
+  // Rule 195: Group ITEM-SUMMARY entries by catalog itemName._id (fallback: normalized name + description/model)
+  const groupedItemSummary = (() => {
+    const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+    const normKey = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const groupMap = new Map();
+
+    (newArray2 || []).forEach((entry) => {
+      const dName = getItemDisplayName(entry) || entry.newDescription || '';
+      const iId = getItemId(entry);
+      const cleanId = iId && String(iId).trim() && String(iId).trim() !== 'null' && String(iId).trim() !== 'undefined'
+        ? String(iId).trim()
+        : '';
+      const groupKey = cleanId
+        ? `id:${cleanId}`
+        : `name:${normKey(dName)}|desc:${normKey(entry.itemDescription || '')}`;
+
+      if (!groupMap.has(groupKey)) {
+        const catalogItem = (itemInformation || []).find((x) => (cleanId && x._id === cleanId) || (x.itemName && dName && x.itemName === dName));
+        const unitStr = catalogItem?.unit ? String(catalogItem.unit).toUpperCase() : '';
+        groupMap.set(groupKey, {
+          groupKey,
+          itemId: cleanId,
+          displayName: dName || '—',
+          itemDescription: entry.itemDescription || '',
+          data: entry.data,
+          contentType: entry.contentType,
+          unitStr,
+          entries: []
+        });
+      }
+      const grp = groupMap.get(groupKey);
+      if (!grp.itemDescription && entry.itemDescription) grp.itemDescription = entry.itemDescription;
+      if (!grp.data && entry.data) {
+        grp.data = entry.data;
+        grp.contentType = entry.contentType;
+      }
+      grp.entries.push(entry);
+    });
+
+    return Array.from(groupMap.values()).map((grp) => {
+      const sortedEntries = grp.entries.slice().sort((a, b) => {
+        const ta = a.date ? new Date(a.date).getTime() : 0;
+        const tb = b.date ? new Date(b.date).getTime() : 0;
+        return (isNaN(tb) ? 0 : tb) - (isNaN(ta) ? 0 : ta);
+      });
+      const totalQty = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.itemQty) || 0), 0));
+      const totalAmountFC = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmountFC) || 0), 0));
+      const totalAmountUSD = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmount) || 0), 0));
+      const totalConvertedUSD = round2(sortedEntries.reduce((s, e) => s + (e.fcConvertToUsdTotal !== undefined ? (parseFloat(e.fcConvertToUsdTotal) || 0) : (parseFloat(e.totalAmount) || 0)), 0));
+      const latestPrice = parseFloat(sortedEntries[0]?.itemRate || 0);
+      const weightedAvgPrice = totalQty > 0 ? round2(totalConvertedUSD / totalQty) : latestPrice;
+      return {
+        ...grp,
+        entries: sortedEntries,
+        entryCount: sortedEntries.length,
+        totalQty,
+        latestPrice,
+        avgPrice: weightedAvgPrice,
+        totalAmountFC,
+        totalAmountUSD,
+        totalConvertedUSD
+      };
+    });
+  })();
 
   function Row(props) {
     const { row, index, filterPaid } = props;
@@ -1241,55 +1324,144 @@ function SupplierViewInformation() {
                                           <table className="secondTable" style={{ width: '100%', fontSize: '80%', marginBottom: '5px', border: '1px solid #DDD', borderCollapse: 'collapse' }}>
                                             <thead>
                                               <tr>
-                                                <th style={{ border: '1px solid #DDD' }}>#</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Item</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Date</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Qty</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Price($)</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Amount Paid(FC)</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Rate </th>
-                                                <th style={{ border: '1px solid #DDD' }}>Amount Paid($)</th>
-                                                <th style={{ border: '1px solid #DDD' }}>Total($)</th>
+                                                <th style={{ border: '1px solid #DDD', width: '44px', textAlign: 'center' }}>#</th>
+                                                <th style={{ border: '1px solid #DDD' }}>Item / Model</th>
+                                                <th style={{ border: '1px solid #DDD', textAlign: 'center' }}>Total Qty</th>
+                                                <th style={{ border: '1px solid #DDD', textAlign: 'right' }}>Last / Avg Price ($)</th>
+                                                <th style={{ border: '1px solid #DDD', textAlign: 'right' }}>Total Paid (FC)</th>
+                                                <th style={{ border: '1px solid #DDD', textAlign: 'right' }}>Total Paid ($)</th>
+                                                <th style={{ border: '1px solid #DDD', textAlign: 'right' }}>Total ($)</th>
                                               </tr>
                                             </thead>
                                             <tbody>
                                               {
-                                                newArray2?.map((row3, i) => {
-                                                  const dName = getItemDisplayName(row3);
-                                                  const iId = getItemId(row3);
-                                                  const catalogItem = (itemInformation || []).find((x) => x._id === iId || (x.itemName && x.itemName === dName));
-                                                  const unitStr = catalogItem?.unit ? String(catalogItem.unit).toUpperCase() : '';
+                                                groupedItemSummary.map((group, i) => {
+                                                  const isExpanded = Boolean(expandedItemGroups[group.groupKey]);
+                                                  const fmtNum = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                                                   return (
-                                                    <tr key={i}>
-                                                      <td style={{ border: '1px solid #DDD' }}>{i + 1}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>
-                                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-                                                          <ItemThumbnail
-                                                            itemId={iId}
-                                                            initialData={row3.data}
-                                                            initialType={row3.contentType}
-                                                          />
-                                                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '5px', flexGrow: 1 }}>
-                                                            <Typography sx={{ fontSize: '15px', fontWeight: 'bold' }}>
-                                                              {dName || row3.newDescription || '—'}
-                                                            </Typography>
-                                                            {row3.itemDescription && (
-                                                              <Typography sx={{ fontSize: '11px', color: 'gray' }}>
-                                                                {row3.itemDescription}
-                                                              </Typography>
-                                                            )}
+                                                    <React.Fragment key={group.groupKey}>
+                                                      <tr
+                                                        onClick={() => toggleItemGroup(group.groupKey)}
+                                                        style={{
+                                                          cursor: 'pointer',
+                                                          backgroundColor: isExpanded ? '#f0f7ff' : '#ffffff',
+                                                          transition: 'background-color 0.15s ease'
+                                                        }}
+                                                      >
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'center', fontWeight: 700, color: '#30368a', whiteSpace: 'nowrap' }}>
+                                                          <span style={{ marginRight: '4px', fontSize: '13px' }}>{isExpanded ? '▾' : '▸'}</span>
+                                                          {i + 1}
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD' }}>
+                                                          <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                                            <ItemThumbnail
+                                                              itemId={group.itemId}
+                                                              initialData={group.data}
+                                                              initialType={group.contentType}
+                                                            />
+                                                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: '3px', flexGrow: 1 }}>
+                                                              <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                                                <Typography sx={{ fontSize: '14px', fontWeight: 'bold', color: '#0f172a' }}>
+                                                                  {group.displayName}
+                                                                </Typography>
+                                                                <span
+                                                                  style={{
+                                                                    fontSize: '11px',
+                                                                    fontWeight: 700,
+                                                                    padding: '1px 7px',
+                                                                    borderRadius: '10px',
+                                                                    backgroundColor: '#eef2ff',
+                                                                    color: '#30368a',
+                                                                    border: '1px solid #c7d2fe'
+                                                                  }}
+                                                                >
+                                                                  {group.entryCount} {group.entryCount === 1 ? 'entry' : 'entries'}
+                                                                </span>
+                                                              </Box>
+                                                              {group.itemDescription && (
+                                                                <Typography sx={{ fontSize: '11px', color: 'gray' }}>
+                                                                  {group.itemDescription}
+                                                                </Typography>
+                                                              )}
+                                                            </Box>
                                                           </Box>
-                                                        </Box>
-                                                      </td>
-                                                      <td style={{ border: '1px solid #DDD' }}>{dayjs(row3.date).format('DD/MM/YYYY')}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>{row3.itemQty} {unitStr}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>{parseFloat(row3.itemRate || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>FC{row3.totalAmountFC !== undefined ? parseFloat(row3.totalAmountFC).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>{row3.Taux !== undefined ? parseFloat(row3.Taux).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>${parseFloat(row3.totalAmount || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
-                                                      <td style={{ border: '1px solid #DDD' }}>{row3.fcConvertToUsdTotal !== undefined ? parseFloat(row3.fcConvertToUsdTotal).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0}</td>
-                                                    </tr>
-                                                  )
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'center', fontWeight: 700 }}>
+                                                          {group.totalQty} {group.unitStr}
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'right' }}>
+                                                          <div>${fmtNum(group.latestPrice)}</div>
+                                                          {group.entryCount > 1 && (
+                                                            <div style={{ fontSize: '10px', color: '#64748b' }}>Avg: ${fmtNum(group.avgPrice)}</div>
+                                                          )}
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'right' }}>
+                                                          FC {Number(group.totalAmountFC || 0).toLocaleString('en-US')}
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'right' }}>
+                                                          ${fmtNum(group.totalAmountUSD)}
+                                                        </td>
+                                                        <td style={{ border: '1px solid #DDD', textAlign: 'right', fontWeight: 700, color: '#093170' }}>
+                                                          ${fmtNum(group.totalConvertedUSD)}
+                                                        </td>
+                                                      </tr>
+                                                      <tr>
+                                                        <td colSpan={7} style={{ padding: 0, border: isExpanded ? '1px solid #cbd5e1' : 'none', backgroundColor: '#f8fafc' }}>
+                                                          <Collapse in={isExpanded} timeout="auto" unmountOnExit>
+                                                            <Box sx={{ p: 1.5, pl: 4 }}>
+                                                              <Typography sx={{ fontSize: '11.5px', fontWeight: 700, color: '#30368a', mb: 0.8 }}>
+                                                                Purchase History — {group.displayName} ({group.entryCount} {group.entryCount === 1 ? 'entry' : 'entries'}, newest first)
+                                                              </Typography>
+                                                              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '11.5px', backgroundColor: '#ffffff' }}>
+                                                                <thead>
+                                                                  <tr style={{ backgroundColor: '#e8f1ff' }}>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'left' }}>REF / IP #</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'left' }}>DATE</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'center' }}>QTY</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'right' }}>PRICE ($)</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'right' }}>AMOUNT PAID (FC)</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'right' }}>RATE</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'right' }}>AMOUNT PAID ($)</th>
+                                                                    <th style={{ border: '1px solid #cbd5e1', padding: '5px 8px', textAlign: 'right' }}>TOTAL ($)</th>
+                                                                  </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                  {group.entries.map((entry, idx) => (
+                                                                    <tr key={`${group.groupKey}-entry-${idx}`}>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', fontWeight: 600, color: '#30368a' }}>
+                                                                        {entry.ipRef || '—'}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px' }}>
+                                                                        {entry.date ? dayjs(entry.date).format('DD/MM/YYYY') : '—'}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'center' }}>
+                                                                        {entry.itemQty} {group.unitStr}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'right' }}>
+                                                                        ${fmtNum(entry.itemRate || 0)}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'right' }}>
+                                                                        FC {entry.totalAmountFC !== undefined ? Number(entry.totalAmountFC).toLocaleString('en-US') : 0}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'right' }}>
+                                                                        {entry.Taux !== undefined ? Number(entry.Taux).toLocaleString('en-US') : 0}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'right' }}>
+                                                                        ${fmtNum(entry.totalAmount || 0)}
+                                                                      </td>
+                                                                      <td style={{ border: '1px solid #e2e8f0', padding: '4px 8px', textAlign: 'right', fontWeight: 700 }}>
+                                                                        ${fmtNum(entry.fcConvertToUsdTotal !== undefined ? entry.fcConvertToUsdTotal : (entry.totalAmount || 0))}
+                                                                      </td>
+                                                                    </tr>
+                                                                  ))}
+                                                                </tbody>
+                                                              </table>
+                                                            </Box>
+                                                          </Collapse>
+                                                        </td>
+                                                      </tr>
+                                                    </React.Fragment>
+                                                  );
                                                 })
                                               }
                                             </tbody>

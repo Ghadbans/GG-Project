@@ -7758,3 +7758,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2av: WhatsApp Invoice PDF Optional Cover Letter Inclusion (Rule 194)]` in `scripts/regression-check.js` executing live `generateInvoicePdfBuffer()` checks verifying 2 pages when `includeLetter: true` + `attachedLetter` present, and 1 page when unchecked or empty.
    - Synchronized `3.7.98` (`versionCode 30798`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (339/339 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.98.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.98.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+
+### Rule 195 (v3.7.99 - Enhancement: Group Items by Model with Expandable Purchase History Dropdown in Supplier Information -> `ITEM-SUMMARY`):
+1. **Grouped `ITEM-SUMMARY` Rows & Expandable Nested Purchase History (`src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js`)**:
+   - Grouped duplicate item purchase rows in `SUPPLIER INFORMATION -> ITEM-SUMMARY` (`TabPanel value='3'`) by catalog `itemName._id` first (falling back to normalized `itemName` + `itemDescription` when no catalog `_id` exists), keeping **Overview**, **In-Summary**, **Statement**, and all backend routes untouched.
+   - Displayed one clickable summary row per grouped item/model showing expand/collapse chevron (`▸` / `▾`), item thumbnail (`<ItemThumbnail />`), item name & model/description, **Entries Count** badge (`N entries`), **Total Qty** (with unit), **Last / Avg Price ($)**, **Total Paid (FC)**, **Total Paid ($)**, and **Total ($)** (all summed with `Number.EPSILON` rounding).
+   - Clicking any grouped row expands a clean nested `<Collapse>` sub-table directly underneath listing every individual purchase entry sorted newest-first with `REF / IP #`, `DATE`, `QTY`, `PRICE ($)`, `AMOUNT PAID (FC)`, `RATE`, `AMOUNT PAID ($)`, and `TOTAL ($)`.
+   - Preserved and enhanced the `search4` box to filter smoothly across parent item names, descriptions, dates, and `IP-` reference numbers.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.99`)**:
+   - Added `[Group 2aw: Supplier Information ITEM-SUMMARY Grouping & Expandable Purchase History (Rule 195)]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.99` (`versionCode 30799`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (274 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (341/341 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.99.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.99.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

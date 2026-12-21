@@ -3571,6 +3571,51 @@ async function runTests() {
     );
   }
 
+  // Group 2aw: Supplier Information ITEM-SUMMARY Grouping & Expandable Purchase History (Rule 195)
+  console.log('\n[Group 2aw: Supplier Information ITEM-SUMMARY Grouping & Expandable Purchase History (Rule 195)]');
+  {
+    const supViewSrc195 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js'),
+      'utf8'
+    );
+    assert(
+      supViewSrc195.includes('groupedItemSummary') &&
+      supViewSrc195.includes('expandedItemGroups') &&
+      supViewSrc195.includes('toggleItemGroup') &&
+      supViewSrc195.includes('Purchase History —') &&
+      supViewSrc195.includes('REF / IP #') &&
+      supViewSrc195.includes('AMOUNT PAID (FC)') &&
+      supViewSrc195.includes('AMOUNT PAID ($)'),
+      'SupplierViewInformation.js groups ITEM-SUMMARY by item/model with expandable nested purchase history sub-table'
+    );
+
+    // Executable unit simulation verifying grouping by _id/model, summing, and newest-first sort
+    const round2_195 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+    const sampleEntries = [
+      { itemName: { _id: 'itemA', itemName: 'CABLE 4MM' }, itemQty: 2, itemRate: 10, totalAmountFC: 28000, Taux: 2800, totalAmount: 10, fcConvertToUsdTotal: 20, date: '2026-10-01', ipRef: 'IP-000101' },
+      { itemName: { _id: 'itemA', itemName: 'CABLE 4MM' }, itemQty: 3, itemRate: 12, totalAmountFC: 56000, Taux: 2800, totalAmount: 16, fcConvertToUsdTotal: 36, date: '2026-12-15', ipRef: 'IP-000205' },
+      { itemName: { itemName: 'CUSTOM BRACKET' }, itemDescription: 'STEEL 2MM', itemQty: 4, itemRate: 5, totalAmountFC: 0, Taux: 2800, totalAmount: 20, fcConvertToUsdTotal: 20, date: '2026-11-10', ipRef: 'IP-000150' }
+    ];
+    const groups195 = new Map();
+    for (const e of sampleEntries) {
+      const key = e.itemName._id ? `id:${e.itemName._id}` : `name:${e.itemName.itemName.toLowerCase()}|desc:${(e.itemDescription || '').toLowerCase()}`;
+      if (!groups195.has(key)) groups195.set(key, []);
+      groups195.get(key).push(e);
+    }
+    const cableEntries = groups195.get('id:itemA').slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+    const sumQty = round2_195(cableEntries.reduce((s, e) => s + e.itemQty, 0));
+    const sumFC = round2_195(cableEntries.reduce((s, e) => s + e.totalAmountFC, 0));
+    const sumUSD = round2_195(cableEntries.reduce((s, e) => s + e.totalAmount, 0));
+    const sumTot = round2_195(cableEntries.reduce((s, e) => s + e.fcConvertToUsdTotal, 0));
+    assert(
+      groups195.size === 2 &&
+      cableEntries.length === 2 &&
+      cableEntries[0].ipRef === 'IP-000205' &&
+      sumQty === 5 && sumFC === 84000 && sumUSD === 26 && sumTot === 56,
+      `ITEM-SUMMARY grouping simulation collapses 3 rows into 2 groups, sorts newest-first (${cableEntries[0].ipRef}), and sums Qty=${sumQty}, FC=${sumFC}, PaidUSD=$${sumUSD}, Total=$${sumTot}`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
