@@ -376,6 +376,100 @@ function generateInvoicePdfBuffer(invoice) {
       curFootX += iconSize + iconGap;
       doc.fillColor('#093170').text(webText, curFootX, footY, { lineBreak: false });
 
+      // ── 8. OPTIONAL COVER LETTER PAGE (Rule 194) ──
+      // Included ONLY when invoice.includeLetter === true AND attachedLetter has non-empty content.
+      const letterBody = typeof invoice.attachedLetter === 'string' ? invoice.attachedLetter.trim() : '';
+      if (invoice.includeLetter === true && letterBody.length > 0) {
+        doc.addPage({
+          size: 'A4',
+          margins: { top: 28, bottom: 28, left: 32, right: 32 }
+        });
+
+        // Corporate Header
+        if (fs.existsSync(logoPath)) {
+          try {
+            doc.image(logoPath, 32, 28, { width: 135 });
+          } catch (_) {
+            doc.fillColor('#093170').fontSize(16).font('Helvetica-Bold').text('GLOBAL GATE', 32, 35);
+            doc.fillColor('#64748b').fontSize(8).font('Helvetica').text('GENERAL SERVICES', 32, 53);
+          }
+        } else {
+          doc.fillColor('#093170').fontSize(16).font('Helvetica-Bold').text('GLOBAL GATE', 32, 35);
+          doc.fillColor('#64748b').fontSize(8).font('Helvetica').text('GENERAL SERVICES', 32, 53);
+        }
+
+        doc.fillColor('#093170').fontSize(10).font('Helvetica-Bold').text('GLOBAL GATE SARL', 330, 28, { width: 235, align: 'right' });
+        doc.fillColor('#475569').fontSize(7.5).font('Helvetica')
+          .text('RCCM RCM CD/KWZ/RCCM/22-B-00317', 330, 40, { width: 235, align: 'right' })
+          .text('ID NAT ID NAT 14-H5300N11179P', 330, 50, { width: 235, align: 'right' })
+          .text('AVENUE SALONGO Q/INDUSTRIEL C/MANIKA', 330, 60, { width: 235, align: 'right' })
+          .text('KOLWEZI LUALABA', 330, 70, { width: 235, align: 'right' })
+          .text('DRC', 330, 80, { width: 235, align: 'right' });
+
+        doc.rect(32, 94, 533, 1.4).fill('#30368a');
+
+        // Date right-aligned ("Kolwezi, le DD Month YYYY")
+        const rawDate = new Date(invoice.invoiceDate || invoice.dateField || new Date());
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const longDateStr = !isNaN(rawDate.getTime())
+          ? `${String(rawDate.getDate()).padStart(2, '0')} ${monthNames[rawDate.getMonth()]} ${rawDate.getFullYear()}`
+          : invDate;
+        doc.fillColor('#1e293b').fontSize(9.5).font('Helvetica')
+          .text(`Kolwezi, le ${longDateStr}`, 32, 108, { width: 533, align: 'right' });
+
+        // Recipient block
+        const custCity = (typeof cust === 'object' ? (cust.billingCity || cust.city || '') : '').toUpperCase();
+        let clY = 128;
+        doc.fillColor('#0f172a').fontSize(10).font('Helvetica-Bold').text(`To: ${custName}`, 40, clY, { width: 515 });
+        clY += 14;
+        if (custAddress) {
+          doc.fillColor('#1e293b').fontSize(9.5).font('Helvetica').text(custAddress, 40, clY, { width: 515 });
+          clY += 13;
+        }
+        if (custCity) {
+          doc.fillColor('#1e293b').fontSize(9.5).font('Helvetica').text(custCity, 40, clY, { width: 515 });
+          clY += 13;
+        }
+
+        // Subject line
+        clY += 8;
+        const clSubject = `Subject: Invoice ${invNum}${subject ? ` - ${subject}` : ''}`;
+        doc.fillColor('#30368a').fontSize(10.5).font('Helvetica-Bold')
+          .text(clSubject, 40, clY, { width: 515, underline: true });
+        clY = doc.y + 12;
+
+        // Cover Letter Body
+        doc.fillColor('#333333').fontSize(10).font('Times-Roman')
+          .text(letterBody, 40, clY, { width: 515, align: 'justify', lineGap: 3 });
+
+        // Management Signature
+        let sigY = Math.min(doc.y + 24, 745);
+        if (sigY > 745) {
+          doc.addPage({ size: 'A4', margins: { top: 28, bottom: 28, left: 32, right: 32 } });
+          sigY = 60;
+        }
+        doc.fillColor('#0f172a').fontSize(10).font('Helvetica-Bold')
+          .text('The Management', 40, sigY, { width: 515, align: 'right' });
+        doc.fillColor('#30368a').fontSize(10).font('Helvetica-Bold')
+          .text('GLOBAL GATE SARL', 40, sigY + 14, { width: 515, align: 'right' });
+
+        // Cover Letter Page Footer
+        doc.rect(32, 792, 533, 0.8).fill('#093170');
+        doc.fontSize(7.5).font('Helvetica-Bold');
+        let clFootX = footStartX;
+        drawVectorIcon(emailIconPath, clFootX, footY - 0.5, iconSize, '#093170');
+        clFootX += iconSize + iconGap;
+        doc.fillColor('#093170').text(emailText, clFootX, footY, { lineBreak: false });
+        clFootX += emailW + secGap;
+        drawVectorIcon(phoneIconPath, clFootX, footY - 0.5, iconSize, '#093170');
+        clFootX += iconSize + iconGap;
+        doc.fillColor('#093170').text(phoneText, clFootX, footY, { lineBreak: false });
+        clFootX += phoneW + secGap;
+        drawVectorIcon(webIconPath, clFootX, footY - 0.5, iconSize, '#093170');
+        clFootX += iconSize + iconGap;
+        doc.fillColor('#093170').text(webText, clFootX, footY, { lineBreak: false });
+      }
+
       doc.end();
     } catch (err) {
       reject(err);

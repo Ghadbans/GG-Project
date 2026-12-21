@@ -2086,7 +2086,23 @@ function InvoiceViewAdmin() {
                                           />
                                         </TableCell>
                                         <TableCell sx={{ fontWeight: 700, color: '#0f172a' }}>
-                                          INV-{String(inv.invoiceNumber).padStart(6, '0')}
+                                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.4, alignItems: 'flex-start' }}>
+                                            <span>INV-{String(inv.invoiceNumber).padStart(6, '0')}</span>
+                                            {inv.includeLetter === true && inv.attachedLetter && String(inv.attachedLetter).trim() && (
+                                              <Chip
+                                                size="small"
+                                                label="+ Cover Letter"
+                                                sx={{
+                                                  height: 18,
+                                                  fontSize: '0.66rem',
+                                                  fontWeight: 700,
+                                                  backgroundColor: '#eef2ff',
+                                                  color: '#30368a',
+                                                  border: '1px solid #c7d2fe'
+                                                }}
+                                              />
+                                            )}
+                                          </Box>
                                         </TableCell>
                                         <TableCell sx={{ fontSize: '0.8rem', color: '#64748b' }}>
                                           {inv.dateField || (inv.invoiceDate ? dayjs(inv.invoiceDate).format('DD/MM/YYYY') : '')}

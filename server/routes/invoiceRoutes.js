@@ -124,7 +124,9 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
         adjustment: 1,
         adjustmentNumber: 1,
         shipping: 1,
-        Position: 1
+        Position: 1,
+        includeLetter: 1,
+        attachedLetter: 1
       } : {};
       const filter = {};
       const andConditions = [];

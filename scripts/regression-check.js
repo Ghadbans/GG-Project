@@ -3520,6 +3520,57 @@ async function runTests() {
     );
   }
 
+  // Group 2av: WhatsApp Invoice PDF Optional Cover Letter Inclusion (Rule 194)
+  console.log('\n[Group 2av: WhatsApp Invoice PDF Optional Cover Letter Inclusion (Rule 194)]');
+  {
+    const { generateInvoicePdfBuffer } = require('../server/services/invoicePdfGenerator');
+    const baseInv194 = {
+      invoiceNumber: 2828,
+      invoiceName: 'INV-002828',
+      invoiceDate: '2026-12-16',
+      invoiceDueDate: '2026-12-24',
+      invoiceSubject: 'LAND CRUISER 9762 AT 05',
+      customerName: {
+        customerName: 'AVANT GUARD SECURITY',
+        billingAddress: '2548, R. BAMONE, AV. KAMANYOLA',
+        billingCity: 'DR CONGO LUBUMBASHI'
+      },
+      items: [{ itemName: { itemName: 'LABOR FEES' }, itemQty: 1, itemRate: 500, itemDiscount: 20, itemAmount: 400 }],
+      subTotal: 400,
+      totalInvoice: 400,
+      balanceDue: 400,
+      attachedLetter: 'VEHICLE MAINTENANCE & FAULT REPORT\n1. FLUIDS & FILTERS SERVICED'
+    };
+
+    const countPdfPages = (buf) => {
+      const text = buf.toString('latin1');
+      const matches = text.match(/\/Type\s*\/Page\b/g);
+      return matches ? matches.length : 0;
+    };
+
+    const bufWithout = await generateInvoicePdfBuffer({ ...baseInv194, includeLetter: false });
+    const bufWith = await generateInvoicePdfBuffer({ ...baseInv194, includeLetter: true });
+    const bufEmpty = await generateInvoicePdfBuffer({ ...baseInv194, includeLetter: true, attachedLetter: '   ' });
+
+    const pagesWithout = countPdfPages(bufWithout);
+    const pagesWith = countPdfPages(bufWith);
+    const pagesEmpty = countPdfPages(bufEmpty);
+
+    assert(
+      pagesWithout === 1 && pagesWith === 2 && pagesEmpty === 1 && bufWith.length > bufWithout.length,
+      `generateInvoicePdfBuffer produces 2 pages when includeLetter=true + attachedLetter present (got ${pagesWith}), and 1 page when unchecked (${pagesWithout}) or empty (${pagesEmpty})`
+    );
+
+    const invRouteSrc194 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const invAdminSrc194 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/InvoiceViewAdmin.js'), 'utf8');
+    assert(
+      invRouteSrc194.includes('includeLetter: 1') &&
+      invRouteSrc194.includes('attachedLetter: 1') &&
+      invAdminSrc194.includes('+ Cover Letter'),
+      'invoiceRoutes.js summary projection exposes includeLetter/attachedLetter and InvoiceViewAdmin.js renders "+ Cover Letter" badge in WhatsApp modal'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

@@ -183,6 +183,31 @@ router.post('/send', verifyWhatsAppAccess, async (req, res) => {
       });
     }
 
+    // Rule 194: Hydrate authoritative includeLetter / attachedLetter from DB when missing on client payload
+    try {
+      const invoiceSchema = require('../model/invoiceSchema');
+      const { isValidObjectId } = require('../utils/objectIdUtils');
+      const idsToHydrate = validInvoices
+        .map((inv) => String(inv._id || inv.id || '').trim())
+        .filter((id) => isValidObjectId(id));
+      if (idsToHydrate.length > 0) {
+        const dbDocs = await invoiceSchema
+          .find({ _id: { $in: idsToHydrate } })
+          .select('includeLetter attachedLetter')
+          .lean();
+        const dbMap = new Map(dbDocs.map((d) => [String(d._id), d]));
+        for (const inv of validInvoices) {
+          const dbDoc = dbMap.get(String(inv._id || inv.id || '').trim());
+          if (dbDoc) {
+            if (inv.includeLetter === undefined) inv.includeLetter = Boolean(dbDoc.includeLetter);
+            if (!inv.attachedLetter && dbDoc.attachedLetter) inv.attachedLetter = dbDoc.attachedLetter;
+          }
+        }
+      }
+    } catch (hydrateErr) {
+      console.warn('[InvoiceWhatsApp] Cover letter hydration warning:', hydrateErr.message);
+    }
+
     const payload = {
       invoices: validInvoices,
       templateMessage: (templateMessage || InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE).trim(),
