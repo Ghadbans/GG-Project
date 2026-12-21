@@ -45,6 +45,7 @@ import ProjectFormView2 from '../ProjectView/ProjectFormView2';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { notifyError } from '../../../utils/nonBlockingDialog';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -201,6 +202,8 @@ function MakePurchaseConvertToProject() {
   const [noteInfo, setNoteInfo] = useState("");
   const [estimateDefect, setEstimateDefect] = useState("");
   const [estimateSubject, setEstimateSubject] = useState("");
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState("");
   const [projects, setProject] = useState([]);
   const status = 'Estimated'
   useEffect(() => {
@@ -264,6 +267,8 @@ function MakePurchaseConvertToProject() {
           setNoteInfo(estData.noteInfo || '');
           setEstimateSubject(estData.estimateSubject || '');
           setEstimateDefect(estData.estimateDefect || '');
+          setIncludeLetter(Boolean(estData.includeLetter));
+          setAttachedLetter(estData.attachedLetter || '');
         }
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -599,7 +604,9 @@ function MakePurchaseConvertToProject() {
       Position: 'Second',
       purchaseAmount1,
       purchaseAmount2,
-      status
+      status,
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: attachedLetter || ''
     };
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-purchase`, data);
@@ -611,6 +618,15 @@ function MakePurchaseConvertToProject() {
         setIdInvoice(res.data.data._id)
         // Status update is critical — await it so quotation shows 'Converted'
         try { await handleSubmitStatusUpdate(ReferenceInfo); } catch (e) { console.warn('Status update failed:', e); }
+        // Rule 191: Sync carried cover letter onto the linked Project record
+        if (projectName?._id && (includeLetter || attachedLetter)) {
+          try {
+            await axios.put(`${ENDPOINT_URL}/update-projects/${projectName._id}`, {
+              includeLetter: Boolean(includeLetter),
+              attachedLetter: attachedLetter || ''
+            });
+          } catch (e) { console.warn('Project cover letter sync failed:', e); }
+        }
         // Notification is non-blocking
         try { handleCreateNotification(ReferenceInfo, ReferenceInfoNumber); } catch (e) { console.warn('Notification failed:', e); }
       } else {
@@ -1030,6 +1046,13 @@ function MakePurchaseConvertToProject() {
                       </DragDropContext>
                     </div>
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Project"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

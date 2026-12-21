@@ -43,6 +43,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { toast } from 'react-toastify';
 import db from '../../../dexieDb';
 
@@ -238,6 +239,8 @@ function InvoiceFormClone() {
                              setTerms(res.data.data.terms);
                              setNoteInfo(res.data.data.noteInfo);
                              setActionTaken(res.data.data.actionTaken);
+                             setIncludeLetter(Boolean(res.data.data.includeLetter));
+                             setAttachedLetter(res.data.data.attachedLetter || '');
                            } catch (error) {
                              console.error('Error fetching data:', error);
                            }
@@ -700,6 +703,8 @@ function InvoiceFormClone() {
     }else{
     status = 'Draft'
   }
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [saving,setSaving] = useState('')
     const handleSubmit =async (e)=>{
       e.preventDefault();
@@ -713,7 +718,7 @@ function InvoiceFormClone() {
       const itemsWithoutData = items.map(({ data, contentType, ...rest }) => rest);
       const data = {customerName,invoiceNumber,invoiceDate,invoiceDueDate,invoiceSubject,invoicePurchase,invoiceDefect,
         status,items: itemsWithoutData, subTotal, noteInfo, actionTaken, total, balanceDue, totalW,
-        invoiceName,note,shipping,adjustment,adjustmentNumber,totalInvoice,terms,synced: false
+        invoiceName,note,shipping,adjustment,adjustmentNumber,totalInvoice,terms,includeLetter: Boolean(includeLetter),attachedLetter: attachedLetter || '',synced: false
       }
     if (navigator.onLine) {
       try{
@@ -1515,6 +1520,13 @@ function InvoiceFormClone() {
                     sx={{ width: '60%', backgroundColor:'white' }}       
                 />
       </Grid>
+      <CoverLetterEditor
+        includeLetter={includeLetter}
+        setIncludeLetter={setIncludeLetter}
+        attachedLetter={attachedLetter}
+        setAttachedLetter={setAttachedLetter}
+        documentLabel="Invoice"
+      />
                 <Grid item xs={12}>
                 {
         saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{width:'100%'}}>Save</button> : <p className='btnCustomer6' style={{width:'100%', textAlign:'center'}}>Saving...</p>

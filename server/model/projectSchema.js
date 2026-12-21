@@ -77,6 +77,15 @@ const projectSchema = new Schema(
       trim: true,
       default: ''
     },
+    attachedLetter: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    includeLetter: {
+      type: Boolean,
+      default: false
+    },
     branchId: { type: String, default: 'HQ' }
   },
   {

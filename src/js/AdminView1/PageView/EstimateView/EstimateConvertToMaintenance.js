@@ -44,6 +44,7 @@ import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import ItemThumbnail from '../../../component/ItemThumbnail';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 
 
 
@@ -298,6 +299,8 @@ function EstimateConvertToMaintenance() {
           SetItems(estimate.items || []);
           setSubTotal(estimate.subTotal || 0);
           setTechnicianAssign(estimate.technicianAssign || '');
+          setIncludeLetter(Boolean(estimate.includeLetter));
+          setAttachedLetter(estimate.attachedLetter || '');
         } catch (error) {
           console.error('Error fetching estimate:', error);
         }
@@ -784,6 +787,8 @@ function EstimateConvertToMaintenance() {
     }
   }
 
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -801,7 +806,9 @@ function EstimateConvertToMaintenance() {
       serialNo, status, items, adjustmentNumber, adjustment, totalInvoice, subTotal,
       note, totalLaborFees, laborPercentage, totalDiscount, laborDiscount, laborQty, totalLaborFeesGenerale, synced: false,
       ReferenceName: id,
-      branchId: user?.data?.selectedBranch || 'HQ'
+      branchId: user?.data?.selectedBranch || 'HQ',
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: attachedLetter || ''
     };
     try {
       const res = await axios.post(apiUrl, data);
@@ -1401,6 +1408,13 @@ function EstimateConvertToMaintenance() {
                       </DragDropContext>
                     </div>
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Maintenance Order"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

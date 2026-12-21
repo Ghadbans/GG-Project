@@ -2795,6 +2795,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_beautiful_dnd__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(16069);
 /* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(83818);
 /* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(95236);
+/* harmony import */ var _component_CoverLetterSection__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(94500);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -2817,6 +2818,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -3184,6 +3186,14 @@ function MaintenanceConvertToInvoice() {
     _useState70 = _slicedToArray(_useState69, 2),
     planingInfo = _useState70[0],
     setPlaningInfo = _useState70[1];
+  var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState72 = _slicedToArray(_useState71, 2),
+    includeLetter = _useState72[0],
+    setIncludeLetter = _useState72[1];
+  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState74 = _slicedToArray(_useState73, 2),
+    attachedLetter = _useState74[0],
+    setAttachedLetter = _useState74[1];
   var invoiceName = "INV-" + String(invoiceNumber).padStart(6, '0');
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
@@ -3195,6 +3205,8 @@ function MaintenanceConvertToInvoice() {
           setCustomerName(res.data.data.customerName);
           setServiceNumber(Number(((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.serviceNumber) || ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.serviceNumber) || 0));
           setInvoiceDate(res.data.data.serviceDate);
+          setIncludeLetter(Boolean(res.data.data.includeLetter));
+          setAttachedLetter(res.data.data.attachedLetter || '');
           var maintItems = (res.data.data.items || []).map(item => {
             if (Boolean(item.newDescription && String(item.newDescription).trim() !== '' && (!item.itemName || (typeof item.itemName === 'string' ? item.itemName.trim() === '' : !item.itemName._id && !item.itemName.itemName)))) return item;
             var rateVal = parseFloat(item.itemRate);
@@ -3430,18 +3442,18 @@ function MaintenanceConvertToInvoice() {
     return option._id === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id) && option.typeItem === "Goods";
   }));
   {/** Modal Item Show */}
-  var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState72 = _slicedToArray(_useState71, 2),
-    selectedRowId = _useState72[0],
-    setSelectedRowId = _useState72[1];
-  var _useState73 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState74 = _slicedToArray(_useState73, 2),
-    showModal = _useState74[0],
-    setShowModal = _useState74[1];
   var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState76 = _slicedToArray(_useState75, 2),
-    targetRowId = _useState76[0],
-    setTargetRowId = _useState76[1];
+    selectedRowId = _useState76[0],
+    setSelectedRowId = _useState76[1];
+  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState78 = _slicedToArray(_useState77, 2),
+    showModal = _useState78[0],
+    setShowModal = _useState78[1];
+  var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState80 = _slicedToArray(_useState79, 2),
+    targetRowId = _useState80[0],
+    setTargetRowId = _useState80[1];
   var handleDelete = idRow => {
     setSelectedRowId(idRow);
     setShowModal(true);
@@ -3601,10 +3613,10 @@ function MaintenanceConvertToInvoice() {
     }();
     fetchCustomer();
   }, [customer]);
-  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState78 = _slicedToArray(_useState77, 2),
-    open1 = _useState78[0],
-    setOpen1 = _useState78[1];
+  var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState82 = _slicedToArray(_useState81, 2),
+    open1 = _useState82[0],
+    setOpen1 = _useState82[1];
   var handleOpenBack = e => {
     e.preventDefault();
     setOpen1(true);
@@ -3652,14 +3664,14 @@ function MaintenanceConvertToInvoice() {
       newItemOut: 0
     }) : row));
   };
-  var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState80 = _slicedToArray(_useState79, 2),
-    openItemUpdate = _useState80[0],
-    setOpenItemUpdate = _useState80[1];
-  var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState82 = _slicedToArray(_useState81, 2),
-    idItem = _useState82[0],
-    setIdItem = _useState82[1];
+  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState84 = _slicedToArray(_useState83, 2),
+    openItemUpdate = _useState84[0],
+    setOpenItemUpdate = _useState84[1];
+  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState86 = _slicedToArray(_useState85, 2),
+    idItem = _useState86[0],
+    setIdItem = _useState86[1];
   var handleOpenItemUpdate = /*#__PURE__*/function () {
     var _ref13 = _asyncToGenerator(function* (id) {
       setOpenItemUpdate(true);
@@ -3691,10 +3703,10 @@ function MaintenanceConvertToInvoice() {
       return _ref14.apply(this, arguments);
     };
   }();
-  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState84 = _slicedToArray(_useState83, 2),
-    openAutocomplete2 = _useState84[0],
-    setOpenAutocomplete2 = _useState84[1];
+  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState88 = _slicedToArray(_useState87, 2),
+    openAutocomplete2 = _useState88[0],
+    setOpenAutocomplete2 = _useState88[1];
   var handleOpenOpenAutocomplete2 = e => {
     e.stopPropagation();
     setOpenAutocomplete2(true);
@@ -3706,22 +3718,22 @@ function MaintenanceConvertToInvoice() {
     setItemInformation([...ItemInformation, newItem]);
   };
   {/** Item InFO End */}
-  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState86 = _slicedToArray(_useState85, 2),
-    loading = _useState86[0],
-    setLoading = _useState86[1];
-  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState88 = _slicedToArray(_useState87, 2),
-    loadingOpenModal = _useState88[0],
-    setLoadingOpenModal = _useState88[1];
   var _useState89 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState90 = _slicedToArray(_useState89, 2),
-    loadingOpenModalUpdate = _useState90[0],
-    setLoadingOpenModalUpdate = _useState90[1];
+    loading = _useState90[0],
+    setLoading = _useState90[1];
   var _useState91 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState92 = _slicedToArray(_useState91, 2),
-    ErrorOpenModal = _useState92[0],
-    setErrorOpenModal = _useState92[1];
+    loadingOpenModal = _useState92[0],
+    setLoadingOpenModal = _useState92[1];
+  var _useState93 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState94 = _slicedToArray(_useState93, 2),
+    loadingOpenModalUpdate = _useState94[0],
+    setLoadingOpenModalUpdate = _useState94[1];
+  var _useState95 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState96 = _slicedToArray(_useState95, 2),
+    ErrorOpenModal = _useState96[0],
+    setErrorOpenModal = _useState96[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setOpen1(false);
@@ -3828,10 +3840,10 @@ function MaintenanceConvertToInvoice() {
     };
   }();
   {/** Converted Boolean End */}
-  var _useState93 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState94 = _slicedToArray(_useState93, 2),
-    idInvoice = _useState94[0],
-    setIdInvoice = _useState94[1];
+  var _useState97 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState98 = _slicedToArray(_useState97, 2),
+    idInvoice = _useState98[0],
+    setIdInvoice = _useState98[1];
   var handleCreateNotification = /*#__PURE__*/function () {
     var _ref16 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
       var data = {
@@ -3850,10 +3862,10 @@ function MaintenanceConvertToInvoice() {
       return _ref16.apply(this, arguments);
     };
   }();
-  var _useState95 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState96 = _slicedToArray(_useState95, 2),
-    saving = _useState96[0],
-    setSaving = _useState96[1];
+  var _useState99 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState100 = _slicedToArray(_useState99, 2),
+    saving = _useState100[0],
+    setSaving = _useState100[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref17 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -3885,7 +3897,9 @@ function MaintenanceConvertToInvoice() {
         totalInvoice,
         CheckTvA,
         tax,
-        terms
+        terms,
+        includeLetter: Boolean(includeLetter),
+        attachedLetter: attachedLetter || ''
       };
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/create-invoice"), data);
@@ -4820,7 +4834,13 @@ function MaintenanceConvertToInvoice() {
       width: '60%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_CoverLetterSection__WEBPACK_IMPORTED_MODULE_62__/* .CoverLetterEditor */ .By, {
+    includeLetter: includeLetter,
+    setIncludeLetter: setIncludeLetter,
+    attachedLetter: attachedLetter,
+    setAttachedLetter: setAttachedLetter,
+    documentLabel: "Invoice"
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
@@ -5139,6 +5159,254 @@ function MaintenanceConvertToInvoice() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 94500
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   By: () => (/* binding */ CoverLetterEditor),
+/* harmony export */   Qf: () => (/* binding */ CoverLetterPrintBlock)
+/* harmony export */ });
+/* unused harmony export DEFAULT_COVER_LETTER */
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(71543);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(68864);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(27558);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(844);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_7___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_7__);
+/* harmony import */ var _PrintHeader__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(77438);
+
+
+
+
+var DEFAULT_COVER_LETTER = "Dear Valued Customer,\n\nThank you for giving us the opportunity to provide you with this document for your project.\n\nAt GLOBAL GATE SARL, we pride ourselves on delivering high-quality services and materials tailored to meet your specific needs. Our team has carefully reviewed your requirements, and we are confident that the proposed solution offers the best value and technical excellence.\n\nWe remain at your disposal for any further information or clarification you may require. We look forward to continuing our collaboration.\n\nBest regards,\n\nThe GLOBAL GATE Team";
+
+/**
+ * Reusable Cover Letter Editor (Rule 191)
+ * Renders the "COVER LETTER (Optional)" divider, an optional attach/print checkbox,
+ * and an editable multiline text area when enabled.
+ */
+function CoverLetterEditor(_ref) {
+  var includeLetter = _ref.includeLetter,
+    setIncludeLetter = _ref.setIncludeLetter,
+    attachedLetter = _ref.attachedLetter,
+    setAttachedLetter = _ref.setAttachedLetter,
+    _ref$documentLabel = _ref.documentLabel,
+    documentLabel = _ref$documentLabel === void 0 ? 'Document' : _ref$documentLabel,
+    checkboxLabel = _ref.checkboxLabel;
+  var resolvedLabel = checkboxLabel || "Attach / Print Optional Cover Letter for this ".concat(documentLabel);
+  var handleToggle = checked => {
+    setIncludeLetter(checked);
+    if (checked && (!attachedLetter || !String(attachedLetter).trim())) {
+      setAttachedLetter(DEFAULT_COVER_LETTER);
+    }
+  };
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sx: {
+      mt: 2,
+      mb: 1
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+    orientation: "horizontal",
+    flexItem: true,
+    sx: {
+      fontWeight: 'bold'
+    }
+  }, "COVER LETTER (Optional)")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+      checked: Boolean(includeLetter),
+      onChange: e => handleToggle(e.target.checked),
+      sx: {
+        color: '#30368a',
+        '&.Mui-checked': {
+          color: '#30368a'
+        }
+      }
+    }),
+    label: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 'bold',
+        color: '#30368a'
+      }
+    }, resolvedLabel)
+  })), Boolean(includeLetter) && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    id: "attachedLetter",
+    name: "attachedLetter",
+    multiline: true,
+    rows: 8,
+    value: attachedLetter || '',
+    label: "Cover Letter Content",
+    onChange: e => setAttachedLetter(e.target.value),
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    },
+    placeholder: "Write a professional cover letter for this ".concat(documentLabel.toLowerCase(), "...")
+  })));
+}
+function resolveCustomerField(customerObj, keys) {
+  if (!customerObj) return '';
+  if (typeof customerObj === 'string') return keys.includes('customerName') ? customerObj : '';
+  for (var k of keys) {
+    if (customerObj[k] && typeof customerObj[k] === 'string' && customerObj[k].trim()) {
+      return customerObj[k].trim();
+    }
+  }
+  return '';
+}
+
+/**
+ * Reusable Cover Letter Print / Preview Block (Rule 191)
+ * Renders as a dedicated A4 page (`pageBreakBefore: 'always'`) in print tables/divs
+ * or as a styled screen preview card.
+ */
+function CoverLetterPrintBlock(_ref2) {
+  var _ref2$branchId = _ref2.branchId,
+    branchId = _ref2$branchId === void 0 ? '' : _ref2$branchId,
+    date = _ref2.date,
+    customerName = _ref2.customerName,
+    subjectLine = _ref2.subjectLine,
+    attachedLetter = _ref2.attachedLetter,
+    _ref2$asTableBody = _ref2.asTableBody,
+    asTableBody = _ref2$asTableBody === void 0 ? false : _ref2$asTableBody,
+    _ref2$previewMode = _ref2.previewMode,
+    previewMode = _ref2$previewMode === void 0 ? false : _ref2$previewMode;
+  var letterText = typeof attachedLetter === 'string' ? attachedLetter.trim() : '';
+  if (!letterText) return null;
+  var clientName = resolveCustomerField(customerName, ['customerName', 'Customer', 'companyName', 'name']).toUpperCase();
+  var billingAddress = resolveCustomerField(customerName, ['billingAddress', 'address']).toUpperCase();
+  var billingCity = resolveCustomerField(customerName, ['billingCity', 'city']).toUpperCase();
+  var formattedDate = date ? dayjs__WEBPACK_IMPORTED_MODULE_7___default()(date).format('DD MMMM YYYY') : dayjs__WEBPACK_IMPORTED_MODULE_7___default()().format('DD MMMM YYYY');
+  var innerContent = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: previewMode ? {
+      marginTop: '30px',
+      borderTop: '1px dashed #ccc',
+      paddingTop: '24px',
+      backgroundColor: 'white'
+    } : {
+      padding: '5px 40px',
+      display: 'flex',
+      flexDirection: 'column',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: previewMode ? {
+      padding: '20px',
+      border: '1px solid #eee',
+      borderRadius: '8px',
+      boxShadow: '0 2px 10px rgba(0,0,0,0.05)'
+    } : {}
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      borderBottom: '2px solid #30368a',
+      paddingBottom: '12px',
+      marginBottom: '16px',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_PrintHeader__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    branchId: branchId || ''
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      textAlign: 'right',
+      marginBottom: '12px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontSize: '110%',
+      margin: 0
+    }
+  }, "Kolwezi, le ", formattedDate)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      marginBottom: '12px'
+    }
+  }, clientName && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontSize: '110%',
+      fontWeight: 'bold',
+      margin: '0 0 2px'
+    }
+  }, "To: ", clientName), billingAddress && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontSize: '110%',
+      margin: 0
+    }
+  }, billingAddress), billingCity && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontSize: '110%',
+      margin: 0
+    }
+  }, billingCity)), subjectLine && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      marginBottom: '12px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontSize: '115%',
+      fontWeight: 'bold',
+      textDecoration: 'underline',
+      color: '#30368a',
+      margin: 0
+    }
+  }, "Subject: ", subjectLine)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      whiteSpace: 'pre-wrap',
+      lineHeight: '1.5',
+      fontSize: '110%',
+      color: '#333',
+      textAlign: 'justify',
+      fontFamily: 'serif'
+    }
+  }, letterText), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      marginTop: '24px',
+      paddingTop: '8px',
+      textAlign: 'right'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      fontWeight: 'bold',
+      fontSize: '110%',
+      margin: '0 0 2px'
+    }
+  }, "The Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    style: {
+      color: '#30368a',
+      fontWeight: 'bold',
+      margin: 0
+    }
+  }, "GLOBAL GATE SARL"))));
+  if (asTableBody) {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", {
+      style: {
+        pageBreakBefore: 'always',
+        breakBefore: 'page'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, innerContent)));
+  }
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: previewMode ? {} : {
+      pageBreakBefore: 'always',
+      breakBefore: 'page'
+    }
+  }, innerContent);
+}
+/* unused harmony default export */ var __WEBPACK_DEFAULT_EXPORT__ = ((/* unused pure expression or super */ null && (CoverLetterEditor)));
 
 /***/ },
 

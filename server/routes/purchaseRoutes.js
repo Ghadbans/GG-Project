@@ -284,7 +284,7 @@ Route.route("/create-purchase").post(async (req, res, next) => {
  const { customerName,purchaseNumber,noteInfo,estimateDefect,estimateSubject,
   purchaseName,projectName,description,Position,
   purchaseDate,status,statusInfo,items,purchaseAmount1,
-  purchaseAmount2,Create,ReferenceName,ReferenceName2} = req.body;
+  purchaseAmount2,Create,ReferenceName,ReferenceName2,includeLetter,attachedLetter} = req.body;
   const finalItems = uppercaseItemsList(items);
   try {
     const { isValidObjectId } = require('../utils/objectIdUtils');
@@ -322,6 +322,8 @@ Route.route("/create-purchase").post(async (req, res, next) => {
           projectName, description, noteInfo, estimateDefect, estimateSubject,
           purchaseDate, status, statusInfo, items: finalItems, purchaseAmount1, Position,
           purchaseAmount2, Create, ReferenceName, ReferenceName2,
+          includeLetter: Boolean(includeLetter),
+          attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : '',
           branchId
         });
         break;

@@ -10,6 +10,7 @@ import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { v4 } from 'uuid';
 import { useNavigate } from 'react-router-dom';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
@@ -199,6 +200,8 @@ const ProjectFormView2 = ({ onCreateOption, onClose, onId, onEstimate }) => {
     projectName,
     dateComment
   }
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -218,7 +221,7 @@ const ProjectFormView2 = ({ onCreateOption, onClose, onId, onEstimate }) => {
       description,
       startDate,
       visitDate: invoiceDate,
-      projectNumber, synced: false
+      projectNumber, includeLetter: Boolean(includeLetter), attachedLetter: attachedLetter || '', synced: false
     };
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-projects`, data);
@@ -391,6 +394,13 @@ const ProjectFormView2 = ({ onCreateOption, onClose, onId, onEstimate }) => {
               sx={{ width: '100%', backgroundColor: 'white' }}
             />
           </Grid>
+          <CoverLetterEditor
+            includeLetter={includeLetter}
+            setIncludeLetter={setIncludeLetter}
+            attachedLetter={attachedLetter}
+            setAttachedLetter={setAttachedLetter}
+            documentLabel="Project"
+          />
           <Grid item xs={12}>
             {
               saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

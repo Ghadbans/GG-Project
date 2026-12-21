@@ -197,6 +197,15 @@ const invoiceSchema = new Schema(
       type: String,
       trim: true,
       default: ''
+    },
+    attachedLetter: {
+      type: String,
+      trim: true,
+      default: ''
+    },
+    includeLetter: {
+      type: Boolean,
+      default: false
     }
   },
   {

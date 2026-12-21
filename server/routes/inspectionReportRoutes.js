@@ -51,7 +51,8 @@ router.get('/', async (req, res) => {
         { subject: { $regex: term, $options: 'i' } },
         { customerName: { $regex: term, $options: 'i' } },
         { location: { $regex: term, $options: 'i' } },
-        { preparedBy: { $regex: term, $options: 'i' } }
+        { preparedBy: { $regex: term, $options: 'i' } },
+        { linkedRecordNumber: { $regex: term, $options: 'i' } }
       ];
     }
 
@@ -125,7 +126,10 @@ router.post('/', async (req, res) => {
       photosSection2,
       nextSteps,
       status,
-      createdBy
+      createdBy,
+      linkedModule,
+      linkedRecordId,
+      linkedRecordNumber
     } = req.body;
 
     if (!subject || !subject.trim()) {
@@ -147,6 +151,15 @@ router.post('/', async (req, res) => {
     );
 
     const safeCustomerId = toSafeObjectId(customerId);
+    const ALLOWED_LINKED_MODULES = new Set(['', 'quotation', 'invoice', 'project', 'maintenance']);
+    const normalizedLinkedModule = ALLOWED_LINKED_MODULES.has(String(linkedModule || '').trim().toLowerCase())
+      ? String(linkedModule || '').trim().toLowerCase()
+      : '';
+    const safeLinkedRecordId = normalizedLinkedModule ? toSafeObjectId(linkedRecordId) : null;
+    const safeLinkedRecordNumber = normalizedLinkedModule && safeLinkedRecordId
+      ? String(linkedRecordNumber || '').trim()
+      : '';
+    const finalLinkedModule = normalizedLinkedModule && safeLinkedRecordId ? normalizedLinkedModule : '';
     const authFilter = getAuthorizedBranchFilter(req, branchId);
     const resolvedBranchId = (authFilter && typeof authFilter.branchId === 'string')
       ? authFilter.branchId
@@ -181,6 +194,9 @@ router.post('/', async (req, res) => {
           photosSection2: offloaded.photosSection2,
           nextSteps: nextSteps || 'Upon review and approval of this technical recommendation, Global Gate SARL will submit a detailed quotation covering the required materials, custom fabrications, and installation labor.',
           status: status || 'DRAFT',
+          linkedModule: finalLinkedModule,
+          linkedRecordId: safeLinkedRecordId,
+          linkedRecordNumber: safeLinkedRecordNumber,
           createdBy: createdBy || req.user?.userName || 'GG'
         });
         break;
@@ -232,6 +248,21 @@ router.put('/:id', async (req, res) => {
     }
     if (updates.linkedQuotationId !== undefined) {
       updates.linkedQuotationId = toSafeObjectId(updates.linkedQuotationId);
+    }
+    if (updates.linkedModule !== undefined || updates.linkedRecordId !== undefined || updates.linkedRecordNumber !== undefined) {
+      const ALLOWED_LINKED_MODULES = new Set(['', 'quotation', 'invoice', 'project', 'maintenance']);
+      const rawMod = String(updates.linkedModule || '').trim().toLowerCase();
+      const validMod = ALLOWED_LINKED_MODULES.has(rawMod) ? rawMod : '';
+      const safeRecId = validMod ? toSafeObjectId(updates.linkedRecordId) : null;
+      if (validMod && safeRecId) {
+        updates.linkedModule = validMod;
+        updates.linkedRecordId = safeRecId;
+        updates.linkedRecordNumber = String(updates.linkedRecordNumber || '').trim();
+      } else {
+        updates.linkedModule = '';
+        updates.linkedRecordId = null;
+        updates.linkedRecordNumber = '';
+      }
     }
 
     const updated = await InspectionReport.findByIdAndUpdate(

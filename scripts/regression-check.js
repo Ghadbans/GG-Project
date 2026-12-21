@@ -3282,6 +3282,125 @@ async function runTests() {
     );
   }
 
+  // Group 2as: Inspection Report Optional Module Linking & Cover Letter Carry-Over (Rule 191)
+  console.log('\n[Group 2as: Inspection Report Optional Module Linking & Cover Letter Carry-Over (Rule 191)]');
+  {
+    // 1. Inspection Report Schema & Route optional linking assertions
+    const irSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/inspectionReportSchema.js'), 'utf8');
+    assert(
+      irSchemaSrc.includes('linkedModule:') &&
+      irSchemaSrc.includes("'quotation'") &&
+      irSchemaSrc.includes("'invoice'") &&
+      irSchemaSrc.includes("'project'") &&
+      irSchemaSrc.includes("'maintenance'") &&
+      irSchemaSrc.includes('linkedRecordId:') &&
+      irSchemaSrc.includes('linkedRecordNumber:') &&
+      irSchemaSrc.includes('linkedQuotationId:') &&
+      irSchemaSrc.includes('linkedQuotationNumber:'),
+      'inspectionReportSchema.js defines optional linkedModule/linkedRecordId/linkedRecordNumber while preserving linkedQuotationId/Number'
+    );
+
+    const irRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/inspectionReportRoutes.js'), 'utf8');
+    assert(
+      irRouteSrc.includes('ALLOWED_LINKED_MODULES') &&
+      irRouteSrc.includes('toSafeObjectId(linkedRecordId)') &&
+      irRouteSrc.includes('linkedRecordNumber: { $regex: term') &&
+      irRouteSrc.includes('updates.linkedRecordId = safeRecId'),
+      'inspectionReportRoutes.js sanitizes and persists optional linkedModule/linkedRecordId/linkedRecordNumber on create/update and search'
+    );
+
+    const projRouteSrc191 = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+    assert(
+      projRouteSrc191.includes('req.query.customerId') &&
+      projRouteSrc191.includes('buildCustomerFilter(req.query.customerId)') &&
+      projRouteSrc191.includes('req.body.includeLetter') &&
+      projRouteSrc191.includes('req.body.attachedLetter'),
+      'projectRoutes.js supports ?customerId= filtering and persists includeLetter/attachedLetter on create-project'
+    );
+
+    // 2. Inspection Report UI optional linking assertions
+    const irFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportForm.js'), 'utf8');
+    assert(
+      irFormSrc.includes('Link to Existing Document (Optional)') &&
+      irFormSrc.includes('None — Standalone Report') &&
+      irFormSrc.includes('/estimation?customerId=') &&
+      irFormSrc.includes('/invoice?customerId=') &&
+      irFormSrc.includes('/projects?customerId=') &&
+      irFormSrc.includes('/maintenance?customerId=') &&
+      irFormSrc.includes('linkedModule') &&
+      irFormSrc.includes('linkedRecordId') &&
+      irFormSrc.includes('linkedRecordNumber'),
+      'InspectionReportForm.js fetches all 4 client document types in parallel and renders grouped optional Link to Existing Document selector'
+    );
+
+    const irViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportView.js'), 'utf8');
+    const irPrintSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportPrintView.js'), 'utf8');
+    assert(
+      irViewSrc.includes('getLinkedDocRoute') &&
+      irViewSrc.includes('Linked: ${row.linkedRecordNumber') &&
+      irPrintSrc.includes('getLinkedDocRoute') &&
+      irPrintSrc.includes('Linked: {report.linkedRecordNumber'),
+      'InspectionReportView.js & InspectionReportPrintView.js display clickable Linked document badges navigating to target records'
+    );
+
+    // 3. Cover Letter backend schemas & routes assertions
+    const invSchemaSrc191 = fs.readFileSync(path.join(__dirname, '../server/model/invoiceSchema.js'), 'utf8');
+    const maintSchemaSrc191 = fs.readFileSync(path.join(__dirname, '../server/model/maintenanceSchema.js'), 'utf8');
+    const projSchemaSrc191 = fs.readFileSync(path.join(__dirname, '../server/model/projectSchema.js'), 'utf8');
+    const purSchemaSrc191 = fs.readFileSync(path.join(__dirname, '../server/model/purchaseSchema.js'), 'utf8');
+    assert(
+      invSchemaSrc191.includes('includeLetter:') && invSchemaSrc191.includes('attachedLetter:') &&
+      maintSchemaSrc191.includes('includeLetter:') && maintSchemaSrc191.includes('attachedLetter:') &&
+      projSchemaSrc191.includes('includeLetter:') && projSchemaSrc191.includes('attachedLetter:') &&
+      purSchemaSrc191.includes('includeLetter:') && purSchemaSrc191.includes('attachedLetter:'),
+      'invoiceSchema, maintenanceSchema, projectSchema, and purchaseSchema define optional includeLetter & attachedLetter fields'
+    );
+
+    const invRouteSrc191 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const maintRouteSrc191 = fs.readFileSync(path.join(__dirname, '../server/routes/maintenanceRoutes.js'), 'utf8');
+    const purRouteSrc191 = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+    assert(
+      invRouteSrc191.includes('includeLetter: Boolean(includeLetter)') &&
+      maintRouteSrc191.includes('includeLetter: Boolean(includeLetter)') &&
+      purRouteSrc191.includes('includeLetter: Boolean(includeLetter)'),
+      'invoiceRoutes, maintenanceRoutes, and purchaseRoutes persist includeLetter & attachedLetter on create/update'
+    );
+
+    // 4. Shared CoverLetterSection & all 5 conversion screens + create/edit/view print toggle assertions
+    const coverSectionExists = fs.existsSync(path.join(__dirname, '../src/js/component/CoverLetterSection.js'));
+    assert(coverSectionExists, 'Shared CoverLetterSection.js component exists');
+
+    const convFiles191 = [
+      '../src/js/AdminView1/PageView/EstimateView/EstimateViewConvertToInvoice.js',
+      '../src/js/AdminView1/PageView/EstimateView/EstimateConvertToMaintenance.js',
+      '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceConvertToInvoice.js',
+      '../src/js/AdminView1/PageView/EstimateView/MakePurchaseConvertToProject.js',
+      '../src/js/AdminView1/PageView/PurchasesView/ConvertToInvoice.js'
+    ];
+    for (const rel of convFiles191) {
+      const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+      assert(
+        src.includes('CoverLetterEditor') && src.includes('includeLetter') && src.includes('attachedLetter'),
+        `${path.basename(rel)} carries over editable includeLetter & attachedLetter via CoverLetterEditor`
+      );
+    }
+
+    const viewPrintFiles191 = [
+      '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js',
+      '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceViewInformation.js',
+      '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'
+    ];
+    for (const rel of viewPrintFiles191) {
+      const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+      assert(
+        src.includes('CoverLetterPrintBlock') &&
+        src.includes('printCoverLetter') &&
+        src.includes('Attach / Print Optional Cover Letter'),
+        `${path.basename(rel)} includes optional "Attach / Print Optional Cover Letter" toggle and CoverLetterPrintBlock`
+      );
+    }
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
@@ -3484,6 +3603,70 @@ async function runTests() {
     assert(!ceo.blocked, 'Grant Access manageBankAccounts allows CEO');
     const gg = await runGuard({ _id: '000000000000000000000003', employeeName: 'GG', role: 'USER' });
     assert(!gg.blocked, 'Grant Access manageBankAccounts allows master user GG');
+
+    // Live HTTP verification for Rule 191: Inspection Report standalone & linked CRUD + projects?customerId=
+    console.log('\n[Group 8: Live HTTP Verification — Inspection Report Linking & Customer Projects Filter (Rule 191)]');
+    const fakeLinkedId = new mongoose.Types.ObjectId().toString();
+    const standaloneRes = await request({
+      path: '/endpoint/inspection-reports',
+      method: 'POST',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' }
+    }, JSON.stringify({
+      subject: 'REGRESSION_191_STANDALONE',
+      location: 'TEST SITE',
+      customerName: 'TEST CLIENT',
+      branchId: 'HQ',
+      linkedModule: '',
+      linkedRecordId: null,
+      linkedRecordNumber: ''
+    }));
+    let standaloneJson = null;
+    try { standaloneJson = JSON.parse(standaloneRes.body); } catch (_) {}
+    const createdIrId = standaloneJson?.data?._id;
+    assert(
+      standaloneRes.statusCode === 201 && createdIrId && standaloneJson.data.linkedModule === '' && standaloneJson.data.linkedRecordId === null,
+      `POST /endpoint/inspection-reports allows standalone report without linked document (got ${standaloneRes.statusCode})`
+    );
+
+    if (createdIrId) {
+      const linkUpdRes = await request({
+        path: `/endpoint/inspection-reports/${createdIrId}`,
+        method: 'PUT',
+        headers: { ...authHeaders, 'Content-Type': 'application/json' }
+      }, JSON.stringify({
+        linkedModule: 'invoice',
+        linkedRecordId: fakeLinkedId,
+        linkedRecordNumber: 'INV-002816'
+      }));
+      let linkUpdJson = null;
+      try { linkUpdJson = JSON.parse(linkUpdRes.body); } catch (_) {}
+      assert(
+        linkUpdRes.statusCode === 200 &&
+        linkUpdJson?.data?.linkedModule === 'invoice' &&
+        String(linkUpdJson?.data?.linkedRecordId) === fakeLinkedId &&
+        linkUpdJson?.data?.linkedRecordNumber === 'INV-002816',
+        `PUT /endpoint/inspection-reports/:id saves optional linkedModule/linkedRecordId/linkedRecordNumber (got ${linkUpdRes.statusCode})`
+      );
+
+      // Cleanup test inspection report
+      await request({
+        path: `/endpoint/inspection-reports/${createdIrId}`,
+        method: 'DELETE',
+        headers: authHeaders
+      });
+    }
+
+    const projCustRes = await request({
+      path: `/endpoint/projects?customerId=${fakeLinkedId}&branchId=HQ`,
+      method: 'GET',
+      headers: authHeaders
+    });
+    let projCustJson = null;
+    try { projCustJson = JSON.parse(projCustRes.body); } catch (_) {}
+    assert(
+      projCustRes.statusCode === 200 && projCustJson && Array.isArray(projCustJson.data),
+      `GET /endpoint/projects?customerId=<id> returns 200 OK & array (got ${projCustRes.statusCode})`
+    );
   }
 
   console.log('\n==========================================================');

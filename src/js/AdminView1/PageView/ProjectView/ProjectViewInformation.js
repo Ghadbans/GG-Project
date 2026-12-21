@@ -1,4 +1,5 @@
 import PrintHeader from '../../../component/PrintHeader';
+import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
 import PrintFooter from '../../../component/PrintFooter';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
@@ -9,7 +10,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Collapse, MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, LinearProgress, Stepper, Step, StepLabel, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Tabs, Tab, Menu, Divider } from '@mui/material'
+import { Collapse, MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, FormControlLabel, LinearProgress, Stepper, Step, StepLabel, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Tabs, Tab, Menu, Divider } from '@mui/material'
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { useNavigate, NavLink, useParams, Link, useOutletContext } from 'react-router-dom';
@@ -1130,6 +1131,14 @@ const isItemMatch = (item1, item2) => {
   }
   {/** Comments end */ }
 
+  const [printCoverLetter, setPrintCoverLetter] = useState(false);
+  useEffect(() => {
+    const activeProj = (project || []).find((r) => r._id === id);
+    const carriedPur = (purchase || []).find((p) => p && p.attachedLetter && String(p.attachedLetter).trim());
+    const hasLetter = Boolean((activeProj?.attachedLetter && String(activeProj.attachedLetter).trim()) || carriedPur?.attachedLetter);
+    const shouldInclude = Boolean((activeProj?.includeLetter || carriedPur?.includeLetter) && hasLetter);
+    setPrintCoverLetter(shouldInclude);
+  }, [id, project, purchase]);
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
@@ -1685,6 +1694,20 @@ const isItemMatch = (item1, item2) => {
                               </Badge>
                             </IconButton>
                           </Tooltip>
+                          {((row.attachedLetter && String(row.attachedLetter).trim()) || (purchase || []).some((p) => p?.attachedLetter && String(p.attachedLetter).trim())) && (
+                            <FormControlLabel
+                              sx={{ mr: 1, bgcolor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px', px: 1, py: '1px' }}
+                              control={
+                                <Checkbox
+                                  size="small"
+                                  checked={printCoverLetter}
+                                  onChange={(e) => setPrintCoverLetter(e.target.checked)}
+                                  sx={{ color: '#30368a', '&.Mui-checked': { color: '#30368a' }, p: '3px' }}
+                                />
+                              }
+                              label={<Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#30368a', whiteSpace: 'nowrap' }}>Attach / Print Optional Cover Letter</Typography>}
+                            />
+                          )}
                           <Button
                             aria-controls={open ? 'demo-customized-menu' : undefined}
                             aria-haspopup="true"
@@ -2723,6 +2746,21 @@ const isItemMatch = (item1, item2) => {
                 </td>
               </tr>
             </tbody>
+            {(() => {
+              const activeProj = (project || []).find((r) => r._id === id);
+              const letterBody = printData?.attachedLetter || activeProj?.attachedLetter || '';
+              if (!printCoverLetter || !String(letterBody).trim()) return null;
+              return (
+                <CoverLetterPrintBlock
+                  asTableBody
+                  branchId={printData?.branchId || activeProj?.branchId || ''}
+                  date={printData?.purchaseDate || activeProj?.startDate}
+                  customerName={printData?.customerName || activeProj?.customerName}
+                  subjectLine={`Project ${activeProj ? 'P-' + String(activeProj.projectNumber || 0).padStart(6, '0') + ' - ' + (activeProj.projectName || '') : (printData?.purchaseName || '')}`}
+                  attachedLetter={letterBody}
+                />
+              );
+            })()}
             <tfoot>
               <tr>
                 <td>

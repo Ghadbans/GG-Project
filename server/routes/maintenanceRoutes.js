@@ -408,7 +408,7 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
     visitDate,status,items,itemDescriptionInfo,brand,actionTaken,model,
     warranty,serialNo,defectDescription,adjustment,adjustmentNumber,
     totalInvoice,subTotal,Create,Converted,ReferenceName,
-    includeAssetControl, assetControlReport} = req.body;
+    includeAssetControl, assetControlReport, includeLetter, attachedLetter} = req.body;
 
   if (!isValidCustomer(customerName)) {
     return res.status(400).json({ message: "Customer Name is required." });
@@ -459,7 +459,9 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
       branchId,
       fleetId: req.body.fleetId || null,
       fleetPlateNumber: req.body.fleetPlateNumber || '',
-      fleetVehicleName: req.body.fleetVehicleName || ''
+      fleetVehicleName: req.body.fleetVehicleName || '',
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : ''
     });
     res.json({ data: result, message: "Data successfully added.", status: 200 });
   } catch (error) {
@@ -643,6 +645,13 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
       if (!isValidCustomer(updatePayload.customerName)) {
         delete updatePayload.customerName;
       }
+    }
+
+    if ('includeLetter' in updatePayload) {
+      updatePayload.includeLetter = Boolean(updatePayload.includeLetter);
+    }
+    if ('attachedLetter' in updatePayload) {
+      updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
     }
 
     const result = await maintenanceSchema.findByIdAndUpdate(

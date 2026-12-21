@@ -47,6 +47,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { toast } from 'react-toastify';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from './AssetControlReportSection';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
@@ -806,6 +807,8 @@ function MaintenanceFormView() {
       console.log(error)
     }
   }
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -832,6 +835,8 @@ function MaintenanceFormView() {
        visitDate: visitDate && dayjs.isDayjs(visitDate) ? visitDate.toDate() : (visitDate ? new Date(visitDate) : null), itemDescriptionInfo: itemDescriptionInfo || '', warranty, defectDescription: defectDescription || '', technicianAssign, brand: brand || '', model, serviceName, action, serialNo: serialNo || '', status, items: itemsWithoutData, adjustmentNumber, adjustment, totalInvoice, subTotal,
        note, totalLaborFees, laborPercentage, totalDiscount, laborDiscount, laborQty, totalLaborFeesGenerale, synced: false,
        includeAssetControl, assetControlReport,
+       includeLetter: Boolean(includeLetter),
+       attachedLetter: attachedLetter || '',
        fleetId: selectedFleetVehicle?._id || null,
        fleetPlateNumber: selectedFleetVehicle?.plateNumber || '',
        fleetVehicleName: selectedFleetVehicle ? `${selectedFleetVehicle.carMake} ${selectedFleetVehicle.carModel} (${selectedFleetVehicle.plateNumber})`.trim() : ''
@@ -2104,6 +2109,13 @@ function MaintenanceFormView() {
                     defaultCustomerName={customerName?.customerName || ''}
                     defaultRefNo={serviceName}
                     defaultTechnician={technicianAssign || ''}
+                  />
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Maintenance Order"
                   />
                   <Grid item xs={12}>
                     {

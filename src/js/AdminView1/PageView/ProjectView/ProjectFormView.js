@@ -40,6 +40,7 @@ import Close from '@mui/icons-material/Close';
 import dayjs from 'dayjs';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { toast } from 'react-toastify';
 import { useIsMobile } from '../../../utils/isMobile';
 import { Button, Card } from '@mui/material';
@@ -332,6 +333,8 @@ function ProjectFormView() {
       startDate,
       visitDate,
       projectNumber,
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: attachedLetter || '',
       synced: false
     }
     try {
@@ -349,6 +352,8 @@ function ProjectFormView() {
       }
     }
   }
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [sideBar, setSideBar] = React.useState(true);
   const toggleDrawer = () => {
     setSideBar(!sideBar);
@@ -729,6 +734,13 @@ function ProjectFormView() {
                   <Grid item xs={12}>
                     <SmartTextInput id="description" name="description" value={description} label="Description" multiline rows={3} onChange={(val) => setDescription(val)} sx={{ width: "100%", backgroundColor: "white" }} mode="upper" />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Project"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

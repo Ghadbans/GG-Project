@@ -8,6 +8,7 @@ function branchFilter(req) {
 const { authenticate } = require("../Middleware/auth");
 const { isValidObjectId } = require("../utils/objectIdUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
+const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -82,18 +83,21 @@ var corsOptionsDelegate = function (req, callback) {
 
 Route.route("/projects", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
-    await projectSchema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
-      .then((result) => {
-        res.json({
-          data: result,
-          message: "Data successfully fetched!",
-          status: 200,
-        });
-      })
-      .catch((err) => {
-        return next(err);
+    try {
+      const filter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
+      if (req.query.customerId) {
+        const custFilter = await buildCustomerFilter(req.query.customerId);
+        applyCustomerFilter(filter, custFilter);
+      }
+      const result = await projectSchema.find(filter).sort({ _id: -1 }).lean();
+      res.json({
+        data: result,
+        message: "Data successfully fetched!",
+        status: 200,
       });
+    } catch (err) {
+      return next(err);
+    }
   }
 );
 
@@ -149,6 +153,8 @@ Route.route("/create-projects").post(async (req, res, next) => {
     if (budget !== undefined && budget !== null && budget !== '') createPayload.budget = Number(budget) || 0;
     if (ReferenceName !== undefined) createPayload.ReferenceName = ReferenceName;
     if (ReferenceName2 !== undefined) createPayload.ReferenceName2 = ReferenceName2;
+    if (req.body.includeLetter !== undefined) createPayload.includeLetter = Boolean(req.body.includeLetter);
+    if (req.body.attachedLetter !== undefined) createPayload.attachedLetter = typeof req.body.attachedLetter === 'string' ? req.body.attachedLetter.trim() : '';
 
     const result = await projectSchema.create(createPayload);
     res.json({ data: result, message: "Data successfully added.", status: 200 });

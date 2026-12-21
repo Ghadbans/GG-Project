@@ -173,6 +173,8 @@ const maintenanceSchema= new Schema(
         fleetId: { type: Schema.Types.ObjectId, ref: 'Fleet', default: null },
         fleetPlateNumber: { type: String, trim: true, default: '' },
         fleetVehicleName: { type: String, trim: true, default: '' },
+        attachedLetter: { type: String, trim: true, default: '' },
+        includeLetter: { type: Boolean, default: false },
 },
     {
       collection:"maintenance"

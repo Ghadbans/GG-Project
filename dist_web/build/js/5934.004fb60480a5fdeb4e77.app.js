@@ -1,6 +1,26 @@
 "use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[5934],{
 
+/***/ 3289
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5"
+}), 'Link');
+
+/***/ },
+
 /***/ 45234
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -63,12 +83,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_RequestQuote__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(82574);
 /* harmony import */ var _mui_icons_material_CheckCircleOutline__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(58407);
 /* harmony import */ var _mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(61451);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_15___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_15__);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(71510);
-/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(61667);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_18___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_18__);
+/* harmony import */ var _mui_icons_material_Link__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(3289);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_16___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_16__);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(71510);
+/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(61667);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_19___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_19__);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -96,7 +117,9 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 function InspectionReportPrintView() {
+  var _report$linkedModule;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useNavigate */ .Zp)();
@@ -112,7 +135,7 @@ function InspectionReportPrintView() {
     var fetchReport = /*#__PURE__*/function () {
       var _ref = _asyncToGenerator(function* () {
         try {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(id));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_17__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(id));
           if (res.data && res.data.success) {
             setReport(res.data.data);
           }
@@ -159,13 +182,29 @@ function InspectionReportPrintView() {
       }
     }, "Back to Reports"));
   }
+  var getLinkedDocRoute = (mod, recId) => {
+    if (!mod || !recId) return null;
+    switch (String(mod).toLowerCase()) {
+      case 'quotation':
+        return "/EstimateViewAdminAll/".concat(recId);
+      case 'invoice':
+        return "/InvoiceViewAdminAll/".concat(recId);
+      case 'project':
+        return "/ProjectInfo/".concat(recId);
+      case 'maintenance':
+        return "/MaintenanceViewInformation/".concat(recId);
+      default:
+        return null;
+    }
+  };
+  var linkedRoute = getLinkedDocRoute(report.linkedModule, report.linkedRecordId);
   var handlePrint = () => {
     window.print();
   };
   var handleMarkCompleted = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* () {
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.patch("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/status"), {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.patch("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_17__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/status"), {
           status: 'COMPLETED'
         });
         if (res.data && res.data.success) {
@@ -184,7 +223,7 @@ function InspectionReportPrintView() {
   var handleSendToClient = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.patch("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/status"), {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.patch("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_17__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/status"), {
           status: 'SENT TO CLIENT'
         });
         if (res.data && res.data.success) {
@@ -210,7 +249,7 @@ function InspectionReportPrintView() {
   var handleConvertToQuote = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
       try {
-        yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_16__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/convert-quote"));
+        yield axios__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_17__/* .ENDPOINT_URL */ .m, "/inspection-reports/").concat(report._id, "/convert-quote"));
       } catch (_) {}
       navigate('/EstimateInvoiceForm', {
         state: {
@@ -267,7 +306,18 @@ function InspectionReportPrintView() {
       color: '#30368a',
       borderColor: '#30368a'
     }
-  }, "Edit Report"), report.status !== 'COMPLETED' && report.status !== 'SENT TO CLIENT' && report.status !== 'CONVERTED TO QUOTE' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, "Edit Report"), linkedRoute && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Link__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null),
+    onClick: () => navigate(linkedRoute),
+    sx: {
+      textTransform: 'none',
+      color: '#30368a',
+      borderColor: '#c7d2fe',
+      backgroundColor: '#eef2ff',
+      fontWeight: 700
+    }
+  }, "Linked: ", report.linkedRecordNumber || ((_report$linkedModule = report.linkedModule) === null || _report$linkedModule === void 0 ? void 0 : _report$linkedModule.toUpperCase())), report.status !== 'COMPLETED' && report.status !== 'SENT TO CLIENT' && report.status !== 'CONVERTED TO QUOTE' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     variant: "outlined",
     startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircleOutline__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null),
     onClick: handleMarkCompleted,
@@ -344,7 +394,7 @@ function InspectionReportPrintView() {
       alignItems: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_18___default()),
+    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_19___default()),
     alt: "Global Gate Logo",
     style: {
       maxHeight: '70px',
@@ -440,7 +490,7 @@ function InspectionReportPrintView() {
       fontSize: '11px',
       color: '#1e293b'
     }
-  }, dayjs__WEBPACK_IMPORTED_MODULE_15___default()(report.date).format('MMMM D, YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, dayjs__WEBPACK_IMPORTED_MODULE_16___default()(report.date).format('MMMM D, YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
       display: 'flex'
     }
@@ -506,7 +556,40 @@ function InspectionReportPrintView() {
       color: '#1e293b',
       fontWeight: 700
     }
-  }, report.reportCode)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, report.reportCode)), report.linkedModule && report.linkedRecordId && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    sx: {
+      fontWeight: 700,
+      width: '90px',
+      fontSize: '11px',
+      color: '#093170'
+    }
+  }, "Linked Ref:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Link__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 13
+      }
+    }),
+    size: "small",
+    clickable: Boolean(linkedRoute),
+    onClick: () => {
+      if (linkedRoute) navigate(linkedRoute);
+    },
+    label: "Linked: ".concat(report.linkedRecordNumber || report.linkedModule.toUpperCase()),
+    sx: {
+      height: '20px',
+      fontSize: '9.5px',
+      fontWeight: 700,
+      backgroundColor: '#eef2ff',
+      color: '#30368a',
+      border: '1px solid #c7d2fe',
+      cursor: linkedRoute ? 'pointer' : 'default'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
@@ -606,7 +689,7 @@ function InspectionReportPrintView() {
       justifyContent: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_18__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption || "Figure ".concat(idx + 1),
     style: {
       width: '100%',
@@ -738,7 +821,7 @@ function InspectionReportPrintView() {
       justifyContent: 'center'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_17__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
+    src: (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_18__/* .resolveInspectionPhotoUrl */ .sF)(photo.url),
     alt: photo.caption || "Figure ".concat(idx + 3),
     style: {
       width: '100%',

@@ -1,4 +1,5 @@
 import PrintHeader from '../../../component/PrintHeader';
+import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
 import PrintFooter from '../../../component/PrintFooter';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
@@ -8,7 +9,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import {   MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, LinearProgress, Stepper, Step, StepLabel, Button, Tabs, Tab, Menu, Divider, Card, CardContent, colors, Collapse  } from '@mui/material';
+import {   MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, FormControlLabel, LinearProgress, Stepper, Step, StepLabel, Button, Tabs, Tab, Menu, Divider, Card, CardContent, colors, Collapse  } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import LocalPrintshopIcon from '@mui/icons-material/LocalPrintshop';
@@ -519,6 +520,16 @@ function MaintenanceViewInformation() {
   const handleCloseMenu = () => {
     setAnchorEl(null);
   };
+
+  const [printCoverLetter, setPrintCoverLetter] = useState(false);
+  useEffect(() => {
+    const activeRow = (maintenance || []).find((r) => r._id === id);
+    if (activeRow) {
+      setPrintCoverLetter(Boolean(activeRow.includeLetter && activeRow.attachedLetter && String(activeRow.attachedLetter).trim()));
+    } else {
+      setPrintCoverLetter(false);
+    }
+  }, [id, maintenance]);
 
   const [show, setShow] = useState(1);
   const handleShow = (e) => {
@@ -1211,6 +1222,20 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
                                             </Badge>
                                           </IconButton>
                                         </Tooltip>
+                                        {row.attachedLetter && String(row.attachedLetter).trim() && (
+                                          <FormControlLabel
+                                            sx={{ mr: 1, bgcolor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px', px: 1, py: '1px' }}
+                                            control={
+                                              <Checkbox
+                                                size="small"
+                                                checked={printCoverLetter}
+                                                onChange={(e) => setPrintCoverLetter(e.target.checked)}
+                                                sx={{ color: '#30368a', '&.Mui-checked': { color: '#30368a' }, p: '3px' }}
+                                              />
+                                            }
+                                            label={<Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#30368a', whiteSpace: 'nowrap' }}>Attach / Print Optional Cover Letter</Typography>}
+                                          />
+                                        )}
                                         <Button
                                           aria-controls={open ? 'demo-customized-menu' : undefined}
                                           aria-haspopup="true"
@@ -1840,6 +1865,15 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
                                               </div>
                                             );
                                           })()}
+                                          {printCoverLetter && row.attachedLetter && (
+                                            <CoverLetterPrintBlock
+                                              branchId={row?.branchId || ''}
+                                              date={row.serviceDate}
+                                              customerName={row.customerName}
+                                              subjectLine={`Maintenance ${row.serviceName || 'M-' + String(row.serviceNumber || 0).padStart(6, '0')}${row.itemDescriptionInfo ? ' - ' + String(row.itemDescriptionInfo).toUpperCase() : ''}`}
+                                              attachedLetter={row.attachedLetter}
+                                            />
+                                          )}
                                         </div>
                                       </Box>
                                     </div>

@@ -43,6 +43,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -217,6 +218,8 @@ function MaintenanceConvertToInvoice() {
   const [expensesInfo, setExpensesInfo] = useState([]);
   const [categories, setCategories] = useState([]);
   const [planingInfo, setPlaningInfo] = useState([]);
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
 
   const invoiceName = "INV-" + String(invoiceNumber).padStart(6, '0')
   useEffect(() => {
@@ -227,6 +230,8 @@ function MaintenanceConvertToInvoice() {
         setCustomerName(res.data.data.customerName);
         setServiceNumber(Number(res.data?.data?.serviceNumber || res.data?.serviceNumber || 0));
         setInvoiceDate(res.data.data.serviceDate);
+        setIncludeLetter(Boolean(res.data.data.includeLetter));
+        setAttachedLetter(res.data.data.attachedLetter || '');
         const maintItems = (res.data.data.items || []).map(item => {
           if (Boolean(item.newDescription && String(item.newDescription).trim() !== '' && (!item.itemName || (typeof item.itemName === 'string' ? item.itemName.trim() === '' : !item.itemName._id && !item.itemName.itemName)))) return item;
           const rateVal = parseFloat(item.itemRate);
@@ -826,7 +831,9 @@ function MaintenanceConvertToInvoice() {
       total: 0,
       balanceDue: totalInvoice,
       totalW, actionTaken,
-      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
+      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms,
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: attachedLetter || ''
     }
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-invoice`, data);
@@ -1599,6 +1606,13 @@ function MaintenanceConvertToInvoice() {
                       sx={{ width: '60%', backgroundColor: 'white' }}
                     />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Invoice"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

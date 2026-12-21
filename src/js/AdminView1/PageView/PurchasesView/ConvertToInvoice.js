@@ -43,6 +43,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -213,6 +214,8 @@ function ConvertToInvoice() {
   const [planingInfo, setPlaningInfo] = useState([]);
   const [projectAdvancesSum, setProjectAdvancesSum] = useState(0);
   const [currentCredit, setCurrentCredit] = useState(0);
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
 
   useEffect(() => {
     const fetchPaymentsAndCredit = async () => {
@@ -320,6 +323,20 @@ function ConvertToInvoice() {
         }
         setInvoiceSubject(subject || res.data.data.purchaseName || 'PROJECT CONVERSION');
         setInvoiceDefect(res.data.data.estimateDefect);
+        // Rule 191: Carry over optional cover letter from Purchase Request or linked Project
+        let carriedInclude = Boolean(res.data.data.includeLetter);
+        let carriedLetter = res.data.data.attachedLetter || '';
+        if (!carriedLetter && pId) {
+          try {
+            const projRes = await axios.get(`${ENDPOINT_URL}/get-projects/${pId}`);
+            if (projRes.data?.data && (projRes.data.data.includeLetter || projRes.data.data.attachedLetter)) {
+              carriedInclude = Boolean(projRes.data.data.includeLetter);
+              carriedLetter = projRes.data.data.attachedLetter || '';
+            }
+          } catch (_) {}
+        }
+        setIncludeLetter(carriedInclude);
+        setAttachedLetter(carriedLetter);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -1007,7 +1024,9 @@ function ConvertToInvoice() {
         total: 0,
         balanceDue: totalInvoice,
         totalW,
-        note, Create, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
+        note, Create, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms,
+        includeLetter: Boolean(includeLetter),
+        attachedLetter: attachedLetter || ''
       });
       if (res) {
         // Open Loading View
@@ -1789,6 +1808,13 @@ function ConvertToInvoice() {
                       sx={{ width: '60%', backgroundColor: 'white' }}
                     />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Invoice"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

@@ -120,6 +120,21 @@ const inspectionReportSchema = new mongoose.Schema(
       default: '',
       trim: true
     },
+    linkedModule: {
+      type: String,
+      enum: ['', 'quotation', 'invoice', 'project', 'maintenance'],
+      default: '',
+      trim: true
+    },
+    linkedRecordId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null
+    },
+    linkedRecordNumber: {
+      type: String,
+      default: '',
+      trim: true
+    },
     createdBy: {
       type: String,
       default: 'GG',
@@ -136,5 +151,6 @@ const inspectionReportSchema = new mongoose.Schema(
 inspectionReportSchema.index({ reportCode: 1 });
 inspectionReportSchema.index({ branchId: 1, createdAt: -1 });
 inspectionReportSchema.index({ customerId: 1 });
+inspectionReportSchema.index({ linkedModule: 1, linkedRecordId: 1 });
 
 module.exports = mongoose.model('InspectionReport', inspectionReportSchema);

@@ -613,7 +613,8 @@ Route.route("/create-invoice").post(async (req, res, next) => {
     balanceDue,
     totalW,actionTaken,
     invoiceName,Position,
-    note,Create,shipping,adjustment,adjustmentNumber,totalInvoice,CheckTvA,tax,terms,Ref
+    note,Create,shipping,adjustment,adjustmentNumber,totalInvoice,CheckTvA,tax,terms,Ref,
+    includeLetter, attachedLetter
   } = req.body
   let finalStatus = (status && String(status).trim()) ? status : 'Sent';
   let finalSubject = (invoiceSubject && String(invoiceSubject).trim()) ? invoiceSubject : '';
@@ -709,6 +710,8 @@ Route.route("/create-invoice").post(async (req, res, next) => {
           invoiceName: finalInvName,
           note, Create, shipping: Number(shipping || 0), adjustment, adjustmentNumber,
           totalInvoice: safeTotalInvoice, CheckTvA: Boolean(CheckTvA), tax: Number(tax || 0), terms, Ref,
+          includeLetter: Boolean(includeLetter),
+          attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : '',
           branchId
         });
         break;
@@ -779,6 +782,12 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
     }
     if ('CheckTvA' in updatePayload) {
       updatePayload.CheckTvA = Boolean(updatePayload.CheckTvA);
+    }
+    if ('includeLetter' in updatePayload) {
+      updatePayload.includeLetter = Boolean(updatePayload.includeLetter);
+    }
+    if ('attachedLetter' in updatePayload) {
+      updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
     }
     if ('tax' in updatePayload) {
       updatePayload.tax = Number(updatePayload.tax || 0);

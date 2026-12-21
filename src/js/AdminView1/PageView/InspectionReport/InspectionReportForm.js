@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import { cachedGet } from '../../../utils/apiCache';
 import {
   Box,
   Container,
@@ -60,6 +61,13 @@ function InspectionReportForm() {
   });
   const [status, setStatus] = useState('DRAFT');
 
+  // Optional Module Linking (Rule 191)
+  const [linkedModule, setLinkedModule] = useState('');
+  const [linkedRecordId, setLinkedRecordId] = useState('');
+  const [linkedRecordNumber, setLinkedRecordNumber] = useState('');
+  const [clientDocuments, setClientDocuments] = useState([]);
+  const [loadingClientDocs, setLoadingClientDocs] = useState(false);
+
   // Section 1: Findings (Clean & Empty)
   const [findingsIntro, setFindingsIntro] = useState('');
   const [findings, setFindings] = useState([
@@ -108,6 +116,9 @@ function InspectionReportForm() {
             setCustomerPhone(r.customerPhone || '');
             setBranchId(r.branchId || 'HQ');
             setStatus(r.status || 'DRAFT');
+            setLinkedModule(r.linkedModule || '');
+            setLinkedRecordId(r.linkedRecordId ? String(r.linkedRecordId) : '');
+            setLinkedRecordNumber(r.linkedRecordNumber || '');
             setFindingsIntro(r.findingsIntro || '');
             setFindings(Array.isArray(r.findings) && r.findings.length > 0 ? r.findings : [{ title: '', description: '' }]);
             setPhotosSection1(Array.isArray(r.photosSection1) ? r.photosSection1 : []);
@@ -126,6 +137,109 @@ function InspectionReportForm() {
       fetchReport();
     }
   }, [id, isEditing]);
+
+  // Rule 191: Fetch client's existing Quotations, Invoices, Projects, and Maintenance Orders in parallel
+  useEffect(() => {
+    const cleanId =
+      customerId && String(customerId).trim() && String(customerId).trim() !== 'null' && String(customerId).trim() !== 'undefined'
+        ? String(customerId).trim()
+        : '';
+    if (!cleanId) {
+      setClientDocuments([]);
+      setLoadingClientDocs(false);
+      return;
+    }
+
+    let cancelled = false;
+    const fetchClientDocs = async () => {
+      setLoadingClientDocs(true);
+      try {
+        const [estRes, invRes, projRes, maintRes] = await Promise.all([
+          cachedGet(`${ENDPOINT_URL}/estimation?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/invoice?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/projects?customerId=${encodeURIComponent(cleanId)}`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/maintenance?customerId=${encodeURIComponent(cleanId)}&summary=true`).catch(() => ({ data: { data: [] } }))
+        ]);
+
+        if (cancelled) return;
+
+        const quotations = (estRes?.data?.data || []).map((q) => ({
+          module: 'quotation',
+          groupLabel: 'Quotations (Q-)',
+          id: String(q._id),
+          number: q.estimateName || `Q-${String(q.estimateNumber || 0).padStart(6, '0')}`,
+          title: q.estimateSubject || '',
+          date: q.estimateDate || null,
+          status: q.status || ''
+        }));
+
+        const invoices = (invRes?.data?.data || []).map((inv) => ({
+          module: 'invoice',
+          groupLabel: 'Invoices (INV-)',
+          id: String(inv._id),
+          number: inv.invoiceName || `INV-${String(inv.invoiceNumber || 0).padStart(6, '0')}`,
+          title: inv.invoiceSubject || '',
+          date: inv.invoiceDate || null,
+          status: inv.status || ''
+        }));
+
+        const projects = (projRes?.data?.data || []).map((p) => ({
+          module: 'project',
+          groupLabel: 'Projects (P-)',
+          id: String(p._id),
+          number: `P-${String(p.projectNumber || 0).padStart(6, '0')}`,
+          title: p.projectName || '',
+          date: p.startDate || null,
+          status: p.status || ''
+        }));
+
+        const maintenance = (maintRes?.data?.data || []).map((m) => ({
+          module: 'maintenance',
+          groupLabel: 'Maintenance Orders (M-)',
+          id: String(m._id),
+          number: m.serviceName || `M-${String(m.serviceNumber || 0).padStart(6, '0')}`,
+          title: m.itemDescriptionInfo || m.defectDescription || m.model || '',
+          date: m.serviceDate || null,
+          status: m.status || ''
+        }));
+
+        setClientDocuments([...quotations, ...invoices, ...projects, ...maintenance]);
+      } catch (err) {
+        console.error('Error fetching client documents for linking:', err);
+        if (!cancelled) setClientDocuments([]);
+      } finally {
+        if (!cancelled) setLoadingClientDocs(false);
+      }
+    };
+
+    fetchClientDocs();
+    return () => {
+      cancelled = true;
+    };
+  }, [customerId]);
+
+  const selectedLinkedDoc = useMemo(() => {
+    if (!linkedModule || !linkedRecordId) return null;
+    const found = clientDocuments.find(
+      (d) => d.module === linkedModule && String(d.id) === String(linkedRecordId)
+    );
+    if (found) return found;
+    const groupMap = {
+      quotation: 'Quotations (Q-)',
+      invoice: 'Invoices (INV-)',
+      project: 'Projects (P-)',
+      maintenance: 'Maintenance Orders (M-)'
+    };
+    return {
+      module: linkedModule,
+      groupLabel: groupMap[linkedModule] || 'Linked Document',
+      id: String(linkedRecordId),
+      number: linkedRecordNumber || String(linkedRecordId),
+      title: '',
+      date: null,
+      status: ''
+    };
+  }, [linkedModule, linkedRecordId, linkedRecordNumber, clientDocuments]);
 
   // Section 1: Findings Row Operations
   const handleAddFinding = () => {
@@ -248,6 +362,11 @@ function InspectionReportForm() {
           ? String(customerId).trim()
           : null;
 
+      const cleanLinkedRecordId =
+        linkedModule && linkedRecordId && String(linkedRecordId).trim() && String(linkedRecordId).trim() !== 'null' && String(linkedRecordId).trim() !== 'undefined'
+          ? String(linkedRecordId).trim()
+          : null;
+
       const payload = {
         reportTitle,
         subject,
@@ -260,6 +379,9 @@ function InspectionReportForm() {
         customerPhone,
         branchId,
         status,
+        linkedModule: cleanLinkedRecordId ? linkedModule : '',
+        linkedRecordId: cleanLinkedRecordId,
+        linkedRecordNumber: cleanLinkedRecordId ? linkedRecordNumber : '',
         findingsIntro,
         findings,
         photosSection1: optimizedPhotosSection1,
@@ -444,11 +566,19 @@ function InspectionReportForm() {
                     setCustomerName(name);
                     setCustomerAddress(addr);
                     setCustomerPhone(phone);
+                    if (String(newValue._id) !== String(customerId)) {
+                      setLinkedModule('');
+                      setLinkedRecordId('');
+                      setLinkedRecordNumber('');
+                    }
                   } else {
                     setCustomerId('');
                     setCustomerName('');
                     setCustomerAddress('');
                     setCustomerPhone('');
+                    setLinkedModule('');
+                    setLinkedRecordId('');
+                    setLinkedRecordNumber('');
                   }
                 }}
                 isOptionEqualToValue={(option, value) => option._id === value?._id}
@@ -479,6 +609,79 @@ function InspectionReportForm() {
                 label="Prepared By (Department / Lead)"
                 value={preparedBy}
                 onChange={(e) => setPreparedBy(e.target.value)}
+              />
+            </Grid>
+            {/* Optional Link to Existing Client Document (Rule 191) */}
+            <Grid item xs={12}>
+              <Autocomplete
+                id="link-existing-document-select"
+                options={clientDocuments}
+                loading={loadingClientDocs}
+                disabled={!customerId && !selectedLinkedDoc}
+                groupBy={(option) => option.groupLabel}
+                value={selectedLinkedDoc}
+                onChange={(event, newValue) => {
+                  if (newValue) {
+                    setLinkedModule(newValue.module);
+                    setLinkedRecordId(newValue.id);
+                    setLinkedRecordNumber(newValue.number);
+                  } else {
+                    setLinkedModule('');
+                    setLinkedRecordId('');
+                    setLinkedRecordNumber('');
+                  }
+                }}
+                isOptionEqualToValue={(option, value) =>
+                  option?.module === value?.module && String(option?.id) === String(value?.id)
+                }
+                getOptionLabel={(option) => {
+                  if (!option) return '';
+                  return `${option.number}${option.title ? ` — ${option.title}` : ''}`;
+                }}
+                renderOption={(props, option) => (
+                  <li {...props} key={`${option.module}-${option.id}`}>
+                    <Box sx={{ width: '100%', py: 0.3 }}>
+                      <Typography variant="body2" sx={{ fontWeight: 600, color: '#1e293b' }}>
+                        {option.number}
+                        {option.status ? ` [${option.status}]` : ''}
+                      </Typography>
+                      {(option.title || option.date) && (
+                        <Typography variant="caption" sx={{ color: '#64748b' }}>
+                          {option.title ? `${option.title}` : ''}
+                          {option.title && option.date ? ' · ' : ''}
+                          {option.date ? dayjs(option.date).format('DD/MM/YYYY') : ''}
+                        </Typography>
+                      )}
+                    </Box>
+                  </li>
+                )}
+                noOptionsText={
+                  customerId
+                    ? (loadingClientDocs ? 'Loading client documents...' : 'No Quotations, Invoices, Projects, or Maintenance Orders found for this client')
+                    : 'Select a client first to link an existing document'
+                }
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    size="small"
+                    label="Link to Existing Document (Optional)"
+                    placeholder="None — Standalone Report"
+                    helperText={
+                      selectedLinkedDoc
+                        ? `Linked to ${selectedLinkedDoc.groupLabel}: ${selectedLinkedDoc.number}`
+                        : 'Optional: link this report to an existing Quotation, Invoice, Project, or Maintenance Order for the selected client, or leave blank for a standalone report.'
+                    }
+                    InputProps={{
+                      ...params.InputProps,
+                      endAdornment: (
+                        <>
+                          {loadingClientDocs ? <CircularProgress color="inherit" size={16} /> : null}
+                          {params.InputProps.endAdornment}
+                        </>
+                      )
+                    }}
+                  />
+                )}
               />
             </Grid>
             <Grid item xs={12} sm={3}>

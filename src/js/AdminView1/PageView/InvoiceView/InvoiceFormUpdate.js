@@ -50,6 +50,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";import ItemThumbnail from '../../../component/ItemThumbnail';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { toast } from 'react-toastify';
 import db from '../../../dexieDb';
 
@@ -227,6 +228,8 @@ function InvoiceFormUpdate() {
   const [balanceDue, setBalanceDue] = useState(0);
   const [totalW, setTotalW] = useState("");
   const [ItemInformation, setItemInformation] = useState([]);
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [itemNewQty, setItemNewQty] = useState(0)
   const fetchData = async () => {
     if (navigator.onLine) {
@@ -251,6 +254,8 @@ function InvoiceFormUpdate() {
         setActionTaken(res.data.data.actionTaken);
         setCheckTvA(Boolean(res.data.data.CheckTvA || Number(res.data.data.tax || 0) > 0));
         setTax(Number(res.data.data.tax || 0));
+        setIncludeLetter(Boolean(res.data.data.includeLetter));
+        setAttachedLetter(res.data.data.attachedLetter || '');
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -853,7 +858,7 @@ function InvoiceFormUpdate() {
       status, invoiceDate, invoiceDueDate,
       totalW, invoiceName,
       noteInfo, actionTaken,
-      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms, updateS: false
+      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms, includeLetter: Boolean(includeLetter), attachedLetter: attachedLetter || '', updateS: false
     };
 
     if (navigator.onLine) {
@@ -2128,6 +2133,13 @@ function InvoiceFormUpdate() {
                       sx={{ width: '60%', backgroundColor: 'white' }}
                     />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Invoice"
+                  />
                   <Grid item xs={12}>
                     <button className='btnCustomer6' style={{ width: '100%' }}>Save</button>
                   </Grid>

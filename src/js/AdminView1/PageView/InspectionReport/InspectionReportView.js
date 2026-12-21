@@ -44,6 +44,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import SearchIcon from '@mui/icons-material/Search';
 import AssignmentIcon from '@mui/icons-material/Assignment';
+import LinkIcon from '@mui/icons-material/Link';
 import dayjs from 'dayjs';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectCurrentUser, logOut, setUser } from '../../../features/auth/authSlice';
@@ -246,6 +247,22 @@ function InspectionReportView() {
     }
   };
 
+  const getLinkedDocRoute = (mod, recId) => {
+    if (!mod || !recId) return null;
+    switch (String(mod).toLowerCase()) {
+      case 'quotation':
+        return `/EstimateViewAdminAll/${recId}`;
+      case 'invoice':
+        return `/InvoiceViewAdminAll/${recId}`;
+      case 'project':
+        return `/ProjectInfo/${recId}`;
+      case 'maintenance':
+        return `/MaintenanceViewInformation/${recId}`;
+      default:
+        return null;
+    }
+  };
+
   const getStatusChip = (status, row) => {
     const s = (status || '').toUpperCase();
     switch (s) {
@@ -439,7 +456,33 @@ function InspectionReportView() {
                     <TableRow key={row._id} hover sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                       <TableCell sx={{ color: '#64748b' }}>{index + 1}</TableCell>
                       <TableCell sx={{ fontWeight: 700, color: '#30368a' }}>
-                        {row.reportCode || `IR-${String(row.reportNumber || 0).padStart(4, '0')}`}
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, alignItems: 'flex-start' }}>
+                          <span>{row.reportCode || `IR-${String(row.reportNumber || 0).padStart(4, '0')}`}</span>
+                          {row.linkedModule && row.linkedRecordId && (
+                            <Tooltip title={`Open linked ${row.linkedModule}: ${row.linkedRecordNumber || ''}`}>
+                              <Chip
+                                icon={<LinkIcon sx={{ fontSize: 13 }} />}
+                                label={`Linked: ${row.linkedRecordNumber || row.linkedModule.toUpperCase()}`}
+                                size="small"
+                                clickable
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  const targetRoute = getLinkedDocRoute(row.linkedModule, row.linkedRecordId);
+                                  if (targetRoute) navigate(targetRoute);
+                                }}
+                                sx={{
+                                  height: 20,
+                                  fontSize: '0.7rem',
+                                  fontWeight: 700,
+                                  backgroundColor: '#eef2ff',
+                                  color: '#30368a',
+                                  border: '1px solid #c7d2fe',
+                                  '&:hover': { backgroundColor: '#e0e7ff' }
+                                }}
+                              />
+                            </Tooltip>
+                          )}
+                        </Box>
                       </TableCell>
                       <TableCell sx={{ color: '#334155' }}>
                         {row.date ? dayjs(row.date).format('DD/MM/YYYY') : '-'}

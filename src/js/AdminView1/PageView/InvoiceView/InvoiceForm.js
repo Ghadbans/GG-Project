@@ -51,6 +51,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import db from '../../../dexieDb';
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -805,6 +806,8 @@ function InvoiceForm() {
       console.log(error)
     }
   }
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -841,7 +844,7 @@ function InvoiceForm() {
       balanceDue,
       totalW,
       invoiceName,
-      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms, synced: false
+      note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms, includeLetter: Boolean(includeLetter), attachedLetter: attachedLetter || '', synced: false
     }
     if (navigator.onLine) {
       try {
@@ -1978,6 +1981,13 @@ function InvoiceForm() {
                       sx={{ width: '60%', backgroundColor: 'white' }}
                     />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Invoice"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

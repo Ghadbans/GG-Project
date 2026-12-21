@@ -1,6 +1,7 @@
 import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import PrintHeader from '../../../component/PrintHeader';
+import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
 import PrintFooter from '../../../component/PrintFooter';
 import React, { useEffect, useState, useRef, useMemo } from 'react'
 import SidebarDash from '../../../component/SidebarDash';
@@ -546,6 +547,16 @@ function InvoiceViewAdminAll() {
     onAfterPrint: () => { setPrintLang('en'); setFrTranslations({}); },
     pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
   });
+
+  const [printCoverLetter, setPrintCoverLetter] = useState(false);
+  useEffect(() => {
+    const activeRow = (invoice || []).find((r) => r._id === id);
+    if (activeRow) {
+      setPrintCoverLetter(Boolean(activeRow.includeLetter && activeRow.attachedLetter && String(activeRow.attachedLetter).trim()));
+    } else {
+      setPrintCoverLetter(false);
+    }
+  }, [id, invoice]);
 
   const [printDialogOpen, setPrintDialogOpen] = useState(false);
   const [pendingPrintLang, setPendingPrintLang] = useState('en');
@@ -1328,6 +1339,20 @@ function InvoiceViewAdminAll() {
                                         </Badge>
                                       </IconButton>
                                     </Tooltip>
+                                    {row.attachedLetter && String(row.attachedLetter).trim() && (
+                                      <FormControlLabel
+                                        sx={{ mr: 1, bgcolor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px', px: 1, py: '1px' }}
+                                        control={
+                                          <Checkbox
+                                            size="small"
+                                            checked={printCoverLetter}
+                                            onChange={(e) => setPrintCoverLetter(e.target.checked)}
+                                            sx={{ color: '#30368a', '&.Mui-checked': { color: '#30368a' }, p: '3px' }}
+                                          />
+                                        }
+                                        label={<Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#30368a', whiteSpace: 'nowrap' }}>Attach / Print Optional Cover Letter</Typography>}
+                                      />
+                                    )}
                                     <Button
                                       aria-controls={open ? 'demo-customized-menu' : undefined}
                                       aria-haspopup="true"
@@ -1941,6 +1966,16 @@ function InvoiceViewAdminAll() {
                                             </td>
                                           </tr>
                                         </tbody>
+                                        {printCoverLetter && row.attachedLetter && (
+                                          <CoverLetterPrintBlock
+                                            asTableBody
+                                            branchId={row?.branchId || ''}
+                                            date={row.invoiceDate}
+                                            customerName={row.customerName}
+                                            subjectLine={`Invoice ${row.invoiceName || 'INV-' + String(row.invoiceNumber || 0).padStart(6, '0')}${row.invoiceSubject ? ' - ' + String(row.invoiceSubject).toUpperCase() : ''}`}
+                                            attachedLetter={row.attachedLetter}
+                                          />
+                                        )}
                                         <tfoot>
                                           <tr>
                                             <td>
@@ -2231,6 +2266,16 @@ function InvoiceViewAdminAll() {
                                           <span>www.GlobalGate.sarl</span>
                                         </p>
                                       </span>
+                                      {printCoverLetter && row.attachedLetter && (
+                                        <CoverLetterPrintBlock
+                                          previewMode
+                                          branchId={row?.branchId || ''}
+                                          date={row.invoiceDate}
+                                          customerName={row.customerName}
+                                          subjectLine={`Invoice ${row.invoiceName || 'INV-' + String(row.invoiceNumber || 0).padStart(6, '0')}${row.invoiceSubject ? ' - ' + String(row.invoiceSubject).toUpperCase() : ''}`}
+                                          attachedLetter={row.attachedLetter}
+                                        />
+                                      )}
                                     </div>
                                   </TabPanel>
                                   <TabPanel value="2" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>

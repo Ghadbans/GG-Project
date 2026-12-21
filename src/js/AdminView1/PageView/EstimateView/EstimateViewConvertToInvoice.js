@@ -43,6 +43,7 @@ import numberToWords from 'number-to-words'
 import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -193,6 +194,8 @@ function EstimateViewConvertToInvoice() {
   const [note, setNote] = useState("Thanks For your Business.");
   const [terms, setTerms] = useState("QUOTE VALID FOR 30 DAYS (SUBJECT TO STOCK/MARKET CHANGES). PAYMENT: 40% DEPOSIT / 50% MID-PROJECT / 10% UPON COMPLETION. ALL MATERIAL SALES ARE FINAL. WE ARE NOT RESPONSIBLE FOR LOSS, THEFT, OR DAMAGE CAUSED BY DEFECTIVE PARTS OR EXTERNAL FACTORS.");
   const [sourceBranchId, setSourceBranchId] = useState('');
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [ItemInformation, setItemInformation] = useState([]);
   useEffect(() => {
     const fetchlastNumber = async () => {
@@ -243,6 +246,8 @@ function EstimateViewConvertToInvoice() {
         setEstimateDefect(res.data.data.estimateDefect);
         setShipping(Number(res.data.data.shipping || 0));
         setSourceBranchId(res.data.data.branchId || '');
+        setIncludeLetter(Boolean(res.data.data.includeLetter));
+        setAttachedLetter(res.data.data.attachedLetter || '');
         setAdjustment(res.data.data.adjustment);
         setAdjustmentNumber(Number(res.data?.data?.adjustmentNumber || res.data?.adjustmentNumber || 0));
         setEstimateName(res.data.data.estimateName);
@@ -622,6 +627,8 @@ function EstimateViewConvertToInvoice() {
         invoicePurchase, noteInfo,
         ReferenceName: id,
         branchId: sourceBranchId || user?.data?.selectedBranch || 'HQ',
+        includeLetter: Boolean(includeLetter),
+        attachedLetter: attachedLetter || '',
         items, subTotal, total: 0, balanceDue: totalInvoice,
         totalW, Ref, note, shipping: Number(shipping || 0), adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms
       })
@@ -1420,6 +1427,13 @@ function EstimateViewConvertToInvoice() {
                       sx={{ width: '60%', backgroundColor: 'white' }}
                     />
                   </Grid>
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Invoice"
+                  />
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

@@ -50,6 +50,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { toast } from 'react-toastify';
 import ItemThumbnail from '../../../component/ItemThumbnail';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from './AssetControlReportSection';
+import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { notifyWarning } from '../../../utils/nonBlockingDialog';
 
 
@@ -312,6 +313,8 @@ function MaintenanceUpdateView() {
           setSerialNo(mData.serialNo || "");
           setServiceNumber(mData.serviceNumber || 0);
           setTechnicianAssign(mData.technicianAssign || '');
+          setIncludeLetter(Boolean(mData.includeLetter));
+          setAttachedLetter(mData.attachedLetter || '');
           setCustomerName(mData.customerName || null);
           const sanitizedItems = (mData.items || []).map((item) => {
             let itemNameObj = item.itemName;
@@ -921,6 +924,8 @@ function MaintenanceUpdateView() {
       items: itemsWithoutData, adjustmentNumber, totalInvoice, subTotal,
       note, totalLaborFees, laborPercentage, totalDiscount, laborDiscount, laborQty, totalLaborFeesGenerale, updateS: false,
       includeAssetControl, assetControlReport,
+      includeLetter: Boolean(includeLetter),
+      attachedLetter: attachedLetter || '',
       fleetId: selectedFleetVehicle?._id || null,
       fleetPlateNumber: selectedFleetVehicle?.plateNumber || '',
       fleetVehicleName: selectedFleetVehicle ? `${selectedFleetVehicle.carMake} ${selectedFleetVehicle.carModel} (${selectedFleetVehicle.plateNumber})`.trim() : ''
@@ -956,6 +961,8 @@ function MaintenanceUpdateView() {
   const toggleDrawer = () => {
     setSideBar(!sideBar);
   };
+  const [includeLetter, setIncludeLetter] = useState(false);
+  const [attachedLetter, setAttachedLetter] = useState('');
   const [search2, setSearch2] = useState('');
   const handleSearch2 = (e) => {
     const value = e.target.value
@@ -2434,6 +2441,13 @@ function MaintenanceUpdateView() {
                     defaultCustomerName={customerName?.customerName || ''}
                     defaultRefNo={serviceName}
                     defaultTechnician={technicianAssign || ''}
+                  />
+                  <CoverLetterEditor
+                    includeLetter={includeLetter}
+                    setIncludeLetter={setIncludeLetter}
+                    attachedLetter={attachedLetter}
+                    setAttachedLetter={setAttachedLetter}
+                    documentLabel="Maintenance Order"
                   />
                   <Grid item xs={12}>
                     <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button>

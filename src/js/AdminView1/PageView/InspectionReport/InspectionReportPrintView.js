@@ -17,6 +17,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import LinkIcon from '@mui/icons-material/Link';
 import dayjs from 'dayjs';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
@@ -60,6 +61,24 @@ function InspectionReportPrintView() {
       </Box>
     );
   }
+
+  const getLinkedDocRoute = (mod, recId) => {
+    if (!mod || !recId) return null;
+    switch (String(mod).toLowerCase()) {
+      case 'quotation':
+        return `/EstimateViewAdminAll/${recId}`;
+      case 'invoice':
+        return `/InvoiceViewAdminAll/${recId}`;
+      case 'project':
+        return `/ProjectInfo/${recId}`;
+      case 'maintenance':
+        return `/MaintenanceViewInformation/${recId}`;
+      default:
+        return null;
+    }
+  };
+
+  const linkedRoute = getLinkedDocRoute(report.linkedModule, report.linkedRecordId);
 
   const handlePrint = () => {
     window.print();
@@ -141,6 +160,16 @@ function InspectionReportPrintView() {
           >
             Edit Report
           </Button>
+          {linkedRoute && (
+            <Button
+              variant="outlined"
+              startIcon={<LinkIcon />}
+              onClick={() => navigate(linkedRoute)}
+              sx={{ textTransform: 'none', color: '#30368a', borderColor: '#c7d2fe', backgroundColor: '#eef2ff', fontWeight: 700 }}
+            >
+              Linked: {report.linkedRecordNumber || report.linkedModule?.toUpperCase()}
+            </Button>
+          )}
           {report.status !== 'COMPLETED' && report.status !== 'SENT TO CLIENT' && report.status !== 'CONVERTED TO QUOTE' && (
             <Button
               variant="outlined"
@@ -263,6 +292,27 @@ function InspectionReportPrintView() {
               <Typography sx={{ fontWeight: 700, width: '90px', fontSize: '11px', color: '#093170' }}>Report #:</Typography>
               <Typography sx={{ fontSize: '11px', color: '#1e293b', fontWeight: 700 }}>{report.reportCode}</Typography>
             </Box>
+            {report.linkedModule && report.linkedRecordId && (
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                <Typography sx={{ fontWeight: 700, width: '90px', fontSize: '11px', color: '#093170' }}>Linked Ref:</Typography>
+                <Chip
+                  icon={<LinkIcon sx={{ fontSize: 13 }} />}
+                  size="small"
+                  clickable={Boolean(linkedRoute)}
+                  onClick={() => { if (linkedRoute) navigate(linkedRoute); }}
+                  label={`Linked: ${report.linkedRecordNumber || report.linkedModule.toUpperCase()}`}
+                  sx={{
+                    height: '20px',
+                    fontSize: '9.5px',
+                    fontWeight: 700,
+                    backgroundColor: '#eef2ff',
+                    color: '#30368a',
+                    border: '1px solid #c7d2fe',
+                    cursor: linkedRoute ? 'pointer' : 'default'
+                  }}
+                />
+              </Box>
+            )}
             <Box sx={{ display: 'flex', alignItems: 'center', mt: 0.3 }}>
               <Typography sx={{ fontWeight: 700, width: '90px', fontSize: '11px', color: '#093170' }}>Status:</Typography>
               <Chip
