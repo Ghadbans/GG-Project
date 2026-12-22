@@ -160,6 +160,7 @@ function GrantAccessUpdateView() {
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
+  const [searchByImage, setSearchByImage] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
   const memoBranchOptions = useMemo(() => (Array.isArray(branchOptions) ? branchOptions : []), [branchOptions]);
 
@@ -195,6 +196,7 @@ function GrantAccessUpdateView() {
         const legacyInspectionReportFlag = Boolean(res.data.data.inspectionReport);
         setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
         setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
+        setSearchByImage(Boolean(res.data.data.searchByImage));
         let fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
 
         
@@ -253,6 +255,28 @@ function GrantAccessUpdateView() {
           fetchedModules.splice(delIdx + 1, 0, irEntry);
         } else {
           fetchedModules.push(irEntry);
+        }
+
+        // Rule 198: Ensure Technician-Daily-Report standard CRUD row appears right below Inspection-Report
+        const existingTdrIdx = fetchedModules.findIndex(
+          (m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport'
+        );
+        let tdrEntry = null;
+        if (existingTdrIdx !== -1) {
+          tdrEntry = { ...fetchedModules[existingTdrIdx], moduleName: 'Technician-Daily-Report' };
+          fetchedModules.splice(existingTdrIdx, 1);
+        } else {
+          tdrEntry = {
+            id: 30,
+            moduleName: 'Technician-Daily-Report',
+            access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false }
+          };
+        }
+        const irIdx = fetchedModules.findIndex((m) => m.moduleName === 'Inspection-Report');
+        if (irIdx !== -1) {
+          fetchedModules.splice(irIdx + 1, 0, tdrEntry);
+        } else {
+          fetchedModules.push(tdrEntry);
         }
 
         // Ensure Reports module is present even for old records
@@ -405,7 +429,8 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
       invoiceSignStamp,
       inspectionReport: derivedInspectionFlag,
       posViewAllTerminals,
-      manageBankAccounts
+      manageBankAccounts,
+      searchByImage
     };
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-grantAccess/${id}`, data)
@@ -640,6 +665,17 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                             />
                           }
                           label={`Manage Bank & Mobile Money Accounts & Balances: ${manageBankAccounts ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={searchByImage}
+                              onChange={(e) => setSearchByImage(e.target.checked)}
+                            />
+                          }
+                          label={`Search by Image (Catalog Camera / Upload): ${searchByImage ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

@@ -184,6 +184,8 @@ const MarketingViewAdmin = React.lazy(() => import('./AdminView1/PageView/Market
 const InspectionReportView = React.lazy(() => import('./AdminView1/PageView/InspectionReport/InspectionReportView'))
 const InspectionReportForm = React.lazy(() => import('./AdminView1/PageView/InspectionReport/InspectionReportForm'))
 const InspectionReportPrintView = React.lazy(() => import('./AdminView1/PageView/InspectionReport/InspectionReportPrintView'))
+const TechnicianDailyReportView = React.lazy(() => import('./AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportView'))
+const TechnicianDailyReportForm = React.lazy(() => import('./AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportForm'))
 const SettingsViewAdmin = React.lazy(() => import('./AdminView1/SettingsViewAdmin'))
 const ReportsViewAdmin = React.lazy(() => import('./AdminView1/ReportsViewAdmin'))
 const PaymentView = React.lazy(() => import('./AdminView1/PaymentView'))
@@ -547,6 +549,10 @@ function App() {
             <Route path='InspectionReportForm' element={<InspectionReportForm />}></Route>
             <Route path='InspectionReportForm/:id' element={<InspectionReportForm />}></Route>
             <Route path='InspectionReportPrintView/:id' element={<InspectionReportPrintView />}></Route>
+            {/** Technician Daily Reports */}
+            <Route path='TechnicianDailyReportView' element={<TechnicianDailyReportView />}></Route>
+            <Route path='TechnicianDailyReportForm' element={<TechnicianDailyReportForm />}></Route>
+            <Route path='TechnicianDailyReportForm/:id' element={<TechnicianDailyReportForm />}></Route>
             <Route path='RateViewAdmin' element={<RateViewAdmin />}></Route>
             <Route path='rate' element={<RateViewAdmin />}></Route>
             <Route path='RolePermission' element={<RolePermission />}></Route>

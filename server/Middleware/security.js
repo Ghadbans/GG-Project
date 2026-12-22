@@ -161,7 +161,7 @@ const corsOptions = {
 // 4. Body parsers (tiered)
 // ---------------------------------------------------------------------------
 // Routes that legitimately receive base64 images inside JSON get the large limit.
-const BIG_BODY_PATH = /(image|logo|photo|picture|avatar|profile|company|branch|fleet|inspection|marketing|flyer|publish|template|employee|item)/i;
+const BIG_BODY_PATH = /(image|logo|photo|picture|avatar|profile|company|branch|fleet|inspection|technician-daily-report|search-by-image|marketing|flyer|publish|template|employee|item)/i;
 const WRITE_METHODS = new Set(['POST', 'PUT', 'PATCH']);
 const DEFAULT_LIMIT = '10mb';
 const IMAGE_LIMIT = '50mb';

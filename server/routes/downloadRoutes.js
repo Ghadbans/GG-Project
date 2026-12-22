@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.101';
+const APP_VERSION = '3.7.102';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Feature Release (v3.7.102): Reorganized sidebar under collapsible TECH REPORTS dropdown (Inspection Reports + new Technician Daily Report TDR- module with active-only branch-scoped job picker, multi-day parent linking without mutating parent status/stock/financials, clickable Linked badges, always-mounted multi-page A4 print, and Grant Access CRUD row); added Grant-Access-gated Search by Image (Camera / Upload) via Gemini Vision to Store Item Display and Parts Catalog (Read-Only) with strict Rule 23 price/stock stripping.',
   'Hotfix (v3.7.101): Fixed react-to-print empty content ref error when clicking Print All Expanded in Supplier Information -> ITEM-SUMMARY by moving the dedicated auto-expanded printable container (itemSummaryPrintRef) outside </TabContext> so it remains mounted in the DOM across all tabs.',
-  'Hotfix & Enhancement (v3.7.100): Fixed Supplier Information -> ITEM-SUMMARY multi-page A4 printing so all grouped items auto-expand with full Purchase History without scroll-container clipping, hidden UI controls, and clean corporate header/footer; added 2-sheet Excel (.xlsx) export (Grouped Summary + Full Purchase History) respecting the active search filter.',
-  'Supplier Information Enhancement (v3.7.99): Grouped duplicate item rows by catalog item/model inside Supplier Information -> ITEM-SUMMARY (SupplierViewInformation.js) into one summary row per item showing expand/collapse chevron, item thumbnail & description, entries count badge, Total Qty, Last/Avg Price ($), Total Paid (FC), Total Paid ($), and Total ($); clicking any grouped row expands a nested purchase-history sub-table sorted newest-first with REF / IP #, Date, Qty, Price ($), Amount Paid (FC), Rate, Amount Paid ($), and Total ($).'
+  'Hotfix & Enhancement (v3.7.100): Fixed Supplier Information -> ITEM-SUMMARY multi-page A4 printing so all grouped items auto-expand with full Purchase History without scroll-container clipping, hidden UI controls, and clean corporate header/footer; added 2-sheet Excel (.xlsx) export (Grouped Summary + Full Purchase History) respecting the active search filter.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

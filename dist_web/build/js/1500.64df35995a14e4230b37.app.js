@@ -296,10 +296,14 @@ function GrantAccessUpdateView() {
     _useState24 = _slicedToArray(_useState23, 2),
     manageBankAccounts = _useState24[0],
     setManageBankAccounts = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    branchOptions = _useState26[0],
-    setBranchOptions = _useState26[1];
+    searchByImage = _useState26[0],
+    setSearchByImage = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState28 = _slicedToArray(_useState27, 2),
+    branchOptions = _useState28[0],
+    setBranchOptions = _useState28[1];
   var memoBranchOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => Array.isArray(branchOptions) ? branchOptions : [], [branchOptions]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchBranches = /*#__PURE__*/function () {
@@ -339,6 +343,7 @@ function GrantAccessUpdateView() {
           var legacyInspectionReportFlag = Boolean(res.data.data.inspectionReport);
           setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
           setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
+          setSearchByImage(Boolean(res.data.data.searchByImage));
           var fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
           if (!fetchedModules.find(m => m.moduleName === 'Purchase-Order')) {
             fetchedModules.push({
@@ -419,6 +424,34 @@ function GrantAccessUpdateView() {
             fetchedModules.splice(delIdx + 1, 0, irEntry);
           } else {
             fetchedModules.push(irEntry);
+          }
+
+          // Rule 198: Ensure Technician-Daily-Report standard CRUD row appears right below Inspection-Report
+          var existingTdrIdx = fetchedModules.findIndex(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport');
+          var tdrEntry = null;
+          if (existingTdrIdx !== -1) {
+            tdrEntry = _objectSpread(_objectSpread({}, fetchedModules[existingTdrIdx]), {}, {
+              moduleName: 'Technician-Daily-Report'
+            });
+            fetchedModules.splice(existingTdrIdx, 1);
+          } else {
+            tdrEntry = {
+              id: 30,
+              moduleName: 'Technician-Daily-Report',
+              access: {
+                readM: false,
+                createM: false,
+                viewM: false,
+                editM: false,
+                deleteM: false
+              }
+            };
+          }
+          var irIdx = fetchedModules.findIndex(m => m.moduleName === 'Inspection-Report');
+          if (irIdx !== -1) {
+            fetchedModules.splice(irIdx + 1, 0, tdrEntry);
+          } else {
+            fetchedModules.push(tdrEntry);
           }
 
           // Ensure Reports module is present even for old records
@@ -537,18 +570,18 @@ function GrantAccessUpdateView() {
     updateModule[i].access[type] = !updateModule[i].access[type];
     setModules(updateModule);
   };
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    loading = _useState28[0],
-    setLoading = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState30 = _slicedToArray(_useState29, 2),
-    loadingOpenModal = _useState30[0],
-    setLoadingOpenModal = _useState30[1];
+    loading = _useState30[0],
+    setLoading = _useState30[1];
   var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState32 = _slicedToArray(_useState31, 2),
-    ErrorOpenModal = _useState32[0],
-    setErrorOpenModal = _useState32[1];
+    loadingOpenModal = _useState32[0],
+    setLoadingOpenModal = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState34 = _slicedToArray(_useState33, 2),
+    ErrorOpenModal = _useState34[0],
+    setErrorOpenModal = _useState34[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -624,7 +657,8 @@ function GrantAccessUpdateView() {
         invoiceSignStamp,
         inspectionReport: derivedInspectionFlag,
         posViewAllTerminals,
-        manageBankAccounts
+        manageBankAccounts,
+        searchByImage
       };
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/update-grantAccess/").concat(id), data);
@@ -893,6 +927,17 @@ function GrantAccessUpdateView() {
       onChange: e => setManageBankAccounts(e.target.checked)
     }),
     label: "Manage Bank & Mobile Money Accounts & Balances: ".concat(manageBankAccounts ? 'Granted' : 'Denied')
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    md: 3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      checked: searchByImage,
+      onChange: e => setSearchByImage(e.target.checked)
+    }),
+    label: "Search by Image (Catalog Camera / Upload): ".concat(searchByImage ? 'Granted' : 'Denied')
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,

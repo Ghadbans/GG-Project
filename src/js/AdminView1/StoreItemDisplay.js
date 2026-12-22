@@ -26,6 +26,8 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
+import { canUseItemImageSearch } from '../utils/permissionUtils';
+import CatalogImageSearchControl from '../component/CatalogImageSearchControl';
 import { Close } from '@mui/icons-material';
 import { Add, MailOutline } from '@mui/icons-material';
 import { useDispatch, useSelector } from "react-redux"
@@ -152,18 +154,26 @@ function PointOfSale() {
   }, [dispatch]);
 
   const [grantAccess, setGrantAccess] = useState([]);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  const [imageSearchResult, setImageSearchResult] = useState(null);
   useEffect(() => {
     const fetchNumber = async () => {
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        res.data?.data?.filter((row) => row.userID === user.data.id)
-          .map((row) => setGrantAccess(row.modules))
+        const matched = res.data?.data?.find(
+          (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        if (matched) {
+          setGrantAccessDoc(matched);
+          setGrantAccess(Array.isArray(matched.modules) ? matched.modules : []);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     }
     fetchNumber()
   }, [user])
+  const allowImageSearch = canUseItemImageSearch(user?.data || user, grantAccessDoc);
   const customerInfoC = grantAccess.filter((row) => row.moduleName === "Customer" && row.access.createM === true);
   const customerInfoV = grantAccess.filter((row) => row.moduleName === "Customer" && row.access.viewM === true);
   const customerInfoU = grantAccess.filter((row) => row.moduleName === "Customer" && row.access.editM === true);
@@ -232,6 +242,7 @@ function PointOfSale() {
   }, [page, debouncedSearch])
 
   const handleRefreshSearch = () => {
+    setImageSearchResult(null);
     fetchItem();
   };
 
@@ -239,9 +250,11 @@ function PointOfSale() {
     setPage(newPage);
   }
   const handleSearchChange = (e) => {
+    setImageSearchResult(null);
     setSearch(e.target.value);
     setPage(1)
   }
+  const displayedItems = imageSearchResult ? imageSearchResult.matches : item;
   const [categoryValue, setCategoryValue] = useState('');
 
   const handleCategory = (category) => {
@@ -252,7 +265,7 @@ function PointOfSale() {
   const [openModal, setOpenModal] = useState(false);
 
   const handleOpenModal = (idInfo) => {
-    setSelectedItem(item.filter((row) => row._id === idInfo)[0]);
+    setSelectedItem(displayedItems.filter((row) => row._id === idInfo)[0]);
     setOpenModal(true);
   };
 
@@ -359,18 +372,28 @@ function PointOfSale() {
                 <div>
                   <Grid container spacing={2} component={Paper} sx={{ marginTop: '10px' }}>
                     <Grid item xs={12}>
-                      <TextField
-                        label="Search"
-                        variant='outlined'
-                        value={search}
-                        onChange={handleSearchChange}
-                      />
-                      <button onClick={handleRefreshSearch} className='btnCustomer2'>Refresh Search</button>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+                        <TextField
+                          label="Search"
+                          variant='outlined'
+                          value={search}
+                          onChange={handleSearchChange}
+                        />
+                        <CatalogImageSearchControl
+                          allowed={allowImageSearch}
+                          source="store-display"
+                          activeLabel={imageSearchResult?.detectedLabel || ''}
+                          activeCount={imageSearchResult?.matches?.length || 0}
+                          onMatchesFound={(res) => setImageSearchResult(res)}
+                          onClearMatches={() => setImageSearchResult(null)}
+                        />
+                        <button onClick={handleRefreshSearch} className='btnCustomer2'>Refresh Search</button>
+                      </Box>
                     </Grid>
                     <Grid item xs={12}>
                       <div style={{ height: '540px', overflow: 'hidden', overflowY: 'scroll', padding: '10px' }}>
                         <Grid container spacing={2}>
-                          {item?.map((row) => (
+                          {displayedItems?.map((row) => (
                             <Grid item xs={4} key={row._id}>
                               <Card>
                                 <CardMedia

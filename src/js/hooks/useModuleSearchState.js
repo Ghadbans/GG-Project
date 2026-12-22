@@ -40,6 +40,7 @@ const ROUTE_MODULE_PREFIXES = [
   { prefix: '/Recurring', module: 'recurringInvoice' },
   { prefix: '/Retainer', module: 'retainerInvoice' },
   { prefix: '/InspectionReport', module: 'inspectionReport' },
+  { prefix: '/TechnicianDailyReport', module: 'technicianDailyReport' },
   { prefix: '/Block', module: 'blockFactory' },
   { prefix: '/WorkerPaymentView', module: 'blockFactory' },
   { prefix: '/AdminHome', module: 'dashboard' },

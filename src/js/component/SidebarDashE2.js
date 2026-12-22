@@ -6,7 +6,10 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import PaymentIcon from '@mui/icons-material/Payment';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import ContactsIcon from '@mui/icons-material/Contacts';
-import { Divider, ListItemButton, ListItemIcon, ListItemText, ListSubheader, makeStyles } from '@mui/material';
+import { Collapse, Divider, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader } from '@mui/material';
+import ExpandLess from '@mui/icons-material/ExpandLess';
+import ExpandMore from '@mui/icons-material/ExpandMore';
+import BuildCircleIcon from '@mui/icons-material/BuildCircle';
 import SidebarDash from './SidebarDash';
 import GroupsIcon from '@mui/icons-material/Groups';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -36,6 +39,13 @@ function SidebarDashE2({ onView, isSubmenu }) {
   const isNestedSubmenu = Boolean(isSubmenu || onView);
   const [view2, setView] = useState(0);
   const [show1, setShow1] = useState(1);
+  const isTechReportsRoute = /^\/(InspectionReport|TechnicianDailyReport)/i.test(location.pathname || '');
+  const [techReportsOpen, setTechReportsOpen] = useState(isTechReportsRoute);
+  useEffect(() => {
+    if (isTechReportsRoute) {
+      setTechReportsOpen(true);
+    }
+  }, [isTechReportsRoute]);
   const handleShow = (e) => {
     setShow1(e);
     setView(e);
@@ -108,6 +118,9 @@ function SidebarDashE2({ onView, isSubmenu }) {
   const hasMarketingAccess = user.data?.userName === 'GG' || Boolean(grantAccessDoc?.marketing) || MarketingInfo.length > 0;
   const inspectionReportRow = grantAccess.find((row) => String(row?.moduleName || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "inspectionreport");
   const hasInspectionReportAccess = user.data?.userName === 'GG' || (inspectionReportRow ? Boolean(inspectionReportRow.access?.readM) : Boolean(grantAccessDoc?.inspectionReport));
+  const techDailyReportRow = grantAccess.find((row) => String(row?.moduleName || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "techniciandailyreport");
+  const hasTechDailyReportAccess = user.data?.userName === 'GG' || Boolean(techDailyReportRow?.access?.readM);
+  const hasTechReportsAccess = hasInspectionReportAccess || hasTechDailyReportAccess;
   const RateInfo = grantAccess.filter((row) => row.moduleName === "Rate" && row.access.readM === true);
   const EmployeeInfo = grantAccess.filter((row) => row.moduleName === "Employee" && row.access.readM === true);
   const FleetInfo = grantAccess.filter((row) => row.moduleName === "Fleet Management" && row.access.readM === true);
@@ -137,13 +150,58 @@ function SidebarDashE2({ onView, isSubmenu }) {
               <ListItemText primary="Marketing" />
             </ListItemButton>
           )}
-          {hasInspectionReportAccess && (
-            <ListItemButton disabled={loadingAccess} sx={{ color: 'gray' }} component={NavLink} to="/InspectionReportView" onClick={handleNavClick} style={isActive('/InspectionReportView') ? { backgroundColor: '#30368a', color: 'white' } : null}>
-              <ListItemIcon sx={{ color: 'gray' }} style={isActive('/InspectionReportView') ? { backgroundColor: '#30368a', color: 'white' } : null}>
-                <AssignmentIcon />
-              </ListItemIcon>
-              <ListItemText primary="Inspection Report" />
-            </ListItemButton>
+          {hasTechReportsAccess && (
+            <>
+              <ListItemButton
+                disabled={loadingAccess}
+                sx={{ color: 'gray' }}
+                onClick={() => setTechReportsOpen((prev) => !prev)}
+                style={isTechReportsRoute ? { backgroundColor: 'rgba(48, 54, 138, 0.1)', color: '#30368a', fontWeight: 700 } : null}
+              >
+                <ListItemIcon sx={{ color: isTechReportsRoute ? '#30368a' : 'gray' }}>
+                  <AssignmentIcon />
+                </ListItemIcon>
+                <ListItemText
+                  primary="TECH REPORTS"
+                  primaryTypographyProps={{ fontWeight: 600, fontSize: '0.88rem' }}
+                />
+                {techReportsOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+              </ListItemButton>
+              <Collapse in={techReportsOpen} timeout="auto" unmountOnExit>
+                <List component="div" disablePadding>
+                  {hasInspectionReportAccess && (
+                    <ListItemButton
+                      disabled={loadingAccess}
+                      sx={{ pl: 4, color: 'gray' }}
+                      component={NavLink}
+                      to="/InspectionReportView"
+                      onClick={handleNavClick}
+                      style={/^\/InspectionReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}
+                    >
+                      <ListItemIcon sx={{ minWidth: 34, color: 'gray' }} style={/^\/InspectionReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}>
+                        <AssignmentIcon fontSize="small" />
+                      </ListItemIcon>
+                      <ListItemText primary="Inspection Reports" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                    </ListItemButton>
+                  )}
+                  {hasTechDailyReportAccess && (
+                    <ListItemButton
+                      disabled={loadingAccess}
+                      sx={{ pl: 4, color: 'gray' }}
+                      component={NavLink}
+                      to="/TechnicianDailyReportView"
+                      onClick={handleNavClick}
+                      style={/^\/TechnicianDailyReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}
+                    >
+                      <ListItemIcon sx={{ minWidth: 34, color: 'gray' }} style={/^\/TechnicianDailyReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}>
+                        <BuildCircleIcon fontSize="small" />
+                      </ListItemIcon>
+                      <ListItemText primary="Technician Daily Report" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                    </ListItemButton>
+                  )}
+                </List>
+              </Collapse>
+            </>
           )}
           <ListItemButton disabled={loadingAccess || (user.data?.userName !== 'GG' && RateInfo.length === 0)} sx={{ color: 'gray' }} component={NavLink} to="/RateViewAdmin" onClick={handleNavClick} style={isActive('/RateViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>
             <ListItemIcon sx={{ color: 'gray' }} style={isActive('/RateViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>

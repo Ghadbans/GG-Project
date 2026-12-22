@@ -20,6 +20,7 @@ export function normalizeModuleName(name = '') {
   if (n === 'dailyexpense' || n === 'dailyexpenses' || n === 'expenses' || n === 'expense') return 'expenses';
   if (n === 'deliverynote' || n === 'deliverynotes') return 'delivery-note';
   if (n === 'inspectionreport' || n === 'inspectionreports') return 'inspection-report';
+  if (n === 'techniciandailyreport' || n === 'techniciandailyreports' || n === 'tdr') return 'technician-daily-report';
   return name.trim();
 }
 
@@ -225,6 +226,11 @@ const ROUTE_PERMISSION_MAP = [
   { pattern: /^\/inspectionreportprintview/i, module: 'Inspection-Report', action: 'view' },
   { pattern: /^\/inspectionreportview/i, module: 'Inspection-Report', action: 'read' },
 
+  // Technician Daily Reports (Rule 198)
+  { pattern: /^\/techniciandailyreportform\/.+/i, module: 'Technician-Daily-Report', action: 'edit' },
+  { pattern: /^\/techniciandailyreportform/i, module: 'Technician-Daily-Report', action: 'create' },
+  { pattern: /^\/techniciandailyreportview/i, module: 'Technician-Daily-Report', action: 'read' },
+
   // Settings & Access Control
   { pattern: /^\/rolepermission/i, module: 'Grant-Access', action: 'read', ggOnly: true },
   { pattern: /^\/grantaccess/i, module: 'Grant-Access', action: 'read', ggOnly: true },
@@ -326,4 +332,55 @@ export function getInspectionReportPermissions(user, grantAccessDoc = null) {
     canEdit: fallbackAllow,
     canDelete: fallbackAllow
   };
+}
+
+/**
+ * Resolve granular CRUD permissions for the Technician Daily Report (TDR-) module (Rule 198).
+ * - Master account GG always has full access.
+ * - All other users are strictly governed by the `Technician-Daily-Report` row in Grant Access.
+ */
+export function getTechnicianDailyReportPermissions(user, grantAccessDoc = null) {
+  if (!user) {
+    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+  }
+  const userName = user.userName || user.data?.userName || '';
+  if (userName === 'GG') {
+    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true };
+  }
+
+  const modulesList = Array.isArray(grantAccessDoc)
+    ? grantAccessDoc
+    : (Array.isArray(grantAccessDoc?.modules) ? grantAccessDoc.modules : []);
+
+  const tdrMod = modulesList.find(
+    (m) => normalizeModuleName(m?.moduleName || m?.name || '').toLowerCase() === 'technician-daily-report'
+  );
+
+  if (tdrMod && tdrMod.access) {
+    return {
+      canRead: Boolean(tdrMod.access.readM),
+      canCreate: Boolean(tdrMod.access.createM),
+      canView: Boolean(tdrMod.access.viewM),
+      canEdit: Boolean(tdrMod.access.editM),
+      canDelete: Boolean(tdrMod.access.deleteM)
+    };
+  }
+
+  return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+}
+
+/**
+ * Resolve Search by Image (Camera / Upload) permission for Store Item Display & Parts Catalog (Rule 198).
+ * - Master account GG and Admin default to allowed unless explicitly denied (GG always allowed).
+ * - All other users require `searchByImage === true` in Grant Access.
+ */
+export function canUseItemImageSearch(user, grantAccessDoc = null) {
+  if (!user) return false;
+  const userName = user.userName || user.data?.userName || '';
+  if (userName === 'GG') return true;
+  if (grantAccessDoc && !Array.isArray(grantAccessDoc) && typeof grantAccessDoc.searchByImage === 'boolean') {
+    return grantAccessDoc.searchByImage;
+  }
+  const roleUpper = String(user.role || user.data?.role || '').trim().toUpperCase();
+  return roleUpper === 'ADMIN';
 }

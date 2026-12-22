@@ -1,5 +1,30 @@
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[5754],{
 
+/***/ 59086
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRuntime.jsx)("circle", {
+  cx: "12",
+  cy: "12",
+  r: "3.2"
+}, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5"
+}, "1")], 'PhotoCamera');
+
+/***/ },
+
 /***/ 87393
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -782,14 +807,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(46986);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(71510);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(37402);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(32005);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(65821);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(40301);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(20453);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_40__);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(95236);
+/* harmony import */ var _utils_permissionUtils__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(13266);
+/* harmony import */ var _component_CatalogImageSearchControl__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(81957);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(32005);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(65821);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_42___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_42__);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(95236);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -810,6 +837,8 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
+
 
 
 
@@ -968,10 +997,10 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay
   };
 });
 function PointOfSale() {
-  var _ref12, _selectedItem$itemSel;
+  var _imageSearchResult$ma, _ref12, _selectedItem$itemSel;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_36__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_36__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_37__/* .selectCurrentUser */ .xu);
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_38__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_38__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
@@ -981,7 +1010,7 @@ function PointOfSale() {
             var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_37__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -1003,13 +1032,28 @@ function PointOfSale() {
     _useState2 = _slicedToArray(_useState, 2),
     grantAccess = _useState2[0],
     setGrantAccess = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState4 = _slicedToArray(_useState3, 2),
+    grantAccessDoc = _useState4[0],
+    setGrantAccessDoc = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState6 = _slicedToArray(_useState5, 2),
+    imageSearchResult = _useState6[0],
+    setImageSearchResult = _useState6[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
         try {
           var _res$data;
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
+          var matched = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
+            var _user$data, _user$data2;
+            return row.userID === (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
+          });
+          if (matched) {
+            setGrantAccessDoc(matched);
+            setGrantAccess(Array.isArray(matched.modules) ? matched.modules : []);
+          }
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -1020,13 +1064,14 @@ function PointOfSale() {
     }();
     fetchNumber();
   }, [user]);
+  var allowImageSearch = (0,_utils_permissionUtils__WEBPACK_IMPORTED_MODULE_36__/* .canUseItemImageSearch */ .wn)((user === null || user === void 0 ? void 0 : user.data) || user, grantAccessDoc);
   var customerInfoC = grantAccess.filter(row => row.moduleName === "Customer" && row.access.createM === true);
   var customerInfoV = grantAccess.filter(row => row.moduleName === "Customer" && row.access.viewM === true);
   var customerInfoU = grantAccess.filter(row => row.moduleName === "Customer" && row.access.editM === true);
   var customerInfoD = grantAccess.filter(row => row.moduleName === "Customer" && row.access.deleteM === true);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_37__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_39__/* .logOut */ .je)());
     navigate('/');
   };
   var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
@@ -1065,22 +1110,22 @@ function PointOfSale() {
   }, {
     name: "OTHERS"
   }];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState4 = _slicedToArray(_useState3, 2),
-    item = _useState4[0],
-    SetItems = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState6 = _slicedToArray(_useState5, 2),
-    page = _useState6[0],
-    setPage = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState8 = _slicedToArray(_useState7, 2),
-    search = _useState8[0],
-    setSearch = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    item = _useState8[0],
+    SetItems = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState0 = _slicedToArray(_useState9, 2),
-    debouncedSearch = _useState0[0],
-    setDebouncedSearch = _useState0[1];
+    page = _useState0[0],
+    setPage = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState10 = _slicedToArray(_useState1, 2),
+    search = _useState10[0],
+    setSearch = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState12 = _slicedToArray(_useState11, 2),
+    debouncedSearch = _useState12[0],
+    setDebouncedSearch = _useState12[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var handler = setTimeout(() => {
       setDebouncedSearch(search);
@@ -1089,18 +1134,18 @@ function PointOfSale() {
       clearTimeout(handler);
     };
   }, [search]);
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState10 = _slicedToArray(_useState1, 2),
-    totalPages = _useState10[0],
-    setTotalPages = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
-    _useState12 = _slicedToArray(_useState11, 2),
-    loadingData = _useState12[0],
-    setLoadingData = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState14 = _slicedToArray(_useState13, 2),
-    rate = _useState14[0],
-    setRate = _useState14[1];
+    totalPages = _useState14[0],
+    setTotalPages = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    _useState16 = _slicedToArray(_useState15, 2),
+    loadingData = _useState16[0],
+    setLoadingData = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState18 = _slicedToArray(_useState17, 2),
+    rate = _useState18[0],
+    setRate = _useState18[1];
   var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/item");
   var fetchItem = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* () {
@@ -1124,46 +1169,49 @@ function PointOfSale() {
     fetchItem();
   }, [page, debouncedSearch]);
   var handleRefreshSearch = () => {
+    setImageSearchResult(null);
     fetchItem();
   };
   var handlePageChange = (e, newPage) => {
     setPage(newPage);
   };
   var handleSearchChange = e => {
+    setImageSearchResult(null);
     setSearch(e.target.value);
     setPage(1);
   };
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState16 = _slicedToArray(_useState15, 2),
-    categoryValue = _useState16[0],
-    setCategoryValue = _useState16[1];
+  var displayedItems = imageSearchResult ? imageSearchResult.matches : item;
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    categoryValue = _useState20[0],
+    setCategoryValue = _useState20[1];
   var handleCategory = category => {
     setCategoryValue(category);
   };
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState18 = _slicedToArray(_useState17, 2),
-    selectedItem = _useState18[0],
-    setSelectedItem = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState20 = _slicedToArray(_useState19, 2),
-    openModal = _useState20[0],
-    setOpenModal = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState22 = _slicedToArray(_useState21, 2),
+    selectedItem = _useState22[0],
+    setSelectedItem = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    openModal = _useState24[0],
+    setOpenModal = _useState24[1];
   var handleOpenModal = idInfo => {
-    setSelectedItem(item.filter(row => row._id === idInfo)[0]);
+    setSelectedItem(displayedItems.filter(row => row._id === idInfo)[0]);
     setOpenModal(true);
   };
   var handleCloseModal = () => {
     setOpenModal(false);
     setSelectedItem(null);
   };
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState22 = _slicedToArray(_useState21, 2),
-    cart = _useState22[0],
-    setCart = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState24 = _slicedToArray(_useState23, 2),
-    openCart = _useState24[0],
-    setOpenCart = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState26 = _slicedToArray(_useState25, 2),
+    cart = _useState26[0],
+    setCart = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    openCart = _useState28[0],
+    setOpenCart = _useState28[1];
   var handleAddToCart = item => {
     setCart([...cart, item]);
   };
@@ -1216,13 +1264,13 @@ function PointOfSale() {
     sx: {
       flexGrow: 1
     }
-  }, "Store Item Display"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
+  }, "Store Item Display"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -1263,7 +1311,7 @@ function PointOfSale() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2,
     component: _mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A,
@@ -1273,15 +1321,29 @@ function PointOfSale() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap'
+    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     label: "Search",
     variant: "outlined",
     value: search,
     onChange: handleSearchChange
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_CatalogImageSearchControl__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+    allowed: allowImageSearch,
+    source: "store-display",
+    activeLabel: (imageSearchResult === null || imageSearchResult === void 0 ? void 0 : imageSearchResult.detectedLabel) || '',
+    activeCount: (imageSearchResult === null || imageSearchResult === void 0 || (_imageSearchResult$ma = imageSearchResult.matches) === null || _imageSearchResult$ma === void 0 ? void 0 : _imageSearchResult$ma.length) || 0,
+    onMatchesFound: res => setImageSearchResult(res),
+    onClearMatches: () => setImageSearchResult(null)
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     onClick: handleRefreshSearch,
     className: "btnCustomer2"
-  }, "Refresh Search")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
+  }, "Refresh Search"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -1294,7 +1356,7 @@ function PointOfSale() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2
-  }, item === null || item === void 0 ? void 0 : item.map(row => {
+  }, displayedItems === null || displayedItems === void 0 ? void 0 : displayedItems.map(row => {
     var _ref10, _ref11, _row$itemUpc, _row$itemUpc2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .Ay, {
       item: true,
@@ -1420,6 +1482,170 @@ function PointOfSale() {
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PointOfSale);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 81957
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86701);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(73357);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(82022);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(36632);
+/* harmony import */ var _mui_icons_material_PhotoCamera__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(59086);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(71510);
+/* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(61667);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(2650);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+/**
+ * Compact Camera / Image Search button + matched result chip for
+ * Store Item Display and Parts Catalog (Read-Only) (Rule 198).
+ */
+function CatalogImageSearchControl(_ref) {
+  var _ref$allowed = _ref.allowed,
+    allowed = _ref$allowed === void 0 ? false : _ref$allowed,
+    _ref$source = _ref.source,
+    source = _ref$source === void 0 ? 'store-display' : _ref$source,
+    onMatchesFound = _ref.onMatchesFound,
+    onClearMatches = _ref.onClearMatches,
+    _ref$activeLabel = _ref.activeLabel,
+    activeLabel = _ref$activeLabel === void 0 ? '' : _ref$activeLabel,
+    _ref$activeCount = _ref.activeCount,
+    activeCount = _ref$activeCount === void 0 ? 0 : _ref$activeCount;
+  var inputRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_11__/* .useIsMobile */ .al)();
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    searching = _useState2[0],
+    setSearching = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState4 = _slicedToArray(_useState3, 2),
+    errorText = _useState4[0],
+    setErrorText = _useState4[1];
+  if (!allowed) {
+    return null;
+  }
+  var handleFileChange = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(function* (e) {
+      var _e$target$files;
+      var file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
+      e.target.value = '';
+      if (!file) return;
+      setErrorText('');
+      setSearching(true);
+      try {
+        var compressedDataUrl = yield (0,_utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_10__/* .compressImageFile */ .QZ)(file, 1024, 0.78);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_9__/* .ENDPOINT_URL */ .m, "/items/search-by-image"), {
+          image: compressedDataUrl,
+          source
+        });
+        var data = (res === null || res === void 0 ? void 0 : res.data) || {};
+        if (typeof onMatchesFound === 'function') {
+          onMatchesFound({
+            detectedLabel: data.detectedLabel || 'Item',
+            suggestedSearchQuery: data.suggestedSearchQuery || '',
+            matches: Array.isArray(data.matches) ? data.matches : []
+          });
+        }
+      } catch (err) {
+        var _err$response;
+        var msg = (err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || (err === null || err === void 0 ? void 0 : err.message) || 'Image search failed. Please try again.';
+        setErrorText(msg);
+      } finally {
+        setSearching(false);
+      }
+    });
+    return function handleFileChange(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+    sx: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap',
+      verticalAlign: 'middle'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("input", {
+    ref: inputRef,
+    type: "file",
+    accept: "image/*",
+    capture: isMobile ? 'environment' : undefined,
+    style: {
+      display: 'none'
+    },
+    onChange: handleFileChange
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+    title: isMobile ? 'Search by Camera Photo' : 'Search Catalog by Image'
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    color: "primary",
+    disabled: searching,
+    onClick: () => inputRef.current && inputRef.current.click(),
+    sx: {
+      border: '1px solid #30368a',
+      borderRadius: 1.5,
+      color: '#30368a',
+      bgcolor: '#f8fafc',
+      height: 44,
+      width: 44,
+      '&:hover': {
+        bgcolor: '#eef2ff'
+      }
+    }
+  }, searching ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    size: 20,
+    color: "inherit"
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PhotoCamera__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null)))), activeLabel && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    label: "Matched: ".concat(activeLabel, " (").concat(activeCount, " ").concat(activeCount === 1 ? 'result' : 'results', ")"),
+    color: "primary",
+    variant: "outlined",
+    onDelete: () => {
+      setErrorText('');
+      if (typeof onClearMatches === 'function') onClearMatches();
+    },
+    sx: {
+      fontWeight: 600,
+      bgcolor: '#eef2ff',
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }), errorText && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    severity: "warning",
+    onClose: () => setErrorText(''),
+    sx: {
+      py: 0,
+      px: 1.2,
+      alignItems: 'center',
+      fontSize: '0.8rem'
+    }
+  }, errorText));
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (CatalogImageSearchControl);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
 
@@ -1789,6 +2015,166 @@ var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
   renderStatusBadge,
   normalizeAndValidatePhone
 })));
+
+/***/ },
+
+/***/ 61667
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   QZ: () => (/* binding */ compressImageFile),
+/* harmony export */   cD: () => (/* binding */ compressDataUrlIfLarge),
+/* harmony export */   sF: () => (/* binding */ resolveInspectionPhotoUrl)
+/* harmony export */ });
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(71510);
+/* harmony import */ var _imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58240);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+
+var DEFAULT_MAX_DIMENSION = 1400;
+var DEFAULT_QUALITY = 0.78;
+var DEFAULT_RECOMPRESS_THRESHOLD = 350000; // ~260KB binary (~350KB base64 string)
+
+/**
+ * Load an image from a Data URL or Object URL into an HTMLImageElement.
+ */
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    var img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = err => reject(err || new Error('Failed to decode image'));
+    img.src = src;
+  });
+}
+
+/**
+ * Resize an HTMLImageElement onto an HTML5 Canvas (max width/height = maxDimension,
+ * preserving aspect ratio, never upscaling) and export as JPEG Data URL.
+ */
+function renderCompressedJpeg(img) {
+  var maxDimension = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : DEFAULT_MAX_DIMENSION;
+  var quality = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : DEFAULT_QUALITY;
+  var naturalWidth = img.naturalWidth || img.width || 1;
+  var naturalHeight = img.naturalHeight || img.height || 1;
+  var targetWidth = naturalWidth;
+  var targetHeight = naturalHeight;
+  if (naturalWidth > maxDimension || naturalHeight > maxDimension) {
+    if (naturalWidth >= naturalHeight) {
+      targetWidth = maxDimension;
+      targetHeight = Math.max(1, Math.round(naturalHeight * maxDimension / naturalWidth));
+    } else {
+      targetHeight = maxDimension;
+      targetWidth = Math.max(1, Math.round(naturalWidth * maxDimension / naturalHeight));
+    }
+  }
+  var canvas = document.createElement('canvas');
+  canvas.width = targetWidth;
+  canvas.height = targetHeight;
+  var ctx = canvas.getContext('2d');
+  // Fill white background so transparent PNGs/WebPs do not turn black in JPEG
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, targetWidth, targetHeight);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+  return canvas.toDataURL('image/jpeg', quality);
+}
+
+/**
+ * Read a File/Blob and compress it to JPEG (max 1400px, quality 0.78).
+ * Keeps each photo around ~120KB-220KB instead of multi-MB raw camera files.
+ */
+function compressImageFile(_x) {
+  return _compressImageFile.apply(this, arguments);
+}
+
+/**
+ * If an existing photo URL is an oversized raw Base64 data:image/... string
+ * (e.g. from a legacy report), re-compress it via Canvas before submitting.
+ * Leaves relative /uploads/... URLs and http(s):// URLs untouched.
+ */
+function _compressImageFile() {
+  _compressImageFile = _asyncToGenerator(function* (file) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var maxDimension = options.maxDimension || DEFAULT_MAX_DIMENSION;
+    var quality = options.quality || DEFAULT_QUALITY;
+    var objectUrl = URL.createObjectURL(file);
+    try {
+      var img = yield loadImage(objectUrl);
+      return renderCompressedJpeg(img, maxDimension, quality);
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
+  });
+  return _compressImageFile.apply(this, arguments);
+}
+function compressDataUrlIfLarge(_x2) {
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+
+/**
+ * Resolve any Inspection Report photo URL for <img> rendering across
+ * Web (portal.globalgate.sarl), Electron (file://), and Capacitor Android.
+ * Supports:
+ *   - Relative server URLs: /uploads/inspection-reports/<file>.jpg -> https://api.globalgate.sarl/uploads/inspection-reports/<file>.jpg
+ *   - Existing Base64 Data URLs: data:image/... -> returned as-is
+ *   - Absolute http(s):// or blob: URLs -> returned as-is
+ */
+function _compressDataUrlIfLarge() {
+  _compressDataUrlIfLarge = _asyncToGenerator(function* (url) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    if (typeof url !== 'string' || !url.startsWith('data:image/')) {
+      return url;
+    }
+    var maxLength = options.maxLength || DEFAULT_RECOMPRESS_THRESHOLD;
+    if (url.length <= maxLength) {
+      return url;
+    }
+    try {
+      var img = yield loadImage(url);
+      var compressed = renderCompressedJpeg(img, options.maxDimension || DEFAULT_MAX_DIMENSION, options.quality || DEFAULT_QUALITY);
+      return compressed.length < url.length ? compressed : url;
+    } catch (err) {
+      console.warn('[InspectionPhoto] Re-compression fallback to original data URL:', (err === null || err === void 0 ? void 0 : err.message) || err);
+      return url;
+    }
+  });
+  return _compressDataUrlIfLarge.apply(this, arguments);
+}
+function resolveInspectionPhotoUrl(url) {
+  if (!url || typeof url !== 'string') return '';
+  var trimmed = url.trim();
+  if (!trimmed) return '';
+  var maybeDataUrl = (0,_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__/* .normalizeImageSrc */ .Xv)(trimmed);
+  if (maybeDataUrl.startsWith('data:') || maybeDataUrl.startsWith('blob:') || /^https?:\/\//i.test(maybeDataUrl)) {
+    return maybeDataUrl;
+  }
+  var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_0__/* .API_BASE_URL */ .J || '').replace(/\/+$/, '');
+  var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
+  var resolved = "".concat(base).concat(normalizedPath);
+  if (normalizedPath.startsWith('/uploads/inspection-reports/') && !resolved.includes('token=')) {
+    try {
+      var token = localStorage.getItem('token');
+      if (!token) {
+        var rawUser = localStorage.getItem('user');
+        if (rawUser) {
+          var _parsed$data;
+          var parsed = JSON.parse(rawUser);
+          token = (parsed === null || parsed === void 0 ? void 0 : parsed.token) || (parsed === null || parsed === void 0 || (_parsed$data = parsed.data) === null || _parsed$data === void 0 ? void 0 : _parsed$data.token) || '';
+        }
+      }
+      if (token && token !== 'null' && token !== 'undefined') {
+        var sep = resolved.includes('?') ? '&' : '?';
+        resolved = "".concat(resolved).concat(sep, "token=").concat(encodeURIComponent(token));
+      }
+    } catch (_) {
+      // Ignore storage read errors in non-browser contexts
+    }
+  }
+  return resolved;
+}
 
 /***/ },
 

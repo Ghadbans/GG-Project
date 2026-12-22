@@ -3656,6 +3656,179 @@ async function runTests() {
     );
   }
 
+  // Group 2az: Technician Daily Report (TDR-), TECH REPORTS Sidebar & Catalog Search by Image (Rule 198)
+  console.log('\n[Group 2az: Technician Daily Report (TDR-), TECH REPORTS Sidebar & Catalog Search by Image (Rule 198)]');
+  {
+    const sidebarE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const mobileDrawerSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    assert(
+      sidebarE2Src.includes('TECH REPORTS') &&
+        sidebarE2Src.includes('Inspection Reports') &&
+        sidebarE2Src.includes('Technician Daily Report') &&
+        sidebarE2Src.includes('hasInspectionReportAccess || hasTechDailyReportAccess'),
+      'SidebarDashE2.js organizes Inspection Reports & Technician Daily Report under collapsible TECH REPORTS dropdown gated by either READ permission'
+    );
+    assert(
+      mobileDrawerSrc.includes('TECH REPORTS') && mobileDrawerSrc.includes('/TechnicianDailyReportView'),
+      'MobileDrawer.js exposes collapsible TECH REPORTS group with Inspection Reports and Technician Daily Report'
+    );
+
+    const gaFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'), 'utf8');
+    const gaUpdateSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'), 'utf8');
+    assert(
+      gaFormSrc.includes("moduleName: 'Technician-Daily-Report'") &&
+        gaFormSrc.includes('searchByImage') &&
+        gaUpdateSrc.includes("moduleName: 'Technician-Daily-Report'") &&
+        gaUpdateSrc.includes('searchByImage'),
+      'GrantAccessFormView & GrantAccessUpdateView include Technician-Daily-Report CRUD row and searchByImage Special Permission toggle'
+    );
+
+    // Active-only job picker filtering (TDR-)
+    const tdrRouter = require('../server/routes/technicianDailyReportRoutes');
+    const filteredJobs = tdrRouter.filterActiveJobsForPicker({
+      maintenances: [
+        { _id: 'm1', serviceNumber: 1458, status: 'Open', technicianAssign: 'Jean Tech', customerName: { Customer: 'ACME' }, branchId: 'HQ' },
+        { _id: 'm2', serviceNumber: 1459, status: 'Rescheduled', technicianAssign: 'Jean Tech', customerName: { Customer: 'BETA' }, branchId: 'HQ' },
+        { _id: 'm3', serviceNumber: 1460, status: 'Close', technicianAssign: 'Jean Tech', customerName: { Customer: 'ACME' }, branchId: 'HQ' },
+        { _id: 'm4', serviceNumber: 1461, status: 'Open', technicianAssign: 'Other Tech', customerName: { Customer: 'ACME' }, branchId: 'HQ' },
+        { _id: 'm5', serviceNumber: 1462, status: 'Open', Converted: true, technicianAssign: 'Jean Tech', customerName: { Customer: 'ACME' }, branchId: 'HQ' }
+      ],
+      projects: [
+        { _id: 'p1', projectNumber: 177, status: 'On-Going', projectName: 'Solar Install', customerName: { Customer: 'ACME' }, branchId: 'HQ' },
+        { _id: 'p2', projectNumber: 178, status: 'Pending', projectName: 'Fence', customerName: { Customer: 'BETA' }, branchId: 'HQ' },
+        { _id: 'p3', projectNumber: 179, status: 'Completed', projectName: 'Old Job', customerName: { Customer: 'ACME' }, branchId: 'HQ' }
+      ],
+      invoices: [
+        { _id: 'i1', invoiceNumber: 2828, status: 'Sent', customerName: { Customer: 'ACME' }, branchId: 'HQ' },
+        { _id: 'i2', invoiceNumber: 2829, status: 'Pending', customerName: { Customer: 'BETA' }, branchId: 'HQ' },
+        { _id: 'i3', invoiceNumber: 2830, status: 'Paid', customerName: { Customer: 'ACME' }, branchId: 'HQ' }
+      ],
+      technicianName: 'Jean Tech',
+      restrictMaintenanceToTechnician: true
+    });
+    assert(
+      filteredJobs.maintenance.length === 2 &&
+        filteredJobs.maintenance.every((m) => ['m1', 'm2'].includes(m._id)) &&
+        filteredJobs.project.length === 2 &&
+        filteredJobs.project.every((p) => ['p1', 'p2'].includes(p._id)) &&
+        filteredJobs.invoice.length === 2 &&
+        filteredJobs.invoice.every((i) => ['i1', 'i2'].includes(i._id)),
+      'TDR active-only job picker strictly filters Maintenance (assigned OPEN/PENDING/RESCHEDULED, non-converted), Project (ON-GOING/PENDING), and Invoice (SENT/PENDING)'
+    );
+
+    // Multi-day linking without mutating parent records + schema validation
+    const tdrRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/technicianDailyReportRoutes.js'), 'utf8');
+    assert(
+      !/(maintenanceSchema|projectSchema|invoiceSchema|itemSchema)\.(updateOne|updateMany|findByIdAndUpdate|findOneAndUpdate)/.test(tdrRouteSrc),
+      'technicianDailyReportRoutes.js NEVER mutates parent Maintenance, Project, Invoice, or Item stock records'
+    );
+    const tdrViewSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportView.js'),
+      'utf8'
+    );
+    assert(
+      tdrViewSrc.includes('ref={printRef}') && tdrViewSrc.includes('Linked: ${'),
+      'TechnicianDailyReportView.js mounts printable A4 ref unconditionally and renders clickable Linked: <DOC-#> badges'
+    );
+
+    // Search by Image: invalid image validation, Grant Access 403 enforcement, and read-only price/stock stripping
+    const imgUtils = require('../server/utils/itemImageSearchUtils');
+    const badSvg = imgUtils.validateAndDecodeImageDataUrl('data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=');
+    const badEmpty = imgUtils.validateAndDecodeImageDataUrl('');
+    const validPng = imgUtils.validateAndDecodeImageDataUrl(
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+    );
+    assert(
+      Boolean(badSvg.error) && Boolean(badEmpty.error) && !validPng.error && validPng.mimeType === 'image/png',
+      'validateAndDecodeImageDataUrl rejects SVG/empty payloads and accepts valid raster images'
+    );
+
+    assert(
+      imgUtils.shouldStripItemPricing({ userName: 'GG', role: 'CEO' }, null, 'parts-catalog') === true &&
+        imgUtils.shouldStripItemPricing({ userName: 'Tech1', role: 'Technician' }, { costVisibility: true }, 'store-display') === true &&
+        imgUtils.shouldStripItemPricing({ userName: 'GG', role: 'CEO' }, null, 'store-display') === false,
+      'shouldStripItemPricing enforces Rule 23 and strips prices/stock on Parts Catalog (Read-Only) and Technician roles'
+    );
+
+    const matchRes = imgUtils.scoreAndMatchCatalogItems(
+      [
+        {
+          _id: 'it1',
+          itemName: 'YATO Angle Grinder YT-82110',
+          itemBrand: 'YATO',
+          itemDescription: '125mm 1100W electric grinder',
+          itemSellingPrice: 95,
+          itemCostPrice: 60,
+          itemQuantity: 12
+        },
+        {
+          _id: 'it2',
+          itemName: 'PVC Pipe 32mm',
+          itemBrand: 'PLAST',
+          itemDescription: 'Plumbing pipe',
+          itemSellingPrice: 5,
+          itemCostPrice: 2,
+          itemQuantity: 50
+        }
+      ],
+      {
+        productType: 'Angle Grinder',
+        brand: 'YATO',
+        model: 'YT-82110',
+        visibleText: 'YATO YT-82110',
+        searchKeywords: ['angle', 'grinder', 'yato']
+      },
+      { stripPricing: true }
+    );
+    assert(
+      matchRes.matches.length === 1 &&
+        matchRes.matches[0]._id === 'it1' &&
+        matchRes.matches[0].itemSellingPrice === undefined &&
+        matchRes.matches[0].itemCostPrice === undefined &&
+        matchRes.matches[0].itemQuantity === undefined,
+      'scoreAndMatchCatalogItems ranks matching item #1 and strictly strips prices/costs/stock when stripPricing=true'
+    );
+
+    // Verify Grant Access 403 enforcement on requireImageSearchPermission middleware
+    const imgSearchRouter = require('../server/routes/itemImageSearchRoutes');
+    const grantAccessModel = require('../server/model/grantAccessSchema');
+    const origFindOne = grantAccessModel.findOne;
+    try {
+      grantAccessModel.findOne = () => ({
+        lean: async () => ({ userID: 'u-no-img', employeeName: 'StaffNoImg', searchByImage: false })
+      });
+      let statusCode403 = null;
+      let payload403 = null;
+      let nextCalled = false;
+      await imgSearchRouter.requireImageSearchPermission(
+        { user: { userId: 'u-no-img', employeeName: 'StaffNoImg', role: 'User' } },
+        {
+          status: (code) => {
+            statusCode403 = code;
+            return { json: (body) => { payload403 = body; } };
+          }
+        },
+        () => { nextCalled = true; }
+      );
+      assert(
+        statusCode403 === 403 && payload403?.code === 'IMAGE_SEARCH_FORBIDDEN' && !nextCalled,
+        'POST /endpoint/items/search-by-image returns 403 IMAGE_SEARCH_FORBIDDEN when user lacks searchByImage Grant Access'
+      );
+    } finally {
+      grantAccessModel.findOne = origFindOne;
+    }
+
+    const storeDisplaySrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/StoreItemDisplay.js'), 'utf8');
+    const techStoreSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/TechnicianStoreDisplay.js'), 'utf8');
+    assert(
+      storeDisplaySrc.includes('CatalogImageSearchControl') &&
+        storeDisplaySrc.includes('Refresh Search') &&
+        techStoreSrc.includes('CatalogImageSearchControl') &&
+        techStoreSrc.includes('source="parts-catalog"'),
+      'StoreItemDisplay.js and TechnicianStoreDisplay.js integrate CatalogImageSearchControl alongside untouched Refresh Search'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

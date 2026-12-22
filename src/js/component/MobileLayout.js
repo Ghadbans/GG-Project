@@ -42,6 +42,7 @@ import MobileDrawer from './MobileDrawer';
 function getTitleFromPath(pathname) {
   if (pathname.includes('RateView') || /^\/rate(\/|$)/i.test(pathname)) return 'Finance';
   if (pathname.includes('InspectionReport')) return 'Inspection Reports';
+  if (pathname.includes('TechnicianDailyReport')) return 'Technician Daily Report';
   if (pathname.includes('Customer')) return 'Customers';
   if (pathname.includes('Invoice')) return 'Invoices';
   if (pathname.includes('Maintenance')) return 'Maintenance';

@@ -180,6 +180,7 @@ function GrantAccessFormView() {
     { id: 27, moduleName: 'Marketing', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
     { id: 28, moduleName: 'Delivery-Note', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
     { id: 29, moduleName: 'Inspection-Report', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
+    { id: 30, moduleName: 'Technician-Daily-Report', access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false } },
   ])
   const [branches, setBranches] = useState([]);
   const [branchesError, setBranchesError] = useState(false);
@@ -192,6 +193,7 @@ function GrantAccessFormView() {
   const [invoiceSignStamp, setInvoiceSignStamp] = useState(false);
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
+  const [searchByImage, setSearchByImage] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
   const memoBranchOptions = useMemo(() => (Array.isArray(branchOptions) ? branchOptions : []), [branchOptions]);
 
@@ -229,6 +231,7 @@ function GrantAccessFormView() {
     const roleUpper = String(selectedOptions?.role || '').trim().toUpperCase();
     setPosViewAllTerminals(roleUpper === 'ADMIN' || roleUpper === 'CEO');
     setManageBankAccounts(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setSearchByImage(roleUpper === 'ADMIN' || roleUpper === 'CEO');
   }
   const handleCheckBox = (i, type) => {
     const updateModule = [...modules]
@@ -311,7 +314,8 @@ function GrantAccessFormView() {
       whatsappInvoice,
       invoiceSignStamp,
       posViewAllTerminals,
-      manageBankAccounts
+      manageBankAccounts,
+      searchByImage
     };
     setSaving('true')
     try {
@@ -556,6 +560,17 @@ function GrantAccessFormView() {
                             />
                           }
                           label={`Manage Bank & Mobile Money Accounts & Balances: ${manageBankAccounts ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={searchByImage}
+                              onChange={(e) => setSearchByImage(e.target.checked)}
+                            />
+                          }
+                          label={`Search by Image (Catalog Camera / Upload): ${searchByImage ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                       <Grid item xs={12} sm={6} md={3}>

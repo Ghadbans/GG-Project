@@ -190,6 +190,7 @@ function MobileDashboardContent() {
   const [anchorEl, setAnchorEl] = useState(null);
   const [grantAccess, setGrantAccess] = useState([]);
   const [hasInspectionReport, setHasInspectionReport] = useState(false);
+  const [hasTechDailyReport, setHasTechDailyReport] = useState(false);
   const fabMenuOpen = Boolean(anchorEl);
 
   useEffect(() => {
@@ -206,6 +207,8 @@ function MobileDashboardContent() {
           setGrantAccess(mods);
           const irMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
           setHasInspectionReport(irMod ? Boolean(irMod.access?.readM) : userAccess.inspectionReport === true);
+          const tdrMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport');
+          setHasTechDailyReport(Boolean(tdrMod?.access?.readM));
         }
       } catch (err) {
         console.error('Error loading grantAccess in MobileDashboard:', err);
@@ -523,6 +526,15 @@ function MobileDashboardContent() {
         icon: <AssignmentIcon sx={{ fontSize: 26, color: '#0F766E' }} />,
         path: '/InspectionReportView',
         color: '#CCFBF1'
+      },
+      {
+        module: 'Technician-Daily-Report',
+        specialFlag: hasTechDailyReport,
+        title: 'Technician Daily Report',
+        desc: 'Daily field job logs & progress photos',
+        icon: <AssignmentIcon sx={{ fontSize: 26, color: '#1D4ED8' }} />,
+        path: '/TechnicianDailyReportView',
+        color: '#DBEAFE'
       }
     ].filter(c => Boolean(c.specialFlag) || canAccessModule(user?.data, grantAccess, c.module, 'read') || (c.altModule && canAccessModule(user?.data, grantAccess, c.altModule, 'read')));
 

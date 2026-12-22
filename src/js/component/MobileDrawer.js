@@ -48,8 +48,10 @@ function MobileDrawer({ open, onClose }) {
   const [salesOpen, setSalesOpen] = useState(true);
   const [maintenanceOpen, setMaintenanceOpen] = useState(true);
   const [factoryOpen, setFactoryOpen] = useState(false);
+  const [techReportsOpen, setTechReportsOpen] = useState(true);
   const [grantAccess, setGrantAccess] = useState([]);
   const [hasInspectionReport, setHasInspectionReport] = useState(false);
+  const [hasTechDailyReport, setHasTechDailyReport] = useState(false);
 
   useEffect(() => {
     const fetchAccess = async () => {
@@ -64,6 +66,8 @@ function MobileDrawer({ open, onClose }) {
           setGrantAccess(mods);
           const irMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
           setHasInspectionReport(irMod ? Boolean(irMod.access?.readM) : userAccess.inspectionReport === true);
+          const tdrMod = mods.find((m) => String(m?.moduleName || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport');
+          setHasTechDailyReport(Boolean(tdrMod?.access?.readM));
         }
       } catch (err) {
         console.error('Error loading grantAccess in drawer:', err);
@@ -270,14 +274,31 @@ function MobileDrawer({ open, onClose }) {
 
           <Divider sx={{ my: 0.5 }} />
 
-          {/* Inspection Report */}
-          {(user?.data?.userName === 'GG' || hasInspectionReport) && (
-            <ListItemButton onClick={() => handleNav('/InspectionReportView')} sx={{ py: 1, px: 2 }}>
-              <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
-                <AssignmentIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText primary="Inspection Reports" primaryTypographyProps={{ fontSize: '0.9rem' }} />
-            </ListItemButton>
+          {/* TECH REPORTS Dropdown */}
+          {(user?.data?.userName === 'GG' || hasInspectionReport || hasTechDailyReport) && (
+            <>
+              <ListItemButton onClick={() => setTechReportsOpen(!techReportsOpen)} sx={{ py: 1, px: 2 }}>
+                <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
+                  <AssignmentIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText primary="TECH REPORTS" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
+                {techReportsOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+              </ListItemButton>
+              <Collapse in={techReportsOpen} timeout="auto" unmountOnExit>
+                <List component="div" disablePadding dense>
+                  {(user?.data?.userName === 'GG' || hasInspectionReport) && (
+                    <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/InspectionReportView')}>
+                      <ListItemText primary="Inspection Reports" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                    </ListItemButton>
+                  )}
+                  {(user?.data?.userName === 'GG' || hasTechDailyReport) && (
+                    <ListItemButton sx={{ pl: 6, py: 0.7 }} onClick={() => handleNav('/TechnicianDailyReportView')}>
+                      <ListItemText primary="Technician Daily Report" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                    </ListItemButton>
+                  )}
+                </List>
+              </Collapse>
+            </>
           )}
 
           {/* 8. Maintenance (Group: Job Cards, Maintenance Orders, Technician Store) */}

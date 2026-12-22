@@ -168,7 +168,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
   const BlockFactoryInfo = grantAccess.filter((row) => (row.moduleName === "Block-Factory" || row.moduleName === "Factory") && row.access.readM === true);
   const POSInfo = grantAccess.filter((row) => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
   const StoreInfo = grantAccess.filter((row) => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
-  const MoreInfo = grantAccess.filter((row) => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing" || row.moduleName === "Inspection-Report" || row.moduleName === "Inspection Report") && row.access?.readM === true);
+  const MoreInfo = grantAccess.filter((row) => (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing" || row.moduleName === "Inspection-Report" || row.moduleName === "Inspection Report" || row.moduleName === "Technician-Daily-Report" || row.moduleName === "Technician Daily Report") && row.access?.readM === true);
   const hasMoreSpecialAccess = Boolean(grantAccessDoc?.inspectionReport) || Boolean(grantAccessDoc?.marketing);
   return (
     <>
