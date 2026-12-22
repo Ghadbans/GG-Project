@@ -57,6 +57,7 @@ import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
 import Explicit from '@mui/icons-material/Explicit';
 import ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
+import { useIsMobile } from '../../../utils/isMobile';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
 
@@ -177,6 +178,7 @@ function PieCenterLabel({ children }) {
 }
 function SupplierViewInformation() {
   let { id } = useParams();
+  const isMobile = useIsMobile();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
@@ -1130,6 +1132,217 @@ function SupplierViewInformation() {
       payments: p.payments,
     });
   });
+  if (isMobile) {
+    const activeSupplier = (supplier || []).find((row) => row._id === id) || null;
+    const fmtUsd = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (
+      <Box sx={{ width: '100%', px: 1.25, py: 1.5, pb: 6, boxSizing: 'border-box', overflowX: 'hidden' }}>
+        {loadingData ? (
+          <Box sx={{ py: 6, textAlign: 'center' }}><Loader /></Box>
+        ) : !activeSupplier ? (
+          <Paper sx={{ p: 3, textAlign: 'center', borderRadius: 2 }}>
+            <Typography variant="body2" color="text.secondary">Supplier not found.</Typography>
+          </Paper>
+        ) : (
+          <>
+            <Paper sx={{ p: 2, mb: 1.5, borderRadius: 2.5, borderLeft: '4px solid #30368a' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#0f172a' }}>
+                {activeSupplier.storeName || activeSupplier.supplierName}
+              </Typography>
+              {activeSupplier.supplierName && activeSupplier.storeName && (
+                <Typography variant="caption" color="text.secondary" display="block">
+                  Contact: {activeSupplier.supplierName}
+                </Typography>
+              )}
+              <Typography variant="caption" color="text.secondary" display="block">
+                {[activeSupplier.customerPhone1, activeSupplier.address].filter(Boolean).join(' • ') || 'No contact details'}
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
+                <Chip label={`Purchases: ${(itemPurchase || []).length}`} size="small" sx={{ bgcolor: '#eef2ff', color: '#30368a', fontWeight: 700 }} />
+                <Chip label={`Items: ${groupedItemSummary.length}`} size="small" sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 700 }} />
+              </Box>
+            </Paper>
+
+            <Paper sx={{ mb: 1.5, borderRadius: 2 }}>
+              <TabContext value={value3}>
+                <TabList
+                  onChange={handleChange3}
+                  variant="scrollable"
+                  scrollButtons="auto"
+                  sx={{ borderBottom: '1px solid #e2e8f0' }}
+                >
+                  <Tab label="OVERVIEW" value="1" sx={{ fontSize: '0.75rem', fontWeight: 700, minWidth: 85 }} />
+                  <Tab label="IN-SUMMARY" value="2" sx={{ fontSize: '0.75rem', fontWeight: 700, minWidth: 95 }} />
+                  <Tab label="ITEM-SUMMARY" value="3" sx={{ fontSize: '0.75rem', fontWeight: 700, minWidth: 105 }} />
+                  <Tab label="STATEMENT" value="4" sx={{ fontSize: '0.75rem', fontWeight: 700, minWidth: 90 }} />
+                </TabList>
+
+                <TabPanel value="1" sx={{ p: 1.5 }}>
+                  <Typography variant="body2" sx={{ mb: 0.75 }}><strong>Store Name:</strong> {activeSupplier.storeName || '—'}</Typography>
+                  <Typography variant="body2" sx={{ mb: 0.75 }}><strong>Supplier:</strong> {activeSupplier.supplierName || '—'}</Typography>
+                  <Typography variant="body2" sx={{ mb: 0.75 }}><strong>Phone 1:</strong> {activeSupplier.customerPhone1 || '—'}</Typography>
+                  <Typography variant="body2" sx={{ mb: 0.75 }}><strong>Phone 2:</strong> {activeSupplier.customerPhone2 || '—'}</Typography>
+                  <Typography variant="body2" sx={{ mb: 0.75 }}><strong>Address:</strong> {activeSupplier.address || '—'}</Typography>
+                  <Typography variant="body2"><strong>Description:</strong> {activeSupplier.description || '—'}</Typography>
+                </TabPanel>
+
+                <TabPanel value="2" sx={{ p: 1.5 }}>
+                  {(itemPurchase || []).length === 0 ? (
+                    <Typography variant="body2" color="text.secondary" align="center" sx={{ py: 3 }}>No purchases recorded.</Typography>
+                  ) : (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                      {(itemPurchase || []).map((p) => (
+                        <Paper key={p._id} variant="outlined" sx={{ p: 1.25, borderRadius: 2 }}>
+                          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.35 }}>
+                            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#30368a' }}>
+                              IP-{String(p.itemPurchaseNumber || '').padStart(6, '0')}
+                            </Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {p.itemPurchaseDate ? dayjs(p.itemPurchaseDate).format('DD/MM/YYYY') : '-'}
+                            </Typography>
+                          </Box>
+                          <Typography variant="caption" display="block" color="text.secondary">
+                            Status: <strong>{p.status || '—'}</strong> • Total: <strong>${fmtUsd(p.totalUSD !== undefined ? p.totalUSD : p.total)}</strong>
+                          </Typography>
+                        </Paper>
+                      ))}
+                    </Box>
+                  )}
+                </TabPanel>
+
+                <TabPanel value="3" sx={{ p: 1.5 }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 1.5 }}>
+                    <TextField
+                      size="small"
+                      fullWidth
+                      placeholder="Search item, model, IP-#..."
+                      value={search4}
+                      onChange={(e) => setSearch4(e.target.value)}
+                    />
+                    <Box sx={{ display: 'flex', gap: 1 }}>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        fullWidth
+                        startIcon={<LocalPrintshop />}
+                        onClick={handlePrintItemSummary}
+                        sx={{ textTransform: 'none', fontWeight: 600 }}
+                      >
+                        Print All
+                      </Button>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        fullWidth
+                        startIcon={<Explicit />}
+                        onClick={handleExportItemSummaryExcel}
+                        sx={{ textTransform: 'none', color: '#15803d', borderColor: '#15803d', fontWeight: 600 }}
+                      >
+                        Export Excel
+                      </Button>
+                    </Box>
+                  </Box>
+
+                  {groupedItemSummary.length === 0 ? (
+                    <Typography variant="body2" color="text.secondary" align="center" sx={{ py: 3 }}>No matching items.</Typography>
+                  ) : (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                      {groupedItemSummary.map((group) => {
+                        const isExpanded = Boolean(expandedSummaryGroups[group.groupKey]);
+                        return (
+                          <Paper key={group.groupKey} variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
+                            <Box
+                              onClick={() => toggleSummaryGroup(group.groupKey)}
+                              sx={{ p: 1.25, cursor: 'pointer', bgcolor: isExpanded ? '#eef2ff' : '#ffffff' }}
+                            >
+                              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
+                                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a', flex: 1 }}>
+                                  {group.itemName}
+                                </Typography>
+                                <Chip label={`${group.entryCount}x`} size="small" sx={{ height: 20, fontSize: '0.7rem', fontWeight: 700, bgcolor: '#dbeafe', color: '#1d4ed8' }} />
+                              </Box>
+                              {group.itemDescription && (
+                                <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+                                  {group.itemDescription}
+                                </Typography>
+                              )}
+                              <Box sx={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: 700, color: '#30368a' }}>
+                                <span>Qty: {group.totalQty} {group.unit || ''}</span>
+                                <span>Total: ${fmtUsd(group.totalConvertedUSD)}</span>
+                              </Box>
+                            </Box>
+                            <Collapse in={isExpanded} timeout="auto" unmountOnExit>
+                              <Box sx={{ p: 1, bgcolor: '#f8fafc', borderTop: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+                                {(group.entries || []).map((entry, idx) => (
+                                  <Box key={idx} sx={{ p: 0.75, bgcolor: '#ffffff', borderRadius: 1, border: '1px solid #e2e8f0', fontSize: '0.74rem' }}>
+                                    <Box sx={{ display: 'flex', justifyContent: 'space-between', fontWeight: 700 }}>
+                                      <span>{entry.refNumber || 'IP-'}</span>
+                                      <span>{entry.date ? dayjs(entry.date).format('DD/MM/YYYY') : '-'}</span>
+                                    </Box>
+                                    <Box sx={{ display: 'flex', justifyContent: 'space-between', color: '#475569', mt: 0.25 }}>
+                                      <span>Qty: {entry.itemQty} @ ${fmtUsd(entry.unitPrice)}</span>
+                                      <span><strong>${fmtUsd(entry.totalUSD)}</strong></span>
+                                    </Box>
+                                  </Box>
+                                ))}
+                              </Box>
+                            </Collapse>
+                          </Paper>
+                        );
+                      })}
+                    </Box>
+                  )}
+                </TabPanel>
+
+                <TabPanel value="4" sx={{ p: 1.5 }}>
+                  {(statementRows || []).length === 0 ? (
+                    <Typography variant="body2" color="text.secondary" align="center" sx={{ py: 3 }}>No statement transactions.</Typography>
+                  ) : (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+                      {(statementRows || []).map((st, idx) => (
+                        <Paper key={st._id || idx} variant="outlined" sx={{ p: 1.25, borderRadius: 2 }}>
+                          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.25 }}>
+                            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#30368a' }}>{st.transaction}</Typography>
+                            <Typography variant="caption" color="text.secondary">
+                              {st.date ? dayjs(st.date).format('DD/MM/YYYY') : '-'}
+                            </Typography>
+                          </Box>
+                          <Box sx={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
+                            <span>Pur: ${fmtUsd(st.purchaseAmount)}</span>
+                            <span>Paid: ${fmtUsd(st.paidAmount)}</span>
+                            <span><strong>Bal: ${fmtUsd(st.balance)}</strong></span>
+                          </Box>
+                        </Paper>
+                      ))}
+                    </Box>
+                  )}
+                </TabPanel>
+              </TabContext>
+            </Paper>
+
+            <Box sx={{ display: 'none', '@media print': { display: 'block' } }}>
+              <div ref={itemSummaryPrintRef} className="item-summary-print-root" style={{ padding: '8px', backgroundColor: '#ffffff' }}>
+                <PrintHeader />
+                <h3 style={{ color: '#093170', marginBottom: 8 }}>{activeSupplier.storeName || activeSupplier.supplierName} — ITEM SUMMARY</h3>
+                {groupedItemSummary.map((group) => (
+                  <div key={`mprint-${group.groupKey}`} style={{ marginBottom: 10, borderBottom: '1px solid #cbd5e1', paddingBottom: 6 }}>
+                    <div style={{ fontWeight: 700, fontSize: 12 }}>{group.itemName} (Qty: {group.totalQty} | Total: ${fmtUsd(group.totalConvertedUSD)})</div>
+                    {(group.entries || []).map((entry, idx) => (
+                      <div key={idx} style={{ fontSize: 11, color: '#334155', paddingLeft: 10 }}>
+                        {entry.refNumber} • {entry.date ? dayjs(entry.date).format('DD/MM/YYYY') : '-'} • Qty: {entry.itemQty} • ${fmtUsd(entry.totalUSD)}
+                      </div>
+                    ))}
+                  </div>
+                ))}
+                <PrintFooter />
+              </div>
+            </Box>
+          </>
+        )}
+      </Box>
+    );
+  }
+
   return (
     <div className='Homeemployee'>
       <Box sx={{ display: 'flex' }}>

@@ -240,9 +240,9 @@ function MobileLayout({ children }) {
     { label: 'Expenses', path: '/DailyExpenses', icon: <MonetizationOnIcon fontSize="small" />, module: 'Expenses' },
   ];
 
-  const isSuperOrCEO = userRole === 'CEO' || userName === 'GG';
+  const isMasterGG = userName === 'GG';
   const bottomTabs = candidateTabs
-    .filter(t => t.always || isSuperOrCEO || canAccess(t.module))
+    .filter(t => t.always || isMasterGG || canAccess(t.module))
     .slice(0, 4);
 
   return (

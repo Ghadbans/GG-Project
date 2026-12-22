@@ -21,8 +21,6 @@ import {
   Divider
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import PeopleIcon from '@mui/icons-material/People';
 import InventoryIcon from '@mui/icons-material/Inventory';
@@ -164,7 +162,7 @@ function MobileDrawer({ open, onClose }) {
             <ListItemIcon sx={{ minWidth: 38, color: '#30368a' }}>
               <DashboardIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText primary="Dashboard" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
+            <ListItemText primary="Dashboard" primaryTypographyProps={{ fontSize: '0.9rem' }} />
           </ListItemButton>
 
           {/* 2. Customers */}
@@ -184,8 +182,7 @@ function MobileDrawer({ open, onClose }) {
                 <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                   <InventoryIcon fontSize="small" />
                 </ListItemIcon>
-                <ListItemText primary="Items / Store" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
-                {storeOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                <ListItemText primary="Items / Store" primaryTypographyProps={{ fontSize: '0.9rem' }} />
               </ListItemButton>
               <Collapse in={storeOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding dense>
@@ -224,8 +221,7 @@ function MobileDrawer({ open, onClose }) {
                 <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                   <ShoppingCartIcon fontSize="small" />
                 </ListItemIcon>
-                <ListItemText primary="Sales" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
-                {salesOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                <ListItemText primary="Sales" primaryTypographyProps={{ fontSize: '0.9rem' }} />
               </ListItemButton>
               <Collapse in={salesOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding dense>
@@ -333,8 +329,7 @@ function MobileDrawer({ open, onClose }) {
                 <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                   <EngineeringIcon fontSize="small" />
                 </ListItemIcon>
-                <ListItemText primary="Maintenance" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
-                {maintenanceOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                <ListItemText primary="Maintenance" primaryTypographyProps={{ fontSize: '0.9rem' }} />
               </ListItemButton>
               <Collapse in={maintenanceOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding dense>

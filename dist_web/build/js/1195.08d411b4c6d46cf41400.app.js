@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9573],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1195],{
 
 /***/ 40530
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -411,6 +411,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 8047
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12z"
+}), 'Cancel'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 55002
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -444,6 +464,28 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"
 }), 'HourglassEmpty'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 48083
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)([/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11z"
+}, "0"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"
+}, "1")], 'ReceiptLong'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -1658,7 +1700,7 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 9573
+/***/ 91195
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -1666,7 +1708,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_ConfirmDeleteModal__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(80542);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(68525);
-/* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
+/* harmony import */ var _PageView_Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
 /* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4640);
 /* harmony import */ var _mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(5673);
 /* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(28597);
@@ -1704,26 +1746,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(99682);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(17332);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(34485);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(17809);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(55002);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(62430);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_44___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_44__);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(20889);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(40301);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(20453);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_50___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_50__);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(45663);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(53071);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(95236);
-/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(2650);
-/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(353);
-/* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(37402);
-/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(46542);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(8047);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(17809);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(55002);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(62430);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(48083);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_46___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_46__);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(20889);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_52___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_52__);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(45663);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(53071);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(95236);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(2650);
+/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(353);
+/* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(37402);
+/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(46542);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -1905,12 +1949,12 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .Ay
     })
   };
 });
-function MaintenanceOrderAdmin() {
-  var _user$data, _user$data4, _user$data5, _maintenance$find;
+function MaintenanceViewAdmin() {
+  var _user$data, _maintenance$find;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_9__/* .useNavigate */ .Zp)();
-  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .useIsMobile */ .al)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_47__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_47__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__/* .selectCurrentUser */ .xu);
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_57__/* .useIsMobile */ .al)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_49__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_49__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_50__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
@@ -1920,7 +1964,7 @@ function MaintenanceOrderAdmin() {
             var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_36__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_50__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -1960,13 +2004,13 @@ function MaintenanceOrderAdmin() {
     fetchNumber();
   }, [user]);
   var isOwner = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG';
-  var MaintenanceInfoC = grantAccess.filter(row => (row.moduleName === "Maintenance-Order" || row.moduleName === "Maintenance") && row.access.createM === true);
-  var MaintenanceInfoV = grantAccess.filter(row => (row.moduleName === "Maintenance-Order" || row.moduleName === "Maintenance") && row.access.readM === true);
-  var MaintenanceInfoU = grantAccess.filter(row => (row.moduleName === "Maintenance-Order" || row.moduleName === "Maintenance") && row.access.editM === true);
-  var MaintenanceInfoD = grantAccess.filter(row => (row.moduleName === "Maintenance-Order" || row.moduleName === "Maintenance") && row.access.deleteM === true);
+  var MaintenanceInfoC = grantAccess.filter(row => (row.moduleName === "Maintenance" || row.moduleName === "Maintenance-Order") && row.access.createM === true);
+  var MaintenanceInfoV = grantAccess.filter(row => (row.moduleName === "Maintenance" || row.moduleName === "Maintenance-Order") && row.access.viewM === true);
+  var MaintenanceInfoU = grantAccess.filter(row => (row.moduleName === "Maintenance" || row.moduleName === "Maintenance-Order") && row.access.editM === true);
+  var MaintenanceInfoD = grantAccess.filter(row => (row.moduleName === "Maintenance" || row.moduleName === "Maintenance-Order") && row.access.deleteM === true);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_48__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_50__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
@@ -1981,7 +2025,7 @@ function MaintenanceOrderAdmin() {
     _useState8 = _slicedToArray(_useState7, 2),
     loadingData = _useState8[0],
     setLoadingData = _useState8[1];
-  var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_37__/* .useModuleSearchState */ .pi)('maintenanceOrder'),
+  var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_37__/* .useModuleSearchState */ .pi)('maintenance'),
     searchTerm = _useModuleSearchState.searchTerm,
     setSearchTerm = _useModuleSearchState.setSearchTerm,
     filterField = _useModuleSearchState.filterField,
@@ -1996,12 +2040,15 @@ function MaintenanceOrderAdmin() {
       all: 0,
       open: 0,
       pending: 0,
-      reschedule: 0
+      close: 0,
+      converted: 0,
+      reschedule: 0,
+      cancel: 0
     }),
     _useState0 = _slicedToArray(_useState9, 2),
     statusCounts = _useState0[0],
     setStatusCounts = _useState0[1];
-  var limit = 100;
+  var limit = isMobile ? 30 : 100;
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState10 = _slicedToArray(_useState1, 2),
     totalPage = _useState10[0],
@@ -2013,31 +2060,25 @@ function MaintenanceOrderAdmin() {
   var fetchItems = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (page, searchTerm, filterField, filterValue, statusFilter) {
       try {
-        var _user$data2, _user$data3;
-        var hasMainMaintenance = grantAccess.some(row => row.moduleName === "Maintenance" && row.access.readM);
-        var isOffice = (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role) === 'CEO' || hasMainMaintenance;
         var statusParam = statusFilter && statusFilter !== 'ALL' ? "&status=".concat(encodeURIComponent(statusFilter)) : '';
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_36__/* .ENDPOINT_URL */ .m, "/technician-maintenance-Information?technician=").concat(encodeURIComponent((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || ''), "&isOffice=").concat(isOffice, "&page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent((searchTerm || '').trim())).concat(statusParam));
-        var formatDate = (res.data.itemI || []).filter(item => {
-          if (!item) return false;
-          if (!isOffice) {
-            var isConverted = item.Converted === true || item.Converted === 'true' || String(item.status || '').toLowerCase() === 'converted';
-            var isClosed = String(item.status || '').toLowerCase() === 'close' || String(item.status || '').toLowerCase() === 'closed';
-            if (isConverted || isClosed) return false;
-          }
-          return true;
-        }).map(item => _objectSpread(_objectSpread({}, item), {}, {
-          id: item._id,
-          serviceNumber: "M-00" + item.serviceNumber,
-          dateField: dayjs__WEBPACK_IMPORTED_MODULE_44___default()(item.serviceDate).format('DD/MM/YYYY'),
-          visit: dayjs__WEBPACK_IMPORTED_MODULE_44___default()(item.visitDate).format('DD/MM/YYYY')
-        }));
-        SetTotalPage(Math.ceil((res.data.totalItem || 0) / limit));
-        setTotalItemCount(isMobile ? formatDate.length : res.data.totalItem || 0);
-        setMaintenance(formatDate);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_36__/* .ENDPOINT_URL */ .m, "/maintenance-Information?page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent((searchTerm || '').trim()), "&filterField=").concat(encodeURIComponent((filterField || '').trim()), "&filterValue=").concat(encodeURIComponent((filterValue || '').trim())).concat(statusParam));
+        var formatDate = (res.data.itemI || []).map(item => {
+          var isConverted = item.status === 'Close' && (item.Converted === true || item.Converted === 'true') || item.status === 'Converted' || item.Converted === true || item.Converted === 'true';
+          var rawNum = String(item.serviceNumber || '').replace(/^M-0*/i, '');
+          return _objectSpread(_objectSpread({}, item), {}, {
+            id: item._id,
+            status: isConverted ? 'Converted' : item.status,
+            serviceNumber: "M-00" + rawNum,
+            dateField: dayjs__WEBPACK_IMPORTED_MODULE_46___default()(item.serviceDate).format('DD/MM/YYYY'),
+            visit: dayjs__WEBPACK_IMPORTED_MODULE_46___default()(item.visitDate).format('DD/MM/YYYY')
+          });
+        });
+        SetTotalPage(Math.ceil(res.data.totalItem / limit));
+        setTotalItemCount(res.data.totalItem || 0); // Ensure totalPage is correctly calculated
         if (res.data.statusCounts) {
           setStatusCounts(res.data.statusCounts);
         }
+        setMaintenance(formatDate);
         setLoadingData(false);
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -2048,6 +2089,12 @@ function MaintenanceOrderAdmin() {
       return _ref1.apply(this, arguments);
     };
   }();
+  var handleRefreshSearch = () => {
+    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
+  };
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
+  }, [page, searchTerm, filterField, filterValue, statusFilter]);
   var handleStatusClick = statusKey => {
     if (statusFilter.toLowerCase() === statusKey.toLowerCase() && statusKey !== 'ALL') {
       setStatusFilter('ALL');
@@ -2056,12 +2103,6 @@ function MaintenanceOrderAdmin() {
     }
     setPage(0);
   };
-  var handleRefreshSearch = () => {
-    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
-  }, [page, searchTerm, filterField, filterValue, statusFilter, user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role, grantAccess]);
   var handlePageChange = newPage => {
     setPage(newPage); // Update page state (convert to 0-based index)
   };
@@ -2218,6 +2259,13 @@ function MaintenanceOrderAdmin() {
   }();
   {/** Update Invoice Status End */}
   var handleOpenUpdate = id => {
+    var target = maintenance.find(m => m._id === id);
+    if (target) {
+      var isConverted = target.status === 'Close' && (target.Converted === true || target.Converted === 'true') || target.status === 'Converted' || target.Converted === true || target.Converted === 'true';
+      if (isConverted) {
+        return;
+      }
+    }
     setOpen1(true);
     setUpdateId(id);
   };
@@ -2269,7 +2317,7 @@ function MaintenanceOrderAdmin() {
           handleDeleteOpenLoading();
         }
       } catch (error) {
-        ;(0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_58__/* .notifyError */ .UG)("try again");
+        ;(0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_60__/* .notifyError */ .UG)("try again");
       }
     });
     return function handleDelete() {
@@ -2309,7 +2357,7 @@ function MaintenanceOrderAdmin() {
     }
   }, [selectedRows]);
   var infoFromState = (selectedRows || []).map(id => {
-    var found = (maintenance || []).find(m => m._id === id || m.id === id);
+    var found = maintenance.find(m => m._id === id || m.id === id);
     return (found === null || found === void 0 ? void 0 : found.serviceNumber) || '';
   }).filter(Boolean);
   var info = infoFromState.length > 0 ? infoFromState.join(', ') : MaintenanceDeleted.length > 0 ? MaintenanceDeleted.join(', ') : selectedRows.length > 0 ? "".concat(selectedRows.length, " record(s)") : '';
@@ -2336,7 +2384,7 @@ function MaintenanceOrderAdmin() {
       if (e && e.preventDefault) e.preventDefault();
       var input = document.getElementById("confirmDeleteBulk");
       if (input && input.value !== "DELETE") {
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_58__/* .notifyWarning */ .KQ)("Please type DELETE to confirm");
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_60__/* .notifyWarning */ .KQ)("Please type DELETE to confirm");
         return;
       }
       var deletePromises = selectedRows.map(/*#__PURE__*/function () {
@@ -2360,7 +2408,7 @@ function MaintenanceOrderAdmin() {
         }
       } catch (error) {
         console.log(error);
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_58__/* .notifyWarning */ .KQ)("Error deleting records. Please try again.");
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_60__/* .notifyWarning */ .KQ)("Error deleting records. Please try again.");
       }
     });
     return function handleDeleteMany(_x8) {
@@ -2443,7 +2491,7 @@ function MaintenanceOrderAdmin() {
     width: 100,
     renderCell: params => {
       var isConverted = params.row.status === 'Close' && (params.row.Converted === true || params.row.Converted === 'true') || params.row.status === 'Converted' || params.row.Converted === true || params.row.Converted === 'true';
-      return (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_57__/* .renderStatusBadge */ .UM)(isConverted ? 'Converted' : params.row.status);
+      return (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_59__/* .renderStatusBadge */ .UM)(isConverted ? 'Converted' : params.row.status);
     }
   }, {
     field: 'defectDescription',
@@ -2479,8 +2527,10 @@ function MaintenanceOrderAdmin() {
     width: 40,
     renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
       title: "View"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .NavLink */ .k2, {
-      to: "/MaintenanceOrderViewInformation/".concat(params.row._id),
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      disabled: MaintenanceInfoV.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .NavLink */ .k2, {
+      to: "/MaintenanceViewInformation/".concat(params.row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
       style: {
@@ -2491,23 +2541,26 @@ function MaintenanceOrderAdmin() {
     field: 'edit',
     headerName: 'Edit',
     width: 40,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
-      title: "Edit Status"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      disabled: params.row.status === 'Converted' || params.row.status === 'Close',
-      onClick: () => handleOpenUpdate(params.row._id)
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-      style: {
-        color: params.row.status === 'Converted' || params.row.status === 'Close' ? 'lightgray' : 'gray'
-      }
-    }))))
+    renderCell: params => {
+      var isConverted = params.row.status === 'Close' && (params.row.Converted === true || params.row.Converted === 'true') || params.row.status === 'Converted' || params.row.Converted === true || params.row.Converted === 'true';
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
+        title: isConverted ? "Cannot edit or change status of converted maintenance order until linked invoice is deleted" : "Edit"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+        onClick: () => handleOpenUpdate(params.row._id),
+        disabled: isConverted || !isOwner && MaintenanceInfoU.length === 0
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        style: {
+          color: isConverted || !isOwner && MaintenanceInfoU.length === 0 ? 'lightgray' : 'gray'
+        }
+      }))));
+    }
   }, {
     field: 'Delete',
     headerName: 'Delete',
     width: 40,
-    renderCell: params => user.data.role === 'User' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                                ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       onClick: handleOpenAll,
       disabled: !isOwner && MaintenanceInfoD.length === 0
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
@@ -2524,21 +2577,24 @@ function MaintenanceOrderAdmin() {
         top: '120px',
         textAlign: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
       sx: {
         width: '100%',
         py: 1
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
-      type: "maintenance_orders",
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
+      type: "maintenance",
       data: maintenance,
-      searchPlaceholder: "Search maintenance orders, technicians, defects...",
+      searchPlaceholder: "Search job cards, clients, brands, defects...",
       searchValue: searchTerm,
       onSearchChange: setSearchTerm,
       page: page,
       totalCount: totalItemCount,
       onPageChange: setPage,
-      loading: loadingData
+      loading: loadingData,
+      statusFilter: statusFilter,
+      onStatusFilterChange: handleStatusClick,
+      statusCounts: statusCounts
     }));
   }
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -2575,13 +2631,13 @@ function MaintenanceOrderAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "Maintenance"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+  }, "Maintenance"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -2626,8 +2682,9 @@ function MaintenanceOrderAdmin() {
       display: 'grid',
       gridTemplateColumns: {
         xs: 'repeat(2, 1fr)',
-        sm: 'repeat(2, 1fr)',
-        md: 'repeat(4, 1fr)'
+        sm: 'repeat(3, 1fr)',
+        md: 'repeat(4, 1fr)',
+        lg: 'repeat(7, 1fr)'
       },
       gap: 1,
       mb: 0.75,
@@ -2663,10 +2720,34 @@ function MaintenanceOrderAdmin() {
     count: statusCounts.pending,
     color: '#ed6c02',
     bgLight: '#fff3e0',
-    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#ed6c02'
+      }
+    })
+  }, {
+    key: 'Close',
+    label: 'CLOSED',
+    count: statusCounts.close,
+    color: '#2e7d32',
+    bgLight: '#e8f5e9',
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 15,
+        color: '#2e7d32'
+      }
+    })
+  }, {
+    key: 'Converted',
+    label: 'CONVERTED',
+    count: statusCounts.converted,
+    color: '#00838f',
+    bgLight: '#e0f7fa',
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 15,
+        color: '#00838f'
       }
     })
   }, {
@@ -2675,10 +2756,22 @@ function MaintenanceOrderAdmin() {
     count: statusCounts.reschedule,
     color: '#9c27b0',
     bgLight: '#f3e5f5',
-    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#9c27b0'
+      }
+    })
+  }, {
+    key: 'Cancel',
+    label: 'CANCEL',
+    count: statusCounts.cancel,
+    color: '#d32f2f',
+    bgLight: '#ffebee',
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 15,
+        color: '#d32f2f'
       }
     })
   }].map(card => {
@@ -2759,7 +2852,7 @@ function MaintenanceOrderAdmin() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -2775,15 +2868,13 @@ function MaintenanceOrderAdmin() {
     onClick: handleOpenAll,
     disabled: user.data.role !== 'CEO',
     className: "btnCustomer2"
-  }, "Delete all")), !(0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .isNativeMobile */ .g1)() && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, "Delete all")), !(0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_57__/* .isNativeMobile */ .g1)() && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
       gap: 1
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-    title: "Create Maintenance Order"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     disabled: !isOwner && MaintenanceInfoC.length === 0,
     size: "small"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .NavLink */ .k2, {
@@ -2805,21 +2896,24 @@ function MaintenanceOrderAdmin() {
     }
   }, "Refresh Search"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     sx: {
-      height: (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .isNativeMobile */ .g1)() ? 'auto' : 'calc(100vh - 200px)',
+      height: (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_57__/* .isNativeMobile */ .g1)() ? 'auto' : 'calc(100vh - 200px)',
       minHeight: 380,
       width: '100%'
     }
-  }, (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_55__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
-    type: "maintenance_orders",
+  }, (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_57__/* .isNativeMobile */ .g1)() ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
+    type: "maintenance",
     data: maintenance,
-    searchPlaceholder: "Search maintenance orders, technicians, defects...",
+    searchPlaceholder: "Search job cards, clients, brands, defects...",
     searchValue: searchTerm,
     onSearchChange: setSearchTerm,
     page: page,
     totalCount: totalItemCount,
     onPageChange: setPage,
-    loading: loadingData
-  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_51__/* .DataGrid */ .zh, {
+    loading: loadingData,
+    statusFilter: statusFilter,
+    onStatusFilterChange: handleStatusClick,
+    statusCounts: statusCounts
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_53__/* .DataGrid */ .zh, {
     paginationMode: "server",
     filterMode: "server",
     rowCount: totalItemCount,
@@ -2828,10 +2922,10 @@ function MaintenanceOrderAdmin() {
       pageSize: limit
     },
     onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: user.data.role === 'User' ? maintenance.filter(r => r.technicianAssign === user.data.userName && r.status !== 'Converted') : maintenance,
+    rows: maintenance,
     columns: columns,
     slots: {
-      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_52__/* .GridToolbar */ .O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_54__/* .GridToolbar */ .O
     },
     onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
     slotProps: {
@@ -2974,7 +3068,7 @@ function MaintenanceOrderAdmin() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -2982,7 +3076,7 @@ function MaintenanceOrderAdmin() {
     id: "modal-modal-title",
     variant: "h6",
     component: "h2"
-  }, "Update Maintenance Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+  }, "Update Estimate Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
     onSubmit: handleSubmitUpdateStatus
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay, {
     container: true,
@@ -3010,13 +3104,14 @@ function MaintenanceOrderAdmin() {
     defaultValue: "Open"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     value: "Open"
-  }, "Open"), user.data.role !== 'User' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, "Open"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     value: "Reschedule"
-  }, "Reschedule") : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, "Reschedule"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     value: "Pending"
-  }, "Pending"), user.data.role !== 'User' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, "Pending"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     value: "Cancel"
-  }, "Cancel") : null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, "Cancel"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    disabled: action === undefined || action === 'Carry-In',
     value: "Close"
   }, "Close")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay, {
     item: true,
@@ -3042,12 +3137,12 @@ function MaintenanceOrderAdmin() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3077,12 +3172,12 @@ function MaintenanceOrderAdmin() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3117,7 +3212,7 @@ function MaintenanceOrderAdmin() {
       position: "relative",
       float: "right"
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
     style: {
       color: "#202a5a"
     }
@@ -3184,12 +3279,12 @@ function MaintenanceOrderAdmin() {
       var input = document.getElementById("confirmDeleteBulk");
       if (input && input.value !== "DELETE") {
         e.preventDefault();
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_58__/* .notifyWarning */ .KQ)("Please type DELETE to confirm");
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_60__/* .notifyWarning */ .KQ)("Please type DELETE to confirm");
       }
     }
   }, "Confirm Bulk Delete")))))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MaintenanceOrderAdmin);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MaintenanceViewAdmin);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -4721,6 +4816,14 @@ var Button = __webpack_require__(86990);
 var Drawer = __webpack_require__(88248);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
 var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
+var Dialog = __webpack_require__(77037);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
+var DialogTitle = __webpack_require__(46831);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
+var DialogContent = __webpack_require__(22477);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
+var DialogActions = __webpack_require__(58763);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowBack.js
 var ArrowBack = __webpack_require__(92659);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Edit.js
@@ -4755,10 +4858,6 @@ var CircularProgress = __webpack_require__(73357);
 var DocumentAttachmentsModal = __webpack_require__(44124);
 // EXTERNAL MODULE: ./src/js/component/AttachmentPreviewDialog.js
 var AttachmentPreviewDialog = __webpack_require__(12699);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
-var Dialog = __webpack_require__(77037);
-// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
-var DialogContent = __webpack_require__(22477);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
 var Close = __webpack_require__(39781);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Language.js
@@ -5882,7 +5981,7 @@ function getStatusChip(status, balanceDue, totalAmount) {
   });
 }
 function MobileDetailSheet(_ref) {
-  var _user$data5, _user$data6, _user$data7;
+  var _user$data6, _user$data7, _user$data8;
   var open = _ref.open,
     onClose = _ref.onClose,
     record = _ref.record,
@@ -5897,34 +5996,54 @@ function MobileDetailSheet(_ref) {
     _useState4 = _slicedToArray(_useState3, 2),
     grantAccess = _useState4[0],
     setGrantAccess = _useState4[1];
-  var _useState5 = (0,react.useState)(false),
+  var _useState5 = (0,react.useState)(null),
     _useState6 = _slicedToArray(_useState5, 2),
-    openAttachments = _useState6[0],
-    setOpenAttachments = _useState6[1];
-  var _useState7 = (0,react.useState)(0),
+    grantAccessDoc = _useState6[0],
+    setGrantAccessDoc = _useState6[1];
+  var _useState7 = (0,react.useState)(false),
     _useState8 = _slicedToArray(_useState7, 2),
-    attachmentCount = _useState8[0],
-    setAttachmentCount = _useState8[1];
-  var _useState9 = (0,react.useState)([]),
+    waDialogOpen = _useState8[0],
+    setWaDialogOpen = _useState8[1];
+  var _useState9 = (0,react.useState)(''),
     _useState0 = _slicedToArray(_useState9, 2),
-    attachmentsList = _useState0[0],
-    setAttachmentsList = _useState0[1];
-  var _useState1 = (0,react.useState)(null),
+    waPhone = _useState0[0],
+    setWaPhone = _useState0[1];
+  var _useState1 = (0,react.useState)(''),
     _useState10 = _slicedToArray(_useState1, 2),
-    previewAttachment = _useState10[0],
-    setPreviewAttachment = _useState10[1];
+    waMessage = _useState10[0],
+    setWaMessage = _useState10[1];
   var _useState11 = (0,react.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    uploadingPhoto = _useState12[0],
-    setUploadingPhoto = _useState12[1];
-  var _useState13 = (0,react.useState)(null),
+    waSending = _useState12[0],
+    setWaSending = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
     _useState14 = _slicedToArray(_useState13, 2),
-    fetchedItemImageSrc = _useState14[0],
-    setFetchedItemImageSrc = _useState14[1];
-  var _useState15 = (0,react.useState)(false),
+    openAttachments = _useState14[0],
+    setOpenAttachments = _useState14[1];
+  var _useState15 = (0,react.useState)(0),
     _useState16 = _slicedToArray(_useState15, 2),
-    itemImgError = _useState16[0],
-    setItemImgError = _useState16[1];
+    attachmentCount = _useState16[0],
+    setAttachmentCount = _useState16[1];
+  var _useState17 = (0,react.useState)([]),
+    _useState18 = _slicedToArray(_useState17, 2),
+    attachmentsList = _useState18[0],
+    setAttachmentsList = _useState18[1];
+  var _useState19 = (0,react.useState)(null),
+    _useState20 = _slicedToArray(_useState19, 2),
+    previewAttachment = _useState20[0],
+    setPreviewAttachment = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    uploadingPhoto = _useState22[0],
+    setUploadingPhoto = _useState22[1];
+  var _useState23 = (0,react.useState)(null),
+    _useState24 = _slicedToArray(_useState23, 2),
+    fetchedItemImageSrc = _useState24[0],
+    setFetchedItemImageSrc = _useState24[1];
+  var _useState25 = (0,react.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    itemImgError = _useState26[0],
+    setItemImgError = _useState26[1];
   var cameraInputRef = (0,react.useRef)(null);
   (0,react.useEffect)(() => {
     setItemImgError(false);
@@ -6199,11 +6318,14 @@ function MobileDetailSheet(_ref) {
           var _res$data4;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
           var userAccess = res === null || res === void 0 || (_res$data4 = res.data) === null || _res$data4 === void 0 || (_res$data4 = _res$data4.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.find(row => {
-            var _user$data4;
-            return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id);
+            var _user$data4, _user$data5;
+            return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '').trim().toLowerCase();
           });
-          if (userAccess && Array.isArray(userAccess.modules)) {
-            setGrantAccess(userAccess.modules);
+          if (userAccess) {
+            setGrantAccessDoc(userAccess);
+            if (Array.isArray(userAccess.modules)) {
+              setGrantAccess(userAccess.modules);
+            }
           }
         } catch (err) {
           console.error('Error loading grantAccess in MobileDetailSheet:', err);
@@ -6217,13 +6339,13 @@ function MobileDetailSheet(_ref) {
       fetchAccess();
     }
   }, [open, user]);
-  var userName = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '';
-  var userRole = (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || '';
-  var userDepartment = (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.department) || '';
+  var userName = (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || '';
+  var userRole = (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) || '';
+  var userDepartment = (user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.department) || '';
   var isSuperUser = userName === 'GG';
   var canViewCosts = (userRole === null || userRole === void 0 ? void 0 : userRole.toUpperCase()) !== 'TECHNICIAN' && (userRole === null || userRole === void 0 ? void 0 : userRole.toUpperCase()) !== 'TECHNICIEN' && (userDepartment === null || userDepartment === void 0 ? void 0 : userDepartment.toUpperCase()) !== 'TECHNICIAN' && (userDepartment === null || userDepartment === void 0 ? void 0 : userDepartment.toUpperCase()) !== 'TECHNICIEN';
   var isTechnician = (userRole === null || userRole === void 0 ? void 0 : userRole.toUpperCase()) === 'TECHNICIAN' || (userRole === null || userRole === void 0 ? void 0 : userRole.toUpperCase()) === 'TECHNICIEN' || (userDepartment === null || userDepartment === void 0 ? void 0 : userDepartment.toUpperCase()) === 'TECHNICIAN' || (userDepartment === null || userDepartment === void 0 ? void 0 : userDepartment.toUpperCase()) === 'TECHNICIEN';
-  var canEdit = t => {
+  var resolveTypeModule = t => {
     var typeToModule = {
       invoices: 'Invoice',
       quotations: 'Estimate',
@@ -6235,15 +6357,19 @@ function MobileDetailSheet(_ref) {
       payments: 'Payment',
       expenses: 'Expenses',
       projects: 'Project',
+      purchases: 'Purchase',
+      delivery_notes: 'Delivery-Note',
       employees: 'Employee',
       suppliers: 'Supplier'
     };
-    var modName = typeToModule[t] || t || '';
-    return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, modName, 'edit');
+    return typeToModule[t] || t || '';
   };
+  var canEdit = t => (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, resolveTypeModule(t), 'edit');
+  var canView = t => (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, resolveTypeModule(t), 'view');
+  var canSendInvoiceWhatsApp = type === 'invoices' && (isSuperUser || canView('invoices') && Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.whatsappInvoice));
   if (!record) return null;
   try {
-    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _record$itemUpc2, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemQuantity2, _ref16, _ref17, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName2, _record$customerName3, _record$customerName4, _record$customerName5, _ref29, _record$subTotal, _record$discount, _ref30, _record$shippingFee, _record$shippingFee2;
+    var _record$customerName, _ref0, _ref1, _ref10, _ref11, _record$totalInvoice, _record$balanceDue, _record$itemUpc, _record$itemUpc2, _ref12, _ref13, _record$itemQuantity, _ref14, _ref15, _record$itemQuantity2, _ref16, _ref17, _record$itemSellingPr, _record$createdAt, _record$expenseCatego2, _record$createdAt2, _record$customerName3, _record$customerName4, _record$customerName5, _record$customerName6, _ref29, _record$subTotal, _record$discount, _ref30, _record$shippingFee, _record$shippingFee2;
     var id = sanitizeRecordId((record === null || record === void 0 ? void 0 : record._id) || (record === null || record === void 0 ? void 0 : record.id));
     var isTechStore = type === 'tech_store' || isTechnician;
     var isItem = type === 'items' || isTechStore;
@@ -6375,9 +6501,31 @@ function MobileDetailSheet(_ref) {
       sx: {
         display: 'flex',
         alignItems: 'center',
-        gap: 1
+        gap: 0.75
       }
-    }, isPrintable && !isTechnician && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    }, canSendInvoiceWhatsApp && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      title: "Send Invoice via WhatsApp",
+      onClick: () => {
+        var _record$customerName2;
+        var defaultPhone = (record === null || record === void 0 || (_record$customerName2 = record.customerName) === null || _record$customerName2 === void 0 ? void 0 : _record$customerName2.customerPhone) || (record === null || record === void 0 ? void 0 : record.customerPhone) || (record === null || record === void 0 ? void 0 : record.phone) || '';
+        setWaPhone(String(defaultPhone || '').trim());
+        setWaMessage("Hello ".concat(customerName || 'Client', ", please find attached your invoice ").concat(title, "."));
+        setWaDialogOpen(true);
+      },
+      sx: {
+        backgroundColor: '#25D366',
+        color: '#ffffff',
+        p: 0.75,
+        '&:hover': {
+          backgroundColor: '#1da851'
+        }
+      }
+    }, /*#__PURE__*/react.createElement(WhatsApp/* default */.A, {
+      sx: {
+        fontSize: 18
+      }
+    })), isPrintable && !isTechnician && canView(type) && /*#__PURE__*/react.createElement(Button/* default */.A, {
       size: "small",
       variant: "contained",
       onClick: () => setPrintOpen(true),
@@ -7746,20 +7894,20 @@ function MobileDetailSheet(_ref) {
         color: '#1E293B',
         mt: 0.5
       }
-    }, MobileDetailSheet_safeText(customerName, 'N/A')), ((record === null || record === void 0 ? void 0 : record.phone) || (record === null || record === void 0 ? void 0 : record.phone1) || (record === null || record === void 0 || (_record$customerName2 = record.customerName) === null || _record$customerName2 === void 0 ? void 0 : _record$customerName2.phone) || (record === null || record === void 0 ? void 0 : record.contact)) && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    }, MobileDetailSheet_safeText(customerName, 'N/A')), ((record === null || record === void 0 ? void 0 : record.phone) || (record === null || record === void 0 ? void 0 : record.phone1) || (record === null || record === void 0 || (_record$customerName3 = record.customerName) === null || _record$customerName3 === void 0 ? void 0 : _record$customerName3.phone) || (record === null || record === void 0 ? void 0 : record.contact)) && /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       sx: {
         color: '#64748B',
         display: 'block',
         mt: 0.3
       }
-    }, "Phone: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.phone) || (record === null || record === void 0 ? void 0 : record.phone1) || (record === null || record === void 0 || (_record$customerName3 = record.customerName) === null || _record$customerName3 === void 0 ? void 0 : _record$customerName3.phone) || (record === null || record === void 0 ? void 0 : record.contact))), ((record === null || record === void 0 ? void 0 : record.email) || (record === null || record === void 0 || (_record$customerName4 = record.customerName) === null || _record$customerName4 === void 0 ? void 0 : _record$customerName4.email)) && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    }, "Phone: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.phone) || (record === null || record === void 0 ? void 0 : record.phone1) || (record === null || record === void 0 || (_record$customerName4 = record.customerName) === null || _record$customerName4 === void 0 ? void 0 : _record$customerName4.phone) || (record === null || record === void 0 ? void 0 : record.contact))), ((record === null || record === void 0 ? void 0 : record.email) || (record === null || record === void 0 || (_record$customerName5 = record.customerName) === null || _record$customerName5 === void 0 ? void 0 : _record$customerName5.email)) && /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       sx: {
         color: '#64748B',
         display: 'block'
       }
-    }, "Email: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.email) || (record === null || record === void 0 || (_record$customerName5 = record.customerName) === null || _record$customerName5 === void 0 ? void 0 : _record$customerName5.email)))), lineItems.length > 0 && /*#__PURE__*/react.createElement(Card/* default */.A, {
+    }, "Email: ", MobileDetailSheet_safeText((record === null || record === void 0 ? void 0 : record.email) || (record === null || record === void 0 || (_record$customerName6 = record.customerName) === null || _record$customerName6 === void 0 ? void 0 : _record$customerName6.email)))), lineItems.length > 0 && /*#__PURE__*/react.createElement(Card/* default */.A, {
       sx: {
         borderRadius: 3.5,
         p: 2,
@@ -7926,7 +8074,106 @@ function MobileDetailSheet(_ref) {
         setAttachmentCount(count);
         fetchAttachments();
       }
-    }), Boolean(previewAttachment) && /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
+    }), canSendInvoiceWhatsApp && /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+      open: waDialogOpen,
+      onClose: () => !waSending && setWaDialogOpen(false),
+      fullWidth: true,
+      maxWidth: "xs",
+      disableEnforceFocus: true,
+      disableRestoreFocus: true
+    }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+      sx: {
+        bgcolor: '#128C7E',
+        color: '#ffffff',
+        fontSize: '1rem',
+        fontWeight: 700,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1
+      }
+    }, /*#__PURE__*/react.createElement(WhatsApp/* default */.A, {
+      fontSize: "small"
+    }), /*#__PURE__*/react.createElement("span", null, "Send ", title, " via WhatsApp")), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+      dividers: true,
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1.5,
+        pt: 2
+      }
+    }, (record === null || record === void 0 ? void 0 : record.includeLetter) && String((record === null || record === void 0 ? void 0 : record.attachedLetter) || '').trim() && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: "+ Cover Letter PDF page will be included",
+      size: "small",
+      sx: {
+        alignSelf: 'flex-start',
+        bgcolor: '#dcfce7',
+        color: '#166534',
+        fontWeight: 700
+      }
+    }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      label: "Recipient WhatsApp Number",
+      size: "small",
+      fullWidth: true,
+      placeholder: "e.g. +243...",
+      value: waPhone,
+      onChange: e => setWaPhone(e.target.value)
+    }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      label: "Message",
+      size: "small",
+      fullWidth: true,
+      multiline: true,
+      minRows: 3,
+      value: waMessage,
+      onChange: e => setWaMessage(e.target.value)
+    })), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+      sx: {
+        px: 2,
+        py: 1.5
+      }
+    }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+      onClick: () => setWaDialogOpen(false),
+      disabled: waSending
+    }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+      variant: "contained",
+      disabled: waSending || !waPhone.trim(),
+      startIcon: waSending ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+        size: 16,
+        color: "inherit"
+      }) : /*#__PURE__*/react.createElement(WhatsApp/* default */.A, null),
+      sx: {
+        bgcolor: '#25D366',
+        '&:hover': {
+          bgcolor: '#1da851'
+        },
+        textTransform: 'none',
+        fontWeight: 700
+      },
+      onClick: /*#__PURE__*/_asyncToGenerator(function* () {
+        try {
+          var _res$data5;
+          setWaSending(true);
+          var phoneOverrides = {};
+          if (id && waPhone.trim()) phoneOverrides[id] = waPhone.trim();
+          var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/send"), {
+            invoices: [record],
+            templateMessage: waMessage.trim(),
+            phoneOverrides
+          });
+          if ((res === null || res === void 0 || (_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.success) !== false) {
+            react_toastify_esm/* toast */.oR.success("Invoice ".concat(title, " sent via WhatsApp!"));
+            setWaDialogOpen(false);
+          } else {
+            var _res$data6;
+            react_toastify_esm/* toast */.oR.error((res === null || res === void 0 || (_res$data6 = res.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.error) || 'Failed to send invoice via WhatsApp.');
+          }
+        } catch (err) {
+          var _err$response;
+          react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || (err === null || err === void 0 ? void 0 : err.message) || 'WhatsApp dispatch failed.');
+        } finally {
+          setWaSending(false);
+        }
+      })
+    }, waSending ? 'Sending...' : 'Send Now'))), Boolean(previewAttachment) && /*#__PURE__*/react.createElement(AttachmentPreviewDialog/* default */.A, {
       open: Boolean(previewAttachment),
       onClose: () => setPreviewAttachment(null),
       attachment: previewAttachment
@@ -8238,6 +8485,8 @@ function MobileCardList(_ref2) {
       payments: 'Payment',
       expenses: 'Expenses',
       projects: 'Project',
+      purchases: 'Purchase',
+      delivery_notes: 'Delivery-Note',
       employees: 'Employee',
       suppliers: 'Supplier'
     };

@@ -3751,27 +3751,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 31656
-(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-var __webpack_unused_export__;
-
-"use client";
-
-var _interopRequireDefault = __webpack_require__(24994);
-__webpack_unused_export__ = ({
-  value: true
-});
-exports.A = void 0;
-var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
-var _jsxRuntime = __webpack_require__(74848);
-var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
-  d: "m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"
-}), 'ExpandLess');
-
-/***/ },
-
 /***/ 72048
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -127347,7 +127326,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.105"};
+module.exports = {"rE":"3.7.106"};
 
 /***/ },
 
@@ -127479,7 +127458,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"ce9be63227917966dd62","296":"7ed5df9cc6d66c7aa203","302":"d20faef675e28d291849","327":"64da888bd34471a9dd39","441":"f7465a503f696aaafbc5","457":"ee9c7ad9812b50a79183","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"24c44eda17bef432337e","742":"1853be485289146488ab","778":"92ce5882ca5899156566","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"102616f87cf2ae37a484","1223":"8fc0d637949689d87e47","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"dd6062e106ff93b3afc5","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"755353082b8ef8efaa07","1679":"419c84494e2408a3f311","1722":"cfeb368e1ed48ca44a75","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0afeea8eed8caee6a949","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"d3f30d20bddb4b037bd5","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"a6726d499f1cb6856e43","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"632877f49efe005037dc","2835":"ecf773bdf1cb7991a4f3","2982":"540d990659c964c88721","2992":"fb3062cebf181031bba5","2993":"786311a40aea8b5fca6e","3009":"5b7195a192f9cc0d322d","3058":"edba66a08649b09d5988","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"cc10dcf8501e40896b29","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"ae28800eccf918d256d3","4369":"fcc7b4ab3e72d6a62a61","4444":"e9183bdea30e0280eb32","4783":"1b1bbda18a60d664bbcf","4796":"2d57f9f984f964ea9d51","4841":"a76901f106db120a1dd7","5059":"ed77c132b6c06b604118","5194":"a2ad9ddca9e5bdfc669b","5391":"eb07b01b932e1a98d238","5394":"67bc1dfc0b07e619b7a9","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"ef3278ec799e975570bb","5881":"fb7174147743ce562c11","5910":"29aca6fc8ad51d1ba330","5919":"a74a9df4f9e65ac52246","5934":"df6810d7a19cdee3627a","6155":"68b3cd624d9bd4ce1421","6214":"24670860fc6f115ce43a","6226":"ffc254588c29655f1838","6619":"da68aa9d2dc681459215","6671":"1bf3167da72776610831","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"0e417395637ec5055328","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"c1488cbd6e16e615641c","7539":"1fb9845d2883da30af7c","7592":"5dba79e0fefb6a12f7b6","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"c22621c6568b0c8d94f7","7801":"7dc39833e63625d68d02","7897":"1c0faf251dd4df55118b","7941":"66e7b828195b2f43a21c","7997":"c0269ce67a64233d7c2a","8011":"a9f19c157337fac98738","8017":"58c74293dac82742b3ab","8027":"adea75ae413de950a65e","8060":"f3eb9540bd9558d2cae8","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"3471c54ddfc9d834ef7a","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"34ca1c2aa4dac3976a83","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"86f285573268302cf3b7","9773":"711da5ebcdc4a106238a","9846":"6db8aa44510bc98fb18a","9971":"e3706a9d15d078dd5110","9998":"7d966646d55bb9ae29c5"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"ce9be63227917966dd62","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"f7465a503f696aaafbc5","457":"ee9c7ad9812b50a79183","483":"9bf7d8d905ac6b179746","590":"4c4959b882a638826d88","712":"24c44eda17bef432337e","742":"1853be485289146488ab","778":"92ce5882ca5899156566","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"08d411b4c6d46cf41400","1223":"8fc0d637949689d87e47","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"dd6062e106ff93b3afc5","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"0c73f93eee621c350a7f","1679":"419c84494e2408a3f311","1722":"cfeb368e1ed48ca44a75","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"b85d02ef5a2d7f6203e3","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"712680b6f64c5e996c11","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"562e307e2de67ce59bc2","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"a6726d499f1cb6856e43","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"ed3484d381e5a64e502a","2835":"ecf773bdf1cb7991a4f3","2982":"540d990659c964c88721","2992":"fb3062cebf181031bba5","2993":"786311a40aea8b5fca6e","3009":"7b115bba319921e1641a","3058":"924a670e1d414ce0ecbd","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"89034b6f351959bc7dfe","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"c7cd9d839aca10643675","4369":"fcc7b4ab3e72d6a62a61","4444":"c423c615326ff45b431b","4783":"1b1bbda18a60d664bbcf","4796":"2d57f9f984f964ea9d51","4841":"3d61e1142ebb2e44d166","5059":"ed77c132b6c06b604118","5194":"a2ad9ddca9e5bdfc669b","5391":"72950a5c9da32712f81b","5394":"67bc1dfc0b07e619b7a9","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"ef3278ec799e975570bb","5881":"fb7174147743ce562c11","5910":"29aca6fc8ad51d1ba330","5919":"a74a9df4f9e65ac52246","5934":"df6810d7a19cdee3627a","6155":"68b3cd624d9bd4ce1421","6214":"24670860fc6f115ce43a","6226":"ffc254588c29655f1838","6619":"da68aa9d2dc681459215","6671":"1bf3167da72776610831","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7988a62acf984b159858","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"0e417395637ec5055328","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"6ad440372f9511545254","7539":"1fb9845d2883da30af7c","7592":"5dba79e0fefb6a12f7b6","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"c22621c6568b0c8d94f7","7801":"7dc39833e63625d68d02","7897":"18b31c2594e840ba4a60","7941":"66e7b828195b2f43a21c","7997":"c0269ce67a64233d7c2a","8011":"a9f19c157337fac98738","8017":"58c74293dac82742b3ab","8027":"adea75ae413de950a65e","8060":"f3eb9540bd9558d2cae8","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"3471c54ddfc9d834ef7a","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"1a0813d0dacdd1ee6db0","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"86f285573268302cf3b7","9773":"786a41c9ef4f2930bfcc","9846":"6db8aa44510bc98fb18a","9971":"e3706a9d15d078dd5110","9998":"daacc0f995e96318864d"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -144015,8 +143994,6 @@ var ListItemButton = __webpack_require__(37211);
 var Collapse = __webpack_require__(52848);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
 var icons_material_Close = __webpack_require__(39781);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandLess.js
-var ExpandLess = __webpack_require__(31656);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ShoppingCart.js
 var icons_material_ShoppingCart = __webpack_require__(68311);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Engineering.js
@@ -144035,8 +144012,6 @@ function MobileDrawer_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a
 function MobileDrawer_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function MobileDrawer_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
-
-
 
 
 
@@ -144242,7 +144217,6 @@ function MobileDrawer(_ref) {
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Dashboard",
     primaryTypographyProps: {
-      fontWeight: 600,
       fontSize: '0.9rem'
     }
   })), canAccess('Customer') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
@@ -144279,13 +144253,8 @@ function MobileDrawer(_ref) {
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Items / Store",
     primaryTypographyProps: {
-      fontWeight: 600,
       fontSize: '0.9rem'
     }
-  }), storeOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
   })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
     in: storeOpen,
     timeout: "auto",
@@ -144361,13 +144330,8 @@ function MobileDrawer(_ref) {
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Sales",
     primaryTypographyProps: {
-      fontWeight: 600,
       fontSize: '0.9rem'
     }
-  }), salesOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
   })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
     in: salesOpen,
     timeout: "auto",
@@ -144570,13 +144534,8 @@ function MobileDrawer(_ref) {
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Maintenance",
     primaryTypographyProps: {
-      fontWeight: 600,
       fontSize: '0.9rem'
     }
-  }), maintenanceOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
-    fontSize: "small"
-  }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
-    fontSize: "small"
   })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
     in: maintenanceOpen,
     timeout: "auto",
@@ -144978,8 +144937,8 @@ function MobileLayout(_ref) {
     }),
     module: 'Expenses'
   }];
-  var isSuperOrCEO = userRole === 'CEO' || userName === 'GG';
-  var bottomTabs = candidateTabs.filter(t => t.always || isSuperOrCEO || canAccess(t.module)).slice(0, 4);
+  var isMasterGG = userName === 'GG';
+  var bottomTabs = candidateTabs.filter(t => t.always || isMasterGG || canAccess(t.module)).slice(0, 4);
   return /*#__PURE__*/react.createElement(Box/* default */.A, {
     onTouchStart: handleTouchStart,
     onTouchMove: handleTouchMove,

@@ -4,7 +4,8 @@ import './view.css';
 import './PageView/Chartview.css';
 import SidebarDash from '../component/SidebarDash';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { IconButton, styled, Typography, Modal, Box, Backdrop, Container, Avatar } from '@mui/material';
+import { IconButton, styled, Typography, Modal, Box, Backdrop, Container, Avatar, Paper, Button } from '@mui/material';
+import { useIsMobile } from '../utils/isMobile';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -101,6 +102,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 
 export default function FleetViewAdmin() {
+  const isMobile = useIsMobile();
   const [sideBar, setSideBar] = useState(false);
   const [fleets, setFleets] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
@@ -304,6 +306,25 @@ export default function FleetViewAdmin() {
     localStorage.removeItem('expiration');
     navigate('/LoginSystem');
   };
+
+  if (isMobile) {
+    return (
+      <Box sx={{ p: 2, pb: 6 }}>
+        <Paper sx={{ p: 3, borderRadius: 2.5, textAlign: 'center', borderLeft: '4px solid #30368a' }}>
+          <DirectionsCarIcon sx={{ fontSize: 40, color: '#30368a', mb: 1 }} />
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a', mb: 0.5 }}>
+            Fleet Management — Desktop / Web Module
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Fleet Management is optimized for the Global Gate Desktop application and Web Portal.
+          </Typography>
+          <Button variant="contained" size="small" sx={{ bgcolor: '#30368a', textTransform: 'none' }} onClick={() => navigate('/AdminHome')}>
+            Return to Dashboard
+          </Button>
+        </Paper>
+      </Box>
+    );
+  }
 
   return (
     <div style={{ backgroundColor: '#f9f9f9', height: '100vh', width: '100%', overflowX: 'hidden' }}>

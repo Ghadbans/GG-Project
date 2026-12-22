@@ -40,6 +40,7 @@ import Image from '../img/no-data.png';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
 import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
+import { useIsMobile } from '../utils/isMobile';
 
 
 const DeleteTooltip = styled(({ className, ...props }) => (
@@ -130,6 +131,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
   }),
 );
 function PayRollViewAdmin() {
+  const isMobile = useIsMobile();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
@@ -635,6 +637,24 @@ function PayRollViewAdmin() {
       )
     },
   ]
+  if (isMobile) {
+    return (
+      <Box sx={{ p: 2, pb: 6 }}>
+        <Paper sx={{ p: 3, borderRadius: 2.5, textAlign: 'center', borderLeft: '4px solid #30368a' }}>
+          <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0f172a', mb: 0.5 }}>
+            Payroll — Desktop / Web Module
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            Payroll management is optimized for the Global Gate Desktop application and Web Portal.
+          </Typography>
+          <Button variant="contained" size="small" sx={{ bgcolor: '#30368a', textTransform: 'none' }} onClick={() => navigate('/AdminHome')}>
+            Return to Dashboard
+          </Button>
+        </Paper>
+      </Box>
+    );
+  }
+
   return (
     <div className='Homeemployee'>
       <Box sx={{ display: 'flex' }}>

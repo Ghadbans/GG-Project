@@ -291,6 +291,8 @@ function MobileCardList({
       payments: 'Payment',
       expenses: 'Expenses',
       projects: 'Project',
+      purchases: 'Purchase',
+      delivery_notes: 'Delivery-Note',
       employees: 'Employee',
       suppliers: 'Supplier'
     };

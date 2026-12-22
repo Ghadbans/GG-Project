@@ -18,7 +18,12 @@ import {
   Card,
   Divider,
   Button,
-  Chip
+  Chip,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import EditIcon from '@mui/icons-material/Edit';
@@ -198,6 +203,11 @@ function MobileDetailSheet({ open, onClose, record, type }) {
   const user = useSelector(selectCurrentUser);
   const [printOpen, setPrintOpen] = useState(false);
   const [grantAccess, setGrantAccess] = useState([]);
+  const [grantAccessDoc, setGrantAccessDoc] = useState(null);
+  const [waDialogOpen, setWaDialogOpen] = useState(false);
+  const [waPhone, setWaPhone] = useState('');
+  const [waMessage, setWaMessage] = useState('');
+  const [waSending, setWaSending] = useState(false);
   const [openAttachments, setOpenAttachments] = useState(false);
   const [attachmentCount, setAttachmentCount] = useState(0);
   const [attachmentsList, setAttachmentsList] = useState([]);
@@ -451,9 +461,14 @@ function MobileDetailSheet({ open, onClose, record, type }) {
       if (!user?.data?.id) return;
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
-        const userAccess = res?.data?.data?.find(row => row.userID === user?.data?.id);
-        if (userAccess && Array.isArray(userAccess.modules)) {
-          setGrantAccess(userAccess.modules);
+        const userAccess = res?.data?.data?.find(
+          (row) => row.userID === user?.data?.id || (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
+        );
+        if (userAccess) {
+          setGrantAccessDoc(userAccess);
+          if (Array.isArray(userAccess.modules)) {
+            setGrantAccess(userAccess.modules);
+          }
         }
       } catch (err) {
         console.error('Error loading grantAccess in MobileDetailSheet:', err);
@@ -477,7 +492,7 @@ function MobileDetailSheet({ open, onClose, record, type }) {
                        userDepartment?.toUpperCase() === 'TECHNICIAN' || 
                        userDepartment?.toUpperCase() === 'TECHNICIEN';
 
-  const canEdit = (t) => {
+  const resolveTypeModule = (t) => {
     const typeToModule = {
       invoices: 'Invoice',
       quotations: 'Estimate',
@@ -489,12 +504,19 @@ function MobileDetailSheet({ open, onClose, record, type }) {
       payments: 'Payment',
       expenses: 'Expenses',
       projects: 'Project',
+      purchases: 'Purchase',
+      delivery_notes: 'Delivery-Note',
       employees: 'Employee',
       suppliers: 'Supplier'
     };
-    const modName = typeToModule[t] || t || '';
-    return canAccessModule(user?.data, grantAccess, modName, 'edit');
+    return typeToModule[t] || t || '';
   };
+
+  const canEdit = (t) => canAccessModule(user?.data, grantAccess, resolveTypeModule(t), 'edit');
+  const canView = (t) => canAccessModule(user?.data, grantAccess, resolveTypeModule(t), 'view');
+  const canSendInvoiceWhatsApp =
+    type === 'invoices' &&
+    (isSuperUser || (canView('invoices') && Boolean(grantAccessDoc?.whatsappInvoice)));
 
   if (!record) return null;
 
@@ -640,8 +662,33 @@ function MobileDetailSheet({ open, onClose, record, type }) {
               )}
             </Box>
 
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              {isPrintable && !isTechnician && (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+              {canSendInvoiceWhatsApp && (
+                <IconButton
+                  size="small"
+                  title="Send Invoice via WhatsApp"
+                  onClick={() => {
+                    const defaultPhone =
+                      record?.customerName?.customerPhone ||
+                      record?.customerPhone ||
+                      record?.phone ||
+                      '';
+                    setWaPhone(String(defaultPhone || '').trim());
+                    setWaMessage(`Hello ${customerName || 'Client'}, please find attached your invoice ${title}.`);
+                    setWaDialogOpen(true);
+                  }}
+                  sx={{
+                    backgroundColor: '#25D366',
+                    color: '#ffffff',
+                    p: 0.75,
+                    '&:hover': { backgroundColor: '#1da851' }
+                  }}
+                >
+                  <WhatsAppIcon sx={{ fontSize: 18 }} />
+                </IconButton>
+              )}
+
+              {isPrintable && !isTechnician && canView(type) && (
                 <Button
                   size="small"
                   variant="contained"
@@ -1537,6 +1584,84 @@ function MobileDetailSheet({ open, onClose, record, type }) {
               fetchAttachments();
             }}
           />
+        )}
+
+        {/* ── MOBILE INVOICE WHATSAPP SEND DIALOG (Rule 202) ── */}
+        {canSendInvoiceWhatsApp && (
+          <Dialog
+            open={waDialogOpen}
+            onClose={() => !waSending && setWaDialogOpen(false)}
+            fullWidth
+            maxWidth="xs"
+            disableEnforceFocus
+            disableRestoreFocus
+          >
+            <DialogTitle sx={{ bgcolor: '#128C7E', color: '#ffffff', fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 1 }}>
+              <WhatsAppIcon fontSize="small" />
+              <span>Send {title} via WhatsApp</span>
+            </DialogTitle>
+            <DialogContent dividers sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, pt: 2 }}>
+              {record?.includeLetter && String(record?.attachedLetter || '').trim() && (
+                <Chip
+                  label="+ Cover Letter PDF page will be included"
+                  size="small"
+                  sx={{ alignSelf: 'flex-start', bgcolor: '#dcfce7', color: '#166534', fontWeight: 700 }}
+                />
+              )}
+              <TextField
+                label="Recipient WhatsApp Number"
+                size="small"
+                fullWidth
+                placeholder="e.g. +243..."
+                value={waPhone}
+                onChange={(e) => setWaPhone(e.target.value)}
+              />
+              <TextField
+                label="Message"
+                size="small"
+                fullWidth
+                multiline
+                minRows={3}
+                value={waMessage}
+                onChange={(e) => setWaMessage(e.target.value)}
+              />
+            </DialogContent>
+            <DialogActions sx={{ px: 2, py: 1.5 }}>
+              <Button onClick={() => setWaDialogOpen(false)} disabled={waSending}>
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                disabled={waSending || !waPhone.trim()}
+                startIcon={waSending ? <CircularProgress size={16} color="inherit" /> : <WhatsAppIcon />}
+                sx={{ bgcolor: '#25D366', '&:hover': { bgcolor: '#1da851' }, textTransform: 'none', fontWeight: 700 }}
+                onClick={async () => {
+                  try {
+                    setWaSending(true);
+                    const phoneOverrides = {};
+                    if (id && waPhone.trim()) phoneOverrides[id] = waPhone.trim();
+                    const res = await axios.post(`${ENDPOINT_URL}/invoice-whatsapp/send`, {
+                      invoices: [record],
+                      templateMessage: waMessage.trim(),
+                      phoneOverrides
+                    });
+                    if (res?.data?.success !== false) {
+                      toast.success(`Invoice ${title} sent via WhatsApp!`);
+                      setWaDialogOpen(false);
+                    } else {
+                      toast.error(res?.data?.error || 'Failed to send invoice via WhatsApp.');
+                    }
+                  } catch (err) {
+                    toast.error(err?.response?.data?.error || err?.message || 'WhatsApp dispatch failed.');
+                  } finally {
+                    setWaSending(false);
+                  }
+                }}
+              >
+                {waSending ? 'Sending...' : 'Send Now'}
+              </Button>
+            </DialogActions>
+          </Dialog>
         )}
 
         {/* ── FULL SCREEN ATTACHMENT PREVIEW DIALOG ── */}

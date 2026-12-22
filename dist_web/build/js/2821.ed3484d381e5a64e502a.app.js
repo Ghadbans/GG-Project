@@ -107,26 +107,28 @@ var Collapse = __webpack_require__(52848);
 var Box = __webpack_require__(69067);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
 var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
+var Paper = __webpack_require__(60538);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tab/Tab.js + 1 modules
+var Tab = __webpack_require__(10423);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
+var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
 var Divider = __webpack_require__(71543);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
 var Grid = __webpack_require__(8239);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
-var Button = __webpack_require__(86990);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Menu/Menu.js + 1 modules
 var Menu = __webpack_require__(94405);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Fade/Fade.js
 var Fade = __webpack_require__(20973);
 // EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
 var MenuItem = __webpack_require__(73896);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tab/Tab.js + 1 modules
-var Tab = __webpack_require__(10423);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Card/Card.js + 1 modules
 var Card = __webpack_require__(14977);
 // EXTERNAL MODULE: ./node_modules/@mui/material/CardContent/CardContent.js + 1 modules
 var CardContent = __webpack_require__(37636);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
-var TextField = __webpack_require__(844);
 // EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
 var FormControl = __webpack_require__(50779);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
@@ -456,6 +458,8 @@ var exceljs_min = __webpack_require__(24974);
 var exceljs_min_default = /*#__PURE__*/__webpack_require__.n(exceljs_min);
 // EXTERNAL MODULE: ./node_modules/file-saver/dist/FileSaver.min.js
 var FileSaver_min = __webpack_require__(4213);
+// EXTERNAL MODULE: ./src/js/utils/isMobile.js
+var utils_isMobile = __webpack_require__(2650);
 // EXTERNAL MODULE: ./src/js/component/PrintHeader.js
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
@@ -484,6 +488,7 @@ function SupplierViewInformation_extends() { return SupplierViewInformation_exte
 function SupplierViewInformation_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = SupplierViewInformation_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function SupplierViewInformation_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -709,6 +714,7 @@ function SupplierViewInformation() {
   var _item$filter;
   var _useParams = (0,dist/* useParams */.g)(),
     id = _useParams.id;
+  var isMobile = (0,utils_isMobile/* useIsMobile */.al)();
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -1911,6 +1917,436 @@ function SupplierViewInformation() {
       payments: p.payments
     });
   });
+  if (isMobile) {
+    var activeSupplier = (supplier || []).find(row => row._id === id) || null;
+    var fmtUsd = n => Number(n || 0).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        width: '100%',
+        px: 1.25,
+        py: 1.5,
+        pb: 6,
+        boxSizing: 'border-box',
+        overflowX: 'hidden'
+      }
+    }, loadingData ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        py: 6,
+        textAlign: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Loader/* default */.A, null)) : !activeSupplier ? /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      sx: {
+        p: 3,
+        textAlign: 'center',
+        borderRadius: 2
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "text.secondary"
+    }, "Supplier not found.")) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      sx: {
+        p: 2,
+        mb: 1.5,
+        borderRadius: 2.5,
+        borderLeft: '4px solid #30368a'
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle1",
+      sx: {
+        fontWeight: 800,
+        color: '#0f172a'
+      }
+    }, activeSupplier.storeName || activeSupplier.supplierName), activeSupplier.supplierName && activeSupplier.storeName && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary",
+      display: "block"
+    }, "Contact: ", activeSupplier.supplierName), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary",
+      display: "block"
+    }, [activeSupplier.customerPhone1, activeSupplier.address].filter(Boolean).join(' • ') || 'No contact details'), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        gap: 1,
+        flexWrap: 'wrap',
+        mt: 1
+      }
+    }, /*#__PURE__*/react.createElement(Chip, {
+      label: "Purchases: ".concat((itemPurchase || []).length),
+      size: "small",
+      sx: {
+        bgcolor: '#eef2ff',
+        color: '#30368a',
+        fontWeight: 700
+      }
+    }), /*#__PURE__*/react.createElement(Chip, {
+      label: "Items: ".concat(groupedItemSummary.length),
+      size: "small",
+      sx: {
+        bgcolor: '#dcfce7',
+        color: '#166534',
+        fontWeight: 700
+      }
+    }))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      sx: {
+        mb: 1.5,
+        borderRadius: 2
+      }
+    }, /*#__PURE__*/react.createElement(TabContext/* default */.Ay, {
+      value: value3
+    }, /*#__PURE__*/react.createElement(TabList/* default */.A, {
+      onChange: handleChange3,
+      variant: "scrollable",
+      scrollButtons: "auto",
+      sx: {
+        borderBottom: '1px solid #e2e8f0'
+      }
+    }, /*#__PURE__*/react.createElement(Tab/* default */.A, {
+      label: "OVERVIEW",
+      value: "1",
+      sx: {
+        fontSize: '0.75rem',
+        fontWeight: 700,
+        minWidth: 85
+      }
+    }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
+      label: "IN-SUMMARY",
+      value: "2",
+      sx: {
+        fontSize: '0.75rem',
+        fontWeight: 700,
+        minWidth: 95
+      }
+    }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
+      label: "ITEM-SUMMARY",
+      value: "3",
+      sx: {
+        fontSize: '0.75rem',
+        fontWeight: 700,
+        minWidth: 105
+      }
+    }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
+      label: "STATEMENT",
+      value: "4",
+      sx: {
+        fontSize: '0.75rem',
+        fontWeight: 700,
+        minWidth: 90
+      }
+    })), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
+      value: "1",
+      sx: {
+        p: 1.5
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      sx: {
+        mb: 0.75
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "Store Name:"), " ", activeSupplier.storeName || '—'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      sx: {
+        mb: 0.75
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "Supplier:"), " ", activeSupplier.supplierName || '—'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      sx: {
+        mb: 0.75
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "Phone 1:"), " ", activeSupplier.customerPhone1 || '—'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      sx: {
+        mb: 0.75
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "Phone 2:"), " ", activeSupplier.customerPhone2 || '—'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      sx: {
+        mb: 0.75
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "Address:"), " ", activeSupplier.address || '—'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2"
+    }, /*#__PURE__*/react.createElement("strong", null, "Description:"), " ", activeSupplier.description || '—')), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
+      value: "2",
+      sx: {
+        p: 1.5
+      }
+    }, (itemPurchase || []).length === 0 ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "text.secondary",
+      align: "center",
+      sx: {
+        py: 3
+      }
+    }, "No purchases recorded.") : /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1
+      }
+    }, (itemPurchase || []).map(p => /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      key: p._id,
+      variant: "outlined",
+      sx: {
+        p: 1.25,
+        borderRadius: 2
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        mb: 0.35
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle2",
+      sx: {
+        fontWeight: 700,
+        color: '#30368a'
+      }
+    }, "IP-", String(p.itemPurchaseNumber || '').padStart(6, '0')), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, p.itemPurchaseDate ? dayjs_min_default()(p.itemPurchaseDate).format('DD/MM/YYYY') : '-')), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      display: "block",
+      color: "text.secondary"
+    }, "Status: ", /*#__PURE__*/react.createElement("strong", null, p.status || '—'), " \u2022 Total: ", /*#__PURE__*/react.createElement("strong", null, "$", fmtUsd(p.totalUSD !== undefined ? p.totalUSD : p.total))))))), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
+      value: "3",
+      sx: {
+        p: 1.5
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1,
+        mb: 1.5
+      }
+    }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+      size: "small",
+      fullWidth: true,
+      placeholder: "Search item, model, IP-#...",
+      value: search4,
+      onChange: e => setSearch4(e.target.value)
+    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        gap: 1
+      }
+    }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+      size: "small",
+      variant: "outlined",
+      fullWidth: true,
+      startIcon: /*#__PURE__*/react.createElement(LocalPrintshop/* default */.A, null),
+      onClick: handlePrintItemSummary,
+      sx: {
+        textTransform: 'none',
+        fontWeight: 600
+      }
+    }, "Print All"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+      size: "small",
+      variant: "outlined",
+      fullWidth: true,
+      startIcon: /*#__PURE__*/react.createElement(Explicit/* default */.A, null),
+      onClick: handleExportItemSummaryExcel,
+      sx: {
+        textTransform: 'none',
+        color: '#15803d',
+        borderColor: '#15803d',
+        fontWeight: 600
+      }
+    }, "Export Excel"))), groupedItemSummary.length === 0 ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "text.secondary",
+      align: "center",
+      sx: {
+        py: 3
+      }
+    }, "No matching items.") : /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1
+      }
+    }, groupedItemSummary.map(group => {
+      var isExpanded = Boolean(expandedSummaryGroups[group.groupKey]);
+      return /*#__PURE__*/react.createElement(Paper/* default */.A, {
+        key: group.groupKey,
+        variant: "outlined",
+        sx: {
+          borderRadius: 2,
+          overflow: 'hidden'
+        }
+      }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+        onClick: () => toggleSummaryGroup(group.groupKey),
+        sx: {
+          p: 1.25,
+          cursor: 'pointer',
+          bgcolor: isExpanded ? '#eef2ff' : '#ffffff'
+        }
+      }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+        sx: {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 1
+        }
+      }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        variant: "subtitle2",
+        sx: {
+          fontWeight: 700,
+          color: '#0f172a',
+          flex: 1
+        }
+      }, group.itemName), /*#__PURE__*/react.createElement(Chip, {
+        label: "".concat(group.entryCount, "x"),
+        size: "small",
+        sx: {
+          height: 20,
+          fontSize: '0.7rem',
+          fontWeight: 700,
+          bgcolor: '#dbeafe',
+          color: '#1d4ed8'
+        }
+      })), group.itemDescription && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        variant: "caption",
+        color: "text.secondary",
+        display: "block",
+        sx: {
+          mb: 0.5
+        }
+      }, group.itemDescription), /*#__PURE__*/react.createElement(Box/* default */.A, {
+        sx: {
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontSize: '0.75rem',
+          fontWeight: 700,
+          color: '#30368a'
+        }
+      }, /*#__PURE__*/react.createElement("span", null, "Qty: ", group.totalQty, " ", group.unit || ''), /*#__PURE__*/react.createElement("span", null, "Total: $", fmtUsd(group.totalConvertedUSD)))), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+        in: isExpanded,
+        timeout: "auto",
+        unmountOnExit: true
+      }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+        sx: {
+          p: 1,
+          bgcolor: '#f8fafc',
+          borderTop: '1px solid #e2e8f0',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 0.75
+        }
+      }, (group.entries || []).map((entry, idx) => /*#__PURE__*/react.createElement(Box/* default */.A, {
+        key: idx,
+        sx: {
+          p: 0.75,
+          bgcolor: '#ffffff',
+          borderRadius: 1,
+          border: '1px solid #e2e8f0',
+          fontSize: '0.74rem'
+        }
+      }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+        sx: {
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontWeight: 700
+        }
+      }, /*#__PURE__*/react.createElement("span", null, entry.refNumber || 'IP-'), /*#__PURE__*/react.createElement("span", null, entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '-')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+        sx: {
+          display: 'flex',
+          justifyContent: 'space-between',
+          color: '#475569',
+          mt: 0.25
+        }
+      }, /*#__PURE__*/react.createElement("span", null, "Qty: ", entry.itemQty, " @ $", fmtUsd(entry.unitPrice)), /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement("strong", null, "$", fmtUsd(entry.totalUSD)))))))));
+    }))), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
+      value: "4",
+      sx: {
+        p: 1.5
+      }
+    }, (statementRows || []).length === 0 ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      color: "text.secondary",
+      align: "center",
+      sx: {
+        py: 3
+      }
+    }, "No statement transactions.") : /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1
+      }
+    }, (statementRows || []).map((st, idx) => /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      key: st._id || idx,
+      variant: "outlined",
+      sx: {
+        p: 1.25,
+        borderRadius: 2
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        mb: 0.25
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle2",
+      sx: {
+        fontWeight: 700,
+        color: '#30368a'
+      }
+    }, st.transaction), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, st.date ? dayjs_min_default()(st.date).format('DD/MM/YYYY') : '-')), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        fontSize: '0.76rem'
+      }
+    }, /*#__PURE__*/react.createElement("span", null, "Pur: $", fmtUsd(st.purchaseAmount)), /*#__PURE__*/react.createElement("span", null, "Paid: $", fmtUsd(st.paidAmount)), /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement("strong", null, "Bal: $", fmtUsd(st.balance)))))))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'none',
+        '@media print': {
+          display: 'block'
+        }
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      ref: itemSummaryPrintRef,
+      className: "item-summary-print-root",
+      style: {
+        padding: '8px',
+        backgroundColor: '#ffffff'
+      }
+    }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, null), /*#__PURE__*/react.createElement("h3", {
+      style: {
+        color: '#093170',
+        marginBottom: 8
+      }
+    }, activeSupplier.storeName || activeSupplier.supplierName, " \u2014 ITEM SUMMARY"), groupedItemSummary.map(group => /*#__PURE__*/react.createElement("div", {
+      key: "mprint-".concat(group.groupKey),
+      style: {
+        marginBottom: 10,
+        borderBottom: '1px solid #cbd5e1',
+        paddingBottom: 6
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: 12
+      }
+    }, group.itemName, " (Qty: ", group.totalQty, " | Total: $", fmtUsd(group.totalConvertedUSD), ")"), (group.entries || []).map((entry, idx) => /*#__PURE__*/react.createElement("div", {
+      key: idx,
+      style: {
+        fontSize: 11,
+        color: '#334155',
+        paddingLeft: 10
+      }
+    }, entry.refNumber, " \u2022 ", entry.date ? dayjs_min_default()(entry.date).format('DD/MM/YYYY') : '-', " \u2022 Qty: ", entry.itemQty, " \u2022 $", fmtUsd(entry.totalUSD))))), /*#__PURE__*/react.createElement(PrintFooter/* default */.A, null)))));
+  }
   return /*#__PURE__*/react.createElement("div", {
     className: "Homeemployee"
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {

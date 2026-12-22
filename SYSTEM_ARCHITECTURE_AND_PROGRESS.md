@@ -7853,3 +7853,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bc: Rule 201 — Mobile App Navigation, Store Display & FACTORY Removal]` in `scripts/regression-check.js`.
    - Synchronized `3.7.105` (`versionCode 30805`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (278 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (368/368 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.105.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.105.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 202 (v3.7.106 - Mobile Grant Access Audit, Unified Mobile Theme Standardization & Final 3 Mobile UX Fixes):
+1. **Invoices — Send via WhatsApp on Mobile (`src/js/component/MobileDetailSheet.js`)**:
+   - Added a Grant-Access-gated **Send via WhatsApp** button (`canSendInvoiceWhatsApp`: `GG` or Invoice `view` + `grantAccessDoc.whatsappInvoice`) and mobile confirmation dialog (editable recipient phone, message, `+ Cover Letter PDF page will be included` badge) dispatching directly to `POST /endpoint/invoice-whatsapp/send`.
+   - Gated `Print / PDF` strictly by `canView(type)` and mapped `purchases` (`Purchase`) and `delivery_notes` (`Delivery-Note`) into `resolveTypeModule`.
+2. **Supplier Information Responsive Mobile Detail View (`src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js`)**:
+   - Added a clean `useIsMobile()` layout (`360px–430px`) with a supplier summary card, full-width scrollable tabs (`OVERVIEW`, `IN-SUMMARY`, `ITEM-SUMMARY`, `STATEMENT`), stacked/expandable `ITEM-SUMMARY` item cards, working `Print All` (with always-mounted `itemSummaryPrintRef` per Rule 197) and `Export Excel` buttons, and zero desktop 2-pane clipping.
+3. **Fleet Management & Payroll Mobile Policy (`FleetViewAdmin.js`, `PayRollViewAdmin.js`) & Strict Mobile Grant Access + Unified Theme (`MobileLayout.js`, `MobileCardList.js`, `MobileDrawer.js`)**:
+   - Kept `Fleet Management` and `Payroll` intentionally hidden from `MobileDrawer.js` (desktop/web-only) and added clean `useIsMobile()` desktop-only notice cards with a Return-to-Dashboard button if accessed via direct route.
+   - Tightened `MobileLayout.js` bottom-nav gating from `isSuperOrCEO` to strict Rule 11 (`isMasterGG = userName === 'GG'`), added `purchases` and `delivery_notes` to `MobileCardList.js` `canCreate`, and standardized `MobileDrawer.js` typography to uniform normal weight with zero chevron clutter.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.106`)**:
+   - Added `[Group 2bd: Rule 202 — Mobile Grant Access, Invoice WhatsApp & Supplier Mobile Detail]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.106` (`versionCode 30806`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (278 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (372/372 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.106.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.106.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

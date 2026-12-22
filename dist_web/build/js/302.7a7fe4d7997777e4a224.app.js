@@ -1,25 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[3009],{
-
-/***/ 11434
-(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-var __webpack_unused_export__;
-
-"use client";
-
-var _interopRequireDefault = __webpack_require__(24994);
-__webpack_unused_export__ = ({
-  value: true
-});
-exports.A = void 0;
-var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
-var _jsxRuntime = __webpack_require__(74848);
-var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
-  d: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"
-}), 'HourglassEmpty');
-
-/***/ },
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[302],{
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -34,6 +13,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"
 }), 'Add'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 27341
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16m11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5M5 11l1.5-4.5h11L19 11z"
+}), 'DirectionsCar'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -640,73 +639,69 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 3009
+/***/ 80302
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ FleetViewAdmin)
+/* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(68525);
-/* harmony import */ var _PageView_Chartview_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(55746);
-/* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(34687);
-/* harmony import */ var _mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(5673);
-/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(28597);
-/* harmony import */ var _mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(67034);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(47767);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(14073);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(11641);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(69067);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(82022);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(47419);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(8239);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(844);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(35406);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(11848);
-/* harmony import */ var _mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(42376);
-/* harmony import */ var _mui_icons_material_HourglassEmpty__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(11434);
-/* harmony import */ var _mui_icons_material_ChevronRight__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(27562);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(58331);
-/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(89828);
-/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(8532);
-/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(14519);
-/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(88248);
-/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(49799);
-/* harmony import */ var _mui_material_Divider__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(71543);
-/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(97834);
-/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(62274);
-/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(8451);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(86701);
-/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(46986);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(71510);
-/* harmony import */ var _hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(80099);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(99682);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(17809);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_38__);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(20889);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(40301);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(20453);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_44___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_44__);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(45663);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(53071);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(95236);
-var _excluded = ["className"],
-  _excluded2 = ["className"],
-  _excluded3 = ["className"];
+/* harmony import */ var _utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58240);
+/* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(68525);
+/* harmony import */ var _PageView_Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4640);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(47767);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(81385);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(86990);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(97834);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(11848);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(2650);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(58331);
+/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(89828);
+/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(8532);
+/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(88248);
+/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(49799);
+/* harmony import */ var _mui_material_Divider__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(71543);
+/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(62274);
+/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(8451);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(71510);
+/* harmony import */ var _hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(80099);
+/* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(37402);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(99682);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(27341);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(52653);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_32___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_32__);
+/* harmony import */ var _utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(95025);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(65821);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_38__);
+/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(14519);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(45663);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(53071);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(95236);
+var _excluded = ["className"];
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -748,19 +743,10 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-
-
-
-
-
-
-
-
-
-var DeleteTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay)(_ref => {
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -768,45 +754,7 @@ var DeleteTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"]
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
-      backgroundColor: 'red',
-      color: 'white',
-      boxShadow: theme.shadows[1],
-      fontSize: 11
-    }
-  };
-});
-var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay)(_ref3 => {
-  var className = _ref3.className,
-    props = _objectWithoutProperties(_ref3, _excluded2);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
-    classes: {
-      popper: className
-    }
-  }));
-})(_ref4 => {
-  var theme = _ref4.theme;
-  return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
-      backgroundColor: 'gray',
-      color: 'white',
-      boxShadow: theme.shadows[1],
-      fontSize: 11
-    }
-  };
-});
-var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay)(_ref5 => {
-  var className = _ref5.className,
-    props = _objectWithoutProperties(_ref5, _excluded3);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, _extends({}, props, {
-    classes: {
-      popper: className
-    }
-  }));
-})(_ref6 => {
-  var theme = _ref6.theme;
-  return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -814,7 +762,7 @@ var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] *
     }
   };
 });
-var style = {
+var style = (/* unused pure expression or super */ null && ({
   position: 'absolute',
   top: '50%',
   left: '50%',
@@ -825,13 +773,13 @@ var style = {
   pt: 2,
   px: 4,
   pb: 3
-};
+}));
 var drawerWidth = 240;
-var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
   shouldForwardProp: prop => prop !== 'open'
-})(_ref7 => {
-  var theme = _ref7.theme,
-    open = _ref7.open;
+})(_ref3 => {
+  var theme = _ref3.theme,
+    open = _ref3.open;
   return _objectSpread({
     zIndex: theme.zIndex.drawer + 1,
     transition: theme.transitions.create(['width', 'margin'], {
@@ -847,11 +795,11 @@ var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay
     })
   });
 });
-var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .Ay, {
+var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay, {
   shouldForwardProp: prop => prop !== 'open'
-})(_ref8 => {
-  var theme = _ref8.theme,
-    open = _ref8.open;
+})(_ref4 => {
+  var theme = _ref4.theme,
+    open = _ref4.open;
   return {
     '& .MuiDrawer-paper': _objectSpread({
       position: 'relative',
@@ -875,702 +823,344 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay
     })
   };
 });
-function PayRollViewAdmin() {
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_8__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_41__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_41__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_42__/* .selectCurrentUser */ .xu);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var storesUserId = localStorage.getItem('user');
-    var fetchUser = /*#__PURE__*/function () {
-      var _ref9 = _asyncToGenerator(function* () {
-        if (storesUserId) {
-          try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
-            var Name = res.data.data.employeeName;
-            var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_42__/* .setUser */ .gV)({
-              userName: Name,
-              role: Role,
-              id: res.data.data._id
-            }));
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        } else {
-          navigate('/');
-        }
-      });
-      return function fetchUser() {
-        return _ref9.apply(this, arguments);
-      };
-    }();
-    fetchUser();
-  }, [dispatch]);
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+function FleetViewAdmin() {
+  var _user$data, _user$data2;
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_15__/* .useIsMobile */ .al)();
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
-    grantAccess = _useState2[0],
-    setGrantAccess = _useState2[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchNumber = /*#__PURE__*/function () {
-      var _ref0 = _asyncToGenerator(function* () {
-        try {
-          var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
-        } catch (error) {
-          console.error('Error fetching data:', error);
-        }
-      });
-      return function fetchNumber() {
-        return _ref0.apply(this, arguments);
-      };
-    }();
-    fetchNumber();
-  }, [user]);
-  var PRollInfoC = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.createM === true);
-  var PRollInfoV = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.viewM === true);
-  var PRollInfoU = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.editM === true);
-  var PRollInfoD = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.deleteM === true);
-  var handleLogout = () => {
-    localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_42__/* .logOut */ .je)());
-    navigate('/');
-  };
-  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
-    _React$useState2 = _slicedToArray(_React$useState, 2),
-    open1 = _React$useState2[0],
-    setOpen1 = _React$useState2[1];
-  var toggleDrawer = () => {
-    setOpen1(!open1);
-  };
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    sideBar = _useState2[0],
+    setSideBar = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState4 = _slicedToArray(_useState3, 2),
-    loadingData = _useState4[0],
-    setLoadingData = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    fleets = _useState4[0],
+    setFleets = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
     _useState6 = _slicedToArray(_useState5, 2),
-    customer = _useState6[0],
-    setCustomer = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
-    _useState8 = _slicedToArray(_useState7, 2),
-    searchCustomer = _useState8[0],
-    setSearchCustomer = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState0 = _slicedToArray(_useState9, 2),
-    selectedRows = _useState0[0],
-    setSelectedRows = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
-    _useState10 = _slicedToArray(_useState1, 2),
-    reason = _useState10[0],
-    setReason = _useState10[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-    var storedValue = localStorage.getItem('QuickFilterPayRoll');
-    if (storedValue) {
-      setSearchCustomer(storedValue);
-    }
-  });
-  var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_35__/* .useModuleSearchState */ .pi)('payroll'),
+    loadingData = _useState6[0],
+    setLoadingData = _useState6[1];
+  var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_27__/* .useModuleSearchState */ .pi)('fleet'),
     searchTerm = _useModuleSearchState.searchTerm,
     setSearchTerm = _useModuleSearchState.setSearchTerm,
-    filterField = _useModuleSearchState.filterField,
-    setFilterField = _useModuleSearchState.setFilterField,
-    filterValue = _useModuleSearchState.filterValue,
-    setFilterValue = _useModuleSearchState.setFilterValue,
     page = _useModuleSearchState.page,
     setPage = _useModuleSearchState.setPage;
   var limit = 100;
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(searchTerm),
-    _useState12 = _slicedToArray(_useState11, 2),
-    debouncedSearchTerm = _useState12[0],
-    setDebouncedSearchTerm = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState14 = _slicedToArray(_useState13, 2),
-    totalPage = _useState14[0],
-    SetTotalPage = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState16 = _slicedToArray(_useState15, 2),
-    totalItemCount = _useState16[0],
-    setTotalItemCount = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('month'),
-    _useState18 = _slicedToArray(_useState17, 2),
-    periodMode = _useState18[0],
-    setPeriodMode = _useState18[1]; // 'month' | 'year' | 'all'
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => dayjs__WEBPACK_IMPORTED_MODULE_38___default()().year()),
-    _useState20 = _slicedToArray(_useState19, 2),
-    selectedYear = _useState20[0],
-    setSelectedYear = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => dayjs__WEBPACK_IMPORTED_MODULE_38___default()().month() + 1),
-    _useState22 = _slicedToArray(_useState21, 2),
-    selectedMonth = _useState22[0],
-    setSelectedMonth = _useState22[1]; // 1-12
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('ALL'),
-    _useState24 = _slicedToArray(_useState23, 2),
-    statusFilter = _useState24[0],
-    setStatusFilter = _useState24[1]; // 'ALL' | 'Paid' | 'UnPaid'
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      all: {
-        count: 0,
-        totalFC: 0,
-        totalUSD: 0
-      },
-      paid: {
-        count: 0,
-        totalFC: 0,
-        totalUSD: 0
-      },
-      unpaid: {
-        count: 0,
-        totalFC: 0,
-        totalUSD: 0
-      }
-    }),
-    _useState26 = _slicedToArray(_useState25, 2),
-    kpiSummary = _useState26[0],
-    setKpiSummary = _useState26[1];
-  var handlePrevPeriod = () => {
-    if (periodMode === 'month') {
-      if (selectedMonth === 1) {
-        setSelectedMonth(12);
-        setSelectedYear(y => y - 1);
-      } else {
-        setSelectedMonth(m => m - 1);
-      }
-      setPage(0);
-    } else if (periodMode === 'year') {
-      setSelectedYear(y => y - 1);
-      setPage(0);
-    }
-  };
-  var handleNextPeriod = () => {
-    if (periodMode === 'month') {
-      if (selectedMonth === 12) {
-        setSelectedMonth(1);
-        setSelectedYear(y => y + 1);
-      } else {
-        setSelectedMonth(m => m + 1);
-      }
-      setPage(0);
-    } else if (periodMode === 'year') {
-      setSelectedYear(y => y + 1);
-      setPage(0);
-    }
-  };
-  var handleStatusCardClick = nextStatus => {
-    setStatusFilter(prev => prev === nextStatus && nextStatus !== 'ALL' ? 'ALL' : nextStatus);
-    setPage(0);
-  };
-  var formatFC = n => {
-    var num = parseFloat(n || 0);
-    var abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return num < 0 ? "-FC ".concat(abs) : "FC ".concat(abs);
-  };
-  var formatUSD = n => {
-    var num = parseFloat(n || 0);
-    var abs = Math.abs(num).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return num < 0 ? "-$".concat(abs) : "$".concat(abs);
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
+    _useState8 = _slicedToArray(_useState7, 2),
+    totalPage = _useState8[0],
+    setTotalPage = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(searchTerm),
+    _useState0 = _slicedToArray(_useState9, 2),
+    debouncedSearchTerm = _useState0[0],
+    setDebouncedSearchTerm = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState10 = _slicedToArray(_useState1, 2),
+    totalItemCount = _useState10[0],
+    setTotalItemCount = _useState10[1];
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_35__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_36__/* .selectCurrentUser */ .xu);
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__/* .useNavigate */ .Zp)();
+  var toggleDrawer = () => {
+    setSideBar(!sideBar);
   };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (debouncedSearchTerm === searchTerm) return;
     var handler = setTimeout(() => {
       setDebouncedSearchTerm(searchTerm);
-      setPage(0);
-    }, 300);
-    return () => clearTimeout(handler);
+    }, 500);
+    return () => {
+      clearTimeout(handler);
+    };
   }, [searchTerm]);
-  var fetchItems = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* () {
-      var pageArg = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : page;
-      var searchArg = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : debouncedSearchTerm;
-      var fieldArg = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : filterField;
-      var valueArg = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : filterValue;
-      var modeArg = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : periodMode;
-      var yearArg = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : selectedYear;
-      var monthArg = arguments.length > 6 && arguments[6] !== undefined ? arguments[6] : selectedMonth;
-      var statusArg = arguments.length > 7 && arguments[7] !== undefined ? arguments[7] : statusFilter;
+  var fetchData = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(function* () {
+      setLoadingData(true);
       try {
-        var _res$data2, _res$data3, _res$data4;
-        var qs = new URLSearchParams({
-          page: String(pageArg + 1),
-          limit: String(limit),
-          search: String(searchArg || '').trim(),
-          filterField: String(fieldArg || '').trim(),
-          filterValue: String(valueArg || '').trim(),
-          periodMode: String(modeArg || 'all'),
-          year: String(yearArg || ''),
-          month: String(monthArg || ''),
-          status: String(statusArg || 'ALL')
-        });
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/payRoll-Information?").concat(qs.toString()));
-        var formatDate = (((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.itemI) || []).map(item => _objectSpread(_objectSpread({}, item), {}, {
-          id: item._id
-        }));
-        setCustomer(formatDate);
-        SetTotalPage(((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.totalPages) || 0);
-        setTotalItemCount(res.data.totalItem || 0);
-        if ((_res$data4 = res.data) !== null && _res$data4 !== void 0 && _res$data4.summary) {
-          setKpiSummary(res.data.summary);
-        }
-        setLoadingData(false);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/fleet?page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent(debouncedSearchTerm)));
+        setFleets(res.data.itemI);
+        setTotalItemCount(res.data.totalItems);
+        setTotalPage(res.data.totalPages);
       } catch (error) {
-        console.error('Error fetching data:', error);
-        setLoadingData(false);
+        console.log(error);
       }
+      setLoadingData(false);
     });
-    return function fetchItems() {
-      return _ref1.apply(this, arguments);
+    return function fetchData() {
+      return _ref5.apply(this, arguments);
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    fetchItems(page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter);
-  }, [page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter]);
+    fetchData();
+  }, [page, debouncedSearchTerm]);
   var handlePageChange = newPage => {
     setPage(newPage);
   };
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    modalOpenLoading = _useState28[0],
-    setModalOpenLoading = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState30 = _slicedToArray(_useState29, 2),
-    loading = _useState30[0],
-    setLoading = _useState30[1];
-  var handleOpenOffline = () => {
-    setLoadingOpenModal(true);
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleCreateNotificationOffline = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoName, ReferenceInfoNumber) {
-      var data = {
-        idInfo: ReferenceInfo,
-        person: user.data.userName + ' Created ',
-        reason: 'PaySlip For ' + (ReferenceInfoName || '') + ' / PR-' + ReferenceInfoNumber,
-        dateNotification: new Date()
-      };
-      try {
-        yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
-      } catch (error) {
-        console.log(error);
-      }
-    });
-    return function handleCreateNotificationOffline(_x, _x2, _x3) {
-      return _ref10.apply(this, arguments);
-    };
-  }();
-  var syncOff = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(function* () {
-      fetchItems(page, debouncedSearchTerm, filterField, filterValue);
-    });
-    return function syncOff() {
-      return _ref11.apply(this, arguments);
-    };
-  }();
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState32 = _slicedToArray(_useState31, 2),
-    openReasonDelete = _useState32[0],
-    setOpenReasonDelete = _useState32[1];
-  var handleOpenReasonDelete = e => {
-    e.preventDefault();
-    setOpenReasonDelete(true);
-  };
-  var handleCloseReasonDelete = () => {
-    setOpenReasonDelete(false);
-  };
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState34 = _slicedToArray(_useState33, 2),
-    open = _useState34[0],
-    setOpen = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState36 = _slicedToArray(_useState35, 2),
-    openDeleteMultiple = _useState36[0],
-    setOpenDeleteMultiple = _useState36[1];
-  var handleOpenMultiple = () => {
-    setOpenDeleteMultiple(true);
-  };
-  var handleCloseMultiple = () => {
-    setOpenDeleteMultiple(false);
-  };
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState38 = _slicedToArray(_useState37, 2),
-    openDeleteAll = _useState38[0],
-    setOpenDeleteAll = _useState38[1];
-  var handleOpenAll = () => {
-    setOpenDeleteAll(true);
-  };
-  var handleCloseAll = () => {
-    setOpenDeleteAll(false);
-    setSelectedRows([]);
-  };
-  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState40 = _slicedToArray(_useState39, 2),
-    DeleteId = _useState40[0],
-    setDeleteId = _useState40[1];
-  var handleOpen = id => {
-    setOpen(true);
-    setDeleteId(id);
-  };
-  var handleOpenModal = () => {
-    setModalOpenLoading(true);
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleClose = () => {
-    setLoadingOpenModal(false);
-    setOpen(false);
-  };
-  var handleCloseModal = () => {
-    setModalOpenLoading(false);
-    setLoading(false);
-    setOpen(false);
-    setOpenDeleteAll(false);
-    setOpenDeleteMultiple(false);
-    setDeleteId(null);
-    setSelectedRows([]);
-    fetchItems(page, searchTerm, filterField, filterValue);
-  };
-  var handleDelete = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* () {
-      handleClose();
-      try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/delete-payRoll/").concat(DeleteId));
-        if (res) {
-          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .invalidateCache */ .gm)('/payRoll');
-          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .invalidateCache */ .gm)('/expense');
-          handleOpenModal();
-        }
-      } catch (error) {
-        console.log('try again');
-      }
-    });
-    return function handleDelete() {
-      return _ref12.apply(this, arguments);
-    };
-  }();
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState42 = _slicedToArray(_useState41, 2),
-    PayRollDeleted = _useState42[0],
-    setPayRollDeleted = _useState42[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchFunction = /*#__PURE__*/function () {
-      var _ref13 = _asyncToGenerator(function* () {
-        var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-          var _ref14 = _asyncToGenerator(function* (idToDelete) {
-            return axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-payRoll/").concat(idToDelete));
-          });
-          return function (_x4) {
-            return _ref14.apply(this, arguments);
-          };
-        }());
-        try {
-          var res = yield Promise.all(deletePromises);
-          setPayRollDeleted(res.map(row => 'PAY-' + row.data.data.payNumber + ' For ' + row.data.data.employeeName.name));
-        } catch (error) {
-          console.log(error);
-        }
-      });
-      return function fetchFunction() {
-        return _ref13.apply(this, arguments);
-      };
-    }();
-    fetchFunction();
-  }, [selectedRows]);
-  var related = PayRollDeleted.map(row => row);
-  var info = related.toString();
-  var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref15 = _asyncToGenerator(function* () {
-      var data = {
-        idInfo: '',
-        person: user.data.userName + ' Deleted ' + info,
-        reason,
-        dateNotification: new Date()
-      };
-      try {
-        yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
-      } catch (error) {
-        console.log(error);
-      }
-    });
-    return function handleCreateNotification() {
-      return _ref15.apply(this, arguments);
-    };
-  }();
-  var handleDeleteMany = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      handleCloseReasonDelete();
-      var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-        var _ref17 = _asyncToGenerator(function* (idToDelete) {
-          return axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/delete-payRoll/").concat(idToDelete));
-        });
-        return function (_x6) {
-          return _ref17.apply(this, arguments);
-        };
-      }());
-      try {
-        var res = yield Promise.all(deletePromises);
-        if (res) {
-          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .invalidateCache */ .gm)('/payRoll');
-          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .invalidateCache */ .gm)('/expense');
-          handleCreateNotification();
-          handleOpenModal();
-        }
-      } catch (error) {
-        console.log(error);
-      }
-    });
-    return function handleDeleteMany(_x5) {
-      return _ref16.apply(this, arguments);
-    };
-  }();
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState44 = _slicedToArray(_useState43, 2),
-    open2 = _useState44[0],
-    setOpen2 = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState46 = _slicedToArray(_useState45, 2),
-    updateId = _useState46[0],
-    setUpdateId = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
-    _useState48 = _slicedToArray(_useState47, 2),
-    status = _useState48[0],
-    setStatus = _useState48[1];
-  var handleOpenUpdate = id => {
-    setOpen2(true);
-    setUpdateId(id);
-  };
-  var handleCloseUpdate = () => {
-    setOpen2(false);
-    setUpdateId(null);
-  };
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState50 = _slicedToArray(_useState49, 2),
-    loadingOpenModal = _useState50[0],
-    setLoadingOpenModal = _useState50[1];
-  var handleOpenLoading = () => {
-    setLoadingOpenModal(true);
-    setLoading(true);
-    handleCloseUpdate();
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleCloseLoading = () => {
-    setLoadingOpenModal(false);
-    setLoading(false);
-    setUpdateId(null);
-    fetchItems(page, searchTerm, filterField, filterValue);
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchId = /*#__PURE__*/function () {
-      var _ref18 = _asyncToGenerator(function* () {
-        if (updateId !== null) {
-          try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-payRoll/").concat(updateId));
-            setStatus(res.data.data.status);
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        }
-      });
-      return function fetchId() {
-        return _ref18.apply(this, arguments);
-      };
-    }();
-    fetchId();
-  }, [updateId]);
-  var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref19 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      var data = {
-        status
-      };
-      try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-payRoll/").concat(updateId), data);
-        if (res) {
-          handleOpenLoading();
-        }
-      } catch (error) {
-        console.error('Error making POST request:', error);
-      }
-    });
-    return function handleSubmitUpdateStatus(_x7) {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_0__.useState({
-      items: [],
-      quickFilterExcludeHiddenColumns: true,
-      quickFilterValues: searchTerm ? searchTerm.split(/\s+/).filter(Boolean) : []
-    }),
-    _React$useState4 = _slicedToArray(_React$useState3, 2),
-    filterModel = _React$useState4[0],
-    setFilterModel = _React$useState4[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
-    _useState52 = _slicedToArray(_useState51, 2),
-    columnVisibilityModel = _useState52[0],
-    setColumnVisibilityModel = _useState52[1];
-  var handelHiddenColumn = newHidden => {
-    setColumnVisibilityModel(newHidden);
-    localStorage.setItem('HiddenColumnsPayRoll', JSON.stringify(newHidden));
-  };
-  var handleFilter = newModel => {
-    setFilterModel(newModel);
-    if (newModel.quickFilterValues && newModel.quickFilterValues.length > 0) {
-      setSearchTerm(newModel.quickFilterValues.join(' '));
-    } else {
-      setSearchTerm('');
-    }
-    if (newModel.items && newModel.items.length > 0) {
-      setFilterField(newModel.items[0].field);
-      setFilterValue(newModel.items[0].value || '');
-    } else {
-      setFilterField('');
-      setFilterValue('');
-    }
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var storedQuick = JSON.parse(localStorage.getItem('QuickFilterPayRollTst'));
-    if (storedQuick) {
-      setFilterModel(storedQuick);
-    }
-    var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsPayRoll'));
-    if (storedColumns) {
-      setColumnVisibilityModel(storedColumns);
-    }
-  }, [searchCustomer]);
   var columns = [{
-    field: 'payNumber',
+    field: 'counter',
     headerName: '#',
-    width: open1 ? 80 : 100
+    width: 50,
+    filterable: false,
+    renderCell: params => params.api.getRowIndexRelativeToVisibleRows(params.id) + 1
   }, {
-    field: 'customer',
-    headerName: 'Employee Name',
-    width: open1 ? 200 : 320,
-    valueGetter: params => params.row.employeeName.name.toUpperCase()
+    field: 'photo',
+    headerName: 'Photo',
+    width: 65,
+    sortable: false,
+    filterable: false,
+    renderCell: params => {
+      var img = params.row.vehicleImage;
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+        variant: "rounded",
+        src: (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__/* .normalizeImageSrc */ .Xv)(img) || undefined,
+        sx: {
+          width: 38,
+          height: 38,
+          borderRadius: '6px',
+          border: '1px solid #e2e8f0',
+          backgroundColor: '#f1f5f9',
+          boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+        }
+      }, !img && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+        sx: {
+          fontSize: 22,
+          color: '#94a3b8'
+        }
+      }));
+    }
+  }, {
+    field: 'carMake',
+    headerName: 'Make',
+    flex: 1
+  }, {
+    field: 'carModel',
+    headerName: 'Model',
+    flex: 1
+  }, {
+    field: 'plateNumber',
+    headerName: 'Plate #',
+    flex: 1,
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, params.value || 'N/A')
+  }, {
+    field: 'vehicleColor',
+    headerName: 'Vehicle Color',
+    flex: 1,
+    minWidth: 120,
+    valueGetter: params => (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .getEffectiveVehicleColor */ .$y)(params.row),
+    renderCell: params => {
+      var colorName = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .getEffectiveVehicleColor */ .$y)(params.row);
+      if (!colorName) return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          color: '#94a3b8'
+        }
+      }, "\u2014");
+      var _resolveColorHex = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveColorHex */ .bO)(colorName),
+        hex = _resolveColorHex.hex,
+        border = _resolveColorHex.border;
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        style: {
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '6px'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          width: '12px',
+          height: '12px',
+          borderRadius: '50%',
+          backgroundColor: hex,
+          border: "1px solid ".concat(border !== 'transparent' ? border : hex),
+          display: 'inline-block',
+          boxShadow: '0 1px 2px rgba(0,0,0,0.15)',
+          flexShrink: 0
+        }
+      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          color: '#1e293b'
+        }
+      }, colorName));
+    }
+  }, {
+    field: 'branchId',
+    headerName: 'Branch',
+    flex: 0.8,
+    valueFormatter: params => params.value || 'HQ'
   }, {
     field: 'status',
     headerName: 'Status',
-    width: 100,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-      color: params.row.status === "UnPaid" ? "blue" : params.row.status === "Paid" ? "#4caf50" : "black"
-    }, params.row.status !== undefined ? params.row.status : 'Undefined')
+    flex: 0.9,
+    renderCell: params => (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_28__/* .renderStatusBadge */ .UM)(params.row.status)
   }, {
-    field: 'payDate',
-    headerName: 'Pay Date',
-    width: 110,
-    valueGetter: params => {
-      var raw = params.row.payDate || params.row.payDay;
-      return raw && dayjs__WEBPACK_IMPORTED_MODULE_38___default()(raw).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_38___default()(raw).format('DD/MM/YYYY') : raw || '';
-    }
-  }, {
-    field: 'month',
-    headerName: 'Month / Period',
-    width: 145,
-    valueGetter: params => {
-      if (params.row.weekFrom && params.row.weekTo) {
-        return "".concat(dayjs__WEBPACK_IMPORTED_MODULE_38___default()(params.row.weekFrom).format('DD/MM'), " - ").concat(dayjs__WEBPACK_IMPORTED_MODULE_38___default()(params.row.weekTo).format('DD/MM/YY'));
-      }
-      return params.row.month && dayjs__WEBPACK_IMPORTED_MODULE_38___default()(params.row.month).isValid() ? dayjs__WEBPACK_IMPORTED_MODULE_38___default()(params.row.month).format('MMMM/YYYY') : params.row.month || '';
-    }
-  }, {
-    field: 'daysW',
-    headerName: 'Days Work',
-    width: open1 ? 100 : 100
-  }, {
-    field: 'totalPaidDollars',
-    headerName: 'Net Pay ($)',
-    width: open1 ? 150 : 150,
+    field: 'documents',
+    headerName: 'Expiring Soon',
+    flex: 1.5,
+    minWidth: 170,
     renderCell: params => {
-      var _params$row$totalPaid;
-      return "$".concat((_params$row$totalPaid = params.row.totalPaidDollars) === null || _params$row$totalPaid === void 0 ? void 0 : _params$row$totalPaid.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .evaluateFleetCompliance */ .Hx)(params.row);
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+        title: compliance.tooltip,
+        placement: "top"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
+        to: "/FleetFormUpdate/".concat(params.row._id),
+        style: {
+          textDecoration: 'none'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          color: compliance.color,
+          backgroundColor: compliance.bgColor,
+          padding: '4px 10px',
+          borderRadius: '6px',
+          fontWeight: 'bold',
+          fontSize: '11px',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px',
+          border: "1px solid ".concat(compliance.color, "40"),
+          cursor: 'pointer',
+          maxWidth: '100%',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis'
+        }
+      }, compliance.status)));
     }
   }, {
-    field: 'totalNet',
-    headerName: 'Net Pay (FC)',
-    width: open1 ? 160 : 180,
+    field: 'totalMaintenanceCost',
+    headerName: 'Maint. Spend',
+    width: 140,
     renderCell: params => {
-      var _params$row$totalNet;
-      return "FC".concat((_params$row$totalNet = params.row.totalNet) === null || _params$row$totalNet === void 0 ? void 0 : _params$row$totalNet.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+      var cost = Number(params.row.totalMaintenanceCost || 0);
+      var count = params.row.maintenanceCount || 0;
+      if (count === 0) return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          color: '#94a3b8',
+          fontSize: '12px'
+        }
+      }, "\u2014");
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+        title: "".concat(count, " maintenance repair(s) logged"),
+        placement: "top"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
+        to: "/FleetFormUpdate/".concat(params.row._id),
+        style: {
+          textDecoration: 'none'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          fontWeight: 700,
+          color: '#0f766e',
+          fontSize: '12.5px'
+        }
+      }, "$", cost.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          fontSize: '10.5px',
+          color: '#64748b',
+          marginLeft: '5px',
+          fontWeight: 600
+        }
+      }, "(", count, ")"))));
     }
   }, {
-    field: 'view',
-    headerName: 'View',
-    width: 50,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-      title: "View"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      disabled: PRollInfoV.length === 0
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
-      to: "/PayRollViewInformation/".concat(params.row._id),
-      className: "LinkName"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-      style: {
-        color: '#202a5a'
-      }
-    })))))
-  }, {
-    field: 'edit',
-    headerName: 'Edit',
-    width: 50,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
-      title: "Edit"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      disabled: PRollInfoU.length === 0
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
-      to: "/PayRollUpdateFormView/".concat(params.row._id),
-      className: "LinkName"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-      style: {
-        color: 'gray'
-      }
-    })))))
-  }, {
-    field: 'Delete',
-    headerName: 'Delete',
-    width: 50,
-    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
-      title: "Delete"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      onClick: () => handleOpen(params.row._id),
-      disabled: PRollInfoD.length === 0
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-      style: {
-        cursor: 'pointer',
-        color: 'red'
-      }
-    }))))
+    field: 'action',
+    headerName: 'Action',
+    width: 80,
+    renderCell: params => {
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        className: "cellAction"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+        title: "View / Edit",
+        placement: "top"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
+        to: "/FleetFormUpdate/".concat(params.row._id),
+        style: {
+          textDecoration: "none"
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+        className: "viewButton"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null)))));
+    }
   }];
+  var handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('expiration');
+    navigate('/LoginSystem');
+  };
+  if (isMobile) {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        p: 2,
+        pb: 6
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+      sx: {
+        p: 3,
+        borderRadius: 2.5,
+        textAlign: 'center',
+        borderLeft: '4px solid #30368a'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 40,
+        color: '#30368a',
+        mb: 1
+      }
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      sx: {
+        fontWeight: 700,
+        color: '#0f172a',
+        mb: 0.5
+      }
+    }, "Fleet Management \u2014 Desktop / Web Module"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      variant: "body2",
+      color: "text.secondary",
+      sx: {
+        mb: 2
+      }
+    }, "Fleet Management is optimized for the Global Gate Desktop application and Web Portal."), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      variant: "contained",
+      size: "small",
+      sx: {
+        bgcolor: '#30368a',
+        textTransform: 'none'
+      },
+      onClick: () => navigate('/AdminHome')
+    }, "Return to Dashboard")));
+  }
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    className: "Homeemployee"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    style: {
+      backgroundColor: '#f9f9f9',
+      height: '100vh',
+      width: '100%',
+      overflowX: 'hidden'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     sx: {
       display: 'flex'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
     position: "absolute",
-    open: open1,
-    sx: {
-      backgroundColor: '#30368a'
+    open: sideBar,
+    style: {
+      backgroundColor: '#202a5a'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     sx: {
-      pr: '24px' // keep right padding when drawer closed
+      pr: '24px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     edge: "start",
     color: "inherit",
     "aria-label": "open drawer",
     onClick: toggleDrawer,
     sx: _objectSpread({
       marginRight: '36px'
-    }, open1 && {
+    }, sideBar && {
       display: 'none'
     })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     component: "h1",
     variant: "h6",
     color: "inherit",
@@ -1578,35 +1168,35 @@ function PayRollViewAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "Pay Roll"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, {
-    name: user.data.userName,
-    role: user.data.role
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, "Fleet Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
+    name: user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName,
+    role: user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(Drawer, {
     variant: "permanent",
-    open: open1,
-    onMouseEnter: () => setOpen1(true),
-    onMouseLeave: () => setOpen1(false)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+    open: sideBar,
+    onMouseEnter: () => setSideBar(true),
+    onMouseLeave: () => setSideBar(false)
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'flex-end',
       px: [1]
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     onClick: toggleDrawer
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Divider__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Divider__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
     sx: {
       height: '700px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDash__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     component: "main",
     sx: {
       backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
@@ -1615,289 +1205,48 @@ function PayRollViewAdmin() {
       height: '100vh',
       overflow: 'auto'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     maxWidth: "none",
     sx: {
       mt: 1
     }
-  }, loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    className: "invoice"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
     style: {
       position: 'relative',
-      top: '120px'
+      float: 'right',
+      margin: '10px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      flexWrap: 'wrap',
-      gap: 1,
-      mb: 1,
-      mt: 0.5,
-      backgroundColor: '#ffffff',
-      borderRadius: '8px',
-      border: '1px solid #e2e8f0',
-      px: 1.5,
-      py: 0.75
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1,
-      flexWrap: 'wrap'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    size: "small",
-    onClick: handlePrevPeriod,
-    disabled: periodMode === 'all',
-    sx: {
-      border: '1px solid #cbd5e1',
-      borderRadius: '6px',
-      p: '3px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      fontWeight: 800,
-      fontSize: '14px',
-      color: '#1e293b',
-      minWidth: '150px',
-      textAlign: 'center',
-      letterSpacing: '0.4px'
-    }
-  }, periodMode === 'month' ? dayjs__WEBPACK_IMPORTED_MODULE_38___default()(new Date(selectedYear, selectedMonth - 1, 1)).format('MMMM/YYYY').toUpperCase() : periodMode === 'year' ? "YEAR ".concat(selectedYear) : 'ALL PERIODS'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    size: "small",
-    onClick: handleNextPeriod,
-    disabled: periodMode === 'all',
-    sx: {
-      border: '1px solid #cbd5e1',
-      borderRadius: '6px',
-      p: '3px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronRight__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      gap: 0.5,
-      ml: 1
-    }
-  }, [{
-    key: 'month',
-    label: 'Month'
-  }, {
-    key: 'year',
-    label: 'Year'
-  }, {
-    key: 'all',
-    label: 'All'
-  }].map(opt => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    key: opt.key,
-    size: "small",
-    label: opt.label,
-    onClick: () => {
-      setPeriodMode(opt.key);
-      setPage(0);
-    },
-    sx: {
-      fontWeight: 700,
-      fontSize: '11.5px',
-      cursor: 'pointer',
-      bgcolor: periodMode === opt.key ? '#30368a' : '#f1f5f9',
-      color: periodMode === opt.key ? '#ffffff' : '#475569',
-      '&:hover': {
-        bgcolor: periodMode === opt.key ? '#202a5a' : '#e2e8f0'
-      }
-    }
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-    title: "Create New PaySlip"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    disabled: PRollInfoC.length === 0,
-    size: "small"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_7__/* .NavLink */ .k2, {
-    to: '/PayRollFormView',
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
+    to: '/FleetFormView',
     className: "LinkName"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "btnCustomerAdding"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, null))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     sx: {
-      display: 'grid',
-      gridTemplateColumns: {
-        xs: '1fr',
-        sm: 'repeat(3, 1fr)'
-      },
-      gap: 1.25,
-      mb: 1
-    }
-  }, [{
-    key: 'ALL',
-    label: 'ALL SLIPS',
-    count: kpiSummary.all.count,
-    fc: kpiSummary.all.totalFC,
-    usd: kpiSummary.all.totalUSD,
-    subtitle: 'Total Net Pay',
-    color: '#30368a',
-    bgLight: '#eef2ff',
-    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-      sx: {
-        fontSize: 16,
-        color: '#30368a'
-      }
-    })
-  }, {
-    key: 'Paid',
-    label: 'PAID',
-    count: kpiSummary.paid.count,
-    fc: kpiSummary.paid.totalFC,
-    usd: kpiSummary.paid.totalUSD,
-    subtitle: 'Total Paid',
-    color: '#16a34a',
-    bgLight: '#dcfce7',
-    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-      sx: {
-        fontSize: 16,
-        color: '#16a34a'
-      }
-    })
-  }, {
-    key: 'UnPaid',
-    label: 'UNPAID',
-    count: kpiSummary.unpaid.count,
-    fc: kpiSummary.unpaid.totalFC,
-    usd: kpiSummary.unpaid.totalUSD,
-    subtitle: 'Remaining Unpaid Balance',
-    color: '#ea580c',
-    bgLight: '#ffedd5',
-    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_HourglassEmpty__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-      sx: {
-        fontSize: 16,
-        color: '#ea580c'
-      }
-    })
-  }].map(card => {
-    var isSelected = statusFilter.toLowerCase() === card.key.toLowerCase();
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      key: card.key,
-      onClick: () => handleStatusCardClick(card.key),
-      sx: {
-        backgroundColor: '#ffffff',
-        borderRadius: '8px',
-        p: '8px 12px',
-        cursor: 'pointer',
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        border: isSelected ? "2px solid ".concat(card.color) : '1px solid #e2e8f0',
-        boxShadow: isSelected ? "0 4px 12px -2px ".concat(card.color, "33, 0 2px 4px -1px rgba(0, 0, 0, 0.06)") : '0 1px 2px 0 rgba(0, 0, 0, 0.04)',
-        transform: isSelected ? 'translateY(-1px)' : 'none',
-        transition: 'all 0.15s ease-in-out',
+      height: 600,
+      width: '100%',
+      '& .super-app-theme--Expiring': {
+        backgroundColor: '#ffebee',
         '&:hover': {
-          boxShadow: "0 4px 10px -2px ".concat(card.color, "25, 0 2px 4px -1px rgba(0, 0, 0, 0.06)"),
-          transform: 'translateY(-1px)',
-          borderColor: card.color
+          backgroundColor: '#ffcdd2'
+        }
+      },
+      '& .row-expiring-soon': {
+        backgroundColor: '#fff3e0',
+        '&:hover': {
+          backgroundColor: '#ffe0b2'
         }
       }
-    }, isSelected && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      sx: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '3px',
-        backgroundColor: card.color
-      }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      sx: {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        mb: 0.25
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-      sx: {
-        fontSize: '10px',
-        fontWeight: 700,
-        letterSpacing: '0.4px',
-        color: isSelected ? card.color : '#64748b',
-        textTransform: 'uppercase'
-      }
-    }, card.label), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      sx: {
-        width: 24,
-        height: 24,
-        borderRadius: '6px',
-        backgroundColor: card.bgLight,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }
-    }, card.icon)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      sx: {
-        display: 'flex',
-        alignItems: 'baseline',
-        justifyContent: 'space-between',
-        gap: 1,
-        flexWrap: 'wrap'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-      sx: {
-        fontSize: '18px',
-        fontWeight: 800,
-        color: '#0f172a',
-        lineHeight: 1.15
-      }
-    }, card.count, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-      style: {
-        fontSize: '11px',
-        fontWeight: 600,
-        color: '#64748b'
-      }
-    }, card.count === 1 ? 'slip' : 'slips')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      sx: {
-        textAlign: 'right'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-      sx: {
-        fontSize: '12.5px',
-        fontWeight: 800,
-        color: card.color,
-        lineHeight: 1.2
-      }
-    }, formatFC(card.fc)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-      sx: {
-        fontSize: '11px',
-        fontWeight: 700,
-        color: '#475569',
-        lineHeight: 1.2
-      }
-    }, formatUSD(card.usd), " \xB7 ", card.subtitle))));
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: {
-      height: 'calc(100vh - 245px)',
-      minHeight: 380,
-      width: '100%'
     }
-  }, customer.length > 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
-    style: {
-      position: 'relative',
-      float: 'left',
-      margin: '10px'
-    }
-  }, selectedRows.length > 1 && selectedRows.length < customer.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    disabled: user.data.role !== 'CEO',
-    onClick: handleOpenAll,
-    className: "btnCustomer2"
-  }, "Delete multiple"), selectedRows.length === customer.length ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: handleOpenAll,
-    disabled: user.data.role !== 'CEO',
-    className: "btnCustomer2"
-  }, "Delete all") : '') : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_45__/* .DataGrid */ .zh, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_40__/* .DataGrid */ .zh, {
+    rowHeight: 52,
+    getRowClassName: params => {
+      if (params.row.status !== 'Running') return '';
+      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .evaluateFleetCompliance */ .Hx)(params.row);
+      if (compliance.severity === 'error') return 'super-app-theme--Expiring';
+      if (compliance.severity === 'warning') return 'row-expiring-soon';
+      return '';
+    },
     paginationMode: "server",
     rowCount: totalItemCount,
     paginationModel: {
@@ -1905,14 +1254,13 @@ function PayRollViewAdmin() {
       pageSize: limit
     },
     onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: customer,
+    rows: fleets,
     columns: columns,
-    checkboxSelection: true,
-    disableDensitySelector: true,
-    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
+    loading: loadingData,
     slots: {
-      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_46__/* .GridToolbar */ .O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_41__/* .GridToolbar */ .O
     },
+    getRowId: row => row._id,
     slotProps: {
       toolbar: {
         showQuickFilter: true,
@@ -1924,261 +1272,838 @@ function PayRollViewAdmin() {
         }
       }
     },
-    filterMode: "server",
-    filterModel: filterModel,
-    onFilterModelChange: newModel => handleFilter(newModel),
-    columnVisibilityModel: columnVisibilityModel,
-    onColumnVisibilityModelChange: handelHiddenColumn,
+    onFilterModelChange: newModel => {
+      if (newModel.quickFilterValues && newModel.quickFilterValues.length > 0) {
+        setSearchTerm(newModel.quickFilterValues.join(' '));
+      } else {
+        setSearchTerm('');
+      }
+    }
+    // removed duplicate getRowClassName
+    ,
     sx: {
       width: '100%',
       backgroundColor: 'white',
       padding: '10px'
     }
-  }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: open,
-    onClose: handleClose,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer2",
-    onClick: handleDelete
-  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer",
-    onClick: handleClose
-  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: openDeleteMultiple,
-    onClose: handleCloseMultiple,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " All selected rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer2",
-    onClick: handleDeleteMany
-  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer",
-    onClick: handleCloseMultiple
-  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: openDeleteAll,
-    onClose: handleCloseAll,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), selectedRows.length === 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " Selected rows will be deleted"), selectedRows.length > 1 && selectedRows.length < customer.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " All selected rows will be deleted"), selectedRows.length === customer.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
-    className: "txt2",
-    style: {
-      color: 'red'
-    }
-  }, "Note:"), " All rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer2",
-    onClick: handleOpenReasonDelete
-  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    className: "btnCustomer",
-    onClick: handleCloseAll
-  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: modalOpenLoading,
-    onClose: handleCloseModal,
-    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data successfully deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: handleCloseModal,
-    className: "btnCustomer"
-  }, "Close")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: loadingOpenModal,
-    onClose: handleCloseLoading,
-    closeAfterTransition: true,
-    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    onClick: handleCloseLoading,
-    className: "btnCustomer"
-  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: openReasonDelete,
-    onClose: handleCloseReasonDelete,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
-    title: "Close",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    onClick: handleCloseReasonDelete,
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Why do you want to delete: ", info, "?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleDeleteMany
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay, {
-    container: true,
-    style: {
-      alignItems: 'center',
-      padding: '15px'
-    },
-    spacing: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    required: true,
-    id: "reason",
-    name: "reason",
-    multiline: true,
-    rows: 4,
-    value: reason,
-    placeholder: "Reason",
-    onChange: e => setReason(e.target.value),
-    label: "Reason",
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
-    type: "submit",
-    className: "btnCustomer",
-    style: {
-      width: '100%'
-    }
-  }, "Save")))))));
+  })))))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PayRollViewAdmin);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
 
+/***/ },
+
+/***/ 95025
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $y: () => (/* binding */ getEffectiveVehicleColor),
+/* harmony export */   Hx: () => (/* binding */ evaluateFleetCompliance),
+/* harmony export */   Os: () => (/* binding */ STANDARD_VEHICLE_COLORS),
+/* harmony export */   bO: () => (/* binding */ resolveColorHex),
+/* harmony export */   sb: () => (/* binding */ isColorWord),
+/* harmony export */   u_: () => (/* binding */ isTruckVehicle)
+/* harmony export */ });
+/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK */
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
+
+var STANDARD_VEHICLE_COLORS = [{
+  name: 'Black',
+  hex: '#1e293b'
+}, {
+  name: 'White',
+  hex: '#f8fafc',
+  border: '#cbd5e1'
+}, {
+  name: 'Silver',
+  hex: '#94a3b8'
+}, {
+  name: 'Grey',
+  hex: '#64748b'
+}, {
+  name: 'Dark Grey',
+  hex: '#334155'
+}, {
+  name: 'Charcoal',
+  hex: '#374151'
+}, {
+  name: 'Olive Green',
+  hex: '#556b2f'
+}, {
+  name: 'Green',
+  hex: '#16a34a'
+}, {
+  name: 'Navy Blue',
+  hex: '#1e3a8a'
+}, {
+  name: 'Dark Blue',
+  hex: '#1d4ed8'
+}, {
+  name: 'Blue',
+  hex: '#2563eb'
+}, {
+  name: 'Light Blue',
+  hex: '#38bdf8'
+}, {
+  name: 'Red',
+  hex: '#dc2626'
+}, {
+  name: 'Burgundy',
+  hex: '#881337'
+}, {
+  name: 'Yellow',
+  hex: '#eab308'
+}, {
+  name: 'Brown',
+  hex: '#78350f'
+}, {
+  name: 'Bronze',
+  hex: '#92400e'
+}, {
+  name: 'Gold',
+  hex: '#d97706'
+}, {
+  name: 'Orange',
+  hex: '#ea580c'
+}, {
+  name: 'Beige',
+  hex: '#d4c5b9'
+}, {
+  name: 'Champagne',
+  hex: '#fef3c7',
+  border: '#d97706'
+}];
+var KNOWN_COLOR_REGEX = /^(olive\s*green|navy\s*blue|dark\s*(blue|grey|gray|green|red)|light\s*(blue|grey|gray|green)|pearl\s*white|matte\s*black|black|white|grey|gray|silver|red|blue|green|yellow|brown|gold|orange|beige|olive|navy|charcoal|burgundy|bronze|champagne|noir|blanc|gris|rouge|bleu|vert|jaune)$/i;
+function isColorWord(str) {
+  if (!str || typeof str !== 'string') return false;
+  var clean = str.trim();
+  return KNOWN_COLOR_REGEX.test(clean);
+}
+function resolveColorHex(colorName) {
+  if (!colorName || typeof colorName !== 'string') {
+    return {
+      hex: '#64748b',
+      border: 'transparent'
+    };
+  }
+  var clean = colorName.trim().toLowerCase();
+
+  // 1. Direct standard list match
+  var matched = STANDARD_VEHICLE_COLORS.find(c => c.name.toLowerCase() === clean);
+  if (matched) {
+    return {
+      hex: matched.hex,
+      border: matched.border || 'transparent'
+    };
+  }
+
+  // 2. Compound and semantic color keyword detection
+  if (clean.includes('olive')) return {
+    hex: '#556b2f',
+    border: 'transparent'
+  };
+  if (clean.includes('navy') || clean.includes('dark blue')) return {
+    hex: '#1e3a8a',
+    border: 'transparent'
+  };
+  if (clean.includes('light blue') || clean.includes('sky')) return {
+    hex: '#38bdf8',
+    border: 'transparent'
+  };
+  if (clean.includes('blue') || clean.includes('bleu')) return {
+    hex: '#2563eb',
+    border: 'transparent'
+  };
+  if (clean.includes('green') || clean.includes('vert')) return {
+    hex: '#16a34a',
+    border: 'transparent'
+  };
+  if (clean.includes('burgundy') || clean.includes('wine')) return {
+    hex: '#881337',
+    border: 'transparent'
+  };
+  if (clean.includes('red') || clean.includes('rouge')) return {
+    hex: '#dc2626',
+    border: 'transparent'
+  };
+  if (clean.includes('dark grey') || clean.includes('dark gray') || clean.includes('charcoal')) return {
+    hex: '#334155',
+    border: 'transparent'
+  };
+  if (clean.includes('grey') || clean.includes('gray') || clean.includes('gris')) return {
+    hex: '#64748b',
+    border: 'transparent'
+  };
+  if (clean.includes('silver') || clean.includes('argent')) return {
+    hex: '#94a3b8',
+    border: 'transparent'
+  };
+  if (clean.includes('white') || clean.includes('blanc') || clean.includes('pearl')) return {
+    hex: '#f8fafc',
+    border: '#cbd5e1'
+  };
+  if (clean.includes('black') || clean.includes('noir')) return {
+    hex: '#0f172a',
+    border: 'transparent'
+  };
+  if (clean.includes('gold') || clean.includes('or')) return {
+    hex: '#d97706',
+    border: 'transparent'
+  };
+  if (clean.includes('yellow') || clean.includes('jaune')) return {
+    hex: '#eab308',
+    border: 'transparent'
+  };
+  if (clean.includes('brown') || clean.includes('marron') || clean.includes('bronze')) return {
+    hex: '#78350f',
+    border: 'transparent'
+  };
+  if (clean.includes('orange')) return {
+    hex: '#ea580c',
+    border: 'transparent'
+  };
+  if (clean.includes('beige') || clean.includes('champagne')) return {
+    hex: '#d4c5b9',
+    border: 'transparent'
+  };
+  return {
+    hex: '#64748b',
+    border: 'transparent'
+  };
+}
+function getEffectiveVehicleColor(car) {
+  var vColor = ((car === null || car === void 0 ? void 0 : car.vehicleColor) || '').trim();
+  var cNumber = ((car === null || car === void 0 ? void 0 : car.chassisNumber) || '').trim();
+
+  // If chassisNumber is a more specific color (e.g. "OLIVE GREEN" vs "GREEN" or vehicleColor is empty)
+  if (isColorWord(cNumber)) {
+    if (!vColor || vColor.toUpperCase() === 'N/A') {
+      return cNumber;
+    }
+    // If chassis has specific color like "Olive Green" while vehicleColor is generic "Green"
+    if (cNumber.toLowerCase().includes(vColor.toLowerCase()) && cNumber.length > vColor.length) {
+      return cNumber;
+    }
+  }
+  if (vColor && vColor.toUpperCase() !== 'N/A') {
+    return vColor;
+  }
+  if (isColorWord(cNumber)) {
+    return cNumber;
+  }
+  return '';
+}
+var MANDATORY_DOCS_CAR = [{
+  key: 'CARTE_ROSE',
+  label: 'Carte Rose',
+  officialName: 'CARTE ROSE (VEHICLE REGISTRATION CARD)',
+  match: /carte\s*rose|registration/i
+}, {
+  key: 'CONTROLE_TECHNIQUE',
+  label: 'Contrôle Technique',
+  officialName: 'CONTRÔLE TECHNIQUE (ROADWORTHINESS CERTIFICATE)',
+  match: /contr[oô]le\s*technique|roadworthiness/i
+}, {
+  key: 'STATIONNEMENT',
+  label: 'Stationnement',
+  officialName: 'STATIONNEMENT',
+  match: /stationnement|parking/i
+}, {
+  key: 'VIGNETTE',
+  label: 'Vignette',
+  officialName: 'VIGNETTE',
+  match: /vignette|road\s*tax/i
+}, {
+  key: 'ASSURANCE',
+  label: 'Attestation d\'Assurance',
+  officialName: 'ATTESTATION D\'ASSURANCE (INSURANCE CERTIFICATE)',
+  match: /assurance|insurance/i
+}];
+var MANDATORY_DOCS_TRUCK = [...MANDATORY_DOCS_CAR, {
+  key: 'AUTORISATION_TRANSPORT',
+  label: 'Autorisation Transport',
+  officialName: 'AUTORISATION TRANSPORT (ONLY FOR TRUCKS)',
+  match: /autorisation\s*transport|transport\s*authorization/i
+}];
+
+/**
+ * Checks whether a vehicle is classified as a truck based on its make and model.
+ */
+function isTruckVehicle(car) {
+  var combined = "".concat((car === null || car === void 0 ? void 0 : car.carMake) || '', " ").concat((car === null || car === void 0 ? void 0 : car.carModel) || '').toUpperCase();
+  return /(TRUCK|CAMION|TRAILER|BENNE|TRACTEUR|SHACMAN|HOWO|ACTROS)/i.test(combined);
+}
+
+/**
+ * Evaluates the legal document compliance of a fleet vehicle.
+ * Rules:
+ * 1. If any mandatory document is missing -> MISSING DOCS (Red)
+ * 2. If any mandatory document is UNPAID (isPaid !== true) -> EXPIRED / UNPAID (Red)
+ * 3. If any mandatory document has expired (diff < 0) -> EXPIRED (Red)
+ * 4. If all exist and are paid, but any expires within 7 days -> EXPIRING SOON (Orange)
+ * 5. If all exist, are paid, and valid > 7 days -> OK (Green)
+ */
+function evaluateFleetCompliance(car) {
+  var docs = Array.isArray(car === null || car === void 0 ? void 0 : car.documents) ? car.documents : [];
+  var requiredList = isTruckVehicle(car) ? MANDATORY_DOCS_TRUCK : MANDATORY_DOCS_CAR;
+  var now = dayjs__WEBPACK_IMPORTED_MODULE_0___default()();
+  var missingDocs = [];
+  var unpaidDocs = [];
+  var expiredDocs = [];
+  var expiringSoonDocs = [];
+  var checklist = [];
+  var _loop = function _loop(req) {
+    var matches = docs.filter(d => req.match.test(d.documentName || ''));
+    if (matches.length === 0) {
+      missingDocs.push(req.label);
+      checklist.push({
+        key: req.key,
+        label: req.label,
+        officialName: req.officialName,
+        isPresent: false,
+        status: 'MISSING',
+        badgeText: 'MISSING',
+        color: '#d32f2f',
+        bgColor: '#ffebee',
+        doc: null,
+        isPaid: false,
+        diffDays: null,
+        expiryDate: null
+      });
+      return 1; // continue
+    }
+
+    // Find the latest document for this required paper by expiryDate
+    var latest = matches[0];
+    for (var i = 1; i < matches.length; i++) {
+      if (dayjs__WEBPACK_IMPORTED_MODULE_0___default()(matches[i].expiryDate).isAfter(dayjs__WEBPACK_IMPORTED_MODULE_0___default()(latest.expiryDate))) {
+        latest = matches[i];
+      }
+    }
+    var isPaid = latest.isPaid === true || String(latest.isPaid).toLowerCase() === 'true';
+    var expDate = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(latest.expiryDate);
+    var diffDays = expDate.diff(now, 'day');
+    var itemStatus = 'VALID';
+    var badgeText = 'VALID & PAID';
+    var badgeColor = '#2e7d32';
+    var badgeBgColor = '#e8f5e9';
+    if (!isPaid) {
+      unpaidDocs.push(req.label);
+      itemStatus = 'UNPAID';
+      badgeText = 'UNPAID';
+      badgeColor = '#d32f2f';
+      badgeBgColor = '#ffebee';
+    } else if (diffDays < 0) {
+      expiredDocs.push(req.label);
+      itemStatus = 'EXPIRED';
+      badgeText = "EXPIRED (".concat(Math.abs(diffDays), "d ago)");
+      badgeColor = '#d32f2f';
+      badgeBgColor = '#ffebee';
+    } else if (diffDays <= 7) {
+      var dayText = diffDays <= 0 ? 'today' : "".concat(diffDays, "d");
+      expiringSoonDocs.push("".concat(req.label, " (").concat(dayText, ")"));
+      itemStatus = 'EXPIRING_SOON';
+      badgeText = "EXPIRING (".concat(dayText, ")");
+      badgeColor = '#ed6c02';
+      badgeBgColor = '#fff3e0';
+    }
+    checklist.push({
+      key: req.key,
+      label: req.label,
+      officialName: req.officialName,
+      isPresent: true,
+      status: itemStatus,
+      badgeText,
+      color: badgeColor,
+      bgColor: badgeBgColor,
+      doc: latest,
+      isPaid,
+      diffDays,
+      expiryDate: latest.expiryDate
+    });
+  };
+  for (var req of requiredList) {
+    if (_loop(req)) continue;
+  }
+
+  // Also check non-mandatory custom documents recorded on the vehicle
+  docs.forEach(doc => {
+    var isCovered = requiredList.some(r => r.match.test(doc.documentName || ''));
+    if (!isCovered) {
+      var expDate = dayjs__WEBPACK_IMPORTED_MODULE_0___default()(doc.expiryDate);
+      var diffDays = expDate.diff(now, 'day');
+      var isPaid = doc.isPaid === true || String(doc.isPaid).toLowerCase() === 'true';
+      if (!isPaid) {
+        if (!unpaidDocs.includes(doc.documentName)) unpaidDocs.push(doc.documentName);
+      } else if (diffDays < 0) {
+        if (!expiredDocs.includes(doc.documentName)) expiredDocs.push(doc.documentName);
+      } else if (diffDays <= 7) {
+        expiringSoonDocs.push("".concat(doc.documentName, " (").concat(diffDays <= 0 ? 'today' : diffDays + 'd', ")"));
+      }
+    }
+  });
+
+  // Calculate descriptive status for UI pill badges
+  if (docs.length === 0) {
+    return {
+      status: 'NO DOCS',
+      color: '#d32f2f',
+      bgColor: '#ffebee',
+      tooltip: "No documents recorded. Mandatory: ".concat(requiredList.map(r => r.label).join(', ')),
+      severity: 'error',
+      missingDocs,
+      unpaidDocs,
+      expiredDocs,
+      expiringSoonDocs,
+      checklist,
+      requiredList
+    };
+  }
+  if (missingDocs.length > 0) {
+    var statusText = missingDocs.length === 1 ? "MISSING: ".concat(missingDocs[0].toUpperCase()) : "MISSING: ".concat(missingDocs[0].toUpperCase(), " +").concat(missingDocs.length - 1);
+    return {
+      status: statusText,
+      color: '#d32f2f',
+      bgColor: '#ffebee',
+      tooltip: "Missing Mandatory Documents: ".concat(missingDocs.join(', ')),
+      severity: 'error',
+      missingDocs,
+      unpaidDocs,
+      expiredDocs,
+      expiringSoonDocs,
+      checklist,
+      requiredList
+    };
+  }
+  if (unpaidDocs.length > 0) {
+    var _statusText = unpaidDocs.length === 1 ? "UNPAID: ".concat(unpaidDocs[0].toUpperCase()) : "UNPAID (".concat(unpaidDocs.length, " DOCS)");
+    return {
+      status: _statusText,
+      color: '#d32f2f',
+      bgColor: '#ffebee',
+      tooltip: "Unpaid Documents: ".concat(unpaidDocs.join(', ')),
+      severity: 'error',
+      missingDocs,
+      unpaidDocs,
+      expiredDocs,
+      expiringSoonDocs,
+      checklist,
+      requiredList
+    };
+  }
+  if (expiredDocs.length > 0) {
+    var _statusText2 = expiredDocs.length === 1 ? "EXPIRED: ".concat(expiredDocs[0].toUpperCase()) : "EXPIRED (".concat(expiredDocs.length, " DOCS)");
+    return {
+      status: _statusText2,
+      color: '#d32f2f',
+      bgColor: '#ffebee',
+      tooltip: "Expired Documents: ".concat(expiredDocs.join(', ')),
+      severity: 'error',
+      missingDocs,
+      unpaidDocs,
+      expiredDocs,
+      expiringSoonDocs,
+      checklist,
+      requiredList
+    };
+  }
+  if (expiringSoonDocs.length > 0) {
+    var _statusText3 = expiringSoonDocs.length === 1 ? "EXPIRING: ".concat(expiringSoonDocs[0].toUpperCase()) : "EXPIRING (".concat(expiringSoonDocs.length, " DOCS)");
+    return {
+      status: _statusText3,
+      color: '#ed6c02',
+      bgColor: '#fff3e0',
+      tooltip: "Expiring Soon: ".concat(expiringSoonDocs.join(', ')),
+      severity: 'warning',
+      missingDocs,
+      unpaidDocs,
+      expiredDocs,
+      expiringSoonDocs,
+      checklist,
+      requiredList
+    };
+  }
+  return {
+    status: 'OK',
+    color: '#2e7d32',
+    bgColor: '#e8f5e9',
+    tooltip: 'All mandatory documents active & paid',
+    severity: 'success',
+    missingDocs,
+    unpaidDocs,
+    expiredDocs,
+    expiringSoonDocs,
+    checklist,
+    requiredList
+  };
+}
+
+/***/ },
+
+/***/ 37402
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   R0: () => (/* binding */ normalizeAndValidatePhone),
+/* harmony export */   UM: () => (/* binding */ renderStatusBadge),
+/* harmony export */   cc: () => (/* binding */ getPurchaseReasonDisplay),
+/* harmony export */   sA: () => (/* binding */ normalizeImageDataUrl),
+/* harmony export */   sS: () => (/* binding */ resolveAssetUrl)
+/* harmony export */ });
+/* unused harmony exports safeNumber, formatUSD, formatFC, formatDualCurrency, formatCustomerName, formatSupplierName, formatEmployeeName, formatPurchaseReasonDisplay, safeString, getStatusBadgeStyle */
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(71510);
+/* harmony import */ var _imageSrcUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(58240);
+
+
+
+
+/**
+ * Global Gate Enterprise Defensive Formatting & Extraction Utility
+ * Provides null-safe numerical and entity formatting across Desktop, Web, and Mobile.
+ */
+
+var safeNumber = function safeNumber(val) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+  if (val === null || val === undefined || val === '') return fallback;
+  var num = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
+  return isNaN(num) ? fallback : num;
+};
+var formatUSD = function formatUSD(val) {
+  var decimals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
+  var num = safeNumber(val);
+  return '$ ' + num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+};
+var formatFC = function formatFC(val) {
+  var decimals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
+  var num = safeNumber(val);
+  return 'FC ' + num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+};
+var formatDualCurrency = function formatDualCurrency(fcVal, usdVal) {
+  var rate = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
+  var fc = safeNumber(fcVal);
+  var usd = safeNumber(usdVal);
+  var r = safeNumber(rate, 1);
+  if (fc > 0 && usd > 0) {
+    return "".concat(formatFC(fc), " & ").concat(formatUSD(usd));
+  } else if (fc > 0) {
+    return "".concat(formatFC(fc), " (").concat(formatUSD(fc / r), ")");
+  } else if (usd > 0) {
+    return "".concat(formatUSD(usd), " (").concat(formatFC(usd * r), ")");
+  }
+  return '$ 0.00';
+};
+var formatCustomerName = c => {
+  if (!c) return '';
+  if (typeof c === 'string') return c.trim().toUpperCase();
+  var name = c.Customer || c.customerName || c.companyName || c.customerFullName || c.name || '';
+  return String(name).trim().toUpperCase();
+};
+var formatSupplierName = s => {
+  if (!s) return '';
+  if (typeof s === 'string') return s.trim().toUpperCase();
+  var name = s.supplierName || s.storeName || s.StoreName || s.name || '';
+  return String(name).trim().toUpperCase();
+};
+var formatEmployeeName = e => {
+  if (!e) return '';
+  if (typeof e === 'string') return e.trim().toUpperCase();
+  var name = e.employeeName || e.name || e.person || '';
+  return String(name).trim().toUpperCase();
+};
+function getStoredAuthToken() {
+  try {
+    if (typeof localStorage === 'undefined') return '';
+    var token = localStorage.getItem('token');
+    if (!token) {
+      var rawUser = localStorage.getItem('user');
+      if (rawUser && rawUser.trim().startsWith('{')) {
+        var _parsed$data;
+        var parsed = JSON.parse(rawUser);
+        token = (parsed === null || parsed === void 0 ? void 0 : parsed.token) || (parsed === null || parsed === void 0 || (_parsed$data = parsed.data) === null || _parsed$data === void 0 ? void 0 : _parsed$data.token) || '';
+      }
+    }
+    if (token && token !== 'null' && token !== 'undefined') {
+      return String(token).trim();
+    }
+  } catch (_) {
+    // Ignore storage read errors in non-browser contexts
+  }
+  return '';
+}
+function appendAuthTokenIfProtected(resolvedUrl) {
+  if (!resolvedUrl || resolvedUrl.includes('token=')) return resolvedUrl;
+  var needsToken = resolvedUrl.includes('/endpoint/item-image/') || resolvedUrl.includes('/endpoint/attachment-file/') || resolvedUrl.includes('/uploads/inspection-reports/');
+  if (!needsToken) return resolvedUrl;
+  var token = getStoredAuthToken();
+  if (!token) return resolvedUrl;
+  var sep = resolvedUrl.includes('?') ? '&' : '?';
+  return "".concat(resolvedUrl).concat(sep, "token=").concat(encodeURIComponent(token));
+}
+
+/**
+ * Canonical asset URL resolver for Web (portal.globalgate.sarl), Electron (file://),
+ * and Capacitor Android (https://localhost):
+ *  - Preserves valid data:image/... and blob: URLs
+ *  - Upgrades http://api.globalgate.sarl to https://api.globalgate.sarl (prevents WebView mixed-content blocks)
+ *  - Preserves external https:// URLs
+ *  - Resolves relative paths (/uploads/..., uploads/..., /endpoint/..., /images/...) against API_BASE_URL
+ *  - Attaches ?token=<jwt> for JWT-protected image endpoints rendered inside <img> tags
+ */
+var resolveAssetUrl = url => {
+  if (!url || typeof url !== 'string') return null;
+  var trimmed = url.trim();
+  if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
+  var maybeDataUrl = (0,_imageSrcUtils__WEBPACK_IMPORTED_MODULE_2__/* .normalizeImageSrc */ .Xv)(trimmed);
+  if (maybeDataUrl.startsWith('data:image/') || maybeDataUrl.startsWith('data:') || maybeDataUrl.startsWith('blob:')) {
+    return maybeDataUrl;
+  }
+  if (/^http:\/\/api\.globalgate\.sarl/i.test(trimmed)) {
+    var upgraded = trimmed.replace(/^http:\/\//i, 'https://');
+    return appendAuthTokenIfProtected(upgraded);
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return appendAuthTokenIfProtected(trimmed);
+  }
+  var base = String(_apiConfig__WEBPACK_IMPORTED_MODULE_1__/* .API_BASE_URL */ .J || 'https://api.globalgate.sarl').replace(/\/+$/, '');
+  var normalizedPath = trimmed.startsWith('/') ? trimmed : "/".concat(trimmed);
+  return appendAuthTokenIfProtected("".concat(base).concat(normalizedPath));
+};
+var normalizeImageDataUrl = (raw, contentType) => {
+  if (!raw) return null;
+  var ct = contentType || 'image/jpeg';
+  if (typeof raw === 'string') {
+    var trimmed = raw.trim();
+    if (trimmed.length < 4 || trimmed === 'undefined' || trimmed === 'null') return null;
+    var maybeDataUrl = (0,_imageSrcUtils__WEBPACK_IMPORTED_MODULE_2__/* .normalizeImageSrc */ .Xv)(trimmed, ct);
+    if (maybeDataUrl.startsWith('data:') || maybeDataUrl.startsWith('blob:')) return maybeDataUrl;
+    if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('/uploads/') || trimmed.startsWith('uploads/') || trimmed.startsWith('/images/') || trimmed.startsWith('images/') || trimmed.startsWith('/endpoint/') || trimmed.startsWith('endpoint/') || trimmed.startsWith('/api/') || trimmed.startsWith('/')) {
+      return resolveAssetUrl(trimmed);
+    }
+    if (trimmed.length < 10) return null;
+    return "data:".concat(ct, ";base64,").concat(trimmed);
+  }
+  var bytes = null;
+  if (Array.isArray(raw)) {
+    bytes = new Uint8Array(raw);
+  } else if (raw.data && (Array.isArray(raw.data) || raw.data instanceof Uint8Array)) {
+    bytes = new Uint8Array(raw.data);
+  } else if (raw instanceof Uint8Array) {
+    bytes = raw;
+  } else if (raw.buffer && raw.buffer instanceof ArrayBuffer) {
+    bytes = new Uint8Array(raw.buffer);
+  }
+  if (!bytes || bytes.length === 0) return null;
+
+  // Auto-detect MIME type from magic bytes if possible
+  var detectedType = ct;
+  if (bytes.length >= 4) {
+    if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) {
+      detectedType = 'image/jpeg';
+    } else if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4E && bytes[3] === 0x47) {
+      detectedType = 'image/png';
+    } else if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) {
+      detectedType = 'image/gif';
+    } else if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+      detectedType = 'image/webp';
+    }
+  }
+
+  // Quick ASCII header check (avoid full UTF-8 decoding on large binary buffers)
+  var asciiHead = '';
+  var headLen = Math.min(bytes.length, 32);
+  for (var i = 0; i < headLen; i++) {
+    asciiHead += String.fromCharCode(bytes[i]);
+  }
+  if (asciiHead.startsWith('data:')) {
+    try {
+      var fullStr = new TextDecoder('utf-8').decode(bytes);
+      return fullStr.trim();
+    } catch (e) {}
+  } else if (asciiHead.startsWith('iVBOR') || asciiHead.startsWith('/9j/') || asciiHead.startsWith('R0lGOD') || asciiHead.startsWith('UklGR')) {
+    try {
+      var _fullStr = new TextDecoder('utf-8').decode(bytes);
+      return "data:".concat(detectedType, ";base64,").concat(_fullStr.trim());
+    } catch (e) {}
+  }
+
+  // Robust, stack-safe binary to base64 conversion (1024 chunk size works on all Android WebViews)
+  try {
+    var binary = '';
+    var len = bytes.byteLength || bytes.length;
+    var chunkSize = 1024;
+    for (var _i = 0; _i < len; _i += chunkSize) {
+      var sub = bytes.subarray ? bytes.subarray(_i, Math.min(_i + chunkSize, len)) : bytes.slice(_i, Math.min(_i + chunkSize, len));
+      binary += String.fromCharCode.apply(null, sub);
+    }
+    var b64 = typeof window !== 'undefined' && window.btoa ? window.btoa(binary) : typeof Buffer !== 'undefined' ? Buffer.from(bytes).toString('base64') : '';
+    return b64 ? "data:".concat(detectedType, ";base64,").concat(b64) : null;
+  } catch (err) {
+    console.error('Error converting image binary:', err);
+    return null;
+  }
+};
+
+/**
+ * Defensive Purchase Reason / Project / Description formatter
+ * Handles all permutations of projectName (string, object with name/projectName/_id, empty object {}, null, undefined)
+ * and falls back cleanly to description and reason so item purchase reasons never disappear.
+ */
+var formatPurchaseReasonDisplay = function formatPurchaseReasonDisplay(purchase) {
+  var projects = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!purchase) return '';
+  var proj = purchase.projectName;
+  var projName = typeof proj === 'object' && proj !== null ? proj.projectName || proj.name || '' : proj || '';
+  if (!projName && proj && typeof proj === 'object' && proj._id && Array.isArray(projects) && projects.length > 0) {
+    var foundProj = projects.find(p => p._id === proj._id);
+    if (foundProj) {
+      var _foundProj$customerNa;
+      var pNum = foundProj.projectNumber !== undefined ? "P-".concat(String(foundProj.projectNumber).padStart(6, '0')) : '';
+      var client = ((_foundProj$customerNa = foundProj.customerName) === null || _foundProj$customerNa === void 0 ? void 0 : _foundProj$customerNa.customerName) || '';
+      var pTitle = foundProj.projectName || '';
+      projName = pNum ? client ? "".concat(pNum, " / ").concat(client, " - ").concat(pTitle) : "".concat(pNum, " / ").concat(pTitle) : pTitle;
+    }
+  }
+  if (projName && String(projName).trim() !== '') {
+    return String(projName).trim();
+  }
+  if (purchase.description && String(purchase.description).trim() !== '') {
+    return String(purchase.description).trim();
+  }
+  if (purchase.reason && String(purchase.reason).trim() !== '') {
+    return String(purchase.reason).trim();
+  }
+  return '';
+};
+var getPurchaseReasonDisplay = formatPurchaseReasonDisplay;
+
+/**
+ * Universal Defensive String Coercion
+ * Safely converts any value (strings, numbers, null, undefined, or nested objects) into a renderable React string.
+ */
+var safeString = function safeString(val) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  if (val === null || val === undefined) return fallback;
+  if (typeof val === 'string') return val;
+  if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (typeof val === 'object') {
+    return val.projectName || val.name || val.Customer || val.customerName || val.employeeName || val.storeName || fallback;
+  }
+  return String(val);
+};
+
+/**
+ * Universal Status Badge Styling Matching Payment Received
+ */
+var getStatusBadgeStyle = status => {
+  var s = String(status || '').trim().toUpperCase();
+  // Green: Paid, Cleared, Completed, Close, Closed, Running, Success, Approved
+  if (['PAID', 'CLEARED', 'COMPLETED', 'CLOSE', 'CLOSED', 'RUNNING', 'SUCCESS', 'APPROVED'].includes(s)) {
+    return {
+      bg: '#dcfce7',
+      color: '#166534'
+    };
+  }
+  // Blue: Sent, On-Going, Ongoing, Open, Employed, Active, In-Progress
+  if (['SENT', 'ON-GOING', 'ONGOING', 'OPEN', 'EMPLOYED', 'ACTIVE', 'IN-PROGRESS'].includes(s)) {
+    return {
+      bg: '#dbeafe',
+      color: '#1e40af'
+    };
+  }
+  // Amber/Orange: Pending, Partially-Paid, Partially_Paid, Suspended
+  if (['PENDING', 'PARTIALLY-PAID', 'PARTIALLY_PAID', 'SUSPENDED'].includes(s)) {
+    return {
+      bg: '#fef3c7',
+      color: '#92400e'
+    };
+  }
+  // Red: Decline, Declined, Cancel, Cancelled, Stopped, Fired, Damaged, Void, Voided, Refund
+  if (['DECLINE', 'DECLINED', 'CANCEL', 'CANCELLED', 'STOPPED', 'FIRED', 'DAMAGED', 'VOID', 'VOIDED', 'REFUND'].includes(s)) {
+    return {
+      bg: '#fee2e2',
+      color: '#b91c1c'
+    };
+  }
+  // Purple/Teal: Converted, Invoiced, Reschedule, Free of Charge
+  if (['CONVERTED', 'CONVERTE', 'INVOICED', 'RESCHEDULE', 'FREE OF CHARGE'].includes(s)) {
+    return {
+      bg: '#f3e8ff',
+      color: '#7e22ce'
+    };
+  }
+  // Default Gray: Draft, Resign, Sold, Idle, None
+  return {
+    bg: '#f1f5f9',
+    color: '#475569'
+  };
+};
+var renderStatusBadge = (status, customLabel) => {
+  var displayLabel = String(customLabel || status || '').trim().toUpperCase();
+  var _getStatusBadgeStyle = getStatusBadgeStyle(status || customLabel),
+    bg = _getStatusBadgeStyle.bg,
+    color = _getStatusBadgeStyle.color;
+  var isVoid = displayLabel === 'VOID' || displayLabel === 'VOIDED';
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement('span', {
+    style: {
+      backgroundColor: bg,
+      color: color,
+      textDecoration: isVoid ? 'line-through' : 'none',
+      padding: '3px 8px',
+      borderRadius: '4px',
+      fontSize: '11px',
+      fontWeight: 'bold',
+      display: 'inline-block',
+      whiteSpace: 'nowrap',
+      letterSpacing: '0.3px',
+      lineHeight: '1.2'
+    }
+  }, displayLabel);
+};
+var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
+  var label = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Phone Number';
+  var required = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+  var cleaned = (raw || '').toString().replace(/[^0-9]/g, '');
+  if (cleaned.startsWith('00') && cleaned.length > 10) {
+    cleaned = cleaned.slice(2);
+  }
+  if (required && !cleaned) {
+    return {
+      ok: false,
+      value: '',
+      error: "".concat(label, " is required (include country code, e.g. 243XXXXXXXXX or 32478205830).")
+    };
+  }
+  if (cleaned && (cleaned.length < 8 || cleaned.length > 15)) {
+    return {
+      ok: false,
+      value: cleaned,
+      error: "".concat(label, " must be 8 to 15 digits with country code (e.g. 243XXXXXXXXX or 32478205830). You entered ").concat(cleaned.length, " digits.")
+    };
+  }
+  return {
+    ok: true,
+    value: cleaned,
+    error: null
+  };
+};
+/* unused harmony default export */ var __WEBPACK_DEFAULT_EXPORT__ = ((/* unused pure expression or super */ null && ({
+  safeNumber,
+  formatUSD,
+  formatFC,
+  formatDualCurrency,
+  formatCustomerName,
+  formatSupplierName,
+  formatEmployeeName,
+  normalizeImageDataUrl,
+  formatPurchaseReasonDisplay,
+  getPurchaseReasonDisplay,
+  safeString,
+  getStatusBadgeStyle,
+  renderStatusBadge,
+  normalizeAndValidatePhone
+})));
 
 /***/ },
 

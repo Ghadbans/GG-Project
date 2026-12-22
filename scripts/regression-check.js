@@ -3962,6 +3962,43 @@ async function runTests() {
     );
   }
 
+  // Group 2bd: Rule 202 — Mobile Grant Access Gating, Invoice WhatsApp Mobile Send & Responsive Supplier Detail
+  console.log('\n[Group 2bd: Rule 202 — Mobile Grant Access, Invoice WhatsApp & Supplier Mobile Detail]');
+  {
+    const detailSheet202 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDetailSheet.js'), 'utf8');
+    const mobileLayout202 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileLayout.js'), 'utf8');
+    const mobileCard202 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileCardList.js'), 'utf8');
+    const mobileDrawer202 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    const supInfo202 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js'), 'utf8');
+    const fleet202 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/FleetViewAdmin.js'), 'utf8');
+    const payroll202 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PayRollViewAdmin.js'), 'utf8');
+
+    assert(
+      detailSheet202.includes('canSendInvoiceWhatsApp') &&
+        detailSheet202.includes('/invoice-whatsapp/send') &&
+        detailSheet202.includes('canView(type)'),
+      'MobileDetailSheet.js wires Grant-Access-gated Invoice Send via WhatsApp dialog and gates Print/PDF by canView'
+    );
+    assert(
+      !mobileLayout202.includes('isSuperOrCEO') &&
+        mobileLayout202.includes("const isMasterGG = userName === 'GG'") &&
+        mobileCard202.includes("purchases: 'Purchase'") &&
+        mobileCard202.includes("delivery_notes: 'Delivery-Note'"),
+      'MobileLayout & MobileCardList enforce strict Rule 11 Grant Access (only GG bypasses) including Purchases & Delivery Notes'
+    );
+    assert(
+      !mobileDrawer202.includes('ExpandMore') && !mobileDrawer202.includes('ExpandLess'),
+      'MobileDrawer.js uses unified normal-weight navigation typography with zero chevron clutter'
+    );
+    assert(
+      supInfo202.includes('useIsMobile') &&
+        supInfo202.includes('if (isMobile)') &&
+        fleet202.includes('useIsMobile') &&
+        payroll202.includes('useIsMobile'),
+      'SupplierViewInformation renders responsive mobile tabs/cards and Fleet/Payroll display clean desktop-only notices on mobile'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
