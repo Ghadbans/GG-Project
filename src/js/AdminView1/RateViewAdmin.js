@@ -37,7 +37,6 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import BankAccountsManager from './PageView/SettingsView/BankAccountsManager';
 import PosTerminalsManager from './PageView/SettingsView/PosTerminalsManager';
-import MobileLayout from '../component/MobileLayout';
 import { useIsMobile } from '../utils/isMobile';
 import { toast } from 'react-toastify';
 
@@ -600,11 +599,9 @@ function RateViewAdmin() {
   return (
     <div className='Homeemployee'>
       {isMobile ? (
-        <MobileLayout>
-          <Box sx={{ pb: 3 }}>
-            {financeContent}
-          </Box>
-        </MobileLayout>
+        <Box sx={{ pb: 3 }}>
+          {financeContent}
+        </Box>
       ) : (
       <Box sx={{ display: 'flex' }}>
         <CssBaseline />

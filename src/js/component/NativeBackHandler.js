@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { popAndDismiss } from '../utils/modalBackManager';
+import { resolveMobileBackTarget } from '../utils/mobileNavHierarchy';
 import {
   Dialog,
   DialogTitle,
@@ -67,9 +68,9 @@ function NativeBackHandler() {
             setExitDialogOpen(true);
           } else if (isFormOrEditPage() && !window.__ggUnsavedGuardActive && !window.__ggGlobalGuardActive) {
             setDiscardDialogOpen(true);
-            setPendingBackAction(() => () => navigate(-1));
+            setPendingBackAction(() => () => navigate(resolveMobileBackTarget(pathname)));
           } else {
-            navigate(-1);
+            navigate(resolveMobileBackTarget(pathname));
           }
         });
       } catch (e) {
@@ -101,7 +102,7 @@ function NativeBackHandler() {
       pendingBackAction();
       setPendingBackAction(null);
     } else {
-      navigate(-1);
+      navigate(resolveMobileBackTarget(pathname));
     }
   };
 

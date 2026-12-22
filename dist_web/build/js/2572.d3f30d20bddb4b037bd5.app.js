@@ -4685,7 +4685,7 @@ function MobileDetailSheet(_ref) {
         return;
       }
       onClose();
-      if (type === 'invoices') navigate("/InvoiceFormUpdate/".concat(id));else if (type === 'quotations' || type === 'estimates') navigate("/EstimateInvoiceFormUpdate/".concat(id));else if (type === 'customers') navigate("/CustomerFormUpdate/".concat(id));else if (type === 'items') navigate("/ItemFormUpdate/".concat(id));else if (type === 'maintenance') navigate("/MaintenanceUpdateView/".concat(id));else if (type === 'maintenance_orders') navigate("/MaintenanceOrderUpdate/".concat(id));else if (type === 'payments') navigate("/PaymentInformationUpdate/".concat(id));else if (type === 'expenses') navigate("/DailyExpenseUpdate/".concat(id));else if (type === 'employees') navigate("/EmployeeUpdateView/".concat(id));else if (type === 'suppliers') navigate("/SupplierFormUpdate/".concat(id));
+      if (type === 'invoices') navigate("/InvoiceFormUpdate/".concat(id));else if (type === 'quotations' || type === 'estimates') navigate("/EstimateInvoiceFormUpdate/".concat(id));else if (type === 'customers') navigate("/CustomerFormUpdate/".concat(id));else if (type === 'items') navigate("/ItemFormUpdate/".concat(id));else if (type === 'maintenance') navigate("/MaintenanceUpdateView/".concat(id));else if (type === 'maintenance_orders') navigate("/MaintenanceOrderUpdate/".concat(id));else if (type === 'payments') navigate("/PaymentInformationUpdate/".concat(id));else if (type === 'expenses') navigate("/DailyExpenseUpdate/".concat(id));else if (type === 'employees') navigate("/EmployeeUpdateView/".concat(id));else if (type === 'suppliers') navigate("/SupplierFormUpdate/".concat(id));else if (type === 'purchases') navigate("/PurchaseFormUpdate/".concat(id));else if (type === 'delivery_notes') navigate("/DeliveryNoteUpdate/".concat(id));
     };
 
     // Handle Convert Action
@@ -4730,7 +4730,7 @@ function MobileDetailSheet(_ref) {
         display: 'flex',
         alignItems: 'center',
         minWidth: 0,
-        gap: 1
+        gap: 0.75
       }
     }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       onClick: onClose,
@@ -4743,10 +4743,20 @@ function MobileDetailSheet(_ref) {
       sx: {
         fontWeight: 800,
         color: '#ffffff',
-        maxWidth: 160
+        maxWidth: 140
       },
       noWrap: true
-    }, title)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, title), type === 'invoices' && (record === null || record === void 0 ? void 0 : record.includeLetter) && String((record === null || record === void 0 ? void 0 : record.attachedLetter) || '').trim() && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: "+ Cover Letter",
+      size: "small",
+      sx: {
+        bgcolor: 'rgba(255,255,255,0.2)',
+        color: '#ffffff',
+        fontWeight: 700,
+        fontSize: '0.68rem',
+        height: 20
+      }
+    })), /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         alignItems: 'center',
@@ -6779,12 +6789,12 @@ function MobileCardList(_ref2) {
 
   // FAB Click Navigation
   var handleFabAdd = () => {
-    if (type === 'invoices') navigate('/InvoiceForm');else if (type === 'quotations' || type === 'estimates') navigate('/EstimateInvoiceForm');else if (type === 'customers') navigate('/CustomerForm');else if (type === 'items') navigate('/ItemForm');else if (type === 'maintenance') navigate('/MaintenanceFormView');else if (type === 'payments') navigate('/PaymentInformationForm');else if (type === 'expenses') navigate('/DailyExpenseForm');else if (type === 'projects') navigate('/ProjectFormView');else if (type === 'employees') navigate('/EmployeeFormView');else if (type === 'suppliers') navigate('/SupplierForm');else if (type === 'maintenance_orders') navigate('/MaintenanceOrderAdmin');
+    if (type === 'invoices') navigate('/InvoiceForm');else if (type === 'quotations' || type === 'estimates') navigate('/EstimateInvoiceForm');else if (type === 'customers') navigate('/CustomerForm');else if (type === 'items') navigate('/ItemForm');else if (type === 'maintenance') navigate('/MaintenanceFormView');else if (type === 'payments') navigate('/PaymentInformationForm');else if (type === 'expenses') navigate('/DailyExpenseForm');else if (type === 'projects') navigate('/ProjectFormView');else if (type === 'purchases') navigate('/PurchasesFormView');else if (type === 'delivery_notes') navigate('/DeliveryNoteForm');else if (type === 'employees') navigate('/EmployeeFormView');else if (type === 'suppliers') navigate('/SupplierForm');else if (type === 'maintenance_orders') navigate('/MaintenanceFormView');
   };
   return /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       width: '100%',
-      pb: 8,
+      pb: 10,
       boxSizing: 'border-box',
       position: 'relative',
       minHeight: '80vh'

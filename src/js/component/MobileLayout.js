@@ -5,6 +5,7 @@ import { selectCurrentUser, logOut } from '../features/auth/authSlice';
 import { handleUserLogout } from '../utils/authUtils';
 import { canAccessModule } from '../utils/permissionUtils';
 import { registerModalDismiss } from '../utils/modalBackManager';
+import { resolveMobileBackTarget } from '../utils/mobileNavHierarchy';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import {
@@ -43,6 +44,9 @@ function getTitleFromPath(pathname) {
   if (pathname.includes('RateView') || /^\/rate(\/|$)/i.test(pathname)) return 'Finance';
   if (pathname.includes('InspectionReport')) return 'Inspection Reports';
   if (pathname.includes('TechnicianDailyReport')) return 'Technician Daily Report';
+  if (pathname.includes('StoreItemDisplay')) return 'Store Item Display';
+  if (pathname.includes('TechnicianStoreDisplay')) return 'Parts Catalog';
+  if (pathname.includes('DeliveryNote')) return 'Delivery Notes';
   if (pathname.includes('Customer')) return 'Customers';
   if (pathname.includes('Invoice')) return 'Invoices';
   if (pathname.includes('Maintenance')) return 'Maintenance';
@@ -53,7 +57,6 @@ function getTitleFromPath(pathname) {
   if (pathname.includes('Project')) return 'Projects';
   if (pathname.includes('Purchase')) return 'Purchases';
   if (pathname.includes('ShopPos') || pathname.includes('Pos')) return 'POS';
-  if (pathname.includes('Block')) return 'Blocks';
   if (pathname.includes('Report')) return 'Reports';
   if (pathname.includes('Employee')) return 'Employees';
   if (pathname.includes('Fleet')) return 'Fleet';
@@ -65,6 +68,8 @@ const mainListRoutes = [
   '/adminhome',
   '/customerviewadmin',
   '/itemviewadmin',
+  '/storeitemdisplay',
+  '/deliverynoteviewadmin',
   '/invoiceviewadmin',
   '/dailyexpenses',
   '/rateviewadmin',
@@ -72,9 +77,12 @@ const mainListRoutes = [
   '/estimateviewadmin',
   '/paymentview',
   '/projectviewadmin',
+  '/purchasesviewadmin',
   '/maintenanceviewadmin',
   '/maintenanceorderadmin',
   '/technicianstoredisplay',
+  '/inspectionreportview',
+  '/techniciandailyreportview',
   '/employeeviewadminall',
   '/tewmviewadmin',
   '/supplieradminview'
@@ -168,26 +176,60 @@ function MobileLayout({ children }) {
     handleUserLogout(dispatch, navigate, user);
   };
 
+  const handleHierarchicalBack = () => {
+    const target = resolveMobileBackTarget(pathname);
+    navigate(target);
+  };
+
   if (isAuthPage) {
     return <>{children}</>;
   }
 
-  // Full-screen form / edit / create / detail sub-pages manage their own header & layout
+  const pageTitle = getTitleFromPath(pathname);
+
+  // Full-screen form / edit / create / detail sub-pages get a clean compact mobile back header
   if (!isMainListRoute(pathname)) {
     return (
       <Box
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        sx={{ width: '100vw', minHeight: '100vh', backgroundColor: '#F8FAFC', overflowX: 'hidden', boxSizing: 'border-box' }}
+        sx={{
+          width: '100vw',
+          minHeight: '100vh',
+          backgroundColor: '#F8FAFC',
+          overflowX: 'hidden',
+          boxSizing: 'border-box',
+          pb: 'env(safe-area-inset-bottom)'
+        }}
       >
+        <AppBar
+          position="sticky"
+          elevation={0}
+          sx={{
+            backgroundColor: '#30368a',
+            pt: 'env(safe-area-inset-top)',
+            zIndex: 1200,
+            boxShadow: '0 2px 6px rgba(0,0,0,0.12)'
+          }}
+        >
+          <Toolbar sx={{ minHeight: '48px !important', height: 48, px: 1, gap: 0.75 }}>
+            <IconButton color="inherit" size="small" onClick={handleHierarchicalBack} sx={{ p: 0.5 }} title="Go Back">
+              <ArrowBack sx={{ fontSize: 20 }} />
+            </IconButton>
+            <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700, color: '#ffffff', fontSize: '0.95rem', flex: 1 }}>
+              {pageTitle}
+            </Typography>
+            <IconButton color="inherit" size="small" onClick={() => setDrawerOpen(true)} sx={{ p: 0.5 }} title="Menu">
+              <MenuIcon sx={{ fontSize: 21 }} />
+            </IconButton>
+          </Toolbar>
+        </AppBar>
         {children}
         <MobileDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
       </Box>
     );
   }
-
-  const pageTitle = getTitleFromPath(pathname);
 
   const candidateTabs = [
     { label: 'Dashboard', path: '/AdminHome', icon: <DashboardIcon fontSize="small" />, module: 'Dashboard', always: true },
@@ -228,15 +270,15 @@ function MobileLayout({ children }) {
           backgroundColor: '#30368a',
           zIndex: 1200,
           boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-          minHeight: '52px !important',
-          height: 52
+          pt: 'env(safe-area-inset-top)',
+          minHeight: '52px !important'
         }}
       >
-        <Toolbar sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 1, minHeight: '52px !important', height: 52 }}>
+        <Toolbar sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: 0.75, minHeight: '52px !important', height: 52 }}>
           {/* Left: Back (if not home) + Hamburger + Title */}
-          <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, flex: 1, gap: 0.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, flex: 1, gap: 0.25 }}>
             {pathname.toLowerCase() !== '/adminhome' && (
-              <IconButton color="inherit" size="small" onClick={() => navigate(-1)} sx={{ p: 0.5 }} title="Go Back">
+              <IconButton color="inherit" size="small" onClick={handleHierarchicalBack} sx={{ p: 0.5 }} title="Go Back">
                 <ArrowBack sx={{ fontSize: 20 }} />
               </IconButton>
             )}
@@ -249,8 +291,8 @@ function MobileLayout({ children }) {
               sx={{
                 fontWeight: 700,
                 color: '#ffffff',
-                fontSize: '0.95rem',
-                ml: 0.5,
+                fontSize: '0.92rem',
+                ml: 0.25,
                 lineHeight: 1.2
               }}
             >
@@ -290,8 +332,8 @@ function MobileLayout({ children }) {
         className="MobileLayout-bottomNav"
         sx={{
           flexShrink: 0,
-          height: 56,
           minHeight: 56,
+          pb: 'env(safe-area-inset-bottom)',
           backgroundColor: '#ffffff',
           borderTop: '1px solid #e2e8f0',
           display: 'flex',

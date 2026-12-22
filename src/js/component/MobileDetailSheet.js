@@ -574,6 +574,8 @@ function MobileDetailSheet({ open, onClose, record, type }) {
       else if (type === 'expenses') navigate(`/DailyExpenseUpdate/${id}`);
       else if (type === 'employees') navigate(`/EmployeeUpdateView/${id}`);
       else if (type === 'suppliers') navigate(`/SupplierFormUpdate/${id}`);
+      else if (type === 'purchases') navigate(`/PurchaseFormUpdate/${id}`);
+      else if (type === 'delivery_notes') navigate(`/DeliveryNoteUpdate/${id}`);
     };
 
     // Handle Convert Action
@@ -622,13 +624,20 @@ function MobileDetailSheet({ open, onClose, record, type }) {
               boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
             }}
           >
-            <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, gap: 1 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, gap: 0.75 }}>
               <IconButton onClick={onClose} size="small" sx={{ color: '#ffffff' }}>
                 <ArrowBackIcon />
               </IconButton>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#ffffff', maxWidth: 160 }} noWrap>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#ffffff', maxWidth: 140 }} noWrap>
                 {title}
               </Typography>
+              {type === 'invoices' && record?.includeLetter && String(record?.attachedLetter || '').trim() && (
+                <Chip
+                  label="+ Cover Letter"
+                  size="small"
+                  sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: '#ffffff', fontWeight: 700, fontSize: '0.68rem', height: 20 }}
+                />
+              )}
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>

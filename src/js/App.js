@@ -16,6 +16,7 @@ import useLayoutConfig from './hooks/useLayoutConfig';
 import { syncModuleRoute } from './hooks/useModuleSearchState';
 import MobileLayout from './component/MobileLayout';
 import NativeBackHandler from './component/NativeBackHandler';
+import { recordMobileRoute } from './utils/mobileNavHierarchy';
 import AppUpdateModal from './component/AppUpdateModal';
 import GlobalUnsavedGuard from './component/GlobalUnsavedGuard';
 import GlobalConfirmDialog from './component/GlobalConfirmDialog';
@@ -143,6 +144,12 @@ function AppLayoutWrapper({ children }) {
       }
     }
   }, [isMobile]);
+
+  useEffect(() => {
+    if (isMobile && location?.pathname) {
+      recordMobileRoute(location.pathname);
+    }
+  }, [isMobile, location?.pathname]);
 
   return (
     <>

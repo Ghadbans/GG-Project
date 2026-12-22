@@ -28,6 +28,7 @@ import { ENDPOINT_URL } from '../apiConfig';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
 import { canUseItemImageSearch } from '../utils/permissionUtils';
 import CatalogImageSearchControl from '../component/CatalogImageSearchControl';
+import { useIsMobile } from '../utils/isMobile';
 import { Close } from '@mui/icons-material';
 import { Add, MailOutline } from '@mui/icons-material';
 import { useDispatch, useSelector } from "react-redux"
@@ -131,6 +132,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 );
 function PointOfSale() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
 
@@ -296,6 +298,129 @@ function PointOfSale() {
     navigate('/ShopPosForm', { state: { cart } });
     setOpenCart(false);
   };
+
+  if (isMobile) {
+    return (
+      <Box sx={{ width: '100%', pb: 3 }}>
+        {/* Search + Camera Image Search Bar */}
+        <Paper sx={{ p: 1.5, mb: 1.5, borderRadius: 2 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <TextField
+              size="small"
+              fullWidth
+              label="Search items, brand, SKU..."
+              variant="outlined"
+              value={search}
+              onChange={handleSearchChange}
+            />
+            <CatalogImageSearchControl
+              allowed={allowImageSearch}
+              source="store-display"
+              activeLabel=""
+              activeCount={0}
+              onMatchesFound={(res) => setImageSearchResult(res)}
+              onClearMatches={() => setImageSearchResult(null)}
+            />
+          </Box>
+          {imageSearchResult?.detectedLabel && (
+            <Box sx={{ mt: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
+              <Typography variant="caption" sx={{ fontWeight: 700, color: '#30368a' }}>
+                Matched: {imageSearchResult.detectedLabel} ({imageSearchResult.matches?.length || 0} results)
+              </Typography>
+              <Button size="small" variant="text" onClick={() => setImageSearchResult(null)}>
+                Clear
+              </Button>
+            </Box>
+          )}
+        </Paper>
+
+        {loadingData ? (
+          <Box sx={{ py: 6, textAlign: 'center' }}>
+            <Loader />
+          </Box>
+        ) : !displayedItems || displayedItems.length === 0 ? (
+          <Paper sx={{ p: 4, textAlign: 'center', borderRadius: 2 }}>
+            <Typography variant="body2" color="text.secondary">
+              No matching store items found.
+            </Typography>
+          </Paper>
+        ) : (
+          <Grid container spacing={1.25}>
+            {displayedItems.map((row) => (
+              <Grid item xs={6} key={row._id}>
+                <Card
+                  onClick={() => handleOpenModal(row._id)}
+                  sx={{
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    borderRadius: 2,
+                    cursor: 'pointer',
+                    boxShadow: '0 2px 6px rgba(15,23,42,0.08)'
+                  }}
+                >
+                  <CardMedia
+                    component="img"
+                    image={normalizeImageDataUrl(row.data, row.contentType) || ''}
+                    sx={{ height: 120, objectFit: 'contain', backgroundColor: '#f8fafc', p: 0.5 }}
+                  />
+                  <CardContent sx={{ p: 1.25, '&:last-child': { pb: 1.25 }, flex: 1, display: 'flex', flexDirection: 'column', gap: 0.4 }}>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#1e293b', lineHeight: 1.2, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                      {(row.itemName || '').toUpperCase()}
+                    </Typography>
+                    <Typography variant="caption" sx={{ fontWeight: 800, color: '#30368a' }}>
+                      $ {(row.itemSellingPrice || 0).toFixed(2)}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem' }}>
+                      FC {((row.itemSellingPrice || 0) * rate).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem', mt: 'auto' }}>
+                      Stock: {row.itemQuantity ?? 0}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        )}
+
+        {!imageSearchResult && totalPages > 1 && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}>
+            <Pagination count={totalPages} page={page} onChange={handlePageChange} color="primary" size="small" />
+          </Box>
+        )}
+
+        {selectedItem && (
+          <Dialog disableEnforceFocus disableRestoreFocus open={openModal} onClose={handleCloseModal} fullWidth maxWidth="xs">
+            <DialogTitle sx={{ fontSize: '1rem', fontWeight: 700 }}>{(selectedItem.itemName || '').toUpperCase()}</DialogTitle>
+            <DialogContent dividers>
+              <Box display="flex" justifyContent="center" alignItems="center" mb={1.5}>
+                <CardMedia
+                  component="img"
+                  image={normalizeImageDataUrl(selectedItem.data, selectedItem.contentType) || ''}
+                  sx={{ maxHeight: 220, width: '100%', objectFit: 'contain', bgcolor: '#f8fafc', borderRadius: 1 }}
+                />
+              </Box>
+              <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#30368a', mb: 0.5 }}>
+                FC {((selectedItem.itemSellingPrice || 0) * rate).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} ($ {(selectedItem.itemSellingPrice || 0).toFixed(2)})
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                Brand: {(selectedItem.itemBrand || '').toUpperCase()} | Stock: {selectedItem.itemQuantity ?? 0}
+              </Typography>
+              {selectedItem.itemDescription && (
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                  {(selectedItem.itemDescription || '').toUpperCase()}
+                </Typography>
+              )}
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={handleCloseModal} color="primary">Close</Button>
+            </DialogActions>
+          </Dialog>
+        )}
+      </Box>
+    );
+  }
 
   return (
     <div>

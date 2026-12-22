@@ -51,6 +51,7 @@ import { selectCurrentUser, logOut, setUser } from '../../../features/auth/authS
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet } from '../../../utils/apiCache';
 import { getInspectionReportPermissions } from '../../../utils/permissionUtils';
+import { useIsMobile } from '../../../utils/isMobile';
 import SidebarDashE2 from '../../../component/SidebarDashE2';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
@@ -104,6 +105,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 function InspectionReportView() {
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
 
@@ -306,6 +308,124 @@ function InspectionReportView() {
         return <Chip label="DRAFT" size="small" sx={{ backgroundColor: '#f1f5f9', color: '#64748b', fontWeight: 'bold' }} />;
     }
   };
+
+  if (isMobile) {
+    return (
+      <Box sx={{ width: '100%', pb: 3 }}>
+        <Paper sx={{ p: 1.5, mb: 1.5, borderRadius: 2 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, gap: 1 }}>
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#1e293b' }}>
+              Inspection Reports
+            </Typography>
+            {irPerms.canCreate && (
+              <Button
+                variant="contained"
+                size="small"
+                startIcon={<AddIcon />}
+                sx={{ bgcolor: '#30368a', '&:hover': { bgcolor: '#23286b' }, textTransform: 'none' }}
+                onClick={() => navigate('/InspectionReportForm')}
+              >
+                New Report
+              </Button>
+            )}
+          </Box>
+          <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <TextField
+              size="small"
+              fullWidth
+              placeholder="Search code, subject, client..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <FormControl size="small" fullWidth>
+              <InputLabel>Status</InputLabel>
+              <Select value={statusFilter} label="Status" onChange={(e) => setStatusFilter(e.target.value)}>
+                <MenuItem value="All">All Statuses</MenuItem>
+                <MenuItem value="DRAFT">Draft</MenuItem>
+                <MenuItem value="COMPLETED">Completed</MenuItem>
+                <MenuItem value="SENT TO CLIENT">Sent to Client</MenuItem>
+                <MenuItem value="CONVERTED TO QUOTE">Converted to Quote</MenuItem>
+              </Select>
+            </FormControl>
+          </Box>
+        </Paper>
+
+        {loading ? (
+          <Box sx={{ py: 5, textAlign: 'center' }}>
+            <CircularProgress size={28} />
+          </Box>
+        ) : reports.length === 0 ? (
+          <Paper sx={{ p: 4, textAlign: 'center', borderRadius: 2 }}>
+            <Typography variant="body2" color="text.secondary">
+              No Inspection Reports found.
+            </Typography>
+          </Paper>
+        ) : (
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+            {reports.map((row) => {
+              const linkedPath = getLinkedDocRoute(row.linkedModule, row.linkedRecordId);
+              return (
+                <Paper key={row._id} sx={{ p: 1.75, borderRadius: 2, borderLeft: '4px solid #30368a' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.5, gap: 1 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#30368a' }}>
+                      {row.reportCode}
+                    </Typography>
+                    {getStatusChip(row.status, row)}
+                  </Box>
+                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#0f172a', mb: 0.35 }}>
+                    {row.subject}
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 0.5 }}>
+                    {row.customerName || 'Standalone'} • {row.date ? dayjs(row.date).format('DD/MM/YYYY') : '-'}
+                  </Typography>
+                  {row.linkedRecordNumber && (
+                    <Box sx={{ mb: 0.75 }}>
+                      <Chip
+                        icon={<LinkIcon sx={{ fontSize: 13 }} />}
+                        label={`Linked: ${row.linkedRecordNumber}`}
+                        size="small"
+                        clickable={Boolean(linkedPath)}
+                        onClick={linkedPath ? () => navigate(linkedPath) : undefined}
+                        sx={{ bgcolor: '#eef2ff', color: '#30368a', fontWeight: 600, fontSize: '0.7rem', height: 22 }}
+                      />
+                    </Box>
+                  )}
+                  <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 0.5, borderTop: '1px solid #f1f5f9', pt: 0.5 }}>
+                    {irPerms.canView && (
+                      <IconButton size="small" color="primary" onClick={() => navigate(`/InspectionReportPrintView/${row._id}`)}>
+                        <VisibilityIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {irPerms.canEdit && (
+                      <IconButton size="small" onClick={() => navigate(`/InspectionReportForm/${row._id}`)}>
+                        <EditIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {irPerms.canDelete && (
+                      <IconButton size="small" color="error" onClick={() => { setDeleteId(row._id); setDeleteDialogOpen(true); }}>
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                  </Box>
+                </Paper>
+              );
+            })}
+          </Box>
+        )}
+
+        <Dialog disableEnforceFocus disableRestoreFocus open={deleteDialogOpen} onClose={() => setDeleteDialogOpen(false)}>
+          <DialogTitle>Delete Inspection Report?</DialogTitle>
+          <DialogContent>
+            <Typography variant="body2">Are you sure you want to delete this inspection report?</Typography>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setDeleteDialogOpen(false)}>Cancel</Button>
+            <Button color="error" variant="contained" onClick={handleDelete}>Delete</Button>
+          </DialogActions>
+        </Dialog>
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ display: 'flex' }}>

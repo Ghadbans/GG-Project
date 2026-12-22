@@ -52,7 +52,6 @@ import { cachedGet } from '../../../utils/apiCache';
 import { getTechnicianDailyReportPermissions } from '../../../utils/permissionUtils';
 import { resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
 import { useIsMobile } from '../../../utils/isMobile';
-import MobileLayout from '../../../component/MobileLayout';
 import SidebarDashE2 from '../../../component/SidebarDashE2';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
@@ -385,7 +384,100 @@ function TechnicianDailyReportView() {
         </Grid>
       </Paper>
 
-      {/* Registry Table */}
+      {/* Registry: Stacked Cards on Mobile, Table on Desktop */}
+      {isMobile ? (
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, pb: 3 }}>
+          {loading ? (
+            <Box sx={{ py: 5, textAlign: 'center' }}>
+              <CircularProgress size={28} />
+            </Box>
+          ) : reports.length === 0 ? (
+            <Paper sx={{ p: 4, textAlign: 'center', borderRadius: 2 }}>
+              <Typography variant="body2" color="text.secondary">
+                No Technician Daily Reports found for the current filters.
+              </Typography>
+            </Paper>
+          ) : (
+            reports.map((report) => {
+              const entryList = Array.isArray(report.entries) ? report.entries : [];
+              return (
+                <Paper key={report._id} sx={{ p: 2, borderRadius: 2, borderLeft: '4px solid #30368a' }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.75 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#30368a' }}>
+                      {report.reportCode}
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+                      {report.reportDate ? dayjs(report.reportDate).format('DD/MM/YYYY') : '-'}
+                    </Typography>
+                  </Box>
+                  <Typography variant="body2" sx={{ fontWeight: 700, mb: 1 }}>
+                    {report.technicianName}
+                  </Typography>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75, mb: 1.25 }}>
+                    {entryList.map((entry, eIdx) => {
+                      const targetPath = getLinkedTargetPath(entry.category, entry.linkedRecordId);
+                      const stColor = STATUS_COLORS[entry.progressStatus] || STATUS_COLORS['In Progress'];
+                      return (
+                        <Box key={eIdx} sx={{ bgcolor: '#f8fafc', p: 1, borderRadius: 1.5 }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap', mb: 0.4 }}>
+                            {entry.linkedRecordNumber ? (
+                              <Chip
+                                icon={<LinkIcon sx={{ fontSize: 13 }} />}
+                                label={`Linked: ${entry.linkedRecordNumber}`}
+                                size="small"
+                                clickable={Boolean(targetPath)}
+                                onClick={targetPath ? () => navigate(targetPath) : undefined}
+                                sx={{ bgcolor: '#eef2ff', color: '#30368a', fontWeight: 600, fontSize: '0.7rem', height: 22 }}
+                              />
+                            ) : (
+                              <Chip label="Other" size="small" sx={{ height: 20, fontSize: '0.68rem' }} />
+                            )}
+                            <Chip
+                              label={entry.progressStatus || 'In Progress'}
+                              size="small"
+                              sx={{ bgcolor: stColor.bg, color: stColor.color, fontWeight: 600, fontSize: '0.68rem', height: 20 }}
+                            />
+                          </Box>
+                          {entry.customerName && (
+                            <Typography variant="caption" sx={{ fontWeight: 700, display: 'block', color: '#334155' }}>
+                              {entry.customerName}
+                            </Typography>
+                          )}
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                            {entry.workDone}
+                          </Typography>
+                        </Box>
+                      );
+                    })}
+                  </Box>
+                  <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 0.5, borderTop: '1px solid #f1f5f9', pt: 0.75 }}>
+                    {tdrPerms.canView && (
+                      <>
+                        <IconButton size="small" color="primary" onClick={() => setSelectedReport(report)}>
+                          <VisibilityIcon fontSize="small" />
+                        </IconButton>
+                        <IconButton size="small" onClick={() => handlePrintSingle(report)}>
+                          <PrintIcon fontSize="small" />
+                        </IconButton>
+                      </>
+                    )}
+                    {tdrPerms.canEdit && (
+                      <IconButton size="small" onClick={() => navigate(`/TechnicianDailyReportForm/${report._id}`)}>
+                        <EditIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                    {tdrPerms.canDelete && (
+                      <IconButton size="small" color="error" onClick={() => setDeleteTarget(report)}>
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                  </Box>
+                </Paper>
+              );
+            })
+          )}
+        </Box>
+      ) : (
       <TableContainer component={Paper} sx={{ borderRadius: 2 }}>
         <Table size="small">
           <TableHead sx={{ bgcolor: '#30368a' }}>
@@ -516,6 +608,7 @@ function TechnicianDailyReportView() {
           </TableBody>
         </Table>
       </TableContainer>
+      )}
 
       {/* Detail Preview Dialog */}
       <Dialog
@@ -688,7 +781,7 @@ function TechnicianDailyReportView() {
   );
 
   if (isMobile) {
-    return <MobileLayout title="Technician Daily Report">{mainContent}</MobileLayout>;
+    return mainContent;
   }
 
   return (

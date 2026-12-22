@@ -2438,8 +2438,6 @@ function PosTerminalsManager(_ref) {
   }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Terminal')))))));
 }
 /* harmony default export */ const SettingsView_PosTerminalsManager = (PosTerminalsManager);
-// EXTERNAL MODULE: ./src/js/component/MobileLayout.js + 1 modules
-var MobileLayout = __webpack_require__(16754);
 // EXTERNAL MODULE: ./src/js/utils/isMobile.js
 var utils_isMobile = __webpack_require__(2650);
 ;// ./src/js/AdminView1/RateViewAdmin.js
@@ -2462,7 +2460,6 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
-
 
 
 
@@ -3243,11 +3240,11 @@ function RateViewAdmin() {
   })));
   return /*#__PURE__*/react.createElement("div", {
     className: "Homeemployee"
-  }, isMobile ? /*#__PURE__*/react.createElement(MobileLayout/* default */.A, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, isMobile ? /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       pb: 3
     }
-  }, financeContent)) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, financeContent) : /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex'
     }

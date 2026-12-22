@@ -468,13 +468,15 @@ function MobileCardList({
     else if (type === 'payments') navigate('/PaymentInformationForm');
     else if (type === 'expenses') navigate('/DailyExpenseForm');
     else if (type === 'projects') navigate('/ProjectFormView');
+    else if (type === 'purchases') navigate('/PurchasesFormView');
+    else if (type === 'delivery_notes') navigate('/DeliveryNoteForm');
     else if (type === 'employees') navigate('/EmployeeFormView');
     else if (type === 'suppliers') navigate('/SupplierForm');
-    else if (type === 'maintenance_orders') navigate('/MaintenanceOrderAdmin');
+    else if (type === 'maintenance_orders') navigate('/MaintenanceFormView');
   };
 
   return (
-    <Box sx={{ width: '100%', pb: 8, boxSizing: 'border-box', position: 'relative', minHeight: '80vh' }}>
+    <Box sx={{ width: '100%', pb: 10, boxSizing: 'border-box', position: 'relative', minHeight: '80vh' }}>
       {/* ── TOP SEARCH BAR ── */}
       <Box
         sx={{

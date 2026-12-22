@@ -761,8 +761,8 @@ async function runTests() {
     'BlockSalesView.js loads dynamic factory-products and tags paymentMethod/accountName'
   );
   assert(
-    dailyExpSrc163.includes('FACTORY Sales Cash Summary') && mobileDrawerSrc163.includes('/FactoryProductsView'),
-    'DailyExpenseAdminView displays non-double-counted FACTORY Sales Cash Summary and MobileDrawer exposes FACTORY menu'
+    dailyExpSrc163.includes('FACTORY Sales Cash Summary'),
+    'DailyExpenseAdminView displays non-double-counted FACTORY Sales Cash Summary (FACTORY removed from MobileDrawer per Rule 201)'
   );
   assert(
     fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/BlockFactory/FactoryProductsView.js')),
@@ -3922,6 +3922,44 @@ async function runTests() {
       if (prevEnvKey === undefined) delete process.env.GEMINI_API_KEY;
       else process.env.GEMINI_API_KEY = prevEnvKey;
     }
+  }
+
+  // Group 2bc: Rule 201 — Mobile Drawer Cleanup, Store Item Display Mobile View & Hierarchical Back Navigation
+  console.log('\n[Group 2bc: Rule 201 — Mobile App Navigation, Store Display & FACTORY Removal]');
+  {
+    const mobileDrawerSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    const mobileLayoutSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileLayout.js'), 'utf8');
+    const nativeBackSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/component/NativeBackHandler.js'), 'utf8');
+    const storeDisplaySrc201 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/StoreItemDisplay.js'), 'utf8');
+    const tdrViewSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportView.js'), 'utf8');
+    const irViewSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportView.js'), 'utf8');
+    const rateViewSrc201 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/RateViewAdmin.js'), 'utf8');
+
+    assert(
+      !mobileDrawerSrc201.includes('FACTORY') && !mobileDrawerSrc201.includes('/BlockProductionView'),
+      'MobileDrawer.js removes FACTORY module from mobile navigation (Desktop/Web untouched)'
+    );
+    assert(
+      mobileDrawerSrc201.includes('/StoreItemDisplay') && mobileDrawerSrc201.includes('Store Item Display'),
+      'MobileDrawer.js exposes Store Item Display (+ Search by Image) under Items / Store for authorized roles'
+    );
+    assert(
+      mobileLayoutSrc201.includes("'/storeitemdisplay'") &&
+        mobileLayoutSrc201.includes("'/deliverynoteviewadmin'") &&
+        mobileLayoutSrc201.includes("'/inspectionreportview'") &&
+        mobileLayoutSrc201.includes("'/techniciandailyreportview'") &&
+        mobileLayoutSrc201.includes("'/purchasesviewadmin'") &&
+        mobileLayoutSrc201.includes('resolveMobileBackTarget') &&
+        nativeBackSrc201.includes('resolveMobileBackTarget'),
+      'MobileLayout & NativeBackHandler register all mobile list routes and enforce 1-level-up hierarchical Back navigation'
+    );
+    assert(
+      storeDisplaySrc201.includes('useIsMobile') &&
+        irViewSrc201.includes('useIsMobile') &&
+        !tdrViewSrc201.includes('<MobileLayout') &&
+        !rateViewSrc201.includes('<MobileLayout'),
+      'StoreItemDisplay & InspectionReportView render native mobile layouts and zero views double-wrap <MobileLayout>'
+    );
   }
 
   let authToken = null;
