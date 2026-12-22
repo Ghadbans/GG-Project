@@ -7824,3 +7824,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling & Top-Bar Active Branch Only]` in `scripts/regression-check.js`.
    - Synchronized `3.7.103` (`versionCode 30803`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (277 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (360/360 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.103.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.103.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 200 (v3.7.104 - Hotfix: Fix `404` on `POST /endpoint/items/search-by-image` with Active Gemini Vision Flash Model Fallback & Safe Error Logging):
+1. **Gemini Vision Active Model Fallback & Safe Error Handling (`server/routes/itemImageSearchRoutes.js`)**:
+   - Root cause: `analyzeImageWithGemini()` targeted `gemini-2.0-flash`, which returns `404 Not Found` on standard/new Gemini API keys, and propagated the raw Axios error `"Request failed with status code 404"` to `Store Item Display`.
+   - Added `buildVisionModelFallbackList()` honoring `process.env.GEMINI_VISION_MODEL` first, then falling back cleanly across `['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-2.0-flash']` on `404`/`429`/`5xx` responses.
+   - Added safe upstream error logging (recording exact HTTP status and Google API error message while strictly redacting/never logging `GEMINI_API_KEY`) and returned clear user-friendly error messages instead of generic Axios status text.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.104`)**:
+   - Added `[Group 2bb: Rule 200 — Gemini Vision Active Model Fallback & Safe Error Handling]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.104` (`versionCode 30804`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (277 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (364/364 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.104.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.104.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

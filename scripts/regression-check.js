@@ -3860,6 +3860,70 @@ async function runTests() {
     );
   }
 
+  // Group 2bb: Rule 200 — Gemini Vision Active Model Fallback & Safe Error Handling
+  console.log('\n[Group 2bb: Rule 200 — Gemini Vision Active Model Fallback & Safe Error Handling]');
+  {
+    const imgRouter200 = require('../server/routes/itemImageSearchRoutes');
+    const prevEnvModel = process.env.GEMINI_VISION_MODEL;
+    const prevEnvKey = process.env.GEMINI_API_KEY;
+    try {
+      delete process.env.GEMINI_VISION_MODEL;
+      const defaultModels = imgRouter200.buildVisionModelFallbackList();
+      assert(
+        defaultModels[0] === 'gemini-2.5-flash' && defaultModels.includes('gemini-2.5-flash-lite') && defaultModels.includes('gemini-flash-latest'),
+        'buildVisionModelFallbackList prioritizes active gemini-2.5-flash with fallback models'
+      );
+
+      process.env.GEMINI_VISION_MODEL = 'gemini-custom-vision-test';
+      const customModels = imgRouter200.buildVisionModelFallbackList();
+      assert(
+        customModels[0] === 'gemini-custom-vision-test' && customModels[1] === 'gemini-2.5-flash',
+        'buildVisionModelFallbackList honors process.env.GEMINI_VISION_MODEL first before defaults'
+      );
+
+      // Simulate 404 on first model falling back cleanly to 200 on second model
+      process.env.GEMINI_API_KEY = 'TEST_KEY_NEVER_LOGGED';
+      let callIdx = 0;
+      const fallbackRes = await imgRouter200.analyzeImageWithGemini('image/png', 'iVBORw0KGgo=', async () => {
+        callIdx += 1;
+        if (callIdx === 1) {
+          return { status: 404, data: { error: { message: 'models/gemini-custom-vision-test is not found' } } };
+        }
+        return {
+          status: 200,
+          data: {
+            candidates: [{
+              content: {
+                parts: [{ text: '{"productType":"Angle Grinder","brand":"YATO","model":"YT-82110","visibleText":"YATO","searchKeywords":["grinder"]}' }]
+              }
+            }]
+          }
+        };
+      });
+      assert(
+        callIdx === 2 && fallbackRes.model === 'gemini-2.5-flash' && fallbackRes.features?.brand === 'YATO',
+        'analyzeImageWithGemini automatically falls back from 404 model to active gemini-2.5-flash and parses features'
+      );
+
+      // Simulate all models returning 404 -> friendly error message (not raw Axios 404)
+      const allFailRes = await imgRouter200.analyzeImageWithGemini('image/png', 'iVBORw0KGgo=', async () => ({
+        status: 404,
+        data: { error: { message: 'not found' } }
+      }));
+      assert(
+        Boolean(allFailRes.error) &&
+          !allFailRes.error.includes('Request failed with status code 404') &&
+          !allFailRes.error.includes('TEST_KEY_NEVER_LOGGED'),
+        'analyzeImageWithGemini returns user-friendly error message and never leaks API key on failure'
+      );
+    } finally {
+      if (prevEnvModel === undefined) delete process.env.GEMINI_VISION_MODEL;
+      else process.env.GEMINI_VISION_MODEL = prevEnvModel;
+      if (prevEnvKey === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prevEnvKey;
+    }
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

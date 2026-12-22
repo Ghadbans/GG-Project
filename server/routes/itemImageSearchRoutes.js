@@ -58,10 +58,26 @@ async function requireImageSearchPermission(req, res, next) {
   }
 }
 
-async function analyzeImageWithGemini(mimeType, base64Data) {
+function buildVisionModelFallbackList() {
+  const models = [];
+  const envModel = String(process.env.GEMINI_VISION_MODEL || '').trim();
+  if (envModel) models.push(envModel);
+  const defaults = [
+    'gemini-2.5-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-flash-latest',
+    'gemini-2.0-flash'
+  ];
+  for (const m of defaults) {
+    if (!models.includes(m)) models.push(m);
+  }
+  return models;
+}
+
+async function analyzeImageWithGemini(mimeType, base64Data, httpPost = axios.post) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return { error: 'Visual search AI key is not configured on the server.' };
+    return { error: 'Visual search AI key is not configured on the server.', statusCode: 503 };
   }
 
   const prompt = [
@@ -77,32 +93,90 @@ async function analyzeImageWithGemini(mimeType, base64Data) {
     'Return JSON only, with no extra prose.'
   ].join('\n');
 
-  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const aiRes = await axios.post(
-    geminiUrl,
-    {
-      contents: [
-        {
-          parts: [
-            { text: prompt },
-            { inlineData: { mimeType, data: base64Data } }
-          ]
-        }
-      ],
-      generationConfig: {
-        temperature: 0.1,
-        maxOutputTokens: 400
-      }
-    },
-    { timeout: 25000 }
-  );
+  const modelsToTry = buildVisionModelFallbackList();
+  let lastStatus = null;
+  let lastApiMessage = '';
 
-  const rawText = aiRes?.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-  const parsed = parseGeminiVisionJson(rawText);
-  if (!parsed) {
-    return { error: 'Could not extract product features from the image. Please try a clearer photo.' };
+  for (const model of modelsToTry) {
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    try {
+      const aiRes = await httpPost(
+        geminiUrl,
+        {
+          contents: [
+            {
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType, data: base64Data } }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 400
+          }
+        },
+        {
+          timeout: 25000,
+          validateStatus: () => true
+        }
+      );
+
+      const status = Number(aiRes?.status || 0);
+      if (status >= 200 && status < 300) {
+        const rawText = aiRes?.data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const parsed = parseGeminiVisionJson(rawText);
+        if (parsed) {
+          return { features: parsed, model };
+        }
+        console.warn(`[ItemImageSearch] Gemini model "${model}" returned non-JSON response.`);
+        lastStatus = status;
+        lastApiMessage = 'Unparseable vision response';
+        continue;
+      }
+
+      const apiErrMsg = String(aiRes?.data?.error?.message || aiRes?.statusText || 'Unknown upstream error').trim();
+      console.error(`[ItemImageSearch] Gemini model "${model}" failed (HTTP ${status}): ${apiErrMsg}`);
+      lastStatus = status;
+      lastApiMessage = apiErrMsg;
+
+      // Fall back to next model on 404 (retired/unavailable model), 429 (quota/rate limit), or 5xx
+      if (status === 404 || status === 429 || status >= 500) {
+        continue;
+      }
+      // For auth/permission/bad-request errors (400, 401, 403), stop trying further models
+      break;
+    } catch (netErr) {
+      const status = Number(netErr?.response?.status || 0);
+      const apiErrMsg = String(netErr?.response?.data?.error?.message || netErr?.message || 'Network error')
+        .replace(/key=[^&\s]+/gi, 'key=[REDACTED]');
+      console.error(`[ItemImageSearch] Gemini model "${model}" request error${status ? ` (HTTP ${status})` : ''}: ${apiErrMsg}`);
+      lastStatus = status || 502;
+      lastApiMessage = apiErrMsg;
+      if (status === 404 || status === 429 || status >= 500 || !status) {
+        continue;
+      }
+      break;
+    }
   }
-  return { features: parsed };
+
+  if (lastStatus === 401 || lastStatus === 403) {
+    return {
+      error: 'Visual search API key is invalid or lacks permission. Please verify GEMINI_API_KEY on the server.',
+      statusCode: 502
+    };
+  }
+  if (lastStatus === 429) {
+    return {
+      error: 'Visual search is temporarily busy (AI quota limit reached). Please try again in a moment.',
+      statusCode: 503
+    };
+  }
+  return {
+    error: `Visual search could not analyze this photo right now${lastStatus ? ` (AI status ${lastStatus})` : ''}. Please try again or use text search.`,
+    statusCode: 502,
+    detail: lastApiMessage
+  };
 }
 
 /**
@@ -126,7 +200,7 @@ router.post('/search-by-image', requireImageSearchPermission, async (req, res, n
 
     const aiResult = await analyzeImageWithGemini(decoded.mimeType, decoded.base64Data);
     if (aiResult.error) {
-      return res.status(503).json({
+      return res.status(aiResult.statusCode || 503).json({
         success: false,
         code: 'VISION_UNAVAILABLE',
         error: aiResult.error
@@ -179,4 +253,6 @@ router.post('/search-by-image', requireImageSearchPermission, async (req, res, n
 });
 
 router.requireImageSearchPermission = requireImageSearchPermission;
+router.buildVisionModelFallbackList = buildVisionModelFallbackList;
+router.analyzeImageWithGemini = analyzeImageWithGemini;
 module.exports = router;

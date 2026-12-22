@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.103';
+const APP_VERSION = '3.7.104';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.104): Fixed 404 error on POST /endpoint/items/search-by-image by upgrading Gemini Vision from retired gemini-2.0-flash to active gemini-2.5-flash with automatic fallback (process.env.GEMINI_VISION_MODEL -> gemini-2.5-flash -> gemini-2.5-flash-lite -> gemini-flash-latest -> gemini-2.0-flash), key-redacted upstream error logging, and clear user-friendly error messages.',
   'Hotfix (v3.7.103): Matched Tech Reports sidebar styling (normal font weight/casing, no chevron arrow) to sibling sidebar modules in SidebarDashE2 and MobileDrawer; removed redundant inner Branch dropdowns from TechnicianDailyReportView, TechnicianDailyReportForm, and InspectionReportForm so all listings, active-job pickers, and saved TDR-/IR- records strictly follow the top-bar active branch.',
-  'Feature Release (v3.7.102): Reorganized sidebar under collapsible TECH REPORTS dropdown (Inspection Reports + new Technician Daily Report TDR- module with active-only branch-scoped job picker, multi-day parent linking without mutating parent status/stock/financials, clickable Linked badges, always-mounted multi-page A4 print, and Grant Access CRUD row); added Grant-Access-gated Search by Image (Camera / Upload) via Gemini Vision to Store Item Display and Parts Catalog (Read-Only) with strict Rule 23 price/stock stripping.',
-  'Hotfix (v3.7.101): Fixed react-to-print empty content ref error when clicking Print All Expanded in Supplier Information -> ITEM-SUMMARY by moving the dedicated auto-expanded printable container (itemSummaryPrintRef) outside </TabContext> so it remains mounted in the DOM across all tabs.'
+  'Feature Release (v3.7.102): Reorganized sidebar under collapsible TECH REPORTS dropdown (Inspection Reports + new Technician Daily Report TDR- module with active-only branch-scoped job picker, multi-day parent linking without mutating parent status/stock/financials, clickable Linked badges, always-mounted multi-page A4 print, and Grant Access CRUD row); added Grant-Access-gated Search by Image (Camera / Upload) via Gemini Vision to Store Item Display and Parts Catalog (Read-Only) with strict Rule 23 price/stock stripping.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
