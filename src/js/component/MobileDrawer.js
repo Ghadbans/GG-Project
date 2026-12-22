@@ -274,15 +274,14 @@ function MobileDrawer({ open, onClose }) {
 
           <Divider sx={{ my: 0.5 }} />
 
-          {/* TECH REPORTS Dropdown */}
+          {/* Tech Reports Dropdown */}
           {(user?.data?.userName === 'GG' || hasInspectionReport || hasTechDailyReport) && (
             <>
               <ListItemButton onClick={() => setTechReportsOpen(!techReportsOpen)} sx={{ py: 1, px: 2 }}>
                 <ListItemIcon sx={{ minWidth: 38, color: '#64748b' }}>
                   <AssignmentIcon fontSize="small" />
                 </ListItemIcon>
-                <ListItemText primary="TECH REPORTS" primaryTypographyProps={{ fontWeight: 600, fontSize: '0.9rem' }} />
-                {techReportsOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                <ListItemText primary="Tech Reports" primaryTypographyProps={{ fontSize: '0.9rem' }} />
               </ListItemButton>
               <Collapse in={techReportsOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding dense>

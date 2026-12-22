@@ -7,8 +7,6 @@ import PaymentIcon from '@mui/icons-material/Payment';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import ContactsIcon from '@mui/icons-material/Contacts';
 import { Collapse, Divider, List, ListItemButton, ListItemIcon, ListItemText, ListSubheader } from '@mui/material';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
 import BuildCircleIcon from '@mui/icons-material/BuildCircle';
 import SidebarDash from './SidebarDash';
 import GroupsIcon from '@mui/icons-material/Groups';
@@ -156,16 +154,12 @@ function SidebarDashE2({ onView, isSubmenu }) {
                 disabled={loadingAccess}
                 sx={{ color: 'gray' }}
                 onClick={() => setTechReportsOpen((prev) => !prev)}
-                style={isTechReportsRoute ? { backgroundColor: 'rgba(48, 54, 138, 0.1)', color: '#30368a', fontWeight: 700 } : null}
+                style={isTechReportsRoute ? { backgroundColor: '#30368a', color: 'white' } : null}
               >
-                <ListItemIcon sx={{ color: isTechReportsRoute ? '#30368a' : 'gray' }}>
+                <ListItemIcon sx={{ color: 'gray' }} style={isTechReportsRoute ? { backgroundColor: '#30368a', color: 'white' } : null}>
                   <AssignmentIcon />
                 </ListItemIcon>
-                <ListItemText
-                  primary="TECH REPORTS"
-                  primaryTypographyProps={{ fontWeight: 600, fontSize: '0.88rem' }}
-                />
-                {techReportsOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                <ListItemText primary="Tech Reports" />
               </ListItemButton>
               <Collapse in={techReportsOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
@@ -181,7 +175,7 @@ function SidebarDashE2({ onView, isSubmenu }) {
                       <ListItemIcon sx={{ minWidth: 34, color: 'gray' }} style={/^\/InspectionReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}>
                         <AssignmentIcon fontSize="small" />
                       </ListItemIcon>
-                      <ListItemText primary="Inspection Reports" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                      <ListItemText primary="Inspection Reports" />
                     </ListItemButton>
                   )}
                   {hasTechDailyReportAccess && (
@@ -196,7 +190,7 @@ function SidebarDashE2({ onView, isSubmenu }) {
                       <ListItemIcon sx={{ minWidth: 34, color: 'gray' }} style={/^\/TechnicianDailyReport/i.test(location.pathname || '') ? { backgroundColor: '#30368a', color: 'white' } : null}>
                         <BuildCircleIcon fontSize="small" />
                       </ListItemIcon>
-                      <ListItemText primary="Technician Daily Report" primaryTypographyProps={{ fontSize: '0.85rem' }} />
+                      <ListItemText primary="Technician Daily Report" />
                     </ListItemButton>
                   )}
                 </List>

@@ -262,16 +262,22 @@ function TechnicianDailyReportView() {
     setGrantAccessDoc = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState6 = _slicedToArray(_useState5, 2),
-    companyBranches = _useState6[0],
-    setCompanyBranches = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    reports = _useState6[0],
+    setReports = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
     _useState8 = _slicedToArray(_useState7, 2),
-    reports = _useState8[0],
-    setReports = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    loading = _useState8[0],
+    setLoading = _useState8[1];
+
+  // Strictly follow the top-bar active branch (Rule 199)
+  var readTopBarBranch = () => {
+    var saved = localStorage.getItem('selectedBranch');
+    return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
+  };
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(readTopBarBranch),
     _useState0 = _slicedToArray(_useState9, 2),
-    loading = _useState0[0],
-    setLoading = _useState0[1];
+    activeBranch = _useState0[0],
+    setActiveBranch = _useState0[1];
 
   // Filters
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
@@ -282,36 +288,41 @@ function TechnicianDailyReportView() {
     _useState12 = _slicedToArray(_useState11, 2),
     technicianFilter = _useState12[0],
     setTechnicianFilter = _useState12[1];
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('ALL'),
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
     _useState14 = _slicedToArray(_useState13, 2),
-    branchFilter = _useState14[0],
-    setBranchFilter = _useState14[1];
-  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)('all'),
+    categoryFilter = _useState14[0],
+    setCategoryFilter = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    categoryFilter = _useState16[0],
-    setCategoryFilter = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState18 = _slicedToArray(_useState17, 2),
-    searchTerm = _useState18[0],
-    setSearchTerm = _useState18[1];
+    searchTerm = _useState16[0],
+    setSearchTerm = _useState16[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var onStorage = e => {
+      if (!e || e.key === 'selectedBranch') {
+        setActiveBranch(readTopBarBranch());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   // Preview, Print & Delete state
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    selectedReport = _useState18[0],
+    setSelectedReport = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState20 = _slicedToArray(_useState19, 2),
-    selectedReport = _useState20[0],
-    setSelectedReport = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    printTargets = _useState20[0],
+    setPrintTargets = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState22 = _slicedToArray(_useState21, 2),
-    printTargets = _useState22[0],
-    setPrintTargets = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    deleteTarget = _useState22[0],
+    setDeleteTarget = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState24 = _slicedToArray(_useState23, 2),
-    deleteTarget = _useState24[0],
-    setDeleteTarget = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState26 = _slicedToArray(_useState25, 2),
-    deleting = _useState26[0],
-    setDeleting = _useState26[1];
+    deleting = _useState24[0],
+    setDeleting = _useState24[1];
 
   // Always-mounted printable ref (Rule 197: never inside conditional Dialog/TabPanel)
   var printRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
@@ -338,42 +349,24 @@ function TechnicianDailyReportView() {
     }
   }, [dispatch, user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id]);
 
-  // Load Grant Access & real company branches
+  // Load Grant Access
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchMeta = /*#__PURE__*/function () {
       var _ref3 = _asyncToGenerator(function* () {
         try {
-          var _grantRes$data, _profileRes$data;
+          var _grantRes$data;
           var storedUserId = localStorage.getItem('user');
-          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_48__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_47__/* .ENDPOINT_URL */ .m, "/grantAccess")).catch(() => ({
-              data: {
-                data: []
-              }
-            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_48__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_47__/* .ENDPOINT_URL */ .m, "/companyProfile")).catch(() => ({
-              data: {
-                data: []
-              }
-            }))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
-            grantRes = _yield$Promise$all2[0],
-            profileRes = _yield$Promise$all2[1];
+          var grantRes = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_48__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_47__/* .ENDPOINT_URL */ .m, "/grantAccess")).catch(() => ({
+            data: {
+              data: []
+            }
+          }));
           var list = (grantRes === null || grantRes === void 0 || (_grantRes$data = grantRes.data) === null || _grantRes$data === void 0 ? void 0 : _grantRes$data.data) || [];
           var matched = list.find(row => {
             var _user$data3, _user$data4;
             return row.userID === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.id) || storedUserId) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || '').trim().toLowerCase();
           });
           setGrantAccessDoc(matched || null);
-          var profile = Array.isArray(profileRes === null || profileRes === void 0 || (_profileRes$data = profileRes.data) === null || _profileRes$data === void 0 ? void 0 : _profileRes$data.data) ? profileRes.data.data[0] : null;
-          var rawBranches = Array.isArray(profile === null || profile === void 0 ? void 0 : profile.branches) ? profile.branches : [];
-          var normalized = rawBranches.map(b => {
-            var bId = String((b === null || b === void 0 ? void 0 : b.branchId) || (b === null || b === void 0 ? void 0 : b.branchCode) || (b === null || b === void 0 ? void 0 : b.branchName) || '').trim();
-            var bName = String((b === null || b === void 0 ? void 0 : b.branchName) || (b === null || b === void 0 ? void 0 : b.branchId) || '').trim();
-            return bId ? {
-              branchId: bId,
-              branchName: bName || bId
-            } : null;
-          }).filter(Boolean);
-          setCompanyBranches(normalized);
         } catch (err) {
           console.error('Error loading TDR view metadata:', err);
         }
@@ -392,7 +385,7 @@ function TechnicianDailyReportView() {
       var params = new URLSearchParams();
       if (dateFilter) params.set('date', dateFilter);
       if (technicianFilter.trim()) params.set('technicianName', technicianFilter.trim());
-      if (branchFilter && branchFilter !== 'ALL') params.set('branch', branchFilter);
+      if (activeBranch) params.set('branch', activeBranch);
       if (categoryFilter && categoryFilter !== 'all') params.set('linkedModule', categoryFilter);
       if (searchTerm.trim()) params.set('search', searchTerm.trim());
       params.set('limit', '100');
@@ -404,7 +397,7 @@ function TechnicianDailyReportView() {
     } finally {
       setLoading(false);
     }
-  }), [dateFilter, technicianFilter, branchFilter, categoryFilter, searchTerm]);
+  }), [dateFilter, technicianFilter, activeBranch, categoryFilter, searchTerm]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var timer = setTimeout(() => {
       fetchReports();
@@ -441,7 +434,6 @@ function TechnicianDailyReportView() {
   var handleClearFilters = () => {
     setDateFilter('');
     setTechnicianFilter('');
-    setBranchFilter('ALL');
     setCategoryFilter('all');
     setSearchTerm('');
   };
@@ -536,7 +528,7 @@ function TechnicianDailyReportView() {
     item: true,
     xs: 12,
     sm: 6,
-    md: 2
+    md: 2.5
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     label: "Technician",
     size: "small",
@@ -548,24 +540,7 @@ function TechnicianDailyReportView() {
     item: true,
     xs: 12,
     sm: 6,
-    md: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    select: true,
-    label: "Branch",
-    size: "small",
-    fullWidth: true,
-    value: branchFilter,
-    onChange: e => setBranchFilter(e.target.value)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    value: "ALL"
-  }, "All Assigned Branches"), companyBranches.map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    key: b.branchId,
-    value: b.branchId
-  }, b.branchId, " \u2014 ", b.branchName)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12,
-    sm: 6,
-    md: 2
+    md: 2.5
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     select: true,
     label: "Category",
@@ -587,7 +562,7 @@ function TechnicianDailyReportView() {
     item: true,
     xs: 12,
     sm: 9,
-    md: 3
+    md: 4
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     size: "small",
     fullWidth: true,

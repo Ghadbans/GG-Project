@@ -156,6 +156,21 @@ function InspectionReportForm() {
     }
   }, [allowedBranches, isEditing]);
 
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e || e.key === 'selectedBranch') {
+        if (!isEditing) {
+          const saved = localStorage.getItem('selectedBranch');
+          if (saved && saved !== 'ALL' && saved !== 'All') {
+            setBranchId(saved);
+          }
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [isEditing]);
+
   const effectiveBranchId = useMemo(() => {
     if (allowedBranches.length === 1 && !isEditing) {
       return allowedBranches[0].branchId;
@@ -797,43 +812,7 @@ function InspectionReportForm() {
                 )}
               />
             </Grid>
-            <Grid item xs={12} sm={3}>
-              {allowedBranches.length <= 1 ? (
-                <TextField
-                  fullWidth
-                  size="small"
-                  label="Branch"
-                  value={
-                    allowedBranches[0]
-                      ? (allowedBranches[0].branchId === allowedBranches[0].branchName
-                          ? allowedBranches[0].branchId
-                          : `${allowedBranches[0].branchId} — ${allowedBranches[0].branchName}`)
-                      : effectiveBranchId
-                  }
-                  InputProps={{ readOnly: true }}
-                  disabled
-                />
-              ) : (
-                <TextField
-                  fullWidth
-                  size="small"
-                  select
-                  label="Branch"
-                  value={effectiveBranchId}
-                  onChange={(e) => setBranchId(e.target.value)}
-                >
-                  {allowedBranches.map((b) => (
-                    <MenuItem key={b.branchId} value={b.branchId}>
-                      {b.branchId === b.branchName ? b.branchId : `${b.branchId} — ${b.branchName}`}
-                    </MenuItem>
-                  ))}
-                  {!allowedBranches.some((b) => b.branchId === effectiveBranchId) && effectiveBranchId && (
-                    <MenuItem value={effectiveBranchId}>{effectiveBranchId}</MenuItem>
-                  )}
-                </TextField>
-              )}
-            </Grid>
-            <Grid item xs={12} sm={3}>
+            <Grid item xs={12} sm={6}>
               <TextField
                 fullWidth
                 size="small"

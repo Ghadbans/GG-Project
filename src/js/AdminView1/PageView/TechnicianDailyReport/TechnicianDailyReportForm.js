@@ -68,14 +68,25 @@ function TechnicianDailyReportForm() {
   const [companyBranches, setCompanyBranches] = useState([]);
   const [employees, setEmployees] = useState([]);
 
-  const [reportDate, setReportDate] = useState(dayjs().format('YYYY-MM-DD'));
-  const [branch, setBranch] = useState(() => {
+  const readTopBarBranch = () => {
     const saved = localStorage.getItem('selectedBranch');
     return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
-  });
+  };
+  const [reportDate, setReportDate] = useState(dayjs().format('YYYY-MM-DD'));
+  const [branch, setBranch] = useState(readTopBarBranch);
   const [technicianId, setTechnicianId] = useState(null);
   const [technicianName, setTechnicianName] = useState('');
   const [entries, setEntries] = useState([createEmptyEntry()]);
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e || e.key === 'selectedBranch') {
+        if (!isEditing) setBranch(readTopBarBranch());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [isEditing]);
 
   const [activeJobs, setActiveJobs] = useState({ maintenance: [], project: [], invoice: [] });
   const [loadingJobs, setLoadingJobs] = useState(false);
@@ -186,9 +197,10 @@ function TechnicianDailyReportForm() {
     if (!accessLoaded || allowedBranches.length === 0) return;
     setBranch((prev) => {
       if (isEditing && prev) return prev;
-      if (allowedBranches.length === 1) return allowedBranches[0].branchId;
-      const valid = allowedBranches.some((b) => b.branchId === prev);
-      return valid ? prev : allowedBranches[0].branchId;
+      const topBar = readTopBarBranch();
+      const topBarValid = allowedBranches.some((b) => b.branchId === topBar);
+      if (topBarValid) return topBar;
+      return allowedBranches[0].branchId;
     });
   }, [accessLoaded, allowedBranches, isEditing]);
 
@@ -455,7 +467,7 @@ function TechnicianDailyReportForm() {
               Report Header
             </Typography>
             <Grid container spacing={2}>
-              <Grid item xs={12} sm={4}>
+              <Grid item xs={12} sm={6}>
                 <TextField
                   label="Report Date"
                   type="date"
@@ -468,7 +480,7 @@ function TechnicianDailyReportForm() {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={4}>
+              <Grid item xs={12} sm={6}>
                 {isElevatedAdmin && employeeOptions.length > 0 ? (
                   <Autocomplete
                     size="small"
@@ -493,38 +505,6 @@ function TechnicianDailyReportForm() {
                     InputProps={{ readOnly: true }}
                     helperText="Auto-locked to logged-in technician"
                   />
-                )}
-              </Grid>
-
-              <Grid item xs={12} sm={4}>
-                {allowedBranches.length <= 1 ? (
-                  <TextField
-                    label="Branch"
-                    fullWidth
-                    size="small"
-                    value={
-                      allowedBranches[0]
-                        ? `${allowedBranches[0].branchId} — ${allowedBranches[0].branchName}`
-                        : branch
-                    }
-                    InputProps={{ readOnly: true }}
-                    helperText="Auto-scoped to your assigned branch"
-                  />
-                ) : (
-                  <TextField
-                    select
-                    label="Branch"
-                    fullWidth
-                    size="small"
-                    value={branch}
-                    onChange={(e) => setBranch(e.target.value)}
-                  >
-                    {allowedBranches.map((b) => (
-                      <MenuItem key={b.branchId} value={b.branchId}>
-                        {b.branchId} — {b.branchName}
-                      </MenuItem>
-                    ))}
-                  </TextField>
                 )}
               </Grid>
             </Grid>

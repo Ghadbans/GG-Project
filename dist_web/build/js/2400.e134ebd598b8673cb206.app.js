@@ -297,6 +297,20 @@ function InspectionReportForm() {
       }
     }
   }, [allowedBranches, isEditing]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var onStorage = e => {
+      if (!e || e.key === 'selectedBranch') {
+        if (!isEditing) {
+          var saved = localStorage.getItem('selectedBranch');
+          if (saved && saved !== 'ALL' && saved !== 'All') {
+            setBranchId(saved);
+          }
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [isEditing]);
   var effectiveBranchId = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     var _allowedBranches$;
     if (allowedBranches.length === 1 && !isEditing) {
@@ -1062,32 +1076,7 @@ function InspectionReportForm() {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
-    sm: 3
-  }, allowedBranches.length <= 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    fullWidth: true,
-    size: "small",
-    label: "Branch",
-    value: allowedBranches[0] ? allowedBranches[0].branchId === allowedBranches[0].branchName ? allowedBranches[0].branchId : "".concat(allowedBranches[0].branchId, " \u2014 ").concat(allowedBranches[0].branchName) : effectiveBranchId,
-    InputProps: {
-      readOnly: true
-    },
-    disabled: true
-  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    fullWidth: true,
-    size: "small",
-    select: true,
-    label: "Branch",
-    value: effectiveBranchId,
-    onChange: e => setBranchId(e.target.value)
-  }, allowedBranches.map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    key: b.branchId,
-    value: b.branchId
-  }, b.branchId === b.branchName ? b.branchId : "".concat(b.branchId, " \u2014 ").concat(b.branchName))), !allowedBranches.some(b => b.branchId === effectiveBranchId) && effectiveBranchId && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    value: effectiveBranchId
-  }, effectiveBranchId))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12,
-    sm: 3
+    sm: 6
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     fullWidth: true,
     size: "small",

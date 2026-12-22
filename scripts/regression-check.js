@@ -3507,8 +3507,8 @@ async function runTests() {
       irFormSrc193.includes('/companyProfile') &&
       irFormSrc193.includes('allowedBranches') &&
       irFormSrc193.includes('effectiveBranchId') &&
-      irFormSrc193.includes('allowedBranches.length <= 1'),
-      'InspectionReportForm.js loads real branches from /companyProfile, filters to user assigned branches, and locks single-branch users read-only'
+      irFormSrc193.includes("localStorage.getItem('selectedBranch')"),
+      'InspectionReportForm.js loads real branches from /companyProfile and auto-scopes to top-bar / assigned branch'
     );
     assert(
       irFormSrc193.includes('&branchId=${encodeURIComponent(effectiveBranchId)}') &&
@@ -3662,15 +3662,15 @@ async function runTests() {
     const sidebarE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
     const mobileDrawerSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
     assert(
-      sidebarE2Src.includes('TECH REPORTS') &&
+      sidebarE2Src.includes('Tech Reports') &&
         sidebarE2Src.includes('Inspection Reports') &&
         sidebarE2Src.includes('Technician Daily Report') &&
         sidebarE2Src.includes('hasInspectionReportAccess || hasTechDailyReportAccess'),
-      'SidebarDashE2.js organizes Inspection Reports & Technician Daily Report under collapsible TECH REPORTS dropdown gated by either READ permission'
+      'SidebarDashE2.js organizes Inspection Reports & Technician Daily Report under collapsible Tech Reports dropdown gated by either READ permission'
     );
     assert(
-      mobileDrawerSrc.includes('TECH REPORTS') && mobileDrawerSrc.includes('/TechnicianDailyReportView'),
-      'MobileDrawer.js exposes collapsible TECH REPORTS group with Inspection Reports and Technician Daily Report'
+      mobileDrawerSrc.includes('Tech Reports') && mobileDrawerSrc.includes('/TechnicianDailyReportView'),
+      'MobileDrawer.js exposes collapsible Tech Reports group with Inspection Reports and Technician Daily Report'
     );
 
     const gaFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'), 'utf8');
@@ -3826,6 +3826,37 @@ async function runTests() {
         techStoreSrc.includes('CatalogImageSearchControl') &&
         techStoreSrc.includes('source="parts-catalog"'),
       'StoreItemDisplay.js and TechnicianStoreDisplay.js integrate CatalogImageSearchControl alongside untouched Refresh Search'
+    );
+  }
+
+  // Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling Consistency & Top-Bar Active Branch Only
+  console.log('\n[Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling & Top-Bar Active Branch Only]');
+  {
+    const sidebarE2Src199 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const mobileDrawerSrc199 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    assert(
+      !sidebarE2Src199.includes('ExpandLess') && !sidebarE2Src199.includes('ExpandMore') && sidebarE2Src199.includes('<ListItemText primary="Tech Reports" />'),
+      'SidebarDashE2.js renders Tech Reports with normal weight/styling and no chevron arrow'
+    );
+    assert(
+      mobileDrawerSrc199.includes('primary="Tech Reports"') && !/Tech Reports[\s\S]{0,160}ExpandMore/.test(mobileDrawerSrc199),
+      'MobileDrawer.js renders Tech Reports with normal styling and no chevron arrow'
+    );
+
+    const tdrViewSrc199 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportView.js'), 'utf8');
+    const tdrFormSrc199 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportForm.js'), 'utf8');
+    const irFormSrc199 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InspectionReport/InspectionReportForm.js'), 'utf8');
+    assert(
+      !tdrViewSrc199.includes('label="Branch"') && tdrViewSrc199.includes("localStorage.getItem('selectedBranch')"),
+      'TechnicianDailyReportView.js removes redundant inner Branch dropdown and scopes queries strictly to top-bar active branch'
+    );
+    assert(
+      !tdrFormSrc199.includes('label="Branch"') && tdrFormSrc199.includes("localStorage.getItem('selectedBranch')"),
+      'TechnicianDailyReportForm.js removes redundant inner Branch dropdown and follows top-bar active branch'
+    );
+    assert(
+      !irFormSrc199.includes('label="Branch"') && irFormSrc199.includes("localStorage.getItem('selectedBranch')"),
+      'InspectionReportForm.js removes redundant inner Branch dropdown and follows top-bar active branch'
     );
   }
 

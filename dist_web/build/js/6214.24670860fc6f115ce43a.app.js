@@ -65,9 +65,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(8239);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(844);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(86531);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(73896);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(82022);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(82022);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(73896);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(71543);
 /* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(92659);
 /* harmony import */ var _mui_icons_material_Add__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(16718);
@@ -159,14 +159,15 @@ function TechnicianDailyReportForm() {
     _useState8 = _slicedToArray(_useState7, 2),
     employees = _useState8[0],
     setEmployees = _useState8[1];
+  var readTopBarBranch = () => {
+    var saved = localStorage.getItem('selectedBranch');
+    return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
+  };
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_3___default()().format('YYYY-MM-DD')),
     _useState0 = _slicedToArray(_useState9, 2),
     reportDate = _useState0[0],
     setReportDate = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-      var saved = localStorage.getItem('selectedBranch');
-      return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
-    }),
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(readTopBarBranch),
     _useState10 = _slicedToArray(_useState1, 2),
     branch = _useState10[0],
     setBranch = _useState10[1];
@@ -182,6 +183,15 @@ function TechnicianDailyReportForm() {
     _useState16 = _slicedToArray(_useState15, 2),
     entries = _useState16[0],
     setEntries = _useState16[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var onStorage = e => {
+      if (!e || e.key === 'selectedBranch') {
+        if (!isEditing) setBranch(readTopBarBranch());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [isEditing]);
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       maintenance: [],
       project: [],
@@ -335,9 +345,10 @@ function TechnicianDailyReportForm() {
     if (!accessLoaded || allowedBranches.length === 0) return;
     setBranch(prev => {
       if (isEditing && prev) return prev;
-      if (allowedBranches.length === 1) return allowedBranches[0].branchId;
-      var valid = allowedBranches.some(b => b.branchId === prev);
-      return valid ? prev : allowedBranches[0].branchId;
+      var topBar = readTopBarBranch();
+      var topBarValid = allowedBranches.some(b => b.branchId === topBar);
+      if (topBarValid) return topBar;
+      return allowedBranches[0].branchId;
     });
   }, [accessLoaded, allowedBranches, isEditing]);
 
@@ -650,7 +661,7 @@ function TechnicianDailyReportForm() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
-    sm: 4
+    sm: 6
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
     label: "Report Date",
     type: "date",
@@ -665,7 +676,7 @@ function TechnicianDailyReportForm() {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 12,
-    sm: 4
+    sm: 6
   }, isElevatedAdmin && employeeOptions.length > 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     size: "small",
     PaperComponent: AutocompletePaper,
@@ -690,30 +701,7 @@ function TechnicianDailyReportForm() {
       readOnly: true
     },
     helperText: "Auto-locked to logged-in technician"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 12,
-    sm: 4
-  }, allowedBranches.length <= 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    label: "Branch",
-    fullWidth: true,
-    size: "small",
-    value: allowedBranches[0] ? "".concat(allowedBranches[0].branchId, " \u2014 ").concat(allowedBranches[0].branchName) : branch,
-    InputProps: {
-      readOnly: true
-    },
-    helperText: "Auto-scoped to your assigned branch"
-  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    select: true,
-    label: "Branch",
-    fullWidth: true,
-    size: "small",
-    value: branch,
-    onChange: e => setBranch(e.target.value)
-  }, allowedBranches.map(b => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    key: b.branchId,
-    value: b.branchId
-  }, b.branchId, " \u2014 ", b.branchName)))))), entries.map((entry, idx) => {
+  })))), entries.map((entry, idx) => {
     var jobOptions = entry.category === 'maintenance' ? activeJobs.maintenance : entry.category === 'project' ? activeJobs.project : entry.category === 'invoice' ? activeJobs.invoice : [];
     var selectedJobOption = entry.linkedRecordId ? jobOptions.find(j => String(j._id) === String(entry.linkedRecordId)) || {
       _id: entry.linkedRecordId,
@@ -744,19 +732,19 @@ function TechnicianDailyReportForm() {
         alignItems: 'center',
         gap: 1
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
       label: "Job #".concat(idx + 1),
       size: "small",
       color: "primary",
       sx: {
         bgcolor: '#30368a'
       }
-    }), entry.linkedRecordNumber && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    }), entry.linkedRecordNumber && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
       label: "Linked: ".concat(entry.linkedRecordNumber),
       size: "small",
       variant: "outlined",
       color: "primary"
-    })), entries.length > 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    })), entries.length > 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       color: "error",
       size: "small",
       onClick: () => handleRemoveEntry(idx),
@@ -777,7 +765,7 @@ function TechnicianDailyReportForm() {
       size: "small",
       value: entry.category,
       onChange: e => handleEntryChange(idx, 'category', e.target.value)
-    }, CATEGORY_OPTIONS.map(opt => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    }, CATEGORY_OPTIONS.map(opt => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
       key: opt.value,
       value: opt.value
     }, opt.label)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
@@ -836,7 +824,7 @@ function TechnicianDailyReportForm() {
       sx: {
         mb: 2
       }
-    }, PROGRESS_STATUS_OPTIONS.map(st => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    }, PROGRESS_STATUS_OPTIONS.map(st => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
       key: st,
       value: st
     }, st))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
@@ -906,7 +894,7 @@ function TechnicianDailyReportForm() {
         height: '100%',
         objectFit: 'cover'
       }
-    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       size: "small",
       onClick: () => handleRemovePhoto(idx, pIdx),
       sx: {

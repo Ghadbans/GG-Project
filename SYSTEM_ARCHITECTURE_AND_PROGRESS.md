@@ -7812,3 +7812,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2az: Technician Daily Report (TDR-), TECH REPORTS Sidebar & Catalog Search by Image (Rule 198)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.102` (`versionCode 30802`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (277 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (355/355 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.102.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.102.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 199 (v3.7.103 - Hotfix: Match `Tech Reports` Sidebar Styling & Remove Redundant Inner `Branch` Dropdowns):
+1. **Sidebar Styling Consistency (`src/js/component/SidebarDashE2.js`, `src/js/component/MobileDrawer.js`)**:
+   - Updated `Tech Reports` to match the exact normal font weight, text casing/color, and icon sizing of sibling sidebar modules (`Main`, `Marketing`, `Finance`, `Fleet Management`), and removed the `ExpandLess` / `ExpandMore` chevron arrows while keeping click-to-toggle expansion (and auto-expansion when on either `/InspectionReport*` or `/TechnicianDailyReport*`).
+2. **Strict Top-Bar Active Branch Scoping (`TechnicianDailyReportView.js`, `TechnicianDailyReportForm.js`, `InspectionReportForm.js`)**:
+   - Removed the redundant inner `Branch` filter/selector dropdowns from `TechnicianDailyReportView.js`, `TechnicianDailyReportForm.js`, and `InspectionReportForm.js`.
+   - All `TDR-` / `IR-` queries, listings, active-job pickers, linked client document lookups, and newly saved records strictly follow the currently selected top-bar branch (`localStorage.getItem('selectedBranch')`: `HQ` / `GGLUB`), reloading automatically whenever the user switches branches from the top bar.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.103`)**:
+   - Added `[Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling & Top-Bar Active Branch Only]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.103` (`versionCode 30803`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (277 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (360/360 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.103.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.103.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

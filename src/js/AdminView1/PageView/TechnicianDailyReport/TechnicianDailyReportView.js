@@ -129,16 +129,31 @@ function TechnicianDailyReportView() {
 
   const [openDrawer, setOpenDrawer] = useState(true);
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
-  const [companyBranches, setCompanyBranches] = useState([]);
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // Strictly follow the top-bar active branch (Rule 199)
+  const readTopBarBranch = () => {
+    const saved = localStorage.getItem('selectedBranch');
+    return saved && saved !== 'ALL' && saved !== 'All' ? saved : 'HQ';
+  };
+  const [activeBranch, setActiveBranch] = useState(readTopBarBranch);
 
   // Filters
   const [dateFilter, setDateFilter] = useState('');
   const [technicianFilter, setTechnicianFilter] = useState('');
-  const [branchFilter, setBranchFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (!e || e.key === 'selectedBranch') {
+        setActiveBranch(readTopBarBranch());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   // Preview, Print & Delete state
   const [selectedReport, setSelectedReport] = useState(null);
@@ -178,15 +193,12 @@ function TechnicianDailyReportView() {
     }
   }, [dispatch, user?.data?.id]);
 
-  // Load Grant Access & real company branches
+  // Load Grant Access
   useEffect(() => {
     const fetchMeta = async () => {
       try {
         const storedUserId = localStorage.getItem('user');
-        const [grantRes, profileRes] = await Promise.all([
-          cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } })),
-          cachedGet(`${ENDPOINT_URL}/companyProfile`).catch(() => ({ data: { data: [] } }))
-        ]);
+        const grantRes = await cachedGet(`${ENDPOINT_URL}/grantAccess`).catch(() => ({ data: { data: [] } }));
         const list = grantRes?.data?.data || [];
         const matched = list.find(
           (row) =>
@@ -194,17 +206,6 @@ function TechnicianDailyReportView() {
             (row.employeeName || '').trim().toLowerCase() === (user?.data?.userName || '').trim().toLowerCase()
         );
         setGrantAccessDoc(matched || null);
-
-        const profile = Array.isArray(profileRes?.data?.data) ? profileRes.data.data[0] : null;
-        const rawBranches = Array.isArray(profile?.branches) ? profile.branches : [];
-        const normalized = rawBranches
-          .map((b) => {
-            const bId = String(b?.branchId || b?.branchCode || b?.branchName || '').trim();
-            const bName = String(b?.branchName || b?.branchId || '').trim();
-            return bId ? { branchId: bId, branchName: bName || bId } : null;
-          })
-          .filter(Boolean);
-        setCompanyBranches(normalized);
       } catch (err) {
         console.error('Error loading TDR view metadata:', err);
       }
@@ -223,7 +224,7 @@ function TechnicianDailyReportView() {
       const params = new URLSearchParams();
       if (dateFilter) params.set('date', dateFilter);
       if (technicianFilter.trim()) params.set('technicianName', technicianFilter.trim());
-      if (branchFilter && branchFilter !== 'ALL') params.set('branch', branchFilter);
+      if (activeBranch) params.set('branch', activeBranch);
       if (categoryFilter && categoryFilter !== 'all') params.set('linkedModule', categoryFilter);
       if (searchTerm.trim()) params.set('search', searchTerm.trim());
       params.set('limit', '100');
@@ -236,7 +237,7 @@ function TechnicianDailyReportView() {
     } finally {
       setLoading(false);
     }
-  }, [dateFilter, technicianFilter, branchFilter, categoryFilter, searchTerm]);
+  }, [dateFilter, technicianFilter, activeBranch, categoryFilter, searchTerm]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -273,7 +274,6 @@ function TechnicianDailyReportView() {
   const handleClearFilters = () => {
     setDateFilter('');
     setTechnicianFilter('');
-    setBranchFilter('ALL');
     setCategoryFilter('all');
     setSearchTerm('');
   };
@@ -334,7 +334,7 @@ function TechnicianDailyReportView() {
               InputLabelProps={{ shrink: true }}
             />
           </Grid>
-          <Grid item xs={12} sm={6} md={2}>
+          <Grid item xs={12} sm={6} md={2.5}>
             <TextField
               label="Technician"
               size="small"
@@ -344,24 +344,7 @@ function TechnicianDailyReportView() {
               onChange={(e) => setTechnicianFilter(e.target.value)}
             />
           </Grid>
-          <Grid item xs={12} sm={6} md={2}>
-            <TextField
-              select
-              label="Branch"
-              size="small"
-              fullWidth
-              value={branchFilter}
-              onChange={(e) => setBranchFilter(e.target.value)}
-            >
-              <MenuItem value="ALL">All Assigned Branches</MenuItem>
-              {companyBranches.map((b) => (
-                <MenuItem key={b.branchId} value={b.branchId}>
-                  {b.branchId} — {b.branchName}
-                </MenuItem>
-              ))}
-            </TextField>
-          </Grid>
-          <Grid item xs={12} sm={6} md={2}>
+          <Grid item xs={12} sm={6} md={2.5}>
             <TextField
               select
               label="Category"
@@ -377,7 +360,7 @@ function TechnicianDailyReportView() {
               <MenuItem value="other">Others</MenuItem>
             </TextField>
           </Grid>
-          <Grid item xs={12} sm={9} md={3}>
+          <Grid item xs={12} sm={9} md={4}>
             <TextField
               size="small"
               fullWidth
