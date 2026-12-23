@@ -4246,6 +4246,71 @@ async function runTests() {
     );
   }
 
+  // Group 2bg: Rule 205 — Item Purchase Table RET Badge, View Modal Supplier Returns Breakdown & Printable Sign-Off
+  console.log('\n[Group 2bg: Rule 205 — Item Purchase Table, View Modal & Print Sign-Off]');
+  {
+    const { computeIpReturnSummaryPure, enrichSupplierReturnPayload } = require('../server/utils/supplierReturnUtils');
+    const ipAdmin205 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ItemPurchaseViewAdmin.js'), 'utf8');
+
+    // Exact IP-03771 scenario: $6,100.00 gross - $1,350.00 return (R-0754), $0.00 paid => $4,750.00 net Rest Amount
+    const ip3771 = {
+      _id: '507f1f77bcf86cd799439071',
+      itemPurchaseNumber: 3771,
+      manufacturer: 'SUPPLIER DEMO',
+      totalUSD: 6100,
+      total: 6100,
+      status: 'UnPaid',
+      payments: [],
+      items: [
+        {
+          idRow: 'l1',
+          itemName: { _id: '507f1f77bcf86cd799439072', itemName: 'SOLAR PANEL' },
+          itemQty: 10,
+          itemRate: 610,
+          totalAmount: 6100,
+          totalAmountFC: 0,
+          fcConvertToUsdTotal: 6100,
+          rate: 2800,
+        },
+      ],
+    };
+    const r0754 = enrichSupplierReturnPayload({
+      _id: '507f1f77bcf86cd799439073',
+      outNumber: 754,
+      reason: 'Supplier Return',
+      itemsQtyArray: [{ itemName: ip3771.items[0].itemName, newItemOut: 2.21311475, itemRate: 610, totalAmount: 6100, fcConvertToUsdTotal: 6100, itemQty: 10 }],
+    }, ip3771);
+    r0754.itemsQtyArray[0].returnTotalUSD = 1350;
+    const sum3771 = computeIpReturnSummaryPure({ ipDoc: ip3771, linkedSupplierReturns: [r0754] });
+    assert(
+      sum3771.originalTotalUSD === 6100 &&
+        sum3771.returnedAmountUSD === 1350 &&
+        sum3771.netTotalUSD === 4750 &&
+        sum3771.balanceDueUSD === 4750 &&
+        sum3771.status === 'UnPaid',
+      `IP-03771 scenario: $6,100.00 - $1,350.00 = $4,750.00 Rest Amount (got net=${sum3771.netTotalUSD}, due=${sum3771.balanceDueUSD})`
+    );
+
+    assert(
+      ipAdmin205.includes('RET: -$') &&
+        ipAdmin205.includes('RET: -FC') &&
+        ipAdmin205.includes('const netTotal = Math.max(0, total - returnedUSD);'),
+      'ItemPurchaseViewAdmin.js table subtracts returnedAmountUSD/FC and displays red RET: badge'
+    );
+    assert(
+      ipAdmin205.includes('viewSupplierReturns') &&
+        ipAdmin205.includes('Supplier Returns / Returned Amount') &&
+        ipAdmin205.includes('Note / Collector') &&
+        ipAdmin205.includes('const restUSD = Math.max(0, grossUSD - returnedUSD - paidUSD);'),
+      'ItemPurchaseViewAdmin.js View modal & Print layout display Supplier Returns breakdown and net Rest Amount'
+    );
+    assert(
+      ipAdmin205.includes('Prepared By (Global Gate)') &&
+        ipAdmin205.includes('Acknowledged / Received By (Supplier)'),
+      'ItemPurchaseViewAdmin.js printable view includes formal Global Gate & Supplier signature sign-off block when returnedUSD > 0'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

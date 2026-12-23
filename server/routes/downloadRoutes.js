@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.108';
+const APP_VERSION = '3.7.109';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.109): Updated Item Purchase table (TOTAL & TOTALFC columns) to subtract Supplier Returns and show a red RET: -$X.XX badge underneath; updated Item Purchase View modal and printable layout to display a Supplier Returns / Returned Amount breakdown table (Return #, Date, Item Returned, Qty, Note/Collector, Deducted $), 4-column summary (Total Amount, Returned, Total Paid, Rest Amount), and a formal Prepared By (Global Gate) & Acknowledged / Received By (Supplier) sign-off block when returnedAmount > 0.',
   'Feature Release (v3.7.108): Added Supplier Return to Item Return (R-) linked directly to Item Purchase (IP-) with Supplier & IP pickers, multi-currency (USD/FC) unit-cost preservation, max-returnable (purchasedQty - alreadyReturnedQty) over-return prevention, outward Store Stock deduction with SUPPLIER RETURN badge in Item Information -> RETURN-SUMMARY, automatic IP balance & PAID/PARTIALLY-PAID/UNPAID recalculation (with clean Delete/Edit rollback), Supplier Statement credit lines, and net item quantities in Supplier ITEM-SUMMARY.',
-  'Hotfix (v3.7.107): Strictly filtered out RESIGN, FIRED, SUSPENDED, and inactive employees across all module dropdowns and pickers (Add new User, Payroll, Attendance, Planning/Assignment, Daily Expenses, Maintenance, Technician Daily Report, POS Terminals, Item Out/Return, and Block Factory) via centralized employeeStatusUtils (EMPLOYED only), added backend ?activeOnly=true and register guard, while preserving already-assigned historical employees on Edit forms and keeping all statuses visible in the main Employee HR table.',
-  'Mobile Polish & Grant Access Release (v3.7.106): Added Grant-Access-gated Send via WhatsApp button & dialog for Invoices inside MobileDetailSheet (preserving + Cover Letter PDF page indicator); added responsive mobile tabs and expandable ITEM-SUMMARY cards with Print/Excel to SupplierViewInformation; added clean desktop-only mobile notices for direct Fleet/Payroll routes; enforced strict Rule 11 Grant Access across MobileLayout, MobileCardList, and MobileDetailSheet (only GG bypasses); standardized MobileDrawer typography to normal weight with zero chevrons.'
+  'Hotfix (v3.7.107): Strictly filtered out RESIGN, FIRED, SUSPENDED, and inactive employees across all module dropdowns and pickers (Add new User, Payroll, Attendance, Planning/Assignment, Daily Expenses, Maintenance, Technician Daily Report, POS Terminals, Item Out/Return, and Block Factory) via centralized employeeStatusUtils (EMPLOYED only), added backend ?activeOnly=true and register guard, while preserving already-assigned historical employees on Edit forms and keeping all statuses visible in the main Employee HR table.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

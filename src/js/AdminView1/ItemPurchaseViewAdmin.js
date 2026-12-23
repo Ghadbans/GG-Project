@@ -325,6 +325,7 @@ function ItemPurchaseViewAdmin() {
   const [openView, setOpenView] = useState(false);
   const [idView, setIdView] = useState(null);
   const [itemPurchaseView, setItemPurchaseView] = useState(null)
+  const [viewSupplierReturns, setViewSupplierReturns] = useState([])
   const [item, SetItems] = useState([])
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -344,6 +345,7 @@ function ItemPurchaseViewAdmin() {
     setOpenView(false);
     setIdView(null);
     setItemPurchaseView(null);
+    setViewSupplierReturns([]);
     if (searchParams.get('viewId')) {
       const next = new URLSearchParams(searchParams);
       next.delete('viewId');
@@ -364,10 +366,15 @@ function ItemPurchaseViewAdmin() {
     const fetchData2 = async () => {
       if (idView !== null) {
         try {
-          const res = await axios.get(`${ENDPOINT_URL}/get-itemPurchase/${idView}`)
-          setItemPurchaseView(res.data.data)
-          const resItem = await axios.get(`${ENDPOINT_URL}/item-Information?summary=true&limit=10000`)
-          SetItems(resItem.data.itemI)
+          setViewSupplierReturns([]);
+          const [res, resItem, resReturns] = await Promise.all([
+            axios.get(`${ENDPOINT_URL}/get-itemPurchase/${idView}`),
+            axios.get(`${ENDPOINT_URL}/item-Information?summary=true&limit=10000`),
+            axios.get(`${ENDPOINT_URL}/itemReturn?linkedPurchaseId=${encodeURIComponent(idView)}&reason=${encodeURIComponent('Supplier Return')}`).catch(() => ({ data: { data: [] } }))
+          ]);
+          setItemPurchaseView(res.data.data);
+          SetItems(resItem.data.itemI);
+          setViewSupplierReturns(Array.isArray(resReturns?.data?.data) ? resReturns.data.data : []);
         } catch (error) {
           console.log(error)
         }
@@ -797,13 +804,40 @@ function ItemPurchaseViewAdmin() {
       }
     },
     { field: 'itemDescriptionInfo', headerName: 'I-Description', minWidth: 120, flex: 1.2, renderCell: (params) => <span style={{ textTransform: 'uppercase' }}>{String(Array.isArray(params.value) ? params.value.join(', ') : (params.value || '')).toUpperCase()}</span> },
-    { field: 'totalFC', headerName: 'TotalFC', minWidth: 120, flex: 1, renderCell: (params) => `FC${params.row.totalFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` },
     {
-      field: 'total', headerName: 'Total', minWidth: 100, flex: 1, renderCell: (params) => {
+      field: 'totalFC', headerName: 'TotalFC', minWidth: 120, flex: 1, renderCell: (params) => {
+        const rawFC = parseFloat(params.row.totalFC || 0);
+        const retFC = parseFloat(params.row.returnedAmountFC || 0);
+        const netFC = Math.max(0, rawFC - retFC);
+        return (
+          <div style={{ lineHeight: 1.25 }}>
+            <div>FC{netFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</div>
+            {retFC > 0 && (
+              <div style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 700 }}>
+                RET: -FC{retFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+              </div>
+            )}
+          </div>
+        );
+      }
+    },
+    {
+      field: 'total', headerName: 'Total', minWidth: 115, flex: 1, renderCell: (params) => {
         const total = parseFloat(params.row.totalUSD || params.row.total || 0);
+        const returnedUSD = parseFloat(params.row.returnedAmountUSD || 0);
+        const netTotal = Math.max(0, total - returnedUSD);
         const totalPaid = (params.row.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0);
-        const rest = total - totalPaid;
-        return `$${rest.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+        const rest = Math.max(0, netTotal - totalPaid);
+        return (
+          <div style={{ lineHeight: 1.25 }}>
+            <div>${rest.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</div>
+            {returnedUSD > 0 && (
+              <div style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 700 }}>
+                RET: -${returnedUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+              </div>
+            )}
+          </div>
+        );
       }
     },
     {
@@ -1032,6 +1066,92 @@ function ItemPurchaseViewAdmin() {
                           </TableBody>
                         </Table>
                         
+                        {/* --- Supplier Returns Breakdown in View & Print (Rule 205) --- */}
+                        {(() => {
+                          const calcReturnedUSD = parseFloat(itemPurchaseView.returnedAmountUSD || 0) ||
+                            (viewSupplierReturns || []).reduce((sum, r) => sum + (parseFloat(r.returnTotalUSD) || 0), 0);
+                          const hasReturns = calcReturnedUSD > 0 || (viewSupplierReturns || []).length > 0;
+                          if (!hasReturns) return null;
+                          const returnRows = [];
+                          if ((viewSupplierReturns || []).length > 0) {
+                            viewSupplierReturns.forEach((ret) => {
+                              const rNum = `R-${String(ret.outNumber || '').padStart(4, '0')}`;
+                              const rDate = ret.itemOutDate ? dayjs(ret.itemOutDate).format('DD/MM/YYYY') : '-';
+                              const noteCollector = [ret.description, ret.Create?.person ? `By: ${ret.Create.person}` : ''].filter(Boolean).join(' — ') || '-';
+                              const lines = Array.isArray(ret.itemsQtyArray) && ret.itemsQtyArray.length > 0 ? ret.itemsQtyArray : [null];
+                              lines.forEach((ln, lIdx) => {
+                                const itemLabel = ln
+                                  ? (typeof ln.itemName === 'string' ? ln.itemName : (ln.itemName?.itemName || ln.itemDescription || 'Item'))
+                                  : 'Returned Items';
+                                const qtyVal = ln ? (parseFloat(ln.newItemOut) || 0) : '-';
+                                const lineUSD = ln
+                                  ? (parseFloat(ln.returnTotalUSD !== undefined ? ln.returnTotalUSD : ln.returnAmountUSD) || 0)
+                                  : (parseFloat(ret.returnTotalUSD) || 0);
+                                const lineFC = ln ? (parseFloat(ln.returnAmountFC) || 0) : (parseFloat(ret.returnTotalFC) || 0);
+                                returnRows.push({
+                                  key: `${ret._id || rNum}-${lIdx}`,
+                                  rNum,
+                                  rDate,
+                                  itemLabel,
+                                  qtyVal,
+                                  noteCollector,
+                                  lineUSD,
+                                  lineFC
+                                });
+                              });
+                            });
+                          } else if (Array.isArray(itemPurchaseView.returnedItems) && itemPurchaseView.returnedItems.length > 0) {
+                            itemPurchaseView.returnedItems.forEach((ri, rIdx) => {
+                              returnRows.push({
+                                key: `ri-${rIdx}`,
+                                rNum: 'RETURN',
+                                rDate: '-',
+                                itemLabel: ri.itemName || ri.itemDescription || 'Item',
+                                qtyVal: ri.returnedQty || 0,
+                                noteCollector: 'Supplier Return',
+                                lineUSD: parseFloat(ri.returnedAmountUSD || 0),
+                                lineFC: parseFloat(ri.returnedAmountFC || 0)
+                              });
+                            });
+                          }
+                          return (
+                            <div style={{ marginTop: '24px', pageBreakInside: 'avoid' }}>
+                              <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1, color: '#b91c1c', fontSize: '15px' }}>
+                                Supplier Returns / Returned Amount (-${calcReturnedUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')})
+                              </Typography>
+                              <TableContainer component={Paper} variant="outlined" sx={{ borderColor: '#fecaca', overflowX: 'visible', '@media print': { overflow: 'visible' } }}>
+                                <Table size="small">
+                                  <TableHead sx={{ backgroundColor: '#fef2f2' }}>
+                                    <TableRow>
+                                      <TableCell sx={{ fontWeight: 'bold', color: '#991b1b' }}>Return #</TableCell>
+                                      <TableCell sx={{ fontWeight: 'bold', color: '#991b1b' }}>Date</TableCell>
+                                      <TableCell sx={{ fontWeight: 'bold', color: '#991b1b' }}>Item Returned</TableCell>
+                                      <TableCell align="center" sx={{ fontWeight: 'bold', color: '#991b1b' }}>Qty</TableCell>
+                                      <TableCell sx={{ fontWeight: 'bold', color: '#991b1b' }}>Note / Collector</TableCell>
+                                      <TableCell align="right" sx={{ fontWeight: 'bold', color: '#991b1b' }}>Deducted ($)</TableCell>
+                                    </TableRow>
+                                  </TableHead>
+                                  <TableBody>
+                                    {returnRows.map((rr) => (
+                                      <TableRow key={rr.key}>
+                                        <TableCell sx={{ fontWeight: 'bold', color: '#b91c1c' }}>{rr.rNum}</TableCell>
+                                        <TableCell>{rr.rDate}</TableCell>
+                                        <TableCell sx={{ textTransform: 'uppercase' }}>{rr.itemLabel}</TableCell>
+                                        <TableCell align="center" sx={{ fontWeight: 'bold' }}>{rr.qtyVal}</TableCell>
+                                        <TableCell>{rr.noteCollector}</TableCell>
+                                        <TableCell align="right" sx={{ fontWeight: 'bold', color: '#b91c1c', whiteSpace: 'nowrap' }}>
+                                          -${rr.lineUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+                                          {rr.lineFC > 0 ? ` (FC ${rr.lineFC.toLocaleString()})` : ''}
+                                        </TableCell>
+                                      </TableRow>
+                                    ))}
+                                  </TableBody>
+                                </Table>
+                              </TableContainer>
+                            </div>
+                          );
+                        })()}
+
                         {/* --- Payment History in View --- */}
                         <div style={{ marginTop: '30px' }}>
                           <Typography variant="h6" sx={{ fontWeight: 'normal', mb: 1, color: '#30368a' }}>Payment History</Typography>
@@ -1064,26 +1184,64 @@ function ItemPurchaseViewAdmin() {
                               </TableBody>
                             </Table>
                           </TableContainer>
-                          <Box sx={{ mt: 2, p: 2, backgroundColor: '#f9f9f9', borderRadius: '4px', border: '1px solid #ddd' }}>
-                            <Grid container spacing={2}>
-                              <Grid item xs={4}>
-                                <Typography variant="body2" sx={{ color: 'text.secondary' }}>Total Amount</Typography>
-                                <Typography variant="h6" sx={{ fontWeight: 'normal' }}>${parseFloat(itemPurchaseView.totalUSD || itemPurchaseView.total || 0).toFixed(2)}</Typography>
-                              </Grid>
-                              <Grid item xs={4}>
-                                <Typography variant="body2" sx={{ color: 'text.secondary' }}>Total Paid</Typography>
-                                <Typography variant="h6" sx={{ fontWeight: 'normal' }}>
-                                  ${(itemPurchaseView.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0).toFixed(2)}
-                                </Typography>
-                              </Grid>
-                              <Grid item xs={4}>
-                                <Typography variant="body2" sx={{ color: 'text.secondary' }}>Rest Amount</Typography>
-                                <Typography variant="h6" sx={{ fontWeight: 'normal' }}>
-                                  ${(parseFloat(itemPurchaseView.totalUSD || itemPurchaseView.total || 0) - (itemPurchaseView.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0)).toFixed(2)}
-                                </Typography>
-                              </Grid>
-                            </Grid>
-                          </Box>
+                          {(() => {
+                            const grossUSD = parseFloat(itemPurchaseView.totalUSD || itemPurchaseView.total || 0);
+                            const returnedUSD = parseFloat(itemPurchaseView.returnedAmountUSD || 0) ||
+                              (viewSupplierReturns || []).reduce((sum, r) => sum + (parseFloat(r.returnTotalUSD) || 0), 0);
+                            const paidUSD = (itemPurchaseView.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0);
+                            const restUSD = Math.max(0, grossUSD - returnedUSD - paidUSD);
+                            const fmt = (n) => Number(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                            return (
+                              <>
+                                <Box sx={{ mt: 2, p: 2, backgroundColor: '#f9f9f9', borderRadius: '4px', border: '1px solid #ddd', pageBreakInside: 'avoid' }}>
+                                  <Grid container spacing={2}>
+                                    <Grid item xs={3}>
+                                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Total Amount</Typography>
+                                      <Typography variant="h6" sx={{ fontWeight: 'normal' }}>${fmt(grossUSD)}</Typography>
+                                    </Grid>
+                                    <Grid item xs={3}>
+                                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Returned</Typography>
+                                      <Typography variant="h6" sx={{ fontWeight: returnedUSD > 0 ? 'bold' : 'normal', color: returnedUSD > 0 ? '#b91c1c' : 'inherit' }}>
+                                        {returnedUSD > 0 ? `-$${fmt(returnedUSD)}` : '$0.00'}
+                                      </Typography>
+                                    </Grid>
+                                    <Grid item xs={3}>
+                                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Total Paid</Typography>
+                                      <Typography variant="h6" sx={{ fontWeight: 'normal' }}>${fmt(paidUSD)}</Typography>
+                                    </Grid>
+                                    <Grid item xs={3}>
+                                      <Typography variant="body2" sx={{ color: 'text.secondary' }}>Rest Amount</Typography>
+                                      <Typography variant="h6" sx={{ fontWeight: 'bold', color: restUSD > 0 ? '#202a5a' : '#15803d' }}>
+                                        ${fmt(restUSD)}
+                                      </Typography>
+                                    </Grid>
+                                  </Grid>
+                                </Box>
+                                {returnedUSD > 0 && (
+                                  <Box sx={{ mt: 4, pt: 2, borderTop: '1px dashed #cbd5e1', pageBreakInside: 'avoid' }}>
+                                    <Grid container spacing={4}>
+                                      <Grid item xs={6}>
+                                        <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: '#202a5a', mb: 2 }}>
+                                          Prepared By (Global Gate)
+                                        </Typography>
+                                        <Typography variant="body2" sx={{ mb: 1.5 }}>Name: _______________________________</Typography>
+                                        <Typography variant="body2" sx={{ mb: 1.5 }}>Date: ________________________________</Typography>
+                                        <Typography variant="body2">Signature: ___________________________</Typography>
+                                      </Grid>
+                                      <Grid item xs={6}>
+                                        <Typography variant="subtitle2" sx={{ fontWeight: 'bold', color: '#202a5a', mb: 2 }}>
+                                          Acknowledged / Received By (Supplier)
+                                        </Typography>
+                                        <Typography variant="body2" sx={{ mb: 1.5 }}>Name: _______________________________</Typography>
+                                        <Typography variant="body2" sx={{ mb: 1.5 }}>Date: ________________________________</Typography>
+                                        <Typography variant="body2">Signature: ___________________________</Typography>
+                                      </Grid>
+                                    </Grid>
+                                  </Box>
+                                )}
+                              </>
+                            );
+                          })()}
                         </div>
                       </Box>
                     </Grid>
@@ -1257,9 +1415,12 @@ function ItemPurchaseViewAdmin() {
               </TableBody>
             </Table>
           </TableContainer>
-          <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', fontWeight: 'normal', backgroundColor: '#f0f4ff', p: 1.5, borderRadius: 1 }}>
+          <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, fontWeight: 'normal', backgroundColor: '#f0f4ff', p: 1.5, borderRadius: 1 }}>
             <Typography sx={{ fontWeight: 'normal' }}>Total Paid: ${(selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0).toFixed(2)}</Typography>
-            <Typography sx={{ fontWeight: 'normal' }}>Rest: ${(parseFloat(selectedPurchase?.totalUSD || selectedPurchase?.total || 0) - (selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0)).toFixed(2)}</Typography>
+            {parseFloat(selectedPurchase?.returnedAmountUSD || 0) > 0 && (
+              <Typography sx={{ fontWeight: 'bold', color: '#b91c1c' }}>Returned: -${parseFloat(selectedPurchase.returnedAmountUSD).toFixed(2)}</Typography>
+            )}
+            <Typography sx={{ fontWeight: 'bold' }}>Rest: ${Math.max(0, parseFloat(selectedPurchase?.totalUSD || selectedPurchase?.total || 0) - parseFloat(selectedPurchase?.returnedAmountUSD || 0) - (selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0)).toFixed(2)}</Typography>
           </Box>
           <button onClick={() => setOpenPaymentHistory(false)} className="btnCustomer" style={{ width: '100%', marginTop: '16px' }}>Close</button>
         </Box>

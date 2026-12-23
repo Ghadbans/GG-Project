@@ -7902,3 +7902,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bf: Rule 204 — Supplier Return / Purchase Return (Stock, IP, Statement & Rollback)]` in `scripts/regression-check.js`.
    - Synchronized `3.7.108` (`versionCode 30808`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.108.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.108.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 205 (v3.7.109 - Hotfix: Display Returned Amount, Net Balance Due & Printable Sign-Off in `Item Purchase` Table & View Modal):
+1. **`Item Purchase` List Table Net Amount & `RET:` Badge (`src/js/AdminView1/ItemPurchaseViewAdmin.js`)**:
+   - Updated the `TOTAL` and `TOTALFC` columns to deduct `returnedAmountUSD` / `returnedAmountFC` so the displayed amount reflects the net balance due (e.g. `IP-03771`: `$4,750.00` instead of `$6,100.00`), with a compact red **`RET: -$1,350.00`** (and `RET: -FC...` when FC applies) sub-label underneath matching `Supplier Information -> IN-SUMMARY`.
+2. **`Item Purchase` View Modal, Payment History Modal & Printable Sign-Off (`src/js/AdminView1/ItemPurchaseViewAdmin.js`)**:
+   - Preserved original purchased line items and gross `Total` (`$6,100.00`) intact for audit trail.
+   - Fetched linked `Supplier Return` records (`GET /endpoint/itemReturn?linkedPurchaseId=<id>&reason=Supplier Return`) when opening the View modal and rendered a **`Supplier Returns / Returned Amount`** breakdown table (Return `#` e.g. `R-0754`, Date, Item Returned, Qty, Note / Collector, Deducted `$`) right above Payment History.
+   - Upgraded the final summary card to 4 columns: **`Total Amount`** (`$6,100.00`), **`Returned`** (`-$1,350.00`), **`Total Paid`** (`$0.00`), and **`Rest Amount`** (`$4,750.00`), and updated the Payment History modal footer `Rest:` to subtract `returnedAmountUSD`.
+   - Added a clean 2-column printable **Signature Sign-Off Block** (`Prepared By (Global Gate)` and `Acknowledged / Received By (Supplier)` with Name, Date, and Signature lines) rendered whenever `returnedUSD > 0`.
+3. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.109`)**:
+   - Added `[Group 2bg: Rule 205 — Item Purchase Table, View Modal & Print Sign-Off]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.109` (`versionCode 30809`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.109.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.109.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
