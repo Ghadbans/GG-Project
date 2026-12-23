@@ -239,6 +239,7 @@ const calculateQuantity = async (branchId = null, specificItemIds = null) => {
         out: 0,
         posOut: 0,
         returned: 0,
+        supplierReturnOut: 0,
         transferOut: 0,
         transferIn: 0
       };
@@ -258,7 +259,7 @@ const calculateQuantity = async (branchId = null, specificItemIds = null) => {
     const [purchase, outs, iReturn, posOutInfo, transfers] = await Promise.all([
       itemPurchaseSchema.find(purchaseQuery, { items: 1 }).lean(),
       itemOutSchema.find(outQuery, { itemsQtyArray: 1 }).lean(),
-      itemReturnSchema.find(returnQuery, { itemsQtyArray: 1 }).lean(),
+      itemReturnSchema.find(returnQuery, { itemsQtyArray: 1, reason: 1 }).lean(),
       posSchema.find(posQuery, { items: 1, status: 1 }).lean(),
       itemTransferHistorySchema.find(transferQuery, { itemId: 1, toItemId: 1, quantity: 1, toBranchId: 1, itemName: 1 }).lean()
     ]);
@@ -285,10 +286,16 @@ const calculateQuantity = async (branchId = null, specificItemIds = null) => {
 
     iReturn.forEach(transactions => {
       if (!transactions.itemsQtyArray) return;
+      const isSupRet = String(transactions.reason || '').trim().toLowerCase() === 'supplier return';
       transactions.itemsQtyArray.forEach(entry => {
         const itemId = entry.itemName && entry.itemName._id ? entry.itemName._id.toString() : (entry.itemName ? entry.itemName.toString() : null);
         if (itemId && itemQuantities[itemId]) {
-          itemQuantities[itemId].returned += parseFloat(entry.newItemOut) || 0;
+          if (isSupRet) {
+            // Rule 204: Supplier Return is an outward return back to supplier — deduct from stock
+            itemQuantities[itemId].supplierReturnOut += parseFloat(entry.newItemOut) || 0;
+          } else {
+            itemQuantities[itemId].returned += parseFloat(entry.newItemOut) || 0;
+          }
         }
       });
     });
@@ -333,7 +340,7 @@ const calculateQuantity = async (branchId = null, specificItemIds = null) => {
 
     const bulkOperations = [];
     Object.entries(itemQuantities).forEach(([itemId, q]) => {
-      const totalOut = q.posOut + q.out + q.transferOut;
+      const totalOut = q.posOut + q.out + q.transferOut + q.supplierReturnOut;
       const totalIn = q.openingStock + q.purchase + q.returned + q.transferIn;
 
       const itemQuantity = Math.round((totalIn - totalOut) * 100) / 100;

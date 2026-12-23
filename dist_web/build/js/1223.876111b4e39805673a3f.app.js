@@ -1,9 +1,9 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[8011,8520],{
+"use strict";
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1223,8520],{
 
 /***/ 42961
 (__unused_webpack_module, exports, __webpack_require__) {
 
-"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -24,7 +24,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -44,7 +43,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 33541
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -64,7 +62,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 29719
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -84,7 +81,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 87393
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -217,7 +213,6 @@ const CardMedia = /*#__PURE__*/react.forwardRef(function CardMedia(inProps, ref)
 /***/ 69279
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -825,7 +820,6 @@ const Pagination = /*#__PURE__*/react.forwardRef(function Pagination(inProps, re
 /***/ 53215
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -1116,7 +1110,6 @@ const Radio = /*#__PURE__*/react.forwardRef(function Radio(inProps, ref) {
 /***/ 29428
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -1341,7 +1334,6 @@ const RadioGroup = /*#__PURE__*/react.forwardRef(function RadioGroup(props, ref)
 /***/ 14054
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -1361,7 +1353,6 @@ if (false) // removed by dead control flow
 /***/ 17330
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99571);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(37402);
@@ -2049,10 +2040,9 @@ var CustomerFormView2 = _ref3 => {
 
 /***/ },
 
-/***/ 58011
+/***/ 61223
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SideMaintenance2__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(44954);
@@ -2089,35 +2079,32 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(33541);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(29719);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(71510);
-/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(83017);
-/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_35___default = /*#__PURE__*/__webpack_require__.n(_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_35__);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(14977);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(87393);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(37636);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(86990);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(69279);
-/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(33829);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(47767);
-/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(61087);
-/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(48484);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_47__);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(82299);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(65821);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(40301);
-/* harmony import */ var _CustomerVIew_CustomerFormView2__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(17330);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(39781);
-/* harmony import */ var _ItemView_ItemFormView2__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(88520);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(95236);
-/* harmony import */ var _component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(87793);
-/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(46542);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(14977);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(87393);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(37636);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(86990);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(69279);
+/* harmony import */ var uuid__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(33829);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(47767);
+/* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(61087);
+/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(48484);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_46___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_46__);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(82299);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(65821);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(40301);
+/* harmony import */ var _CustomerVIew_CustomerFormView2__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(17330);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(39781);
+/* harmony import */ var _ItemView_ItemFormView2__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(88520);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(95236);
+/* harmony import */ var _component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(87793);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -2138,7 +2125,6 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
-
 
 
 
@@ -2313,34 +2299,28 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .Ay
   };
 });
 
-
-function ItemReturnUpdateForm() {
-  var _user$data, _user$data4, _user$data5, _user$data6;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_42__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_52__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_52__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .selectCurrentUser */ .xu);
+function ItemReturnViewForm() {
+  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_41__/* .useParams */ .g)(),
+    id = _useParams.id;
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_41__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_51__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_51__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var _res$data;
             var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
-            var employeeData = (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data;
-            if (employeeData) {
-              var Name = employeeData.employeeName;
-              var Role = employeeData.role;
-              dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .setUser */ .gV)({
-                userName: Name,
-                role: Role
-              }));
-            } else {
-              dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .logOut */ .je)());
-            }
+            var Name = res.data.data.employeeName;
+            var Role = res.data.data.role;
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .setUser */ .gV)({
+              userName: Name,
+              role: Role
+            }));
           } catch (error) {
             console.error('Error fetching data:', error);
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .logOut */ .je)());
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .logOut */ .je)());
           }
         } else {
           navigate('/');
@@ -2354,10 +2334,10 @@ function ItemReturnUpdateForm() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .logOut */ .je)());
     navigate('/');
   };
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(dayjs__WEBPACK_IMPORTED_MODULE_47___default()()),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState2 = _slicedToArray(_useState, 2),
     itemOutDate = _useState2[0],
     setItemOutDate = _useState2[1];
@@ -2367,153 +2347,158 @@ function ItemReturnUpdateForm() {
     setReason = _useState4[1];
   var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState6 = _slicedToArray(_useState5, 2),
-    description = _useState6[0],
-    setDescription = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    reason2 = _useState6[0],
+    setReason2 = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState8 = _slicedToArray(_useState7, 2),
-    items = _useState8[0],
-    SetItems = _useState8[1];
+    description = _useState8[0],
+    setDescription = _useState8[1];
   var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState0 = _slicedToArray(_useState9, 2),
-    items1 = _useState0[0],
-    SetItems1 = _useState0[1];
+    itemsQtyArray = _useState0[0],
+    SetItemsQtyArray = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
-    itemsQtyArray = _useState10[0],
-    SetItemsQtyArray = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    projects = _useState10[0],
+    setProject = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState12 = _slicedToArray(_useState11, 2),
-    projects = _useState12[0],
-    setProject = _useState12[1];
+    outNumber = _useState12[0],
+    setOutNumber = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
-    employee = _useState14[0],
-    setEmployee = _useState14[1];
+    maintenance = _useState14[0],
+    setMaintenance = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState16 = _slicedToArray(_useState15, 2),
-    maintenance = _useState16[0],
-    setMaintenance = _useState16[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    invoice = _useState16[0],
+    setInvoice = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState18 = _slicedToArray(_useState17, 2),
-    invoice = _useState18[0],
-    setInvoice = _useState18[1];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    projectId = _useState18[0],
+    setProjectId = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState20 = _slicedToArray(_useState19, 2),
-    serviceNumber = _useState20[0],
-    setServiceNumber = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    serviceId = _useState20[0],
+    setServiceId = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState22 = _slicedToArray(_useState21, 2),
-    projectName = _useState22[0],
-    setProjectName = _useState22[1];
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    invoiceId = _useState22[0],
+    setInvoiceId = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState24 = _slicedToArray(_useState23, 2),
-    employeeName = _useState24[0],
-    setEmployeeName = _useState24[1];
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    ItemInformation = _useState24[0],
+    setItemInformation = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
     _useState26 = _slicedToArray(_useState25, 2),
-    invoiceName = _useState26[0],
-    setInvoiceName = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    reference = _useState26[0],
+    setReference = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    projectId = _useState28[0],
-    setProjectId = _useState28[1];
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    shopOpen = _useState28[0],
+    setShopOpen = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState30 = _slicedToArray(_useState29, 2),
-    serviceId = _useState30[0],
-    setServiceId = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    shopItems = _useState30[0],
+    setShopItems = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState32 = _slicedToArray(_useState31, 2),
-    invoiceId = _useState32[0],
-    setInvoiceId = _useState32[1];
-  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(''),
-    _React$useState2 = _slicedToArray(_React$useState, 2),
-    inputValue2 = _React$useState2[0],
-    setInputValue2 = _React$useState2[1];
-  var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_0__.useState(''),
-    _React$useState4 = _slicedToArray(_React$useState3, 2),
-    inputValueProject = _React$useState4[0],
-    setInputValueProject = _React$useState4[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    shopSearch = _useState32[0],
+    setShopSearch = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState34 = _slicedToArray(_useState33, 2),
-    outNumber = _useState34[0],
-    setOutNumber = _useState34[1];
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    shopPage = _useState34[0],
+    setShopPage = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState36 = _slicedToArray(_useState35, 2),
-    ItemInformation = _useState36[0],
-    setItemInformation = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    shopTotalPages = _useState36[0],
+    setShopTotalPages = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState38 = _slicedToArray(_useState37, 2),
-    reference = _useState38[0],
-    setReference = _useState38[1];
+    rate = _useState38[0],
+    setRate = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState40 = _slicedToArray(_useState39, 2),
-    shopOpen = _useState40[0],
-    setShopOpen = _useState40[1];
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState42 = _slicedToArray(_useState41, 2),
-    shopItems = _useState42[0],
-    setShopItems = _useState42[1];
-  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState44 = _slicedToArray(_useState43, 2),
-    shopSearch = _useState44[0],
-    setShopSearch = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState46 = _slicedToArray(_useState45, 2),
-    shopPage = _useState46[0],
-    setShopPage = _useState46[1];
-  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState48 = _slicedToArray(_useState47, 2),
-    shopTotalPages = _useState48[0],
-    setShopTotalPages = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState50 = _slicedToArray(_useState49, 2),
-    rate = _useState50[0],
-    setRate = _useState50[1];
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState52 = _slicedToArray(_useState51, 2),
-    shopLoading = _useState52[0],
-    setShopLoading = _useState52[1];
-  var Create = {
-    person: user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName,
-    dateComment: dayjs__WEBPACK_IMPORTED_MODULE_47___default()(new Date()).format('DD/MM/YYYY-HH:mm')
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var handleFetch = /*#__PURE__*/function () {
+    shopLoading = _useState40[0],
+    setShopLoading = _useState40[1];
+  {/** Get item out start */}
+  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchData = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
         try {
-          var _resItemOut$data, _resItem$data, _resProject$data, _resEmployee$data, _resMaintenance$data, _resInvoice$data;
-          var resItemOut = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-last-saved-itemReturn"));
-          var lastOut = ((_resItemOut$data = resItemOut.data) === null || _resItemOut$data === void 0 ? void 0 : _resItemOut$data.outNumber) || 0;
-          setOutNumber(parseInt(lastOut) + 1);
+          var _res$data, _res$data2;
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-itemReturn/").concat(id));
+          setItemOutDate(res.data.data.itemOutDate);
+          setOutNumber(Number(((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.outNumber) || ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.outNumber) || 0));
+          setReason(res.data.data.reason);
+          setDescription(res.data.data.description);
+          SetItemsQtyArray(res.data.data.itemsQtyArray);
+          setDescription(res.data.data.description);
+          setReference(res.data.data.reference);
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
+      });
+      return function fetchData() {
+        return _ref0.apply(this, arguments);
+      };
+    }();
+    fetchData();
+  }, [id]);
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState42 = _slicedToArray(_useState41, 2),
+    OldArray = _useState42[0],
+    setOldArray = _useState42[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var fetchDataId = /*#__PURE__*/function () {
+      var _ref1 = _asyncToGenerator(function* () {
+        try {
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-itemReturn/").concat(id));
+          setOldArray(res.data.data.itemsQtyArray);
+        } catch (error) {
+          console.error('Error fetching data:', error);
+        }
+      });
+      return function fetchDataId() {
+        return _ref1.apply(this, arguments);
+      };
+    }();
+    fetchDataId();
+  }, [id]);
+  {/** Get item out end */}
+  {/** Information about all reference start */}
+  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var handleFetch = /*#__PURE__*/function () {
+      var _ref10 = _asyncToGenerator(function* () {
+        try {
+          var _resInvoice$data;
           var resItem = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/item"));
-          setItemInformation(((_resItem$data = resItem.data) === null || _resItem$data === void 0 ? void 0 : _resItem$data.data) || []);
-          var resProject = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/projects"));
-          setProject(((_resProject$data = resProject.data) === null || _resProject$data === void 0 ? void 0 : _resProject$data.data) || []);
-          var resEmployee = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/employee"));
-          setEmployee((0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_35__.filterActiveEmployees)((_resEmployee$data = resEmployee.data) === null || _resEmployee$data === void 0 ? void 0 : _resEmployee$data.data, [employeeName === null || employeeName === void 0 ? void 0 : employeeName._id, employeeName === null || employeeName === void 0 ? void 0 : employeeName.employeeName]));
+          setItemInformation(resItem.data.data);
+          var resProject = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/purchase?summary=true"));
+          setProject(resProject.data.data);
           var resMaintenance = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true"));
-          setMaintenance(((_resMaintenance$data = resMaintenance.data) === null || _resMaintenance$data === void 0 ? void 0 : _resMaintenance$data.data) || []);
+          setMaintenance(resMaintenance.data.data);
           var resInvoice = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/invoice?summary=true"));
-          var invoiceData = ((_resInvoice$data = resInvoice.data) === null || _resInvoice$data === void 0 ? void 0 : _resInvoice$data.data) || [];
-          var newData = invoiceData.filter(row => !(row !== null && row !== void 0 && row.ReferenceName) && !(row !== null && row !== void 0 && row.ReferenceName2));
+          var newData = (_resInvoice$data = resInvoice.data) === null || _resInvoice$data === void 0 || (_resInvoice$data = _resInvoice$data.data) === null || _resInvoice$data === void 0 ? void 0 : _resInvoice$data.filter(row => !row.ReferenceName && !row.ReferenceName2);
           setInvoice(newData);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
       });
       return function handleFetch() {
-        return _ref0.apply(this, arguments);
+        return _ref10.apply(this, arguments);
       };
     }();
     handleFetch();
   }, []);
+  {/** Information about all reference end */}
 
   // Fetch Shop Items & Rate
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (shopOpen) {
       // Only fetch if side shop is open
       var fetchShop = /*#__PURE__*/function () {
-        var _ref1 = _asyncToGenerator(function* () {
+        var _ref11 = _asyncToGenerator(function* () {
           setShopLoading(true);
           try {
             var resRate = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/rate"));
@@ -2528,7 +2513,7 @@ function ItemReturnUpdateForm() {
           }
         });
         return function fetchShop() {
-          return _ref1.apply(this, arguments);
+          return _ref11.apply(this, arguments);
         };
       }();
       fetchShop();
@@ -2544,7 +2529,7 @@ function ItemReturnUpdateForm() {
   var toggleShop = () => {
     setShopOpen(!shopOpen);
   };
-  var handleAddToItemReturn = shopItem => {
+  var handleAddToItemReturnUpdate = shopItem => {
     // Check if item already exists
     var existingItemIndex = itemsQtyArray.findIndex(item => item.itemName._id === shopItem._id);
     if (existingItemIndex !== -1) {
@@ -2559,272 +2544,55 @@ function ItemReturnUpdateForm() {
     } else {
       // Item does not exist, add new
       var newItem = {
-        idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A)(),
+        idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A)(),
         itemName: {
           _id: shopItem._id,
           itemName: shopItem.itemName
         },
         itemDescription: shopItem.itemDescription,
         newItemOut: 1,
+        // Since it's update, we might want to default itemQty and itemOut
+        itemQty: 0,
+        itemOut: 0,
         data: shopItem.data,
         contentType: shopItem.contentType
       };
       SetItemsQtyArray([...itemsQtyArray, newItem]);
     }
   };
-  var handleChangeReason = e => {
-    setReason(e.target.value);
-    setEmployeeName(null);
-    setInvoiceName(null);
-    setProjectName(null);
-    setServiceNumber(null);
-    setReference(null);
-  };
-  var handleChangeEmployee = newValue => {
-    var selectedOptions = employee.find(option => option === newValue);
-    setEmployeeName({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      name: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName
+  {/**  Filter based on reference start */}
+  var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState44 = _slicedToArray(_useState43, 2),
+    filteredInvoice = _useState44[0],
+    setFilteredInvoice = _useState44[1];
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState46 = _slicedToArray(_useState45, 2),
+    filteredProject = _useState46[0],
+    setFilteredProject = _useState46[1];
+  var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState48 = _slicedToArray(_useState47, 2),
+    filteredMaintenance = _useState48[0],
+    setFilteredMaintenance = _useState48[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!(reference !== null && reference !== void 0 && reference._id)) return;
+    invoice.filter(row => row._id === reference._id).forEach(row => {
+      setFilteredInvoice(row.items);
+      setInvoiceId(row._id);
     });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName
+    projects.filter(row => {
+      var _row$projectName;
+      return ((_row$projectName = row.projectName) === null || _row$projectName === void 0 ? void 0 : _row$projectName._id) === reference._id || row._id === reference._id;
+    }).forEach(row => {
+      setFilteredProject(row.items);
+      setProjectId(row._id);
     });
-  };
-  var handleChangeService = newValue => {
-    var selectedOptions = maintenance.find(option => option === newValue);
-    setServiceNumber({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      serviceNumber: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.serviceNumber
+    maintenance.filter(row => row._id === reference._id).forEach(row => {
+      setFilteredMaintenance(row.items);
+      setServiceId(row._id);
     });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.serviceName) + ' / ' + (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.customerName.customerName)
-    });
-  };
-  var handleChangeProject = newValue => {
-    var selectedOptions = projects.find(option => option === newValue);
-    setProjectName({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      projectName: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.projectName
-    });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: selectedOptions ? "P-".concat(String(selectedOptions.projectNumber).padStart(6, '0'), " / ").concat(selectedOptions.projectName) : ''
-    });
-  };
-  var handleChangeInvoice = newValue => {
-    var _selectedOptions$cust;
-    var selectedOptions = invoice.find(option => option === newValue);
-    var clientName = (selectedOptions === null || selectedOptions === void 0 || (_selectedOptions$cust = selectedOptions.customerName) === null || _selectedOptions$cust === void 0 ? void 0 : _selectedOptions$cust.customerName) || (typeof (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.customerName) === 'string' ? selectedOptions.customerName : '') || '';
-    var invNum = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceNumber) !== undefined ? 'INV-' + String(selectedOptions.invoiceNumber).padStart(6, '0') : (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceName) || '';
-    var formattedName = invNum && clientName ? "".concat(invNum, " / ").concat(clientName) : invNum || clientName || '';
-    setInvoiceName({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      invoiceNumber: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.invoiceNumber
-    });
-    setReference({
-      _id: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id,
-      referenceName: formattedName
-    });
-  };
-  {/**Purchase Filter start */}
-  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var fetchId = /*#__PURE__*/function () {
-      var _ref10 = _asyncToGenerator(function* () {
-        if (projectName && projectName._id) {
-          try {
-            var _res$data2;
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/purchase?summary=true"));
-            var purchaseData = ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || [];
-            purchaseData.filter(row => {
-              var _row$projectName;
-              return ((_row$projectName = row.projectName) === null || _row$projectName === void 0 ? void 0 : _row$projectName._id) === projectName._id;
-            }).forEach(row => {
-              SetItems(row.items || []);
-              SetItems1(row.items || []);
-              setProjectId(row._id);
-            });
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        } else if (serviceNumber && serviceNumber._id) {
-          try {
-            var _res$data3;
-            var _res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/maintenance?summary=true"));
-            var maintenanceData = ((_res$data3 = _res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) || [];
-            maintenanceData.filter(row => row._id === serviceNumber._id).forEach(row => {
-              SetItems(row.items || []);
-              SetItems1(row.items || []);
-              setServiceId(row._id);
-            });
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        } else if (invoiceName && invoiceName._id) {
-          try {
-            var _res2$data;
-            var _res2 = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/invoice?summary=true"));
-            var invoiceData = ((_res2$data = _res2.data) === null || _res2$data === void 0 ? void 0 : _res2$data.data) || [];
-            invoiceData.filter(row => row._id === invoiceName._id).forEach(row => {
-              SetItems(row.items || []);
-              SetItems1(row.items || []);
-              setInvoiceId(row._id);
-            });
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        }
-      });
-      return function fetchId() {
-        return _ref10.apply(this, arguments);
-      };
-    }();
-    fetchId();
-  }, [projectName, serviceNumber, invoiceName]);
-  {/**Maintenance Filter end */}
-  ;(0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var result = (items || []).map(row => {
-      return {
-        idRow: row.idRow,
-        itemName: row.itemName,
-        itemDescription: row.itemDescription,
-        newItemOut: row.newItemOut,
-        newDescription: row.newDescription
-      };
-    });
-    SetItemsQtyArray(result);
-  }, [items]);
-  var handleClear = () => {
-    setReference(null);
-    SetItemsQtyArray([]);
-  };
+  }, [invoice, projects, maintenance, reference]);
+  {/**  Filter based on reference end */}
   {/** Item Change Start */}
-  var handleChange = (e, idRow) => {
-    var _e$target = e.target,
-      name = _e$target.name,
-      value = _e$target.value;
-    var list = [...itemsQtyArray];
-    var i = itemsQtyArray.findIndex(Item => Item.idRow === idRow);
-    list[i][name] = value;
-    SetItemsQtyArray(list);
-  };
-  {/** Item Change End */}
-  {/** Update Qty of project */}
-  var handleUpdatePurchase = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(function* () {
-      try {
-        if (projectId) {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-purchase/").concat(projectId));
-          var currentProject = res.data.data;
-          var result = ((currentProject === null || currentProject === void 0 ? void 0 : currentProject.items) || []).map(row => {
-            var newItem = itemsQtyArray.find(Item => Item.idRow === row.idRow);
-            if (newItem && parseFloat(newItem.newItemOut) !== 0) {
-              var itemOut = (parseFloat(row.itemOut) || 0) - parseFloat(newItem.newItemOut);
-              return _objectSpread(_objectSpread({}, row), {}, {
-                itemOut
-              });
-            }
-            return row;
-          });
-          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-purchase/").concat(projectId), {
-            items: result
-          });
-        } else if (serviceId) {
-          var _res3 = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(serviceId));
-          var currentMaintenance = _res3.data.data;
-          var _result = ((currentMaintenance === null || currentMaintenance === void 0 ? void 0 : currentMaintenance.items) || []).map(row => {
-            var newItem = itemsQtyArray.find(Item => Item.idRow === row.idRow);
-            if (newItem && parseFloat(newItem.newItemOut) !== 0) {
-              var itemOut = (parseFloat(row.itemOut) || 0) - parseFloat(newItem.newItemOut);
-              return _objectSpread(_objectSpread({}, row), {}, {
-                itemOut
-              });
-            }
-            return row;
-          });
-          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(serviceId), {
-            items: _result
-          });
-        } else if (invoiceId) {
-          var _res4 = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-invoice/").concat(invoiceId));
-          var currentInvoice = _res4.data.data;
-          var _result2 = ((currentInvoice === null || currentInvoice === void 0 ? void 0 : currentInvoice.items) || []).map(row => {
-            var newItem = itemsQtyArray.find(Item => Item.idRow === row.idRow);
-            if (newItem && parseFloat(newItem.newItemOut) !== 0) {
-              var itemOut = (parseFloat(row.itemOut) || 0) - parseFloat(newItem.newItemOut);
-              return _objectSpread(_objectSpread({}, row), {}, {
-                itemOut
-              });
-            }
-            return row;
-          });
-          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-invoice/").concat(invoiceId), {
-            items: _result2
-          });
-        }
-      } catch (error) {
-        // Log silently — the Item Return save already succeeded, no error popup needed
-        console.error('handleUpdatePurchase (non-critical):', error.message);
-      }
-    });
-    return function handleUpdatePurchase() {
-      return _ref11.apply(this, arguments);
-    };
-  }();
-  {/** Update Qty of project */}
-  var handleUpdateQty = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* () {
-      var initialState = {};
-      var QtyUpdate = {};
-      //Get Qty Arrays
-      var QtyNew = itemsQtyArray.filter(row => {
-        var _row$itemName, _row$itemName2;
-        return ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id) !== '' && ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id) !== undefined;
-      }).map(Item => Item.newItemOut !== 0 ? Item.newItemOut : 0);
-      //Get ItemName Id
-      itemsQtyArray.filter(row => {
-        var _row$itemName3, _row$itemName4;
-        return ((_row$itemName3 = row.itemName) === null || _row$itemName3 === void 0 ? void 0 : _row$itemName3._id) !== '' && ((_row$itemName4 = row.itemName) === null || _row$itemName4 === void 0 ? void 0 : _row$itemName4._id) !== undefined;
-      }).forEach((Item, index) => {
-        initialState["id".concat(index + 1)] = {
-          ids: Item.itemName._id
-        };
-      });
-      // Get Value
-      var getRequestId = Object.values(initialState).map(_ref13 => {
-        var ids = _ref13.ids;
-        return axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-item/").concat(ids));
-      });
-      try {
-        var res = yield Promise.all(getRequestId);
-        res.forEach((resp, index) => {
-          QtyUpdate["id".concat(index + 1)] = {
-            ids: resp.data.data._id,
-            data: {
-              itemQuantity: parseFloat(resp.data.data.itemQuantity) + parseFloat(QtyNew[index])
-            }
-          };
-        });
-      } catch (error) {
-        console.log('No related id');
-      }
-      // Update Value 
-      var updateRequest = Object.values(QtyUpdate).map(_ref14 => {
-        var ids = _ref14.ids,
-          data = _ref14.data;
-        return axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-item/").concat(ids), data);
-      });
-      try {
-        yield Promise.all(updateRequest);
-      } catch (error) {
-        console.log('No related id');
-      }
-    });
-    return function handleUpdateQty() {
-      return _ref12.apply(this, arguments);
-    };
-  }();
   var handleShowAutocomplete = idRow => {
     SetItemsQtyArray(itemsQtyArray => itemsQtyArray.map(row => row.idRow === idRow ? _objectSpread(_objectSpread({}, row), {}, {
       itemName: {
@@ -2837,12 +2605,23 @@ function ItemReturnUpdateForm() {
       newItemOut: 0
     }) : row));
   };
+  var handleChange = (e, idRow) => {
+    var _e$target = e.target,
+      name = _e$target.name,
+      value = _e$target.value;
+    var list = [...itemsQtyArray];
+    var i = itemsQtyArray.findIndex(Item => Item.idRow === idRow);
+    list[i][name] = value;
+    SetItemsQtyArray(list);
+  };
   var addItem = () => {
     SetItemsQtyArray([...itemsQtyArray, {
-      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A)(),
+      idRow: (0,uuid__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A)(),
       itemName: {},
       itemDescription: "",
-      newItemOut: 0
+      itemQty: 0,
+      newItemOut: 0,
+      itemOut: 0
     }]);
   };
   var handleChangeItem = (idRow, newValue) => {
@@ -2855,10 +2634,220 @@ function ItemReturnUpdateForm() {
       itemDescription: selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.itemDescription
     }) : row));
   };
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState54 = _slicedToArray(_useState53, 2),
-    openBack = _useState54[0],
-    setOpenBack = _useState54[1];
+  {/** Item Change End */}
+  {/** Update Info start */}
+  var handleUpdateInfo = /*#__PURE__*/function () {
+    var _ref12 = _asyncToGenerator(function* () {
+      var difference = [];
+      var sumToAdd = [];
+      OldArray.map(row => {
+        var newItem = itemsQtyArray.find(row1 => {
+          var _row1$itemName, _row$itemName;
+          return row1.idRow && row.idRow ? row1.idRow === row.idRow : ((_row1$itemName = row1.itemName) === null || _row1$itemName === void 0 ? void 0 : _row1$itemName._id) === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id);
+        });
+        if (newItem && parseFloat(row.newItemOut) > parseFloat(newItem.newItemOut)) {
+          var _row$itemName2;
+          var diff = parseFloat(row.newItemOut) - parseFloat(newItem.newItemOut);
+          difference.push({
+            idRow: row.idRow,
+            id: (_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id,
+            qty: diff
+          });
+        } else if (newItem && parseFloat(newItem.newItemOut) > parseFloat(row.newItemOut)) {
+          var _row$itemName3;
+          var _diff = parseFloat(newItem.newItemOut) - parseFloat(row.newItemOut);
+          sumToAdd.push({
+            idRow: row.idRow,
+            id: (_row$itemName3 = row.itemName) === null || _row$itemName3 === void 0 ? void 0 : _row$itemName3._id,
+            qty: _diff
+          });
+        }
+      });
+      if (projectId) {
+        try {
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-purchase/").concat(projectId));
+          var currentProject = res.data.data;
+          var updatedItems = currentProject.items.map(row => {
+            var add = sumToAdd.find(item => item.idRow === row.idRow);
+            var diff = difference.find(item => item.idRow === row.idRow);
+            if (add) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) - add.qty
+            });
+            if (diff) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) + diff.qty
+            });
+            return row;
+          });
+          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-purchase/").concat(projectId), {
+            items: updatedItems
+          });
+        } catch (e) {
+          console.error("Error updating project", e);
+        }
+      } else if (invoiceId) {
+        try {
+          var _res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-invoice/").concat(invoiceId));
+          var currentInvoice = _res.data.data;
+          var _updatedItems = currentInvoice.items.map(row => {
+            var add = sumToAdd.find(item => item.idRow === row.idRow);
+            var diff = difference.find(item => item.idRow === row.idRow);
+            if (add) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) - add.qty
+            });
+            if (diff) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) + diff.qty
+            });
+            return row;
+          });
+          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-invoice/").concat(invoiceId), {
+            items: _updatedItems
+          });
+        } catch (e) {
+          console.error("Error updating invoice", e);
+        }
+      } else if (serviceId) {
+        try {
+          var _res2 = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(serviceId));
+          var currentMaintenance = _res2.data.data;
+          var _updatedItems2 = currentMaintenance.items.map(row => {
+            var add = sumToAdd.find(item => item.idRow === row.idRow);
+            var diff = difference.find(item => item.idRow === row.idRow);
+            if (add) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) - add.qty
+            });
+            if (diff) return _objectSpread(_objectSpread({}, row), {}, {
+              itemOut: (parseFloat(row.itemOut) || 0) + diff.qty
+            });
+            return row;
+          });
+          yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(serviceId), {
+            items: _updatedItems2
+          });
+        } catch (e) {
+          console.error("Error updating maintenance", e);
+        }
+      }
+    });
+    return function handleUpdateInfo() {
+      return _ref12.apply(this, arguments);
+    };
+  }();
+  {/** Update Info end */}
+  {/** Update Qty of project */}
+  var handleUpdateQty = /*#__PURE__*/function () {
+    var _ref13 = _asyncToGenerator(function* () {
+      var difference = [];
+      var sumToAdd = [];
+      OldArray.map(row => {
+        var newItem = itemsQtyArray.find(row1 => {
+          var _row$itemName4;
+          return row1.itemName._id === ((_row$itemName4 = row.itemName) === null || _row$itemName4 === void 0 ? void 0 : _row$itemName4._id);
+        });
+        if (newItem && parseFloat(row.newItemOut) > parseFloat(newItem.newItemOut)) {
+          var _row$itemName5;
+          var diff = parseFloat(row.newItemOut) - parseFloat(newItem.newItemOut);
+          difference.push({
+            idRow: row.idRow,
+            id: (_row$itemName5 = row.itemName) === null || _row$itemName5 === void 0 ? void 0 : _row$itemName5._id,
+            qty: diff
+          });
+        } else if (newItem && parseFloat(newItem.newItemOut) > parseFloat(row.newItemOut)) {
+          var _row$itemName6;
+          var _diff2 = parseFloat(newItem.newItemOut) - parseFloat(row.newItemOut);
+          sumToAdd.push({
+            idRow: row.idRow,
+            id: (_row$itemName6 = row.itemName) === null || _row$itemName6 === void 0 ? void 0 : _row$itemName6._id,
+            qty: _diff2
+          });
+        }
+      });
+      if (difference && difference.length > 0) {
+        var initialStateId = {};
+        var QtyUpdate = {};
+        //Get ItemName Id
+        difference.filter(Item => Item.id !== '' && Item.id !== undefined).forEach((Item, index) => {
+          initialStateId["item".concat(index + 1)] = {
+            ids: Item.id,
+            itemDbQty: parseFloat(Item.qty)
+          };
+        });
+        // Get Value
+        var getRequestId = Object.values(initialStateId).map(_ref14 => {
+          var ids = _ref14.ids;
+          return axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-item/").concat(ids));
+        });
+        try {
+          var res = yield Promise.all(getRequestId);
+          res.forEach((resp, index) => {
+            QtyUpdate["itemDb".concat(index + 1)] = {
+              ids: resp.data.data._id,
+              data: {
+                itemQuantity: resp.data.data.itemQuantity - initialStateId["item".concat(index + 1)].itemDbQty
+              }
+            };
+          });
+        } catch (error) {
+          console.log('An error as occur');
+        }
+        ;
+        // Update Value 
+        // const updateRequest = Object.values(QtyUpdate).map(({ ids, data }) => {
+        //   return axios.put(`${ENDPOINT_URL}/update-item/${ids}`, data)
+        // })
+        // try {
+        //   await Promise.all(updateRequest);
+        // } catch (error) {
+        //   console.log('An error as occur');
+        // }
+      }
+      if (sumToAdd && sumToAdd.length > 0) {
+        var _initialStateId = {};
+        var _QtyUpdate = {};
+        //Get ItemName Id
+        sumToAdd.filter(Item => Item.id !== '' && Item.id !== undefined).forEach((Item, index) => {
+          _initialStateId["item".concat(index + 1)] = {
+            ids: Item.id,
+            itemDbQty: parseFloat(Item.qty)
+          };
+        });
+        // Get Value
+        var _getRequestId = Object.values(_initialStateId).map(_ref15 => {
+          var ids = _ref15.ids;
+          return axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-item/").concat(ids));
+        });
+        try {
+          var _res3 = yield Promise.all(_getRequestId);
+          _res3.forEach((resp, index) => {
+            _QtyUpdate["itemDb".concat(index + 1)] = {
+              ids: resp.data.data._id,
+              data: {
+                itemQuantity: resp.data.data.itemQuantity + parseFloat(_initialStateId["item".concat(index + 1)].itemDbQty)
+              }
+            };
+          });
+        } catch (error) {
+          console.log('An error as occur');
+        }
+        ;
+        // Update Value 
+        // const updateRequest = Object.values(QtyUpdate).map(({ ids, data }) => {
+        //   return axios.put(`${ENDPOINT_URL}/update-item/${ids}`, data)
+        // })
+        // try {
+        //   await Promise.all(updateRequest);
+        // } catch (error) {
+        //   console.log('An error as occur');
+        // }
+      }
+    });
+    return function handleUpdateQty() {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState50 = _slicedToArray(_useState49, 2),
+    openBack = _useState50[0],
+    setOpenBack = _useState50[1];
   var handleOpenBack = e => {
     e.preventDefault();
     setOpenBack(true);
@@ -2866,22 +2855,33 @@ function ItemReturnUpdateForm() {
   var handleCloseBack = () => {
     setOpenBack(false);
   };
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    open2 = _useState52[0],
+    setOpen2 = _useState52[1];
+  var handleOpenUpdateReason = e => {
+    e.preventDefault();
+    setOpen2(true);
+  };
+  var handleCloseUpdateReason = () => {
+    setOpen2(false);
+  };
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState54 = _slicedToArray(_useState53, 2),
+    loading = _useState54[0],
+    setLoading = _useState54[1];
   var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState56 = _slicedToArray(_useState55, 2),
-    loading = _useState56[0],
-    setLoading = _useState56[1];
+    loadingOpenModal = _useState56[0],
+    setLoadingOpenModal = _useState56[1];
   var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState58 = _slicedToArray(_useState57, 2),
-    loadingOpenModal = _useState58[0],
-    setLoadingOpenModal = _useState58[1];
+    loadingOpenModalUpdate = _useState58[0],
+    setLoadingOpenModalUpdate = _useState58[1];
   var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState60 = _slicedToArray(_useState59, 2),
-    loadingOpenModalUpdate = _useState60[0],
-    setLoadingOpenModalUpdate = _useState60[1];
-  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState62 = _slicedToArray(_useState61, 2),
-    ErrorOpenModal = _useState62[0],
-    setErrorOpenModal = _useState62[1];
+    ErrorOpenModal = _useState60[0],
+    setErrorOpenModal = _useState60[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -2921,28 +2921,26 @@ function ItemReturnUpdateForm() {
       handleClose();
     }
   };
-  var reasonInfo = reference !== null ? reference.referenceName : description;
-  var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref15 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
-      var _user$data2;
+  var handleCreateComment = /*#__PURE__*/function () {
+    var _ref16 = _asyncToGenerator(function* () {
       var data = {
-        idInfo: ReferenceInfo,
-        person: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) + ' Created ITEM RETURN ',
-        reason: 'R-' + String(ReferenceInfoNumber).padStart(6, '0') + ' For ' + reasonInfo,
+        idInfo: id,
+        person: "".concat(user.data.userName, " Modify R-").concat(String(outNumber).padStart(6, '0')),
+        reason: reason2,
         dateNotification: new Date()
       };
       try {
-        yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
+        yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/create-notification/"), data);
       } catch (error) {
         console.log(error);
       }
     });
-    return function handleCreateNotification(_x, _x2) {
-      return _ref15.apply(this, arguments);
+    return function handleCreateComment() {
+      return _ref16.apply(this, arguments);
     };
   }();
   var handleQty = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(function* () {
+    var _ref17 = _asyncToGenerator(function* () {
       try {
         yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/CalculateTotal"));
       } catch (error) {
@@ -2950,82 +2948,69 @@ function ItemReturnUpdateForm() {
       }
     });
     return function handleQty() {
-      return _ref16.apply(this, arguments);
-    };
-  }();
-  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState64 = _slicedToArray(_useState63, 2),
-    saving = _useState64[0],
-    setSaving = _useState64[1];
-  var handleSubmit = /*#__PURE__*/function () {
-    var _ref17 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      setSaving('true');
-      var data = {
-        outNumber,
-        itemOutDate,
-        reason,
-        description,
-        itemsQtyArray,
-        reference,
-        Create
-      };
-      try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/create-itemReturn"), data);
-        if (res) {
-          // Open Loading View
-          var ReferenceInfo = res.data.data._id;
-          var ReferenceInfoNumber = res.data.data.outNumber;
-          handleCreateNotification(ReferenceInfo, ReferenceInfoNumber);
-          handleQty();
-          yield handleUpdatePurchase();
-          handleOpen();
-          //Update Item Qty
-          //handleUpdateQty();
-        } else {
-          (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_61__/* .notifyError */ .UG)('An Error as Occur');
-        }
-      } catch (error) {
-        if (error) {
-          setSaving('');
-          handleError();
-        }
-      }
-    });
-    return function handleSubmit(_x3) {
       return _ref17.apply(this, arguments);
     };
   }();
-  var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
-    _React$useState6 = _slicedToArray(_React$useState5, 2),
-    sideBar = _React$useState6[0],
-    setSideBar = _React$useState6[1];
+  var handleSubmit = /*#__PURE__*/function () {
+    var _ref18 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      var data = {
+        itemOutDate,
+        description,
+        itemsQtyArray
+      };
+      try {
+        // Fetch fresh state from server
+        var currentRes = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-itemReturn/").concat(id));
+        var currentReturn = currentRes.data.data;
+
+        // Merge local changes with server state
+        var updatedData = _objectSpread(_objectSpread({}, currentReturn), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/update-itemReturn/").concat(id), updatedData);
+        if (res) {
+          // Open Loading View
+          if (String(updatedData.reason || '').trim().toLowerCase() !== 'supplier return') {
+            yield handleUpdateInfo();
+            handleQty();
+          }
+          handleCreateComment();
+          handleOpen();
+        }
+      } catch (error) {
+        console.error("Error updating item return:", error);
+        handleError();
+      }
+    });
+    return function handleSubmit(_x) {
+      return _ref18.apply(this, arguments);
+    };
+  }();
+  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
+    _React$useState2 = _slicedToArray(_React$useState, 2),
+    sideBar = _React$useState2[0],
+    setSideBar = _React$useState2[1];
   var toggleDrawer = () => {
     setSideBar(!sideBar);
   };
-  var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState66 = _slicedToArray(_useState65, 2),
-    search2 = _useState66[0],
-    setSearch2 = _useState66[1];
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState62 = _slicedToArray(_useState61, 2),
+    search2 = _useState62[0],
+    setSearch2 = _useState62[1];
   var handleSearch2 = e => {
     var value = e.target.value;
     setSearch2(value);
   };
-  var newArray2 = search2 !== '' ? itemsQtyArray.filter(Item => {
+  var newArray2 = search2 !== '' ? itemsQtyArray.filter(Item => Item.itemName && Item.itemName.itemName.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())) : itemsQtyArray;
+  var tableRows = newArray2.map((Item, i) => {
     var _Item$itemName;
-    return ((_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName.itemName) && Item.itemName.itemName.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase());
-  }) : itemsQtyArray;
-  var tableRows = reason !== 'Dotation' ? newArray2.map((Item, i) => {
-    var _Item$itemName2, _Item$itemName3;
-    var related = items.find(row => row.idRow === Item.idRow) || {};
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
       key: Item.idRow
-    }, related.newDescription !== undefined ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      colSpan: 4
+    }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName._id && !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+      colSpan: 3
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       name: "newDescription",
       id: "newDescription",
-      value: related.newDescription !== undefined ? related.newDescription : null,
+      value: Item.newDescription,
       size: "small",
       disabled: true,
       sx: {
@@ -3039,8 +3024,8 @@ function ItemReturnUpdateForm() {
         alignItems: 'center',
         gap: '15px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, {
-      itemId: (_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2._id,
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
+      itemId: (_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName._id,
       initialData: Item.data,
       initialType: Item.contentType
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
@@ -3051,7 +3036,6 @@ function ItemReturnUpdateForm() {
         flexGrow: 1
       }
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-      hidden: Item.itemName ? String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3.itemName).trim().toLowerCase() === 'empty' : '',
       sx: {
         fontSize: '20px',
         fontWeight: 'bold'
@@ -3070,53 +3054,19 @@ function ItemReturnUpdateForm() {
         fontSize: 11
       }
     })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-      disabled: true,
-      name: "itemQty",
-      id: "itemQty",
-      value: related.itemQty !== undefined ? related.itemQty : 0,
-      size: "small",
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-      disabled: true,
-      size: "small",
-      name: "itemOut",
-      id: "itemOut",
-      value: related.itemOut1 == undefined ? related.itemOut || 0 : 0,
-      sx: {
-        width: '100px',
-        backgroundColor: 'white'
-      }
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       size: "small",
       name: "newItemOut",
       id: "newItemOut",
       value: Item.newItemOut,
-      onChange: e => {
-        var value = e.target.value;
-        if (!isNaN(value) && value !== '') {
-          var numericValue = parseInt(value, 10);
-          var maxOut = related.itemOut1 == undefined ? related.itemOut || 0 : 0;
-          if (numericValue <= maxOut) {
-            handleChange(e, Item.idRow);
-          } else {
-            e.target.value = '';
-            handleChange(e, Item.idRow);
-          }
-        } else {
-          handleChange(e, Item.idRow);
-        }
-      },
+      onChange: e => handleChange(e, Item.idRow),
       sx: {
         width: '100px',
         backgroundColor: 'white'
       }
     }))));
-  }) : null;
+  });
   var tableRows2 = itemsQtyArray.map((Item, i) => {
-    var _Item$itemName4, _Item$itemName5, _user$data3;
+    var _Item$itemName2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
       key: Item.idRow
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, Item.itemName.itemName ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -3135,8 +3085,8 @@ function ItemReturnUpdateForm() {
         alignItems: 'center',
         gap: '15px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, {
-      itemId: (_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4._id,
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_ItemThumbnail__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
+      itemId: (_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2._id,
       initialData: Item.data,
       initialType: Item.contentType
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
@@ -3151,14 +3101,14 @@ function ItemReturnUpdateForm() {
         fontSize: '20px',
         fontWeight: 'bold'
       }
-    }, ((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.itemName) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    }, Item.itemName.itemName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       name: "itemDescription",
       id: "itemDescription",
       value: Item.itemDescription,
       multiline: true,
       rows: 2,
       size: "small",
-      disabled: (user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.role) === 'User',
+      disabled: user.data.role === 'User',
       sx: {
         width: '100%',
         maxWidth: '440px',
@@ -3182,11 +3132,7 @@ function ItemReturnUpdateForm() {
       disableClearable: true,
       options: ItemInformation,
       getOptionLabel: option => option.itemName,
-      renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, _extends({}, props, {
-        sx: {
-          backgroundColor: '#f2f2f2'
-        }
-      }), option.itemName),
+      renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, props, option.itemName),
       renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, _extends({
         multiline: true,
         rows: 4
@@ -3194,8 +3140,8 @@ function ItemReturnUpdateForm() {
         required: true
       })),
       onChange: (e, newValue) => handleChangeItem(Item.idRow, newValue),
-      filterOptions: (options, _ref18) => {
-        var inputValue = _ref18.inputValue;
+      filterOptions: (options, _ref19) => {
+        var inputValue = _ref19.inputValue;
         return options.filter(option => option.itemName && option.itemName.toLowerCase().includes(inputValue.toLowerCase()) || option.itemBrand && option.itemBrand.toLowerCase().includes(inputValue.toLowerCase()) || option.itemNumber && option.itemNumber.toLowerCase().includes(inputValue.toLowerCase()) || option.itemDescription && option.itemDescription.toLowerCase().includes(inputValue.toLowerCase()));
       },
       size: "small",
@@ -3205,9 +3151,9 @@ function ItemReturnUpdateForm() {
       }
     }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       required: true,
-      name: "newItemOut",
-      id: "newItemOut",
-      value: Item.newItemOut,
+      name: "itemOut",
+      id: "itemOut",
+      value: Item.itemOut,
       size: "small",
       onChange: e => handleChange(e, Item.idRow),
       sx: {
@@ -3216,9 +3162,7 @@ function ItemReturnUpdateForm() {
       }
     })));
   });
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    className: "Homeemployee"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     sx: {
       display: 'flex'
     }
@@ -3250,24 +3194,24 @@ function ItemReturnUpdateForm() {
     sx: {
       flexGrow: 1
     }
-  }, "UPDATE ITEM RETURN"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  }, "MAKE NEW ITEM RETURN"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     onClick: handleOpenBack
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
-    name: user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName,
-    role: user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+    name: user.data.userName,
+    role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       marginLeft: '10px',
       marginRight: '10px'
     }
-  }, user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+  }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -3304,7 +3248,7 @@ function ItemReturnUpdateForm() {
       mt: 4
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
-    onSubmit: handleSubmit
+    onSubmit: handleOpenUpdateReason
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     container: true,
     style: {
@@ -3316,16 +3260,16 @@ function ItemReturnUpdateForm() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_44__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_45__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_43__/* .DemoContainer */ .j, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_43__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_44__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_42__/* .DemoContainer */ .j, {
     components: ['DatePicker']
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_46__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__/* .DatePicker */ .l, {
     required: true,
     name: "itemOutDate",
     label: "Date",
-    value: itemOutDate,
-    onChange: newValue => setItemOutDate(newValue),
+    value: dayjs__WEBPACK_IMPORTED_MODULE_46___default()(itemOutDate),
+    onChange: date => setItemOutDate(date),
     sx: {
       width: '100%',
       backgroundColor: 'white'
@@ -3342,30 +3286,27 @@ function ItemReturnUpdateForm() {
     id: "reason"
   }, "Reason"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     required: true,
+    disabled: true,
     id: "reason",
     value: reason,
-    onChange: e => handleChangeReason(e),
     name: "reason",
     label: "Reason"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     value: "Project"
   }, "Project"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    value: "Maintenance"
-  }, "Maintenance"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    value: "Service"
+  }, "Service"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     value: "Dotation"
   }, "Item Assign"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     value: "Invoice"
-  }, "Direct-Invoice")))), reason !== 'Project' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, "Direct-Invoice"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
+    value: "Supplier Return"
+  }, "Supplier Return")))), reason !== 'Project' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     multiline: true,
+    disabled: true,
     label: "Project Name",
     rows: 2,
     value: reference.referenceName,
@@ -3373,90 +3314,15 @@ function ItemReturnUpdateForm() {
       width: '100%',
       backgroundColor: 'white'
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    options: projects || [],
-    getOptionLabel: option => option.projectName || '',
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, _extends({}, params, {
-      label: "Project Name"
-    })),
-    renderOption: (props, option) => {
-      var _option$customerName;
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, props, " ", ((_option$customerName = option.customerName) === null || _option$customerName === void 0 ? void 0 : _option$customerName.customerName) || 'N/A', " | ", option.projectName, " | ", option.description);
-    },
-    onChange: (e, newValue) => handleChangeProject(newValue),
-    inputValue: inputValueProject,
-    onInputChange: (event, newInputValue) => {
-      setInputValueProject(newInputValue);
-    },
-    filterOptions: (options, _ref19) => {
-      var inputValue = _ref19.inputValue;
-      return options.filter(option => {
-        var _option$customerName2, _option$projectName, _option$description;
-        return (((_option$customerName2 = option.customerName) === null || _option$customerName2 === void 0 || (_option$customerName2 = _option$customerName2.customerName) === null || _option$customerName2 === void 0 ? void 0 : _option$customerName2.toLowerCase()) || '').includes(inputValue.toLowerCase()) || (((_option$projectName = option.projectName) === null || _option$projectName === void 0 ? void 0 : _option$projectName.toLowerCase()) || '').includes(inputValue.toLowerCase()) || (((_option$description = option.description) === null || _option$description === void 0 ? void 0 : _option$description.toLowerCase()) || '').includes(inputValue.toLowerCase());
-      });
-    },
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  })), reason !== 'Maintenance' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  })), reason !== 'Service' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     multiline: true,
+    disabled: true,
     label: "Project Name",
     rows: 2,
     value: reference.referenceName,
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    options: maintenance || [],
-    getOptionLabel: option => option.serviceName || '',
-    renderOption: (props, option) => {
-      var _option$customerName3;
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, props, " ", ((_option$customerName3 = option.customerName) === null || _option$customerName3 === void 0 ? void 0 : _option$customerName3.customerName) || 'N/A', " | ", option.serviceName);
-    },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, _extends({}, params, {
-      label: "Maintenance Number"
-    })),
-    onChange: (e, newValue) => handleChangeService(newValue),
-    inputValue: inputValue2,
-    onInputChange: (event, newInputValue) => {
-      setInputValue2(newInputValue);
-    },
-    filterOptions: (options, _ref20) => {
-      var inputValue = _ref20.inputValue;
-      return options.filter(option => {
-        var _option$customerName4, _option$serviceName;
-        return (((_option$customerName4 = option.customerName) === null || _option$customerName4 === void 0 || (_option$customerName4 = _option$customerName4.customerName) === null || _option$customerName4 === void 0 ? void 0 : _option$customerName4.toLowerCase()) || '').includes(inputValue.toLowerCase()) || (((_option$serviceName = option.serviceName) === null || _option$serviceName === void 0 ? void 0 : _option$serviceName.toLowerCase()) || '').includes(inputValue.toLowerCase());
-      });
-    },
     sx: {
       width: '100%',
       backgroundColor: 'white'
@@ -3464,14 +3330,9 @@ function ItemReturnUpdateForm() {
   })), reason !== 'Dotation' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     multiline: true,
+    disabled: true,
     label: "Employee Name",
     rows: 2,
     value: reference.referenceName,
@@ -3479,68 +3340,28 @@ function ItemReturnUpdateForm() {
       width: '100%',
       backgroundColor: 'white'
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    options: employee,
-    getOptionLabel: option => option.employeeName,
-    renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, props, option.employeeName),
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, _extends({}, params, {
-      label: "Employee Name"
-    })),
-    onChange: (e, newValue) => handleChangeEmployee(newValue ? newValue : ''),
+  })), reason === 'Supplier Return' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    multiline: true,
+    disabled: true,
+    label: "Linked Item Purchase (IP-) / Supplier",
+    rows: 2,
+    value: (reference === null || reference === void 0 ? void 0 : reference.referenceName) || '',
     sx: {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), reason !== 'Invoice' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  })) : reason !== 'Invoice' ? '' : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
-  }, reference !== null ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '80px',
-      alignItems: 'center'
-    }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     multiline: true,
+    disabled: true,
     label: "Invoice",
     rows: 2,
     value: reference.referenceName,
-    sx: {
-      width: '100%',
-      backgroundColor: 'white'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
-    title: "Clear",
-    placement: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    onClick: handleClear
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
-    style: {
-      color: '#202a5a'
-    }
-  })))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    options: invoice || [],
-    getOptionLabel: option => {
-      var _option$customerName5;
-      return option.invoiceNumber ? (((_option$customerName5 = option.customerName) === null || _option$customerName5 === void 0 ? void 0 : _option$customerName5.customerName) || '') + '/INV-' + String(option.invoiceNumber).padStart(6, '0') : '';
-    },
-    renderOption: (props, option) => {
-      var _option$customerName6;
-      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, props, ((_option$customerName6 = option.customerName) === null || _option$customerName6 === void 0 ? void 0 : _option$customerName6.customerName) || 'N/A', "/INV-", String(option.invoiceNumber).padStart(6, '0'));
-    },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, _extends({}, params, {
-      label: "Invoice"
-    })),
-    onChange: (e, newValue) => handleChangeInvoice(newValue),
     sx: {
       width: '100%',
       backgroundColor: 'white'
@@ -3560,10 +3381,7 @@ function ItemReturnUpdateForm() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     onClick: addItem
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, {
-    className: "btn1",
-    style: {
-      fontSize: '40px'
-    }
+    className: "btn1"
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
     className: "tableInfo10",
     style: {
@@ -3598,11 +3416,7 @@ function ItemReturnUpdateForm() {
     align: "left"
   }, "Item"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
     align: "left"
-  }, "Quantity"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    align: "left"
-  }, "QTY OUT"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("th", {
-    align: "left"
-  }, "Return"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, tableRows)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, "QTY OUT"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, tableRows)))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
@@ -3620,19 +3434,13 @@ function ItemReturnUpdateForm() {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer6",
     style: {
       width: '100%'
     }
-  }, "Save") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-    className: "btnCustomer6",
-    style: {
-      width: '100%',
-      textAlign: 'center'
-    }
-  }, "Saving...")))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, "Save")))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: openBack,
@@ -3652,7 +3460,7 @@ function ItemReturnUpdateForm() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3669,14 +3477,14 @@ function ItemReturnUpdateForm() {
     sx: {
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Do you want to stop making item out ? "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, "Do you want to stop making item return ? "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2",
     style: {
       color: 'red'
     }
   }, "Note :"), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2"
-  }, " If you stop making item out without saving, all your changes will be lost"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+  }, " If you stop making item return without saving, all your changes will be lost"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
@@ -3712,12 +3520,12 @@ function ItemReturnUpdateForm() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3751,12 +3559,12 @@ function ItemReturnUpdateForm() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -3785,12 +3593,12 @@ function ItemReturnUpdateForm() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3805,7 +3613,69 @@ function ItemReturnUpdateForm() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     onClick: handleCloseUpdate,
     className: "btnCustomer"
-  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay, {
+  }, "Close"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
+    open: open2,
+    onClose: handleCloseUpdateReason,
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(BlackTooltip, {
+    title: "Close",
+    placement: "left"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+    onClick: handleCloseUpdateReason,
+    style: {
+      position: 'relative',
+      float: 'right'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
+    style: {
+      color: '#202a5a'
+    }
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    id: "modal-modal-title",
+    variant: "h6",
+    component: "h2"
+  }, "Reason Of Updating"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
+    onSubmit: handleSubmit
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    container: true,
+    style: {
+      alignItems: 'center',
+      padding: '15px'
+    },
+    spacing: 2
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    required: true,
+    id: "reason",
+    name: "reason",
+    multiline: true,
+    rows: 4,
+    value: reason2,
+    onChange: e => setReason2(e.target.value),
+    label: "Comments",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    type: "submit",
+    className: "btnCustomer",
+    style: {
+      width: '100%'
+    }
+  }, "Save")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay, {
     anchor: "right",
     open: shopOpen,
     onClose: toggleShop,
@@ -3826,7 +3696,7 @@ function ItemReturnUpdateForm() {
     component: "div"
   }, "Select Item from Shop"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     onClick: toggleShop
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     display: "flex",
     mb: 2
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
@@ -3836,7 +3706,7 @@ function ItemReturnUpdateForm() {
     value: shopSearch,
     onChange: handleShopSearchChange,
     size: "small"
-  })), shopLoading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+  })), shopLoading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     sx: {
       flexGrow: 1,
       overflowY: 'auto',
@@ -3845,58 +3715,61 @@ function ItemReturnUpdateForm() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2
-  }, shopItems.map(item => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
-    item: true,
-    xs: 6,
-    key: item._id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
-    sx: {
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
-    component: "img",
-    height: "120",
-    image: item.data && item.contentType ? "data:".concat(item.contentType, ";base64,").concat(item.data) : undefined,
-    alt: item.itemName,
-    sx: {
-      objectFit: 'contain',
-      padding: '5px'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, {
-    sx: {
-      flexGrow: 1,
-      padding: '10px'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    variant: "subtitle2",
-    component: "div",
-    noWrap: true
-  }, item.itemName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    variant: "body2",
-    color: "text.secondary"
-  }, "FC ", ((item.itemSellingPrice || 0) * rate || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    variant: "body2",
-    color: "primary",
-    fontWeight: "bold"
-  }, "$ ", (item.itemSellingPrice || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    variant: "caption",
-    display: "block",
-    gutterBottom: true
-  }, "Stock: ", item.itemQuantity), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
-    variant: "contained",
-    size: "small",
-    fullWidth: true,
-    onClick: () => handleAddToItemReturn(item),
-    sx: {
-      marginTop: '5px'
-    }
-  }, "Add"))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+  }, shopItems.map(item => {
+    var _ref20, _item$itemSellingPric;
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .Ay, {
+      item: true,
+      xs: 6,
+      key: item._id
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
+      sx: {
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
+      component: "img",
+      height: "120",
+      image: item.data && item.contentType ? "data:".concat(item.contentType, ";base64,").concat(item.data) : undefined,
+      alt: item.itemName,
+      sx: {
+        objectFit: 'contain',
+        padding: '5px'
+      }
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+      sx: {
+        flexGrow: 1,
+        padding: '10px'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      variant: "subtitle2",
+      component: "div",
+      noWrap: true
+    }, item.itemName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      variant: "body2",
+      color: "text.secondary"
+    }, "FC ", (_ref20 = item.itemSellingPrice * rate) === null || _ref20 === void 0 ? void 0 : _ref20.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      variant: "body2",
+      color: "primary",
+      fontWeight: "bold"
+    }, "$ ", (_item$itemSellingPric = item.itemSellingPrice) === null || _item$itemSellingPric === void 0 ? void 0 : _item$itemSellingPric.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      variant: "caption",
+      display: "block",
+      gutterBottom: true
+    }, "Stock: ", item.itemQuantity), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, {
+      variant: "contained",
+      size: "small",
+      fullWidth: true,
+      onClick: () => handleAddToItemReturnUpdate(item),
+      sx: {
+        marginTop: '5px'
+      }
+    }, "Add"))));
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     display: "flex",
     justifyContent: "center",
     mt: 2
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
     count: shopTotalPages,
     page: shopPage,
     onChange: handleShopPageChange,
@@ -3904,7 +3777,7 @@ function ItemReturnUpdateForm() {
     color: "primary"
   })))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemReturnUpdateForm);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ItemReturnViewForm);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -3915,7 +3788,6 @@ function ItemReturnUpdateForm() {
 /***/ 88520
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SideMaintenance__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(69610);
@@ -4853,7 +4725,6 @@ var ItemFormView2 = _ref3 => {
 /***/ 87793
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(81385);
 /* harmony import */ var _mui_icons_material_ShoppingCartOutlined__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(42961);
@@ -5026,7 +4897,6 @@ var ItemThumbnail = _ref2 => {
 /***/ 44954
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _css_SidebarNew_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(15419);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(47767);
@@ -5113,86 +4983,9 @@ function SideMaintenance2() {
 
 /***/ },
 
-/***/ 83017
-(module) {
-
-/**
- * Canonical active-employee status helpers across all frontend dropdowns & pickers (Rule 203).
- *
- * Strictly includes ONLY employees with status === 'EMPLOYED' (case-insensitive).
- * Completely excludes RESIGN, FIRED, SUSPENDED, or blank/missing statuses.
- *
- * For Edit forms, pass currently saved employee ID(s)/name(s) via `preserveIdentifiers`
- * so historical records assigned to a now-resigned/fired employee remain editable without
- * losing their saved value.
- */
-
-function normalizeEmpToken(val) {
-  if (val === null || val === undefined) return '';
-  return String(val).trim().toUpperCase();
-}
-
-/**
- * Returns true ONLY when the employee's status is strictly EMPLOYED (case-insensitive).
- */
-function isActiveEmployee(emp) {
-  if (!emp || typeof emp !== 'object') return false;
-  var status = normalizeEmpToken(emp.status || emp.Status);
-  return status === 'EMPLOYED';
-}
-
-/**
- * Returns true when `emp` matches any preserved ID or name token (used on Edit forms).
- */
-function matchesPreservedEmployee(emp, preserveSet) {
-  if (!emp || !preserveSet || preserveSet.size === 0) return false;
-  var idToken = normalizeEmpToken(emp._id || emp.id || emp.idRow);
-  var nameToken = normalizeEmpToken(emp.employeeName || emp.employee || emp.name);
-  var codeToken = normalizeEmpToken(emp.employeeId);
-  return idToken && preserveSet.has(idToken) || nameToken && preserveSet.has(nameToken) || codeToken && preserveSet.has(codeToken);
-}
-
-/**
- * Filters an employee list to strictly EMPLOYED employees.
- * Optional `preserveIdentifiers` (array or single string/ID) keeps an already-assigned
- * historical employee visible in Edit forms only.
- */
-function filterActiveEmployees(list) {
-  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
-  if (!Array.isArray(list)) return [];
-  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
-  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
-  return list.filter(emp => isActiveEmployee(emp) || matchesPreservedEmployee(emp, preserveSet));
-}
-
-/**
- * Strictly active (EMPLOYED) technician check (Rule 27 + Rule 203).
- * When `preserveIdentifiers` is supplied (Edit forms), keeps the already-assigned technician
- * visible even if they later resigned or were fired.
- */
-function isActiveTechnician(emp) {
-  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
-  if (!emp || typeof emp !== 'object') return false;
-  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
-  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
-  if (matchesPreservedEmployee(emp, preserveSet)) return true;
-  if (!isActiveEmployee(emp)) return false;
-  var dept = normalizeEmpToken(emp.department);
-  var role = normalizeEmpToken(emp.employeeRole || emp.role || emp.Grade);
-  return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
-}
-module.exports = {
-  isActiveEmployee,
-  filterActiveEmployees,
-  isActiveTechnician
-};
-
-/***/ },
-
 /***/ 37402
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   R0: () => (/* binding */ normalizeAndValidatePhone),
 /* harmony export */   UM: () => (/* binding */ renderStatusBadge),
@@ -5559,7 +5352,6 @@ var normalizeAndValidatePhone = function normalizeAndValidatePhone(raw) {
 /***/ 33829
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
-"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {

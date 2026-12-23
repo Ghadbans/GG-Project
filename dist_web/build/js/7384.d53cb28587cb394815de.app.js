@@ -622,16 +622,20 @@ function ItemInformationVIew() {
     setCompleted = _useState58[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (loadingData2) {
+      var isSupRet = r => String((r === null || r === void 0 ? void 0 : r.reason) || '').trim().toLowerCase() === 'supplier return';
       var totalPosOut = posOut === null || posOut === void 0 ? void 0 : posOut.reduce((acc, row) => {
         return acc + row.items.reduce((sum, Item) => sum + parseFloat(Item.itemQty), 0);
       }, 0);
       var totalOut = itemOut === null || itemOut === void 0 ? void 0 : itemOut.reduce((acc, row) => {
         return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0);
       }, 0);
-      var totalReturn = itemReturn === null || itemReturn === void 0 ? void 0 : itemReturn.reduce((acc, row) => {
+      var totalInwardReturn = itemReturn === null || itemReturn === void 0 ? void 0 : itemReturn.filter(r => !isSupRet(r)).reduce((acc, row) => {
         return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0);
       }, 0);
-      var totalGeneralOut2 = Number(totalPosOut) + Number(totalOut) - totalReturn;
+      var totalSupplierReturnOut = itemReturn === null || itemReturn === void 0 ? void 0 : itemReturn.filter(r => isSupRet(r)).reduce((acc, row) => {
+        return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0);
+      }, 0);
+      var totalGeneralOut2 = Number(totalPosOut) + Number(totalOut) + Number(totalSupplierReturnOut) - Number(totalInwardReturn);
       var totalPurchase2 = itemPurchase === null || itemPurchase === void 0 ? void 0 : itemPurchase.reduce((acc, row) => {
         return acc + row.items.reduce((sum, Item) => sum + parseFloat(Item.itemQty), 0);
       }, 0);
@@ -2190,46 +2194,67 @@ function ItemInformationVIew() {
         border: '1px solid #DDD',
         backgroundColor: '#e8f7fe'
       }
-    }, " Qty"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, newArray3.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
-      key: row._id
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'left',
-        width: '60px'
-      }
-    }, row.outNumber), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'left',
-        width: '30px',
-        borderLeft: '1px solid #DDD'
-      }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_41___default()(row.itemOutDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'left',
-        width: '100px',
-        borderLeft: '1px solid #DDD'
-      }
-    }, row.reason), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'left',
-        width: '200px',
-        borderLeft: '1px solid #DDD'
-      }
-    }, row.reason === 'Project' ? (_row$reference4 => {
-      var proj = projectsList.find(p => {
-        var _row$reference3;
-        return p._id === ((_row$reference3 = row.reference) === null || _row$reference3 === void 0 ? void 0 : _row$reference3._id);
-      });
-      return proj ? "P-".concat(String(proj.projectNumber).padStart(6, '0'), " / ").concat(((_row$reference4 = row.reference) === null || _row$reference4 === void 0 ? void 0 : _row$reference4.referenceName) || '') : row.reference !== undefined ? row.reference.referenceName : '';
-    })() : row.reference !== undefined ? row.reference.referenceName : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'left',
-        width: '40px',
-        borderLeft: '1px solid #DDD'
-      }
-    }, row.itemsQtyArray.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-      key: i
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, Item.newItemOut))))))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+    }, " Qty"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, newArray3.map(row => {
+      var _row$reference3;
+      var isSupRet = String(row.reason || '').trim().toLowerCase() === 'supplier return';
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
+        key: row._id,
+        style: isSupRet ? {
+          backgroundColor: '#fff7ed'
+        } : undefined
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'left',
+          width: '60px'
+        }
+      }, row.outNumber), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'left',
+          width: '30px',
+          borderLeft: '1px solid #DDD'
+        }
+      }, dayjs__WEBPACK_IMPORTED_MODULE_41___default()(row.itemOutDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'left',
+          width: '130px',
+          borderLeft: '1px solid #DDD'
+        }
+      }, isSupRet ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+        style: {
+          display: 'inline-block',
+          padding: '2px 7px',
+          borderRadius: '10px',
+          backgroundColor: '#fee2e2',
+          color: '#b91c1c',
+          fontWeight: 700,
+          fontSize: '10px'
+        }
+      }, "SUPPLIER RETURN") : row.reason), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'left',
+          width: '200px',
+          borderLeft: '1px solid #DDD'
+        }
+      }, isSupRet ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, row.linkedPurchaseRef || ((_row$reference3 = row.reference) === null || _row$reference3 === void 0 ? void 0 : _row$reference3.referenceName) || ''), row.linkedPurchaseRef && row.supplierName ? " / ".concat(row.supplierName) : '', row.description ? " \u2014 ".concat(row.description) : '') : row.reason === 'Project' ? (_row$reference5 => {
+        var proj = projectsList.find(p => {
+          var _row$reference4;
+          return p._id === ((_row$reference4 = row.reference) === null || _row$reference4 === void 0 ? void 0 : _row$reference4._id);
+        });
+        return proj ? "P-".concat(String(proj.projectNumber).padStart(6, '0'), " / ").concat(((_row$reference5 = row.reference) === null || _row$reference5 === void 0 ? void 0 : _row$reference5.referenceName) || '') : row.reference !== undefined ? row.reference.referenceName : '';
+      })() : row.reference !== undefined ? row.reference.referenceName : ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'left',
+          width: '55px',
+          borderLeft: '1px solid #DDD'
+        }
+      }, row.itemsQtyArray.map((Item, i) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+        key: i,
+        style: isSupRet ? {
+          color: '#b91c1c',
+          fontWeight: 700
+        } : undefined
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, isSupRet ? "-".concat(Item.newItemOut) : Item.newItemOut)))));
+    })))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_lab__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
       value: "5",
       sx: {
         height: 'calc(100vh - 230px)',

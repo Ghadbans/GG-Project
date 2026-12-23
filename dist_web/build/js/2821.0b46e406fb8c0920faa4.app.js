@@ -895,8 +895,12 @@ function SupplierViewInformation() {
     setItemPurchase = _useState10[1];
   var _useState11 = (0,react.useState)([]),
     _useState12 = SupplierViewInformation_slicedToArray(_useState11, 2),
-    projectsList = _useState12[0],
-    setProjectsList = _useState12[1];
+    supplierReturns = _useState12[0],
+    setSupplierReturns = _useState12[1];
+  var _useState13 = (0,react.useState)([]),
+    _useState14 = SupplierViewInformation_slicedToArray(_useState13, 2),
+    projectsList = _useState14[0],
+    setProjectsList = _useState14[1];
   (0,react.useEffect)(() => {
     var fetchProjects = /*#__PURE__*/function () {
       var _ref15 = SupplierViewInformation_asyncToGenerator(function* () {
@@ -950,6 +954,7 @@ function SupplierViewInformation() {
   };
   (0,react.useEffect)(() => {
     setItemPurchase([]);
+    setSupplierReturns([]);
     var handleFetch = /*#__PURE__*/function () {
       var _ref16 = SupplierViewInformation_asyncToGenerator(function* () {
         if (!item || item.length === 0) return;
@@ -957,11 +962,20 @@ function SupplierViewInformation() {
         var supplierStore = (currentSupplier === null || currentSupplier === void 0 ? void 0 : currentSupplier.storeName) || StoreName || '';
         var supplierShort = (currentSupplier === null || currentSupplier === void 0 ? void 0 : currentSupplier.supplierName) || '';
         try {
-          var _resItemPurchase$data;
-          var resItemPurchase = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true&supplierId=").concat(id, "&supplierName=").concat(encodeURIComponent(supplierStore), "&shortName=").concat(encodeURIComponent(supplierShort)));
+          var _resItemPurchase$data, _resSupplierReturns$d;
+          var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true&supplierId=").concat(id, "&supplierName=").concat(encodeURIComponent(supplierStore), "&shortName=").concat(encodeURIComponent(supplierShort))), axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemReturn?reason=").concat(encodeURIComponent('Supplier Return'), "&supplierId=").concat(encodeURIComponent(id), "&supplierName=").concat(encodeURIComponent(supplierStore))).catch(() => ({
+              data: {
+                data: []
+              }
+            }))]),
+            _yield$Promise$all2 = SupplierViewInformation_slicedToArray(_yield$Promise$all, 2),
+            resItemPurchase = _yield$Promise$all2[0],
+            resSupplierReturns = _yield$Promise$all2[1];
           var formatDate = Array.isArray((_resItemPurchase$data = resItemPurchase.data) === null || _resItemPurchase$data === void 0 ? void 0 : _resItemPurchase$data.data) ? resItemPurchase.data.data : [];
           var filteredData = formatDate.filter(data => isMatchingSupplier(data));
           setItemPurchase(filteredData.reverse());
+          var rawSupReturns = Array.isArray((_resSupplierReturns$d = resSupplierReturns.data) === null || _resSupplierReturns$d === void 0 ? void 0 : _resSupplierReturns$d.data) ? resSupplierReturns.data.data : [];
+          setSupplierReturns(rawSupReturns);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -996,26 +1010,26 @@ function SupplierViewInformation() {
   var handleCloseMenu = () => {
     setAnchorEl(null);
   };
-  var _useState13 = (0,react.useState)(1),
-    _useState14 = SupplierViewInformation_slicedToArray(_useState13, 2),
-    show = _useState14[0],
-    setShow = _useState14[1];
+  var _useState15 = (0,react.useState)(1),
+    _useState16 = SupplierViewInformation_slicedToArray(_useState15, 2),
+    show = _useState16[0],
+    setShow = _useState16[1];
   var handleShow = e => {
     setShow(e);
     setAnchorEl(null);
   };
-  var _useState15 = (0,react.useState)(""),
-    _useState16 = SupplierViewInformation_slicedToArray(_useState15, 2),
-    reason = _useState16[0],
-    setReason = _useState16[1];
-  var _useState17 = (0,react.useState)([]),
+  var _useState17 = (0,react.useState)(""),
     _useState18 = SupplierViewInformation_slicedToArray(_useState17, 2),
-    Comments1 = _useState18[0],
-    setComments = _useState18[1];
+    reason = _useState18[0],
+    setReason = _useState18[1];
   var _useState19 = (0,react.useState)([]),
     _useState20 = SupplierViewInformation_slicedToArray(_useState19, 2),
-    notification = _useState20[0],
-    setNotification = _useState20[1];
+    Comments1 = _useState20[0],
+    setComments = _useState20[1];
+  var _useState21 = (0,react.useState)([]),
+    _useState22 = SupplierViewInformation_slicedToArray(_useState21, 2),
+    notification = _useState22[0],
+    setNotification = _useState22[1];
   (0,react.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref17 = SupplierViewInformation_asyncToGenerator(function* () {
@@ -1047,26 +1061,26 @@ function SupplierViewInformation() {
     reason
   };
   {/** Loading Start */}
-  var _useState21 = (0,react.useState)(false),
-    _useState22 = SupplierViewInformation_slicedToArray(_useState21, 2),
-    loading = _useState22[0],
-    setLoading = _useState22[1];
   var _useState23 = (0,react.useState)(false),
     _useState24 = SupplierViewInformation_slicedToArray(_useState23, 2),
-    loadingOpenModal = _useState24[0],
-    setLoadingOpenModal = _useState24[1];
+    loading = _useState24[0],
+    setLoading = _useState24[1];
   var _useState25 = (0,react.useState)(false),
     _useState26 = SupplierViewInformation_slicedToArray(_useState25, 2),
-    ErrorOpenModal = _useState26[0],
-    setErrorOpenModal = _useState26[1];
+    loadingOpenModal = _useState26[0],
+    setLoadingOpenModal = _useState26[1];
   var _useState27 = (0,react.useState)(false),
     _useState28 = SupplierViewInformation_slicedToArray(_useState27, 2),
-    loadingOpenModalPicture = _useState28[0],
-    setLoadingOpenModalPicture = _useState28[1];
+    ErrorOpenModal = _useState28[0],
+    setErrorOpenModal = _useState28[1];
   var _useState29 = (0,react.useState)(false),
     _useState30 = SupplierViewInformation_slicedToArray(_useState29, 2),
-    loadingOpenModalDelete = _useState30[0],
-    setLoadingOpenModalDelete = _useState30[1];
+    loadingOpenModalPicture = _useState30[0],
+    setLoadingOpenModalPicture = _useState30[1];
+  var _useState31 = (0,react.useState)(false),
+    _useState32 = SupplierViewInformation_slicedToArray(_useState31, 2),
+    loadingOpenModalDelete = _useState32[0],
+    setLoadingOpenModalDelete = _useState32[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1146,18 +1160,18 @@ function SupplierViewInformation() {
     setValue3(changeValue);
     localStorage.setItem('TabSupplierView', changeValue);
   };
-  var _useState31 = (0,react.useState)(''),
-    _useState32 = SupplierViewInformation_slicedToArray(_useState31, 2),
-    search = _useState32[0],
-    setSearch = _useState32[1];
   var _useState33 = (0,react.useState)(''),
     _useState34 = SupplierViewInformation_slicedToArray(_useState33, 2),
-    search4 = _useState34[0],
-    setSearch4 = _useState34[1];
-  var _useState35 = (0,react.useState)({}),
+    search = _useState34[0],
+    setSearch = _useState34[1];
+  var _useState35 = (0,react.useState)(''),
     _useState36 = SupplierViewInformation_slicedToArray(_useState35, 2),
-    expandedItemGroups = _useState36[0],
-    setExpandedItemGroups = _useState36[1];
+    search4 = _useState36[0],
+    setSearch4 = _useState36[1];
+  var _useState37 = (0,react.useState)({}),
+    _useState38 = SupplierViewInformation_slicedToArray(_useState37, 2),
+    expandedItemGroups = _useState38[0],
+    setExpandedItemGroups = _useState38[1];
   var toggleItemGroup = groupKey => {
     setExpandedItemGroups(prev => _objectSpread(_objectSpread({}, prev), {}, {
       [groupKey]: !prev[groupKey]
@@ -1189,18 +1203,18 @@ function SupplierViewInformation() {
   var toggleDrawer = () => {
     setSideBar(!sideBar);
   };
-  var _useState37 = (0,react.useState)(false),
-    _useState38 = SupplierViewInformation_slicedToArray(_useState37, 2),
-    openView = _useState38[0],
-    setOpenView = _useState38[1];
-  var _useState39 = (0,react.useState)(null),
+  var _useState39 = (0,react.useState)(false),
     _useState40 = SupplierViewInformation_slicedToArray(_useState39, 2),
-    idView = _useState40[0],
-    setIdView = _useState40[1];
+    openView = _useState40[0],
+    setOpenView = _useState40[1];
   var _useState41 = (0,react.useState)(null),
     _useState42 = SupplierViewInformation_slicedToArray(_useState41, 2),
-    itemPurchaseView = _useState42[0],
-    setItemPurchaseView = _useState42[1];
+    idView = _useState42[0],
+    setIdView = _useState42[1];
+  var _useState43 = (0,react.useState)(null),
+    _useState44 = SupplierViewInformation_slicedToArray(_useState43, 2),
+    itemPurchaseView = _useState44[0],
+    setItemPurchaseView = _useState44[1];
   var handleOpenView = id => {
     setOpenView(true);
     setIdView(id);
@@ -1304,6 +1318,28 @@ function SupplierViewInformation() {
       }
       grp.entries.push(entry);
     });
+
+    // Rule 204: Map supplier returns by item groupKey so ITEM-SUMMARY shows net qty & returned qty
+    var returnedByGroupKey = new Map();
+    (supplierReturns || []).forEach(ret => {
+      (Array.isArray(ret === null || ret === void 0 ? void 0 : ret.itemsQtyArray) ? ret.itemsQtyArray : []).forEach(line => {
+        var q = parseFloat(line === null || line === void 0 ? void 0 : line.newItemOut) || 0;
+        if (q <= 0) return;
+        var dName = getItemDisplayName(line) || line.newDescription || '';
+        var iId = getItemId(line);
+        var cleanId = iId && String(iId).trim() && String(iId).trim() !== 'null' && String(iId).trim() !== 'undefined' ? String(iId).trim() : '';
+        var gKey = cleanId ? "id:".concat(cleanId) : "name:".concat(normKey(dName), "|desc:").concat(normKey(line.itemDescription || ''));
+        var prev = returnedByGroupKey.get(gKey) || {
+          qty: 0,
+          usd: 0,
+          fc: 0
+        };
+        prev.qty = round2(prev.qty + q);
+        prev.usd = round2(prev.usd + (parseFloat(line.returnTotalUSD !== undefined ? line.returnTotalUSD : line.returnAmountUSD) || 0));
+        prev.fc = round2(prev.fc + (parseFloat(line.returnAmountFC) || 0));
+        returnedByGroupKey.set(gKey, prev);
+      });
+    });
     return Array.from(groupMap.values()).map(grp => {
       var _sortedEntries$;
       var sortedEntries = grp.entries.slice().sort((a, b) => {
@@ -1315,12 +1351,25 @@ function SupplierViewInformation() {
       var totalAmountFC = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmountFC) || 0), 0));
       var totalAmountUSD = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmount) || 0), 0));
       var totalConvertedUSD = round2(sortedEntries.reduce((s, e) => s + (e.fcConvertToUsdTotal !== undefined ? parseFloat(e.fcConvertToUsdTotal) || 0 : parseFloat(e.totalAmount) || 0), 0));
+      var retStats = returnedByGroupKey.get(grp.groupKey) || {
+        qty: 0,
+        usd: 0,
+        fc: 0
+      };
+      var returnedQty = retStats.qty;
+      var returnedUSD = retStats.usd;
+      var netQty = Math.max(0, round2(totalQty - returnedQty));
+      var netConvertedUSD = Math.max(0, round2(totalConvertedUSD - returnedUSD));
       var latestPrice = parseFloat(((_sortedEntries$ = sortedEntries[0]) === null || _sortedEntries$ === void 0 ? void 0 : _sortedEntries$.itemRate) || 0);
       var weightedAvgPrice = totalQty > 0 ? round2(totalConvertedUSD / totalQty) : latestPrice;
       return _objectSpread(_objectSpread({}, grp), {}, {
         entries: sortedEntries,
         entryCount: sortedEntries.length,
         totalQty,
+        returnedQty,
+        returnedUSD,
+        netQty,
+        netConvertedUSD,
         latestPrice,
         avgPrice: weightedAvgPrice,
         totalAmountFC,
@@ -1339,9 +1388,11 @@ function SupplierViewInformation() {
       open = _React$useState8[0],
       setOpen = _React$useState8[1];
     var totalVal = row.totalUSD !== undefined ? row.totalUSD : row.total || 0;
+    var returnedVal = parseFloat(row.returnedAmountUSD || 0);
+    var netTotalVal = Math.max(0, totalVal - returnedVal);
     var paidVal = (row.payments || []).reduce((sum, p) => sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || 1)), 0);
-    var unpaidVal = Math.max(0, totalVal - paidVal);
-    var displayTotal = totalVal;
+    var unpaidVal = Math.max(0, netTotalVal - paidVal);
+    var displayTotal = netTotalVal;
     if (((_row$status = row.status) === null || _row$status === void 0 ? void 0 : _row$status.toLowerCase()) === 'partially-paid') {
       if (filterPaid === 'paid') {
         displayTotal = paidVal;
@@ -1400,7 +1451,13 @@ function SupplierViewInformation() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, "$", displayTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement("td", {
+    }, /*#__PURE__*/react.createElement("div", null, "$", displayTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), returnedVal > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '10px',
+        color: '#b91c1c',
+        fontWeight: 700
+      }
+    }, "Ret: -$", returnedVal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react.createElement("td", {
       align: "left",
       style: {
         textAlign: 'left',
@@ -1524,10 +1581,10 @@ function SupplierViewInformation() {
       }, row3.fcConvertToUsdTotal !== undefined ? parseFloat(row3.fcConvertToUsdTotal).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',') : 0)));
     }))))))));
   }
-  var _useState43 = (0,react.useState)('all'),
-    _useState44 = SupplierViewInformation_slicedToArray(_useState43, 2),
-    filterPaid = _useState44[0],
-    setFilterPaid = _useState44[1];
+  var _useState45 = (0,react.useState)('all'),
+    _useState46 = SupplierViewInformation_slicedToArray(_useState45, 2),
+    filterPaid = _useState46[0],
+    setFilterPaid = _useState46[1];
   var handleFilterChange = status => {
     setFilterPaid(status);
   };
@@ -1560,31 +1617,31 @@ function SupplierViewInformation() {
   }, 0);
 
   // --- Supplier Statement States & Calculations ---
-  var _useState45 = (0,react.useState)('Year'),
-    _useState46 = SupplierViewInformation_slicedToArray(_useState45, 2),
-    selectOptions = _useState46[0],
-    setSelectOptions = _useState46[1];
-  var _useState47 = (0,react.useState)(() => {
+  var _useState47 = (0,react.useState)('Year'),
+    _useState48 = SupplierViewInformation_slicedToArray(_useState47, 2),
+    selectOptions = _useState48[0],
+    setSelectOptions = _useState48[1];
+  var _useState49 = (0,react.useState)(() => {
       var stored = localStorage.getItem('StartDateSupplierStatement');
       return stored ? new Date(JSON.parse(stored)) : new Date();
     }),
-    _useState48 = SupplierViewInformation_slicedToArray(_useState47, 2),
-    startDate = _useState48[0],
-    setStartDate = _useState48[1];
-  var _useState49 = (0,react.useState)(() => {
+    _useState50 = SupplierViewInformation_slicedToArray(_useState49, 2),
+    startDate = _useState50[0],
+    setStartDate = _useState50[1];
+  var _useState51 = (0,react.useState)(() => {
       var stored = localStorage.getItem('FromDateSupplierStatement');
       return stored ? new Date(JSON.parse(stored)) : new Date(new Date().getFullYear(), 0, 1);
     }),
-    _useState50 = SupplierViewInformation_slicedToArray(_useState49, 2),
-    fromDate = _useState50[0],
-    setFromDate = _useState50[1];
-  var _useState51 = (0,react.useState)(() => {
+    _useState52 = SupplierViewInformation_slicedToArray(_useState51, 2),
+    fromDate = _useState52[0],
+    setFromDate = _useState52[1];
+  var _useState53 = (0,react.useState)(() => {
       var stored = localStorage.getItem('EndDateSupplierStatement');
       return stored ? new Date(JSON.parse(stored)) : new Date();
     }),
-    _useState52 = SupplierViewInformation_slicedToArray(_useState51, 2),
-    endDate = _useState52[0],
-    setEndDate = _useState52[1];
+    _useState54 = SupplierViewInformation_slicedToArray(_useState53, 2),
+    endDate = _useState54[0],
+    setEndDate = _useState54[1];
   var handleChangeDate = date => {
     setStartDate(date);
     localStorage.setItem('StartDateSupplierStatement', JSON.stringify(date));
@@ -1846,43 +1903,66 @@ function SupplierViewInformation() {
     if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(st)) return false;
     return isMatchingSupplier(p);
   }).sort((a, b) => new Date(a.itemPurchaseDate) - new Date(b.itemPurchaseDate));
+  var sortedSupplierReturns = [...(supplierReturns || [])].filter(r => String((r === null || r === void 0 ? void 0 : r.reason) || '').trim().toLowerCase() === 'supplier return').sort((a, b) => new Date(a.itemOutDate) - new Date(b.itemOutDate));
   var openingBalanceTotal = 0;
   var periodPurchases = [];
+  var periodReturns = [];
   if (selectOptions === 'Year') {
-    openingBalanceTotal = sortedPurchases.filter(p => new Date(p.itemPurchaseDate).getFullYear() < transactionYears).reduce((acc, p) => {
+    var prePurchaseBal = sortedPurchases.filter(p => new Date(p.itemPurchaseDate).getFullYear() < transactionYears).reduce((acc, p) => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
       var pPaid = Array.isArray(p.payments) && p.payments.length > 0 ? p.payments.reduce((sum, pay) => sum + (parseFloat(pay.totalUSD) || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) : (p.status || '').toLowerCase() === 'paid' ? pTotal : 0;
       return acc + Math.max(0, pTotal - pPaid);
     }, 0);
+    var preReturnCredit = sortedSupplierReturns.filter(r => new Date(r.itemOutDate).getFullYear() < transactionYears).reduce((acc, r) => acc + (parseFloat(r.returnTotalUSD) || 0), 0);
+    openingBalanceTotal = Math.max(0, prePurchaseBal - preReturnCredit);
     periodPurchases = sortedPurchases.filter(p => new Date(p.itemPurchaseDate).getFullYear() === transactionYears);
+    periodReturns = sortedSupplierReturns.filter(r => new Date(r.itemOutDate).getFullYear() === transactionYears);
   } else if (selectOptions === 'Custom') {
     var startCustom = dayjs_min_default()(fromDate).startOf('day');
     var endCustom = dayjs_min_default()(endDate).endOf('day');
-    openingBalanceTotal = sortedPurchases.filter(p => dayjs_min_default()(p.itemPurchaseDate).isBefore(startCustom)).reduce((acc, p) => {
+    var _prePurchaseBal = sortedPurchases.filter(p => dayjs_min_default()(p.itemPurchaseDate).isBefore(startCustom)).reduce((acc, p) => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
       var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
       return acc + Math.max(0, pTotal - pPaid);
     }, 0);
+    var _preReturnCredit = sortedSupplierReturns.filter(r => dayjs_min_default()(r.itemOutDate).isBefore(startCustom)).reduce((acc, r) => acc + (parseFloat(r.returnTotalUSD) || 0), 0);
+    openingBalanceTotal = Math.max(0, _prePurchaseBal - _preReturnCredit);
     periodPurchases = sortedPurchases.filter(p => {
       var d = dayjs_min_default()(p.itemPurchaseDate);
+      return (d.isAfter(startCustom) || d.isSame(startCustom, 'day')) && (d.isBefore(endCustom) || d.isSame(endCustom, 'day'));
+    });
+    periodReturns = sortedSupplierReturns.filter(r => {
+      var d = dayjs_min_default()(r.itemOutDate);
       return (d.isAfter(startCustom) || d.isSame(startCustom, 'day')) && (d.isBefore(endCustom) || d.isSame(endCustom, 'day'));
     });
   } else if (selectOptions === 'All Outstanding') {
     openingBalanceTotal = 0;
     periodPurchases = sortedPurchases.filter(p => {
       var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
-      return pTotal - pPaid > 0.01;
+      var pRet = parseFloat(p.returnedAmountUSD || 0);
+      var pNet = Math.max(0, pTotal - pRet);
+      var pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
+      return pNet - pPaid > 0.01;
+    });
+    var outIpIds = new Set(periodPurchases.map(p => String(p._id)));
+    periodReturns = sortedSupplierReturns.filter(r => {
+      var _r$reference;
+      return outIpIds.has(String(r.linkedPurchaseId || ((_r$reference = r.reference) === null || _r$reference === void 0 ? void 0 : _r$reference._id) || ''));
     });
   } else {
     // All
     openingBalanceTotal = 0;
     periodPurchases = sortedPurchases;
+    periodReturns = sortedSupplierReturns;
   }
-  var invoicePurchasedTotal = periodPurchases.reduce((sum, p) => sum + parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0), 0);
+  var grossPurchasedTotal = periodPurchases.reduce((sum, p) => sum + parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0), 0);
+  var periodReturnsTotal = periodReturns.reduce((sum, r) => sum + (parseFloat(r.returnTotalUSD) || 0), 0);
+  var invoicePurchasedTotal = Math.max(0, grossPurchasedTotal - periodReturnsTotal);
   var paymentPaidTotal = periodPurchases.reduce((sum, p) => {
     var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+    var pRet = parseFloat(p.returnedAmountUSD || 0);
+    var pNet = Math.max(0, pTotal - pRet);
+    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
     return sum + pPaid;
   }, 0);
   var totalBalanceDue = openingBalanceTotal + invoicePurchasedTotal - paymentPaidTotal;
@@ -1899,23 +1979,57 @@ function SupplierViewInformation() {
       balance: openingBalanceTotal
     });
   }
-  periodPurchases.forEach(p => {
-    var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
-    currentRunningBalance = currentRunningBalance + pTotal - pPaid;
-    statementRows.push({
-      _id: p._id,
-      isOpening: false,
-      date: p.itemPurchaseDate,
-      itemPurchaseNumber: p.itemPurchaseNumber,
-      transaction: "IP-".concat(String(p.itemPurchaseNumber).padStart(6, '0')),
-      details: formatStatementDetails(p),
-      purchaseAmount: pTotal,
-      paidAmount: pPaid,
-      balance: currentRunningBalance,
-      status: p.status,
-      payments: p.payments
-    });
+
+  // Rule 204: Interleave Purchases & Supplier Returns chronologically
+  var mergedEvents = [...periodPurchases.map(p => ({
+    kind: 'purchase',
+    date: new Date(p.itemPurchaseDate || 0).getTime(),
+    doc: p
+  })), ...periodReturns.map(r => ({
+    kind: 'return',
+    date: new Date(r.itemOutDate || 0).getTime(),
+    doc: r
+  }))].sort((a, b) => a.date - b.date);
+  mergedEvents.forEach(ev => {
+    if (ev.kind === 'purchase') {
+      var p = ev.doc;
+      var pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
+      var pRet = parseFloat(p.returnedAmountUSD || 0);
+      var pNet = Math.max(0, pTotal - pRet);
+      var pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || parseFloat(pay.amount || 0) + parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
+      currentRunningBalance = currentRunningBalance + pTotal - pPaid;
+      statementRows.push({
+        _id: p._id,
+        isOpening: false,
+        isSupplierReturn: false,
+        date: p.itemPurchaseDate,
+        itemPurchaseNumber: p.itemPurchaseNumber,
+        transaction: "IP-".concat(String(p.itemPurchaseNumber).padStart(6, '0')),
+        details: formatStatementDetails(p),
+        purchaseAmount: pTotal,
+        paidAmount: pPaid,
+        balance: currentRunningBalance,
+        status: p.status,
+        payments: p.payments
+      });
+    } else {
+      var r = ev.doc;
+      var retAmt = parseFloat(r.returnTotalUSD) || 0;
+      currentRunningBalance = currentRunningBalance - retAmt;
+      var rNum = "R-".concat(String(r.outNumber || '').padStart(4, '0'));
+      var ipRef = r.linkedPurchaseRef || (r.linkedPurchaseNumber ? "IP-".concat(String(r.linkedPurchaseNumber).padStart(6, '0')) : '');
+      statementRows.push({
+        _id: r._id,
+        isOpening: false,
+        isSupplierReturn: true,
+        date: r.itemOutDate,
+        transaction: rNum,
+        details: "Supplier Return".concat(ipRef ? " -> ".concat(ipRef) : '').concat(r.description ? " (".concat(r.description, ")") : ''),
+        purchaseAmount: -retAmt,
+        paidAmount: 0,
+        balance: currentRunningBalance
+      });
+    }
   });
   if (isMobile) {
     var activeSupplier = (supplier || []).find(row => row._id === id) || null;
@@ -3019,7 +3133,13 @@ function SupplierViewInformation() {
           textAlign: 'center',
           fontWeight: 700
         }
-      }, group.totalQty, " ", group.unitStr), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("div", null, group.netQty, " ", group.unitStr), group.returnedQty > 0 && /*#__PURE__*/react.createElement("div", {
+        style: {
+          fontSize: '10px',
+          color: '#b91c1c',
+          fontWeight: 600
+        }
+      }, "Bought: ", group.totalQty, " | Ret: -", group.returnedQty)), /*#__PURE__*/react.createElement("td", {
         style: {
           border: '1px solid #DDD',
           textAlign: 'right'
@@ -3046,7 +3166,13 @@ function SupplierViewInformation() {
           fontWeight: 700,
           color: '#093170'
         }
-      }, "$", fmtNum(group.totalConvertedUSD))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("div", null, "$", fmtNum(group.netConvertedUSD)), group.returnedUSD > 0 && /*#__PURE__*/react.createElement("div", {
+        style: {
+          fontSize: '10px',
+          color: '#b91c1c',
+          fontWeight: 600
+        }
+      }, "Ret: -$", fmtNum(group.returnedUSD)))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
         colSpan: 7,
         style: {
           padding: 0,
@@ -3466,6 +3592,8 @@ function SupplierViewInformation() {
         backgroundColor: '#fffde7',
         fontStyle: 'italic',
         fontWeight: 'bold'
+      } : sRow.isSupplierReturn ? {
+        backgroundColor: '#f0fdf4'
       } : {}
     }, /*#__PURE__*/react.createElement("td", {
       style: {
@@ -3478,7 +3606,12 @@ function SupplierViewInformation() {
         padding: '8px 10px',
         border: '1px solid #DDD'
       }
-    }, !sRow.isOpening ? /*#__PURE__*/react.createElement("span", {
+    }, sRow.isSupplierReturn ? /*#__PURE__*/react.createElement("span", {
+      style: {
+        color: '#15803d',
+        fontWeight: 'bold'
+      }
+    }, sRow.transaction) : !sRow.isOpening ? /*#__PURE__*/react.createElement("span", {
       onClick: () => handleOpenView(sRow._id),
       style: {
         color: '#30368a',
@@ -3495,9 +3628,11 @@ function SupplierViewInformation() {
       style: {
         padding: '8px 10px',
         border: '1px solid #DDD',
-        textAlign: 'right'
+        textAlign: 'right',
+        color: sRow.purchaseAmount < 0 ? '#15803d' : undefined,
+        fontWeight: sRow.purchaseAmount < 0 ? 700 : undefined
       }
-    }, sRow.purchaseAmount > 0 ? "$".concat(sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '-'), /*#__PURE__*/react.createElement("td", {
+    }, sRow.purchaseAmount > 0 ? "".concat(sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : sRow.purchaseAmount < 0 ? "-".concat(Math.abs(sRow.purchaseAmount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '-'), /*#__PURE__*/react.createElement("td", {
       style: {
         padding: '8px 10px',
         border: '1px solid #DDD',
@@ -3751,6 +3886,8 @@ function SupplierViewInformation() {
         backgroundColor: '#fffde7',
         fontStyle: 'italic',
         fontWeight: 'bold'
+      } : sRow.isSupplierReturn ? {
+        backgroundColor: '#f0fdf4'
       } : {}
     }, /*#__PURE__*/react.createElement("td", {
       style: {
@@ -3761,7 +3898,8 @@ function SupplierViewInformation() {
     }, dayjs_min_default()(sRow.date).format('DD/MM/YYYY')), /*#__PURE__*/react.createElement("td", {
       style: {
         padding: '6px 8px',
-        border: '1px solid #000'
+        border: '1px solid #000',
+        fontWeight: sRow.isSupplierReturn ? 'bold' : undefined
       }
     }, sRow.transaction), /*#__PURE__*/react.createElement("td", {
       style: {
@@ -3772,9 +3910,10 @@ function SupplierViewInformation() {
       style: {
         padding: '6px 8px',
         border: '1px solid #000',
-        textAlign: 'right'
+        textAlign: 'right',
+        color: sRow.purchaseAmount < 0 ? '#15803d' : undefined
       }
-    }, sRow.purchaseAmount > 0 ? "$".concat(sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '-'), /*#__PURE__*/react.createElement("td", {
+    }, sRow.purchaseAmount > 0 ? "".concat(sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : sRow.purchaseAmount < 0 ? "-".concat(Math.abs(sRow.purchaseAmount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '-'), /*#__PURE__*/react.createElement("td", {
       style: {
         padding: '6px 8px',
         border: '1px solid #000',

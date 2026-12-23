@@ -48,6 +48,10 @@ const itemPurchaseSchema = new Schema(
       }
     ],
     totalAmountFC: { type: String },
+    // Rule 204: Linked Supplier Return deduction summary (original items[] and totalUSD preserved intact)
+    returnedAmountUSD: { type: Number, default: 0 },
+    returnedAmountFC: { type: Number, default: 0 },
+    returnedItems: { type: Array, default: [] },
     branchId: { type: String, default: 'HQ' } },
   {
     collection: "itemPurchase"

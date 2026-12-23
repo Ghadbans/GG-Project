@@ -319,10 +319,12 @@ function ItemInformationVIew() {
 
   useEffect(() => {
     if (loadingData2) {
+      const isSupRet = (r) => String(r?.reason || '').trim().toLowerCase() === 'supplier return';
       const totalPosOut = posOut?.reduce((acc, row) => { return acc + row.items.reduce((sum, Item) => sum + parseFloat(Item.itemQty), 0) }, 0)
       const totalOut = itemOut?.reduce((acc, row) => { return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0) }, 0)
-      const totalReturn = itemReturn?.reduce((acc, row) => { return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0) }, 0)
-      const totalGeneralOut2 = (Number(totalPosOut) + Number(totalOut)) - totalReturn
+      const totalInwardReturn = itemReturn?.filter((r) => !isSupRet(r)).reduce((acc, row) => { return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0) }, 0)
+      const totalSupplierReturnOut = itemReturn?.filter((r) => isSupRet(r)).reduce((acc, row) => { return acc + row.itemsQtyArray.reduce((sum, Item) => sum + parseFloat(Item.newItemOut), 0) }, 0)
+      const totalGeneralOut2 = (Number(totalPosOut) + Number(totalOut) + Number(totalSupplierReturnOut)) - Number(totalInwardReturn)
       const totalPurchase2 = itemPurchase?.reduce((acc, row) => { return acc + row.items.reduce((sum, Item) => sum + parseFloat(Item.itemQty), 0) }, 0)
       settotalPurchase(totalPurchase2)
       settotalGeneralOut2(totalGeneralOut2)
@@ -1418,26 +1420,41 @@ function ItemInformationVIew() {
                                   </thead>
                                   <tbody>
                                     {
-                                      newArray3.map((row) => (
-                                        <tr key={row._id}>
+                                      newArray3.map((row) => {
+                                        const isSupRet = String(row.reason || '').trim().toLowerCase() === 'supplier return';
+                                        return (
+                                        <tr key={row._id} style={isSupRet ? { backgroundColor: '#fff7ed' } : undefined}>
                                           <td style={{ textAlign: 'left', width: '60px' }}>{row.outNumber}</td>
                                           <td style={{ textAlign: 'left', width: '30px', borderLeft: '1px solid #DDD' }}>{dayjs(row.itemOutDate).format('DD/MM/YYYY')}</td>
-                                          <td style={{ textAlign: 'left', width: '100px', borderLeft: '1px solid #DDD' }}>{row.reason}</td>
+                                          <td style={{ textAlign: 'left', width: '130px', borderLeft: '1px solid #DDD' }}>
+                                            {isSupRet ? (
+                                              <span style={{ display: 'inline-block', padding: '2px 7px', borderRadius: '10px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700, fontSize: '10px' }}>
+                                                SUPPLIER RETURN
+                                              </span>
+                                            ) : row.reason}
+                                          </td>
                                           <td style={{ textAlign: 'left', width: '200px', borderLeft: '1px solid #DDD' }}>
-                                            {row.reason === 'Project' ? (() => {
+                                            {isSupRet ? (
+                                              <span>
+                                                <strong>{row.linkedPurchaseRef || row.reference?.referenceName || ''}</strong>
+                                                {row.linkedPurchaseRef && row.supplierName ? ` / ${row.supplierName}` : ''}
+                                                {row.description ? ` — ${row.description}` : ''}
+                                              </span>
+                                            ) : row.reason === 'Project' ? (() => {
                                               const proj = projectsList.find(p => p._id === row.reference?._id);
                                               return proj ? `P-${String(proj.projectNumber).padStart(6, '0')} / ${row.reference?.referenceName || ''}` : (row.reference !== undefined ? row.reference.referenceName : '');
                                             })() : (row.reference !== undefined ? row.reference.referenceName : '')}
                                           </td>
-                                          <td style={{ textAlign: 'left', width: '40px', borderLeft: '1px solid #DDD' }}>
+                                          <td style={{ textAlign: 'left', width: '55px', borderLeft: '1px solid #DDD' }}>
                                             {row.itemsQtyArray.map((Item, i) => (
-                                              <p key={i}>
-                                                <span>{Item.newItemOut}</span>
+                                              <p key={i} style={isSupRet ? { color: '#b91c1c', fontWeight: 700 } : undefined}>
+                                                <span>{isSupRet ? `-${Item.newItemOut}` : Item.newItemOut}</span>
                                               </p>
                                             ))}
                                           </td>
                                         </tr>
-                                      ))
+                                        );
+                                      })
                                     }
                                   </tbody>
                                 </table>

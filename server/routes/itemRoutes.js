@@ -4,6 +4,12 @@ const Route = express.Router();
 const { authenticate, getAuthorizedBranchFilter, isMasterOrCEO } = require("../Middleware/auth");
 const { resolveNormalizedUnitCostUSD, evaluatePurchaseLinePriceGuard } = require("../utils/purchasePriceGuard");
 const { buildExactProjectCodeRegex, buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
+const {
+  isSupplierReturn,
+  validateSupplierReturnQuantitiesPure,
+  enrichSupplierReturnPayload,
+  syncItemPurchaseReturns,
+} = require("../utils/supplierReturnUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -1104,6 +1110,33 @@ Route.route("/itemReturn", cors(corsOptionsDelegate)).get(
         }
       }
 
+      // Rule 204: Optional Supplier Return filters (?reason=, ?linkedPurchaseId=, ?supplierId=, ?supplierName=)
+      if (req.query.reason && String(req.query.reason).trim() && req.query.reason !== 'null' && req.query.reason !== 'undefined') {
+        const escReason = String(req.query.reason).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        filter.reason = new RegExp('^' + escReason + '$', 'i');
+      }
+      if (req.query.linkedPurchaseId && req.query.linkedPurchaseId !== 'null' && req.query.linkedPurchaseId !== 'undefined') {
+        const safeLp = toSafeObjectId(req.query.linkedPurchaseId);
+        const lpValues = safeLp ? [String(safeLp), safeLp] : [String(req.query.linkedPurchaseId).trim()];
+        const lpCond = { $or: [{ linkedPurchaseId: { $in: lpValues } }, { 'reference._id': { $in: lpValues } }] };
+        filter.$and = [...(filter.$and || []), lpCond];
+      }
+      if (req.query.supplierId || req.query.supplierName) {
+        const supOr = [];
+        if (req.query.supplierId && req.query.supplierId !== 'null' && req.query.supplierId !== 'undefined') {
+          const safeSup = toSafeObjectId(req.query.supplierId);
+          supOr.push({ supplierId: String(req.query.supplierId).trim() });
+          if (safeSup) supOr.push({ supplierId: safeSup });
+        }
+        if (req.query.supplierName && req.query.supplierName !== 'null' && req.query.supplierName !== 'undefined' && String(req.query.supplierName).trim()) {
+          const escSup = String(req.query.supplierName).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          supOr.push({ supplierName: new RegExp('^' + escSup + '$', 'i') });
+        }
+        if (supOr.length > 0) {
+          filter.$and = [...(filter.$and || []), { $or: supOr }];
+        }
+      }
+
       const result = await itemReturnSchema.find(filter).sort({ _id: -1 }).lean().exec();
       res.json({ data: result, message: "Data successfully fetched!", status: 200 });
     } catch (err) {
@@ -1165,18 +1198,57 @@ Route.route("/get-last-saved-itemReturn").get(async(req,res, next)=>{
 Route.route("/create-itemReturn").post(async (req, res, next) => {
   try {
     const branchId = req.body.branchId || 'HQ';
-    let newNumber = req.body.outNumber;
-    
+    let payload = { ...req.body, branchId };
+    let linkedIpIdToSync = null;
+
+    // Rule 204: Supplier Return validation, enrichment & atomic IP sync
+    if (isSupplierReturn(payload)) {
+      const rawIpId = payload.linkedPurchaseId || payload.reference?._id;
+      const safeIpId = toSafeObjectId(rawIpId);
+      if (!safeIpId) {
+        return res.status(400).json({ message: "Please select a valid Item Purchase (IP-) for Supplier Return." });
+      }
+      const ipDoc = await itemPurchaseSchema.findById(safeIpId).lean();
+      if (!ipDoc) {
+        return res.status(404).json({ message: "Linked Item Purchase (IP-) not found." });
+      }
+      const existingReturnsForIp = await itemReturnSchema.find({
+        reason: { $regex: /^supplier return$/i },
+        $or: [
+          { linkedPurchaseId: String(safeIpId) },
+          { linkedPurchaseId: safeIpId },
+          { 'reference._id': String(safeIpId) },
+          { 'reference._id': safeIpId },
+        ],
+      }).lean();
+
+      const validation = validateSupplierReturnQuantitiesPure({
+        ipDoc,
+        existingReturnsForIp,
+        incomingItems: payload.itemsQtyArray,
+      });
+      if (!validation.valid) {
+        return res.status(400).json({ message: validation.errors[0], errors: validation.errors });
+      }
+
+      payload = enrichSupplierReturnPayload(payload, ipDoc);
+      linkedIpIdToSync = String(ipDoc._id);
+    }
+
+    let newNumber = payload.outNumber;
     if (newNumber !== undefined) {
       const existing = await itemReturnSchema.findOne({ branchId, outNumber: newNumber }).exec();
       if (existing) {
         const last = await itemReturnSchema.findOne({ branchId }).sort({ outNumber: -1 }).exec();
         newNumber = last && last.outNumber ? parseInt(last.outNumber) + 1 : 1;
-        req.body.outNumber = newNumber;
+        payload.outNumber = newNumber;
       }
     }
 
-    const result = await itemReturnSchema.create(req.body);
+    const result = await itemReturnSchema.create(payload);
+    if (linkedIpIdToSync) {
+      await syncItemPurchaseReturns(linkedIpIdToSync, { itemPurchaseSchema, itemReturnSchema });
+    }
     res.json({ data: result, message: "Data successfully added.", status: 200 });
   } catch (err) {
     if (err.code === 11000) {
@@ -1203,7 +1275,60 @@ Route.route("/get-itemReturn/:id").get(async (req, res, next) => {
 
 Route.route("/update-itemReturn/:id").put(async (req, res, next) => {
   try {
-    const result = await itemReturnSchema.findByIdAndUpdate(req.params.id, { $set: req.body });
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid Item Return ID." });
+    }
+    const beforeDoc = await itemReturnSchema.findById(safeId).lean();
+    let payload = { ...req.body };
+    let newLinkedIpId = null;
+
+    if (isSupplierReturn(payload)) {
+      const rawIpId = payload.linkedPurchaseId || payload.reference?._id || beforeDoc?.linkedPurchaseId;
+      const safeIpId = toSafeObjectId(rawIpId);
+      if (!safeIpId) {
+        return res.status(400).json({ message: "Please select a valid Item Purchase (IP-) for Supplier Return." });
+      }
+      const ipDoc = await itemPurchaseSchema.findById(safeIpId).lean();
+      if (!ipDoc) {
+        return res.status(404).json({ message: "Linked Item Purchase (IP-) not found." });
+      }
+      const existingReturnsForIp = await itemReturnSchema.find({
+        reason: { $regex: /^supplier return$/i },
+        $or: [
+          { linkedPurchaseId: String(safeIpId) },
+          { linkedPurchaseId: safeIpId },
+          { 'reference._id': String(safeIpId) },
+          { 'reference._id': safeIpId },
+        ],
+      }).lean();
+
+      const validation = validateSupplierReturnQuantitiesPure({
+        ipDoc,
+        existingReturnsForIp,
+        incomingItems: payload.itemsQtyArray,
+        excludeReturnId: String(safeId),
+      });
+      if (!validation.valid) {
+        return res.status(400).json({ message: validation.errors[0], errors: validation.errors });
+      }
+      payload = enrichSupplierReturnPayload(payload, ipDoc);
+      newLinkedIpId = String(ipDoc._id);
+    }
+
+    const result = await itemReturnSchema.findByIdAndUpdate(safeId, { $set: payload }, { new: true });
+
+    // Rule 187 / Rule 204: Sync both previous IP (if changed/unlinked) and new IP
+    const prevIpId = beforeDoc && isSupplierReturn(beforeDoc)
+      ? (beforeDoc.linkedPurchaseId || beforeDoc.reference?._id || null)
+      : null;
+    if (prevIpId && String(prevIpId) !== String(newLinkedIpId || '')) {
+      await syncItemPurchaseReturns(prevIpId, { itemPurchaseSchema, itemReturnSchema });
+    }
+    if (newLinkedIpId) {
+      await syncItemPurchaseReturns(newLinkedIpId, { itemPurchaseSchema, itemReturnSchema });
+    }
+
     res.json({ data: result, msg: "Data successfully updated." });
   } catch (err) {
     return next(err);
@@ -1212,7 +1337,18 @@ Route.route("/update-itemReturn/:id").put(async (req, res, next) => {
 
 Route.route("/delete-itemReturn/:id").delete(async (req, res, next) => {
   try {
-    await itemReturnSchema.findByIdAndRemove(req.params.id);
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ message: "Invalid Item Return ID." });
+    }
+    const deletedDoc = await itemReturnSchema.findByIdAndRemove(safeId);
+    // Rule 187 / Rule 204: Automatically roll back IP return summary & status when Supplier Return is deleted
+    if (deletedDoc && isSupplierReturn(deletedDoc)) {
+      const ipIdToSync = deletedDoc.linkedPurchaseId || deletedDoc.reference?._id;
+      if (ipIdToSync) {
+        await syncItemPurchaseReturns(ipIdToSync, { itemPurchaseSchema, itemReturnSchema });
+      }
+    }
     res.json({ msg: "Data successfully updated." });
   } catch (err) {
     return next(err);

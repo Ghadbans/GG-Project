@@ -4095,6 +4095,157 @@ async function runTests() {
     );
   }
 
+  // Group 2bf: Rule 204 — Link Item Return to Item Purchase (Supplier Return with Stock, IP & Supplier Statement Deductions)
+  console.log('\n[Group 2bf: Rule 204 — Supplier Return / Purchase Return (Stock, IP, Statement & Rollback)]');
+  {
+    const {
+      isSupplierReturn,
+      computeSupplierReturnLineAmounts,
+      validateSupplierReturnQuantitiesPure,
+      enrichSupplierReturnPayload,
+      computeIpReturnSummaryPure,
+    } = require('../server/utils/supplierReturnUtils');
+
+    assert(
+      isSupplierReturn('Supplier Return') === true &&
+        isSupplierReturn({ reason: 'supplier return' }) === true &&
+        isSupplierReturn({ reason: 'Project' }) === false &&
+        isSupplierReturn({ reason: 'Maintenance' }) === false,
+      'isSupplierReturn accurately identifies Supplier Return while leaving existing 4 inward reasons unchanged'
+    );
+
+    // Multi-currency line calculation (USD-only & FC-only)
+    const usdLine = computeSupplierReturnLineAmounts(
+      { newItemOut: 3 },
+      { itemQty: 10, itemRate: 50, totalAmount: 500, totalAmountFC: 0, fcConvertToUsdTotal: 500, rate: 2800 }
+    );
+    const fcLine = computeSupplierReturnLineAmounts(
+      { newItemOut: 2 },
+      { itemQty: 4, itemRate: 0, totalAmount: 0, totalAmountFC: 112000, fcConvertToUsdTotal: 40, rate: 2800 }
+    );
+    assert(
+      usdLine.returnTotalUSD === 150 && usdLine.returnAmountFC === 0 &&
+        fcLine.returnAmountFC === 56000 && fcLine.returnTotalUSD === 20,
+      `computeSupplierReturnLineAmounts preserves exact USD and FC multi-currency unit costs (USD=${usdLine.returnTotalUSD}, FC=${fcLine.returnAmountFC}/$${fcLine.returnTotalUSD})`
+    );
+
+    const mockIp = {
+      _id: '507f1f77bcf86cd799439011',
+      itemPurchaseNumber: 2625,
+      manufacturer: 'TIMBEAT TRADING COMPANY LIMITED',
+      manufacturerID: '507f1f77bcf86cd799439099',
+      totalUSD: 500,
+      total: 500,
+      status: 'UnPaid',
+      payments: [{ amount: 200, amountFC: 0, rate: 2800, totalUSD: 200 }],
+      items: [
+        {
+          idRow: 'r1',
+          itemName: { _id: '507f1f77bcf86cd799439022', itemName: 'LAN CABLE CAT6 UTP' },
+          itemDescription: 'CAT6',
+          itemQty: 10,
+          itemRate: 50,
+          totalAmount: 500,
+          totalAmountFC: 0,
+          fcConvertToUsdTotal: 500,
+          rate: 2800,
+        },
+      ],
+    };
+
+    // Over-return guard: 11 > 10 purchased must be rejected
+    const overCheck = validateSupplierReturnQuantitiesPure({
+      ipDoc: mockIp,
+      existingReturnsForIp: [],
+      incomingItems: [{ itemName: mockIp.items[0].itemName, newItemOut: 11 }],
+    });
+    assert(!overCheck.valid && overCheck.errors.some((e) => e.includes('Cannot return 11')), 'Blocks over-returning more than purchasedQty on IP-');
+
+    // Cumulative over-return guard: already returned 4, attempting 7 (> 6 remaining) must be rejected
+    const prevReturn = enrichSupplierReturnPayload({
+      _id: '507f1f77bcf86cd799439033',
+      outNumber: 754,
+      reason: 'Supplier Return',
+      itemsQtyArray: [{ itemName: mockIp.items[0].itemName, newItemOut: 4 }],
+    }, mockIp);
+    const cumOverCheck = validateSupplierReturnQuantitiesPure({
+      ipDoc: mockIp,
+      existingReturnsForIp: [prevReturn],
+      incomingItems: [{ itemName: mockIp.items[0].itemName, newItemOut: 7 }],
+    });
+    assert(!cumOverCheck.valid && cumOverCheck.errors.some((e) => e.includes('only 6 remaining')), 'Blocks cumulative over-return across multiple Supplier Returns');
+
+    // Valid partial return (4 of 10 = $200) -> netTotal = $300, paid = $200 => balanceDue = $100, status = Partially-Paid
+    const partialSummary = computeIpReturnSummaryPure({ ipDoc: mockIp, linkedSupplierReturns: [prevReturn] });
+    assert(
+      partialSummary.returnedAmountUSD === 200 &&
+        partialSummary.netTotalUSD === 300 &&
+        partialSummary.balanceDueUSD === 100 &&
+        partialSummary.status === 'Partially-Paid' &&
+        partialSummary.returnedItems[0].returnedQty === 4,
+      `Partial Supplier Return deducts IP balance & recalculates Partially-Paid (net=${partialSummary.netTotalUSD}, due=${partialSummary.balanceDueUSD}, status=${partialSummary.status})`
+    );
+
+    // Additional return (2 more = $100, total returned $300) -> netTotal = $200, paid = $200 => balanceDue = $0, status = Paid
+    const secondReturn = enrichSupplierReturnPayload({
+      _id: '507f1f77bcf86cd799439034',
+      outNumber: 755,
+      reason: 'Supplier Return',
+      itemsQtyArray: [{ itemName: mockIp.items[0].itemName, newItemOut: 2 }],
+    }, mockIp);
+    const settledSummary = computeIpReturnSummaryPure({ ipDoc: mockIp, linkedSupplierReturns: [prevReturn, secondReturn] });
+    assert(
+      settledSummary.returnedAmountUSD === 300 &&
+        settledSummary.netTotalUSD === 200 &&
+        settledSummary.balanceDueUSD === 0 &&
+        settledSummary.status === 'Paid' &&
+        settledSummary.isPaid === true,
+      `Full-balance Supplier Return automatically updates IP status to Paid (returned=${settledSummary.returnedAmountUSD}, due=${settledSummary.balanceDueUSD})`
+    );
+
+    // Delete/Rollback reversal: removing all linked returns restores original IP balance ($300 due, Partially-Paid)
+    const rolledBack = computeIpReturnSummaryPure({ ipDoc: mockIp, linkedSupplierReturns: [] });
+    assert(
+      rolledBack.returnedAmountUSD === 0 &&
+        rolledBack.netTotalUSD === 500 &&
+        rolledBack.balanceDueUSD === 300 &&
+        rolledBack.status === 'Partially-Paid',
+      'Deleting Supplier Returns cleanly rolls back IP returnedAmountUSD, balanceDue, and status'
+    );
+
+    // Static wiring checks across stockUtils, itemRoutes, ItemReturn forms, ItemInfo, ItemPurchaseAdmin, SupplierViewInformation
+    const stockUtilsSrc = fs.readFileSync(path.join(__dirname, '../server/model/stockUtils.js'), 'utf8');
+    const itemRoutesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/itemRoutes.js'), 'utf8');
+    const irCreateSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemReturn/ItemReturnUpdateForm.js'), 'utf8');
+    const irEditSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemReturn/ItemReturnViewForm.js'), 'utf8');
+    const itemInfoSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemView/ItemInformationVIew.js'), 'utf8');
+    const ipAdminSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ItemPurchaseViewAdmin.js'), 'utf8');
+    const supInfoSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js'), 'utf8');
+
+    assert(
+      stockUtilsSrc.includes('supplierReturnOut') &&
+        stockUtilsSrc.includes("String(transactions.reason || '').trim().toLowerCase() === 'supplier return'"),
+      'server/model/stockUtils.js deducts Supplier Return quantities from store inventory (outward)'
+    );
+    assert(
+      itemRoutesSrc.includes('validateSupplierReturnQuantitiesPure') &&
+        itemRoutesSrc.includes('syncItemPurchaseReturns'),
+      'server/routes/itemRoutes.js validates Supplier Returns and syncs/rolls back linked IP on create/update/delete'
+    );
+    assert(
+      irCreateSrc.includes('Supplier Return') &&
+        irCreateSrc.includes('handleSelectPurchaseForReturn') &&
+        irEditSrc.includes('Supplier Return') &&
+        itemInfoSrc.includes('SUPPLIER RETURN') &&
+        itemInfoSrc.includes('totalSupplierReturnOut') &&
+        ipAdminSrc.includes('returnedAmountUSD') &&
+        supInfoSrc.includes('supplierReturns') &&
+        supInfoSrc.includes('isSupplierReturn') &&
+        supInfoSrc.includes('netQty'),
+      'All frontend modules (ItemReturn create/edit, ItemInformation, ItemPurchaseAdmin, SupplierViewInformation) wire Supplier Return end-to-end'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

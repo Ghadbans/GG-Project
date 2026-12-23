@@ -325,6 +325,7 @@ function SupplierViewInformation() {
   };
 
   const [itemPurchase, setItemPurchase] = useState([]);
+  const [supplierReturns, setSupplierReturns] = useState([]);
   const [projectsList, setProjectsList] = useState([]);
 
   useEffect(() => {
@@ -377,18 +378,26 @@ function SupplierViewInformation() {
 
   useEffect(() => {
     setItemPurchase([]);
+    setSupplierReturns([]);
     const handleFetch = async () => {
       if (!item || item.length === 0) return;
       const currentSupplier = item[0];
       const supplierStore = currentSupplier?.storeName || StoreName || '';
       const supplierShort = currentSupplier?.supplierName || '';
       try {
-        const resItemPurchase = await axios.get(
-          `${ENDPOINT_URL}/itemPurchase?summary=true&supplierId=${id}&supplierName=${encodeURIComponent(supplierStore)}&shortName=${encodeURIComponent(supplierShort)}`
-        );
+        const [resItemPurchase, resSupplierReturns] = await Promise.all([
+          axios.get(
+            `${ENDPOINT_URL}/itemPurchase?summary=true&supplierId=${id}&supplierName=${encodeURIComponent(supplierStore)}&shortName=${encodeURIComponent(supplierShort)}`
+          ),
+          axios.get(
+            `${ENDPOINT_URL}/itemReturn?reason=${encodeURIComponent('Supplier Return')}&supplierId=${encodeURIComponent(id)}&supplierName=${encodeURIComponent(supplierStore)}`
+          ).catch(() => ({ data: { data: [] } }))
+        ]);
         const formatDate = Array.isArray(resItemPurchase.data?.data) ? resItemPurchase.data.data : [];
         const filteredData = formatDate.filter(data => isMatchingSupplier(data));
         setItemPurchase(filteredData.reverse());
+        const rawSupReturns = Array.isArray(resSupplierReturns.data?.data) ? resSupplierReturns.data.data : [];
+        setSupplierReturns(rawSupReturns);
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -698,6 +707,28 @@ function SupplierViewInformation() {
       grp.entries.push(entry);
     });
 
+    // Rule 204: Map supplier returns by item groupKey so ITEM-SUMMARY shows net qty & returned qty
+    const returnedByGroupKey = new Map();
+    (supplierReturns || []).forEach((ret) => {
+      (Array.isArray(ret?.itemsQtyArray) ? ret.itemsQtyArray : []).forEach((line) => {
+        const q = parseFloat(line?.newItemOut) || 0;
+        if (q <= 0) return;
+        const dName = getItemDisplayName(line) || line.newDescription || '';
+        const iId = getItemId(line);
+        const cleanId = iId && String(iId).trim() && String(iId).trim() !== 'null' && String(iId).trim() !== 'undefined'
+          ? String(iId).trim()
+          : '';
+        const gKey = cleanId
+          ? `id:${cleanId}`
+          : `name:${normKey(dName)}|desc:${normKey(line.itemDescription || '')}`;
+        const prev = returnedByGroupKey.get(gKey) || { qty: 0, usd: 0, fc: 0 };
+        prev.qty = round2(prev.qty + q);
+        prev.usd = round2(prev.usd + (parseFloat(line.returnTotalUSD !== undefined ? line.returnTotalUSD : line.returnAmountUSD) || 0));
+        prev.fc = round2(prev.fc + (parseFloat(line.returnAmountFC) || 0));
+        returnedByGroupKey.set(gKey, prev);
+      });
+    });
+
     return Array.from(groupMap.values()).map((grp) => {
       const sortedEntries = grp.entries.slice().sort((a, b) => {
         const ta = a.date ? new Date(a.date).getTime() : 0;
@@ -708,6 +739,11 @@ function SupplierViewInformation() {
       const totalAmountFC = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmountFC) || 0), 0));
       const totalAmountUSD = round2(sortedEntries.reduce((s, e) => s + (parseFloat(e.totalAmount) || 0), 0));
       const totalConvertedUSD = round2(sortedEntries.reduce((s, e) => s + (e.fcConvertToUsdTotal !== undefined ? (parseFloat(e.fcConvertToUsdTotal) || 0) : (parseFloat(e.totalAmount) || 0)), 0));
+      const retStats = returnedByGroupKey.get(grp.groupKey) || { qty: 0, usd: 0, fc: 0 };
+      const returnedQty = retStats.qty;
+      const returnedUSD = retStats.usd;
+      const netQty = Math.max(0, round2(totalQty - returnedQty));
+      const netConvertedUSD = Math.max(0, round2(totalConvertedUSD - returnedUSD));
       const latestPrice = parseFloat(sortedEntries[0]?.itemRate || 0);
       const weightedAvgPrice = totalQty > 0 ? round2(totalConvertedUSD / totalQty) : latestPrice;
       return {
@@ -715,6 +751,10 @@ function SupplierViewInformation() {
         entries: sortedEntries,
         entryCount: sortedEntries.length,
         totalQty,
+        returnedQty,
+        returnedUSD,
+        netQty,
+        netConvertedUSD,
         latestPrice,
         avgPrice: weightedAvgPrice,
         totalAmountFC,
@@ -729,10 +769,12 @@ function SupplierViewInformation() {
     const [open, setOpen] = React.useState(false);
 
     const totalVal = row.totalUSD !== undefined ? row.totalUSD : row.total || 0;
+    const returnedVal = parseFloat(row.returnedAmountUSD || 0);
+    const netTotalVal = Math.max(0, totalVal - returnedVal);
     const paidVal = (row.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || 1)))), 0);
-    const unpaidVal = Math.max(0, totalVal - paidVal);
+    const unpaidVal = Math.max(0, netTotalVal - paidVal);
 
-    let displayTotal = totalVal;
+    let displayTotal = netTotalVal;
     if (row.status?.toLowerCase() === 'partially-paid') {
       if (filterPaid === 'paid') {
         displayTotal = paidVal;
@@ -756,7 +798,14 @@ function SupplierViewInformation() {
           </td>
           <td align="left" style={{ textAlign: 'left', border: '1px solid #DDD' }}>{row.status}</td>
           <td align="left" style={{ textAlign: 'left', border: '1px solid #DDD' }}>{formatPurchaseReason(row)}</td>
-          <td align="left" style={{ textAlign: 'left', border: '1px solid #DDD' }}>${displayTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+          <td align="left" style={{ textAlign: 'left', border: '1px solid #DDD' }}>
+            <div>${displayTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</div>
+            {returnedVal > 0 && (
+              <div style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 700 }}>
+                Ret: -${returnedVal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}
+              </div>
+            )}
+          </td>
           <td align="left" style={{ textAlign: 'left', border: '1px solid #DDD' }}>            <ViewTooltip title="View">
             <span>
               <IconButton onClick={() => handleOpenView(row._id)}>
@@ -1048,52 +1097,79 @@ function SupplierViewInformation() {
     })
     .sort((a, b) => new Date(a.itemPurchaseDate) - new Date(b.itemPurchaseDate));
 
+  const sortedSupplierReturns = [...(supplierReturns || [])]
+    .filter((r) => String(r?.reason || '').trim().toLowerCase() === 'supplier return')
+    .sort((a, b) => new Date(a.itemOutDate) - new Date(b.itemOutDate));
+
   let openingBalanceTotal = 0;
   let periodPurchases = [];
+  let periodReturns = [];
 
   if (selectOptions === 'Year') {
-    openingBalanceTotal = sortedPurchases
+    const prePurchaseBal = sortedPurchases
       .filter((p) => new Date(p.itemPurchaseDate).getFullYear() < transactionYears)
       .reduce((acc, p) => {
         const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
         const pPaid = (Array.isArray(p.payments) && p.payments.length > 0) ? p.payments.reduce((sum, pay) => sum + (parseFloat(pay.totalUSD) || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) : ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
         return acc + Math.max(0, pTotal - pPaid);
       }, 0);
+    const preReturnCredit = sortedSupplierReturns
+      .filter((r) => new Date(r.itemOutDate).getFullYear() < transactionYears)
+      .reduce((acc, r) => acc + (parseFloat(r.returnTotalUSD) || 0), 0);
+    openingBalanceTotal = Math.max(0, prePurchaseBal - preReturnCredit);
 
     periodPurchases = sortedPurchases.filter((p) => new Date(p.itemPurchaseDate).getFullYear() === transactionYears);
+    periodReturns = sortedSupplierReturns.filter((r) => new Date(r.itemOutDate).getFullYear() === transactionYears);
   } else if (selectOptions === 'Custom') {
     const startCustom = dayjs(fromDate).startOf('day');
     const endCustom = dayjs(endDate).endOf('day');
 
-    openingBalanceTotal = sortedPurchases
+    const prePurchaseBal = sortedPurchases
       .filter((p) => dayjs(p.itemPurchaseDate).isBefore(startCustom))
       .reduce((acc, p) => {
         const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
         const pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
         return acc + Math.max(0, pTotal - pPaid);
       }, 0);
+    const preReturnCredit = sortedSupplierReturns
+      .filter((r) => dayjs(r.itemOutDate).isBefore(startCustom))
+      .reduce((acc, r) => acc + (parseFloat(r.returnTotalUSD) || 0), 0);
+    openingBalanceTotal = Math.max(0, prePurchaseBal - preReturnCredit);
 
     periodPurchases = sortedPurchases.filter((p) => {
       const d = dayjs(p.itemPurchaseDate);
+      return (d.isAfter(startCustom) || d.isSame(startCustom, 'day')) && (d.isBefore(endCustom) || d.isSame(endCustom, 'day'));
+    });
+    periodReturns = sortedSupplierReturns.filter((r) => {
+      const d = dayjs(r.itemOutDate);
       return (d.isAfter(startCustom) || d.isSame(startCustom, 'day')) && (d.isBefore(endCustom) || d.isSame(endCustom, 'day'));
     });
   } else if (selectOptions === 'All Outstanding') {
     openingBalanceTotal = 0;
     periodPurchases = sortedPurchases.filter((p) => {
       const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-      const pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
-      return (pTotal - pPaid) > 0.01;
+      const pRet = parseFloat(p.returnedAmountUSD || 0);
+      const pNet = Math.max(0, pTotal - pRet);
+      const pPaid = (p.payments || []).reduce((sum, pay) => sum + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
+      return (pNet - pPaid) > 0.01;
     });
+    const outIpIds = new Set(periodPurchases.map((p) => String(p._id)));
+    periodReturns = sortedSupplierReturns.filter((r) => outIpIds.has(String(r.linkedPurchaseId || r.reference?._id || '')));
   } else {
     // All
     openingBalanceTotal = 0;
     periodPurchases = sortedPurchases;
+    periodReturns = sortedSupplierReturns;
   }
 
-  const invoicePurchasedTotal = periodPurchases.reduce((sum, p) => sum + parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0), 0);
+  const grossPurchasedTotal = periodPurchases.reduce((sum, p) => sum + parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0), 0);
+  const periodReturnsTotal = periodReturns.reduce((sum, r) => sum + (parseFloat(r.returnTotalUSD) || 0), 0);
+  const invoicePurchasedTotal = Math.max(0, grossPurchasedTotal - periodReturnsTotal);
   const paymentPaidTotal = periodPurchases.reduce((sum, p) => {
     const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    const pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
+    const pRet = parseFloat(p.returnedAmountUSD || 0);
+    const pNet = Math.max(0, pTotal - pRet);
+    const pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
     return sum + pPaid;
   }, 0);
   const totalBalanceDue = (openingBalanceTotal + invoicePurchasedTotal) - paymentPaidTotal;
@@ -1113,24 +1189,53 @@ function SupplierViewInformation() {
     });
   }
 
-  periodPurchases.forEach((p) => {
-    const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
-    const pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pTotal : 0);
-    currentRunningBalance = currentRunningBalance + pTotal - pPaid;
+  // Rule 204: Interleave Purchases & Supplier Returns chronologically
+  const mergedEvents = [
+    ...periodPurchases.map((p) => ({ kind: 'purchase', date: new Date(p.itemPurchaseDate || 0).getTime(), doc: p })),
+    ...periodReturns.map((r) => ({ kind: 'return', date: new Date(r.itemOutDate || 0).getTime(), doc: r })),
+  ].sort((a, b) => a.date - b.date);
 
-    statementRows.push({
-      _id: p._id,
-      isOpening: false,
-      date: p.itemPurchaseDate,
-      itemPurchaseNumber: p.itemPurchaseNumber,
-      transaction: `IP-${String(p.itemPurchaseNumber).padStart(6, '0')}`,
-      details: formatStatementDetails(p),
-      purchaseAmount: pTotal,
-      paidAmount: pPaid,
-      balance: currentRunningBalance,
-      status: p.status,
-      payments: p.payments,
-    });
+  mergedEvents.forEach((ev) => {
+    if (ev.kind === 'purchase') {
+      const p = ev.doc;
+      const pTotal = parseFloat(p.totalUSD !== undefined ? p.totalUSD : p.total || 0);
+      const pRet = parseFloat(p.returnedAmountUSD || 0);
+      const pNet = Math.max(0, pTotal - pRet);
+      const pPaid = (p.payments || []).reduce((s, pay) => s + (pay.totalUSD || (parseFloat(pay.amount || 0) + (parseFloat(pay.amountFC || 0) / (parseFloat(pay.rate) > 0 ? parseFloat(pay.rate) : 2800)))), 0) || ((p.status || '').toLowerCase() === 'paid' ? pNet : 0);
+      currentRunningBalance = currentRunningBalance + pTotal - pPaid;
+
+      statementRows.push({
+        _id: p._id,
+        isOpening: false,
+        isSupplierReturn: false,
+        date: p.itemPurchaseDate,
+        itemPurchaseNumber: p.itemPurchaseNumber,
+        transaction: `IP-${String(p.itemPurchaseNumber).padStart(6, '0')}`,
+        details: formatStatementDetails(p),
+        purchaseAmount: pTotal,
+        paidAmount: pPaid,
+        balance: currentRunningBalance,
+        status: p.status,
+        payments: p.payments,
+      });
+    } else {
+      const r = ev.doc;
+      const retAmt = parseFloat(r.returnTotalUSD) || 0;
+      currentRunningBalance = currentRunningBalance - retAmt;
+      const rNum = `R-${String(r.outNumber || '').padStart(4, '0')}`;
+      const ipRef = r.linkedPurchaseRef || (r.linkedPurchaseNumber ? `IP-${String(r.linkedPurchaseNumber).padStart(6, '0')}` : '');
+      statementRows.push({
+        _id: r._id,
+        isOpening: false,
+        isSupplierReturn: true,
+        date: r.itemOutDate,
+        transaction: rNum,
+        details: `Supplier Return${ipRef ? ` -> ${ipRef}` : ''}${r.description ? ` (${r.description})` : ''}`,
+        purchaseAmount: -retAmt,
+        paidAmount: 0,
+        balance: currentRunningBalance,
+      });
+    }
   });
   if (isMobile) {
     const activeSupplier = (supplier || []).find((row) => row._id === id) || null;
@@ -1785,7 +1890,12 @@ function SupplierViewInformation() {
                                                           </Box>
                                                         </td>
                                                         <td style={{ border: '1px solid #DDD', textAlign: 'center', fontWeight: 700 }}>
-                                                          {group.totalQty} {group.unitStr}
+                                                          <div>{group.netQty} {group.unitStr}</div>
+                                                          {group.returnedQty > 0 && (
+                                                            <div style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 600 }}>
+                                                              Bought: {group.totalQty} | Ret: -{group.returnedQty}
+                                                            </div>
+                                                          )}
                                                         </td>
                                                         <td style={{ border: '1px solid #DDD', textAlign: 'right' }}>
                                                           <div>${fmtNum(group.latestPrice)}</div>
@@ -1800,7 +1910,12 @@ function SupplierViewInformation() {
                                                           ${fmtNum(group.totalAmountUSD)}
                                                         </td>
                                                         <td style={{ border: '1px solid #DDD', textAlign: 'right', fontWeight: 700, color: '#093170' }}>
-                                                          ${fmtNum(group.totalConvertedUSD)}
+                                                          <div>${fmtNum(group.netConvertedUSD)}</div>
+                                                          {group.returnedUSD > 0 && (
+                                                            <div style={{ fontSize: '10px', color: '#b91c1c', fontWeight: 600 }}>
+                                                              Ret: -${fmtNum(group.returnedUSD)}
+                                                            </div>
+                                                          )}
                                                         </td>
                                                       </tr>
                                                       <tr>
@@ -1992,12 +2107,16 @@ function SupplierViewInformation() {
                                             </thead>
                                             <tbody>
                                               {statementRows.map((sRow, idx) => (
-                                                <tr key={idx} style={sRow.isOpening ? { backgroundColor: '#fffde7', fontStyle: 'italic', fontWeight: 'bold' } : {}}>
+                                                <tr key={idx} style={sRow.isOpening ? { backgroundColor: '#fffde7', fontStyle: 'italic', fontWeight: 'bold' } : (sRow.isSupplierReturn ? { backgroundColor: '#f0fdf4' } : {})}>
                                                   <td style={{ padding: '8px 10px', border: '1px solid #DDD', textAlign: 'center' }}>
                                                     {dayjs(sRow.date).format('DD/MM/YYYY')}
                                                   </td>
                                                   <td style={{ padding: '8px 10px', border: '1px solid #DDD' }}>
-                                                    {!sRow.isOpening ? (
+                                                    {sRow.isSupplierReturn ? (
+                                                      <span style={{ color: '#15803d', fontWeight: 'bold' }}>
+                                                        {sRow.transaction}
+                                                      </span>
+                                                    ) : !sRow.isOpening ? (
                                                       <span
                                                         onClick={() => handleOpenView(sRow._id)}
                                                         style={{ color: '#30368a', fontWeight: 'bold', cursor: 'pointer', textDecoration: 'underline' }}
@@ -2011,8 +2130,12 @@ function SupplierViewInformation() {
                                                   <td style={{ padding: '8px 10px', border: '1px solid #DDD' }}>
                                                     {sRow.details}
                                                   </td>
-                                                  <td style={{ padding: '8px 10px', border: '1px solid #DDD', textAlign: 'right' }}>
-                                                    {sRow.purchaseAmount > 0 ? `$${sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '-'}
+                                                  <td style={{ padding: '8px 10px', border: '1px solid #DDD', textAlign: 'right', color: sRow.purchaseAmount < 0 ? '#15803d' : undefined, fontWeight: sRow.purchaseAmount < 0 ? 700 : undefined }}>
+                                                    {sRow.purchaseAmount > 0
+                                                      ? `${sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
+                                                      : sRow.purchaseAmount < 0
+                                                        ? `-${Math.abs(sRow.purchaseAmount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
+                                                        : '-'}
                                                   </td>
                                                   <td style={{ padding: '8px 10px', border: '1px solid #DDD', textAlign: 'right' }}>
                                                     {sRow.paidAmount > 0 ? `$${sRow.paidAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '-'}
@@ -2116,18 +2239,22 @@ function SupplierViewInformation() {
                                                       </thead>
                                                       <tbody>
                                                         {statementRows.map((sRow, idx) => (
-                                                          <tr key={idx} style={sRow.isOpening ? { backgroundColor: '#fffde7', fontStyle: 'italic', fontWeight: 'bold' } : {}}>
+                                                          <tr key={idx} style={sRow.isOpening ? { backgroundColor: '#fffde7', fontStyle: 'italic', fontWeight: 'bold' } : (sRow.isSupplierReturn ? { backgroundColor: '#f0fdf4' } : {})}>
                                                             <td style={{ padding: '6px 8px', border: '1px solid #000', textAlign: 'center' }}>
                                                               {dayjs(sRow.date).format('DD/MM/YYYY')}
                                                             </td>
-                                                            <td style={{ padding: '6px 8px', border: '1px solid #000' }}>
+                                                            <td style={{ padding: '6px 8px', border: '1px solid #000', fontWeight: sRow.isSupplierReturn ? 'bold' : undefined }}>
                                                               {sRow.transaction}
                                                             </td>
                                                             <td style={{ padding: '6px 8px', border: '1px solid #000' }}>
                                                               {sRow.details}
                                                             </td>
-                                                            <td style={{ padding: '6px 8px', border: '1px solid #000', textAlign: 'right' }}>
-                                                              {sRow.purchaseAmount > 0 ? `$${sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '-'}
+                                                            <td style={{ padding: '6px 8px', border: '1px solid #000', textAlign: 'right', color: sRow.purchaseAmount < 0 ? '#15803d' : undefined }}>
+                                                              {sRow.purchaseAmount > 0
+                                                                ? `${sRow.purchaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
+                                                                : sRow.purchaseAmount < 0
+                                                                  ? `-${Math.abs(sRow.purchaseAmount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
+                                                                  : '-'}
                                                             </td>
                                                             <td style={{ padding: '6px 8px', border: '1px solid #000', textAlign: 'right' }}>
                                                               {sRow.paidAmount > 0 ? `$${sRow.paidAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}` : '-'}

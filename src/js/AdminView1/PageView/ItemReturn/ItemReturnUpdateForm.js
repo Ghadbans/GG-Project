@@ -206,6 +206,12 @@ function ItemReturnUpdateForm() {
   const [outNumber, setOutNumber] = useState(0);
   const [ItemInformation, setItemInformation] = useState([]);
   const [reference, setReference] = useState(null)
+  // Rule 204: Supplier Return state
+  const [suppliers, setSuppliers] = useState([]);
+  const [selectedSupplier, setSelectedSupplier] = useState(null);
+  const [supplierPurchases, setSupplierPurchases] = useState([]);
+  const [selectedPurchase, setSelectedPurchase] = useState(null);
+  const [loadingSupplierIps, setLoadingSupplierIps] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
   const [shopItems, setShopItems] = useState([]);
   const [shopSearch, setShopSearch] = useState('');
@@ -240,6 +246,9 @@ function ItemReturnUpdateForm() {
         const invoiceData = resInvoice.data?.data || []
         const newData = invoiceData.filter((row) => !row?.ReferenceName && !row?.ReferenceName2)
         setInvoice(newData)
+
+        const resSuppliers = await axios.get(`${ENDPOINT_URL}/Supplier`)
+        setSuppliers(Array.isArray(resSuppliers.data?.data) ? resSuppliers.data.data : [])
       } catch (error) {
         console.error('Error fetching data:', error);
       }
@@ -320,7 +329,147 @@ function ItemReturnUpdateForm() {
     setProjectName(null);
     setServiceNumber(null);
     setReference(null);
+    setSelectedSupplier(null);
+    setSupplierPurchases([]);
+    setSelectedPurchase(null);
+    SetItemsQtyArray([]);
   }
+
+  const getReturnItemKey = (line) => {
+    const rawId = line?.itemName && typeof line.itemName === 'object' ? (line.itemName._id || line.itemName.id) : null;
+    if (rawId && String(rawId).trim() && String(rawId).trim() !== 'null' && String(rawId).trim() !== 'undefined') {
+      return `id:${String(rawId).trim()}`;
+    }
+    const nm = typeof line?.itemName === 'string' ? line.itemName : (line?.itemName?.itemName || line?.newDescription || '');
+    return `name:${String(nm).trim().toLowerCase()}|desc:${String(line?.itemDescription || '').trim().toLowerCase()}`;
+  };
+
+  const computeReturnLineTotals = (line) => {
+    const qty = Math.max(0, parseFloat(line?.newItemOut) || 0);
+    const purchasedQty = parseFloat(line?.itemQty) || 0;
+    const exRate = parseFloat(line?.rate) > 0 ? parseFloat(line.rate) : 2800;
+    const srcTotalFC = parseFloat(line?.totalAmountFC) || 0;
+    const srcTotalUSD = parseFloat(line?.totalAmount) || 0;
+    const srcConvertedUSD = line?.fcConvertToUsdTotal !== undefined && line?.fcConvertToUsdTotal !== null && line?.fcConvertToUsdTotal !== ''
+      ? (parseFloat(line.fcConvertToUsdTotal) || 0)
+      : srcTotalUSD;
+    const unitRateUSD = parseFloat(line?.itemRate) || 0;
+    const unitRateFC = parseFloat(line?.itemRateFC) || (srcTotalFC > 0 && purchasedQty > 0 ? srcTotalFC / purchasedQty : 0);
+    const r2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+    if (qty <= 0) return { returnAmountUSD: 0, returnAmountFC: 0, returnTotalUSD: 0, unitRateUSD, unitRateFC };
+    if (srcTotalFC > 0 && srcTotalUSD === 0) {
+      const returnAmountFC = r2(unitRateFC * qty);
+      const returnTotalUSD = purchasedQty > 0 && srcConvertedUSD > 0 ? r2((srcConvertedUSD / purchasedQty) * qty) : r2(returnAmountFC / exRate);
+      return { returnAmountUSD: 0, returnAmountFC, returnTotalUSD, unitRateUSD, unitRateFC };
+    }
+    if (srcTotalFC > 0 && srcTotalUSD > 0) {
+      const returnAmountFC = r2(unitRateFC * qty);
+      const returnAmountUSD = r2((unitRateUSD > 0 ? unitRateUSD : (purchasedQty > 0 ? srcTotalUSD / purchasedQty : 0)) * qty);
+      const returnTotalUSD = purchasedQty > 0 && srcConvertedUSD > 0 ? r2((srcConvertedUSD / purchasedQty) * qty) : r2(returnAmountUSD + returnAmountFC / exRate);
+      return { returnAmountUSD, returnAmountFC, returnTotalUSD, unitRateUSD, unitRateFC };
+    }
+    const effRate = unitRateUSD > 0 ? unitRateUSD : (purchasedQty > 0 ? srcConvertedUSD / purchasedQty : 0);
+    const returnAmountUSD = r2(effRate * qty);
+    return { returnAmountUSD, returnAmountFC: 0, returnTotalUSD: returnAmountUSD, unitRateUSD: effRate, unitRateFC: 0 };
+  };
+
+  const handleSelectSupplier = async (newSupplier) => {
+    setSelectedSupplier(newSupplier || null);
+    setSelectedPurchase(null);
+    setReference(null);
+    SetItemsQtyArray([]);
+    setSupplierPurchases([]);
+    if (!newSupplier) return;
+    setLoadingSupplierIps(true);
+    try {
+      const supName = newSupplier.storeName || newSupplier.supplierName || '';
+      const shortName = newSupplier.supplierName || '';
+      const res = await axios.get(
+        `${ENDPOINT_URL}/itemPurchase?supplierId=${encodeURIComponent(newSupplier._id)}&supplierName=${encodeURIComponent(supName)}&shortName=${encodeURIComponent(shortName)}`
+      );
+      const list = Array.isArray(res.data?.data) ? res.data.data : [];
+      setSupplierPurchases(list);
+    } catch (err) {
+      console.error('Error fetching supplier purchases:', err);
+      notifyError('Failed to load Item Purchases for this supplier.');
+    } finally {
+      setLoadingSupplierIps(false);
+    }
+  };
+
+  const handleSelectPurchaseForReturn = async (ip) => {
+    setSelectedPurchase(ip || null);
+    if (!ip) {
+      setReference(null);
+      SetItemsQtyArray([]);
+      return;
+    }
+    const ipRef = `IP-${String(ip.itemPurchaseNumber || '').padStart(6, '0')}`;
+    const supName = selectedSupplier?.storeName || selectedSupplier?.supplierName || ip.manufacturer || '';
+    setReference({
+      _id: ip._id,
+      referenceName: `${ipRef} / ${supName}`
+    });
+    try {
+      const existingRes = await axios.get(
+        `${ENDPOINT_URL}/itemReturn?linkedPurchaseId=${encodeURIComponent(ip._id)}&reason=${encodeURIComponent('Supplier Return')}`
+      );
+      const existingList = Array.isArray(existingRes.data?.data) ? existingRes.data.data : [];
+      const alreadyMap = {};
+      existingList.forEach((ret) => {
+        (Array.isArray(ret.itemsQtyArray) ? ret.itemsQtyArray : []).forEach((line) => {
+          const k = getReturnItemKey(line);
+          if (k) alreadyMap[k] = (alreadyMap[k] || 0) + (parseFloat(line.newItemOut) || 0);
+        });
+      });
+      const mapped = (Array.isArray(ip.items) ? ip.items : [])
+        .filter((it) => (parseFloat(it?.itemQty) || 0) > 0)
+        .map((it) => {
+          const key = getReturnItemKey(it);
+          const purchasedQty = parseFloat(it.itemQty) || 0;
+          const alreadyReturnedQty = Math.round(((alreadyMap[key] || 0) + Number.EPSILON) * 10000) / 10000;
+          const maxReturnableQty = Math.max(0, Math.round(((purchasedQty - alreadyReturnedQty) + Number.EPSILON) * 10000) / 10000);
+          const totalFC = parseFloat(it.totalAmountFC) || 0;
+          const unitRateFC = parseFloat(it.itemRateFC) || (totalFC > 0 && purchasedQty > 0 ? totalFC / purchasedQty : 0);
+          return {
+            idRow: it.idRow || v4(),
+            itemName: it.itemName && typeof it.itemName === 'object' ? it.itemName : { _id: null, itemName: String(it.itemName || it.newDescription || '') },
+            itemDescription: it.itemDescription || it.newDescription || '',
+            itemQty: purchasedQty,
+            alreadyReturnedQty,
+            maxReturnableQty,
+            newItemOut: 0,
+            itemRate: parseFloat(it.itemRate) || 0,
+            itemRateFC: unitRateFC,
+            totalAmount: parseFloat(it.totalAmount) || 0,
+            totalAmountFC: totalFC,
+            fcConvertToUsdTotal: it.fcConvertToUsdTotal,
+            rate: parseFloat(it.rate) > 0 ? parseFloat(it.rate) : 2800,
+            data: it.data,
+            contentType: it.contentType,
+          };
+        });
+      SetItemsQtyArray(mapped);
+    } catch (err) {
+      console.error('Error loading existing returns for IP:', err);
+      notifyError('Failed to check previous returns for this Item Purchase.');
+    }
+  };
+
+  const handleSupplierReturnQtyChange = (idRow, rawVal) => {
+    SetItemsQtyArray((prev) => prev.map((row) => {
+      if (row.idRow !== idRow) return row;
+      if (rawVal === '' || rawVal === null) return { ...row, newItemOut: '' };
+      const num = parseFloat(rawVal);
+      if (Number.isNaN(num) || num < 0) return row;
+      const maxQ = parseFloat(row.maxReturnableQty) || 0;
+      if (num > maxQ) {
+        notifyError(`Maximum returnable quantity for ${row.itemName?.itemName || 'item'} is ${maxQ}.`);
+        return { ...row, newItemOut: maxQ };
+      }
+      return { ...row, newItemOut: num };
+    }));
+  };
 
   const handleChangeEmployee = (newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
@@ -638,6 +787,75 @@ function ItemReturnUpdateForm() {
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (reason === 'Supplier Return') {
+      if (!selectedPurchase?._id) {
+        notifyError('Please select a Supplier and an Item Purchase (IP-) to return items to.');
+        return;
+      }
+      const nonZeroLines = (itemsQtyArray || []).filter((it) => (parseFloat(it.newItemOut) || 0) > 0);
+      if (nonZeroLines.length === 0) {
+        notifyError('Please enter a return quantity greater than 0 for at least one item.');
+        return;
+      }
+      const overLine = nonZeroLines.find((it) => (parseFloat(it.newItemOut) || 0) > (parseFloat(it.maxReturnableQty) || 0) + 0.0001);
+      if (overLine) {
+        notifyError(`Cannot return more than ${overLine.maxReturnableQty} for ${overLine.itemName?.itemName || 'item'}.`);
+        return;
+      }
+      setSaving('true');
+      let sumUSD = 0;
+      let sumFC = 0;
+      const enrichedLines = nonZeroLines.map((it) => {
+        const calc = computeReturnLineTotals(it);
+        sumUSD = Math.round(((sumUSD + calc.returnTotalUSD) + Number.EPSILON) * 100) / 100;
+        sumFC = Math.round(((sumFC + calc.returnAmountFC) + Number.EPSILON) * 100) / 100;
+        return {
+          ...it,
+          newItemOut: parseFloat(it.newItemOut) || 0,
+          returnAmountUSD: calc.returnAmountUSD,
+          returnAmountFC: calc.returnAmountFC,
+          returnTotalUSD: calc.returnTotalUSD,
+        };
+      });
+      const ipRef = `IP-${String(selectedPurchase.itemPurchaseNumber || '').padStart(6, '0')}`;
+      const supName = selectedSupplier?.storeName || selectedSupplier?.supplierName || selectedPurchase.manufacturer || '';
+      const payload = {
+        outNumber,
+        itemOutDate,
+        reason: 'Supplier Return',
+        description,
+        supplierId: selectedSupplier?._id || selectedPurchase.manufacturerID || '',
+        supplierName: supName,
+        linkedPurchaseId: selectedPurchase._id,
+        linkedPurchaseNumber: selectedPurchase.itemPurchaseNumber,
+        linkedPurchaseRef: ipRef,
+        returnTotalUSD: sumUSD,
+        returnTotalFC: sumFC,
+        itemsQtyArray: enrichedLines,
+        reference: {
+          _id: selectedPurchase._id,
+          referenceName: `${ipRef} / ${supName}`
+        },
+        Create
+      };
+      try {
+        const res = await axios.post(`${ENDPOINT_URL}/create-itemReturn`, payload);
+        if (res) {
+          const ReferenceInfo = res.data.data._id;
+          const ReferenceInfoNumber = res.data.data.outNumber;
+          handleCreateNotification(ReferenceInfo, ReferenceInfoNumber);
+          handleOpen();
+        } else {
+          setSaving('');
+          notifyError('An Error has Occurred');
+        }
+      } catch (error) {
+        setSaving('');
+        notifyError(error?.response?.data?.message || 'Failed to save Supplier Return.');
+      }
+      return;
+    }
+
     setSaving('true')
     const data = {
       outNumber,
@@ -966,6 +1184,7 @@ function ItemReturnUpdateForm() {
                         <MenuItem value="Maintenance">Maintenance</MenuItem>
                         <MenuItem value="Dotation">Item Assign</MenuItem>
                         <MenuItem value="Invoice">Direct-Invoice</MenuItem>
+                        <MenuItem value="Supplier Return">Supplier Return</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
@@ -1137,9 +1356,170 @@ function ItemReturnUpdateForm() {
                       </Grid>
                     )
                   }
+                  {
+                    reason !== 'Supplier Return' ? '' : (
+                      <>
+                        <Grid item xs={12} md={6}>
+                          <Autocomplete
+                            options={suppliers || []}
+                            value={selectedSupplier}
+                            getOptionLabel={(option) => option?.storeName || option?.supplierName || ''}
+                            isOptionEqualToValue={(o, v) => o?._id === v?._id}
+                            renderOption={(props, option) => (
+                              <Box {...props} key={option._id}>
+                                {option.storeName || option.supplierName}
+                                {option.supplierName && option.storeName && option.supplierName !== option.storeName ? ` (${option.supplierName})` : ''}
+                              </Box>
+                            )}
+                            renderInput={(params) => <TextField {...params} label="Select Supplier *" required />}
+                            onChange={(e, newValue) => handleSelectSupplier(newValue)}
+                            sx={{ width: '100%', backgroundColor: 'white' }}
+                          />
+                        </Grid>
+                        <Grid item xs={12} md={6}>
+                          <Autocomplete
+                            options={supplierPurchases || []}
+                            value={selectedPurchase}
+                            disabled={!selectedSupplier || loadingSupplierIps}
+                            loading={loadingSupplierIps}
+                            getOptionLabel={(option) => {
+                              if (!option) return '';
+                              const ipNum = `IP-${String(option.itemPurchaseNumber || '').padStart(6, '0')}`;
+                              const dt = option.itemPurchaseDate ? dayjs(option.itemPurchaseDate).format('DD/MM/YYYY') : '';
+                              const desc = option.description || option.reason || '';
+                              return `${ipNum} | ${dt} | ${desc}`;
+                            }}
+                            isOptionEqualToValue={(o, v) => o?._id === v?._id}
+                            renderOption={(props, option) => {
+                              const ipNum = `IP-${String(option.itemPurchaseNumber || '').padStart(6, '0')}`;
+                              const dt = option.itemPurchaseDate ? dayjs(option.itemPurchaseDate).format('DD/MM/YYYY') : '';
+                              const tot = parseFloat(option.totalUSD !== undefined ? option.totalUSD : option.total || 0);
+                              const itemCount = Array.isArray(option.items) ? option.items.filter(x => parseFloat(x.itemQty) > 0).length : 0;
+                              return (
+                                <Box {...props} key={option._id} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start !important' }}>
+                                  <Typography variant="body2" sx={{ fontWeight: 700, color: '#202a5a' }}>
+                                    {ipNum} — {dt} — ${tot.toFixed(2)} ({itemCount} item{itemCount === 1 ? '' : 's'})
+                                  </Typography>
+                                  <Typography variant="caption" sx={{ color: '#64748b' }}>
+                                    {option.description || option.reason || option.manufacturerNumber || 'Item Purchase'}
+                                  </Typography>
+                                </Box>
+                              );
+                            }}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label={loadingSupplierIps ? 'Loading Supplier Purchases...' : 'Select Item Purchase (IP-) *'}
+                                required
+                              />
+                            )}
+                            onChange={(e, newValue) => handleSelectPurchaseForReturn(newValue)}
+                            sx={{ width: '100%', backgroundColor: 'white' }}
+                          />
+                        </Grid>
+                      </>
+                    )
+                  }
                   <Grid item xs={12}>
                     {
-                      reason === 'Dotation' ? (
+                      reason === 'Supplier Return' ? (
+                        <TableContainer>
+                          <table className='tableInfo10' style={{ width: '100%' }}>
+                            <thead>
+                              <tr>
+                                <th align="left">#</th>
+                                <th align="left">Item</th>
+                                <th align="center">Purchased</th>
+                                <th align="center">Returned</th>
+                                <th align="center">Max Returnable</th>
+                                <th align="center">Return Qty</th>
+                                <th align="right">Unit Cost</th>
+                                <th align="right">Return Total</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {itemsQtyArray.length === 0 ? (
+                                <tr>
+                                  <td colSpan={8} style={{ textAlign: 'center', padding: '18px', color: '#64748b' }}>
+                                    {selectedPurchase ? 'No returnable items on this Item Purchase.' : 'Select a Supplier and an Item Purchase (IP-) above to load items.'}
+                                  </td>
+                                </tr>
+                              ) : (
+                                itemsQtyArray.map((Item, idx) => {
+                                  const lineCalc = computeReturnLineTotals(Item);
+                                  return (
+                                    <tr key={Item.idRow}>
+                                      <td>{idx + 1}</td>
+                                      <td>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                          <ItemThumbnail
+                                            itemId={Item.itemName?._id}
+                                            initialData={Item.data}
+                                            initialType={Item.contentType}
+                                          />
+                                          <Box>
+                                            <Typography sx={{ fontWeight: 700, fontSize: '14px' }}>{Item.itemName?.itemName || '—'}</Typography>
+                                            <Typography variant="caption" sx={{ color: '#64748b' }}>{Item.itemDescription || ''}</Typography>
+                                          </Box>
+                                        </Box>
+                                      </td>
+                                      <td align="center">{Item.itemQty}</td>
+                                      <td align="center" style={{ color: Item.alreadyReturnedQty > 0 ? '#d97706' : '#64748b', fontWeight: 600 }}>
+                                        {Item.alreadyReturnedQty || 0}
+                                      </td>
+                                      <td align="center" style={{ fontWeight: 700, color: Item.maxReturnableQty > 0 ? '#15803d' : '#dc2626' }}>
+                                        {Item.maxReturnableQty}
+                                      </td>
+                                      <td align="center">
+                                        <TextField
+                                          size="small"
+                                          type="number"
+                                          inputProps={{ min: 0, max: Item.maxReturnableQty, step: 'any' }}
+                                          disabled={Item.maxReturnableQty <= 0}
+                                          value={Item.newItemOut}
+                                          onChange={(e) => handleSupplierReturnQtyChange(Item.idRow, e.target.value)}
+                                          sx={{ width: '95px', backgroundColor: 'white' }}
+                                        />
+                                      </td>
+                                      <td align="right" style={{ whiteSpace: 'nowrap' }}>
+                                        {Item.itemRateFC > 0 && Item.itemRate <= 0
+                                          ? `FC ${Number(Item.itemRateFC).toLocaleString()}`
+                                          : `$${Number(Item.itemRate || lineCalc.unitRateUSD || 0).toFixed(2)}`}
+                                        {Item.itemRateFC > 0 && Item.itemRate > 0 ? ` + FC ${Number(Item.itemRateFC).toLocaleString()}` : ''}
+                                      </td>
+                                      <td align="right" style={{ fontWeight: 700, color: '#b91c1c', whiteSpace: 'nowrap' }}>
+                                        {lineCalc.returnTotalUSD > 0 ? `-$${lineCalc.returnTotalUSD.toFixed(2)}` : '$0.00'}
+                                        {lineCalc.returnAmountFC > 0 ? ` (FC ${lineCalc.returnAmountFC.toLocaleString()})` : ''}
+                                      </td>
+                                    </tr>
+                                  );
+                                })
+                              )}
+                            </tbody>
+                          </table>
+                          {selectedPurchase && itemsQtyArray.length > 0 && (() => {
+                            const totals = itemsQtyArray.reduce((acc, it) => {
+                              const c = computeReturnLineTotals(it);
+                              return {
+                                qty: acc.qty + (parseFloat(it.newItemOut) || 0),
+                                usd: Math.round(((acc.usd + c.returnTotalUSD) + Number.EPSILON) * 100) / 100,
+                                fc: Math.round(((acc.fc + c.returnAmountFC) + Number.EPSILON) * 100) / 100,
+                              };
+                            }, { qty: 0, usd: 0, fc: 0 });
+                            return (
+                              <Box sx={{ mt: 2, p: 1.5, bgcolor: '#fef2f2', border: '1px solid #fecaca', borderRadius: 1.5, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+                                <Typography variant="body2" sx={{ color: '#991b1b', fontWeight: 600 }}>
+                                  Outward Supplier Return — deducts returned qty from Store Stock, reduces IP-{String(selectedPurchase.itemPurchaseNumber || '').padStart(6, '0')} balance, and credits Supplier Statement.
+                                </Typography>
+                                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#b91c1c' }}>
+                                  Total Deduction: -${totals.usd.toFixed(2)}
+                                  {totals.fc > 0 ? ` (FC ${totals.fc.toLocaleString()})` : ''} | Qty: {totals.qty}
+                                </Typography>
+                              </Box>
+                            );
+                          })()}
+                        </TableContainer>
+                      ) : reason === 'Dotation' ? (
                         <TableContainer>
                           <div style={{ position: 'relative', float: 'right', margin: '10px' }}>
                             <BlackTooltip title="Add" placement="left">

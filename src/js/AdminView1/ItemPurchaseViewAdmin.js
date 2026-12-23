@@ -564,6 +564,8 @@ function ItemPurchaseViewAdmin() {
   const handleOpenAddPayment = (purchase) => {
     setSelectedPurchase(purchase);
     const totalWithTax = parseFloat(purchase.totalUSD || purchase.total || 0);
+    const returnedUSD = parseFloat(purchase.returnedAmountUSD || 0);
+    const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
     
     // Calculate current total paid in USD (including converted FC payments)
     const currentPaidUSD = (purchase.payments || []).reduce((sum, p) => {
@@ -573,7 +575,7 @@ function ItemPurchaseViewAdmin() {
       return sum + pUSD + (pFC / pRate);
     }, 0);
 
-    const remaining = Math.max(0, totalWithTax - currentPaidUSD);
+    const remaining = Math.max(0, netTotalWithTax - currentPaidUSD);
     
     setPaymentForm({
       amount: remaining.toFixed(2),
@@ -629,6 +631,8 @@ function ItemPurchaseViewAdmin() {
       
       const updatedPayments = [...(latestIPData.payments || []), newPayment];
       const totalWithTax = parseFloat(latestIPData.totalUSD || latestIPData.total || 0);
+      const returnedUSD = parseFloat(latestIPData.returnedAmountUSD || 0);
+      const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
       
       // Calculate current total paid BEFORE this new payment
       const currentPaidUSD = (latestIPData.payments || []).reduce((sum, p) => {
@@ -636,8 +640,8 @@ function ItemPurchaseViewAdmin() {
         return sum + (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)));
       }, 0);
 
-      // VALIDATION: Prevent payment from exceeding total amount (allow $0.05 float tolerance)
-      if (currentPaidUSD + thisPaymentTotalUSD > totalWithTax + 0.05) {
+      // VALIDATION: Prevent payment from exceeding remaining balance after supplier returns (allow $0.05 float tolerance)
+      if (currentPaidUSD + thisPaymentTotalUSD > netTotalWithTax + 0.05) {
         notifyWarning("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
         setLoading(false);
         return;
@@ -650,7 +654,7 @@ function ItemPurchaseViewAdmin() {
       }, 0);
       
       let newStatus = 'UnPaid';
-      if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';
+      if (netTotalWithTax <= 0.05 || (netTotalWithTax > 0 && totalPaidUSD >= netTotalWithTax - 0.05)) newStatus = 'Paid';
       else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
       // 1. Update Item Purchase
@@ -690,13 +694,15 @@ function ItemPurchaseViewAdmin() {
 
       const updatedPayments = (latestIPData.payments || []).filter(p => p.id !== paymentId);
       const totalWithTax = parseFloat(latestIPData.totalUSD || latestIPData.total || 0);
+      const returnedUSD = parseFloat(latestIPData.returnedAmountUSD || 0);
+      const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
       
       const totalPaidUSD = updatedPayments.reduce((sum, p) => {
         return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1))));
       }, 0);
 
       let newStatus = 'UnPaid';
-      if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';
+      if (netTotalWithTax <= 0.05 || (netTotalWithTax > 0 && totalPaidUSD >= netTotalWithTax - 0.05)) newStatus = 'Paid';
       else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
       const { _id, ...restData } = latestIPData;
@@ -730,11 +736,13 @@ function ItemPurchaseViewAdmin() {
     {
       field: 'status', headerName: 'Action', minWidth: 200, flex: 1.5, renderCell: (params) => {
         const totalWithTax = parseFloat(params.row.totalUSD || params.row.total || 0);
+        const returnedUSD = parseFloat(params.row.returnedAmountUSD || 0);
+        const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
         // Robust calculation of total paid in USD equivalent
         const totalPaid = (params.row.payments || []).reduce((sum, p) => {
           return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1))));
         }, 0);
-        const isFullyPaid = totalPaid >= totalWithTax - 0.01;
+        const isFullyPaid = netTotalWithTax <= 0.01 || totalPaid >= netTotalWithTax - 0.01;
         // Also treat status='Paid' as fully paid — covers case where payments[] is stale or missing
         const statusIsPaid = (params.row.status || '').toLowerCase() === 'paid';
         const effectivelyPaid = isFullyPaid || statusIsPaid;

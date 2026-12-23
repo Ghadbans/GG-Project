@@ -2147,6 +2147,8 @@ function ItemPurchaseViewAdmin() {
   var handleOpenAddPayment = purchase => {
     setSelectedPurchase(purchase);
     var totalWithTax = parseFloat(purchase.totalUSD || purchase.total || 0);
+    var returnedUSD = parseFloat(purchase.returnedAmountUSD || 0);
+    var netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
 
     // Calculate current total paid in USD (including converted FC payments)
     var currentPaidUSD = (purchase.payments || []).reduce((sum, p) => {
@@ -2155,7 +2157,7 @@ function ItemPurchaseViewAdmin() {
       var pRate = parseFloat(p.rate || systemRate || 1);
       return sum + pUSD + pFC / pRate;
     }, 0);
-    var remaining = Math.max(0, totalWithTax - currentPaidUSD);
+    var remaining = Math.max(0, netTotalWithTax - currentPaidUSD);
     setPaymentForm({
       amount: remaining.toFixed(2),
       amountFC: '0',
@@ -2211,6 +2213,8 @@ function ItemPurchaseViewAdmin() {
         var latestIPData = currentIPRes.data.data;
         var updatedPayments = [...(latestIPData.payments || []), newPayment];
         var totalWithTax = parseFloat(latestIPData.totalUSD || latestIPData.total || 0);
+        var returnedUSD = parseFloat(latestIPData.returnedAmountUSD || 0);
+        var netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
 
         // Calculate current total paid BEFORE this new payment
         var currentPaidUSD = (latestIPData.payments || []).reduce((sum, p) => {
@@ -2218,8 +2222,8 @@ function ItemPurchaseViewAdmin() {
           return sum + (parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
         }, 0);
 
-        // VALIDATION: Prevent payment from exceeding total amount (allow $0.05 float tolerance)
-        if (currentPaidUSD + thisPaymentTotalUSD > totalWithTax + 0.05) {
+        // VALIDATION: Prevent payment from exceeding remaining balance after supplier returns (allow $0.05 float tolerance)
+        if (currentPaidUSD + thisPaymentTotalUSD > netTotalWithTax + 0.05) {
           (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .notifyWarning */ .KQ)("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
           setLoading(false);
           return;
@@ -2231,7 +2235,7 @@ function ItemPurchaseViewAdmin() {
           return sum + (parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
         }, 0);
         var newStatus = 'UnPaid';
-        if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
+        if (netTotalWithTax <= 0.05 || netTotalWithTax > 0 && totalPaidUSD >= netTotalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
 
         // 1. Update Item Purchase
         var _id = latestIPData._id,
@@ -2274,11 +2278,13 @@ function ItemPurchaseViewAdmin() {
         var latestIPData = currentIPRes.data.data;
         var updatedPayments = (latestIPData.payments || []).filter(p => p.id !== paymentId);
         var totalWithTax = parseFloat(latestIPData.totalUSD || latestIPData.total || 0);
+        var returnedUSD = parseFloat(latestIPData.returnedAmountUSD || 0);
+        var netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
         var totalPaidUSD = updatedPayments.reduce((sum, p) => {
           return sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
         }, 0);
         var newStatus = 'UnPaid';
-        if (totalWithTax > 0 && totalPaidUSD >= totalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
+        if (netTotalWithTax <= 0.05 || netTotalWithTax > 0 && totalPaidUSD >= netTotalWithTax - 0.05) newStatus = 'Paid';else if (totalPaidUSD > 0.05) newStatus = 'Partially-Paid';
         var _id = latestIPData._id,
           restData = _objectWithoutProperties(latestIPData, _excluded5);
         yield axios__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/update-itemPurchase/").concat(selectedPurchase._id), _objectSpread(_objectSpread({}, restData), {}, {
@@ -2354,11 +2360,13 @@ function ItemPurchaseViewAdmin() {
     flex: 1.5,
     renderCell: params => {
       var totalWithTax = parseFloat(params.row.totalUSD || params.row.total || 0);
+      var returnedUSD = parseFloat(params.row.returnedAmountUSD || 0);
+      var netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
       // Robust calculation of total paid in USD equivalent
       var totalPaid = (params.row.payments || []).reduce((sum, p) => {
         return sum + (p.totalUSD || parseFloat(p.amount || 0) + parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1));
       }, 0);
-      var isFullyPaid = totalPaid >= totalWithTax - 0.01;
+      var isFullyPaid = netTotalWithTax <= 0.01 || totalPaid >= netTotalWithTax - 0.01;
       // Also treat status='Paid' as fully paid — covers case where payments[] is stale or missing
       var statusIsPaid = (params.row.status || '').toLowerCase() === 'paid';
       var effectivelyPaid = isFullyPaid || statusIsPaid;

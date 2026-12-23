@@ -646,9 +646,11 @@ function ItemReturnViewForm() {
       const res = await axios.put(`${ENDPOINT_URL}/update-itemReturn/${id}`, updatedData);
       if (res) {
         // Open Loading View
-        await handleUpdateInfo();
+        if (String(updatedData.reason || '').trim().toLowerCase() !== 'supplier return') {
+          await handleUpdateInfo();
+          handleQty();
+        }
         handleCreateComment();
-        handleQty();
         handleOpen();
       }
     } catch (error) {
@@ -914,6 +916,7 @@ function ItemReturnViewForm() {
                         <MenuItem value="Service">Service</MenuItem>
                         <MenuItem value="Dotation">Item Assign</MenuItem>
                         <MenuItem value="Invoice">Direct-Invoice</MenuItem>
+                        <MenuItem value="Supplier Return">Supplier Return</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>
@@ -960,7 +963,11 @@ function ItemReturnViewForm() {
                     )
                   }
                   {
-                    reason !== 'Invoice' ? '' : (
+                    reason === 'Supplier Return' ? (
+                      <Grid item xs={12}>
+                        <TextField multiline disabled label='Linked Item Purchase (IP-) / Supplier' rows={2} value={reference?.referenceName || ''} sx={{ width: '100%', backgroundColor: 'white' }} />
+                      </Grid>
+                    ) : reason !== 'Invoice' ? '' : (
                       <Grid item xs={6}>
                         <TextField
                           multiline
