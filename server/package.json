@@ -1,6 +1,6 @@
 {
   "name": "globalgateapi",
-  "version": "3.7.109",
+  "version": "3.7.110",
   "description": "api for Global Gate company",
   "main": "index.js",
   "scripts": {

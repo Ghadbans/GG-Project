@@ -4311,6 +4311,109 @@ async function runTests() {
     );
   }
 
+  // Group 2bh: Rule 206 — WhatsApp PDF Parity (Quotation & Invoice: DISCOUNT, UNIT, Full Address, DEFECT & Exact Totals)
+  console.log('\n[Group 2bh: Rule 206 — WhatsApp PDF Parity (Quotation & Invoice)]');
+  {
+    const {
+      generateQuotationPdfBuffer,
+      generateInvoicePdfBuffer,
+      buildDocumentPdfModel,
+    } = require('../server/services/invoicePdfGenerator');
+
+    const q1781 = {
+      estimateNumber: 1781,
+      estimateDate: '2026-12-23',
+      estimateSubject: 'CCTV & NETWORK SUPPLY',
+      estimateDefect: 'SALES ORDER/INSTALLATION',
+      noteInfo: 'DELIVERY WITHIN 48 HOURS',
+      customerName: {
+        Customer: 'SPARTAN QUARRIES',
+        customerType: 'Business',
+        billingAddress: 'SALONGO AV.',
+        billingCity: 'DRC CONGO KOLWEZI',
+      },
+      items: [
+        {
+          itemName: { _id: '507f1f77bcf86cd799439081', itemName: 'LAN CABLE CAT6' },
+          itemDescription: 'OUTDOOR UTP 305M',
+          itemQty: 1,
+          unit: 'BOX',
+          itemRate: 300,
+          itemDiscount: 15,
+        },
+        {
+          itemName: { _id: '507f1f77bcf86cd799439082', itemName: 'CONNECTOR RJ45' },
+          itemDescription: 'SHIELDED PACK',
+          itemQty: 1,
+          unit: 'EACH',
+          itemRate: 50,
+          itemDiscount: 20,
+        },
+      ],
+      subTotal: 295,
+      totalInvoice: 295,
+    };
+
+    const qModel = buildDocumentPdfModel(q1781, 'quotation');
+    assert(
+      qModel.showDiscount === true &&
+        qModel.items[0].discountLabel === '%15' &&
+        qModel.items[0].lineTotal === 255 &&
+        qModel.items[0].qtyLabel === '1 BOX' &&
+        qModel.items[1].discountLabel === '%20' &&
+        qModel.items[1].lineTotal === 40 &&
+        qModel.items[1].qtyLabel === '1 EACH' &&
+        qModel.totalInvoice === 295,
+      `Q-001781 Quotation model computes exact discounted rows & units (row1=${qModel.items[0].qtyLabel} ${qModel.items[0].discountLabel} $${qModel.items[0].lineTotal}, row2=${qModel.items[1].qtyLabel} ${qModel.items[1].discountLabel} $${qModel.items[1].lineTotal}, total=$${qModel.totalInvoice})`
+    );
+    assert(
+      qModel.custName === 'SPARTAN QUARRIES' &&
+        qModel.custAddress === 'SALONGO AV., DRC CONGO KOLWEZI' &&
+        qModel.defect === 'SALES ORDER/INSTALLATION' &&
+        qModel.topNote === 'DELIVERY WITHIN 48 HOURS',
+      `Q-001781 Quotation model preserves full billing address (${qModel.custAddress}), DEFECT (${qModel.defect}), and NOTE`
+    );
+
+    const qBuf = await generateQuotationPdfBuffer(q1781);
+    assert(
+      Buffer.isBuffer(qBuf) && qBuf.length > 1500 && qBuf.slice(0, 5).toString('utf8') === '%PDF-',
+      `generateQuotationPdfBuffer(Q-001781) produces valid PDF (${qBuf.length} bytes)`
+    );
+
+    const invSample = {
+      invoiceNumber: 2901,
+      invoiceDate: '2026-12-23',
+      invoiceDueDate: '2027-01-22',
+      invoiceSubject: 'CCTV & NETWORK SUPPLY',
+      invoiceDefect: 'SALES ORDER/INSTALLATION',
+      noteInfo: 'NET 30 DAYS',
+      customerName: q1781.customerName,
+      items: q1781.items,
+      subTotal: 295,
+      totalInvoice: 295,
+      balanceDue: 295,
+    };
+    const invModel = buildDocumentPdfModel(invSample, 'invoice');
+    const invBuf = await generateInvoicePdfBuffer(invSample);
+    assert(
+      invModel.showDiscount === true &&
+        invModel.custAddress === 'SALONGO AV., DRC CONGO KOLWEZI' &&
+        invModel.defect === 'SALES ORDER/INSTALLATION' &&
+        invModel.items[0].qtyLabel === '1 BOX' &&
+        invModel.items[1].qtyLabel === '1 EACH' &&
+        Buffer.isBuffer(invBuf) && invBuf.length > 1500 && invBuf.slice(0, 5).toString('utf8') === '%PDF-',
+      `generateInvoicePdfBuffer produces valid PDF (${invBuf.length} bytes) with DISCOUNT, UNIT, full address & DEFECT parity`
+    );
+
+    const waRoutes206 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceWhatsAppRoutes.js'), 'utf8');
+    assert(
+      waRoutes206.includes('hydrateDocumentsForWhatsApp') &&
+        waRoutes206.includes("select('unit')") &&
+        waRoutes206.includes('billingCity'),
+      'invoiceWhatsAppRoutes.js hydrates full Customer billingAddress/billingCity and catalog Item units before PDF generation'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

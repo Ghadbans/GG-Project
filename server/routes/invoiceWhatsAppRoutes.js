@@ -8,6 +8,118 @@ const InvoiceWhatsAppTemplate = require('../model/invoiceWhatsAppTemplateSchema'
 const InvoiceWhatsAppHistory = require('../model/invoiceWhatsAppHistorySchema');
 const GrantAccess = require('../model/grantAccessSchema');
 const cloudWhatsAppService = require('../services/cloudWhatsAppService');
+const { isValidObjectId } = require('../utils/objectIdUtils');
+
+/**
+ * Rule 206: Hydrates authoritative document fields, full Customer billing address/city/type,
+ * and catalog Item `unit`s from MongoDB before generating Invoice, Quotation, or Payment WhatsApp PDFs.
+ */
+async function hydrateDocumentsForWhatsApp(docs, docType = 'invoice') {
+  if (!Array.isArray(docs) || docs.length === 0) return docs;
+  try {
+    const itemSchema = require('../model/itemSchema');
+    const customerSchema = require('../model/Model');
+
+    const ids = docs
+      .map((d) => String(d?._id || d?.id || '').trim())
+      .filter((id) => isValidObjectId(id));
+
+    // 1. Hydrate full parent document (Invoice or Quotation) when client sent summary payload
+    if (ids.length > 0 && (docType === 'invoice' || docType === 'quotation')) {
+      const ParentModel = docType === 'quotation'
+        ? require('../model/estimationSchema')
+        : require('../model/invoiceSchema');
+      const dbDocs = await ParentModel.find({ _id: { $in: ids } }).lean();
+      const dbMap = new Map(dbDocs.map((d) => [String(d._id), d]));
+      for (const doc of docs) {
+        const dbDoc = dbMap.get(String(doc?._id || doc?.id || '').trim());
+        if (!dbDoc) continue;
+        if (!Array.isArray(doc.items) || doc.items.length === 0) doc.items = dbDoc.items || [];
+        if (docType === 'invoice') {
+          if (!doc.invoiceDefect && dbDoc.invoiceDefect) doc.invoiceDefect = dbDoc.invoiceDefect;
+          if (!doc.invoiceSubject && dbDoc.invoiceSubject) doc.invoiceSubject = dbDoc.invoiceSubject;
+          if (!doc.actionTaken && dbDoc.actionTaken) doc.actionTaken = dbDoc.actionTaken;
+        } else {
+          if (!doc.estimateDefect && dbDoc.estimateDefect) doc.estimateDefect = dbDoc.estimateDefect;
+          if (!doc.estimateSubject && dbDoc.estimateSubject) doc.estimateSubject = dbDoc.estimateSubject;
+          if (!doc.estimateNote && dbDoc.estimateNote) doc.estimateNote = dbDoc.estimateNote;
+        }
+        if (!doc.noteInfo && dbDoc.noteInfo) doc.noteInfo = dbDoc.noteInfo;
+        if (!doc.terms && dbDoc.terms) doc.terms = dbDoc.terms;
+        if (!doc.note && dbDoc.note) doc.note = dbDoc.note;
+        if (!doc.totalW && dbDoc.totalW) doc.totalW = dbDoc.totalW;
+        if (doc.subTotal === undefined && dbDoc.subTotal !== undefined) doc.subTotal = dbDoc.subTotal;
+        if (doc.tax === undefined && dbDoc.tax !== undefined) doc.tax = dbDoc.tax;
+        if (doc.CheckTvA === undefined && dbDoc.CheckTvA !== undefined) doc.CheckTvA = dbDoc.CheckTvA;
+        if (doc.shipping === undefined && dbDoc.shipping !== undefined) doc.shipping = dbDoc.shipping;
+        if (doc.adjustmentNumber === undefined && dbDoc.adjustmentNumber !== undefined) doc.adjustmentNumber = dbDoc.adjustmentNumber;
+        if (!doc.adjustment && dbDoc.adjustment) doc.adjustment = dbDoc.adjustment;
+        if (doc.includeLetter === undefined && dbDoc.includeLetter !== undefined) doc.includeLetter = Boolean(dbDoc.includeLetter);
+        if (!doc.attachedLetter && dbDoc.attachedLetter) doc.attachedLetter = dbDoc.attachedLetter;
+        if (dbDoc.customerName && typeof dbDoc.customerName === 'object') {
+          doc.customerName = {
+            ...dbDoc.customerName,
+            ...(typeof doc.customerName === 'object' ? doc.customerName : {}),
+          };
+        }
+      }
+    }
+
+    // 2. Hydrate full Customer billingAddress / billingCity / billingCountry / customerType
+    const custIds = Array.from(new Set(
+      docs
+        .map((d) => String(d?.customerName?._id || d?.customerId || '').trim())
+        .filter((id) => isValidObjectId(id))
+    ));
+    if (custIds.length > 0) {
+      const custDocs = await customerSchema
+        .find({ _id: { $in: custIds } })
+        .select('Customer customerName customerFullName companyName customerType billingAddress billingCity billingCountry')
+        .lean();
+      const custMap = new Map(custDocs.map((c) => [String(c._id), c]));
+      for (const doc of docs) {
+        const cid = String(doc?.customerName?._id || doc?.customerId || '').trim();
+        const dbCust = custMap.get(cid);
+        if (dbCust) {
+          doc.customerName = {
+            ...(typeof doc.customerName === 'object' ? doc.customerName : { customerName: doc.customerName }),
+            Customer: doc.customerName?.Customer || dbCust.Customer || dbCust.customerName,
+            companyName: doc.customerName?.companyName || dbCust.companyName,
+            customerType: doc.customerName?.customerType || dbCust.customerType,
+            billingAddress: doc.customerName?.billingAddress || dbCust.billingAddress,
+            billingCity: doc.customerName?.billingCity || dbCust.billingCity,
+            billingCountry: doc.customerName?.billingCountry || dbCust.billingCountry,
+          };
+        }
+      }
+    }
+
+    // 3. Hydrate catalog Item `unit` (e.g., BOX, EACH, PCS, M) onto every line item
+    const itemIds = new Set();
+    for (const doc of docs) {
+      for (const line of (Array.isArray(doc?.items) ? doc.items : [])) {
+        if (line?.unit) continue;
+        const iid = String(line?.itemName?._id || (typeof line?.itemName === 'string' ? line.itemName : '') || '').trim();
+        if (isValidObjectId(iid)) itemIds.add(iid);
+      }
+    }
+    if (itemIds.size > 0) {
+      const catItems = await itemSchema.find({ _id: { $in: Array.from(itemIds) } }).select('unit').lean();
+      const unitMap = new Map(catItems.map((it) => [String(it._id), it.unit || '']));
+      for (const doc of docs) {
+        for (const line of (Array.isArray(doc?.items) ? doc.items : [])) {
+          if (line?.unit) continue;
+          const iid = String(line?.itemName?._id || (typeof line?.itemName === 'string' ? line.itemName : '') || '').trim();
+          const foundUnit = unitMap.get(iid);
+          if (foundUnit) line.unit = foundUnit;
+        }
+      }
+    }
+  } catch (hydrateErr) {
+    console.warn(`[WhatsAppHydration:${docType}] Warning:`, hydrateErr.message);
+  }
+  return docs;
+}
 
 async function verifyWhatsAppAccess(req, res, next) {
   try {
@@ -183,30 +295,8 @@ router.post('/send', verifyWhatsAppAccess, async (req, res) => {
       });
     }
 
-    // Rule 194: Hydrate authoritative includeLetter / attachedLetter from DB when missing on client payload
-    try {
-      const invoiceSchema = require('../model/invoiceSchema');
-      const { isValidObjectId } = require('../utils/objectIdUtils');
-      const idsToHydrate = validInvoices
-        .map((inv) => String(inv._id || inv.id || '').trim())
-        .filter((id) => isValidObjectId(id));
-      if (idsToHydrate.length > 0) {
-        const dbDocs = await invoiceSchema
-          .find({ _id: { $in: idsToHydrate } })
-          .select('includeLetter attachedLetter')
-          .lean();
-        const dbMap = new Map(dbDocs.map((d) => [String(d._id), d]));
-        for (const inv of validInvoices) {
-          const dbDoc = dbMap.get(String(inv._id || inv.id || '').trim());
-          if (dbDoc) {
-            if (inv.includeLetter === undefined) inv.includeLetter = Boolean(dbDoc.includeLetter);
-            if (!inv.attachedLetter && dbDoc.attachedLetter) inv.attachedLetter = dbDoc.attachedLetter;
-          }
-        }
-      }
-    } catch (hydrateErr) {
-      console.warn('[InvoiceWhatsApp] Cover letter hydration warning:', hydrateErr.message);
-    }
+    // Rule 194 & Rule 206: Hydrate full Invoice, Customer billing address/city, catalog Item units & Cover Letter from DB
+    await hydrateDocumentsForWhatsApp(validInvoices, 'invoice');
 
     const payload = {
       invoices: validInvoices,
@@ -495,6 +585,7 @@ router.post('/download-quotation-pdf', async (req, res) => {
     if (!quotation || typeof quotation !== 'object') {
       return res.status(400).json({ success: false, error: 'Quotation payload is required' });
     }
+    await hydrateDocumentsForWhatsApp([quotation], 'quotation');
     const pdfBuffer = await generateQuotationPdfBuffer(quotation);
     const estNum = typeof quotation.estimateNumber === 'number'
       ? `Q-${String(quotation.estimateNumber).padStart(6, '0')}`
@@ -523,6 +614,8 @@ async function handleDocumentDispatch(req, res, docType, defaultMsg) {
         error: 'WhatsApp Cloud Master is not linked yet. Please scan the QR code to link official business number (+243 827 722 222).'
       });
     }
+    // Rule 206: Hydrate full Quotation/Payment, Customer billing address/city, and catalog Item units from DB
+    await hydrateDocumentsForWhatsApp(items, docType);
     const result = await cloudWhatsAppService.dispatchDocumentsCloud({
       docType,
       items,

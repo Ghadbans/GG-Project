@@ -2,9 +2,178 @@ const path = require('path');
 const fs = require('fs');
 const PDFDocument = require('pdfkit');
 
-function formatCurrency(val) {
+function formatCurrency(val, currency = 'USD') {
   const num = Number(val || 0);
-  return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formatted = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (String(currency || '').trim().toUpperCase() === 'FC' || String(currency || '').trim().toUpperCase() === 'CDF') {
+    return `FC ${formatted}`;
+  }
+  return '$' + formatted;
+}
+
+/**
+ * Resolves full customer billing name (respecting customerType) and full billing address
+ * (street + city + country) matching desktop Print-to-PDF templates (Rule 206).
+ */
+function resolveCustomerDisplay(cust, fallbackAddress = 'DRC CONGO, KOLWEZI') {
+  if (!cust) {
+    return { custName: 'VALUED CUSTOMER', custAddress: fallbackAddress };
+  }
+  if (typeof cust === 'string') {
+    return { custName: safeString(cust, 'VALUED CUSTOMER').toUpperCase(), custAddress: fallbackAddress };
+  }
+  const cType = String(cust.customerType || '').trim().toLowerCase();
+  const rawName = cType === 'business'
+    ? (cust.Customer || cust.companyName || cust.customerName || cust.customerFullName || 'VALUED CUSTOMER')
+    : (cust.Customer || cust.customerName || cust.customerFullName || cust.companyName || 'VALUED CUSTOMER');
+  const custName = safeString(rawName, 'VALUED CUSTOMER').toUpperCase();
+
+  const addrParts = [];
+  const pushPart = (p) => {
+    const clean = safeString(p, '').toUpperCase();
+    if (!clean) return;
+    if (addrParts.some((existing) => existing.includes(clean))) return;
+    addrParts.push(clean);
+  };
+  pushPart(cust.billingAddress || cust.address);
+  pushPart(cust.billingCity || cust.city);
+  pushPart(cust.billingCountry || cust.country);
+
+  const custAddress = addrParts.length > 0 ? addrParts.join(', ') : fallbackAddress;
+  return { custName, custAddress };
+}
+
+/**
+ * Builds canonical normalized line-item and summary render data for Invoice or Quotation PDFs (Rule 206).
+ * Exported for deterministic regression verification alongside live PDF buffer generation.
+ */
+function buildDocumentPdfModel(record, docType = 'invoice') {
+  const isQuote = String(docType || '').toLowerCase() === 'quotation';
+  const currency = safeString(record?.currency, 'USD').toUpperCase();
+  const { custName, custAddress } = resolveCustomerDisplay(record?.customerName);
+
+  const docNum = isQuote
+    ? (typeof record?.estimateNumber === 'number'
+      ? `Q-${String(record.estimateNumber).padStart(6, '0')}`
+      : safeString(record?.estimateNumber, 'Q-000000'))
+    : (typeof record?.invoiceNumber === 'number'
+      ? `INV-${String(record.invoiceNumber).padStart(6, '0')}`
+      : safeString(record?.invoiceNumber, 'INV-000000'));
+
+  const docDate = formatDate(
+    isQuote
+      ? (record?.estimateDate || record?.dateField || new Date())
+      : (record?.invoiceDate || record?.dateField || new Date())
+  );
+  const dueDate = isQuote
+    ? ''
+    : formatDate(record?.invoiceDueDate || record?.dueDateField || record?.invoiceDate || new Date());
+
+  const subject = safeString(isQuote ? record?.estimateSubject : record?.invoiceSubject, '').toUpperCase();
+  const defect = safeString(
+    isQuote
+      ? (record?.estimateDefect || record?.defect)
+      : (record?.invoiceDefect || record?.defect),
+    ''
+  ).toUpperCase();
+  const action = safeString(record?.actionTaken || record?.action, '').toUpperCase();
+  const topNote = safeString(
+    record?.noteInfo || (isQuote ? record?.estimateNote : record?.invoiceNote) || '',
+    ''
+  ).toUpperCase();
+
+  const rawItems = Array.isArray(record?.items) && record.items.length > 0
+    ? record.items
+    : (Array.isArray(record?.itemInfo) && record.itemInfo.length > 0 ? record.itemInfo : []);
+
+  const normalizedItems = rawItems.map((item) => {
+    const rawName = typeof item?.itemName === 'string'
+      ? item.itemName
+      : (item?.itemName?.itemName || item?.itemName?.name || '');
+    const isManual = !rawName || rawName.trim().toLowerCase() === 'empty';
+    const userManualText = safeString(item?.itemDescription || item?.newDescription || '', '');
+    const isLaborFees = userManualText.toLowerCase() === 'labor fees';
+
+    const displayName = isManual ? (userManualText || 'Item') : rawName.trim();
+    const displayDesc = isManual ? '' : userManualText;
+
+    const qty = Number(item?.itemQty ?? item?.itemQuantity ?? item?.quantity ?? 1);
+    const unitRaw = safeString(item?.unit || item?.itemUnit || item?.itemName?.unit || '', '').toUpperCase();
+    const qtyLabel = unitRaw ? `${qty} ${unitRaw}` : `${qty}`;
+    const rate = Number(item?.itemRate ?? item?.itemSellingPrice ?? item?.rate ?? item?.price ?? 0);
+    const discount = Number(item?.itemDiscount ?? item?.discount ?? 0);
+    const computedAmount = Math.round(((qty * rate * (1 - discount / 100)) + Number.EPSILON) * 100) / 100;
+    const hasExplicitAmount = item?.itemAmount !== undefined && item?.itemAmount !== null && item?.itemAmount !== '';
+    const lineTotal = hasExplicitAmount ? Number(item.itemAmount) : computedAmount;
+
+    return {
+      isLaborFees,
+      displayName: displayName.toUpperCase(),
+      displayDesc: displayDesc.toUpperCase(),
+      qty,
+      unit: unitRaw,
+      qtyLabel,
+      rate,
+      discount,
+      discountLabel: `%${discount}`,
+      lineTotal,
+    };
+  });
+
+  const showDiscount = normalizedItems.some((it) => Number(it.discount || 0) > 0);
+  const computedSubTotal = Math.round((normalizedItems.reduce((s, it) => s + (Number(it.lineTotal) || 0), 0) + Number.EPSILON) * 100) / 100;
+
+  const subTotal = record?.subTotal !== undefined && record?.subTotal !== null && record?.subTotal !== ''
+    ? Number(record.subTotal)
+    : computedSubTotal;
+  const tax = Number(record?.tax ?? (isQuote ? record?.total : 0) ?? 0);
+  const hasTva = Boolean(record?.CheckTvA || tax > 0);
+  const shipping = Number(record?.shipping ?? 0);
+  const adjustmentNumber = Number(record?.adjustmentNumber ?? 0);
+  const totalInvoice = record?.totalInvoice !== undefined && record?.totalInvoice !== null && record?.totalInvoice !== ''
+    ? Number(record.totalInvoice)
+    : Math.round(((subTotal + (hasTva ? tax : 0) + shipping + adjustmentNumber) + Number.EPSILON) * 100) / 100;
+  const paid = isQuote ? 0 : Number(record?.paid ?? record?.amountPaid ?? record?.total ?? 0);
+  const balanceDue = isQuote
+    ? totalInvoice
+    : Number(record?.balanceDue !== undefined ? record.balanceDue : (totalInvoice - paid));
+  const totalWords = safeString(record?.totalW, '') || numberToWords(totalInvoice);
+
+  return {
+    isQuote,
+    currency,
+    docNum,
+    docDate,
+    dueDate,
+    custName,
+    custAddress,
+    subject,
+    defect,
+    action,
+    topNote,
+    items: normalizedItems,
+    showDiscount,
+    subTotal,
+    tax,
+    hasTva,
+    shipping,
+    adjustmentLabel: safeString(record?.adjustment, 'ADJUSTMENT').toUpperCase(),
+    adjustmentNumber,
+    totalInvoice,
+    paid,
+    balanceDue,
+    totalWords: totalWords.toUpperCase(),
+    footerNote: safeString(
+      record?.note,
+      isQuote ? 'WE LOOK FORWARD TO THE OPPORTUNITY TO DO BUSINESS WITH YOU.' : 'THANKS FOR YOUR BUSINESS.'
+    ).toUpperCase(),
+    terms: safeString(
+      record?.terms,
+      isQuote
+        ? 'QUOTE VALID FOR 7 DAYS (SUBJECT TO STOCK/MARKET CHANGES). PAYMENT: 50% DEPOSIT / 40% MID-PROJECT / 10% UPON COMPLETION. ALL MATERIAL SALES ARE FINAL. WE ARE NOT RESPONSIBLE FOR LOSS, THEFT, OR DAMAGE CAUSED BY DEFECTIVE PARTS OR EXTERNAL FACTORS.'
+        : 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED SPARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.'
+    ).toUpperCase(),
+  };
 }
 
 function formatDate(raw) {
@@ -84,29 +253,30 @@ function generateInvoicePdfBuffer(invoice) {
       doc.on('end', () => resolve(Buffer.concat(buffers)));
       doc.on('error', err => reject(err));
 
-      const invNum = typeof invoice.invoiceNumber === 'number'
-        ? `INV-${String(invoice.invoiceNumber).padStart(6, '0')}`
-        : safeString(invoice.invoiceNumber, 'INV-000000');
-
-      const invDate = formatDate(invoice.invoiceDate || invoice.dateField || new Date());
-      const dueDate = formatDate(invoice.invoiceDueDate || invoice.dueDateField || invoice.invoiceDate || new Date());
-      const cust = invoice.customerName || {};
-      const custName = (typeof cust === 'string' ? cust : (cust.Customer || cust.customerName || cust.customerFullName || 'VALUED CUSTOMER')).toUpperCase();
-      const custAddress = (typeof cust === 'object' ? (cust.billingAddress || cust.address || 'DRC CONGO, KOLWEZI') : 'DRC CONGO, KOLWEZI').toUpperCase();
-
-      const subject = (invoice.invoiceSubject || '').toUpperCase();
-      const defect = (invoice.invoiceDefect || invoice.defect || '').toUpperCase();
-      const action = (invoice.actionTaken || invoice.action || '').toUpperCase();
-
-      const subTotal = Number(invoice.subTotal ?? invoice.totalInvoice ?? invoice.total ?? 0);
-      const tax = Number(invoice.tax ?? 0);
-      const hasTva = Boolean(invoice.CheckTvA || tax > 0);
-      const shipping = Number(invoice.shipping ?? 0);
-      const adjustmentNumber = Number(invoice.adjustmentNumber ?? 0);
-      const totalInvoice = Number(invoice.totalInvoice ?? (subTotal + tax + shipping + adjustmentNumber));
-      const paid = Number(invoice.paid ?? invoice.amountPaid ?? invoice.total ?? 0);
-      const balanceDue = Number(invoice.balanceDue !== undefined ? invoice.balanceDue : (totalInvoice - paid));
-      const totalWords = invoice.totalW || numberToWords(totalInvoice);
+      const m = buildDocumentPdfModel(invoice, 'invoice');
+      const {
+        docNum: invNum,
+        docDate: invDate,
+        dueDate,
+        custName,
+        custAddress,
+        subject,
+        defect,
+        action,
+        topNote,
+        showDiscount,
+        subTotal,
+        tax,
+        hasTva,
+        shipping,
+        adjustmentNumber,
+        adjustmentLabel,
+        totalInvoice,
+        paid,
+        balanceDue,
+        totalWords,
+        currency,
+      } = m;
 
       // ── 1. HEADER ──
       const logoPath = path.resolve(__dirname, '../assets/logo.png');
@@ -165,89 +335,88 @@ function generateInvoicePdfBuffer(invoice) {
 
       let currentY = Math.max(metaY + 45, rCurY + 6);
 
-      // ── 3.5 ACTION / NOTES (If present) ──
+      // ── 3.5 ACTION / NOTE (If present) ──
       if (action) {
         doc.rect(32, currentY, 533, 18).fillAndStroke('#f8fafc', '#e2e8f0');
         doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold').text('ACTION', 38, currentY + 5);
         doc.fillColor('#1e293b').fontSize(7.5).font('Helvetica').text(action, 85, currentY + 5, { width: 470, ellipsis: true });
         currentY += 23;
       }
+      if (topNote) {
+        const noteH = Math.max(18, doc.heightOfString(topNote, { width: 470 }) + 10);
+        doc.rect(32, currentY, 533, noteH).fillAndStroke('#f8fafc', '#e2e8f0');
+        doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold').text('NOTE', 38, currentY + 5);
+        doc.fillColor('#1e293b').fontSize(7.5).font('Helvetica').text(topNote, 85, currentY + 5, { width: 470 });
+        currentY += noteH + 5;
+      }
 
       // ── 4. ITEMS TABLE ──
-      const thY = currentY;
-      doc.rect(32, thY, 533, 18).fillAndStroke('#e8f7fe', '#b9e6fe');
-      doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold');
-      doc.text('#', 36, thY + 5, { width: 22, align: 'center' });
-      doc.text('ITEM', 60, thY + 5, { width: 150 });
-      doc.text('DESCRIPTION', 213, thY + 5, { width: 135 });
-      doc.text('QTY', 351, thY + 5, { width: 42, align: 'center' });
-      doc.text('RATE', 396, thY + 5, { width: 50, align: 'right' });
-      doc.text('DISCOUNT', 450, thY + 5, { width: 50, align: 'center' });
-      doc.text('TOTAL', 503, thY + 5, { width: 58, align: 'right' });
+      const cols = showDiscount
+        ? { idx: [34, 20], item: [56, 134], desc: [193, 132], qty: [328, 52], rate: [383, 54], disc: [440, 48], total: [491, 70] }
+        : { idx: [34, 20], item: [56, 148], desc: [207, 162], qty: [372, 56], rate: [431, 60], disc: null, total: [494, 67] };
 
-      currentY = thY + 18;
+      const drawInvHeader = (topY) => {
+        doc.rect(32, topY, 533, 18).fillAndStroke('#e8f7fe', '#b9e6fe');
+        doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold');
+        doc.text('#', cols.idx[0], topY + 5, { width: cols.idx[1], align: 'center' });
+        doc.text('ITEM', cols.item[0], topY + 5, { width: cols.item[1] });
+        doc.text('DESCRIPTION', cols.desc[0], topY + 5, { width: cols.desc[1] });
+        doc.text('QTY', cols.qty[0], topY + 5, { width: cols.qty[1], align: 'right' });
+        doc.text('RATE', cols.rate[0], topY + 5, { width: cols.rate[1], align: 'right' });
+        if (showDiscount && cols.disc) {
+          doc.text('DISCOUNT', cols.disc[0], topY + 5, { width: cols.disc[1], align: 'right' });
+        }
+        doc.text('TOTAL', cols.total[0], topY + 5, { width: cols.total[1], align: 'right' });
+      };
 
-      const rawItems = Array.isArray(invoice.items) && invoice.items.length > 0
-        ? invoice.items
-        : (Array.isArray(invoice.itemInfo) && invoice.itemInfo.length > 0 ? invoice.itemInfo : []);
+      drawInvHeader(currentY);
+      currentY += 18;
 
-      const items = rawItems.length > 0 ? rawItems : [
+      const items = m.items.length > 0 ? m.items : [
         {
-          itemDescription: invoice.invoiceSubject || 'Professional Services / Supply of Goods',
-          itemQty: 1,
-          itemRate: totalInvoice,
-          itemAmount: totalInvoice
+          isLaborFees: false,
+          displayName: (invoice.invoiceSubject || 'PROFESSIONAL SERVICES / SUPPLY OF GOODS').toUpperCase(),
+          displayDesc: '',
+          qty: 1,
+          unit: '',
+          qtyLabel: '1',
+          rate: totalInvoice,
+          discount: 0,
+          discountLabel: '%0',
+          lineTotal: totalInvoice,
         }
       ];
 
-      items.forEach((item, idx) => {
-        if (currentY > 670) {
+      items.forEach((it, idx) => {
+        const nameH = doc.heightOfString(it.displayName, { width: cols.item[1] });
+        const descH = it.displayDesc ? doc.heightOfString(it.displayDesc, { width: cols.desc[1] }) : 0;
+        const rowH = Math.max(19, Math.max(nameH, descH) + 9);
+
+        if (currentY + rowH > 675) {
           doc.addPage();
-          currentY = 40;
+          drawInvHeader(32);
+          currentY = 50;
         }
 
         const isEven = idx % 2 === 0;
-        doc.rect(32, currentY, 533, 18).fillAndStroke(isEven ? '#ffffff' : '#fcfdfe', '#e2e8f0');
-
-        const rawName = typeof item.itemName === 'string'
-          ? item.itemName
-          : (item.itemName?.itemName || item.itemName?.name || '');
-        const isManual = !rawName || rawName.trim().toLowerCase() === 'empty';
-        
-        // Exact text entered by the user in the box (spare part, material, custom item, service, or fee)
-        const userManualText = (item.itemDescription || item.newDescription || '').trim();
-
-        let displayName = '';
-        let displayDesc = '';
-
-        if (isManual) {
-          // Manual write-in row:
-          // The verbatim text typed by the user in the box is displayed as the item/description!
-          // NEVER output "empty"!
-          displayName = userManualText || 'Item';
-          displayDesc = '';
-        } else {
-          // Catalog item row:
-          displayName = rawName;
-          displayDesc = userManualText;
-        }
-
-        const qty = Number(item.itemQty ?? item.itemQuantity ?? item.quantity ?? 1);
-        const unit = item.unit ? ` ${String(item.unit).toUpperCase()}` : (item.itemName?.unit ? ` ${String(item.itemName.unit).toUpperCase()}` : '');
-        const rate = Number(item.itemRate ?? item.itemSellingPrice ?? item.rate ?? item.price ?? 0);
-        const discount = Number(item.itemDiscount ?? item.discount ?? 0);
-        const lineTotal = Number(item.itemAmount ?? item.itemTotal ?? (qty * rate * (1 - discount / 100)));
+        doc.rect(32, currentY, 533, rowH).fillAndStroke(isEven ? '#ffffff' : '#fcfdfe', '#e2e8f0');
 
         doc.fillColor('#334155').fontSize(7.5).font('Helvetica');
-        doc.text(String(idx + 1), 36, currentY + 5, { width: 22, align: 'center' });
-        doc.text(displayName.toUpperCase(), 60, currentY + 5, { width: 150, ellipsis: true });
-        doc.text(displayDesc.toUpperCase(), 213, currentY + 5, { width: 135, ellipsis: true });
-        doc.text(`${qty}${unit}`, 351, currentY + 5, { width: 42, align: 'center' });
-        doc.text(formatCurrency(rate), 396, currentY + 5, { width: 50, align: 'right' });
-        doc.text(`%${discount}`, 450, currentY + 5, { width: 50, align: 'center' });
-        doc.font('Helvetica-Bold').text(formatCurrency(lineTotal), 503, currentY + 5, { width: 58, align: 'right' });
+        doc.text(String(idx + 1), cols.idx[0], currentY + 5, { width: cols.idx[1], align: 'center' });
+        if (it.isLaborFees) {
+          doc.text('LABOR FEES', cols.item[0], currentY + 5, { width: cols.total[0] - cols.item[0] - 6 });
+        } else {
+          doc.text(it.displayName, cols.item[0], currentY + 5, { width: cols.item[1] });
+          doc.text(it.displayDesc, cols.desc[0], currentY + 5, { width: cols.desc[1] });
+          doc.text(it.qtyLabel, cols.qty[0], currentY + 5, { width: cols.qty[1], align: 'right' });
+          doc.text(formatCurrency(it.rate, currency), cols.rate[0], currentY + 5, { width: cols.rate[1], align: 'right' });
+          if (showDiscount && cols.disc) {
+            doc.text(it.discountLabel, cols.disc[0], currentY + 5, { width: cols.disc[1], align: 'right' });
+          }
+        }
+        doc.font('Helvetica-Bold').text(formatCurrency(it.lineTotal, currency), cols.total[0], currentY + 5, { width: cols.total[1], align: 'right' });
 
-        currentY += 18;
+        currentY += rowH;
       });
 
       currentY += 8;
@@ -266,34 +435,34 @@ function generateInvoicePdfBuffer(invoice) {
 
       doc.fillColor('#475569').fontSize(8).font('Helvetica');
       doc.text('SUB TOTAL (TAX EXCLUDED)', sBoxX, sY, { width: sLabelW, align: 'right' });
-      doc.text(formatCurrency(subTotal), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+      doc.text(formatCurrency(subTotal, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
       sY += 14;
 
       if (hasTva && tax > 0) {
         doc.text('TVA (16%)', sBoxX, sY, { width: sLabelW, align: 'right' });
-        doc.text(formatCurrency(tax), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        doc.text(formatCurrency(tax, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
         sY += 14;
       }
 
       if (shipping > 0) {
         doc.text('SHIPPING', sBoxX, sY, { width: sLabelW, align: 'right' });
-        doc.text(formatCurrency(shipping), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        doc.text(formatCurrency(shipping, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
         sY += 14;
       }
 
       if (adjustmentNumber !== 0) {
-        doc.text((invoice.adjustment || 'ADJUSTMENT').toUpperCase(), sBoxX, sY, { width: sLabelW, align: 'right' });
-        doc.text(formatCurrency(adjustmentNumber), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        doc.text(adjustmentLabel, sBoxX, sY, { width: sLabelW, align: 'right' });
+        doc.text(formatCurrency(adjustmentNumber, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
         sY += 14;
       }
 
       doc.text('TOTAL', sBoxX, sY, { width: sLabelW, align: 'right' });
-      doc.font('Helvetica-Bold').text(formatCurrency(totalInvoice), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+      doc.font('Helvetica-Bold').text(formatCurrency(totalInvoice, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
       sY += 14;
 
       if (paid > 0) {
         doc.font('Helvetica').text('AMOUNT PAID', sBoxX, sY, { width: sLabelW, align: 'right' });
-        doc.text(formatCurrency(paid), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+        doc.text(formatCurrency(paid, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
         sY += 14;
       }
 
@@ -303,7 +472,7 @@ function generateInvoicePdfBuffer(invoice) {
 
       doc.fillColor('#093170').fontSize(9).font('Helvetica-Bold');
       doc.text('BALANCE DUE', sBoxX, sY, { width: sLabelW, align: 'right' });
-      doc.text(formatCurrency(balanceDue), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
+      doc.text(formatCurrency(balanceDue, currency), sBoxX + sLabelW, sY, { width: sValW, align: 'right' });
       sY += 16;
 
       // Total in words
@@ -574,9 +743,7 @@ function generatePaymentPdfBuffer(payment) {
         ? `PAY-${String(payment.paymentNumber).padStart(6, '0')}`
         : safeString(payment.paymentNumber, 'PAY-000000');
       const payDate = formatDate(payment.paymentDate || new Date());
-      const cust = payment.customerName || {};
-      const custName = (typeof cust === 'string' ? cust : (cust.Customer || cust.customerName || cust.customerFullName || 'VALUED CUSTOMER')).toUpperCase();
-      const custAddress = (typeof cust === 'object' ? (cust.billingAddress || cust.address || '') : '').toUpperCase();
+      const { custName, custAddress } = resolveCustomerDisplay(payment.customerName, '');
 
       drawCompanyHeader(doc, 'PAYMENT');
 
@@ -699,7 +866,9 @@ function generatePaymentPdfBuffer(payment) {
 }
 
 /**
- * Generates an official Global Gate S.A.R.L Quotation PDF buffer matching the system Print-to-PDF template.
+ * Generates an official Global Gate S.A.R.L Quotation PDF buffer matching the system Print-to-PDF template (Rule 206).
+ * Includes DISCOUNT column (when any row has discount > 0), QTY + UNIT, full customer billing address,
+ * DEFECT / SUBJECT / NOTE metadata, multi-currency totals, bank details, terms, and optional cover letter page.
  */
 function generateQuotationPdfBuffer(estimate) {
   return new Promise((resolve, reject) => {
@@ -713,89 +882,121 @@ function generateQuotationPdfBuffer(estimate) {
       doc.on('end', () => resolve(Buffer.concat(buffers)));
       doc.on('error', err => reject(err));
 
-      const estNum = typeof estimate.estimateNumber === 'number'
-        ? `Q-${String(estimate.estimateNumber).padStart(6, '0')}`
-        : safeString(estimate.estimateNumber, 'Q-000000');
-      const estDate = formatDate(estimate.estimateDate || new Date());
-      const cust = estimate.customerName || {};
-      const custName = (typeof cust === 'string' ? cust : (cust.Customer || cust.customerName || cust.customerFullName || 'VALUED CUSTOMER')).toUpperCase();
-      const custAddress = (typeof cust === 'object' ? (cust.billingAddress || cust.address || 'DRC CONGO, KOLWEZI') : 'DRC CONGO, KOLWEZI').toUpperCase();
+      const m = buildDocumentPdfModel(estimate, 'quotation');
+      const {
+        docNum: estNum,
+        docDate: estDate,
+        custName,
+        custAddress,
+        subject,
+        defect,
+        topNote,
+        items,
+        showDiscount,
+        subTotal,
+        tax,
+        hasTva,
+        shipping,
+        adjustmentLabel,
+        adjustmentNumber,
+        totalInvoice,
+        totalWords,
+        footerNote,
+        terms,
+        currency,
+      } = m;
 
       drawCompanyHeader(doc, 'QUOTATION');
 
       const metaY = 124;
       doc.fillColor('#64748b').fontSize(7.5).font('Helvetica-Bold').text('QUOTATION FOR', 32, metaY);
-      doc.fillColor('#0f172a').fontSize(9.5).font('Helvetica-Bold').text(custName, 32, metaY + 11, { width: 250 });
-      doc.fillColor('#475569').fontSize(8).font('Helvetica').text(custAddress, 32, metaY + 24, { width: 250 });
+      doc.fillColor('#0f172a').fontSize(9.5).font('Helvetica-Bold').text(custName, 32, metaY + 11, { width: 265 });
+      const custNameH = doc.heightOfString(custName, { width: 265 });
+      doc.fillColor('#475569').fontSize(8).font('Helvetica').text(custAddress, 32, metaY + 13 + custNameH, { width: 265 });
+      const custAddrBottom = metaY + 13 + custNameH + doc.heightOfString(custAddress, { width: 265 });
 
       let rCurY = metaY;
       const drawMeta = (label, val) => {
         if (!val) return;
-        doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica-Bold').text(label, 355, rCurY, { width: 70 });
-        doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica').text(String(val), 430, rCurY, { width: 135 });
-        rCurY += 13;
+        doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica-Bold').text(label, 340, rCurY, { width: 75 });
+        doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica').text(String(val), 420, rCurY, { width: 145 });
+        const valH = doc.heightOfString(String(val), { width: 145 });
+        rCurY += Math.max(13, valH + 4);
       };
       drawMeta('QUOTATION #', estNum);
       drawMeta('DATE', estDate);
-      if (estimate.estimateSubject) drawMeta('SUBJECT', safeString(estimate.estimateSubject).toUpperCase());
+      if (subject) drawMeta('SUBJECT', subject);
+      if (defect) drawMeta('DEFECT', defect);
 
-      let y = Math.max(metaY + 54, rCurY + 10);
-      const topNote = safeString(estimate.estimateNote || '', '');
+      let y = Math.max(custAddrBottom + 10, rCurY + 8);
       if (topNote) {
-        doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica-Bold').text('NOTE', 32, y);
-        y += 11;
-        doc.fillColor('#334155').fontSize(7.5).font('Helvetica').text(topNote.toUpperCase(), 32, y, { width: 533 });
-        y += doc.heightOfString(topNote.toUpperCase(), { width: 533 }) + 10;
+        const noteH = Math.max(18, doc.heightOfString(topNote, { width: 470 }) + 10);
+        doc.rect(32, y, 533, noteH).fillAndStroke('#f8fafc', '#e2e8f0');
+        doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold').text('NOTE', 38, y + 5);
+        doc.fillColor('#1e293b').fontSize(7.5).font('Helvetica').text(topNote, 85, y + 5, { width: 470 });
+        y += noteH + 6;
       }
+
+      const cols = showDiscount
+        ? { idx: [34, 20], item: [56, 134], desc: [193, 132], qty: [328, 52], rate: [383, 54], disc: [440, 48], total: [491, 70] }
+        : { idx: [34, 20], item: [56, 148], desc: [207, 162], qty: [372, 56], rate: [431, 60], disc: null, total: [494, 67] };
 
       const drawHeader = (topY) => {
         doc.rect(32, topY, 533, 18).fill('#eff6ff');
         doc.rect(32, topY, 533, 18).strokeColor('#cbd5e1').lineWidth(0.5).stroke();
         doc.fillColor('#093170').fontSize(7.5).font('Helvetica-Bold');
-        doc.text('#', 36, topY + 5, { width: 18, align: 'center' });
-        doc.text('ITEM', 58, topY + 5, { width: 120 });
-        doc.text('DESCRIPTION', 182, topY + 5, { width: 190 });
-        doc.text('QTY', 376, topY + 5, { width: 48, align: 'right' });
-        doc.text('RATE', 428, topY + 5, { width: 65, align: 'right' });
-        doc.text('TOTAL', 497, topY + 5, { width: 65, align: 'right' });
+        doc.text('#', cols.idx[0], topY + 5, { width: cols.idx[1], align: 'center' });
+        doc.text('ITEM', cols.item[0], topY + 5, { width: cols.item[1] });
+        doc.text('DESCRIPTION', cols.desc[0], topY + 5, { width: cols.desc[1] });
+        doc.text('QTY', cols.qty[0], topY + 5, { width: cols.qty[1], align: 'right' });
+        doc.text('RATE', cols.rate[0], topY + 5, { width: cols.rate[1], align: 'right' });
+        if (showDiscount && cols.disc) {
+          doc.text('DISCOUNT', cols.disc[0], topY + 5, { width: cols.disc[1], align: 'right' });
+        }
+        doc.text('TOTAL', cols.total[0], topY + 5, { width: cols.total[1], align: 'right' });
       };
 
       drawHeader(y);
       y += 18;
-      const items = Array.isArray(estimate.items) ? estimate.items : [];
-      items.forEach((item, idx) => {
-        if (y > 680) {
+
+      items.forEach((it, idx) => {
+        const nameH = doc.heightOfString(it.displayName, { width: cols.item[1] });
+        const descH = it.displayDesc ? doc.heightOfString(it.displayDesc, { width: cols.desc[1] }) : 0;
+        const rowH = Math.max(20, Math.max(nameH, descH) + 10);
+
+        if (y + rowH > 680) {
           drawCompanyFooter(doc);
           doc.addPage();
           drawHeader(32);
           y = 50;
         }
-        const iName = safeString(item.itemName && typeof item.itemName === 'object' ? item.itemName.itemName : item.itemName, '-').toUpperCase();
-        const desc = safeString(item.itemDescription || item.newDescription || '', '-').toUpperCase();
-        const qty = `${Number(item.itemQty || 0)} ${safeString(item.unit, '')}`.trim().toUpperCase();
-        const rate = formatCurrency(item.itemRate || 0);
-        const amt = formatCurrency(item.itemAmount || (Number(item.itemQty || 0) * Number(item.itemRate || 0)));
 
-        const nameH = doc.heightOfString(iName, { width: 120 });
-        const descH = doc.heightOfString(desc, { width: 190 });
-        const rowH = Math.max(20, Math.max(nameH, descH) + 10);
         doc.rect(32, y, 533, rowH).strokeColor('#e2e8f0').lineWidth(0.5).stroke();
         doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica');
-        doc.text(String(idx + 1), 36, y + 6, { width: 18, align: 'center' });
-        doc.text(iName, 58, y + 6, { width: 120 });
-        doc.text(desc, 182, y + 6, { width: 190 });
-        doc.text(qty, 376, y + 6, { width: 48, align: 'right' });
-        doc.text(rate, 428, y + 6, { width: 65, align: 'right' });
-        doc.text(amt, 497, y + 6, { width: 65, align: 'right' });
+        doc.text(String(idx + 1), cols.idx[0], y + 6, { width: cols.idx[1], align: 'center' });
+        if (it.isLaborFees) {
+          doc.text('LABOR FEES', cols.item[0], y + 6, { width: cols.total[0] - cols.item[0] - 6 });
+        } else {
+          doc.text(it.displayName, cols.item[0], y + 6, { width: cols.item[1] });
+          doc.text(it.displayDesc, cols.desc[0], y + 6, { width: cols.desc[1] });
+          doc.text(it.qtyLabel, cols.qty[0], y + 6, { width: cols.qty[1], align: 'right' });
+          doc.text(formatCurrency(it.rate, currency), cols.rate[0], y + 6, { width: cols.rate[1], align: 'right' });
+          if (showDiscount && cols.disc) {
+            doc.text(it.discountLabel, cols.disc[0], y + 6, { width: cols.disc[1], align: 'right' });
+          }
+        }
+        doc.font('Helvetica-Bold').text(formatCurrency(it.lineTotal, currency), cols.total[0], y + 6, { width: cols.total[1], align: 'right' });
         y += rowH;
       });
 
       y += 10;
-      const subTotal = Number(estimate.subTotal || 0);
-      const tax = Number(estimate.total || 0);
-      const totalInvoice = Number(estimate.totalInvoice ?? (subTotal + tax));
-      const noteText = safeString(estimate.note || 'WE LOOK FORWARD TO THE OPPORTUNITY TO DO BUSINESS WITH YOU.').toUpperCase();
-      doc.fillColor('#334155').fontSize(7.5).font('Helvetica').text(noteText, 32, y + 6, { width: 220 });
+      if (y > 620) {
+        drawCompanyFooter(doc);
+        doc.addPage();
+        y = 40;
+      }
+
+      doc.fillColor('#334155').fontSize(7.5).font('Helvetica').text(footerNote, 32, y + 6, { width: 220 });
 
       const drawTotalLine = (label, val, bold = false, highlightColor = '#0f172a') => {
         doc.moveTo(270, y + 20).lineTo(565, y + 20).strokeColor('#cbd5e1').lineWidth(0.5).stroke();
@@ -803,27 +1004,41 @@ function generateQuotationPdfBuffer(estimate) {
         doc.fillColor(highlightColor).font(bold ? 'Helvetica-Bold' : 'Helvetica').text(val, 435, y + 6, { width: 127, align: 'right' });
         y += 22;
       };
-      drawTotalLine('SUB TOTAL (TAX EXCLUDED)', formatCurrency(subTotal));
-      if (tax > 0) drawTotalLine('TVA / TAX', formatCurrency(tax));
-      drawTotalLine('TOTAL', formatCurrency(totalInvoice));
-      drawTotalLine('BALANCE DUE', formatCurrency(totalInvoice), true, '#093170');
+      drawTotalLine('SUB TOTAL (TAX EXCLUDED)', formatCurrency(subTotal, currency));
+      if (hasTva && tax > 0) drawTotalLine('TVA (16%)', formatCurrency(tax, currency));
+      if (shipping > 0) drawTotalLine('SHIPPING', formatCurrency(shipping, currency));
+      if (adjustmentNumber !== 0) drawTotalLine(adjustmentLabel, formatCurrency(adjustmentNumber, currency));
+      drawTotalLine('TOTAL', formatCurrency(totalInvoice, currency), true);
+      drawTotalLine('BALANCE DUE', formatCurrency(totalInvoice, currency), true, '#093170');
 
-      const totalWords = (estimate.totalW || numberToWords(totalInvoice)).toUpperCase();
-      doc.fillColor('#334155').fontSize(7.5).font('Helvetica').text('TOTAL IN WORDS', 275, y + 5, { width: 100 });
+      doc.fillColor('#334155').fontSize(7.5).font('Helvetica-Bold').text('TOTAL IN WORDS', 275, y + 5, { width: 100 });
       doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica').text(totalWords, 378, y + 5, { width: 185 });
-      y += 32;
+      y += Math.max(28, doc.heightOfString(totalWords, { width: 185 }) + 12);
 
       y = drawBankDetailsBlock(doc, y);
       y += 6;
-      const terms = safeString(
-        estimate.terms ||
-        'QUOTE VALID FOR 7 DAYS (SUBJECT TO STOCK/MARKET CHANGES). PAYMENT: 50% DEPOSIT / 40% MID-PROJECT / 10% UPON COMPLETION. ALL MATERIAL SALES ARE FINAL. WE ARE NOT RESPONSIBLE FOR LOSS, THEFT, OR DAMAGE CAUSED BY DEFECTIVE PARTS OR EXTERNAL FACTORS.'
-      ).toUpperCase();
       doc.fillColor('#0f172a').fontSize(7.5).font('Helvetica-Bold').text('TERMS & CONDITIONS', 32, y);
       y += 11;
       doc.fillColor('#334155').fontSize(7).font('Helvetica').text(terms, 32, y, { width: 533 });
 
       drawCompanyFooter(doc);
+
+      // Optional Cover Letter page if attached to Quotation (parity with Invoice Rule 194)
+      const qLetterBody = typeof estimate.attachedLetter === 'string' ? estimate.attachedLetter.trim() : '';
+      if (estimate.includeLetter === true && qLetterBody.length > 0) {
+        doc.addPage({ size: 'A4', margins: { top: 28, bottom: 28, left: 32, right: 32 } });
+        drawCompanyHeader(doc, '');
+        doc.fillColor('#1e293b').fontSize(9.5).font('Helvetica')
+          .text(`Kolwezi, le ${estDate}`, 32, 108, { width: 533, align: 'right' });
+        doc.fillColor('#093170').fontSize(9.5).font('Helvetica-Bold').text(`To: ${custName}`, 32, 130);
+        doc.fillColor('#475569').fontSize(8.5).font('Helvetica').text(custAddress, 32, 144);
+        doc.fillColor('#093170').fontSize(10).font('Helvetica-Bold')
+          .text(`Subject: Quotation ${estNum}`, 32, 168, { underline: true });
+        doc.fillColor('#1e293b').fontSize(9.5).font('Helvetica')
+          .text(qLetterBody, 32, 192, { width: 533, align: 'justify', lineGap: 3 });
+        drawCompanyFooter(doc);
+      }
+
       doc.end();
     } catch (err) {
       reject(err);
@@ -834,5 +1049,7 @@ function generateQuotationPdfBuffer(estimate) {
 module.exports = {
   generateInvoicePdfBuffer,
   generatePaymentPdfBuffer,
-  generateQuotationPdfBuffer
+  generateQuotationPdfBuffer,
+  resolveCustomerDisplay,
+  buildDocumentPdfModel
 };
