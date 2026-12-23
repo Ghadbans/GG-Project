@@ -21,6 +21,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, RemoveCircleOutline, ShoppingCartOutlined } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { v4 } from 'uuid';
 import { useNavigate } from 'react-router-dom';
@@ -225,7 +226,7 @@ function ItemOutViewForm() {
         const resProject = await axios.get(`${ENDPOINT_URL}/projects`)
         setProject(resProject.data?.data?.filter((row) => row.status === 'On-Going' && resPurchase.data?.data?.find((Item) => Item.projectName._id === row._id && Item.items.some((Item1) => Item1.itemQty > Item1.itemOut))).reverse());
         const resEmployee = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(resEmployee.data.data);
+        setEmployee(filterActiveEmployees(resEmployee.data?.data));
         const resMaintenance = await axios.get(`${ENDPOINT_URL}/maintenance?summary=true`)
         setMaintenance(resMaintenance.data?.data?.filter((row) => row.items.some((Item) => Item.itemQty > Item.itemOut)));
         const resInvoice = await axios.get(`${ENDPOINT_URL}/invoice?summary=true`)

@@ -1,6 +1,7 @@
 const express = require("express");
 const Route = express.Router();
 const { toSafeObjectId } = require("../utils/objectIdUtils");
+const { ACTIVE_EMPLOYEE_QUERY } = require("../utils/employeeStatusUtils");
 
 const { authenticate, requireCEOOrAdmin, isAdminOrCEO, isMasterOrCEO, invalidateUserAuthCache, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const bcrypt = require("bcrypt");
@@ -209,8 +210,12 @@ Route.route("/remove-employeeattendance").delete(async (req, res, next) => {
 
 Route.route("/employee", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
+    const filter = { ...branchFilter(req) };
+    if (String(req.query.activeOnly || '').trim().toLowerCase() === 'true') {
+      filter.status = ACTIVE_EMPLOYEE_QUERY.status;
+    }
     await employeeSchema
-      .find(branchFilter(req))
+      .find(filter)
       .then((result) => {
         res.json({
           data: result,

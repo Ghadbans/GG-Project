@@ -36,6 +36,7 @@ import { toast } from 'react-toastify';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import { confirmAction } from '../../../utils/nonBlockingDialog';
+import { isActiveEmployee } from '../../../utils/employeeStatusUtils';
 
 const EMPTY_FORM = {
   name: '',
@@ -88,14 +89,7 @@ function PosTerminalsManager({ userName = 'Admin' }) {
     cachedGet(`${ENDPOINT_URL}/employee`)
       .then((res) => {
         const list = Array.isArray(res?.data?.data) ? res.data.data : [];
-        const activeOfficeOrShop = list.filter((e) => {
-          const st = String(e?.status || '').trim().toLowerCase();
-          const isActive = !st || st === 'employed' || st === 'active';
-          if (!isActive) return false;
-          const dept = String(e?.department || '').trim().toUpperCase();
-          return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
-        });
-        setEmployees(activeOfficeOrShop);
+        setEmployees(list);
       })
       .catch(() => {});
   }, [fetchTerminals]);
@@ -374,7 +368,19 @@ function PosTerminalsManager({ userName = 'Admin' }) {
                     <MenuItem value="">
                       <em>None / Unassigned</em>
                     </MenuItem>
-                    {employees.map((emp) => (
+                    {employees
+                      .filter((emp) => {
+                        const isAssignedCurrent = Boolean(
+                          editingId &&
+                          ((form.cashierId && String(emp._id) === String(form.cashierId)) ||
+                            (form.cashierName && String(emp.employeeName || '').trim().toUpperCase() === String(form.cashierName).trim().toUpperCase()))
+                        );
+                        if (isAssignedCurrent) return true;
+                        if (!isActiveEmployee(emp)) return false;
+                        const dept = String(emp?.department || '').trim().toUpperCase();
+                        return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
+                      })
+                      .map((emp) => (
                       <MenuItem key={emp._id} value={String(emp._id)}>
                         {emp.employeeName} {emp.department ? `(${emp.department})` : ''}
                       </MenuItem>

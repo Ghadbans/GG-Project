@@ -1,9 +1,9 @@
-"use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[6214],{
 
 /***/ 59086
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -28,6 +28,7 @@ var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRun
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -48,6 +49,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 36214
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(47767);
@@ -80,6 +82,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(46986);
 /* harmony import */ var _utils_permissionUtils__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(13266);
 /* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(61667);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(83017);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_30___default = /*#__PURE__*/__webpack_require__.n(_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_30__);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -95,6 +99,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -280,11 +285,7 @@ function TechnicianDailyReportForm() {
             branchName: 'HEADQUARTERS'
           }]);
           var empList = Array.isArray(empRes === null || empRes === void 0 || (_empRes$data = empRes.data) === null || _empRes$data === void 0 ? void 0 : _empRes$data.data) ? empRes.data.data : [];
-          var activeTechs = empList.filter(e => {
-            var st = String((e === null || e === void 0 ? void 0 : e.status) || '').trim().toLowerCase();
-            return !st || st === 'employed' || st === 'active';
-          });
-          setEmployees(activeTechs);
+          setEmployees(empList);
         } catch (err) {
           console.error('Error loading TDR metadata:', err);
           if (active) setCompanyBranches([{
@@ -436,12 +437,13 @@ function TechnicianDailyReportForm() {
     };
   }, [accessLoaded, branch, technicianName]);
   var employeeOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    return (employees || []).map(e => ({
+    var allowed = (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_30__.filterActiveEmployees)(employees, isEditing ? [technicianId, technicianName] : []);
+    return allowed.map(e => ({
       _id: e._id,
       name: String(e.employeeName || '').trim(),
       department: String(e.department || '').trim()
     })).filter(e => e.name);
-  }, [employees]);
+  }, [employees, isEditing, technicianId, technicianName]);
   var handleEntryChange = (idx, field, value) => {
     setEntries(prev => prev.map((entry, i) => {
       if (i !== idx) return entry;
@@ -948,9 +950,86 @@ function TechnicianDailyReportForm() {
 
 /***/ },
 
+/***/ 83017
+(module) {
+
+/**
+ * Canonical active-employee status helpers across all frontend dropdowns & pickers (Rule 203).
+ *
+ * Strictly includes ONLY employees with status === 'EMPLOYED' (case-insensitive).
+ * Completely excludes RESIGN, FIRED, SUSPENDED, or blank/missing statuses.
+ *
+ * For Edit forms, pass currently saved employee ID(s)/name(s) via `preserveIdentifiers`
+ * so historical records assigned to a now-resigned/fired employee remain editable without
+ * losing their saved value.
+ */
+
+function normalizeEmpToken(val) {
+  if (val === null || val === undefined) return '';
+  return String(val).trim().toUpperCase();
+}
+
+/**
+ * Returns true ONLY when the employee's status is strictly EMPLOYED (case-insensitive).
+ */
+function isActiveEmployee(emp) {
+  if (!emp || typeof emp !== 'object') return false;
+  var status = normalizeEmpToken(emp.status || emp.Status);
+  return status === 'EMPLOYED';
+}
+
+/**
+ * Returns true when `emp` matches any preserved ID or name token (used on Edit forms).
+ */
+function matchesPreservedEmployee(emp, preserveSet) {
+  if (!emp || !preserveSet || preserveSet.size === 0) return false;
+  var idToken = normalizeEmpToken(emp._id || emp.id || emp.idRow);
+  var nameToken = normalizeEmpToken(emp.employeeName || emp.employee || emp.name);
+  var codeToken = normalizeEmpToken(emp.employeeId);
+  return idToken && preserveSet.has(idToken) || nameToken && preserveSet.has(nameToken) || codeToken && preserveSet.has(codeToken);
+}
+
+/**
+ * Filters an employee list to strictly EMPLOYED employees.
+ * Optional `preserveIdentifiers` (array or single string/ID) keeps an already-assigned
+ * historical employee visible in Edit forms only.
+ */
+function filterActiveEmployees(list) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!Array.isArray(list)) return [];
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  return list.filter(emp => isActiveEmployee(emp) || matchesPreservedEmployee(emp, preserveSet));
+}
+
+/**
+ * Strictly active (EMPLOYED) technician check (Rule 27 + Rule 203).
+ * When `preserveIdentifiers` is supplied (Edit forms), keeps the already-assigned technician
+ * visible even if they later resigned or were fired.
+ */
+function isActiveTechnician(emp) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!emp || typeof emp !== 'object') return false;
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  if (matchesPreservedEmployee(emp, preserveSet)) return true;
+  if (!isActiveEmployee(emp)) return false;
+  var dept = normalizeEmpToken(emp.department);
+  var role = normalizeEmpToken(emp.employeeRole || emp.role || emp.Grade);
+  return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
+}
+module.exports = {
+  isActiveEmployee,
+  filterActiveEmployees,
+  isActiveTechnician
+};
+
+/***/ },
+
 /***/ 61667
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   QZ: () => (/* binding */ compressImageFile),
 /* harmony export */   cD: () => (/* binding */ compressDataUrlIfLarge),

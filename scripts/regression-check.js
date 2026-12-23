@@ -3999,6 +3999,102 @@ async function runTests() {
     );
   }
 
+  // Group 2be: Rule 203 — Strictly Filter Out RESIGN & FIRED Employees Across All Pickers (Only Show EMPLOYED)
+  console.log('\n[Group 2be: Rule 203 — Active-Only (EMPLOYED) Employee Filtering Across Pickers]');
+  {
+    const { isActiveEmployee, filterActiveEmployees, isActiveTechnician } = require('../src/js/utils/employeeStatusUtils');
+    const backendEmpUtils = require('../server/utils/employeeStatusUtils');
+
+    const sampleEmployees = [
+      { _id: 'e1', employeeName: 'MAHMOUD ELGALIL', status: 'Employed', department: 'OFFICE' },
+      { _id: 'e2', employeeName: 'MAHMOUD ALABOUSH', status: 'RESIGN', department: 'OFFICE' },
+      { _id: 'e3', employeeName: 'JOHN FIRED', status: 'Fired', department: 'TECHNICIAN' },
+      { _id: 'e4', employeeName: 'TECH ACTIVE', status: 'EMPLOYED', department: 'TECHNICIAN' },
+      { _id: 'e5', employeeName: 'SUSPENDED USER', status: 'Suspended', department: 'SHOP' },
+      { _id: 'e6', employeeName: 'BLANK STATUS', status: '', department: 'OFFICE' },
+    ];
+
+    assert(
+      isActiveEmployee(sampleEmployees[0]) === true &&
+        isActiveEmployee(sampleEmployees[1]) === false &&
+        isActiveEmployee(sampleEmployees[2]) === false &&
+        isActiveEmployee(sampleEmployees[3]) === true &&
+        isActiveEmployee(sampleEmployees[4]) === false &&
+        isActiveEmployee(sampleEmployees[5]) === false &&
+        backendEmpUtils.isActiveEmployee(sampleEmployees[0]) === true &&
+        backendEmpUtils.isActiveEmployee(sampleEmployees[1]) === false &&
+        backendEmpUtils.isActiveEmployee(sampleEmployees[2]) === false,
+      'isActiveEmployee strictly accepts only EMPLOYED (case-insensitive) and excludes RESIGN, FIRED, SUSPENDED, and blank status'
+    );
+
+    const activeOnly = filterActiveEmployees(sampleEmployees);
+    assert(
+      activeOnly.length === 2 &&
+        activeOnly.some((e) => e.employeeName === 'MAHMOUD ELGALIL') &&
+        activeOnly.some((e) => e.employeeName === 'TECH ACTIVE') &&
+        !activeOnly.some((e) => e.employeeName === 'MAHMOUD ALABOUSH') &&
+        !activeOnly.some((e) => e.employeeName === 'JOHN FIRED'),
+      'filterActiveEmployees excludes RESIGN and FIRED employees in create dropdowns while keeping EMPLOYED employees'
+    );
+
+    const editPreserved = filterActiveEmployees(sampleEmployees, ['e2']);
+    assert(
+      editPreserved.length === 3 &&
+        editPreserved.some((e) => e.employeeName === 'MAHMOUD ALABOUSH') &&
+        !editPreserved.some((e) => e.employeeName === 'JOHN FIRED'),
+      'filterActiveEmployees preserves only the already-assigned historical employee on Edit forms'
+    );
+
+    assert(
+      isActiveTechnician(sampleEmployees[3]) === true &&
+        isActiveTechnician(sampleEmployees[2]) === false &&
+        isActiveTechnician(sampleEmployees[0]) === false &&
+        isActiveTechnician(sampleEmployees[2], 'JOHN FIRED') === true,
+      'isActiveTechnician strictly filters EMPLOYED technicians and preserves already-assigned technician on Edit'
+    );
+
+    const pickerFiles = [
+      '../src/js/AdminView1/PageView/SettingsView/UserAccountForm.js',
+      '../src/js/AdminView1/PageView/PayRoll/PayRollFormView.js',
+      '../src/js/AdminView1/PageView/PayRoll/PayRollUpdateFormView.js',
+      '../src/js/AdminView1/PageView/EmployeeView/EmployeeAttendanceForm.js',
+      '../src/js/AdminView1/PageView/EmployeeView/EmployeeAttendanceSheet.js',
+      '../src/js/AdminView1/PageView/EmployeeView/EmployeePlaningForm.js',
+      '../src/js/AdminView1/PageView/EmployeeView/EmployeePlaningFormUpdate.js',
+      '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseForm.js',
+      '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseUpdate.js',
+      '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceFormView.js',
+      '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceUpdateView.js',
+      '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceFormClone.js',
+      '../src/js/AdminView1/PageView/MaintenanceOrder/MaintenanceOrderUpdate.js',
+      '../src/js/AdminView1/PageView/EstimateView/EstimateConvertToMaintenance.js',
+      '../src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportForm.js',
+      '../src/js/AdminView1/PageView/SettingsView/PosTerminalsManager.js',
+      '../src/js/AdminView1/PageView/ItemOutView/ItemOutViewForm.js',
+      '../src/js/AdminView1/PageView/ItemReturn/ItemReturnUpdateForm.js',
+      '../src/js/AdminView1/PageView/BlockFactory/BlockProductionView.js',
+      '../src/js/AdminView1/PageView/BlockFactory/BlockMixerView.js',
+    ];
+    const missingWiring = pickerFiles.filter((rel) => {
+      const src = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+      return !src.includes('employeeStatusUtils');
+    });
+    assert(
+      missingWiring.length === 0,
+      `All 20 employee picker modules wire employeeStatusUtils (missing: ${missingWiring.join(', ') || 'none'})`
+    );
+
+    const empRoutes203 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+    const authCtrl203 = fs.readFileSync(path.join(__dirname, '../server/Controller/auth.js'), 'utf8');
+    assert(
+      empRoutes203.includes('ACTIVE_EMPLOYEE_QUERY') &&
+        empRoutes203.includes('activeOnly') &&
+        authCtrl203.includes('isActiveEmployee') &&
+        authCtrl203.includes('Cannot create user account for inactive employee'),
+      'Backend employeeRoutes supports ?activeOnly=true and auth.js register blocks inactive RESIGN/FIRED employees'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
@@ -4264,6 +4360,21 @@ async function runTests() {
     assert(
       projCustRes.statusCode === 200 && projCustJson && Array.isArray(projCustJson.data),
       `GET /endpoint/projects?customerId=<id> returns 200 OK & array (got ${projCustRes.statusCode})`
+    );
+
+    // Live HTTP verification for Rule 203: GET /endpoint/employee?activeOnly=true returns strictly EMPLOYED employees
+    const activeEmpRes = await request({
+      path: '/endpoint/employee?activeOnly=true',
+      method: 'GET',
+      headers: authHeaders
+    });
+    let activeEmpJson = null;
+    try { activeEmpJson = JSON.parse(activeEmpRes.body); } catch (_) {}
+    const activeEmpRows = Array.isArray(activeEmpJson?.data) ? activeEmpJson.data : [];
+    const hasInactiveLeak = activeEmpRows.some((e) => String(e?.status || '').trim().toUpperCase() !== 'EMPLOYED');
+    assert(
+      activeEmpRes.statusCode === 200 && Array.isArray(activeEmpJson?.data) && !hasInactiveLeak,
+      `GET /endpoint/employee?activeOnly=true returns 200 OK with zero RESIGN/FIRED leaks (got ${activeEmpRes.statusCode}, count=${activeEmpRows.length})`
     );
   }
 

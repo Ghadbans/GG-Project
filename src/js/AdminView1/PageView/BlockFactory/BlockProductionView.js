@@ -26,6 +26,7 @@ import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import { isActiveEmployee, filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -197,14 +198,13 @@ function BlockProductionView() {
             const uniqueNames = new Set();
             const factoryEmployees = allEmployees.filter(e => {
                 const isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
-                const isActive = e.status !== 'Fired' && e.status !== 'Resign';
-                if (isFactory && isActive && !uniqueNames.has(e.employeeName)) {
+                if (isFactory && isActiveEmployee(e) && !uniqueNames.has(e.employeeName)) {
                     uniqueNames.add(e.employeeName);
                     return true;
                 }
                 return false;
             });
-            setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
+            setEmployees(factoryEmployees.length > 0 ? factoryEmployees : filterActiveEmployees(allEmployees));
         } catch (err) {
             console.error('Error fetching misc data:', err);
         }

@@ -20,6 +20,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveEmployee } from '../../../utils/employeeStatusUtils';
 import { Add, ArrowUpwardOutlined, RemoveCircleOutline } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -236,7 +237,11 @@ function EmployeePlaningFormUpdate() {
     const fetchData = async () => {
       try {
         const employeeResponse = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(employeeResponse.data?.data?.filter((row) => row.department?.toUpperCase() !== 'FACTORY' && employeeAttendance?.find((row2) => row2.ID === row._id)));
+        setEmployee((employeeResponse.data?.data || []).filter((row) => {
+          const isPreserved = (employeeID && String(row._id) === String(employeeID)) ||
+            (employeeName && String(row.employeeName || '').trim().toUpperCase() === String(employeeName).trim().toUpperCase());
+          return (isActiveEmployee(row) || isPreserved) && row.department?.toUpperCase() !== 'FACTORY' && (isPreserved || employeeAttendance?.find((row2) => row2.ID === row._id));
+        }));
       } catch (error) {
         console.log(error)
       }

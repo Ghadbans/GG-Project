@@ -30,6 +30,7 @@ import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet } from '../../../utils/apiCache';
 import { getTechnicianDailyReportPermissions } from '../../../utils/permissionUtils';
 import { compressImageFile, resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 
 const CATEGORY_OPTIONS = [
   { value: 'maintenance', label: 'Maintenance Order (M-)' },
@@ -137,11 +138,7 @@ function TechnicianDailyReportForm() {
         setCompanyBranches(normalized.length > 0 ? normalized : [{ branchId: 'HQ', branchName: 'HEADQUARTERS' }]);
 
         const empList = Array.isArray(empRes?.data?.data) ? empRes.data.data : [];
-        const activeTechs = empList.filter((e) => {
-          const st = String(e?.status || '').trim().toLowerCase();
-          return !st || st === 'employed' || st === 'active';
-        });
-        setEmployees(activeTechs);
+        setEmployees(empList);
       } catch (err) {
         console.error('Error loading TDR metadata:', err);
         if (active) setCompanyBranches([{ branchId: 'HQ', branchName: 'HEADQUARTERS' }]);
@@ -276,12 +273,13 @@ function TechnicianDailyReportForm() {
   }, [accessLoaded, branch, technicianName]);
 
   const employeeOptions = useMemo(() => {
-    return (employees || []).map((e) => ({
+    const allowed = filterActiveEmployees(employees, isEditing ? [technicianId, technicianName] : []);
+    return allowed.map((e) => ({
       _id: e._id,
       name: String(e.employeeName || '').trim(),
       department: String(e.department || '').trim()
     })).filter((e) => e.name);
-  }, [employees]);
+  }, [employees, isEditing, technicianId, technicianName]);
 
   const handleEntryChange = (idx, field, value) => {
     setEntries((prev) => prev.map((entry, i) => {

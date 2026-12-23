@@ -25,6 +25,7 @@ import axios from 'axios'
 import { cachedGet } from '../../../utils/apiCache';
 import { Add, ArrowUpwardOutlined, Check, DragIndicatorRounded, Edit, Refresh, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveTechnician } from '../../../utils/employeeStatusUtils';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { v4 } from 'uuid';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -674,14 +675,7 @@ function MaintenanceUpdateView() {
   const handleClearTech = () => {
     setTechnicianAssign('')
   }
-  const isEmployedTechnician = (row) => {
-    if (!row) return false;
-    const status = (row.status || row.Status || '').trim().toLowerCase();
-    if (status !== 'employed' && status !== 'active') return false;
-    const dept = (row.department || '').trim().toUpperCase();
-    const role = (row.employeeRole || row.role || row.Grade || '').trim().toUpperCase();
-    return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
-  };
+  const isEmployedTechnician = (row) => isActiveTechnician(row, technicianAssign);
 
   const filterEmployee = (employee || []).filter(isEmployedTechnician);
 

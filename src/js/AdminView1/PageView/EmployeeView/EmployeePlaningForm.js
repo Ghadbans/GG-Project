@@ -20,6 +20,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveEmployee } from '../../../utils/employeeStatusUtils';
 import { Add, ArrowUpwardOutlined, RemoveCircleOutline } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import { useNavigate } from 'react-router-dom';
@@ -238,7 +239,7 @@ function EmployeePlaningForm() {
     const fetchData = async () => {
         try {
           const employeeResponse = await axios.get(`${ENDPOINT_URL}/employee`)
-          setEmployee(employeeResponse.data?.data?.filter((row) => row.department?.toUpperCase() !== 'FACTORY' && employeeAttendance?.find((row2) => row2.ID === row._id)));
+          setEmployee((employeeResponse.data?.data || []).filter((row) => isActiveEmployee(row) && row.department?.toUpperCase() !== 'FACTORY' && employeeAttendance?.find((row2) => row2.ID === row._id)));
         } catch (error) {
         console.log(error)
       }

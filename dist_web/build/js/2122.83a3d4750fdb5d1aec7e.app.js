@@ -1,9 +1,9 @@
-"use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2122],{
 
 /***/ 65447
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -24,6 +24,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 54790
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -238,6 +239,7 @@ const ToggleButton = /*#__PURE__*/react.forwardRef(function ToggleButton(inProps
 /***/ 75949
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   J: () => (/* binding */ getToggleButtonUtilityClass)
 /* harmony export */ });
@@ -260,6 +262,7 @@ const toggleButtonClasses = (0,_mui_utils_generateUtilityClasses__WEBPACK_IMPORT
 /***/ 37483
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -519,6 +522,7 @@ const ToggleButtonGroup = /*#__PURE__*/react.forwardRef(function ToggleButtonGro
 /***/ 40156
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -538,6 +542,7 @@ if (false) // removed by dead control flow
 /***/ 46232
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -557,6 +562,7 @@ if (false) // removed by dead control flow
 /***/ 12122
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4640);
@@ -599,10 +605,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_37__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(86701);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(46986);
-/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(48484);
-/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(46542);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(83017);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_40__);
+/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(48484);
+/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(46542);
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -618,6 +626,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -766,10 +775,9 @@ function BlockMixerView() {
           var allEmployees = ((_empRes$data = empRes.data) === null || _empRes$data === void 0 ? void 0 : _empRes$data.data) || [];
           var factoryEmployees = allEmployees.filter(e => {
             var isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
-            var isActive = e.status !== 'Fired' && e.status !== 'Resign';
-            return isFactory && isActive;
+            return isFactory && (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_40__.isActiveEmployee)(e);
           });
-          setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
+          setEmployees(factoryEmployees.length > 0 ? factoryEmployees : (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_40__.filterActiveEmployees)(allEmployees));
           if (Array.isArray((_prodRes$data = prodRes.data) === null || _prodRes$data === void 0 ? void 0 : _prodRes$data.data)) setAllRuns(prodRes.data.data);
           if (Array.isArray((_mixerRes$data2 = mixerRes.data) === null || _mixerRes$data2 === void 0 ? void 0 : _mixerRes$data2.data)) setAllMixers(mixerRes.data.data);
         } catch (err) {
@@ -839,7 +847,7 @@ function BlockMixerView() {
   }();
   var handleDelete = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(function* (id, serverId) {
-      if (!(yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_43__/* .confirmAction */ .fN)("Remove this worker from mixer team?"))) return;
+      if (!(yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_44__/* .confirmAction */ .fN)("Remove this worker from mixer team?"))) return;
       try {
         if (serverId) {
           yield axios__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/delete-block-mixer"), {
@@ -944,9 +952,9 @@ function BlockMixerView() {
       flexDirection: 'column',
       gap: 2
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_40__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_41__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_42__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_41__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_42__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_43__/* .DatePicker */ .l, {
     label: "Date",
     value: dayjs__WEBPACK_IMPORTED_MODULE_37___default()(selectedDate),
     onChange: newValue => setSelectedDate(newValue ? newValue.format('YYYY-MM-DD') : ""),
@@ -1068,6 +1076,82 @@ function BlockMixerView() {
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
+
+/***/ },
+
+/***/ 83017
+(module) {
+
+/**
+ * Canonical active-employee status helpers across all frontend dropdowns & pickers (Rule 203).
+ *
+ * Strictly includes ONLY employees with status === 'EMPLOYED' (case-insensitive).
+ * Completely excludes RESIGN, FIRED, SUSPENDED, or blank/missing statuses.
+ *
+ * For Edit forms, pass currently saved employee ID(s)/name(s) via `preserveIdentifiers`
+ * so historical records assigned to a now-resigned/fired employee remain editable without
+ * losing their saved value.
+ */
+
+function normalizeEmpToken(val) {
+  if (val === null || val === undefined) return '';
+  return String(val).trim().toUpperCase();
+}
+
+/**
+ * Returns true ONLY when the employee's status is strictly EMPLOYED (case-insensitive).
+ */
+function isActiveEmployee(emp) {
+  if (!emp || typeof emp !== 'object') return false;
+  var status = normalizeEmpToken(emp.status || emp.Status);
+  return status === 'EMPLOYED';
+}
+
+/**
+ * Returns true when `emp` matches any preserved ID or name token (used on Edit forms).
+ */
+function matchesPreservedEmployee(emp, preserveSet) {
+  if (!emp || !preserveSet || preserveSet.size === 0) return false;
+  var idToken = normalizeEmpToken(emp._id || emp.id || emp.idRow);
+  var nameToken = normalizeEmpToken(emp.employeeName || emp.employee || emp.name);
+  var codeToken = normalizeEmpToken(emp.employeeId);
+  return idToken && preserveSet.has(idToken) || nameToken && preserveSet.has(nameToken) || codeToken && preserveSet.has(codeToken);
+}
+
+/**
+ * Filters an employee list to strictly EMPLOYED employees.
+ * Optional `preserveIdentifiers` (array or single string/ID) keeps an already-assigned
+ * historical employee visible in Edit forms only.
+ */
+function filterActiveEmployees(list) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!Array.isArray(list)) return [];
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  return list.filter(emp => isActiveEmployee(emp) || matchesPreservedEmployee(emp, preserveSet));
+}
+
+/**
+ * Strictly active (EMPLOYED) technician check (Rule 27 + Rule 203).
+ * When `preserveIdentifiers` is supplied (Edit forms), keeps the already-assigned technician
+ * visible even if they later resigned or were fired.
+ */
+function isActiveTechnician(emp) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!emp || typeof emp !== 'object') return false;
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  if (matchesPreservedEmployee(emp, preserveSet)) return true;
+  if (!isActiveEmployee(emp)) return false;
+  var dept = normalizeEmpToken(emp.department);
+  var role = normalizeEmpToken(emp.employeeRole || emp.role || emp.Grade);
+  return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
+}
+module.exports = {
+  isActiveEmployee,
+  filterActiveEmployees,
+  isActiveTechnician
+};
 
 /***/ }
 

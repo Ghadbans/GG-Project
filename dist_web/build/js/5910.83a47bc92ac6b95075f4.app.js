@@ -1,9 +1,9 @@
-"use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[5910],{
 
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
 
+"use strict";
 var __webpack_unused_export__;
 
 "use client";
@@ -24,6 +24,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /***/ 54790
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -238,6 +239,7 @@ const ToggleButton = /*#__PURE__*/react.forwardRef(function ToggleButton(inProps
 /***/ 75949
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   J: () => (/* binding */ getToggleButtonUtilityClass)
 /* harmony export */ });
@@ -260,6 +262,7 @@ const toggleButtonClasses = (0,_mui_utils_generateUtilityClasses__WEBPACK_IMPORT
 /***/ 37483
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
@@ -519,6 +522,7 @@ const ToggleButtonGroup = /*#__PURE__*/react.forwardRef(function ToggleButtonGro
 /***/ 40156
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -538,6 +542,7 @@ if (false) // removed by dead control flow
 /***/ 46232
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 
 /**
@@ -557,6 +562,7 @@ if (false) // removed by dead control flow
 /***/ 25910
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(4640);
@@ -602,12 +608,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39___default = /*#__PURE__*/__webpack_require__.n(dayjs_plugin_customParseFormat__WEBPACK_IMPORTED_MODULE_39__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(86701);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(46986);
-/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(75737);
-/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(601);
-/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(48484);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(71510);
-/* harmony import */ var _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(91396);
-/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(46542);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(83017);
+/* harmony import */ var _utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_42___default = /*#__PURE__*/__webpack_require__.n(_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_42__);
+/* harmony import */ var _mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(75737);
+/* harmony import */ var _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(601);
+/* harmony import */ var _mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(48484);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(71510);
+/* harmony import */ var _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(91396);
+/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(46542);
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -623,6 +631,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -711,7 +720,7 @@ function BlockProductionView() {
       var _ref2 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_41__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_41__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => row.userID === user.data.id);
           if (userAccess) {
             var _userAccess$modules$f;
@@ -739,12 +748,12 @@ function BlockProductionView() {
     var _ref3 = _asyncToGenerator(function* () {
       try {
         var _res$data2;
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/rateReturn"));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/rateReturn"));
         var val = parseFloat((_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2[0]) === null || _res$data2 === void 0 ? void 0 : _res$data2.rateR);
-        return Number.isFinite(val) && val > 100 ? val : _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .DEFAULT_POS_RATE */ .mr;
+        return Number.isFinite(val) && val > 100 ? val : _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .DEFAULT_POS_RATE */ .mr;
       } catch (err) {
         console.error('Error fetching rate:', err);
-        return _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .DEFAULT_POS_RATE */ .mr;
+        return _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .DEFAULT_POS_RATE */ .mr;
       }
     });
     return function fetchPosRate() {
@@ -826,11 +835,11 @@ function BlockProductionView() {
       setPosRate(rate);
       try {
         var _configRes$data, _prodRes$data, _mixerRes$data, _productsRes$data, _empRes$data;
-        var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/block-config")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/block-production")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/employee")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/block-mixer")).catch(() => ({
+        var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/block-config")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/block-production")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/employee")), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/block-mixer")).catch(() => ({
             data: {
               data: []
             }
-          })), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/factory-products")).catch(() => ({
+          })), axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/factory-products")).catch(() => ({
             data: {
               data: []
             }
@@ -842,7 +851,7 @@ function BlockProductionView() {
           mixerRes = _yield$Promise$all2[3],
           productsRes = _yield$Promise$all2[4];
         if (Array.isArray((_configRes$data = configRes.data) === null || _configRes$data === void 0 ? void 0 : _configRes$data.data)) {
-          setConfigs((0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .pickActiveBlockConfig */ .tY)(configRes.data.data));
+          setConfigs((0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .pickActiveBlockConfig */ .tY)(configRes.data.data));
         }
         if (Array.isArray((_prodRes$data = prodRes.data) === null || _prodRes$data === void 0 ? void 0 : _prodRes$data.data)) setRawRecentProductions(prodRes.data.data);
         if (Array.isArray((_mixerRes$data = mixerRes.data) === null || _mixerRes$data === void 0 ? void 0 : _mixerRes$data.data)) setAllMixerRecords(mixerRes.data.data);
@@ -851,14 +860,13 @@ function BlockProductionView() {
         var uniqueNames = new Set();
         var factoryEmployees = allEmployees.filter(e => {
           var isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
-          var isActive = e.status !== 'Fired' && e.status !== 'Resign';
-          if (isFactory && isActive && !uniqueNames.has(e.employeeName)) {
+          if (isFactory && (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_42__.isActiveEmployee)(e) && !uniqueNames.has(e.employeeName)) {
             uniqueNames.add(e.employeeName);
             return true;
           }
           return false;
         });
-        setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
+        setEmployees(factoryEmployees.length > 0 ? factoryEmployees : (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_42__.filterActiveEmployees)(allEmployees));
       } catch (err) {
         console.error('Error fetching misc data:', err);
       }
@@ -880,10 +888,10 @@ function BlockProductionView() {
   // Unified per-worker share calculator (supports dynamic FactoryProducts + legacy types)
   var calculateWorkerShare = function calculateWorkerShare(typeStr, s, e, half) {
     var totalUnits = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 0;
-    var prodDoc = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .findProductForRecord */ .lq)(factoryProducts, {
+    var prodDoc = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .findProductForRecord */ .lq)(factoryProducts, {
       blockType: typeStr
     });
-    return (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .calculateWorkerShare */ .wh)(typeStr, s, e || (prodDoc === null || prodDoc === void 0 ? void 0 : prodDoc.standardSpots) || 3, half, configs === null || configs === void 0 ? void 0 : configs.laborRates, prodDoc, totalUnits);
+    return (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .calculateWorkerShare */ .wh)(typeStr, s, e || (prodDoc === null || prodDoc === void 0 ? void 0 : prodDoc.standardSpots) || 3, half, configs === null || configs === void 0 ? void 0 : configs.laborRates, prodDoc, totalUnits);
   };
   var recentProductions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     if (!rawRecentProductions) return [];
@@ -1049,7 +1057,7 @@ function BlockProductionView() {
       [field]: value
     });
     if (field === 'blockType') {
-      var matched = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .findProductForRecord */ .lq)(factoryProducts, {
+      var matched = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .findProductForRecord */ .lq)(factoryProducts, {
         blockType: value
       });
       if (matched) {
@@ -1129,7 +1137,7 @@ function BlockProductionView() {
         var actualLaborPot = computeActualPot(productionData); // crew-only
         var mixerWorkersOnDay = allMixerRecords.filter(m => m.date === productionData.date);
         var weightedMixerCount = mixerWorkersOnDay.length > 0 ? mixerWorkersOnDay.reduce((sum, m) => sum + (m.halfDay ? 0.5 : 1), 0) : 1;
-        var mixerShare = (productionData.sacksUsed || 0) * ((configs === null || configs === void 0 ? void 0 : configs.mixerRatePerSack) || _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .DEFAULT_MIXER_RATE */ .bI) * weightedMixerCount;
+        var mixerShare = (productionData.sacksUsed || 0) * ((configs === null || configs === void 0 ? void 0 : configs.mixerRatePerSack) || _utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .DEFAULT_MIXER_RATE */ .bI) * weightedMixerCount;
         var totalLaborFC = actualLaborPot + mixerShare;
         var laborPotUSD = totalLaborFC / _posRate;
 
@@ -1139,8 +1147,8 @@ function BlockProductionView() {
         if (productionData.machineNo) machinesOnDateSnapshot.add(productionData.machineNo);
         var totalMachinesOnDate = Math.max(machinesOnDateSnapshot.size, 1);
         var overheadShare = dailyOverhead / totalMachinesOnDate;
-        var matchedProduct = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .findProductForRecord */ .lq)(factoryProducts, productionData);
-        var expectedYield = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .computeExpectedYield */ .ZD)(matchedProduct, productionData.sacksUsed);
+        var matchedProduct = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .findProductForRecord */ .lq)(factoryProducts, productionData);
+        var expectedYield = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .computeExpectedYield */ .ZD)(matchedProduct, productionData.sacksUsed);
         var yieldVariance = expectedYield.min > 0 ? totalBlocks - expectedYield.min : 0;
         var serverId = productionData.id || productionData._id;
         var payload = _objectSpread(_objectSpread({}, productionData), {}, {
@@ -1162,10 +1170,10 @@ function BlockProductionView() {
         if (serverId) {
           payload.id = serverId;
           payload._id = serverId;
-          yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/update-block-production/").concat(serverId), payload);
+          yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/update-block-production/").concat(serverId), payload);
           react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.success("Production run updated successfully!");
         } else {
-          yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/create-block-production"), payload);
+          yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/create-block-production"), payload);
           react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.success("Production run recorded successfully!");
         }
 
@@ -1293,9 +1301,9 @@ function BlockProductionView() {
     item: true,
     xs: 12,
     sm: 4
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_42__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_44__/* .DatePicker */ .l, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_43__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_44__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__/* .DatePicker */ .l, {
     label: "Date",
     value: dayjs__WEBPACK_IMPORTED_MODULE_38___default()(productionData.date),
     onChange: newValue => setProductionData(_objectSpread(_objectSpread({}, productionData), {}, {
@@ -1619,9 +1627,9 @@ function BlockProductionView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     variant: "caption",
     fontWeight: "bold"
-  }, "Period Filter:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_42__/* .LocalizationProvider */ .$, {
-    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_43__/* .AdapterDayjs */ .R
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_44__/* .DatePicker */ .l, {
+  }, "Period Filter:"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_LocalizationProvider__WEBPACK_IMPORTED_MODULE_43__/* .LocalizationProvider */ .$, {
+    dateAdapter: _mui_x_date_pickers_AdapterDayjs__WEBPACK_IMPORTED_MODULE_44__/* .AdapterDayjs */ .R
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__/* .DatePicker */ .l, {
     label: "From",
     value: fromDate ? dayjs__WEBPACK_IMPORTED_MODULE_38___default()(fromDate) : null,
     onChange: newValue => setFromDate(newValue && newValue.isValid() ? newValue.format('YYYY-MM-DD') : null),
@@ -1634,7 +1642,7 @@ function BlockProductionView() {
         }
       }
     }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_44__/* .DatePicker */ .l, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_date_pickers_DatePicker__WEBPACK_IMPORTED_MODULE_45__/* .DatePicker */ .l, {
     label: "To",
     value: toDate ? dayjs__WEBPACK_IMPORTED_MODULE_38___default()(toDate) : null,
     onChange: newValue => setToDate(newValue && newValue.isValid() ? newValue.format('YYYY-MM-DD') : null),
@@ -1724,7 +1732,7 @@ function BlockProductionView() {
     size: "small",
     color: "error",
     onClick: /*#__PURE__*/_asyncToGenerator(function* () {
-      if (yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_47__/* .confirmAction */ .fN)("Delete this record?")) {
+      if (yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_48__/* .confirmAction */ .fN)("Delete this record?")) {
         var serverId = r._id || r.id;
 
         // Optimistically update UI
@@ -1733,7 +1741,7 @@ function BlockProductionView() {
         react_toastify__WEBPACK_IMPORTED_MODULE_37__/* .toast */ .oR.success("Record deleted");
         try {
           if (typeof serverId === 'string' && serverId.length > 10) {
-            yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_45__/* .ENDPOINT_URL */ .m, "/delete-block-production"), {
+            yield axios__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_46__/* .ENDPOINT_URL */ .m, "/delete-block-production"), {
               id: serverId
             });
           }
@@ -1844,9 +1852,9 @@ function BlockProductionView() {
       role: '🔧 Helper 3'
     }].filter(w => w.name);
     var workerCount = workersList.length;
-    var prodDoc = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .findProductForRecord */ .lq)(factoryProducts, r);
+    var prodDoc = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .findProductForRecord */ .lq)(factoryProducts, r);
     var standardSpots = Number(prodDoc === null || prodDoc === void 0 ? void 0 : prodDoc.standardSpots) || 3;
-    var unitShare = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_46__/* .calculateWorkerShare */ .wh)(r.blockType, r.sacksUsed || 0, standardSpots, false, configs === null || configs === void 0 ? void 0 : configs.laborRates, prodDoc, r.totalBlocks || 0);
+    var unitShare = (0,_utils_blockFactoryCalc__WEBPACK_IMPORTED_MODULE_47__/* .calculateWorkerShare */ .wh)(r.blockType, r.sacksUsed || 0, standardSpots, false, configs === null || configs === void 0 ? void 0 : configs.laborRates, prodDoc, r.totalBlocks || 0);
     var detailedWorkers = workersList.map(w => {
       var share = w.half ? unitShare / 2 : unitShare;
       return _objectSpread(_objectSpread({}, w), {}, {
@@ -1941,6 +1949,7 @@ function BlockProductionView() {
 /***/ 91396
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   EY: () => (/* binding */ computeWorkerFactorySummary),
 /* harmony export */   Ow: () => (/* binding */ computeRunUnitShare),
@@ -2341,6 +2350,82 @@ function computeWorkerFactorySummary(_ref) {
     damages: workerDamages
   };
 }
+
+/***/ },
+
+/***/ 83017
+(module) {
+
+/**
+ * Canonical active-employee status helpers across all frontend dropdowns & pickers (Rule 203).
+ *
+ * Strictly includes ONLY employees with status === 'EMPLOYED' (case-insensitive).
+ * Completely excludes RESIGN, FIRED, SUSPENDED, or blank/missing statuses.
+ *
+ * For Edit forms, pass currently saved employee ID(s)/name(s) via `preserveIdentifiers`
+ * so historical records assigned to a now-resigned/fired employee remain editable without
+ * losing their saved value.
+ */
+
+function normalizeEmpToken(val) {
+  if (val === null || val === undefined) return '';
+  return String(val).trim().toUpperCase();
+}
+
+/**
+ * Returns true ONLY when the employee's status is strictly EMPLOYED (case-insensitive).
+ */
+function isActiveEmployee(emp) {
+  if (!emp || typeof emp !== 'object') return false;
+  var status = normalizeEmpToken(emp.status || emp.Status);
+  return status === 'EMPLOYED';
+}
+
+/**
+ * Returns true when `emp` matches any preserved ID or name token (used on Edit forms).
+ */
+function matchesPreservedEmployee(emp, preserveSet) {
+  if (!emp || !preserveSet || preserveSet.size === 0) return false;
+  var idToken = normalizeEmpToken(emp._id || emp.id || emp.idRow);
+  var nameToken = normalizeEmpToken(emp.employeeName || emp.employee || emp.name);
+  var codeToken = normalizeEmpToken(emp.employeeId);
+  return idToken && preserveSet.has(idToken) || nameToken && preserveSet.has(nameToken) || codeToken && preserveSet.has(codeToken);
+}
+
+/**
+ * Filters an employee list to strictly EMPLOYED employees.
+ * Optional `preserveIdentifiers` (array or single string/ID) keeps an already-assigned
+ * historical employee visible in Edit forms only.
+ */
+function filterActiveEmployees(list) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!Array.isArray(list)) return [];
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  return list.filter(emp => isActiveEmployee(emp) || matchesPreservedEmployee(emp, preserveSet));
+}
+
+/**
+ * Strictly active (EMPLOYED) technician check (Rule 27 + Rule 203).
+ * When `preserveIdentifiers` is supplied (Edit forms), keeps the already-assigned technician
+ * visible even if they later resigned or were fired.
+ */
+function isActiveTechnician(emp) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!emp || typeof emp !== 'object') return false;
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  if (matchesPreservedEmployee(emp, preserveSet)) return true;
+  if (!isActiveEmployee(emp)) return false;
+  var dept = normalizeEmpToken(emp.department);
+  var role = normalizeEmpToken(emp.employeeRole || emp.role || emp.Grade);
+  return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
+}
+module.exports = {
+  isActiveEmployee,
+  filterActiveEmployees,
+  isActiveTechnician
+};
 
 /***/ }
 

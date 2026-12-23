@@ -25,6 +25,7 @@ import { toast } from 'react-toastify';
 import dayjs from 'dayjs';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import { isActiveEmployee, filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
@@ -128,10 +129,9 @@ function BlockMixerView() {
                 const allEmployees = empRes.data?.data || [];
                 const factoryEmployees = allEmployees.filter(e => {
                     const isFactory = e.department && e.department.toUpperCase().includes('FACTORY');
-                    const isActive = e.status !== 'Fired' && e.status !== 'Resign';
-                    return isFactory && isActive;
+                    return isFactory && isActiveEmployee(e);
                 });
-                setEmployees(factoryEmployees.length > 0 ? factoryEmployees : allEmployees.filter(e => e.status !== 'Fired' && e.status !== 'Resign'));
+                setEmployees(factoryEmployees.length > 0 ? factoryEmployees : filterActiveEmployees(allEmployees));
 
                 if (Array.isArray(prodRes.data?.data)) setAllRuns(prodRes.data.data);
                 if (Array.isArray(mixerRes.data?.data)) setAllMixers(mixerRes.data.data);

@@ -23,6 +23,7 @@ import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutli
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import { isDualCurrencyEmployee, sumPayrollEmployeeExpenseRows } from '../../../utils/employeeCurrencyUtils';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import {
   parseFactoryDate,
   classifyEmployeeExpenseCategory,
@@ -309,7 +310,7 @@ function PayRollFormView() {
       try {
         const resEmployee = await cachedGet(`${ENDPOINT_URL}/employee`)
         const empList = Array.isArray(resEmployee.data?.data) ? resEmployee.data.data : [];
-        setEmployee(empList.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
+        setEmployee(filterActiveEmployees(empList));
         const resPRate = await cachedGet(`${ENDPOINT_URL}/paymentRate`);
         (resPRate.data?.data || []).map((row) => setRate(row.paymentRate));
       } catch (error) {

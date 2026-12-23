@@ -49,6 +49,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile } from '../../../utils/isMobile';
 import { Button, Card, Chip } from '@mui/material';
 import { isDualCurrencyEmployee, hasMixedEmployeeCurrencies } from '../../../utils/employeeCurrencyUtils';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import { notifyError } from '../../../utils/nonBlockingDialog';
 
 
@@ -334,7 +335,7 @@ function DailyExpenseForm() {
     });
   }
   {/** Employee Start */ }
-  const filterEmployee = employee.filter((row) => row.status !== 'Suspended' && row.status !== 'Fired' && row.status !== 'Resign')
+  const filterEmployee = filterActiveEmployees(employee)
   const addItem = () => {
     setEmployeeName([...employeeName, {
       idInfo: v4(),

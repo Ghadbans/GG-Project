@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.106';
+const APP_VERSION = '3.7.107';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.107): Strictly filtered out RESIGN, FIRED, SUSPENDED, and inactive employees across all module dropdowns and pickers (Add new User, Payroll, Attendance, Planning/Assignment, Daily Expenses, Maintenance, Technician Daily Report, POS Terminals, Item Out/Return, and Block Factory) via centralized employeeStatusUtils (EMPLOYED only), added backend ?activeOnly=true and register guard, while preserving already-assigned historical employees on Edit forms and keeping all statuses visible in the main Employee HR table.',
   'Mobile Polish & Grant Access Release (v3.7.106): Added Grant-Access-gated Send via WhatsApp button & dialog for Invoices inside MobileDetailSheet (preserving + Cover Letter PDF page indicator); added responsive mobile tabs and expandable ITEM-SUMMARY cards with Print/Excel to SupplierViewInformation; added clean desktop-only mobile notices for direct Fleet/Payroll routes; enforced strict Rule 11 Grant Access across MobileLayout, MobileCardList, and MobileDetailSheet (only GG bypasses); standardized MobileDrawer typography to normal weight with zero chevrons.',
-  'Mobile App Upgrade (v3.7.105): Added Store Item Display (+ Camera / Search by Image) under Items / Store in Mobile Drawer with a native 2-column mobile catalog layout; removed FACTORY from mobile navigation (Desktop/Web untouched); fixed broken back-button hierarchy so top-bar and Android hardware Back always step up 1 level instead of jumping to Dashboard; added native mobile card layouts for Inspection Reports, Technician Daily Report, and Purchase Requests, removed double-wrapped MobileLayout shells, added safe-area insets, and surfaced + Cover Letter badge in MobileDetailSheet.',
-  'Hotfix (v3.7.104): Fixed 404 error on POST /endpoint/items/search-by-image by upgrading Gemini Vision from retired gemini-2.0-flash to active gemini-2.5-flash with automatic fallback (process.env.GEMINI_VISION_MODEL -> gemini-2.5-flash -> gemini-2.5-flash-lite -> gemini-flash-latest -> gemini-2.0-flash), key-redacted upstream error logging, and clear user-friendly error messages.'
+  'Mobile App Upgrade (v3.7.105): Added Store Item Display (+ Camera / Search by Image) under Items / Store in Mobile Drawer with a native 2-column mobile catalog layout; removed FACTORY from mobile navigation (Desktop/Web untouched); fixed broken back-button hierarchy so top-bar and Android hardware Back always step up 1 level instead of jumping to Dashboard; added native mobile card layouts for Inspection Reports, Technician Daily Report, and Purchase Requests, removed double-wrapped MobileLayout shells, added safe-area insets, and surfaced + Cover Letter badge in MobileDetailSheet.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

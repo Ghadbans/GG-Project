@@ -4,8 +4,10 @@ const bcrypt = require('bcrypt');
 const crypto =require("crypto");
 const nodemailer=require("nodemailer");
 const User = require("../model/employeeUserSchema");
+const Employee = require("../model/employeeSchema");
 const notificationSchema = require("../model/notificationSchema");
 const { getJwtSecret, invalidateUserAuthCache, isMasterOrCEO } = require("../Middleware/auth");
+const { isActiveEmployee } = require("../utils/employeeStatusUtils");
 const { setgroups } = require('process');
 
 
@@ -22,6 +24,17 @@ const register = async (req, res, next) => {
     }
     if (String(role).trim().toUpperCase() === 'CEO' && !isMasterOrCEO(req.user)) {
       return res.status(403).json({ message: 'Forbidden: Only CEO can create a CEO account' });
+    }
+
+    // Rule 203: Block user account creation for inactive (RESIGN / FIRED / SUSPENDED) employees
+    const safeEmpPattern = String(employeeName).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matchedEmployee = await Employee.findOne({
+      employeeName: { $regex: new RegExp('^' + safeEmpPattern + '$', 'i') }
+    }).lean();
+    if (matchedEmployee && !isActiveEmployee(matchedEmployee)) {
+      return res.status(400).json({
+        message: `Cannot create user account for inactive employee (${matchedEmployee.status || 'INACTIVE'}). Only EMPLOYED employees can be assigned a user account.`
+      });
     }
 
     const existingUser = await User.findOne({ employeeName });

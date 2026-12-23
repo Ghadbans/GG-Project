@@ -20,6 +20,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import ArrowBack from '@mui/icons-material/ArrowBack';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
@@ -142,7 +143,7 @@ function UserAccountForm() {
     const fetchE = async () => {
       try {
         const res = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(res.data.data);
+        setEmployee(filterActiveEmployees(res.data?.data));
       } catch (error) {
         console.error('Error fetching data:', error);
       }

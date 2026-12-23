@@ -19,6 +19,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveTechnician } from '../../../utils/employeeStatusUtils';
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, RemoveCircleOutline } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -308,14 +309,7 @@ function MaintenanceFormClone() {
     fetchEmployee()
   }, [])
 
-  const isEmployedTechnician = (row) => {
-    if (!row) return false;
-    const status = (row.status || row.Status || '').trim().toLowerCase();
-    if (status !== 'employed' && status !== 'active') return false;
-    const dept = (row.department || '').trim().toUpperCase();
-    const role = (row.employeeRole || row.role || row.Grade || '').trim().toUpperCase();
-    return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
-  };
+  const isEmployedTechnician = (row) => isActiveTechnician(row);
 
   const filterEmployee = (employee || []).filter(isEmployedTechnician);
 

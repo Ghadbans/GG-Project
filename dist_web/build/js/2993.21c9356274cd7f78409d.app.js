@@ -1,9 +1,9 @@
-"use strict";
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2993],{
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -23,6 +23,7 @@
 /***/ 67110
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -42,6 +43,7 @@
 /***/ 72297
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -61,6 +63,7 @@
 /***/ 85916
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -80,6 +83,7 @@
 /***/ 11692
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -99,6 +103,7 @@
 /***/ 51365
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -118,6 +123,7 @@
 /***/ 19201
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
 /* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
 "use client";
@@ -137,6 +143,7 @@
 /***/ 32993
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 // ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
 
@@ -1893,6 +1900,8 @@ function BankAccountsManager(_ref) {
 /* harmony default export */ const SettingsView_BankAccountsManager = (BankAccountsManager);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PointOfSale.js
 var PointOfSale = __webpack_require__(19201);
+// EXTERNAL MODULE: ./src/js/utils/employeeStatusUtils.js
+var employeeStatusUtils = __webpack_require__(83017);
 ;// ./src/js/AdminView1/PageView/SettingsView/PosTerminalsManager.js
 function PosTerminalsManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function PosTerminalsManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? PosTerminalsManager_ownKeys(Object(t), !0).forEach(function (r) { PosTerminalsManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : PosTerminalsManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -1908,6 +1917,7 @@ function PosTerminalsManager_arrayLikeToArray(r, a) { (null == a || a > r.length
 function PosTerminalsManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function PosTerminalsManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -1989,14 +1999,7 @@ function PosTerminalsManager(_ref) {
     (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/employee")).then(res => {
       var _res$data2;
       var list = Array.isArray(res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) ? res.data.data : [];
-      var activeOfficeOrShop = list.filter(e => {
-        var st = String((e === null || e === void 0 ? void 0 : e.status) || '').trim().toLowerCase();
-        var isActive = !st || st === 'employed' || st === 'active';
-        if (!isActive) return false;
-        var dept = String((e === null || e === void 0 ? void 0 : e.department) || '').trim().toUpperCase();
-        return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
-      });
-      setEmployees(activeOfficeOrShop);
+      setEmployees(list);
     }).catch(() => {});
   }, [fetchTerminals]);
   var handleOpenAdd = () => {
@@ -2351,7 +2354,13 @@ function PosTerminalsManager(_ref) {
     onChange: e => handleCashierSelect(e.target.value)
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: ""
-  }, /*#__PURE__*/react.createElement("em", null, "None / Unassigned")), employees.map(emp => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+  }, /*#__PURE__*/react.createElement("em", null, "None / Unassigned")), employees.filter(emp => {
+    var isAssignedCurrent = Boolean(editingId && (form.cashierId && String(emp._id) === String(form.cashierId) || form.cashierName && String(emp.employeeName || '').trim().toUpperCase() === String(form.cashierName).trim().toUpperCase()));
+    if (isAssignedCurrent) return true;
+    if (!(0,employeeStatusUtils.isActiveEmployee)(emp)) return false;
+    var dept = String((emp === null || emp === void 0 ? void 0 : emp.department) || '').trim().toUpperCase();
+    return dept.includes('OFFICE') || dept.includes('SHOP') || dept.includes('BOUTIQUE');
+  }).map(emp => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     key: emp._id,
     value: String(emp._id)
   }, emp.employeeName, " ", emp.department ? "(".concat(emp.department, ")") : ''))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3599,6 +3608,7 @@ function RateViewAdmin() {
 /***/ 76710
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
+"use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   X4: () => (/* binding */ round2),
 /* harmony export */   bZ: () => (/* binding */ computeClientBankFee),
@@ -3689,6 +3699,82 @@ function formatSupportedCurrenciesLabel(code) {
   if (code === 'FC') return 'FC Only';
   return 'USD & FC';
 }
+
+/***/ },
+
+/***/ 83017
+(module) {
+
+/**
+ * Canonical active-employee status helpers across all frontend dropdowns & pickers (Rule 203).
+ *
+ * Strictly includes ONLY employees with status === 'EMPLOYED' (case-insensitive).
+ * Completely excludes RESIGN, FIRED, SUSPENDED, or blank/missing statuses.
+ *
+ * For Edit forms, pass currently saved employee ID(s)/name(s) via `preserveIdentifiers`
+ * so historical records assigned to a now-resigned/fired employee remain editable without
+ * losing their saved value.
+ */
+
+function normalizeEmpToken(val) {
+  if (val === null || val === undefined) return '';
+  return String(val).trim().toUpperCase();
+}
+
+/**
+ * Returns true ONLY when the employee's status is strictly EMPLOYED (case-insensitive).
+ */
+function isActiveEmployee(emp) {
+  if (!emp || typeof emp !== 'object') return false;
+  var status = normalizeEmpToken(emp.status || emp.Status);
+  return status === 'EMPLOYED';
+}
+
+/**
+ * Returns true when `emp` matches any preserved ID or name token (used on Edit forms).
+ */
+function matchesPreservedEmployee(emp, preserveSet) {
+  if (!emp || !preserveSet || preserveSet.size === 0) return false;
+  var idToken = normalizeEmpToken(emp._id || emp.id || emp.idRow);
+  var nameToken = normalizeEmpToken(emp.employeeName || emp.employee || emp.name);
+  var codeToken = normalizeEmpToken(emp.employeeId);
+  return idToken && preserveSet.has(idToken) || nameToken && preserveSet.has(nameToken) || codeToken && preserveSet.has(codeToken);
+}
+
+/**
+ * Filters an employee list to strictly EMPLOYED employees.
+ * Optional `preserveIdentifiers` (array or single string/ID) keeps an already-assigned
+ * historical employee visible in Edit forms only.
+ */
+function filterActiveEmployees(list) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!Array.isArray(list)) return [];
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  return list.filter(emp => isActiveEmployee(emp) || matchesPreservedEmployee(emp, preserveSet));
+}
+
+/**
+ * Strictly active (EMPLOYED) technician check (Rule 27 + Rule 203).
+ * When `preserveIdentifiers` is supplied (Edit forms), keeps the already-assigned technician
+ * visible even if they later resigned or were fired.
+ */
+function isActiveTechnician(emp) {
+  var preserveIdentifiers = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  if (!emp || typeof emp !== 'object') return false;
+  var rawPreserved = Array.isArray(preserveIdentifiers) ? preserveIdentifiers : [preserveIdentifiers];
+  var preserveSet = new Set(rawPreserved.map(normalizeEmpToken).filter(Boolean));
+  if (matchesPreservedEmployee(emp, preserveSet)) return true;
+  if (!isActiveEmployee(emp)) return false;
+  var dept = normalizeEmpToken(emp.department);
+  var role = normalizeEmpToken(emp.employeeRole || emp.role || emp.Grade);
+  return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
+}
+module.exports = {
+  isActiveEmployee,
+  filterActiveEmployees,
+  isActiveTechnician
+};
 
 /***/ }
 

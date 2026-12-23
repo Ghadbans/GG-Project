@@ -20,6 +20,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveTechnician } from '../../../utils/employeeStatusUtils';
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, Edit, Refresh, RemoveCircleOutline } from '@mui/icons-material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { v4 } from 'uuid';
@@ -280,14 +281,7 @@ function MaintenanceFormView() {
   const canCreateCustomer = isOwner || grantAccess.some(row => row.moduleName === 'Customer' && row.access.createM === true);
   const canCreateItem = isOwner || grantAccess.some(row => row.moduleName === 'Item' && row.access.createM === true);
 
-  const isEmployedTechnician = (row) => {
-    if (!row) return false;
-    const status = (row.status || row.Status || '').trim().toLowerCase();
-    if (status !== 'employed' && status !== 'active') return false;
-    const dept = (row.department || '').trim().toUpperCase();
-    const role = (row.employeeRole || row.role || row.Grade || '').trim().toUpperCase();
-    return dept === 'TECHNICIAN' || dept === 'TECHNICIEN' || dept.includes('TECH') || role.includes('TECH');
-  };
+  const isEmployedTechnician = (row) => isActiveTechnician(row);
 
   const filterEmployee = (employee || []).filter(isEmployedTechnician);
 

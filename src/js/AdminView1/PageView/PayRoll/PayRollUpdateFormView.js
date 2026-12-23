@@ -27,6 +27,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import { isDualCurrencyEmployee, sumPayrollEmployeeExpenseRows } from '../../../utils/employeeCurrencyUtils';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import {
   parseFactoryDate,
   classifyEmployeeExpenseCategory,
@@ -302,7 +303,7 @@ function PayRollUpdateFormView() {
       try {
         const res = await cachedGet(`${ENDPOINT_URL}/employee`)
         const empList = res.data?.data || [];
-        setEmployee(empList.filter((row) => row.status === 'Employed' || row.status === 'Resign'));
+        setEmployee(filterActiveEmployees(empList, [employeeName?.id, employeeName?.name]));
         if (!rate || Number(rate) <= 0) {
           const resPRate = await cachedGet(`${ENDPOINT_URL}/paymentRate`);
           (resPRate.data?.data || []).forEach((row) => {

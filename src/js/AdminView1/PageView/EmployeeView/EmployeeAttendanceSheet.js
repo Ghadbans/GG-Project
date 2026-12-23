@@ -7,6 +7,7 @@ import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveEmployee } from '../../../utils/employeeStatusUtils';
 import dayjs from 'dayjs';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Add, Close, MailOutline } from '@mui/icons-material';
@@ -125,7 +126,7 @@ function EmployeeAttendanceSheet() {
     const fetchEmployeeName = async () => {
       try {
         const resEmployee = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(resEmployee.data?.data?.filter((row) => row.status === 'Employed'));
+        setEmployee((resEmployee.data?.data || []).filter((row) => isActiveEmployee(row)));
       } catch (error) {
         console.error('Error fetching data:', error);
       }

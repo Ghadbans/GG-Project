@@ -22,6 +22,7 @@ import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
 import { Add, ArrowUpwardOutlined, DragIndicatorRounded, RemoveCircleOutline, ShoppingCartOutlined } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { Drawer as SideDrawer, Card, CardContent, CardMedia, Button, Pagination } from '@mui/material';
 import { v4 } from 'uuid';
@@ -231,7 +232,7 @@ function ItemReturnUpdateForm() {
         setProject(resProject.data?.data || []);
 
         const resEmployee = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(resEmployee.data?.data || []);
+        setEmployee(filterActiveEmployees(resEmployee.data?.data, [employeeName?._id, employeeName?.employeeName]));
 
         const resMaintenance = await axios.get(`${ENDPOINT_URL}/maintenance?summary=true`)
         setMaintenance(resMaintenance.data?.data || []);

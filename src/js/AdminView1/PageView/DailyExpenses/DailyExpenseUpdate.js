@@ -49,6 +49,7 @@ import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
 import { Button, Card, Chip } from '@mui/material';
 import { isDualCurrencyEmployee, hasMixedEmployeeCurrencies } from '../../../utils/employeeCurrencyUtils';
+import { filterActiveEmployees } from '../../../utils/employeeStatusUtils';
 
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -317,7 +318,8 @@ function DailyExpenseUpdate() {
   {/** Category && Project End */ }
 
   {/** Employee Start */ }
-  const filterEmployee = employee.filter((row) => row.status !== 'Suspended' && row.status !== 'Fired' && row.status !== 'Resign')
+  const preservedEmployeeTokens = (Array.isArray(employeeName) ? employeeName : []).flatMap((r) => [r?.idRow, r?.employee, r?.employeeId]);
+  const filterEmployee = filterActiveEmployees(employee, preservedEmployeeTokens)
   const addItem = () => {
     setEmployeeName([...(Array.isArray(employeeName) ? employeeName : []), {
       idInfo: v4(),

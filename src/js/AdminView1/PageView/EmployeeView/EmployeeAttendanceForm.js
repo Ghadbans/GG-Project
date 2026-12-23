@@ -20,6 +20,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
+import { isActiveEmployee } from '../../../utils/employeeStatusUtils';
 import { Add, ArrowUpwardOutlined, RemoveCircleOutline } from '@mui/icons-material';
 import { v4 } from 'uuid';
 import { useNavigate } from 'react-router-dom';
@@ -166,7 +167,7 @@ function EmployeeAttendanceForm() {
     const fetchEmployee = async () => {
       try {
         const res = await axios.get(`${ENDPOINT_URL}/employee`)
-        setEmployee(res.data?.data?.filter((row) => row.status !== 'Fired' && row.status !== 'Resign' && row.department?.toUpperCase() !== 'FACTORY').map((row2) => ({
+        setEmployee((res.data?.data || []).filter((row) => isActiveEmployee(row) && row.department?.toUpperCase() !== 'FACTORY').map((row2) => ({
           id: row2._id,
           name: row2.employeeName,
           timeIn: new Date(),
