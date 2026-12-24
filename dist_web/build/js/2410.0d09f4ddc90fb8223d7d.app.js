@@ -9283,27 +9283,44 @@ function MobileDetailSheet(_ref) {
       anchor: "right",
       open: open,
       onClose: onClose,
+      className: "MobileDetailSheet-drawer",
       PaperProps: {
+        className: 'MobileDetailSheet-paper',
         sx: {
           width: '100%',
           maxWidth: '100vw',
+          left: 0,
+          right: 0,
+          m: 0,
+          borderRadius: 0,
           backgroundColor: '#F8FAFC',
-          boxSizing: 'border-box'
+          boxSizing: 'border-box',
+          overflowX: 'hidden'
         }
       }
     }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      className: "MobileDetailSheet-header",
       sx: {
         position: 'sticky',
         top: 0,
+        left: 0,
+        right: 0,
+        width: '100%',
+        maxWidth: '100%',
+        m: 0,
+        borderRadius: 0,
+        boxSizing: 'border-box',
+        overflow: 'hidden',
         zIndex: 1100,
         backgroundColor: '#30368a',
         color: '#ffffff',
-        px: 1.5,
+        px: 1,
         pt: 'calc(10px + env(safe-area-inset-top, 0px))',
         pb: 1.2,
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
+        gap: 0.5,
         boxShadow: '0 2px 8px rgba(0,0,0,0.15)'
       }
     }, /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -9311,20 +9328,28 @@ function MobileDetailSheet(_ref) {
         display: 'flex',
         alignItems: 'center',
         minWidth: 0,
-        gap: 0.75
+        flex: '1 1 auto',
+        gap: 0.5,
+        overflow: 'hidden'
       }
     }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       onClick: onClose,
       size: "small",
       sx: {
-        color: '#ffffff'
+        color: '#ffffff',
+        p: 0.5,
+        flexShrink: 0
       }
     }, /*#__PURE__*/react.createElement(ArrowBack/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "subtitle1",
       sx: {
         fontWeight: 800,
         color: '#ffffff',
-        maxWidth: 140
+        fontSize: '0.95rem',
+        minWidth: 0,
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap'
       },
       noWrap: true
     }, title), type === 'invoices' && (record === null || record === void 0 ? void 0 : record.includeLetter) && String((record === null || record === void 0 ? void 0 : record.attachedLetter) || '').trim() && /*#__PURE__*/react.createElement(Chip/* default */.A, {
@@ -9335,13 +9360,15 @@ function MobileDetailSheet(_ref) {
         color: '#ffffff',
         fontWeight: 700,
         fontSize: '0.68rem',
-        height: 20
+        height: 20,
+        flexShrink: 0
       }
     })), /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
         display: 'flex',
         alignItems: 'center',
-        gap: 0.75
+        gap: 0.5,
+        flexShrink: 0
       }
     }, canSendInvoiceWhatsApp && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       size: "small",
@@ -9356,7 +9383,8 @@ function MobileDetailSheet(_ref) {
       sx: {
         backgroundColor: '#25D366',
         color: '#ffffff',
-        p: 0.75,
+        p: 0.65,
+        flexShrink: 0,
         '&:hover': {
           backgroundColor: '#1da851'
         }
@@ -9377,12 +9405,20 @@ function MobileDetailSheet(_ref) {
       sx: {
         backgroundColor: '#10B981',
         color: '#ffffff',
-        fontSize: '0.8rem',
+        fontSize: '0.75rem',
         fontWeight: 700,
+        lineHeight: 1.2,
         textTransform: 'none',
-        px: 1.2,
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
+        minWidth: 'auto',
+        px: 1,
         py: 0.5,
         borderRadius: 2,
+        '& .MuiButton-startIcon': {
+          mr: 0.5,
+          ml: 0
+        },
         '&:hover': {
           backgroundColor: '#059669'
         }
@@ -9400,12 +9436,20 @@ function MobileDetailSheet(_ref) {
       sx: {
         backgroundColor: isConverted ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.22)',
         color: isConverted ? 'rgba(255,255,255,0.5)' : '#ffffff',
-        fontSize: '0.8rem',
+        fontSize: '0.75rem',
         fontWeight: 700,
+        lineHeight: 1.2,
         textTransform: 'none',
-        px: 1.2,
+        whiteSpace: 'nowrap',
+        flexShrink: 0,
+        minWidth: 'auto',
+        px: 1,
         py: 0.5,
         borderRadius: 2,
+        '& .MuiButton-startIcon': {
+          mr: 0.5,
+          ml: 0
+        },
         '&:hover': {
           backgroundColor: isConverted ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.35)'
         }
@@ -9416,7 +9460,8 @@ function MobileDetailSheet(_ref) {
       sx: {
         color: '#ffffff',
         backgroundColor: 'rgba(255,255,255,0.18)',
-        p: 0.8,
+        p: 0.65,
+        flexShrink: 0,
         '&:hover': {
           backgroundColor: 'rgba(255,255,255,0.3)'
         }

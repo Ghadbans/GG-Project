@@ -4414,6 +4414,40 @@ async function runTests() {
     );
   }
 
+  // Group 2bi: Rule 207 — Mobile Detail Sheet Edge-to-Edge Header & Single-Line Print / PDF Button
+  console.log('\n[Group 2bi: Rule 207 — Mobile Detail Sheet Edge-to-Edge Header & Single-Line Print/PDF]');
+  {
+    const viewCss207 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/view.css'), 'utf8');
+    const detailSheet207 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDetailSheet.js'), 'utf8');
+
+    assert(
+      !viewCss207.includes('body.is-mobile-app .MuiModal-root .MuiBox-root,') &&
+        viewCss207.includes('body.is-mobile-app .MuiModal-root:not(.MuiDrawer-root):not(.MuiDialog-root) > .MuiBox-root'),
+      'view.css excludes MuiDrawer-root and MuiDialog-root from the 95vw/14px mobile modal box override'
+    );
+    assert(
+      viewCss207.includes('body.is-mobile-app .MobileDetailSheet-header') &&
+        viewCss207.includes('width: 100% !important;') &&
+        viewCss207.includes('border-radius: 0 !important;'),
+      'view.css enforces full-width square edge-to-edge rules on .MobileDetailSheet-header and .MobileDetailSheet-paper'
+    );
+    assert(
+      detailSheet207.includes('className="MobileDetailSheet-drawer"') &&
+        detailSheet207.includes('className="MobileDetailSheet-header"') &&
+        detailSheet207.includes("width: '100%'") &&
+        detailSheet207.includes('borderRadius: 0') &&
+        detailSheet207.includes("env(safe-area-inset-top, 0px)"),
+      'MobileDetailSheet.js renders full-width edge-to-edge square header preserving env(safe-area-inset-top)'
+    );
+    assert(
+      detailSheet207.includes("whiteSpace: 'nowrap'") &&
+        detailSheet207.includes('flexShrink: 0') &&
+        detailSheet207.includes("minWidth: 'auto'") &&
+        detailSheet207.includes('Print / PDF'),
+      'MobileDetailSheet.js keeps Print / PDF and Edit header buttons single-line (whiteSpace: nowrap, flexShrink: 0)'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

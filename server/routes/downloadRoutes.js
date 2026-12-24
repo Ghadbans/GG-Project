@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.110';
+const APP_VERSION = '3.7.111';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.111): Fixed Mobile Detail Sheet header edge-to-edge width (removed 95vw / 14px rounded-corner override from view.css leaking into MUI Drawers) and locked Print / PDF + Edit header buttons to a single horizontal line across 360px–430px mobile viewports.',
   'Hotfix (v3.7.110): Synced server-side WhatsApp PDF generators (Quotation, Invoice & Payment Receipt) with the full desktop/web print templates: added dynamic DISCOUNT column (%15, %20), QTY + UNIT labels (1 BOX, 1 EACH), full customer billing address (street + city + country) & customerType name resolution, DEFECT & NOTE metadata blocks, multi-currency (USD/FC) formatting, and authoritative MongoDB hydration of Customer billingCity and catalog Item units before PDF generation.',
-  'Hotfix (v3.7.109): Updated Item Purchase table (TOTAL & TOTALFC columns) to subtract Supplier Returns and show a red RET: -$X.XX badge underneath; updated Item Purchase View modal and printable layout to display a Supplier Returns / Returned Amount breakdown table (Return #, Date, Item Returned, Qty, Note/Collector, Deducted $), 4-column summary (Total Amount, Returned, Total Paid, Rest Amount), and a formal Prepared By (Global Gate) & Acknowledged / Received By (Supplier) sign-off block when returnedAmount > 0.',
-  'Feature Release (v3.7.108): Added Supplier Return to Item Return (R-) linked directly to Item Purchase (IP-) with Supplier & IP pickers, multi-currency (USD/FC) unit-cost preservation, max-returnable (purchasedQty - alreadyReturnedQty) over-return prevention, outward Store Stock deduction with SUPPLIER RETURN badge in Item Information -> RETURN-SUMMARY, automatic IP balance & PAID/PARTIALLY-PAID/UNPAID recalculation (with clean Delete/Edit rollback), Supplier Statement credit lines, and net item quantities in Supplier ITEM-SUMMARY.'
+  'Hotfix (v3.7.109): Updated Item Purchase table (TOTAL & TOTALFC columns) to subtract Supplier Returns and show a red RET: -$X.XX badge underneath; updated Item Purchase View modal and printable layout to display a Supplier Returns / Returned Amount breakdown table (Return #, Date, Item Returned, Qty, Note/Collector, Deducted $), 4-column summary (Total Amount, Returned, Total Paid, Rest Amount), and a formal Prepared By (Global Gate) & Acknowledged / Received By (Supplier) sign-off block when returnedAmount > 0.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
