@@ -167,8 +167,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(34687);
 /* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(83818);
 /* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(95236);
-/* harmony import */ var _component_BranchSwitcher__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(43581);
-/* harmony import */ var _utils_authUtils__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(24841);
+/* harmony import */ var _utils_authUtils__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(24841);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -183,7 +182,6 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
-
 
 
 
@@ -323,7 +321,7 @@ function SettingsViewAdmin() {
     fetchUser();
   }, [dispatch, navigate]);
   var handleLogout = () => {
-    (0,_utils_authUtils__WEBPACK_IMPORTED_MODULE_43__/* .handleUserLogout */ ._)(dispatch, navigate, user);
+    (0,_utils_authUtils__WEBPACK_IMPORTED_MODULE_42__/* .handleUserLogout */ ._)(dispatch, navigate, user);
   };
   var toggleDrawer = () => {
     setSideBar(!sideBar);
@@ -429,7 +427,7 @@ function SettingsViewAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "User Profile"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_BranchSwitcher__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+  }, "User Profile"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
     name: displayName,
     role: displayRole
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {

@@ -1287,6 +1287,15 @@ var isMobile = __webpack_require__(2650);
 var lib = __webpack_require__(57240);
 // EXTERNAL MODULE: ./src/js/utils/nonBlockingDialog.js
 var nonBlockingDialog = __webpack_require__(46542);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
+// EXTERNAL MODULE: ./src/js/hooks/useCompanyProfile.js
+var useCompanyProfile = __webpack_require__(86200);
+// EXTERNAL MODULE: ./src/js/utils/imageSrcUtils.js
+var imageSrcUtils = __webpack_require__(58240);
+// EXTERNAL MODULE: ./src/js/img/images.png
+var img_images = __webpack_require__(72761);
+var images_default = /*#__PURE__*/__webpack_require__.n(img_images);
 ;// ./src/js/AdminView1/SellShopInvoiceView.js
 var SellShopInvoiceView_excluded = ["className"],
   _excluded2 = ["className"],
@@ -1309,6 +1318,10 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function SellShopInvoiceView_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = SellShopInvoiceView_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function SellShopInvoiceView_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
+
+
+
 
 
 
@@ -1492,7 +1505,6 @@ var SellShopInvoiceView_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.
   };
 });
 function SellShopInvoiceView() {
-  var _posInvoice$customerN, _posInvoice$items, _posInvoice$tax, _posInvoice$totalInvo, _posInvoice$refundedC, _posInvoice$refundedC2, _posInvoice$totalFC, _posInvoice$totalUSD, _posInvoice$TotalAmou, _posInvoice$creditFC, _posInvoice$creditUsd;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -1856,10 +1868,15 @@ function SellShopInvoiceView() {
     setOpen1(false);
     setUpdateId(null);
   };
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    posConfig = _useLayoutConfig.posConfig,
+    buildPosPrintPageStyle = _useLayoutConfig.buildPosPrintPageStyle;
+  var _useCompanyProfile = (0,useCompanyProfile/* default */.A)(),
+    getBranchDetails = _useCompanyProfile.getBranchDetails;
   var componentRef = (0,react.useRef)();
   var handlePrint = (0,lib.useReactToPrint)({
     content: () => componentRef.current,
-    pageStyle: "\n      @page {\n        size: auto;\n        margin: 0mm !important;\n      }\n      @media print {\n        *, *::before, *::after {\n          box-sizing: border-box !important;\n          margin: 0;\n          padding: 0;\n        }\n        html, body {\n          width: 100% !important;\n          max-width: 100% !important;\n          margin: 0 !important;\n          padding: 1mm 2mm !important;\n          background: #ffffff !important;\n          -webkit-print-color-adjust: exact !important;\n          print-color-adjust: exact !important;\n          font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n        }\n        .pos-receipt-table, table {\n          width: 100% !important;\n          max-width: 100% !important;\n          margin: 0 auto !important;\n          border-collapse: collapse !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n        }\n        th, td {\n          padding: 1.5px 2px !important;\n          font-size: 9.5px !important;\n          line-height: 1.15 !important;\n          color: #000000 !important;\n          vertical-align: top !important;\n        }\n        .col-num {\n          width: 5% !important;\n          text-align: left !important;\n          padding-right: 2px !important;\n        }\n        .col-item {\n          width: 37% !important;\n          text-align: left !important;\n          padding-right: 6px !important;\n        }\n        .col-qty {\n          width: 16% !important;\n          text-align: center !important;\n          padding-right: 6px !important;\n          white-space: nowrap !important;\n        }\n        .col-rate {\n          width: 21% !important;\n          text-align: right !important;\n          padding-right: 8px !important;\n          white-space: nowrap !important;\n        }\n        .col-total {\n          width: 21% !important;\n          text-align: right !important;\n          white-space: nowrap !important;\n        }\n        thead th {\n          font-size: 9.5px !important;\n          font-weight: bold !important;\n          line-height: 1.15 !important;\n        }\n        .pos-header-title {\n          font-size: 11px !important;\n          font-weight: bold !important;\n          line-height: 1.2 !important;\n        }\n        .pos-header-sub {\n          font-size: 8.5px !important;\n          line-height: 1.1 !important;\n          font-weight: normal !important;\n        }\n        .no-print, button, .MuiButtonBase-root {\n          display: none !important;\n        }\n      }\n    "
+    pageStyle: buildPosPrintPageStyle(posConfig)
   });
   {/** delete multiple && all modal start */}
   var _useState47 = (0,react.useState)(false),
@@ -2984,278 +3001,300 @@ function SellShopInvoiceView() {
       justifyContent: 'center',
       alignItems: 'center'
     }
-  }, posInvoice && /*#__PURE__*/react.createElement("table", {
-    className: "pos-receipt-table",
-    style: {
-      width: '100%',
-      fontSize: '12px',
-      color: 'black',
-      margin: '0'
-    },
-    ref: componentRef
-  }, /*#__PURE__*/react.createElement("thead", {
-    style: {
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-    colSpan: 5,
-    className: "pos-header-title",
-    style: {
-      fontWeight: 'bold',
-      textAlign: 'center'
-    }
-  }, "GLOBAL GATE SARL")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-    colSpan: 5,
-    className: "pos-header-sub",
-    style: {
-      fontWeight: 'normal',
-      textAlign: 'center'
-    }
-  }, "RCM CD/KWZ/RCCM/22-B-00317 ", /*#__PURE__*/react.createElement("br", null), "ID NAT 14-H5300N11179P ", /*#__PURE__*/react.createElement("br", null), "AVENUE SALONGO Q/INDUSTRIEL C/MANIKA ", /*#__PURE__*/react.createElement("br", null), "KOLWEZI LUALABA ", /*#__PURE__*/react.createElement("br", null), "DR CONGO ", /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("span", {
-    style: {
-      fontWeight: 'bold'
-    }
-  }, "Invoice"), (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.status) === 'Refunded' && /*#__PURE__*/react.createElement("div", {
-    style: {
-      color: 'red',
-      fontWeight: 'bold',
-      fontSize: '11px',
-      marginTop: '2px'
-    }
-  }, "*** REFUNDED ***"), (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.status) === 'Partially-Refunded' && /*#__PURE__*/react.createElement("div", {
-    style: {
-      color: 'orange',
-      fontWeight: 'bold',
-      fontSize: '11px',
-      marginTop: '2px'
-    }
-  }, "*** PARTIALLY REFUNDED ***"))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-    colSpan: 1,
-    style: {
-      textAlign: 'left',
-      fontWeight: 'normal'
-    }
-  }, "Client:"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 4,
-    style: {
-      textAlign: 'left',
-      fontWeight: 'bold'
-    }
-  }, posInvoice === null || posInvoice === void 0 || (_posInvoice$customerN = posInvoice.customerName) === null || _posInvoice$customerN === void 0 ? void 0 : _posInvoice$customerN.customerName))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, "Invoice:"), /*#__PURE__*/react.createElement("td", null, posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.factureNumber), /*#__PURE__*/react.createElement("td", null, "Time:"), /*#__PURE__*/react.createElement("td", {
-    colSpan: 2
-  }, dayjs_min_default()(posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.time).format('HH:mm'), " H")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, "Date:"), /*#__PURE__*/react.createElement("td", null, dayjs_min_default()(posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.invoiceDate).format('DD-MM-YYYY')), /*#__PURE__*/react.createElement("td", null, "User:"), /*#__PURE__*/react.createElement("td", {
-    colSpan: 2
-  }, posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.Create)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-    className: "col-num",
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      width: '5%',
-      textAlign: 'left'
-    }
-  }, "#"), /*#__PURE__*/react.createElement("th", {
-    className: "col-item",
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      width: '37%',
-      textAlign: 'left'
-    }
-  }, "Item"), /*#__PURE__*/react.createElement("th", {
-    className: "col-qty",
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      width: '16%',
-      textAlign: 'center'
-    }
-  }, "Qty"), /*#__PURE__*/react.createElement("th", {
-    className: "col-rate",
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      width: '21%',
-      textAlign: 'right'
-    }
-  }, "Rate"), /*#__PURE__*/react.createElement("th", {
-    className: "col-total",
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      width: '21%',
-      textAlign: 'right'
-    }
-  }, "Total")), posInvoice === null || posInvoice === void 0 || (_posInvoice$items = posInvoice.items) === null || _posInvoice$items === void 0 ? void 0 : _posInvoice$items.map((row, i) => {
-    var _row$itemName, _row$itemName2;
-    return /*#__PURE__*/react.createElement("tr", {
-      key: row.idRow || i
-    }, /*#__PURE__*/react.createElement("td", {
+  }, posInvoice && ((_posInvoice$customerN, _posInvoice$items, _posInvoice$tax, _posInvoice$totalInvo, _posInvoice$refundedC, _posInvoice$refundedC2, _posInvoice$totalFC, _posInvoice$totalUSD, _posInvoice$TotalAmou, _posInvoice$creditFC, _posInvoice$creditUsd) => {
+    var posBranchInfo = getBranchDetails((posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.branchId) || localStorage.getItem('selectedBranch') || 'HQ');
+    var safePosLogo = (0,imageSrcUtils/* normalizeImageSrc */.Xv)(posBranchInfo.logo) || (images_default());
+    var posRccm = String(posBranchInfo.rccm || 'RCM CD/KWZ/RCCM/22-B-00317').trim();
+    var posNatId = String(posBranchInfo.natId || 'ID NAT 14-H5300N11179P').trim();
+    var footerText = posConfig.posFooterText && String(posConfig.posFooterText).trim() || (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.note) || 'THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED.';
+    return /*#__PURE__*/react.createElement("table", {
+      className: "pos-receipt-table",
+      style: {
+        width: '100%',
+        maxWidth: posConfig.paperWidth === '58mm' ? '260px' : '100%',
+        fontSize: posConfig.posFontSize || '12px',
+        color: 'black',
+        margin: '0 auto'
+      },
+      ref: componentRef
+    }, /*#__PURE__*/react.createElement("thead", {
+      style: {
+        textAlign: 'center'
+      }
+    }, posConfig.showLogo && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      style: {
+        textAlign: 'center',
+        paddingBottom: '4px'
+      }
+    }, /*#__PURE__*/react.createElement("img", {
+      src: safePosLogo,
+      alt: "Logo",
+      style: {
+        maxHeight: '38px',
+        maxWidth: '140px',
+        objectFit: 'contain'
+      }
+    }))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      className: "pos-header-title",
+      style: {
+        fontWeight: 'bold',
+        textAlign: 'center'
+      }
+    }, posBranchInfo.companyName || 'GLOBAL GATE SARL')), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      className: "pos-header-sub",
+      style: {
+        fontWeight: 'normal',
+        textAlign: 'center'
+      }
+    }, posConfig.showAddress !== false && /*#__PURE__*/react.createElement(react.Fragment, null, /^r(c)?cm\b/i.test(posRccm) ? posRccm : "RCCM ".concat(posRccm), " ", /*#__PURE__*/react.createElement("br", null), /^id\s*nat\b/i.test(posNatId) ? posNatId : "ID NAT ".concat(posNatId), " ", /*#__PURE__*/react.createElement("br", null), posBranchInfo.address || 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA', " ", /*#__PURE__*/react.createElement("br", null), posBranchInfo.province || 'KOLWEZI LUALABA', " ", /*#__PURE__*/react.createElement("br", null), posBranchInfo.country || 'DR CONGO', " ", /*#__PURE__*/react.createElement("br", null)), posConfig.showPhone && posBranchInfo.phone && /*#__PURE__*/react.createElement(react.Fragment, null, "TEL: ", posBranchInfo.phone, " ", /*#__PURE__*/react.createElement("br", null)), /*#__PURE__*/react.createElement("span", {
+      style: {
+        fontWeight: 'bold'
+      }
+    }, "Invoice"), (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.status) === 'Refunded' && /*#__PURE__*/react.createElement("div", {
+      style: {
+        color: 'red',
+        fontWeight: 'bold',
+        fontSize: '11px',
+        marginTop: '2px'
+      }
+    }, "*** REFUNDED ***"), (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.status) === 'Partially-Refunded' && /*#__PURE__*/react.createElement("div", {
+      style: {
+        color: 'orange',
+        fontWeight: 'bold',
+        fontSize: '11px',
+        marginTop: '2px'
+      }
+    }, "*** PARTIALLY REFUNDED ***"))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 1,
+      style: {
+        textAlign: 'left',
+        fontWeight: 'normal'
+      }
+    }, "Client:"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 4,
+      style: {
+        textAlign: 'left',
+        fontWeight: 'bold'
+      }
+    }, posInvoice === null || posInvoice === void 0 || (_posInvoice$customerN = posInvoice.customerName) === null || _posInvoice$customerN === void 0 ? void 0 : _posInvoice$customerN.customerName))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, "Invoice:"), /*#__PURE__*/react.createElement("td", null, posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.factureNumber), /*#__PURE__*/react.createElement("td", null, "Time:"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2
+    }, dayjs_min_default()(posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.time).format('HH:mm'), " H")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, "Date:"), /*#__PURE__*/react.createElement("td", null, dayjs_min_default()(posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.invoiceDate).format('DD-MM-YYYY')), /*#__PURE__*/react.createElement("td", null, "User:"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2
+    }, posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.Create)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
       className: "col-num",
       style: {
         borderTop: '1px solid #DDD',
         borderBottom: '1px solid #DDD',
+        width: '5%',
         textAlign: 'left'
       }
-    }, i + 1), /*#__PURE__*/react.createElement("td", {
+    }, "#"), /*#__PURE__*/react.createElement("th", {
       className: "col-item",
       style: {
         borderTop: '1px solid #DDD',
         borderBottom: '1px solid #DDD',
+        width: '37%',
         textAlign: 'left'
       }
-    }, (((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName.itemName) || ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2.itemDescription) || (typeof row.itemName === 'string' ? row.itemName : 'Item')).toUpperCase(), row.refundedQty > 0 && /*#__PURE__*/react.createElement("div", {
-      style: {
-        color: 'red',
-        fontSize: '9px',
-        fontStyle: 'italic'
-      }
-    }, "(Refunded: ", row.refundedQty, " ", row.unit || '', ")")), /*#__PURE__*/react.createElement("td", {
+    }, "Item"), /*#__PURE__*/react.createElement("th", {
       className: "col-qty",
       style: {
         borderTop: '1px solid #DDD',
         borderBottom: '1px solid #DDD',
+        width: '16%',
         textAlign: 'center'
       }
-    }, row.itemQty, " ", row.unit), /*#__PURE__*/react.createElement("td", {
+    }, "Qty"), /*#__PURE__*/react.createElement("th", {
       className: "col-rate",
       style: {
         borderTop: '1px solid #DDD',
         borderBottom: '1px solid #DDD',
+        width: '21%',
         textAlign: 'right'
       }
-    }, "FC", parseFloat(row.itemRate || row.itemAmount / (row.itemQty || 1) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement("td", {
+    }, "Rate"), /*#__PURE__*/react.createElement("th", {
       className: "col-total",
       style: {
         borderTop: '1px solid #DDD',
         borderBottom: '1px solid #DDD',
+        width: '21%',
         textAlign: 'right'
       }
-    }, "FC", parseFloat(row.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
-  }), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD'
-    }
-  }), /*#__PURE__*/react.createElement("td", {
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD'
-    }
-  }, "Total"), /*#__PURE__*/react.createElement("td", {
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    },
-    colSpan: 3
-  }, "FC", posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.totalInvoice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", ((posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal) / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("th", {
-    colSpan: 2,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'center'
-    }
-  }, "Tax Details")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "Gross Amount"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      textAlign: 'right'
-    }
-  }, "FC", posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", ((posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal) / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "TVA @ 16%"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    }
-  }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$tax = posInvoice.tax) === null || _posInvoice$tax === void 0 ? void 0 : _posInvoice$tax.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.tax !== undefined ? posInvoice.tax / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "Total General"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    }
-  }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$totalInvo = posInvoice.totalInvoice) === null || _posInvoice$totalInvo === void 0 ? void 0 : _posInvoice$totalInvo.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.totalInvoice !== undefined ? posInvoice.totalInvoice / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), (posInvoice.status === 'Refunded' || posInvoice.status === 'Partially-Refunded' || posInvoice.refundedAmountFC > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right',
-      color: 'red'
-    }
-  }, "Total Refunded"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right',
-      color: 'red'
-    }
-  }, (() => {
-    var refFC = parseFloat(posInvoice.refundedAmountFC) || (posInvoice.items || []).reduce((acc, it) => acc + (parseFloat(it.itemRate) || parseFloat(it.itemAmount) / (parseFloat(it.itemQty) || 1) || 0) * (parseFloat(it.refundedQty) || 0), 0);
-    var refUSD = (refFC / (posInvoice.rate || 1)).toFixed(2);
-    return "FC ".concat(refFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ").concat(refUSD.replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")");
-  })())), (posInvoice.refundedCashFC > 0 || posInvoice.refundedCashUSD > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right',
-      color: 'red'
-    }
-  }, "Cash Refunded"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right',
-      color: 'red'
-    }
-  }, posInvoice.refundedCashFC > 0 ? 'FC ' + ((_posInvoice$refundedC = posInvoice.refundedCashFC) === null || _posInvoice$refundedC === void 0 ? void 0 : _posInvoice$refundedC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.refundedCashFC > 0 && posInvoice.refundedCashUSD > 0 ? ' & ' : '', " ", posInvoice.refundedCashUSD > 0 ? '$ ' + ((_posInvoice$refundedC2 = posInvoice.refundedCashUSD) === null || _posInvoice$refundedC2 === void 0 ? void 0 : _posInvoice$refundedC2.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), (posInvoice.totalFC > 0 || posInvoice.totalUSD > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "Amount Received"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    }
-  }, posInvoice.totalFC > 0 ? 'FC ' + ((_posInvoice$totalFC = posInvoice.totalFC) === null || _posInvoice$totalFC === void 0 ? void 0 : _posInvoice$totalFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.totalFC > 0 && posInvoice.totalUSD > 0 ? ' & ' : '', " ", posInvoice.totalUSD > 0 ? '$ ' + ((_posInvoice$totalUSD = posInvoice.totalUSD) === null || _posInvoice$totalUSD === void 0 ? void 0 : _posInvoice$totalUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), posInvoice.TotalAmountPaid !== 0 && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "Amount Paid"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    }
-  }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$TotalAmou = posInvoice.TotalAmountPaid) === null || _posInvoice$TotalAmou === void 0 ? void 0 : _posInvoice$TotalAmou.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.TotalAmountPaid !== undefined ? posInvoice.TotalAmountPaid / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), (posInvoice.creditUsd > 0 || posInvoice.creditFC > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 2,
-    style: {
-      textAlign: 'right'
-    }
-  }, "Amount Return"), /*#__PURE__*/react.createElement("th", {
-    colSpan: 3,
-    style: {
-      borderBottom: '1px solid #DDD',
-      textAlign: 'right'
-    }
-  }, posInvoice.creditFC > 0 ? 'FC ' + ((_posInvoice$creditFC = posInvoice.creditFC) === null || _posInvoice$creditFC === void 0 ? void 0 : _posInvoice$creditFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.creditUsd > 0 && posInvoice.creditFC > 0 ? ' & ' : '', " ", posInvoice.creditUsd > 0 ? '$ ' + ((_posInvoice$creditUsd = posInvoice.creditUsd) === null || _posInvoice$creditUsd === void 0 ? void 0 : _posInvoice$creditUsd.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    colSpan: 5,
-    style: {
-      borderTop: '1px solid #DDD',
-      borderBottom: '1px solid #DDD'
-    }
-  }, posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.note))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    }, "Total")), posInvoice === null || posInvoice === void 0 || (_posInvoice$items = posInvoice.items) === null || _posInvoice$items === void 0 ? void 0 : _posInvoice$items.map((row, i) => {
+      var _row$itemName, _row$itemName2;
+      return /*#__PURE__*/react.createElement("tr", {
+        key: row.idRow || i
+      }, /*#__PURE__*/react.createElement("td", {
+        className: "col-num",
+        style: {
+          borderTop: '1px solid #DDD',
+          borderBottom: '1px solid #DDD',
+          textAlign: 'left'
+        }
+      }, i + 1), /*#__PURE__*/react.createElement("td", {
+        className: "col-item",
+        style: {
+          borderTop: '1px solid #DDD',
+          borderBottom: '1px solid #DDD',
+          textAlign: 'left'
+        }
+      }, (((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName.itemName) || ((_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2.itemDescription) || (typeof row.itemName === 'string' ? row.itemName : 'Item')).toUpperCase(), row.refundedQty > 0 && /*#__PURE__*/react.createElement("div", {
+        style: {
+          color: 'red',
+          fontSize: '9px',
+          fontStyle: 'italic'
+        }
+      }, "(Refunded: ", row.refundedQty, " ", row.unit || '', ")")), /*#__PURE__*/react.createElement("td", {
+        className: "col-qty",
+        style: {
+          borderTop: '1px solid #DDD',
+          borderBottom: '1px solid #DDD',
+          textAlign: 'center'
+        }
+      }, row.itemQty, " ", row.unit), /*#__PURE__*/react.createElement("td", {
+        className: "col-rate",
+        style: {
+          borderTop: '1px solid #DDD',
+          borderBottom: '1px solid #DDD',
+          textAlign: 'right'
+        }
+      }, "FC", parseFloat(row.itemRate || row.itemAmount / (row.itemQty || 1) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement("td", {
+        className: "col-total",
+        style: {
+          borderTop: '1px solid #DDD',
+          borderBottom: '1px solid #DDD',
+          textAlign: 'right'
+        }
+      }, "FC", parseFloat(row.itemAmount || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
+    }), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD'
+      }
+    }, "Total"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      },
+      colSpan: 3
+    }, "FC", posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.totalInvoice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", ((posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal) / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("th", {
+      colSpan: 2,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'center'
+      }
+    }, "Tax Details")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "Gross Amount"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        textAlign: 'right'
+      }
+    }, "FC", posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", ((posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.subTotal) / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate)).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "TVA @ 16%"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$tax = posInvoice.tax) === null || _posInvoice$tax === void 0 ? void 0 : _posInvoice$tax.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.tax !== undefined ? posInvoice.tax / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "Total General"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$totalInvo = posInvoice.totalInvoice) === null || _posInvoice$totalInvo === void 0 ? void 0 : _posInvoice$totalInvo.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.totalInvoice !== undefined ? posInvoice.totalInvoice / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), (posInvoice.status === 'Refunded' || posInvoice.status === 'Partially-Refunded' || posInvoice.refundedAmountFC > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        color: 'red'
+      }
+    }, "Total Refunded"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        color: 'red'
+      }
+    }, (() => {
+      var refFC = parseFloat(posInvoice.refundedAmountFC) || (posInvoice.items || []).reduce((acc, it) => acc + (parseFloat(it.itemRate) || parseFloat(it.itemAmount) / (parseFloat(it.itemQty) || 1) || 0) * (parseFloat(it.refundedQty) || 0), 0);
+      var refUSD = (refFC / (posInvoice.rate || 1)).toFixed(2);
+      return "FC ".concat(refFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($ ").concat(refUSD.replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")");
+    })())), (posInvoice.refundedCashFC > 0 || posInvoice.refundedCashUSD > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        color: 'red'
+      }
+    }, "Cash Refunded"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        color: 'red'
+      }
+    }, posInvoice.refundedCashFC > 0 ? 'FC ' + ((_posInvoice$refundedC = posInvoice.refundedCashFC) === null || _posInvoice$refundedC === void 0 ? void 0 : _posInvoice$refundedC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.refundedCashFC > 0 && posInvoice.refundedCashUSD > 0 ? ' & ' : '', " ", posInvoice.refundedCashUSD > 0 ? '$ ' + ((_posInvoice$refundedC2 = posInvoice.refundedCashUSD) === null || _posInvoice$refundedC2 === void 0 ? void 0 : _posInvoice$refundedC2.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), (posInvoice.totalFC > 0 || posInvoice.totalUSD > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "Amount Received"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, posInvoice.totalFC > 0 ? 'FC ' + ((_posInvoice$totalFC = posInvoice.totalFC) === null || _posInvoice$totalFC === void 0 ? void 0 : _posInvoice$totalFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.totalFC > 0 && posInvoice.totalUSD > 0 ? ' & ' : '', " ", posInvoice.totalUSD > 0 ? '$ ' + ((_posInvoice$totalUSD = posInvoice.totalUSD) === null || _posInvoice$totalUSD === void 0 ? void 0 : _posInvoice$totalUSD.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), posInvoice.TotalAmountPaid !== 0 && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "Amount Paid"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, "FC", posInvoice === null || posInvoice === void 0 || (_posInvoice$TotalAmou = posInvoice.TotalAmountPaid) === null || _posInvoice$TotalAmou === void 0 ? void 0 : _posInvoice$TotalAmou.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), " ($", (posInvoice.TotalAmountPaid !== undefined ? posInvoice.TotalAmountPaid / (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.rate) : 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")), (posInvoice.creditUsd > 0 || posInvoice.creditFC > 0) && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right'
+      }
+    }, "Amount Return"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, posInvoice.creditFC > 0 ? 'FC ' + ((_posInvoice$creditFC = posInvoice.creditFC) === null || _posInvoice$creditFC === void 0 ? void 0 : _posInvoice$creditFC.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '', " ", posInvoice.creditUsd > 0 && posInvoice.creditFC > 0 ? ' & ' : '', " ", posInvoice.creditUsd > 0 ? '$ ' + ((_posInvoice$creditUsd = posInvoice.creditUsd) === null || _posInvoice$creditUsd === void 0 ? void 0 : _posInvoice$creditUsd.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')), posConfig.showFooterThankYou !== false && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 5,
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD'
+      }
+    }, (posInvoice === null || posInvoice === void 0 ? void 0 : posInvoice.note) || footerText))));
+  })()))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: openReasonDelete,

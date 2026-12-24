@@ -197,10 +197,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(72761);
 /* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_47__);
 /* harmony import */ var _component_SidebarDashE2__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(34687);
-/* harmony import */ var _component_BranchSwitcher__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(43581);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(95236);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(83818);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(40301);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(95236);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(83818);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(40301);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -215,7 +214,6 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
-
 
 
 
@@ -1235,14 +1233,14 @@ function BranchManagement(_ref3) {
     sx: {
       flexGrow: 1
     }
-  }, "Branch Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_BranchSwitcher__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
+  }, "Branch Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
     name: displayName,
     role: displayRole
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     color: "inherit",
     onClick: () => (0,_utils_authUtils__WEBPACK_IMPORTED_MODULE_46__/* .handleUserLogout */ ._)(dispatch, navigate, user),
     title: "Logout"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -1400,8 +1398,6 @@ var img_images = __webpack_require__(72761);
 var images_default = /*#__PURE__*/__webpack_require__.n(img_images);
 // EXTERNAL MODULE: ./src/js/component/SidebarDashE2.js
 var SidebarDashE2 = __webpack_require__(34687);
-// EXTERNAL MODULE: ./src/js/component/BranchSwitcher.js
-var BranchSwitcher = __webpack_require__(43581);
 // EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
 var NotificationVIewInfo = __webpack_require__(95236);
 // EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
@@ -1422,10 +1418,10 @@ var RestartAlt = __webpack_require__(71551);
 var Save = __webpack_require__(98984);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/CheckCircle.js
 var CheckCircle = __webpack_require__(20889);
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
-// EXTERNAL MODULE: ./src/js/config/layout-config.json
-var layout_config = __webpack_require__(96597);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ReceiptLong.js
+var ReceiptLong = __webpack_require__(77095);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 // EXTERNAL MODULE: ./src/js/component/PrintHeader.js
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
@@ -1445,6 +1441,8 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
+
 
 
 
@@ -1478,7 +1476,7 @@ var SLIDERS = [{
   min: 80,
   max: 420,
   step: 5,
-  description: 'Controls logo width across all document headers.'
+  description: 'Controls logo width across all A4/A5 document headers.'
 }, {
   key: '--header-name-font-size',
   label: 'Company Name Font Size',
@@ -1545,32 +1543,33 @@ var PREVIEW_MODULES = [{
 }, {
   id: 'payroll',
   label: 'Payroll Slip'
+}, {
+  id: 'posThermal',
+  label: 'POS Receipt (Thermal)'
 }];
-var parsePx = function parsePx(val) {
+var parseNum = function parseNum(val) {
   var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
-  var n = parseInt(String(val || '').replace(/[^0-9-]/g, ''), 10);
+  var n = parseFloat(String(val || '').replace(/[^0-9.-]/g, ''));
   return Number.isNaN(n) ? fallback : n;
 };
 function LiveDocumentPreview(_ref) {
   var _PREVIEW_MODULES$tabI;
-  var localConfig = _ref.localConfig,
+  var tabIndex = _ref.tabIndex,
+    setTabIndex = _ref.setTabIndex,
+    localConfig = _ref.localConfig,
     setLocalConfig = _ref.setLocalConfig,
     setSaved = _ref.setSaved,
     branchInfo = _ref.branchInfo;
-  var _useState = (0,react.useState)(0),
-    _useState2 = _slicedToArray(_useState, 2),
-    tabIndex = _useState2[0],
-    setTabIndex = _useState2[1];
-  var _useState3 = (0,react.useState)({
+  var _useState = (0,react.useState)({
       dragging: null,
       startX: 0,
       startOffset: 0
     }),
-    _useState4 = _slicedToArray(_useState3, 2),
-    dragState = _useState4[0],
-    setDragState = _useState4[1];
-  var globalFontSize = parsePx(localConfig['--global-font-size'], 12);
-  var tablePadding = parsePx(localConfig['--table-padding'], 5);
+    _useState2 = _slicedToArray(_useState, 2),
+    dragState = _useState2[0],
+    setDragState = _useState2[1];
+  var globalFontSize = parseNum(localConfig['--global-font-size'], 12);
+  var tablePadding = parseNum(localConfig['--table-padding'], 5);
   var accentColor = localConfig['--print-accent-color'] || '#202a5a';
   var paperSize = localConfig.paperSize || 'A4';
   var showBank = localConfig.showBankDetails !== false;
@@ -1578,9 +1577,12 @@ function LiveDocumentPreview(_ref) {
   var showStamp = localConfig.showStampSignature !== false;
   var showDefect = localConfig.showDefectReference !== false;
   var showTva = localConfig.showTvaLine !== false;
+  var posCfg = _objectSpread(_objectSpread({}, useLayoutConfig/* DEFAULT_POS_CONFIG */.OT), localConfig.posConfig || {});
+  var activeModule = ((_PREVIEW_MODULES$tabI = PREVIEW_MODULES[tabIndex]) === null || _PREVIEW_MODULES$tabI === void 0 ? void 0 : _PREVIEW_MODULES$tabI.id) || 'invoice';
+  var isPosTab = activeModule === 'posThermal';
   var handleMouseDown = (e, block) => {
     e.preventDefault();
-    var currentOffset = parsePx(block === 'client' ? localConfig['--client-block-left-offset'] : localConfig['--metadata-block-right-offset'], 0);
+    var currentOffset = parseNum(block === 'client' ? localConfig['--client-block-left-offset'] : localConfig['--metadata-block-right-offset'], 0);
     setDragState({
       dragging: block,
       startX: e.clientX,
@@ -1592,11 +1594,11 @@ function LiveDocumentPreview(_ref) {
     var deltaX = e.clientX - dragState.startX;
     if (dragState.dragging === 'client') {
       setLocalConfig(prev => _objectSpread(_objectSpread({}, prev), {}, {
-        '--client-block-left-offset': "".concat(dragState.startOffset + deltaX, "px")
+        '--client-block-left-offset': "".concat(Math.round(dragState.startOffset + deltaX), "px")
       }));
     } else {
       setLocalConfig(prev => _objectSpread(_objectSpread({}, prev), {}, {
-        '--metadata-block-right-offset': "".concat(dragState.startOffset - deltaX, "px")
+        '--metadata-block-right-offset': "".concat(Math.round(dragState.startOffset - deltaX), "px")
       }));
     }
     setSaved(false);
@@ -1610,44 +1612,45 @@ function LiveDocumentPreview(_ref) {
       });
     }
   };
-  var activeModule = ((_PREVIEW_MODULES$tabI = PREVIEW_MODULES[tabIndex]) === null || _PREVIEW_MODULES$tabI === void 0 ? void 0 : _PREVIEW_MODULES$tabI.id) || 'invoice';
   var cellStyle = {
     padding: "".concat(tablePadding, "px"),
-    border: '1px solid #cbd5e1',
+    border: '1px solid #DDD',
     fontSize: "".concat(globalFontSize, "px")
   };
-  var thStyle = _objectSpread(_objectSpread({}, cellStyle), {}, {
-    backgroundColor: "".concat(accentColor, "15"),
-    color: accentColor,
-    fontWeight: 700
+  var realThStyle = _objectSpread(_objectSpread({}, cellStyle), {}, {
+    backgroundColor: '#e8f7fe',
+    color: '#0f172a',
+    fontWeight: 700,
+    textTransform: 'uppercase'
   });
-  var renderBanner = function renderBanner(title, code) {
-    var date = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '24/12/2026';
-    return /*#__PURE__*/react.createElement("div", {
-      style: {
-        backgroundColor: accentColor,
-        color: '#ffffff',
-        padding: '6px 12px',
-        borderRadius: '4px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        margin: '8px 0 10px'
-      }
-    }, /*#__PURE__*/react.createElement("span", {
-      style: {
-        fontWeight: 800,
-        fontSize: "".concat(Math.max(globalFontSize + 1, 12), "px"),
-        letterSpacing: '0.4px'
-      }
-    }, title), /*#__PURE__*/react.createElement("span", {
-      style: {
-        fontWeight: 600,
-        fontSize: "".concat(Math.max(globalFontSize - 1, 10), "px")
-      }
-    }, code, " \xA0|\xA0 ", date));
-  };
-  var renderDraggableHeaderMeta = (leftLabel, leftTitle, rows) => /*#__PURE__*/react.createElement("section", {
+  var renderSectionDividerTitle = label => /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
+      margin: '8px 0 12px'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      flex: 1,
+      height: '1px',
+      backgroundColor: '#cbd5e1'
+    }
+  }), /*#__PURE__*/react.createElement("span", {
+    style: {
+      color: accentColor,
+      fontWeight: 700,
+      fontSize: "".concat(Math.max(globalFontSize, 11), "px"),
+      letterSpacing: '0.6px'
+    }
+  }, label), /*#__PURE__*/react.createElement("div", {
+    style: {
+      flex: 1,
+      height: '1px',
+      backgroundColor: '#cbd5e1'
+    }
+  }));
+  var renderDraggableMeta = (billLabel, clientName, clientAddr, metaRows) => /*#__PURE__*/react.createElement("section", {
     style: {
       width: '100%',
       display: 'flex',
@@ -1662,27 +1665,27 @@ function LiveDocumentPreview(_ref) {
     style: {
       marginLeft: localConfig['--client-block-left-offset'] || '0px',
       lineHeight: 1.35,
-      minWidth: '180px',
+      minWidth: '185px',
       cursor: 'ew-resize',
       fontStyle: 'normal'
     }
   }, /*#__PURE__*/react.createElement("div", {
     style: {
-      fontSize: '10px',
-      color: '#64748b',
-      textTransform: 'uppercase'
-    }
-  }, leftLabel), /*#__PURE__*/react.createElement("div", {
-    style: {
-      fontWeight: 700,
-      fontSize: "".concat(globalFontSize + 2, "px")
-    }
-  }, leftTitle), /*#__PURE__*/react.createElement("div", {
-    style: {
-      fontSize: "".concat(Math.max(globalFontSize - 1, 9), "px"),
+      fontSize: "".concat(Math.max(globalFontSize - 2, 9), "px"),
       color: '#475569'
     }
-  }, "SALONGO AV., KOLWEZI, DRC")), /*#__PURE__*/react.createElement("div", {
+  }, billLabel), /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontWeight: 800,
+      fontSize: "".concat(globalFontSize + 1, "px"),
+      color: '#0f172a'
+    }
+  }, clientName), /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: "".concat(Math.max(globalFontSize - 2, 9), "px"),
+      color: '#334155'
+    }
+  }, clientAddr)), /*#__PURE__*/react.createElement("div", {
     onMouseDown: e => handleMouseDown(e, 'metadata'),
     title: "Drag horizontally to adjust metadata block offset",
     style: {
@@ -1694,10 +1697,11 @@ function LiveDocumentPreview(_ref) {
     style: {
       display: 'grid',
       gridTemplateColumns: 'auto 1fr',
-      columnGap: '16px',
-      rowGap: '3px'
+      columnGap: '18px',
+      rowGap: '3px',
+      fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
     }
-  }, rows.map(_ref2 => {
+  }, metaRows.map(_ref2 => {
     var _ref3 = _slicedToArray(_ref2, 2),
       k = _ref3[0],
       v = _ref3[1];
@@ -1706,39 +1710,41 @@ function LiveDocumentPreview(_ref) {
     }, /*#__PURE__*/react.createElement("div", {
       style: {
         fontWeight: 700,
-        color: accentColor
+        color: '#0f172a',
+        textAlign: 'left'
       }
-    }, k), /*#__PURE__*/react.createElement("div", null, v));
+    }, k), /*#__PURE__*/react.createElement("div", {
+      style: {
+        textAlign: 'left',
+        color: '#1e293b'
+      }
+    }, v));
   }))));
   var renderBankAndTerms = () => /*#__PURE__*/react.createElement("div", {
     style: {
       marginTop: '10px',
-      fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
+      fontSize: "".concat(Math.max(globalFontSize - 2.5, 8.5), "px"),
+      textAlign: 'left',
+      color: '#1e293b'
     }
   }, showBank && /*#__PURE__*/react.createElement("div", {
     style: {
-      backgroundColor: '#f8fafc',
-      border: '1px solid #e2e8f0',
-      borderRadius: 4,
-      padding: '6px 10px',
+      lineHeight: 1.45,
+      fontWeight: 700,
       marginBottom: '6px'
     }
-  }, /*#__PURE__*/react.createElement("strong", {
+  }, "BANK: ", branchInfo.bankName || 'SOFIBANQUE SA', /*#__PURE__*/react.createElement("br", null), "ENTITLED: ", branchInfo.entitled || branchInfo.companyName || 'GLOBAL GATE SARL', /*#__PURE__*/react.createElement("br", null), "BANK ACCOUNT: ", branchInfo.bankAccount || '00023233330214247020073', /*#__PURE__*/react.createElement("br", null), "CODE SWIFT: ", branchInfo.codeSwift || 'SFBXCDKIXXX'), showTerms && /*#__PURE__*/react.createElement("div", {
     style: {
-      color: accentColor
+      lineHeight: 1.35,
+      color: '#334155'
     }
-  }, "Bank Details:"), ' ', branchInfo.bankName || 'SOFIBANQUE SA', " | Entitled: ", branchInfo.entitled || branchInfo.companyName, " | Acct: ", branchInfo.bankAccount || '00023233330214247020073', " | SWIFT: ", branchInfo.codeSwift || 'SFBXCDKIXXX'), showTerms && /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement("div", {
     style: {
-      color: '#475569',
-      fontSize: "".concat(Math.max(globalFontSize - 2, 8.5), "px"),
-      lineHeight: 1.35
+      fontWeight: 700,
+      marginBottom: '2px'
     }
-  }, /*#__PURE__*/react.createElement("strong", {
-    style: {
-      color: accentColor
-    }
-  }, "Terms & Conditions:"), ' ', (branchInfo.termsCondition || 'Materials sold are neither taken back nor exchanged.').slice(0, 180)));
-  var renderStampBlock = function renderStampBlock() {
+  }, "TERMS & CONDITIONS"), /*#__PURE__*/react.createElement("div", null, (branchInfo.termsCondition || 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED.').toUpperCase())));
+  var renderStampSignOff = function renderStampSignOff() {
     var leftTitle = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'Prepared By (Global Gate)';
     var rightTitle = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'Authorized / Client Signature';
     if (!showStamp) return null;
@@ -1750,7 +1756,7 @@ function LiveDocumentPreview(_ref) {
         marginTop: '14px',
         paddingTop: '8px',
         borderTop: '1px dashed #cbd5e1',
-        fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
+        fontSize: "".concat(Math.max(globalFontSize - 1.5, 9), "px")
       }
     }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
       style: {
@@ -1761,7 +1767,7 @@ function LiveDocumentPreview(_ref) {
     }, leftTitle), /*#__PURE__*/react.createElement("div", {
       style: {
         borderBottom: '1px solid #94a3b8',
-        width: '80%'
+        width: '82%'
       }
     })), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
       style: {
@@ -1772,112 +1778,749 @@ function LiveDocumentPreview(_ref) {
     }, rightTitle), /*#__PURE__*/react.createElement("div", {
       style: {
         borderBottom: '1px solid #94a3b8',
-        width: '80%'
+        width: '82%'
       }
     })));
   };
-  var renderCommercialLines = docType => /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("table", {
-    style: {
-      width: '100%',
-      borderCollapse: 'collapse',
-      marginTop: '6px'
-    }
-  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-    style: _objectSpread(_objectSpread({}, thStyle), {}, {
-      textAlign: 'left'
-    })
-  }, "Description"), /*#__PURE__*/react.createElement("th", {
-    style: _objectSpread(_objectSpread({}, thStyle), {}, {
+
+  // Real Invoice (INV-002839) & Quotation (Q-001782) renderer
+  var renderInvoiceOrQuotation = isQuote => {
+    var rows = isQuote ? [{
+      num: 1,
+      item: 'CABLE VTMB 4X35MM F',
+      desc: 'PER MTR',
+      qty: '40 MTR',
+      rate: '$37',
+      disc: '%0',
+      total: '$1,480.00'
+    }, {
+      num: 2,
+      item: 'CABLE VTMB 4X4MM',
+      desc: '4X4MMX100 PER METERS',
+      qty: '500 UNIT',
+      rate: '$6.2',
+      disc: '%0',
+      total: '$3,100.00'
+    }, {
+      num: 3,
+      item: 'CABLE VTMB 4X6MM',
+      desc: 'VTMB GREY PER MTR',
+      qty: '400 MTR',
+      rate: '$8.2',
+      disc: '%0',
+      total: '$3,280.00'
+    }] : [{
+      num: 1,
+      item: 'HISENSE SPLIT 9BTU',
+      desc: 'CA | 3M COPPER COIL',
+      qty: '1',
+      rate: '$245',
+      disc: '%0',
+      total: '$245.00'
+    }, {
+      num: 2,
+      item: 'AIRCON INSTALLATION',
+      desc: 'INCLUDES WARRANTY ON INSTALLATION ONLY (EXCLUDES MAINTENANCE)',
+      qty: '1',
+      rate: '$50',
+      disc: '%20',
+      total: '$40.00'
+    }, {
+      num: 3,
+      item: 'DISMANTLING FEES',
+      desc: '',
+      qty: '1',
+      rate: '$30',
+      disc: '%66.66',
+      total: '$10.00'
+    }];
+    var subTotal = isQuote ? 7860 : 295;
+    var tva = showTva ? Number((subTotal * 0.16).toFixed(2)) : 0;
+    var grandTotal = Number((subTotal + tva).toFixed(2));
+    var fmt = n => "$".concat(n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
+    return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle(isQuote ? 'QUOTATION' : 'INVOICE'), renderDraggableMeta('Bill To', isQuote ? 'HMB ALUMINIUM SARL' : 'SPARTAN QUARRIES', isQuote ? 'DRC CONGO,KOLWEZI , LDK AV.' : 'SALONGO AV.,DRC CONGO KOLWEZI', isQuote ? [['Quotation #', 'Q-001782'], ['Date', '24/12/2026'], ['Subject', 'SALES ORDER'], ...(showDefect ? [['Defect', 'ELECTRICAL SUPPLY']] : [])] : [['Invoice #', 'INV-002839'], ['Date', '23/12/2026'], ['Due Date', '24/12/2026'], ['Subject', 'AIRCON SPLIT 9BTU COOL'], ...(showDefect ? [['Defect', 'AIRCON INSTALLATION']] : [])]), /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: "".concat(Math.max(globalFontSize - 2, 9), "px"),
+        marginBottom: '4px',
+        color: '#0f172a'
+      }
+    }, "NOTE"), /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        fontSize: "".concat(globalFontSize, "px")
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '5%',
+        textAlign: 'center'
+      })
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '24%',
+        textAlign: 'left'
+      })
+    }, "ITEM"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '31%',
+        textAlign: 'left'
+      })
+    }, "DESCRIPTION"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '10%',
+        textAlign: 'center'
+      })
+    }, "QTY"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '10%',
+        textAlign: 'right'
+      })
+    }, "RATE"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '9%',
+        textAlign: 'right'
+      })
+    }, "DISCOUNT"), /*#__PURE__*/react.createElement("th", {
+      style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+        width: '11%',
+        textAlign: 'right'
+      })
+    }, "TOTAL"))), /*#__PURE__*/react.createElement("tbody", null, rows.map(r => /*#__PURE__*/react.createElement("tr", {
+      key: r.num
+    }, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        textAlign: 'center'
+      })
+    }, r.num), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        fontWeight: 600
+      })
+    }, r.item), /*#__PURE__*/react.createElement("td", {
+      style: cellStyle
+    }, r.desc), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        textAlign: 'center'
+      })
+    }, r.qty), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        textAlign: 'right'
+      })
+    }, r.rate), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        textAlign: 'right'
+      })
+    }, r.disc), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+        textAlign: 'right',
+        fontWeight: 600
+      })
+    }, r.total))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        border: 'none',
+        fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
+      }
+    }, "THANKS FOR YOUR BUSINESS."), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        fontWeight: 600
+      }
+    }, "SUB TOTAL", /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("span", {
+      style: {
+        fontSize: '85%'
+      }
+    }, "(TAX EXCLUDED)")), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        fontWeight: 600
+      }
+    }, fmt(subTotal))), showTva && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: 'none'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, "TVA @ 16%"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, fmt(tva))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: 'none'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        fontWeight: 700
+      }
+    }, "TOTAL"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        fontWeight: 700
+      }
+    }, fmt(grandTotal))), !isQuote && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: 'none'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, "AMOUNT PAID"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right'
+      }
+    }, fmt(grandTotal))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: 'none'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        color: accentColor,
+        fontWeight: 800
+      }
+    }, "BALANCE DUE"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        color: accentColor,
+        fontWeight: 800
+      }
+    }, isQuote ? fmt(grandTotal) : '$0.00')), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        border: 'none'
+      }
+    }), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        textAlign: 'center',
+        fontWeight: 600
+      }
+    }, "TOTAL IN WORDS"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: "".concat(tablePadding, "px"),
+        textAlign: 'left',
+        fontSize: "".concat(Math.max(globalFontSize - 1.5, 9), "px")
+      }
+    }, isQuote ? 'SEVEN THOUSAND EIGHT HUNDRED SIXTY DOLLARS' : 'TWO HUNDRED NINETY FIVE DOLLARS')))), renderStampSignOff('Authorized Signature (Global Gate)', 'Client Stamp & Signature'), renderBankAndTerms());
+  };
+
+  // Real Maintenance Order (M-001474) boxed Job Card renderer
+  var renderMaintenanceJobCard = () => {
+    var boxTh = {
+      padding: "".concat(Math.max(tablePadding, 4), "px"),
+      border: '1px solid #000',
+      fontWeight: 800,
       textAlign: 'center',
-      width: '14%'
-    })
-  }, "Qty"), /*#__PURE__*/react.createElement("th", {
-    style: _objectSpread(_objectSpread({}, thStyle), {}, {
-      textAlign: 'right',
-      width: '18%'
-    })
-  }, "Rate"), /*#__PURE__*/react.createElement("th", {
-    style: _objectSpread(_objectSpread({}, thStyle), {}, {
-      textAlign: 'right',
-      width: '20%'
-    })
-  }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-    style: cellStyle
-  }, "Industrial Breaker 3P 100A + Installation"), /*#__PURE__*/react.createElement("td", {
-    style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-      textAlign: 'center'
-    })
-  }, "2 PCS"), /*#__PURE__*/react.createElement("td", {
-    style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-      textAlign: 'right'
-    })
-  }, "$250.00"), /*#__PURE__*/react.createElement("td", {
-    style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-      textAlign: 'right'
-    })
-  }, "$500.00")))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-      marginTop: '8px',
-      fontSize: "".concat(globalFontSize, "px")
-    }
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      minWidth: '210px'
-    }
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      padding: '2px 0'
-    }
-  }, /*#__PURE__*/react.createElement("span", null, "Sub Total"), /*#__PURE__*/react.createElement("strong", null, "$500.00")), showTva && /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      padding: '2px 0',
-      color: '#475569'
-    }
-  }, /*#__PURE__*/react.createElement("span", null, "TVA (16%)"), /*#__PURE__*/react.createElement("span", null, "$80.00")), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      padding: '4px 6px',
-      marginTop: '3px',
-      backgroundColor: accentColor,
-      color: '#fff',
-      borderRadius: '3px',
-      fontWeight: 700
-    }
-  }, /*#__PURE__*/react.createElement("span", null, docType === 'quotation' ? 'Quotation Total' : 'Total Due'), /*#__PURE__*/react.createElement("span", null, showTva ? '$580.00' : '$500.00')))));
-  var renderModuleBody = () => {
+      backgroundColor: '#ffffff',
+      color: '#000',
+      fontSize: "".concat(globalFontSize, "px"),
+      textTransform: 'uppercase'
+    };
+    var boxTd = {
+      padding: "".concat(Math.max(tablePadding, 4), "px 8px"),
+      border: '1px solid #000',
+      fontSize: "".concat(Math.max(globalFontSize - 0.5, 9.5), "px"),
+      color: '#000'
+    };
+    return /*#__PURE__*/react.createElement("div", {
+      style: {
+        marginTop: '8px'
+      }
+    }, /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        marginBottom: '10px'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 4,
+      style: boxTh
+    }, "JOB CARD INFO"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '32%',
+        fontWeight: 600
+      })
+    }, "MAINTENANCE ORDER DATE"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '18%'
+      })
+    }, "24/12/2026"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '30%',
+        fontWeight: 600
+      })
+    }, "MAINTENANCE ORDER NO."), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '20%',
+        fontWeight: 700
+      })
+    }, "M-001474")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "VISIT DATE"), /*#__PURE__*/react.createElement("td", {
+      style: boxTd
+    }, "26/12/2026"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "STATUS"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 700
+      })
+    }, "OPEN")))), /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        marginBottom: '10px'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 4,
+      style: boxTh
+    }, "CLIENT INFO"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '22%',
+        fontWeight: 600
+      })
+    }, "CUSTOMER NAME"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '38%',
+        fontWeight: 700
+      })
+    }, "RANIME JEWELRY"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '15%',
+        fontWeight: 600
+      })
+    }, "PHONE"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '25%'
+      })
+    }, "243819914000")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "ADDRESS"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: boxTd
+    }, "MALU RN39")))), /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        marginBottom: '10px'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 4,
+      style: boxTh
+    }, "APPLIANCE INFO"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '28%',
+        fontWeight: 600
+      })
+    }, "ITEM DESCRIPTION"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 700
+      })
+    }, "DB (DISTRIBUTION BOARD)")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "BRAND"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '24%'
+      })
+    }, "SCHNEIDER"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '22%',
+        fontWeight: 600
+      })
+    }, "SERIAL NO."), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        width: '26%'
+      })
+    }, "SN-2026-441")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "MODEL"), /*#__PURE__*/react.createElement("td", {
+      style: boxTd
+    }, "ACTI9 3P"), /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "WARRANTY STATUS"), /*#__PURE__*/react.createElement("td", {
+      style: boxTd
+    }, "OUT OF WARRANTY")), showDefect && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: _objectSpread(_objectSpread({}, boxTd), {}, {
+        fontWeight: 600
+      })
+    }, "DEFECT DESCRIPTION"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: boxTd
+    }, "INSTALL SIGNAL LIGHT ON DB")))), showTerms && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: "".concat(Math.max(globalFontSize - 2.5, 8.5), "px"),
+        color: '#334155',
+        marginTop: '6px'
+      }
+    }, /*#__PURE__*/react.createElement("strong", null, "TERMS:"), " ", (branchInfo.termsCondition || '').slice(0, 160)), renderStampSignOff('Assigned Technician', 'Client Approval & Signature'));
+  };
+
+  // Real POS Thermal Receipt (S-001629) renderer — strictly isolated (Rule 37)
+  var renderPosThermalReceipt = () => {
+    var receiptFont = parseNum(posCfg.posFontSize, 9.5);
+    var receiptMaxWidth = posCfg.paperWidth === '58mm' ? '245px' : '320px';
+    var safePosLogo = (0,imageSrcUtils/* normalizeImageSrc */.Xv)(branchInfo.logo) || (images_default());
+    var posRccm = String(branchInfo.rccm || 'RCM CD/KWZ/RCCM/22-B-00317').trim();
+    var posNat = String(branchInfo.natId || 'ID NAT 14-H5300N11179P').trim();
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        width: '100%',
+        maxWidth: receiptMaxWidth,
+        bgcolor: '#ffffff',
+        boxShadow: '0 4px 16px rgba(15, 23, 42, 0.14)',
+        borderRadius: '2px',
+        p: 2,
+        color: '#000000',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
+        fontSize: "".concat(receiptFont, "px"),
+        lineHeight: 1.2,
+        transition: 'max-width 0.2s ease'
+      }
+    }, /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        fontSize: "".concat(receiptFont, "px"),
+        color: '#000'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, posCfg.showLogo && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      style: {
+        textAlign: 'center',
+        paddingBottom: '4px'
+      }
+    }, /*#__PURE__*/react.createElement("img", {
+      src: safePosLogo,
+      alt: "POS Logo",
+      style: {
+        maxHeight: '34px',
+        maxWidth: '120px',
+        objectFit: 'contain'
+      }
+    }))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      style: {
+        textAlign: 'center',
+        fontWeight: 800,
+        fontSize: "".concat(receiptFont + 1.5, "px"),
+        paddingBottom: '2px'
+      }
+    }, branchInfo.companyName || 'GLOBAL GATE SARL')), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      style: {
+        textAlign: 'center',
+        fontWeight: 400,
+        fontSize: "".concat(Math.max(receiptFont - 1, 7.5), "px"),
+        lineHeight: 1.25
+      }
+    }, posCfg.showAddress !== false && /*#__PURE__*/react.createElement(react.Fragment, null, /^r(c)?cm\b/i.test(posRccm) ? posRccm : "RCCM ".concat(posRccm), /*#__PURE__*/react.createElement("br", null), /^id\s*nat\b/i.test(posNat) ? posNat : "ID NAT ".concat(posNat), /*#__PURE__*/react.createElement("br", null), branchInfo.address || 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA', /*#__PURE__*/react.createElement("br", null), branchInfo.province || 'KOLWEZI LUALABA', /*#__PURE__*/react.createElement("br", null), branchInfo.country || 'DR CONGO', /*#__PURE__*/react.createElement("br", null)), posCfg.showPhone && (branchInfo.phone || '+243 827 722 222') && /*#__PURE__*/react.createElement(react.Fragment, null, "TEL: ", branchInfo.phone || '+243 827 722 222', /*#__PURE__*/react.createElement("br", null)), /*#__PURE__*/react.createElement("span", {
+      style: {
+        fontWeight: 800,
+        fontSize: "".concat(receiptFont + 0.5, "px")
+      }
+    }, "INVOICE"))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 1,
+      style: {
+        textAlign: 'left',
+        fontWeight: 400,
+        paddingTop: '4px'
+      }
+    }, "CLIENT:"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 4,
+      style: {
+        textAlign: 'left',
+        fontWeight: 800,
+        paddingTop: '4px'
+      }
+    }, "WALK-IN CUST"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "INVOICE:"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "1629"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "TIME:"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: '2px 1px'
+      }
+    }, "13:00 H")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "DATE:"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "24-12-2026"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        padding: '2px 1px'
+      }
+    }, "USER:"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        padding: '2px 1px'
+      }
+    }, "ANNIE MULAJ")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'left',
+        padding: '3px 1px',
+        width: '5%'
+      }
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'left',
+        padding: '3px 2px',
+        width: '37%'
+      }
+    }, "ITEM"), /*#__PURE__*/react.createElement("th", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'center',
+        padding: '3px 2px',
+        width: '16%'
+      }
+    }, "QTY"), /*#__PURE__*/react.createElement("th", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '3px 2px',
+        width: '21%'
+      }
+    }, "RATE"), /*#__PURE__*/react.createElement("th", {
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '3px 1px',
+        width: '21%'
+      }
+    }, "TOTAL")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 1px',
+        verticalAlign: 'top'
+      }
+    }, "1"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 2px',
+        verticalAlign: 'top'
+      }
+    }, "INDICATOR DIGITAL PANEL LIGHT SQAURE RED AC KE"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 2px',
+        textAlign: 'center',
+        verticalAlign: 'top'
+      }
+    }, "2 UNIT"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 2px',
+        textAlign: 'right',
+        verticalAlign: 'top',
+        whiteSpace: 'nowrap'
+      }
+    }, "FC6,900.00"), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 1px',
+        textAlign: 'right',
+        verticalAlign: 'top',
+        whiteSpace: 'nowrap'
+      }
+    }, "FC13,800.00")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null), /*#__PURE__*/react.createElement("td", {
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 2px'
+      }
+    }, "TOTAL"), /*#__PURE__*/react.createElement("td", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        padding: '3px 1px',
+        textAlign: 'right'
+      }
+    }, "FC13,800.00 ($6.00)")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 3
+    }), /*#__PURE__*/react.createElement("th", {
+      colSpan: 2,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'center',
+        padding: '3px 1px'
+      }
+    }, "TAX DETAILS")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "GROSS AMOUNT"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "FC13,800.00 ($6.00)")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "TVA @ 16%"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "FC0.00 ($0.00)")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "TOTAL GENERAL"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "FC13,800.00 ($6.00)")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "AMOUNT RECEIVED"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "FC 14,000.00")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 2,
+      style: {
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "AMOUNT PAID"), /*#__PURE__*/react.createElement("th", {
+      colSpan: 3,
+      style: {
+        borderBottom: '1px solid #DDD',
+        textAlign: 'right',
+        padding: '2px'
+      }
+    }, "FC14,000.00 ($6.09)")), posCfg.showFooterThankYou !== false && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+      colSpan: 5,
+      style: {
+        borderTop: '1px solid #DDD',
+        borderBottom: '1px solid #DDD',
+        padding: '4px 1px',
+        paddingTop: '5px'
+      }
+    }, posCfg.posFooterText || 'THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED.')))));
+  };
+  var renderOtherModule = () => {
     switch (activeModule) {
-      case 'invoice':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('COMMERCIAL INVOICE', 'INV-002610'), renderDraggableHeaderMeta('Bill To', 'KAMOA COPPER SA', [['Invoice #', 'INV-002610'], ['Date', '24/12/2026'], ...(showDefect ? [['Defect / Ref', 'ELECTRICAL INSTALLATION']] : [])]), renderCommercialLines('invoice'), renderBankAndTerms(), renderStampBlock('Authorized Signature (Global Gate)', 'Client Stamp & Signature'));
-      case 'quotation':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('QUOTATION / DEVIS', 'Q-001820'), renderDraggableHeaderMeta('Quotation For', 'ACME MINING CORP', [['Quotation #', 'Q-001820'], ['Valid Until', '07/01/2027'], ...(showDefect ? [['Reference', 'SITE GENERATOR OVERHAUL']] : [])]), renderCommercialLines('quotation'), renderBankAndTerms(), renderStampBlock('Prepared By (Sales)', 'Client Approval'));
       case 'payment':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('PAYMENT RECEIPT', 'PAY-001245'), renderDraggableHeaderMeta('Received From', 'KAMOA COPPER SA', [['Receipt #', 'PAY-001245'], ['Date', '24/12/2026'], ['Mode', 'BANK TRANSFER']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('PAYMENT RECEIPT'), renderDraggableMeta('Payment From', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [['PAY #', 'PAY-001245'], ['Date', '24/12/2026'], ['Mode', 'BANK TRANSFER']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
-            textAlign: 'left'
-          })
-        }, "Invoice #"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center'
           })
-        }, "Date"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "#"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+            textAlign: 'left'
+          })
+        }, "INVOICE #"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+            textAlign: 'center'
+          })
+        }, "DATE"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Amount Paid"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "AMOUNT PAID"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+            textAlign: 'center'
+          })
+        }, "1"), /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "INV-002610"), /*#__PURE__*/react.createElement("td", {
+        }, "INV-002839"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center'
           })
@@ -1886,167 +2529,235 @@ function LiveDocumentPreview(_ref) {
             textAlign: 'right',
             fontWeight: 700
           })
-        }, "$580.00")))), renderStampBlock('Cashier / Accounts', 'Customer Signature'));
+        }, "$295.00")))), renderStampSignOff('Cashier / Accounts', 'Customer Signature'));
       case 'itemPurchase':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('ITEM PURCHASE VOUCHER', 'IP-003912'), renderDraggableHeaderMeta('Supplier', 'ELECTRICITY WORLD SARL', [['Purchase #', 'IP-003912'], ['Date', '24/12/2026'], ...(showDefect ? [['Reason', 'Warehouse Stock']] : [])]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM PURCHASE VOUCHER'), renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Purchase #', 'IP-003771'], ['Date', '24/12/2026'], ...(showDefect ? [['Reason', 'Warehouse Stock']] : [])]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Item"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "ITEM"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center'
           })
-        }, "Qty"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "QTY"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Unit Cost"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "RATE"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "TOTAL"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Cable 4x16mm\xB2 Armored"), /*#__PURE__*/react.createElement("td", {
+        }, "CABLE VTMB 4X35MM F"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center'
           })
-        }, "100 M"), /*#__PURE__*/react.createElement("td", {
+        }, "100 MTR"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right'
           })
-        }, "$12.00"), /*#__PURE__*/react.createElement("td", {
+        }, "$61.00"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right'
           })
-        }, "$1,200.00")))), renderStampBlock('Prepared By (Global Gate)', 'Acknowledged By (Supplier)'));
+        }, "$6,100.00")))), /*#__PURE__*/react.createElement("div", {
+          style: {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: 8,
+            marginTop: 10,
+            padding: 8,
+            border: '1px solid #cbd5e1',
+            borderRadius: 4,
+            fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
+          }
+        }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            color: '#64748b'
+          }
+        }, "Total Amount"), /*#__PURE__*/react.createElement("strong", null, "$6,100.00")), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            color: '#dc2626'
+          }
+        }, "Returned"), /*#__PURE__*/react.createElement("strong", {
+          style: {
+            color: '#dc2626'
+          }
+        }, "-$1,350.00")), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            color: '#16a34a'
+          }
+        }, "Total Paid"), /*#__PURE__*/react.createElement("strong", {
+          style: {
+            color: '#16a34a'
+          }
+        }, "$0.00")), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            color: accentColor
+          }
+        }, "Rest Amount"), /*#__PURE__*/react.createElement("strong", {
+          style: {
+            color: accentColor
+          }
+        }, "$4,750.00"))), renderStampSignOff('Prepared By (Global Gate)', 'Acknowledged / Received By (Supplier)'));
       case 'supplierReturn':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('SUPPLIER RETURN NOTE', 'R-000758'), renderDraggableHeaderMeta('Returned To Supplier', 'ELECTRICITY WORLD SARL', [['Return #', 'R-000758'], ['Linked IP', 'IP-003912'], ['Reason', 'Supplier Return']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM RETURN / SUPPLIER RETURN'), renderDraggableMeta('Returned To Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Return #', 'R-000754'], ['Linked IP', 'IP-003771'], ['Reason', 'Supplier Return']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Returned Item"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "ITEM RETURNED"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center'
           })
-        }, "Qty"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "QTY"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Credit Deducted"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "DEDUCTED ($)"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Cable 4x16mm\xB2 Armored (Damaged Reel)"), /*#__PURE__*/react.createElement("td", {
+        }, "CABLE VTMB 4X35MM F"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center'
           })
-        }, "-10 M"), /*#__PURE__*/react.createElement("td", {
+        }, "-22 MTR"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right',
             color: '#dc2626',
             fontWeight: 700
           })
-        }, "-$120.00")))), renderStampBlock('Storekeeper (Global Gate)', 'Supplier Representative'));
+        }, "-$1,350.00")))), renderStampSignOff('Storekeeper (Global Gate)', 'Supplier Representative'));
       case 'deliveryNote':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('DELIVERY NOTE / BORDEREAU DE LIVRAISON', 'DN-000418'), renderDraggableHeaderMeta('Deliver To', 'KAMOA COPPER SA', [['Delivery #', 'DN-000418'], ['Date', '24/12/2026'], ...(showDefect ? [['Ref Invoice', 'INV-002610']] : [])]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            backgroundColor: accentColor,
+            color: '#fff',
+            padding: '7px 12px',
+            borderRadius: 4,
+            display: 'flex',
+            justifyContent: 'space-between',
+            margin: '6px 0 10px',
+            fontSize: "".concat(globalFontSize, "px"),
+            fontWeight: 800
+          }
+        }, /*#__PURE__*/react.createElement("span", null, "DELIVERY NOTE / BORDEREAU DE LIVRAISON"), /*#__PURE__*/react.createElement("span", null, "DN-000418 | 24/12/2026")), renderDraggableMeta('Deliver To / Client', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [...(showDefect ? [['Ref Invoice', 'INV-002839']] : []), ['Driver', 'J. MUKENDI'], ['Status', 'Delivered']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center',
-            width: '10%'
+            width: '8%'
           })
         }, "#"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Item Description"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "ITEM DESCRIPTION"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center',
             width: '20%'
           })
-        }, "Delivered Qty"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "DELIVERED QTY"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center'
           })
         }, "1"), /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Industrial Breaker 3P 100A"), /*#__PURE__*/react.createElement("td", {
+        }, "HISENSE SPLIT 9BTU"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center',
             fontWeight: 700
           })
-        }, "2 PCS")))), renderStampBlock('Dispatched By (Global Gate)', 'Received in Good Condition (Client)'));
-      case 'maintenance':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('MAINTENANCE SERVICE ORDER', 'M-001095'), renderDraggableHeaderMeta('Client / Site', 'TENKE FUNGURUME MINING', [['Order #', 'M-001095'], ['Technician', 'J. KABONGO'], ...(showDefect ? [['Defect', 'AC Compressor Overheating']] : [])]), /*#__PURE__*/react.createElement("table", {
+        }, "1 UNIT")))), showStamp && /*#__PURE__*/react.createElement("div", {
           style: {
-            width: '100%',
-            borderCollapse: 'collapse'
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr 1fr',
+            gap: 10,
+            marginTop: 12,
+            fontSize: "".concat(Math.max(globalFontSize - 2, 8.5), "px")
           }
-        }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
-            textAlign: 'left'
-          })
-        }, "Part / Service"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
-            textAlign: 'center'
-          })
-        }, "Qty"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
-            textAlign: 'right'
-          })
-        }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-          style: cellStyle
-        }, "Refrigerant Gas R410A + Service Labor"), /*#__PURE__*/react.createElement("td", {
-          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-            textAlign: 'center'
-          })
-        }, "1"), /*#__PURE__*/react.createElement("td", {
-          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-            textAlign: 'right'
-          })
-        }, "$320.00")))), showTerms && /*#__PURE__*/react.createElement("div", {
+        }, ['Prepared By (Store)', 'Driver / Carrier', 'Received By (Client)'].map(t => /*#__PURE__*/react.createElement("div", {
+          key: t,
           style: {
-            marginTop: 8,
-            fontSize: "".concat(Math.max(globalFontSize - 2, 8.5), "px"),
-            color: '#475569'
+            border: '1px solid #cbd5e1',
+            borderRadius: 4,
+            padding: 8,
+            minHeight: 54
           }
-        }, /*#__PURE__*/react.createElement("strong", {
+        }, /*#__PURE__*/react.createElement("div", {
           style: {
+            fontWeight: 700,
             color: accentColor
           }
-        }, "Warranty / Terms:"), " ", (branchInfo.termsCondition || '').slice(0, 140)), renderStampBlock('Technician Signature', 'Client Sign-Off'));
+        }, t), /*#__PURE__*/react.createElement("div", {
+          style: {
+            marginTop: 22,
+            borderTop: '1px dashed #94a3b8',
+            paddingTop: 2
+          }
+        }, "Name & Signature")))));
       case 'inspection':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('TECHNICAL INSPECTION REPORT', 'IR-000142'), renderDraggableHeaderMeta('Inspected Site', 'PALM CENTER BLD', [['Report #', 'IR-000142'], ['Status', 'COMPLETED'], ...(showDefect ? [['Equipment', '250kVA Standby Generator']] : [])]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+          style: {
+            width: '100%',
+            height: '2px',
+            backgroundColor: accentColor,
+            margin: '6px 0 10px'
+          }
+        }), /*#__PURE__*/react.createElement("div", {
+          style: {
+            backgroundColor: '#f0f7ff',
+            borderLeft: "4px solid ".concat(accentColor),
+            padding: '10px 12px',
+            marginBottom: 10,
+            borderRadius: '0 4px 4px 0',
+            fontSize: "".concat(globalFontSize, "px")
+          }
+        }, /*#__PURE__*/react.createElement("div", {
+          style: {
+            fontWeight: 800,
+            color: accentColor,
+            marginBottom: 4
+          }
+        }, "Technical Inspection & Corrective Action Report"), /*#__PURE__*/react.createElement("div", {
+          style: {
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 4,
+            fontSize: "".concat(Math.max(globalFontSize - 1, 9.5), "px")
+          }
+        }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Subject:"), " 250kVA Standby Generator"), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Date:"), " December 24, 2026"), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Client:"), " PALM CENTER BLD"), /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("strong", null, "Report #:"), " IR-000142"))), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Finding / Diagnostic"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "FINDING"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center'
           })
-        }, "Severity"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "SEVERITY"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Recommendation"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "RECOMMENDATION"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Low coolant pressure & worn drive belt"), /*#__PURE__*/react.createElement("td", {
+        }, "Worn drive belt & low coolant pressure"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center',
             fontWeight: 700,
@@ -2054,111 +2765,146 @@ function LiveDocumentPreview(_ref) {
           })
         }, "HIGH"), /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Replace belt & pressure-test radiator")))), renderStampBlock('Inspecting Engineer', 'Site Manager Approval'));
+        }, "Replace belt & pressure-test radiator")))), renderStampSignOff('Prepared By (Technical Dept.)', 'Client Acknowledgment / Approval'));
       case 'tdr':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('TECHNICIAN DAILY REPORT', 'TDR-0084'), renderDraggableHeaderMeta('Technician', 'PATRICK MUKENDI', [['Report #', 'TDR-0084'], ['Date', '24/12/2026'], ['Branch', 'HQ']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('TECHNICIAN DAILY REPORT'), renderDraggableMeta('Technician', 'PATRICK MUKENDI', 'Department: TECHNICIAN', [['Report #', 'TDR-0084'], ['Date', '24/12/2026'], ['Branch', 'HQ']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Linked Job"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "LINKED JOB"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Work Done"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "WORK DONE"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'center'
           })
-        }, "Status"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "STATUS"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "M-001095 (TFM)"), /*#__PURE__*/react.createElement("td", {
+        }, "M-001474 (RANIME JEWELRY)"), /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "Completed electrical panel rewiring & insulation test."), /*#__PURE__*/react.createElement("td", {
+        }, "Installed DB signal indicator light & verified load balancing."), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center',
             color: '#16a34a',
             fontWeight: 700
           })
-        }, "COMPLETED")))), renderStampBlock('Technician Signature', 'Operations Supervisor'));
+        }, "COMPLETED")))), renderStampSignOff('Technician Signature', 'Operations Supervisor'));
       case 'supplierStatement':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('SUPPLIER STATEMENT OF ACCOUNT', 'STMT-2026'), renderDraggableHeaderMeta('Supplier', 'ELECTRICITY WORLD SARL', [['Period', '01/12/2026 - 24/12/2026'], ['Currency', 'USD ($)']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('STATEMENT OF ACCOUNT — SUPPLIER'), renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Period', '01/12/2026 - 24/12/2026'], ['Balance Due', '$4,750.00']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
           }
         }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'left'
           })
-        }, "Ref #"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "REF #"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Purchased"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "PURCHASED"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Paid / Ret"), /*#__PURE__*/react.createElement("th", {
-          style: _objectSpread(_objectSpread({}, thStyle), {}, {
+        }, "PAID / RETURNED"), /*#__PURE__*/react.createElement("th", {
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
             textAlign: 'right'
           })
-        }, "Balance"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "BALANCE"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "IP-003912"), /*#__PURE__*/react.createElement("td", {
+        }, "IP-003771"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right'
           })
-        }, "$1,200.00"), /*#__PURE__*/react.createElement("td", {
+        }, "$6,100.00"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right'
           })
-        }, "$120.00"), /*#__PURE__*/react.createElement("td", {
+        }, "$0.00"), /*#__PURE__*/react.createElement("td", {
+          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+            textAlign: 'right'
+          })
+        }, "$6,100.00")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+            color: '#dc2626'
+          })
+        }, "R-000754 (Supplier Return -> IP-003771)"), /*#__PURE__*/react.createElement("td", {
+          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+            textAlign: 'right',
+            color: '#dc2626'
+          })
+        }, "-$1,350.00"), /*#__PURE__*/react.createElement("td", {
+          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
+            textAlign: 'right'
+          })
+        }, "$0.00"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'right',
             fontWeight: 700
           })
-        }, "$1,080.00")))), renderStampBlock('Accounts Payable (Global Gate)', 'Supplier Confirmation'));
+        }, "$4,750.00")))), renderStampSignOff('Accounts Payable (Global Gate)', 'Supplier Confirmation'));
       case 'payroll':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderBanner('EMPLOYEE SALARY SLIP', 'PR-2026-12'), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement("div", {
+          style: {
+            marginTop: '6px'
+          }
+        }, /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
-            borderCollapse: 'collapse',
-            marginBottom: '8px'
+            borderCollapse: 'collapse'
           }
-        }, /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
-          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-            fontWeight: 700,
-            width: '25%'
+        }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+          colSpan: 5,
+          style: {
+            padding: "".concat(tablePadding, "px"),
+            border: '1px solid #DDD',
+            backgroundColor: accentColor,
+            color: '#fff',
+            textAlign: 'center',
+            fontWeight: 800
+          }
+        }, "Salary Slip")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+          colSpan: 5,
+          style: _objectSpread(_objectSpread({}, realThStyle), {}, {
+            textAlign: 'center',
+            textTransform: 'none'
           })
-        }, "Employee"), /*#__PURE__*/react.createElement("td", {
+        }, "Salary Slip for the month Of: December-2026"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "PATRICK MUKENDI"), /*#__PURE__*/react.createElement("td", {
-          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-            fontWeight: 700,
-            width: '22%'
-          })
-        }, "Paid Days"), /*#__PURE__*/react.createElement("td", {
-          style: cellStyle
-        }, "26 / 26")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+        }, "Employee Name"), /*#__PURE__*/react.createElement("td", {
+          colSpan: 2,
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             fontWeight: 700
           })
+        }, "PATRICK MUKENDI"), /*#__PURE__*/react.createElement("td", {
+          style: cellStyle
+        }, "Total Days"), /*#__PURE__*/react.createElement("td", {
+          style: cellStyle
+        }, "26")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+          style: cellStyle
         }, "Department"), /*#__PURE__*/react.createElement("td", {
+          colSpan: 2,
           style: cellStyle
         }, "TECHNICIAN"), /*#__PURE__*/react.createElement("td", {
-          style: _objectSpread(_objectSpread({}, cellStyle), {}, {
-            fontWeight: 700
-          })
+          style: cellStyle
+        }, "Paid Days"), /*#__PURE__*/react.createElement("td", {
+          style: cellStyle
+        }, "26")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+          style: cellStyle
         }, "Net Pay"), /*#__PURE__*/react.createElement("td", {
+          colSpan: 4,
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             fontWeight: 800,
             color: accentColor
           })
-        }, "$650.00")))), renderStampBlock('HR / Finance', 'Employee Signature'));
+        }, "$650.00")))), renderStampSignOff('HR / Finance', 'Employee Signature'));
       default:
         return null;
     }
@@ -2204,18 +2950,43 @@ function LiveDocumentPreview(_ref) {
     }
   }, PREVIEW_MODULES.map(m => /*#__PURE__*/react.createElement(Tab/* default */.A, {
     key: m.id,
-    label: m.label
+    label: m.label,
+    icon: m.id === 'posThermal' ? /*#__PURE__*/react.createElement(ReceiptLong/* default */.A, {
+      sx: {
+        fontSize: 15
+      }
+    }) : undefined,
+    iconPosition: "start"
   })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       bgcolor: '#eef2f6',
       p: 2.5,
       display: 'flex',
-      justifyContent: 'center'
+      flexDirection: 'column',
+      alignItems: 'center'
     }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, isPosTab ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      width: '100%',
+      maxWidth: posCfg.paperWidth === '58mm' ? '245px' : '320px',
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Thermal Roll: ".concat(posCfg.paperWidth, " | ").concat(posCfg.posFontSize),
+    size: "small",
+    sx: {
+      fontSize: '0.68rem',
+      height: 20,
+      bgcolor: '#dbeafe',
+      color: '#1e3a8a',
+      fontWeight: 700
+    }
+  })), renderPosThermalReceipt()) : /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       width: '100%',
-      maxWidth: paperSize === 'A5' ? '520px' : '720px',
+      maxWidth: paperSize === 'A5' ? '540px' : '740px',
       bgcolor: '#ffffff',
       boxShadow: '0 4px 16px rgba(15, 23, 42, 0.12)',
       borderRadius: '4px',
@@ -2241,13 +3012,14 @@ function LiveDocumentPreview(_ref) {
   }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     color: "text.secondary"
-  }, "Live Preview (Real Company Profile)")), /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
+  }, "Real Module Template Preview")), /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
     configOverride: localConfig
-  }), renderModuleBody(), /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
+  }), activeModule === 'invoice' && renderInvoiceOrQuotation(false), activeModule === 'quotation' && renderInvoiceOrQuotation(true), activeModule === 'maintenance' && renderMaintenanceJobCard(), activeModule !== 'invoice' && activeModule !== 'quotation' && activeModule !== 'maintenance' && renderOtherModule(), /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
     configOverride: localConfig
   }))));
 }
 function LayoutTemplateManager() {
+  var _PREVIEW_MODULES$tabI2;
   var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
     config = _useLayoutConfig.config,
     saving = _useLayoutConfig.saving,
@@ -2256,7 +3028,11 @@ function LayoutTemplateManager() {
   var _useCompanyProfile = (0,useCompanyProfile/* default */.A)(),
     getBranchDetails = _useCompanyProfile.getBranchDetails;
   var branchInfo = getBranchDetails(localStorage.getItem('selectedBranch') || 'HQ');
-  var _useState5 = (0,react.useState)(_objectSpread(_objectSpread({}, layout_config), config)),
+  var _useState3 = (0,react.useState)(0),
+    _useState4 = _slicedToArray(_useState3, 2),
+    tabIndex = _useState4[0],
+    setTabIndex = _useState4[1];
+  var _useState5 = (0,react.useState)(() => (0,useLayoutConfig/* mergeLayoutConfig */.Di)(config)),
     _useState6 = _slicedToArray(_useState5, 2),
     localConfig = _useState6[0],
     setLocalConfig = _useState6[1];
@@ -2265,11 +3041,22 @@ function LayoutTemplateManager() {
     saved = _useState8[0],
     setSaved = _useState8[1];
   (0,react.useEffect)(() => {
-    setLocalConfig(_objectSpread(_objectSpread({}, layout_config), config));
+    setLocalConfig((0,useLayoutConfig/* mergeLayoutConfig */.Di)(config));
   }, [config]);
+  var activeModule = ((_PREVIEW_MODULES$tabI2 = PREVIEW_MODULES[tabIndex]) === null || _PREVIEW_MODULES$tabI2 === void 0 ? void 0 : _PREVIEW_MODULES$tabI2.id) || 'invoice';
+  var isPosTab = activeModule === 'posThermal';
+  var posCfg = _objectSpread(_objectSpread({}, useLayoutConfig/* DEFAULT_POS_CONFIG */.OT), localConfig.posConfig || {});
   var updateField = (key, value) => {
     setLocalConfig(prev => _objectSpread(_objectSpread({}, prev), {}, {
       [key]: value
+    }));
+    setSaved(false);
+  };
+  var updatePosField = (key, value) => {
+    setLocalConfig(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      posConfig: _objectSpread(_objectSpread(_objectSpread({}, useLayoutConfig/* DEFAULT_POS_CONFIG */.OT), prev.posConfig || {}), {}, {
+        [key]: value
+      })
     }));
     setSaved(false);
   };
@@ -2278,7 +3065,7 @@ function LayoutTemplateManager() {
       var result = yield saveConfigToServer(localConfig);
       if (result !== null && result !== void 0 && result.success) {
         setSaved(true);
-        react_toastify_esm/* toast */.oR.success('Layout & Print settings saved to company profile and synced across devices!');
+        react_toastify_esm/* toast */.oR.success('Layout & Print settings (including POS Thermal) saved and synced across devices!');
         setTimeout(() => setSaved(false), 3500);
       } else {
         react_toastify_esm/* toast */.oR.error((result === null || result === void 0 ? void 0 : result.error) || 'Could not save to server; applied locally.');
@@ -2290,7 +3077,8 @@ function LayoutTemplateManager() {
   }();
   var handleReset = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(function* () {
-      setLocalConfig(_objectSpread({}, layout_config));
+      var factory = (0,useLayoutConfig/* mergeLayoutConfig */.Di)({});
+      setLocalConfig(factory);
       var result = yield resetConfig(true);
       if (result !== null && result !== void 0 && result.success) {
         react_toastify_esm/* toast */.oR.info('Layout & Print settings reset to factory defaults.');
@@ -2320,7 +3108,7 @@ function LayoutTemplateManager() {
   }, "Layout & Print Template Manager"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     color: "text.secondary"
-  }, "Saved per-company in MongoDB and synced automatically across Web, Desktop (.exe), and Android (.apk) for all 11 printable modules.")), saved && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+  }, "Saved per-company in MongoDB and synced automatically across Web, Desktop (.exe), and Android (.apk) for all 12 printable modules.")), saved && /*#__PURE__*/react.createElement(Alert/* default */.A, {
     icon: /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
       fontSize: "inherit"
     }),
@@ -2329,7 +3117,135 @@ function LayoutTemplateManager() {
       mb: 2,
       borderRadius: 2
     }
-  }, "Template settings saved and applied to all printable modules."), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+  }, "Template settings saved and applied across all printable modules."), isPosTab ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "info",
+    sx: {
+      mb: 2,
+      borderRadius: 2,
+      fontSize: '0.8rem'
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Isolated POS Thermal Settings (Rule 37):"), " Changes here apply strictly to thermal POS receipts (`SellShopInvoiceView`) and are completely isolated from A4/A5 page sizes & margins."), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 2,
+      mb: 2,
+      borderRadius: 2.5,
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    fontWeight: 700,
+    color: "#30368a",
+    sx: {
+      mb: 1.5
+    }
+  }, "1. Thermal Roll Paper Width & Font Size"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 700,
+    color: "#475569",
+    display: "block",
+    sx: {
+      mb: 0.5
+    }
+  }, "Receipt Paper Width"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1,
+      mb: 2
+    }
+  }, ['80mm', '58mm'].map(w => /*#__PURE__*/react.createElement(Button/* default */.A, {
+    key: w,
+    size: "small",
+    variant: posCfg.paperWidth === w ? 'contained' : 'outlined',
+    onClick: () => updatePosField('paperWidth', w),
+    sx: {
+      flex: 1,
+      fontWeight: 700,
+      bgcolor: posCfg.paperWidth === w ? '#30368a' : '#fff'
+    }
+  }, w, " Thermal Roll"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 700,
+    color: "#1e293b"
+  }, "Thermal Font Size"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 800,
+    color: "#30368a"
+  }, parseNum(posCfg.posFontSize, 9.5), "px")), /*#__PURE__*/react.createElement("input", {
+    type: "range",
+    min: 7.5,
+    max: 13,
+    step: 0.5,
+    value: parseNum(posCfg.posFontSize, 9.5),
+    onChange: e => updatePosField('posFontSize', "".concat(Number(e.target.value), "px")),
+    style: {
+      width: '100%',
+      accentColor: '#30368a',
+      cursor: 'pointer'
+    }
+  })), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 2,
+      mb: 2.5,
+      borderRadius: 2.5,
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    fontWeight: 700,
+    color: "#30368a",
+    sx: {
+      mb: 1
+    }
+  }, "2. POS Receipt Elements"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      mb: 1.5
+    }
+  }, [['showLogo', 'Show Company Logo at Top of Receipt'], ['showAddress', 'Show RCCM, ID NAT & Street Address'], ['showPhone', 'Show Company Phone Number'], ['showFooterThankYou', 'Show Footer Thank-You / Policy Line']].map(_ref6 => {
+    var _ref7 = _slicedToArray(_ref6, 2),
+      key = _ref7[0],
+      label = _ref7[1];
+    return /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+      key: key,
+      control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+        size: "small",
+        checked: Boolean(posCfg[key]),
+        onChange: e => updatePosField(key, e.target.checked),
+        sx: {
+          '& .MuiSwitch-switchBase.Mui-checked': {
+            color: '#30368a'
+          },
+          '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+            backgroundColor: '#30368a'
+          }
+        }
+      }),
+      label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        variant: "body2",
+        fontWeight: 500
+      }, label)
+    });
+  })), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    label: "POS Receipt Footer Text",
+    size: "small",
+    multiline: true,
+    rows: 2,
+    fullWidth: true,
+    value: posCfg.posFooterText || '',
+    onChange: e => updatePosField('posFooterText', e.target.value),
+    sx: {
+      bgcolor: '#fff'
+    }
+  }))) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Paper/* default */.A, {
     variant: "outlined",
     sx: {
       p: 2,
@@ -2462,15 +3378,15 @@ function LayoutTemplateManager() {
     sx: {
       mb: 1.5
     }
-  }, "2. Logo Size, Typography & Table Spacing"), SLIDERS.map(_ref6 => {
-    var key = _ref6.key,
-      label = _ref6.label,
-      unit = _ref6.unit,
-      min = _ref6.min,
-      max = _ref6.max,
-      step = _ref6.step,
-      description = _ref6.description;
-    var currentPx = parsePx(localConfig[key], min);
+  }, "2. Logo Size, Typography & Table Spacing"), SLIDERS.map(_ref8 => {
+    var key = _ref8.key,
+      label = _ref8.label,
+      unit = _ref8.unit,
+      min = _ref8.min,
+      max = _ref8.max,
+      step = _ref8.step,
+      description = _ref8.description;
+    var currentPx = parseNum(localConfig[key], min);
     return /*#__PURE__*/react.createElement(Box/* default */.A, {
       key: key,
       sx: {
@@ -2545,10 +3461,10 @@ function LayoutTemplateManager() {
   }, size, " Paper"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 1
-  }, [['pageMarginTop', 'Top (mm)'], ['pageMarginRight', 'Right (mm)'], ['pageMarginBottom', 'Bottom (mm)'], ['pageMarginLeft', 'Left (mm)']].map(_ref7 => {
-    var _ref8 = _slicedToArray(_ref7, 2),
-      key = _ref8[0],
-      label = _ref8[1];
+  }, [['pageMarginTop', 'Top (mm)'], ['pageMarginRight', 'Right (mm)'], ['pageMarginBottom', 'Bottom (mm)'], ['pageMarginLeft', 'Left (mm)']].map(_ref9 => {
+    var _ref0 = _slicedToArray(_ref9, 2),
+      key = _ref0[0],
+      label = _ref0[1];
     return /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
       item: true,
       xs: 6,
@@ -2562,7 +3478,7 @@ function LayoutTemplateManager() {
         min: 0,
         max: 35
       },
-      value: parsePx(localConfig[key], 10),
+      value: parseNum(localConfig[key], 10),
       onChange: e => {
         var v = Math.max(0, Math.min(35, Number(e.target.value) || 0));
         updateField(key, "".concat(v, "mm"));
@@ -2592,10 +3508,10 @@ function LayoutTemplateManager() {
       display: 'flex',
       flexDirection: 'column'
     }
-  }, [['showBankDetails', 'Show Bank Details (Invoice & Quotation)'], ['showTermsAndConditions', 'Show Terms & Conditions'], ['showStampSignature', 'Show Stamp / Signature Sign-Off Block'], ['showDefectReference', 'Show Defect / Reference Line'], ['showTvaLine', 'Show TVA / Tax Summary Line']].map(_ref9 => {
-    var _ref0 = _slicedToArray(_ref9, 2),
-      key = _ref0[0],
-      label = _ref0[1];
+  }, [['showBankDetails', 'Show Bank Details (Invoice & Quotation)'], ['showTermsAndConditions', 'Show Terms & Conditions'], ['showStampSignature', 'Show Stamp / Signature Sign-Off Block'], ['showDefectReference', 'Show Defect / Reference Line'], ['showTvaLine', 'Show TVA / Tax Summary Line']].map(_ref1 => {
+    var _ref10 = _slicedToArray(_ref1, 2),
+      key = _ref10[0],
+      label = _ref10[1];
     return /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
       key: key,
       control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
@@ -2616,7 +3532,7 @@ function LayoutTemplateManager() {
         fontWeight: 500
       }, label)
     });
-  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       gap: 1.5
@@ -2666,6 +3582,8 @@ function LayoutTemplateManager() {
       }
     }
   }, /*#__PURE__*/react.createElement(LiveDocumentPreview, {
+    tabIndex: tabIndex,
+    setTabIndex: setTabIndex,
     localConfig: localConfig,
     setLocalConfig: setLocalConfig,
     setSaved: setSaved,
@@ -2688,7 +3606,6 @@ function CompanyProfile_defineProperty(e, r, t) { return (r = CompanyProfile_toP
 function CompanyProfile_toPropertyKey(t) { var i = CompanyProfile_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function CompanyProfile_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
-
 
 
 
@@ -3081,7 +3998,7 @@ function CompanyProfile() {
     sx: {
       flexGrow: 1
     }
-  }, "Company Profile"), /*#__PURE__*/react.createElement(BranchSwitcher/* default */.A, null), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+  }, "Company Profile"), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
     name: displayName,
     role: displayRole
   }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {

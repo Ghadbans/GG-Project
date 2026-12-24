@@ -42,7 +42,6 @@ import Logout from '../component/NetworkLogoutIcon';
 import SidebarDashE2 from '../component/SidebarDashE2';
 import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
-import BranchSwitcher from '../component/BranchSwitcher';
 import { handleUserLogout } from '../utils/authUtils';
 
 const drawerWidth = 240;
@@ -201,7 +200,6 @@ function SettingsViewAdmin() {
             <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}>
               User Profile
             </Typography>
-            <BranchSwitcher />
             <NotificationVIewInfo />
             <MessageAdminView name={displayName} role={displayRole} />
             <IconButton color="inherit" onClick={handleLogout} title="Logout">

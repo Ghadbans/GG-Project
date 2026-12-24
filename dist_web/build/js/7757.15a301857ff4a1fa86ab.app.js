@@ -223,8 +223,8 @@ __webpack_require__.d(__webpack_exports__, {
   "default": () => (/* binding */ InvoiceView_InvoiceViewAdminAll)
 });
 
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 // EXTERNAL MODULE: ./src/js/utils/imageSrcUtils.js
 var imageSrcUtils = __webpack_require__(58240);
 // EXTERNAL MODULE: ./src/js/component/PrintHeader.js

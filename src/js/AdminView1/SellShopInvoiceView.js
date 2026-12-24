@@ -45,6 +45,10 @@ import { isNativeMobile } from '../utils/isMobile';
 
 import { useReactToPrint } from 'react-to-print';
 import { notifyWarning } from '../utils/nonBlockingDialog';
+import useLayoutConfig from '../hooks/useLayoutConfig';
+import useCompanyProfile from '../hooks/useCompanyProfile';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
+import defaultLogo from '../img/images.png';
 
 
 const RefundTooltip = styled(({ className, ...props }) => (
@@ -412,97 +416,13 @@ function SellShopInvoiceView() {
     setOpen1(false);
     setUpdateId(null);
   };
+  const { posConfig, buildPosPrintPageStyle } = useLayoutConfig();
+  const { getBranchDetails } = useCompanyProfile();
   const componentRef = useRef();
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `
-      @page {
-        size: auto;
-        margin: 0mm !important;
-      }
-      @media print {
-        *, *::before, *::after {
-          box-sizing: border-box !important;
-          margin: 0;
-          padding: 0;
-        }
-        html, body {
-          width: 100% !important;
-          max-width: 100% !important;
-          margin: 0 !important;
-          padding: 1mm 2mm !important;
-          background: #ffffff !important;
-          -webkit-print-color-adjust: exact !important;
-          print-color-adjust: exact !important;
-          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
-          font-size: 9.5px !important;
-          line-height: 1.15 !important;
-          color: #000000 !important;
-        }
-        .pos-receipt-table, table {
-          width: 100% !important;
-          max-width: 100% !important;
-          margin: 0 auto !important;
-          border-collapse: collapse !important;
-          font-size: 9.5px !important;
-          line-height: 1.15 !important;
-          color: #000000 !important;
-        }
-        th, td {
-          padding: 1.5px 2px !important;
-          font-size: 9.5px !important;
-          line-height: 1.15 !important;
-          color: #000000 !important;
-          vertical-align: top !important;
-        }
-        .col-num {
-          width: 5% !important;
-          text-align: left !important;
-          padding-right: 2px !important;
-        }
-        .col-item {
-          width: 37% !important;
-          text-align: left !important;
-          padding-right: 6px !important;
-        }
-        .col-qty {
-          width: 16% !important;
-          text-align: center !important;
-          padding-right: 6px !important;
-          white-space: nowrap !important;
-        }
-        .col-rate {
-          width: 21% !important;
-          text-align: right !important;
-          padding-right: 8px !important;
-          white-space: nowrap !important;
-        }
-        .col-total {
-          width: 21% !important;
-          text-align: right !important;
-          white-space: nowrap !important;
-        }
-        thead th {
-          font-size: 9.5px !important;
-          font-weight: bold !important;
-          line-height: 1.15 !important;
-        }
-        .pos-header-title {
-          font-size: 11px !important;
-          font-weight: bold !important;
-          line-height: 1.2 !important;
-        }
-        .pos-header-sub {
-          font-size: 8.5px !important;
-          line-height: 1.1 !important;
-          font-weight: normal !important;
-        }
-        .no-print, button, .MuiButtonBase-root {
-          display: none !important;
-        }
-      }
-    `
+    pageStyle: buildPosPrintPageStyle(posConfig),
   })
 
   {/** delete multiple && all modal start */ }
@@ -1312,19 +1232,39 @@ function SellShopInvoiceView() {
           <br />
           <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             {
-              posInvoice && (
-                <table className="pos-receipt-table" style={{ width: '100%', fontSize: '12px', color: 'black', margin: '0' }} ref={componentRef}>
+              posInvoice && (() => {
+                const posBranchInfo = getBranchDetails(posInvoice?.branchId || localStorage.getItem('selectedBranch') || 'HQ');
+                const safePosLogo = normalizeImageSrc(posBranchInfo.logo) || defaultLogo;
+                const posRccm = String(posBranchInfo.rccm || 'RCM CD/KWZ/RCCM/22-B-00317').trim();
+                const posNatId = String(posBranchInfo.natId || 'ID NAT 14-H5300N11179P').trim();
+                const footerText = (posConfig.posFooterText && String(posConfig.posFooterText).trim()) || posInvoice?.note || 'THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED.';
+                return (
+                <table className="pos-receipt-table" style={{ width: '100%', maxWidth: posConfig.paperWidth === '58mm' ? '260px' : '100%', fontSize: posConfig.posFontSize || '12px', color: 'black', margin: '0 auto' }} ref={componentRef}>
                   <thead style={{ textAlign: 'center' }}>
+                    {posConfig.showLogo && (
+                      <tr>
+                        <th colSpan={5} style={{ textAlign: 'center', paddingBottom: '4px' }}>
+                          <img src={safePosLogo} alt="Logo" style={{ maxHeight: '38px', maxWidth: '140px', objectFit: 'contain' }} />
+                        </th>
+                      </tr>
+                    )}
                     <tr>
-                      <th colSpan={5} className="pos-header-title" style={{ fontWeight: 'bold', textAlign: 'center' }}>GLOBAL GATE SARL</th>
+                      <th colSpan={5} className="pos-header-title" style={{ fontWeight: 'bold', textAlign: 'center' }}>{posBranchInfo.companyName || 'GLOBAL GATE SARL'}</th>
                     </tr>
                     <tr>
                       <th colSpan={5} className="pos-header-sub" style={{ fontWeight: 'normal', textAlign: 'center' }}>
-                        RCM CD/KWZ/RCCM/22-B-00317 <br />
-                        ID NAT 14-H5300N11179P <br />
-                        AVENUE SALONGO Q/INDUSTRIEL C/MANIKA <br />
-                        KOLWEZI LUALABA <br />
-                        DR CONGO <br />
+                        {posConfig.showAddress !== false && (
+                          <>
+                            {/^r(c)?cm\b/i.test(posRccm) ? posRccm : `RCCM ${posRccm}`} <br />
+                            {/^id\s*nat\b/i.test(posNatId) ? posNatId : `ID NAT ${posNatId}`} <br />
+                            {posBranchInfo.address || 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA'} <br />
+                            {posBranchInfo.province || 'KOLWEZI LUALABA'} <br />
+                            {posBranchInfo.country || 'DR CONGO'} <br />
+                          </>
+                        )}
+                        {posConfig.showPhone && posBranchInfo.phone && (
+                          <>TEL: {posBranchInfo.phone} <br /></>
+                        )}
                         <span style={{ fontWeight: 'bold' }}>Invoice</span>
                         {posInvoice?.status === 'Refunded' && (
                           <div style={{ color: 'red', fontWeight: 'bold', fontSize: '11px', marginTop: '2px' }}>*** REFUNDED ***</div>
@@ -1436,12 +1376,15 @@ function SellShopInvoiceView() {
                         <th colSpan={3} style={{ borderBottom: '1px solid #DDD', textAlign: 'right' }}>{(posInvoice.creditFC > 0 ? ('FC ' + posInvoice.creditFC?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '')} {posInvoice.creditUsd > 0 && posInvoice.creditFC > 0 ? ' & ' : ''} {posInvoice.creditUsd > 0 ? '$ ' + posInvoice.creditUsd?.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ''}</th>
                       </tr>
                     )}
-                    <tr>
-                      <td colSpan={5} style={{ borderTop: '1px solid #DDD', borderBottom: '1px solid #DDD' }}>{posInvoice?.note}</td>
-                    </tr>
+                    {posConfig.showFooterThankYou !== false && (
+                      <tr>
+                        <td colSpan={5} style={{ borderTop: '1px solid #DDD', borderBottom: '1px solid #DDD' }}>{posInvoice?.note || footerText}</td>
+                      </tr>
+                    )}
                   </tbody>
                 </table>
-              )
+                );
+              })()
             }
           </div>
         </Box>

@@ -228,8 +228,8 @@ var CheckCircle = __webpack_require__(20889);
 var AttachFile = __webpack_require__(40530);
 // EXTERNAL MODULE: ./node_modules/react-to-print/lib/index.js
 var lib = __webpack_require__(57240);
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 // EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
 var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./node_modules/react-router/dist/index.js

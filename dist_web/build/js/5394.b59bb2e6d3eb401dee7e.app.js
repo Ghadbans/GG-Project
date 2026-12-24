@@ -695,7 +695,7 @@ function EstimateInformation(_ref3) {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99076);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(16666);
 /* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(4640);
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(61296);

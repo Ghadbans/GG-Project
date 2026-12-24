@@ -93761,7 +93761,7 @@ function NetworkLogoutIcon(_ref) {
 "use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86200);
-/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(99076);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(16666);
 /* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(41845);
 /* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(19873);
 /* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(67415);
@@ -93864,7 +93864,7 @@ var PrintFooter = _ref => {
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58240);
 /* harmony import */ var _hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(86200);
-/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(99076);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(16666);
 /* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(72761);
 /* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_4__);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -93943,7 +93943,13 @@ var PrintHeader = _ref => {
       fontSize: detailsSize,
       lineHeight: 1.35
     }
-  }, (branchInfo.rccm || DEFAULT_HQ.rccm) && "RCCM ".concat(branchInfo.rccm || DEFAULT_HQ.rccm), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), (branchInfo.natId || DEFAULT_HQ.natId) && "ID NAT ".concat(branchInfo.natId || DEFAULT_HQ.natId), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.address || DEFAULT_HQ.address, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.province || DEFAULT_HQ.province, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.country || DEFAULT_HQ.country));
+  }, (() => {
+    var rccmVal = String(branchInfo.rccm || DEFAULT_HQ.rccm || '').trim();
+    return rccmVal ? /^r(c)?cm\b/i.test(rccmVal) ? rccmVal : "RCCM ".concat(rccmVal) : '';
+  })(), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), (() => {
+    var natVal = String(branchInfo.natId || DEFAULT_HQ.natId || '').trim();
+    return natVal ? /^id\s*nat\b/i.test(natVal) ? natVal : "ID NAT ".concat(natVal) : '';
+  })(), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.address || DEFAULT_HQ.address, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.province || DEFAULT_HQ.province, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.country || DEFAULT_HQ.country));
   if (logoAlign === 'center') {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
@@ -96434,16 +96440,31 @@ var useCompanyProfile = () => {
 
 /***/ },
 
-/***/ 99076
+/***/ 16666
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* unused harmony exports getLayoutConfigSnapshot, applyCssVariables, buildPrintPageStyle */
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86701);
-/* harmony import */ var _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96597);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(71510);
-/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(46986);
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  OT: () => (/* binding */ DEFAULT_POS_CONFIG),
+  Ay: () => (/* binding */ hooks_useLayoutConfig),
+  Di: () => (/* binding */ mergeLayoutConfig)
+});
+
+// UNUSED EXPORTS: applyCssVariables, buildPosPrintPageStyle, buildPrintPageStyle, getLayoutConfigSnapshot
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+;// ./src/js/config/layout-config.json
+const layout_config_namespaceObject = /*#__PURE__*/JSON.parse('{"--header-logo-width":"210px","--header-logo-alignment":"left","--header-text-alignment":"right","--print-accent-color":"#202a5a","--header-name-font-size":"12px","--header-details-font-size":"10px","--global-font-size":"12px","--table-padding":"5px","--client-block-left-offset":"0px","--metadata-block-right-offset":"0px","paperSize":"A4","pageMarginTop":"8mm","pageMarginRight":"10mm","pageMarginBottom":"10mm","pageMarginLeft":"10mm","showBankDetails":true,"showTermsAndConditions":true,"showStampSignature":true,"showDefectReference":true,"showTvaLine":true,"posConfig":{"paperWidth":"80mm","posFontSize":"9.5px","showLogo":false,"showAddress":true,"showPhone":false,"showFooterThankYou":true,"posFooterText":"THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED."}}');
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/utils/apiCache.js
+var apiCache = __webpack_require__(46986);
+;// ./src/js/hooks/useLayoutConfig.js
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -96465,16 +96486,30 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 var STORAGE_KEY = 'gg-layout-config';
 var UPDATE_EVENT = 'gg-layout-config-updated';
 var serverSyncAttempted = false;
+var DEFAULT_POS_CONFIG = _objectSpread({
+  paperWidth: '80mm',
+  posFontSize: '9.5px',
+  showLogo: false,
+  showAddress: true,
+  showPhone: false,
+  showFooterThankYou: true,
+  posFooterText: 'THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED.'
+}, layout_config_namespaceObject.posConfig || {});
+function mergeLayoutConfig(incoming) {
+  var base = _objectSpread(_objectSpread({}, layout_config_namespaceObject), incoming || {});
+  base.posConfig = _objectSpread(_objectSpread({}, DEFAULT_POS_CONFIG), incoming && typeof incoming.posConfig === 'object' ? incoming.posConfig : {});
+  return base;
+}
 function getLayoutConfigSnapshot() {
   try {
     var stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
-      return _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), JSON.parse(stored));
+      return mergeLayoutConfig(JSON.parse(stored));
     }
   } catch (e) {
     // Corrupt localStorage — fall back to defaults
   }
-  return _objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__);
+  return mergeLayoutConfig({});
 }
 function applyCssVariables(cfg) {
   if (!cfg || typeof document === 'undefined') return;
@@ -96489,12 +96524,13 @@ function applyCssVariables(cfg) {
 }
 
 /**
- * Builds a consistent @page print stylesheet from the active Layout & Print config.
- * Note: Thermal POS receipts (SellShopInvoiceView / ReportPos) remain isolated (Rule 37).
+ * Builds a consistent @page print stylesheet for standard A4/A5 modules.
+ * Note: Thermal POS receipts (SellShopInvoiceView / ReportPos) are strictly isolated (Rule 37)
+ * and MUST use buildPosPrintPageStyle(posConfig) instead.
  */
 function _buildPrintPageStyle(cfg) {
   var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), cfg || {});
+  var merged = mergeLayoutConfig(cfg);
   var paper = options.paperSize || merged.paperSize || 'A4';
   var orientation = options.orientation || 'portrait';
   var top = merged.pageMarginTop || '8mm';
@@ -96506,34 +96542,44 @@ function _buildPrintPageStyle(cfg) {
 }
 
 /**
- * useLayoutConfig (Rule 208)
- * Manages the per-company Layout & Print configuration:
- * - Hydrates from MongoDB (`GET /endpoint/companyProfile` -> `layoutConfig`) so settings
- *   sync across devices, sessions, Web, Electron, and Android.
+ * Isolated Thermal POS Receipt @page stylesheet (Rule 37 & Rule 209).
+ * Reads ONLY posConfig (paperWidth, posFontSize) — NEVER A4/A5 paperSize or page margins.
+ */
+
+function _buildPosPrintPageStyle(posCfg) {
+  var pos = _objectSpread(_objectSpread({}, DEFAULT_POS_CONFIG), posCfg || {});
+  var fontSize = pos.posFontSize || '9.5px';
+  var numericFont = parseFloat(String(fontSize).replace(/[^0-9.]/g, '')) || 9.5;
+  var titleSize = "".concat((numericFont + 1.5).toFixed(1), "px");
+  var subSize = "".concat(Math.max(7, numericFont - 1).toFixed(1), "px");
+  var paperWidth = pos.paperWidth === '58mm' ? '58mm' : '80mm';
+  return "\n    @page {\n      size: auto;\n      margin: 0mm !important;\n    }\n    @media print {\n      *, *::before, *::after {\n        box-sizing: border-box !important;\n        margin: 0;\n        padding: 0;\n      }\n      html, body {\n        width: ".concat(paperWidth, " !important;\n        max-width: 100% !important;\n        margin: 0 !important;\n        padding: 1mm 2mm !important;\n        background: #ffffff !important;\n        -webkit-print-color-adjust: exact !important;\n        print-color-adjust: exact !important;\n        font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif !important;\n        font-size: ").concat(fontSize, " !important;\n        line-height: 1.15 !important;\n        color: #000000 !important;\n      }\n      .pos-receipt-table, table {\n        width: 100% !important;\n        max-width: 100% !important;\n        margin: 0 auto !important;\n        border-collapse: collapse !important;\n        font-size: ").concat(fontSize, " !important;\n        line-height: 1.15 !important;\n        color: #000000 !important;\n      }\n      th, td {\n        padding: 1.5px 2px !important;\n        font-size: ").concat(fontSize, " !important;\n        line-height: 1.15 !important;\n        color: #000000 !important;\n        vertical-align: top !important;\n      }\n      .col-num {\n        width: 5% !important;\n        text-align: left !important;\n        padding-right: 2px !important;\n      }\n      .col-item {\n        width: 37% !important;\n        text-align: left !important;\n        padding-right: 6px !important;\n      }\n      .col-qty {\n        width: 16% !important;\n        text-align: center !important;\n        padding-right: 6px !important;\n        white-space: nowrap !important;\n      }\n      .col-rate {\n        width: 21% !important;\n        text-align: right !important;\n        padding-right: 8px !important;\n        white-space: nowrap !important;\n      }\n      .col-total {\n        width: 21% !important;\n        text-align: right !important;\n        white-space: nowrap !important;\n      }\n      thead th {\n        font-size: ").concat(fontSize, " !important;\n        font-weight: bold !important;\n        line-height: 1.15 !important;\n      }\n      .pos-header-title {\n        font-size: ").concat(titleSize, " !important;\n        font-weight: bold !important;\n        line-height: 1.2 !important;\n      }\n      .pos-header-sub {\n        font-size: ").concat(subSize, " !important;\n        line-height: 1.1 !important;\n        font-weight: normal !important;\n      }\n      .no-print, button, .MuiButtonBase-root {\n        display: none !important;\n      }\n    }\n  ");
+}
+
+/**
+ * useLayoutConfig (Rule 208 & Rule 209)
+ * Manages the per-company Layout & Print configuration (including isolated posConfig):
+ * - Hydrates from MongoDB (`GET /endpoint/companyProfile` -> `layoutConfig`).
  * - Caches locally in `localStorage` for instant zero-flicker CSS variable injection.
  * - Broadcasts live updates across all mounted components via `gg-layout-config-updated`.
  */
 
 function useLayoutConfig() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => getLayoutConfigSnapshot()),
+  var _useState = (0,react.useState)(() => getLayoutConfigSnapshot()),
     _useState2 = _slicedToArray(_useState, 2),
     config = _useState2[0],
     setConfig = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+  var _useState3 = (0,react.useState)(false),
     _useState4 = _slicedToArray(_useState3, 2),
     saving = _useState4[0],
     setSaving = _useState4[1];
-
-  // Apply CSS custom properties to :root whenever config changes
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  (0,react.useEffect)(() => {
     applyCssVariables(config);
   }, [config]);
-
-  // Listen for live cross-component updates
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  (0,react.useEffect)(() => {
     var handleExternalUpdate = e => {
       if (e !== null && e !== void 0 && e.detail && typeof e.detail === 'object') {
-        setConfig(_objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), e.detail));
+        setConfig(mergeLayoutConfig(e.detail));
       } else {
         setConfig(getLayoutConfigSnapshot());
       }
@@ -96541,9 +96587,7 @@ function useLayoutConfig() {
     window.addEventListener(UPDATE_EVENT, handleExternalUpdate);
     return () => window.removeEventListener(UPDATE_EVENT, handleExternalUpdate);
   }, []);
-
-  // Hydrate from MongoDB companyProfile once per session (when authenticated)
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  (0,react.useEffect)(() => {
     if (serverSyncAttempted) return;
     var token = localStorage.getItem('token');
     if (!token) return;
@@ -96553,10 +96597,10 @@ function useLayoutConfig() {
       var _ref3 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_4__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_3__/* .ENDPOINT_URL */ .m, "/companyProfile"));
+          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/companyProfile"));
           var profile = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data[0];
           if (!cancelled && profile && profile.layoutConfig && typeof profile.layoutConfig === 'object' && Object.keys(profile.layoutConfig).length > 0) {
-            var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), profile.layoutConfig);
+            var merged = mergeLayoutConfig(profile.layoutConfig);
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
             } catch (e) {}
@@ -96567,7 +96611,6 @@ function useLayoutConfig() {
             }));
           }
         } catch (err) {
-          // Non-blocking fallback to localStorage/defaults
           serverSyncAttempted = false;
         }
       });
@@ -96580,13 +96623,11 @@ function useLayoutConfig() {
       cancelled = true;
     };
   }, []);
-
-  // Update a single key locally
-  var setConfigVar = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((key, value) => {
+  var setConfigVar = (0,react.useCallback)((key, value) => {
     setConfig(prev => {
-      var next = _objectSpread(_objectSpread({}, prev), {}, {
+      var next = mergeLayoutConfig(_objectSpread(_objectSpread({}, prev), {}, {
         [key]: value
-      });
+      }));
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch (e) {}
@@ -96597,11 +96638,9 @@ function useLayoutConfig() {
       return next;
     });
   }, []);
-
-  // Save full config to MongoDB (per-company) + localStorage + broadcast
-  var saveConfigToServer = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/function () {
+  var saveConfigToServer = (0,react.useCallback)(/*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* (nextConfig) {
-      var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), nextConfig || {});
+      var merged = mergeLayoutConfig(nextConfig);
       setSaving(true);
       try {
         try {
@@ -96612,10 +96651,10 @@ function useLayoutConfig() {
         window.dispatchEvent(new CustomEvent(UPDATE_EVENT, {
           detail: merged
         }));
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_3__/* .ENDPOINT_URL */ .m, "/companyProfile/layout-config"), {
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/companyProfile/layout-config"), {
           layoutConfig: merged
         });
-        (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_4__/* .invalidateCache */ .gm)('/companyProfile');
+        (0,apiCache/* invalidateCache */.gm)('/companyProfile');
         return {
           success: true,
           data: res === null || res === void 0 ? void 0 : res.data
@@ -96634,11 +96673,9 @@ function useLayoutConfig() {
       return _ref4.apply(this, arguments);
     };
   }(), []);
-
-  // Reset all variables to factory defaults (and optionally persist to server)
-  var resetConfig = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+  var resetConfig = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
     var persistToServer = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
-    var factory = _objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__);
+    var factory = mergeLayoutConfig({});
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {}
@@ -96654,20 +96691,19 @@ function useLayoutConfig() {
       success: true
     };
   }), [saveConfigToServer]);
+  var posConfig = config.posConfig || DEFAULT_POS_CONFIG;
   return {
     config,
+    posConfig,
     saving,
     setConfigVar,
     saveConfigToServer,
     resetConfig,
-    buildPrintPageStyle: options => _buildPrintPageStyle(config, options)
+    buildPrintPageStyle: options => _buildPrintPageStyle(config, options),
+    buildPosPrintPageStyle: overridePosCfg => _buildPosPrintPageStyle(overridePosCfg || posConfig)
   };
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useLayoutConfig);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "Ay", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
+/* harmony default export */ const hooks_useLayoutConfig = (useLayoutConfig);
 
 /***/ },
 
@@ -127684,15 +127720,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.112"};
-
-/***/ },
-
-/***/ 96597
-(module) {
-
-"use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"210px","--header-logo-alignment":"left","--header-text-alignment":"right","--print-accent-color":"#202a5a","--header-name-font-size":"12px","--header-details-font-size":"10px","--global-font-size":"12px","--table-padding":"5px","--client-block-left-offset":"0px","--metadata-block-right-offset":"0px","paperSize":"A4","pageMarginTop":"8mm","pageMarginRight":"10mm","pageMarginBottom":"10mm","pageMarginLeft":"10mm","showBankDetails":true,"showTermsAndConditions":true,"showStampSignature":true,"showDefectReference":true,"showTvaLine":true}');
+module.exports = {"rE":"3.7.113"};
 
 /***/ }
 
@@ -127816,7 +127844,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"210px","--head
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"5f929af2149bbce3ac85","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"4c4959b882a638826d88","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"641d4f19d3be70977f40","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"eb56c77389f8ce92a782","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0d09f4ddc90fb8223d7d","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"279fecb0dcb149f8661d","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"09bb0daefd5e9ddf170a","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"bc2a9be11c4a6b5237ed","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"5bbdc1ec8a45a67bb231","5450":"f4ed8f40ef06e0fed5b9","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"07a0d46a5eec913bf918","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"e788212b125d76b5be8e","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"df140887af5189501784","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"cbc94ebe6c3801da593c","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"dc70a0f3ddb5dcb6709f","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"7b430a2ddec360b1c464","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"38480b991a7e905a468a","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"cd1da01fc3ef2a41a25a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"d363bcabcbf702796bbf","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"4c4959b882a638826d88","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"166ad3715f8a3c05338e","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"6cb1cf7d168ccb78871b","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0d09f4ddc90fb8223d7d","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"417f4eca7a5bbf0d2f9b","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"8982d2c0ba9d71dd99e6","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"edd0d3443d0655757232","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"3bae98b04705fb3a06df","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"b59bb2e6d3eb401dee7e","5450":"e173705d3e5dc643d178","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"c97d938b5f494ec6ca58","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"8c2435c1c618539f832e","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"15a301857ff4a1fa86ab","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"07dcf303ae65bdaf9fff","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"a8f855dd1a0d2466fce3","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"cd1da01fc3ef2a41a25a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -144019,8 +144047,8 @@ var RequireAuth = () => {
 /* harmony default export */ const js_RequireAuth = (RequireAuth);
 // EXTERNAL MODULE: ./node_modules/react-toastify/dist/ReactToastify.css
 var ReactToastify = __webpack_require__(12717);
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 // EXTERNAL MODULE: ./src/js/hooks/useModuleSearchState.js
 var useModuleSearchState = __webpack_require__(80099);
 // EXTERNAL MODULE: ./src/js/utils/modalBackManager.js

@@ -1293,7 +1293,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(8659);
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(61296);
-/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(99076);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(16666);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];

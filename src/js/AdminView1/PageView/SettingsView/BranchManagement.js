@@ -49,7 +49,6 @@ import { selectCurrentUser, setUser } from '../../../features/auth/authSlice';
 import { handleUserLogout } from '../../../utils/authUtils';
 import defaultLogo from '../../../img/images.png';
 import SidebarDashE2 from '../../../component/SidebarDashE2';
-import BranchSwitcher from '../../../component/BranchSwitcher';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
 import Logout from '../../../component/NetworkLogoutIcon';
@@ -618,7 +617,6 @@ function BranchManagement({ embedded = false }) {
             <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}>
               Branch Management
             </Typography>
-            <BranchSwitcher />
             <NotificationVIewInfo />
             <MessageAdminView name={displayName} role={displayRole} />
             <IconButton color="inherit" onClick={() => handleUserLogout(dispatch, navigate, user)} title="Logout">

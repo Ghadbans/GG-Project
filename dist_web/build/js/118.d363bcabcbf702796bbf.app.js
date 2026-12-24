@@ -129,8 +129,8 @@ var authSlice = __webpack_require__(32005);
 var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/react-to-print/lib/index.js
 var lib = __webpack_require__(57240);
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 // EXTERNAL MODULE: ./src/js/img/images.png
 var img_images = __webpack_require__(72761);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js

@@ -7959,3 +7959,23 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bj: Rule 208 — Company Profile Tabs, Fakepath Logo Guard & Layout & Print Sync]` in `scripts/regression-check.js`.
    - Synchronized `3.7.112` (`versionCode 30812`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.112.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.112.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 209 (v3.7.113 - Upgrade: Real Module Templates in `Layout & Print`, Isolated POS Thermal Receipt Template & Single `HQ` Branch Switcher Fix):
+1. **Single `HQ` Branch Switcher & `PrintHeader` Prefix Deduplication (`SettingsViewAdmin.js`, `CompanyProfile.js`, `BranchManagement.js`, `PrintHeader.js`)**:
+   - Removed the duplicate `<BranchSwitcher />` from `SettingsViewAdmin.js`, `CompanyProfile.js`, and `BranchManagement.js` because `<NotificationVIewInfo />` already renders `<BranchSwitcher />` internally in the AppBar.
+   - Updated `PrintHeader.js` so `rccm` and `natId` values that already start with `RCM`/`RCCM` or `ID NAT` are never double-prefixed (`RCCM RCM ...` / `ID NAT ID NAT ...`).
+2. **Real Module Templates in `Layout & Print` (`src/js/AdminView1/PageView/SettingsView/LayoutTemplateManager.js`)**:
+   - Replaced generic mockup previews with real module print layouts pulling live `useCompanyProfile()` data and reacting live to every slider & toggle:
+     - **Invoice (`INV-002839` layout):** Real divider header, `Bill To`, `Invoice # / Date / Due Date / Subject / Defect`, `NOTE`, `# | ITEM | DESCRIPTION | QTY | RATE | DISCOUNT | TOTAL`, `THANKS FOR YOUR BUSINESS.`, `SUB TOTAL (TAX EXCLUDED)`, optional `TVA @ 16%`, `TOTAL`, `AMOUNT PAID`, `BALANCE DUE`, `TOTAL IN WORDS`, Bank Details, Terms & Conditions, and Stamp/Signature sign-off.
+     - **Quotation (`Q-001782` layout):** Same real structure with `Quotation # / Date / Subject`, `QTY + UNIT` (`40 MTR`, `500 UNIT`), `RATE`, `DISCOUNT`, `TOTAL`.
+     - **Maintenance Order (`M-001474` layout):** Real boxed Job Card layout (`JOB CARD INFO`, `CLIENT INFO`, `APPLIANCE INFO`, `DEFECT DESCRIPTION`).
+     - All remaining A4/A5 tabs (`Payment Slip`, `Item Purchase`, `Supplier Return`, `Delivery Note`, `Inspection Report`, `Technician Daily Report`, `Supplier Statement`, `Payroll Slip`) aligned with their real rendered print layouts.
+3. **12th Tab — Isolated `POS Receipt (Thermal)` Template (`layout-config.json`, `useLayoutConfig.js`, `LayoutTemplateManager.js`, `SellShopInvoiceView.js`)**:
+   - Added isolated `posConfig` inside `layoutConfig` (`paperWidth: "80mm" | "58mm"`, `posFontSize`, `showLogo`, `showAddress`, `showPhone`, `showFooterThankYou`, `posFooterText`) and dedicated `buildPosPrintPageStyle(posConfig)` keeping `@page { size: auto; margin: 0mm !important; }` completely isolated from A4/A5 paper settings (preserving Rule 37).
+   - Wired `SellShopInvoiceView.js` to read `posConfig`, `buildPosPrintPageStyle`, and live `useCompanyProfile()` branding for both modal preview and thermal roll printing.
+4. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.113`)**:
+   - Added `[Group 2bk: Rule 209 — Single HQ Switcher, Real Module Previews & Isolated POS Thermal]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.113` (`versionCode 30813`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.113.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.113.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

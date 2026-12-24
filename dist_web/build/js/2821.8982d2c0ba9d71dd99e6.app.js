@@ -464,8 +464,8 @@ var utils_isMobile = __webpack_require__(2650);
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
 var PrintFooter = __webpack_require__(61296);
-// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
-var useLayoutConfig = __webpack_require__(99076);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js + 1 modules
+var useLayoutConfig = __webpack_require__(16666);
 ;// ./src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js
 /* unused harmony import specifier */ var React;
 /* unused harmony import specifier */ var useDrawingArea;

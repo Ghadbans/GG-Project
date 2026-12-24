@@ -4476,10 +4476,10 @@ async function runTests() {
         companyProfile208.includes('BRANCHES') &&
         companyProfile208.includes('LAYOUT & PRINT') &&
         companyProfile208.includes('LayoutTemplateManager') &&
-        companyProfile208.includes('BranchSwitcher') &&
+        companyProfile208.includes('NotificationVIewInfo') &&
         !companyProfile208.includes('Type here...') &&
         !companyProfile208.includes('User Name'),
-      'CompanyProfile.js uses standard top bar (BranchSwitcher) and 3 modern tabs (COMPANY INFO, BRANCHES, LAYOUT & PRINT)'
+      'CompanyProfile.js uses standard top bar (NotificationVIewInfo) and 3 modern tabs (COMPANY INFO, BRANCHES, LAYOUT & PRINT)'
     );
 
     // 3. Logo sanitizer rejects C:\fakepath\ and preserves valid base64 data URLs
@@ -4544,6 +4544,56 @@ async function runTests() {
     assert(
       missingWiring.length === 0,
       `All 11 printable modules wire useLayoutConfig (${missingWiring.length ? 'missing: ' + missingWiring.join(', ') : '13/13 files wired'})`
+    );
+  }
+
+  // Group 2bk: Rule 209 — Single HQ BranchSwitcher, Real Module Templates & Isolated POS Thermal Receipt
+  console.log('\n[Group 2bk: Rule 209 — Single HQ Switcher, Real Module Previews & Isolated POS Thermal]');
+  {
+    const settingsView209 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/SettingsViewAdmin.js'), 'utf8');
+    const companyProfile209 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/CompanyProfile.js'), 'utf8');
+    const branchMgmt209 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BranchManagement.js'), 'utf8');
+    const layoutMgr209 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/LayoutTemplateManager.js'), 'utf8');
+    const layoutHook209 = fs.readFileSync(path.join(__dirname, '../src/js/hooks/useLayoutConfig.js'), 'utf8');
+    const layoutJson209 = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/js/config/layout-config.json'), 'utf8'));
+    const posView209 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/SellShopInvoiceView.js'), 'utf8');
+
+    assert(
+      !settingsView209.includes('<BranchSwitcher') &&
+        !companyProfile209.includes('<BranchSwitcher') &&
+        !branchMgmt209.includes('<BranchSwitcher') &&
+        settingsView209.includes('<NotificationVIewInfo') &&
+        companyProfile209.includes('<NotificationVIewInfo'),
+      'User Profile, Company Profile, and Branch Management render single HQ switcher via NotificationVIewInfo (zero duplicate BranchSwitcher)'
+    );
+
+    assert(
+      layoutMgr209.includes('INV-002839') &&
+        layoutMgr209.includes('SUB TOTAL') &&
+        layoutMgr209.includes('Q-001782') &&
+        layoutMgr209.includes('JOB CARD INFO') &&
+        layoutMgr209.includes('CLIENT INFO') &&
+        layoutMgr209.includes('APPLIANCE INFO') &&
+        layoutMgr209.includes('DEFECT DESCRIPTION') &&
+        layoutMgr209.includes('POS Receipt (Thermal)'),
+      'LayoutTemplateManager.js renders real Invoice, Quotation, Maintenance Job Card, and 12th POS Receipt (Thermal) templates'
+    );
+
+    assert(
+      layoutJson209.posConfig &&
+        layoutJson209.posConfig.paperWidth === '80mm' &&
+        layoutHook209.includes('buildPosPrintPageStyle') &&
+        layoutHook209.includes('size: auto;') &&
+        layoutHook209.includes('margin: 0mm !important;'),
+      'layout-config.json and useLayoutConfig.js isolate posConfig thermal settings from A4/A5 settings (Rule 37)'
+    );
+
+    assert(
+      posView209.includes('useLayoutConfig') &&
+        posView209.includes('buildPosPrintPageStyle') &&
+        posView209.includes('posConfig.paperWidth') &&
+        posView209.includes('posConfig.showLogo'),
+      'SellShopInvoiceView.js wires isolated posConfig and buildPosPrintPageStyle for live preview & thermal printing'
     );
   }
 

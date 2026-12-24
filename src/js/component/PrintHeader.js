@@ -64,8 +64,14 @@ const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
         {branchInfo.companyName || DEFAULT_HQ.companyName}
       </p>
       <p style={{ fontWeight: 'normal', margin: 0, fontSize: detailsSize, lineHeight: 1.35 }}>
-        {(branchInfo.rccm || DEFAULT_HQ.rccm) && `RCCM ${branchInfo.rccm || DEFAULT_HQ.rccm}`} <br />
-        {(branchInfo.natId || DEFAULT_HQ.natId) && `ID NAT ${branchInfo.natId || DEFAULT_HQ.natId}`} <br />
+        {(() => {
+          const rccmVal = String(branchInfo.rccm || DEFAULT_HQ.rccm || '').trim();
+          return rccmVal ? (/^r(c)?cm\b/i.test(rccmVal) ? rccmVal : `RCCM ${rccmVal}`) : '';
+        })()} <br />
+        {(() => {
+          const natVal = String(branchInfo.natId || DEFAULT_HQ.natId || '').trim();
+          return natVal ? (/^id\s*nat\b/i.test(natVal) ? natVal : `ID NAT ${natVal}`) : '';
+        })()} <br />
         {branchInfo.address || DEFAULT_HQ.address} <br />
         {branchInfo.province || DEFAULT_HQ.province} <br />
         {branchInfo.country || DEFAULT_HQ.country}

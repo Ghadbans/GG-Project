@@ -18,5 +18,14 @@
   "showTermsAndConditions": true,
   "showStampSignature": true,
   "showDefectReference": true,
-  "showTvaLine": true
+  "showTvaLine": true,
+  "posConfig": {
+    "paperWidth": "80mm",
+    "posFontSize": "9.5px",
+    "showLogo": false,
+    "showAddress": true,
+    "showPhone": false,
+    "showFooterThankYou": true,
+    "posFooterText": "THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED."
+  }
 }

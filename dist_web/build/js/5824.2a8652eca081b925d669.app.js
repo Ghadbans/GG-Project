@@ -1334,7 +1334,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_59___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_59__);
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(61296);
-/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(99076);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(16666);
 /* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(8659);
 /* harmony import */ var _mui_icons_material_VisibilityOutlined__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(44379);
 /* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(46542);
