@@ -7,6 +7,7 @@ const { normalizeCashAmountRows, computeCashDualTotals, getUtcDayRange, inferCas
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
+const { sanitizeCompanyProfilePayload, sanitizeCompanyProfileDoc } = require("../utils/logoSanitizer");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -1192,8 +1193,9 @@ Route.route("/companyProfile", cors(corsOptionsDelegate)).get(
     await companyProfileSchema
       .find()
       .then((result) => {
+        const sanitized = (result || []).map((doc) => sanitizeCompanyProfileDoc(doc));
         res.json({
-          data: result,
+          data: sanitized,
           message: "Data successfully fetched!",
           status: 200,
         });
@@ -1207,11 +1209,12 @@ Route.route("/companyProfile", cors(corsOptionsDelegate)).get(
 // Create companyProfile
 
 Route.route("/create-companyProfile").post(requireCEOOrAdmin, async (req, res, next) => {
+  const safePayload = sanitizeCompanyProfilePayload(req.body);
   await companyProfileSchema
-    .create(req.body)
+    .create(safePayload)
     .then((result) => {
       res.json({
-        data: result,
+        data: sanitizeCompanyProfileDoc(result),
         message: "Data successfully added.",
         status: 200,
       });
@@ -1231,7 +1234,7 @@ Route.route("/get-companyProfile/:id").get(async (req, res, next) => {
     .findById(safeId)
     .then((result) => {
       res.json({
-        data: result,
+        data: sanitizeCompanyProfileDoc(result),
         message: "Data successfully retrieved.",
         status: 200,
       });
@@ -1241,18 +1244,83 @@ Route.route("/get-companyProfile/:id").get(async (req, res, next) => {
     });
 });
 
+// Update Layout & Print settings (persisted per-company in MongoDB for SaaS multi-tenancy)
+
+Route.route("/companyProfile/layout-config").put(async (req, res, next) => {
+  try {
+    let allowed = isAdminOrCEO(req);
+    if (!allowed && req.user) {
+      const userId = String(req.user.id || req.user._id || '');
+      const userName = String(req.user.userName || req.user.employeeName || '').trim().toLowerCase();
+      const accessDocs = await grantAccessSchema.find({
+        $or: [
+          ...(userId ? [{ userID: userId }] : []),
+          ...(userName ? [{ employeeName: { $regex: new RegExp(`^${userName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') } }] : []),
+        ],
+      }).lean();
+      allowed = (accessDocs || []).some((doc) =>
+        Array.isArray(doc.modules) &&
+        doc.modules.some((m) => {
+          const name = typeof m === 'string' ? m : (m?.moduleName || m?.name || m?.module || '');
+          return name === 'Layout-Print' && (m?.access?.editM || m?.access?.viewM);
+        })
+      );
+    }
+
+    if (!allowed) {
+      return res.status(403).json({ message: "Forbidden: insufficient permissions to update Layout & Print settings", status: 403 });
+    }
+
+    const incoming = req.body && typeof req.body.layoutConfig === 'object' ? req.body.layoutConfig : req.body;
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+      return res.status(400).json({ message: "Invalid layoutConfig payload", status: 400 });
+    }
+
+    const existing = await companyProfileSchema.findOne({});
+    if (!existing) {
+      const created = await companyProfileSchema.create({
+        companyName: 'GLOBAL GATE SARL',
+        layoutConfig: incoming,
+        branchId: 'HQ',
+      });
+      return res.json({
+        data: sanitizeCompanyProfileDoc(created),
+        layoutConfig: created.layoutConfig || {},
+        msg: "Layout & Print settings saved.",
+        status: 200,
+      });
+    }
+
+    const updated = await companyProfileSchema.findByIdAndUpdate(
+      existing._id,
+      { $set: { layoutConfig: incoming } },
+      { new: true }
+    );
+    return res.json({
+      data: sanitizeCompanyProfileDoc(updated),
+      layoutConfig: updated?.layoutConfig || {},
+      msg: "Layout & Print settings saved.",
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // Update single companyProfile
 
 Route.route("/update-companyProfile/:id").put(requireCEOOrAdmin, async (req, res, next) => {
   const safeId = toSafeObjectId(req.params.id);
   if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
+  const safePayload = sanitizeCompanyProfilePayload(req.body);
+  delete safePayload._id;
   await companyProfileSchema
     .findByIdAndUpdate(safeId, {
-      $set: req.body,
+      $set: safePayload,
     }, { new: true })
     .then((result) => {
       res.json({
-        data: result,
+        data: sanitizeCompanyProfileDoc(result),
         msg: "Data successfully updated.",
       });
     })

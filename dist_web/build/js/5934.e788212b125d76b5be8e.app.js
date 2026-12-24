@@ -92,8 +92,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(46986);
 /* harmony import */ var _utils_permissionUtils__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(13266);
 /* harmony import */ var _utils_inspectionPhotoUtils__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(61667);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_23___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_23__);
+/* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(77438);
+/* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(61296);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(99076);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -126,12 +127,17 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
 function InspectionReportPrintView() {
   var _user$data3, _user$data4, _report$linkedModule;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .useNavigate */ .Zp)();
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_18__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_19__/* .selectCurrentUser */ .xu);
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .Ay)(),
+    layoutConfig = _useLayoutConfig.config;
+  var accentColor = layoutConfig['--print-accent-color'] || '#093170';
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
     _useState2 = _slicedToArray(_useState, 2),
     report = _useState2[0],
@@ -418,54 +424,13 @@ function InspectionReportPrintView() {
       borderRadius: 2,
       fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'flex-start',
-      mb: 2
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_23___default()),
-    alt: "Global Gate Logo",
-    style: {
-      maxHeight: '70px',
-      maxWidth: '200px',
-      objectFit: 'contain'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      textAlign: 'right',
-      fontSize: '9.5px',
-      color: '#475569',
-      lineHeight: 1.4
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '9.5px',
-      color: '#475569'
-    }
-  }, "Avenue Salongo, Q/Industriel, C/Manika, Kolwezi"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '9.5px',
-      color: '#475569'
-    }
-  }, "Tel: +243 827 722 222 \u2022 contact@globalgate.sarl"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '9.5px',
-      fontWeight: 600,
-      color: '#093170'
-    }
-  }, "www.GlobalGate.sarl"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintHeader__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+    branchId: report.branchId
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
       width: '100%',
       height: '2px',
-      backgroundColor: '#093170',
+      backgroundColor: accentColor,
       mb: 2.5
     }
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
@@ -902,7 +867,7 @@ function InspectionReportPrintView() {
       fontWeight: 700,
       color: '#093170'
     }
-  }, "Next Steps: "), report.nextSteps)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, "Next Steps: "), report.nextSteps)), layoutConfig.showStampSignature !== false && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
       display: 'grid',
       gridTemplateColumns: '1fr 1fr',
@@ -953,26 +918,9 @@ function InspectionReportPrintView() {
       color: '#64748b',
       mt: 0.5
     }
-  }, "Authorized Client Representative"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      borderTop: '1px solid #e2e8f0',
-      pt: 1.5,
-      display: 'flex',
-      justifyContent: 'space-between',
-      fontSize: '9px',
-      color: '#94a3b8'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '9px',
-      color: '#94a3b8'
-    }
-  }, "Global Gate SARL \u2014 Technical Inspection Report (", report.subject, ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    sx: {
-      fontSize: '9px',
-      color: '#94a3b8'
-    }
-  }, "Official Engineering Document \u2022 ", report.reportCode))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "\n        @media print {\n          body {\n            background-color: #ffffff !important;\n            color: #000000 !important;\n            margin: 0 !important;\n            padding: 0 !important;\n          }\n          .no-print {\n            display: none !important;\n          }\n          #inspection-report-document {\n            box-shadow: none !important;\n            border-radius: 0 !important;\n            padding: 10mm 12mm !important;\n            max-width: 100% !important;\n            width: 100% !important;\n          }\n          @page {\n            size: A4 portrait;\n            margin: 8mm;\n          }\n        }\n      "));
+  }, "Authorized Client Representative"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+    branchId: report.branchId
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("style", null, "\n        @media print {\n          body {\n            background-color: #ffffff !important;\n            color: #000000 !important;\n            margin: 0 !important;\n            padding: 0 !important;\n          }\n          .no-print {\n            display: none !important;\n          }\n          #inspection-report-document {\n            box-shadow: none !important;\n            border-radius: 0 !important;\n            padding: 10mm 12mm !important;\n            max-width: 100% !important;\n            width: 100% !important;\n          }\n          @page {\n            size: ".concat(layoutConfig.paperSize || 'A4', " portrait;\n            margin: ").concat(layoutConfig.pageMarginTop || '8mm', " ").concat(layoutConfig.pageMarginRight || '10mm', " ").concat(layoutConfig.pageMarginBottom || '10mm', " ").concat(layoutConfig.pageMarginLeft || '10mm', ";\n          }\n        }\n      ")));
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (InspectionReportPrintView);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [

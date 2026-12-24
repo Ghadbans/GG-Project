@@ -464,6 +464,8 @@ var utils_isMobile = __webpack_require__(2650);
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
 var PrintFooter = __webpack_require__(61296);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
+var useLayoutConfig = __webpack_require__(99076);
 ;// ./src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js
 /* unused harmony import specifier */ var React;
 /* unused harmony import specifier */ var useDrawingArea;
@@ -488,6 +490,7 @@ function SupplierViewInformation_extends() { return SupplierViewInformation_exte
 function SupplierViewInformation_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = SupplierViewInformation_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function SupplierViewInformation_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -991,10 +994,12 @@ function SupplierViewInformation() {
     dispatch((0,authSlice/* logOut */.je)());
     navigate('/');
   };
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var componentRef = (0,react.useRef)(null);
   var handlePrint = (0,lib.useReactToPrint)({
     content: () => componentRef.current,
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }",
+    pageStyle: buildPrintPageStyle(),
     onAfterPrint: () => {
       setAnchorEl(null);
     }
@@ -1658,7 +1663,7 @@ function SupplierViewInformation() {
   var handlePrintStatement = (0,lib.useReactToPrint)({
     content: () => statementPrintRef.current,
     documentTitle: "Statement - ".concat(StoreName || 'Supplier'),
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
 
   // Rule 196: Dedicated unclipped multi-page A4 print handler (all groups auto-expanded) & Excel export for ITEM-SUMMARY
@@ -1666,7 +1671,9 @@ function SupplierViewInformation() {
   var handlePrintItemSummary = (0,lib.useReactToPrint)({
     content: () => itemSummaryPrintRef.current,
     documentTitle: "Item Summary - ".concat(StoreName || 'Supplier'),
-    pageStyle: "\n      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }\n      @media print {\n        html, body { height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n        .item-summary-print-root, .item-summary-print-root * { max-height: none !important; overflow: visible !important; }\n        .item-summary-print-root thead { display: table-header-group; }\n        .item-summary-print-root tr { page-break-inside: avoid; break-inside: avoid; }\n        .item-summary-print-group-header { page-break-after: avoid; break-after: avoid; }\n        .no-print { display: none !important; }\n      }\n    "
+    pageStyle: buildPrintPageStyle({
+      extraCss: "\n        html, body { height: auto !important; overflow: visible !important; }\n        .item-summary-print-root, .item-summary-print-root * { max-height: none !important; overflow: visible !important; }\n        .item-summary-print-root thead { display: table-header-group; }\n        .item-summary-print-root tr { page-break-inside: avoid; break-inside: avoid; }\n        .item-summary-print-group-header { page-break-after: avoid; break-after: avoid; }\n        .no-print { display: none !important; }\n      "
+    })
   });
   var handleExportItemSummaryExcel = /*#__PURE__*/function () {
     var _ref20 = SupplierViewInformation_asyncToGenerator(function* () {

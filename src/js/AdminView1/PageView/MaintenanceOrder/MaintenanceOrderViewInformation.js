@@ -1,5 +1,6 @@
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
@@ -500,12 +501,13 @@ function MaintenanceOrderViewInformation() {
     setShow(e);
     setAnchorEl(null);
   }
+  const { buildPrintPageStyle } = useLayoutConfig();
   const componentRef = useRef();
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: `M-${String(serviceNumber).padStart(6, '0')} For ${customerName1}`,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   })
 
 

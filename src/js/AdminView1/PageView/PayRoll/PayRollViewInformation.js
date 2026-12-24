@@ -48,6 +48,7 @@ import CurrencyExchange from '@mui/icons-material/CurrencyExchange';
 import MonetizationOn from '@mui/icons-material/MonetizationOn';
 import { DataGrid } from '@mui/x-data-grid';
 import ReactToPrint, { useReactToPrint } from 'react-to-print';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import Image from '../../../img/images.png'
 import Close from '@mui/icons-material/Close';
 import { alpha } from '@mui/material/styles';
@@ -274,11 +275,12 @@ function PayRollViewInformation() {
     setShow(e);
     setAnchorEl(null);
   }
+  const { buildPrintPageStyle } = useLayoutConfig();
   const componentRef = React.useRef();
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
 
 

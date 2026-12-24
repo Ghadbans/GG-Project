@@ -228,6 +228,8 @@ var CheckCircle = __webpack_require__(20889);
 var AttachFile = __webpack_require__(40530);
 // EXTERNAL MODULE: ./node_modules/react-to-print/lib/index.js
 var lib = __webpack_require__(57240);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
+var useLayoutConfig = __webpack_require__(99076);
 // EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
 var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
@@ -259,14 +261,22 @@ var dayjs_min = __webpack_require__(74353);
 var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 // EXTERNAL MODULE: ./src/js/component/PrintHeader.js
 var PrintHeader = __webpack_require__(77438);
+// EXTERNAL MODULE: ./src/js/component/PrintFooter.js
+var PrintFooter = __webpack_require__(61296);
 ;// ./src/js/AdminView1/PageView/DeliveryNote/DeliveryNotePrintTemplate.js
+
+
 
 
 
 var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
   var _deliveryNote$custome, _deliveryNote$custome2, _deliveryNote$custome3, _deliveryNote$custome4, _deliveryNote$referen, _deliveryNote$referen2, _deliveryNote$referen3, _deliveryNote$Create;
   var deliveryNote = _ref.deliveryNote;
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    config = _useLayoutConfig.config;
   if (!deliveryNote) return null;
+  var accentColor = config['--print-accent-color'] || '#202a5a';
+  var baseFontSize = config['--global-font-size'] || '12px';
   var checkedItems = (deliveryNote.itemsQtyArray || []).filter(item => {
     var _ref2, _item$deliverQty;
     return item && item.checked !== false && Number((_ref2 = (_item$deliverQty = item.deliverQty) !== null && _item$deliverQty !== void 0 ? _item$deliverQty : item.newItemOut) !== null && _ref2 !== void 0 ? _ref2 : 0) > 0;
@@ -290,7 +300,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
       backgroundColor: '#ffffff',
       color: '#1e293b',
       fontFamily: 'Arial, Helvetica, sans-serif',
-      fontSize: '12px',
+      fontSize: baseFontSize,
       lineHeight: 1.45,
       minHeight: '260mm',
       display: 'flex',
@@ -302,7 +312,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
     branchId: deliveryNote.branchId
   }), /*#__PURE__*/react.createElement("div", {
     style: {
-      backgroundColor: '#202a5a',
+      backgroundColor: accentColor,
       color: '#ffffff',
       padding: '8px 14px',
       borderRadius: '4px',
@@ -464,7 +474,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
     style: {
       marginTop: '24px'
     }
-  }, /*#__PURE__*/react.createElement("div", {
+  }, config.showStampSignature !== false && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
     style: {
       fontSize: '11px',
       color: '#475569',
@@ -488,7 +498,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
     style: {
       fontWeight: 700,
       fontSize: '11px',
-      color: '#202a5a'
+      color: accentColor
     }
   }, "Prepared By (Store)"), /*#__PURE__*/react.createElement("div", {
     style: {
@@ -514,7 +524,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
     style: {
       fontWeight: 700,
       fontSize: '11px',
-      color: '#202a5a'
+      color: accentColor
     }
   }, "Driver / Carrier"), /*#__PURE__*/react.createElement("div", {
     style: {
@@ -540,7 +550,7 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
     style: {
       fontWeight: 700,
       fontSize: '11px',
-      color: '#202a5a'
+      color: accentColor
     }
   }, "Received By (Client)"), /*#__PURE__*/react.createElement("div", {
     style: {
@@ -549,16 +559,9 @@ var DeliveryNotePrintTemplate = /*#__PURE__*/react.forwardRef((_ref, ref) => {
       paddingTop: '4px',
       fontSize: '10px'
     }
-  }, "Client Name, Signature, Stamp & Date"))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      marginTop: '16px',
-      paddingTop: '8px',
-      borderTop: '1px solid #cbd5e1',
-      textAlign: 'center',
-      fontSize: '10px',
-      color: '#64748b'
-    }
-  }, "contact@globalgate.sarl \xA0\xA0|\xA0\xA0 +243 827 722 222 \xA0\xA0|\xA0\xA0 www.GlobalGate.sarl")));
+  }, "Client Name, Signature, Stamp & Date")))), /*#__PURE__*/react.createElement(PrintFooter/* default */.A, {
+    branchId: deliveryNote.branchId
+  })));
 });
 /* harmony default export */ const DeliveryNote_DeliveryNotePrintTemplate = (DeliveryNotePrintTemplate);
 ;// ./src/js/AdminView1/PageView/DeliveryNote/DeliveryNoteViewInformation.js
@@ -576,6 +579,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -745,11 +749,13 @@ function DeliveryNoteViewInformation() {
   (0,react.useEffect)(() => {
     if (id) fetchData();
   }, [id]);
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var printRef = (0,react.useRef)();
   var handlePrint = (0,lib.useReactToPrint)({
     content: () => printRef.current,
     documentTitle: deliveryNote ? "".concat(deliveryNote.deliveryName || 'DN', " - ").concat(((_deliveryNote$custome = deliveryNote.customerName) === null || _deliveryNote$custome === void 0 ? void 0 : _deliveryNote$custome.customerName) || '') : 'DeliveryNote',
-    pageStyle: "@page { size: A4 portrait; margin: 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   var handleMarkDelivered = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(function* () {

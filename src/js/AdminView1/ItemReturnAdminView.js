@@ -47,6 +47,7 @@ import { useReactToPrint } from 'react-to-print';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
 import PrintHeader from '../component/PrintHeader';
 import PrintFooter from '../component/PrintFooter';
+import useLayoutConfig from '../hooks/useLayoutConfig';
 
 const DeleteTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -598,12 +599,13 @@ function ItemReturnAdminView() {
       )
     },
   ]
+  const { buildPrintPageStyle } = useLayoutConfig();
   const componentRef = useRef();
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
     documentTitle: itemPurchaseView?.outNumber ? `Item-Return-R-${String(itemPurchaseView.outNumber).padStart(6, '0')}` : 'Item-Return',
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
   return (
     <div className='Homeemployee'>

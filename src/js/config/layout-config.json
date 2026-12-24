@@ -1,10 +1,22 @@
 {
-  "--header-logo-width": "240px",
-  "--global-font-size": "12px",
-  "--table-padding": "4px",
+  "--header-logo-width": "210px",
+  "--header-logo-alignment": "left",
   "--header-text-alignment": "right",
+  "--print-accent-color": "#202a5a",
   "--header-name-font-size": "12px",
   "--header-details-font-size": "10px",
+  "--global-font-size": "12px",
+  "--table-padding": "5px",
   "--client-block-left-offset": "0px",
-  "--metadata-block-right-offset": "0px"
+  "--metadata-block-right-offset": "0px",
+  "paperSize": "A4",
+  "pageMarginTop": "8mm",
+  "pageMarginRight": "10mm",
+  "pageMarginBottom": "10mm",
+  "pageMarginLeft": "10mm",
+  "showBankDetails": true,
+  "showTermsAndConditions": true,
+  "showStampSignature": true,
+  "showDefectReference": true,
+  "showTvaLine": true
 }

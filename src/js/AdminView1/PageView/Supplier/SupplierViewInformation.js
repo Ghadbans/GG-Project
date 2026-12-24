@@ -60,6 +60,7 @@ import { saveAs } from 'file-saver';
 import { useIsMobile } from '../../../utils/isMobile';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 
 const palette = ['blue', 'red', 'orange'];
 const EditTooltip = styled(({ className, ...props }) => (
@@ -411,10 +412,11 @@ function SupplierViewInformation() {
     navigate('/')
   }
 
+  const { buildPrintPageStyle } = useLayoutConfig();
   const componentRef = useRef(null);
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
     onAfterPrint: () => {
       setAnchorEl(null);
     }
@@ -940,7 +942,7 @@ function SupplierViewInformation() {
   const handlePrintStatement = useReactToPrint({
     content: () => statementPrintRef.current,
     documentTitle: `Statement - ${StoreName || 'Supplier'}`,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
 
   // Rule 196: Dedicated unclipped multi-page A4 print handler (all groups auto-expanded) & Excel export for ITEM-SUMMARY
@@ -948,17 +950,16 @@ function SupplierViewInformation() {
   const handlePrintItemSummary = useReactToPrint({
     content: () => itemSummaryPrintRef.current,
     documentTitle: `Item Summary - ${StoreName || 'Supplier'}`,
-    pageStyle: `
-      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }
-      @media print {
-        html, body { height: auto !important; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    pageStyle: buildPrintPageStyle({
+      extraCss: `
+        html, body { height: auto !important; overflow: visible !important; }
         .item-summary-print-root, .item-summary-print-root * { max-height: none !important; overflow: visible !important; }
         .item-summary-print-root thead { display: table-header-group; }
         .item-summary-print-root tr { page-break-inside: avoid; break-inside: avoid; }
         .item-summary-print-group-header { page-break-after: avoid; break-after: avoid; }
         .no-print { display: none !important; }
-      }
-    `,
+      `,
+    }),
   });
 
   const handleExportItemSummaryExcel = async () => {

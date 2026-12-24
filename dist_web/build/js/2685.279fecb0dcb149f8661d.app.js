@@ -125,6 +125,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(40301);
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(61296);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(99076);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -139,6 +140,7 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -321,13 +323,16 @@ function TechnicianDailyReportView() {
     _useState24 = _slicedToArray(_useState23, 2),
     deleting = _useState24[0],
     setDeleting = _useState24[1];
-
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .Ay)(),
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   // Always-mounted printable ref (Rule 197: never inside conditional Dialog/TabPanel)
   var printRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
   var triggerPrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_4__.useReactToPrint)({
     content: () => printRef.current,
     documentTitle: printTargets.length === 1 ? "Technician-Daily-Report-".concat(printTargets[0].reportCode) : "Technician-Daily-Reports-".concat(dayjs__WEBPACK_IMPORTED_MODULE_3___default()().format('YYYY-MM-DD')),
-    pageStyle: "\n      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }\n      @media print {\n        body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n        .tdr-print-root { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }\n        .tdr-print-card { page-break-inside: avoid !important; break-inside: avoid !important; }\n        .tdr-print-entry { page-break-inside: avoid !important; break-inside: avoid !important; }\n      }\n    "
+    pageStyle: buildPrintPageStyle({
+      extraCss: "\n        .tdr-print-root { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }\n        .tdr-print-card { page-break-inside: avoid !important; break-inside: avoid !important; }\n        .tdr-print-entry { page-break-inside: avoid !important; break-inside: avoid !important; }\n      "
+    })
   });
 
   // Hydrate Redux user if needed

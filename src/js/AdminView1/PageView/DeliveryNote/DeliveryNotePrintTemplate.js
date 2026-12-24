@@ -1,9 +1,14 @@
 import React from 'react';
 import dayjs from 'dayjs';
 import PrintHeader from '../../../component/PrintHeader';
+import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 
 const DeliveryNotePrintTemplate = React.forwardRef(({ deliveryNote }, ref) => {
+  const { config } = useLayoutConfig();
   if (!deliveryNote) return null;
+  const accentColor = config['--print-accent-color'] || '#202a5a';
+  const baseFontSize = config['--global-font-size'] || '12px';
 
   const checkedItems = (deliveryNote.itemsQtyArray || []).filter(
     (item) => item && item.checked !== false && Number(item.deliverQty ?? item.newItemOut ?? 0) > 0
@@ -41,7 +46,7 @@ const DeliveryNotePrintTemplate = React.forwardRef(({ deliveryNote }, ref) => {
         backgroundColor: '#ffffff',
         color: '#1e293b',
         fontFamily: 'Arial, Helvetica, sans-serif',
-        fontSize: '12px',
+        fontSize: baseFontSize,
         lineHeight: 1.45,
         minHeight: '260mm',
         display: 'flex',
@@ -57,7 +62,7 @@ const DeliveryNotePrintTemplate = React.forwardRef(({ deliveryNote }, ref) => {
         {/* Navy Title Banner */}
         <div
           style={{
-            backgroundColor: '#202a5a',
+            backgroundColor: accentColor,
             color: '#ffffff',
             padding: '8px 14px',
             borderRadius: '4px',
@@ -273,91 +278,84 @@ const DeliveryNotePrintTemplate = React.forwardRef(({ deliveryNote }, ref) => {
 
       {/* 3-Box Signature Footer */}
       <div style={{ marginTop: '24px' }}>
-        <div
-          style={{
-            fontSize: '11px',
-            color: '#475569',
-            marginBottom: '12px',
-            fontStyle: 'italic'
-          }}
-        >
-          Received the above goods in good order and condition. / Reçu les marchandises ci-dessus en bon état.
-        </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr 1fr',
-            gap: '16px'
-          }}
-        >
-          <div
-            style={{
-              border: '1px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '10px',
-              minHeight: '88px'
-            }}
-          >
-            <div style={{ fontWeight: 700, fontSize: '11px', color: '#202a5a' }}>
-              Prepared By (Store)
+        {config.showStampSignature !== false && (
+          <>
+            <div
+              style={{
+                fontSize: '11px',
+                color: '#475569',
+                marginBottom: '12px',
+                fontStyle: 'italic'
+              }}
+            >
+              Received the above goods in good order and condition. / Reçu les marchandises ci-dessus en bon état.
             </div>
-            <div style={{ fontSize: '11px', color: '#475569', marginTop: '4px' }}>
-              {deliveryNote.Create?.person || ''}
-            </div>
-            <div style={{ marginTop: '32px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
-              Name & Signature
-            </div>
-          </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr 1fr',
+                gap: '16px'
+              }}
+            >
+              <div
+                style={{
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '6px',
+                  padding: '10px',
+                  minHeight: '88px'
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '11px', color: accentColor }}>
+                  Prepared By (Store)
+                </div>
+                <div style={{ fontSize: '11px', color: '#475569', marginTop: '4px' }}>
+                  {deliveryNote.Create?.person || ''}
+                </div>
+                <div style={{ marginTop: '32px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
+                  Name & Signature
+                </div>
+              </div>
 
-          <div
-            style={{
-              border: '1px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '10px',
-              minHeight: '88px'
-            }}
-          >
-            <div style={{ fontWeight: 700, fontSize: '11px', color: '#202a5a' }}>
-              Driver / Carrier
-            </div>
-            <div style={{ fontSize: '11px', color: '#475569', marginTop: '4px' }}>
-              {deliveryNote.driverName || ''}
-            </div>
-            <div style={{ marginTop: '32px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
-              Name & Signature
-            </div>
-          </div>
+              <div
+                style={{
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '6px',
+                  padding: '10px',
+                  minHeight: '88px'
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '11px', color: accentColor }}>
+                  Driver / Carrier
+                </div>
+                <div style={{ fontSize: '11px', color: '#475569', marginTop: '4px' }}>
+                  {deliveryNote.driverName || ''}
+                </div>
+                <div style={{ marginTop: '32px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
+                  Name & Signature
+                </div>
+              </div>
 
-          <div
-            style={{
-              border: '1px solid #cbd5e1',
-              borderRadius: '6px',
-              padding: '10px',
-              minHeight: '88px'
-            }}
-          >
-            <div style={{ fontWeight: 700, fontSize: '11px', color: '#202a5a' }}>
-              Received By (Client)
+              <div
+                style={{
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '6px',
+                  padding: '10px',
+                  minHeight: '88px'
+                }}
+              >
+                <div style={{ fontWeight: 700, fontSize: '11px', color: accentColor }}>
+                  Received By (Client)
+                </div>
+                <div style={{ marginTop: '46px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
+                  Client Name, Signature, Stamp & Date
+                </div>
+              </div>
             </div>
-            <div style={{ marginTop: '46px', borderTop: '1px dashed #94a3b8', paddingTop: '4px', fontSize: '10px' }}>
-              Client Name, Signature, Stamp & Date
-            </div>
-          </div>
-        </div>
+          </>
+        )}
 
         {/* Contact Footer */}
-        <div
-          style={{
-            marginTop: '16px',
-            paddingTop: '8px',
-            borderTop: '1px solid #cbd5e1',
-            textAlign: 'center',
-            fontSize: '10px',
-            color: '#64748b'
-          }}
-        >
-          contact@globalgate.sarl &nbsp;&nbsp;|&nbsp;&nbsp; +243 827 722 222 &nbsp;&nbsp;|&nbsp;&nbsp; www.GlobalGate.sarl
-        </div>
+        <PrintFooter branchId={deliveryNote.branchId} />
       </div>
     </div>
   );

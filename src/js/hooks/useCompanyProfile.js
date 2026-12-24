@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react';
-import axios from 'axios';
-import { cachedGet } from '../utils/apiCache';
+import { useState, useEffect, useCallback } from 'react';
+import { cachedGet, invalidateCache } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
+import { normalizeImageSrc } from '../utils/imageSrcUtils';
+
+const COMPANY_PROFILE_EVENT = 'gg-company-profile-updated';
 
 const DEFAULT_HQ_DETAILS = {
   companyName: 'GLOBAL GATE SARL',
@@ -20,16 +22,18 @@ const DEFAULT_HQ_DETAILS = {
   termsCondition: 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.'
 };
 
+export function broadcastCompanyProfileUpdated(profile) {
+  invalidateCache('/companyProfile');
+  window.dispatchEvent(new CustomEvent(COMPANY_PROFILE_EVENT, { detail: profile || null }));
+}
+
 const useCompanyProfile = () => {
   const [profileData, setProfileData] = useState(DEFAULT_HQ_DETAILS);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    fetchProfile();
-  }, []);
-
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async (force = false) => {
     try {
+      if (force) invalidateCache('/companyProfile');
       const res = await cachedGet(`${ENDPOINT_URL}/companyProfile`);
       if (res.data && res.data.data && res.data.data.length > 0) {
         setProfileData(res.data?.data?.[0]);
@@ -39,15 +43,31 @@ const useCompanyProfile = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchProfile();
+  }, [fetchProfile]);
+
+  useEffect(() => {
+    const handleUpdate = (e) => {
+      if (e?.detail && typeof e.detail === 'object') {
+        setProfileData(e.detail);
+      } else {
+        fetchProfile(true);
+      }
+    };
+    window.addEventListener(COMPANY_PROFILE_EVENT, handleUpdate);
+    return () => window.removeEventListener(COMPANY_PROFILE_EVENT, handleUpdate);
+  }, [fetchProfile]);
 
   const getBranchDetails = (branchId) => {
     const base = profileData || DEFAULT_HQ_DETAILS;
 
-    // Default to HQ details (root fields of the profile)
+    const cleanHqLogo = normalizeImageSrc(base.logo);
     const hqDetails = {
       companyName: base.companyName || DEFAULT_HQ_DETAILS.companyName,
-      logo: base.logo,
+      logo: cleanHqLogo,
       rccm: base.rccm || DEFAULT_HQ_DETAILS.rccm,
       natId: base.natId || DEFAULT_HQ_DETAILS.natId,
       address: base.address || DEFAULT_HQ_DETAILS.address,
@@ -61,15 +81,16 @@ const useCompanyProfile = () => {
       bankAccount: base.bankAccount || DEFAULT_HQ_DETAILS.bankAccount,
       codeSwift: base.codeSwift || DEFAULT_HQ_DETAILS.codeSwift,
       termsCondition: base.termsCondition || DEFAULT_HQ_DETAILS.termsCondition,
+      layoutConfig: base.layoutConfig || {},
     };
 
-    // If a specific branch is requested (and it's not HQ explicitly), look it up
     if (branchId && branchId !== 'HQ' && base.branches) {
-      const branch = base.branches.find(b => b.branchId === branchId);
+      const branch = base.branches.find((b) => b.branchId === branchId);
       if (branch) {
+        const cleanBranchLogo = normalizeImageSrc(branch.logo);
         return {
           companyName: branch.companyName || hqDetails.companyName,
-          logo: branch.logo || hqDetails.logo,
+          logo: cleanBranchLogo || hqDetails.logo,
           rccm: branch.rccm || hqDetails.rccm,
           natId: branch.natId || hqDetails.natId,
           address: branch.address || hqDetails.address,
@@ -83,6 +104,7 @@ const useCompanyProfile = () => {
           bankAccount: hqDetails.bankAccount,
           codeSwift: hqDetails.codeSwift,
           termsCondition: hqDetails.termsCondition,
+          layoutConfig: hqDetails.layoutConfig,
         };
       }
     }

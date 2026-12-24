@@ -42,6 +42,7 @@ import NotificationVIewInfo from './NotificationVIewInfo';
 import { useReactToPrint } from 'react-to-print';
 import PrintHeader from '../component/PrintHeader';
 import PrintFooter from '../component/PrintFooter';
+import useLayoutConfig from '../hooks/useLayoutConfig';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { confirmAction, notifyError, notifyWarning } from '../utils/nonBlockingDialog';
@@ -876,10 +877,11 @@ function ItemPurchaseViewAdmin() {
       )
     },
   ]
+  const { config: layoutConfig, buildPrintPageStyle } = useLayoutConfig();
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
 
   return (
@@ -1217,7 +1219,7 @@ function ItemPurchaseViewAdmin() {
                                     </Grid>
                                   </Grid>
                                 </Box>
-                                {returnedUSD > 0 && (
+                                {returnedUSD > 0 && layoutConfig.showStampSignature !== false && (
                                   <Box sx={{ mt: 4, pt: 2, borderTop: '1px dashed #cbd5e1', pageBreakInside: 'avoid' }}>
                                     <Grid container spacing={4}>
                                       <Grid item xs={6}>

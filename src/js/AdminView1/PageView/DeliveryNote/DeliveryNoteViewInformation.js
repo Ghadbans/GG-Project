@@ -27,6 +27,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import { useReactToPrint } from 'react-to-print';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import axios from 'axios';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
@@ -154,13 +155,14 @@ function DeliveryNoteViewInformation() {
     if (id) fetchData();
   }, [id]);
 
+  const { buildPrintPageStyle } = useLayoutConfig();
   const printRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => printRef.current,
     documentTitle: deliveryNote
       ? `${deliveryNote.deliveryName || 'DN'} - ${deliveryNote.customerName?.customerName || ''}`
       : 'DeliveryNote',
-    pageStyle: `@page { size: A4 portrait; margin: 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`
+    pageStyle: buildPrintPageStyle()
   });
 
   const handleMarkDelivered = async () => {

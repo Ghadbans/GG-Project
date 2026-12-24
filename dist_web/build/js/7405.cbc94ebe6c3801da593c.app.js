@@ -538,8 +538,9 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .Ay
 });
 function PaymentInformationView() {
   var _user$data, _payment$filter, _user$data2;
-  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)(),
-    config = _useLayoutConfig.config;
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .Ay)(),
+    config = _useLayoutConfig.config,
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_33__/* .useNavigate */ .Zp)();
@@ -774,7 +775,7 @@ function PaymentInformationView() {
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_3__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_45__.useReactToPrint)({
     content: () => componentRef.current,
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   var handleOpenPrint = () => {
     handlePrint();

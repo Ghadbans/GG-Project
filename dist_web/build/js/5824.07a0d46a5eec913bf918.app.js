@@ -1334,9 +1334,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_59___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_59__);
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(61296);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(8659);
-/* harmony import */ var _mui_icons_material_VisibilityOutlined__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(44379);
-/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(46542);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(99076);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(8659);
+/* harmony import */ var _mui_icons_material_VisibilityOutlined__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(44379);
+/* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(46542);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
@@ -1359,6 +1360,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -2146,7 +2148,7 @@ function ItemPurchaseViewAdmin() {
         }
       } catch (error) {
         console.error('Error deleting item purchase:', error);
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .notifyWarning */ .KQ)('Failed to delete item purchase. Please check the console for details.');
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__/* .notifyWarning */ .KQ)('Failed to delete item purchase. Please check the console for details.');
       } finally {
         handleCloseReasonDelete();
       }
@@ -2239,7 +2241,7 @@ function ItemPurchaseViewAdmin() {
 
         // VALIDATION: Prevent payment from exceeding remaining balance after supplier returns (allow $0.05 float tolerance)
         if (currentPaidUSD + thisPaymentTotalUSD > netTotalWithTax + 0.05) {
-          (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .notifyWarning */ .KQ)("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
+          (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__/* .notifyWarning */ .KQ)("Error: Payment amount cannot exceed the remaining balance of this Item Purchase.");
           setLoading(false);
           return;
         }
@@ -2274,7 +2276,7 @@ function ItemPurchaseViewAdmin() {
         handleDeleteOpenLoading();
       } catch (error) {
         console.error('Error saving payment:', error);
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .notifyError */ .UG)('Failed to save payment.');
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__/* .notifyError */ .UG)('Failed to save payment.');
       } finally {
         setLoading(false);
       }
@@ -2285,7 +2287,7 @@ function ItemPurchaseViewAdmin() {
   }();
   var handleDeletePayment = /*#__PURE__*/function () {
     var _ref21 = _asyncToGenerator(function* (paymentId) {
-      if (!(yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .confirmAction */ .fN)('Are you sure you want to delete this payment record?'))) return;
+      if (!(yield (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__/* .confirmAction */ .fN)('Are you sure you want to delete this payment record?'))) return;
       setLoading(true);
       try {
         // Fetch latest Item Purchase
@@ -2506,7 +2508,7 @@ function ItemPurchaseViewAdmin() {
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       onClick: () => handleOpenView(params.row._id),
       disabled: PurchaseInfoV.length === 0
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_VisibilityOutlined__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_VisibilityOutlined__WEBPACK_IMPORTED_MODULE_64__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -2545,10 +2547,13 @@ function ItemPurchaseViewAdmin() {
       }
     }))))
   }];
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .Ay)(),
+    layoutConfig = _useLayoutConfig.config,
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_59__.useReactToPrint)({
     content: () => componentRef.current,
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     className: "Homeemployee"
@@ -2778,7 +2783,7 @@ function ItemPurchaseViewAdmin() {
     style: {
       zIndex: 1000
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3227,7 +3232,7 @@ function ItemPurchaseViewAdmin() {
         fontWeight: 'bold',
         color: restUSD > 0 ? '#202a5a' : '#15803d'
       }
-    }, "$", fmt(restUSD))))), returnedUSD > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    }, "$", fmt(restUSD))))), returnedUSD > 0 && layoutConfig.showStampSignature !== false && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
       sx: {
         mt: 4,
         pt: 2,
@@ -3382,7 +3387,7 @@ function ItemPurchaseViewAdmin() {
       var input = document.getElementById('confirmDeleteIP');
       if (input && input.value !== 'DELETE') {
         e.preventDefault();
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_64__/* .notifyWarning */ .KQ)('Please type DELETE to confirm');
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_65__/* .notifyWarning */ .KQ)('Please type DELETE to confirm');
       }
     }
   }, "Confirm Delete Irreversibly")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {

@@ -4448,6 +4448,105 @@ async function runTests() {
     );
   }
 
+  // Group 2bj: Rule 208 — Company Profile Tabs, Fakepath Logo Guard & Layout & Print MongoDB Sync
+  console.log('\n[Group 2bj: Rule 208 — Company Profile Tabs, Fakepath Logo Guard & Layout & Print Sync]');
+  {
+    const { isInvalidFakePath, sanitizeLogoValue, sanitizeCompanyProfilePayload } = require('../server/utils/logoSanitizer');
+    const settingsView208 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/SettingsViewAdmin.js'), 'utf8');
+    const companyProfile208 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/CompanyProfile.js'), 'utf8');
+    const branchMgmt208 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BranchManagement.js'), 'utf8');
+    const layoutMgr208 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/LayoutTemplateManager.js'), 'utf8');
+    const imageSrcUtils208 = fs.readFileSync(path.join(__dirname, '../src/js/utils/imageSrcUtils.js'), 'utf8');
+    const companySchema208 = fs.readFileSync(path.join(__dirname, '../server/model/companyProfileSchema.js'), 'utf8');
+    const routes208 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+
+    // 1. User Profile no longer hosts Layout & Print
+    assert(
+      !settingsView208.includes('LayoutTemplateManager') &&
+        !settingsView208.includes('Layout & Print') &&
+        settingsView208.includes('/auth/passwordreset') &&
+        settingsView208.includes('/download/windows') &&
+        settingsView208.includes('/download/android'),
+      'SettingsViewAdmin.js (User Profile) removes Layout & Print tab and keeps personal info, password change, and Windows/Android downloads'
+    );
+
+    // 2. Company Profile hosts modern 3-tab hub (COMPANY INFO, BRANCHES, LAYOUT & PRINT) with standard top bar
+    assert(
+      companyProfile208.includes('COMPANY INFO') &&
+        companyProfile208.includes('BRANCHES') &&
+        companyProfile208.includes('LAYOUT & PRINT') &&
+        companyProfile208.includes('LayoutTemplateManager') &&
+        companyProfile208.includes('BranchSwitcher') &&
+        !companyProfile208.includes('Type here...') &&
+        !companyProfile208.includes('User Name'),
+      'CompanyProfile.js uses standard top bar (BranchSwitcher) and 3 modern tabs (COMPANY INFO, BRANCHES, LAYOUT & PRINT)'
+    );
+
+    // 3. Logo sanitizer rejects C:\fakepath\ and preserves valid base64 data URLs
+    const fakeWinPath = 'C:\\fakepath\\GG Logo1.png';
+    const validPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+    const sanitizedPayload = sanitizeCompanyProfilePayload({
+      companyName: 'GLOBAL GATE SARL',
+      logo: fakeWinPath,
+      branches: [{ branchId: 'GGLUB', logo: fakeWinPath }, { branchId: 'HQ', logo: validPng }],
+    });
+    assert(
+      isInvalidFakePath(fakeWinPath) === true &&
+        sanitizeLogoValue(fakeWinPath) === '' &&
+        sanitizeLogoValue(validPng) === validPng &&
+        sanitizedPayload.logo === '' &&
+        sanitizedPayload.branches[0].logo === '' &&
+        sanitizedPayload.branches[1].logo === validPng,
+      'server/utils/logoSanitizer.js rejects C:\\fakepath\\GG Logo1.png and preserves valid data:image/... base64 logos'
+    );
+    assert(
+      imageSrcUtils208.includes('isInvalidFakePath') &&
+        imageSrcUtils208.includes('compressLogoFile') &&
+        companyProfile208.includes('compressLogoFile') &&
+        branchMgmt208.includes('compressLogoFile'),
+      'Frontend imageSrcUtils.js, CompanyProfile.js, and BranchManagement.js guard fakepaths and compress uploaded logos'
+    );
+
+    // 4. Backend MongoDB persistence for Layout & Print settings
+    assert(
+      companySchema208.includes('layoutConfig') &&
+        routes208.includes('/companyProfile/layout-config') &&
+        routes208.includes('sanitizeCompanyProfilePayload') &&
+        routes208.includes('sanitizeCompanyProfileDoc'),
+      'companyProfileSchema.js and Routes.js persist layoutConfig in MongoDB and sanitize logos on read/write'
+    );
+
+    // 5. All 11 printable modules covered in LayoutTemplateManager preview & wired to useLayoutConfig
+    const requiredPreviews = ['Invoice', 'Quotation', 'Payment Slip', 'Item Purchase (IP-)', 'Supplier Return (R-)', 'Delivery Note (DN-)', 'Maintenance (M-)', 'Inspection (IR-)', 'Tech Daily (TDR-)', 'Supplier Statement', 'Payroll Slip'];
+    assert(
+      requiredPreviews.every((lbl) => layoutMgr208.includes(lbl)),
+      'LayoutTemplateManager.js includes live previews for all 11 printable modules'
+    );
+    const printableModuleFiles = [
+      'src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js',
+      'src/js/AdminView1/PageView/EstimateView/EstimateViewAdminAll.js',
+      'src/js/AdminView1/PageView/Payment/PaymentInformationView.js',
+      'src/js/AdminView1/ItemPurchaseViewAdmin.js',
+      'src/js/AdminView1/ItemReturnAdminView.js',
+      'src/js/AdminView1/PageView/DeliveryNote/DeliveryNoteViewInformation.js',
+      'src/js/AdminView1/PageView/MaintenanceView/MaintenanceViewInformation.js',
+      'src/js/AdminView1/PageView/MaintenanceOrder/MaintenanceOrderViewInformation.js',
+      'src/js/AdminView1/PageView/InspectionReport/InspectionReportPrintView.js',
+      'src/js/AdminView1/PageView/TechnicianDailyReport/TechnicianDailyReportView.js',
+      'src/js/AdminView1/PageView/Supplier/SupplierViewInformation.js',
+      'src/js/AdminView1/PageView/PayRoll/PayRollViewInformation.js',
+      'src/js/AdminView1/PageView/PayRoll/PrintPayRoll.js',
+    ];
+    const missingWiring = printableModuleFiles.filter((rel) => {
+      const content = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
+      return !content.includes('useLayoutConfig');
+    });
+    assert(
+      missingWiring.length === 0,
+      `All 11 printable modules wire useLayoutConfig (${missingWiring.length ? 'missing: ' + missingWiring.join(', ') : '13/13 files wired'})`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

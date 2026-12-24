@@ -1,18 +1,47 @@
-import React, { useState } from 'react';
-import { Tabs, Tab, Box } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import {
+  Tabs,
+  Tab,
+  Box,
+  Typography,
+  Switch,
+  FormControlLabel,
+  Button,
+  Divider,
+  Chip,
+  TextField,
+  Grid,
+  Paper,
+  Alert,
+  CircularProgress,
+} from '@mui/material';
+import RestartAltIcon from '@mui/icons-material/RestartAlt';
+import SaveIcon from '@mui/icons-material/Save';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { toast } from 'react-toastify';
 import useLayoutConfig from '../../../hooks/useLayoutConfig';
+import useCompanyProfile from '../../../hooks/useCompanyProfile';
 import defaultConfig from '../../../config/layout-config.json';
-import Image from '../../../img/images.png';
+import PrintHeader from '../../../component/PrintHeader';
+import PrintFooter from '../../../component/PrintFooter';
 
-const sliders = [
+const ACCENT_PRESETS = [
+  { label: 'Global Gate Navy', color: '#202a5a' },
+  { label: 'Indigo Primary', color: '#30368a' },
+  { label: 'Corporate Slate', color: '#1e293b' },
+  { label: 'Emerald Tech', color: '#0f766e' },
+  { label: 'Crimson Executive', color: '#991b1b' },
+];
+
+const SLIDERS = [
   {
     key: '--header-logo-width',
     label: 'Header Logo Width',
     unit: 'px',
     min: 80,
-    max: 450,
+    max: 420,
     step: 5,
-    description: 'Controls the logo size in Payment slips, Invoices, Dashboard reports, and Maintenance views.'
+    description: 'Controls logo width across all document headers.',
   },
   {
     key: '--header-name-font-size',
@@ -21,57 +50,77 @@ const sliders = [
     min: 8,
     max: 18,
     step: 1,
-    description: 'Font size of the bold company name (GLOBAL GATE SARL) in all document headers.'
+    description: 'Bold company name size in document headers.',
   },
   {
     key: '--header-details-font-size',
     label: 'Company Details Font Size',
     unit: 'px',
     min: 8,
-    max: 16,
+    max: 15,
     step: 1,
-    description: 'Font size of the company details (RCCM, ID NAT, Address) beneath the company name.'
+    description: 'RCCM, ID NAT, and address font size.',
   },
   {
     key: '--global-font-size',
     label: 'Document Base Font Size',
     unit: 'px',
     min: 8,
-    max: 18,
+    max: 16,
     step: 1,
-    description: 'Base font size for all document/invoice/payment detail panels.'
+    description: 'Base font size for tables and body details.',
   },
   {
     key: '--table-padding',
     label: 'Table Cell Padding',
     unit: 'px',
-    min: 1,
-    max: 20,
+    min: 2,
+    max: 14,
     step: 1,
-    description: 'Controls spacing inside table cells across document views.'
+    description: 'Inner spacing inside line-item tables.',
   },
 ];
 
-const parsePx = (val) => parseInt(String(val).replace('px', ''), 10) || 0;
+const PREVIEW_MODULES = [
+  { id: 'invoice', label: 'Invoice' },
+  { id: 'quotation', label: 'Quotation' },
+  { id: 'payment', label: 'Payment Slip' },
+  { id: 'itemPurchase', label: 'Item Purchase (IP-)' },
+  { id: 'supplierReturn', label: 'Supplier Return (R-)' },
+  { id: 'deliveryNote', label: 'Delivery Note (DN-)' },
+  { id: 'maintenance', label: 'Maintenance (M-)' },
+  { id: 'inspection', label: 'Inspection (IR-)' },
+  { id: 'tdr', label: 'Tech Daily (TDR-)' },
+  { id: 'supplierStatement', label: 'Supplier Statement' },
+  { id: 'payroll', label: 'Payroll Slip' },
+];
 
-function LiveDocumentPreview({ localConfig, setLocalConfig, setSaved }) {
+const parsePx = (val, fallback = 0) => {
+  const n = parseInt(String(val || '').replace(/[^0-9-]/g, ''), 10);
+  return Number.isNaN(n) ? fallback : n;
+};
+
+function LiveDocumentPreview({ localConfig, setLocalConfig, setSaved, branchInfo }) {
   const [tabIndex, setTabIndex] = useState(0);
   const [dragState, setDragState] = useState({ dragging: null, startX: 0, startOffset: 0 });
 
-  const logoWidth = parsePx(localConfig['--header-logo-width']);
-  const nameFontSize = parsePx(localConfig['--header-name-font-size']);
-  const textAlign = localConfig['--header-text-alignment'] || 'right';
-  const globalFontSize = parsePx(localConfig['--global-font-size']);
-  const tablePadding = parsePx(localConfig['--table-padding']);
-
-  const detailsFontSize = parsePx(localConfig['--header-details-font-size']) || 10;
+  const globalFontSize = parsePx(localConfig['--global-font-size'], 12);
+  const tablePadding = parsePx(localConfig['--table-padding'], 5);
+  const accentColor = localConfig['--print-accent-color'] || '#202a5a';
+  const paperSize = localConfig.paperSize || 'A4';
+  const showBank = localConfig.showBankDetails !== false;
+  const showTerms = localConfig.showTermsAndConditions !== false;
+  const showStamp = localConfig.showStampSignature !== false;
+  const showDefect = localConfig.showDefectReference !== false;
+  const showTva = localConfig.showTvaLine !== false;
 
   const handleMouseDown = (e, block) => {
     e.preventDefault();
     const currentOffset = parsePx(
       block === 'client'
         ? localConfig['--client-block-left-offset']
-        : localConfig['--metadata-block-right-offset']
+        : localConfig['--metadata-block-right-offset'],
+      0
     );
     setDragState({ dragging: block, startX: e.clientX, startOffset: currentOffset });
   };
@@ -79,13 +128,10 @@ function LiveDocumentPreview({ localConfig, setLocalConfig, setSaved }) {
   const handleMouseMove = (e) => {
     if (!dragState.dragging) return;
     const deltaX = e.clientX - dragState.startX;
-    
     if (dragState.dragging === 'client') {
-      const newOffset = dragState.startOffset + deltaX;
-      setLocalConfig(prev => ({ ...prev, '--client-block-left-offset': `${newOffset}px` }));
+      setLocalConfig((prev) => ({ ...prev, '--client-block-left-offset': `${dragState.startOffset + deltaX}px` }));
     } else {
-      const newOffset = dragState.startOffset - deltaX;
-      setLocalConfig(prev => ({ ...prev, '--metadata-block-right-offset': `${newOffset}px` }));
+      setLocalConfig((prev) => ({ ...prev, '--metadata-block-right-offset': `${dragState.startOffset - deltaX}px` }));
     }
     setSaved(false);
   };
@@ -96,303 +142,833 @@ function LiveDocumentPreview({ localConfig, setLocalConfig, setSaved }) {
     }
   };
 
-  const renderHeader = (title) => (
-    <>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: '10px' }}>
-        <div>
-          <img  src={Image}
-            alt="Company Logo"
-            style={{ maxHeight: '80px', maxWidth: `${logoWidth}px`, objectFit: 'contain', margin: 0 }}
-          />
+  const activeModule = PREVIEW_MODULES[tabIndex]?.id || 'invoice';
+
+  const cellStyle = {
+    padding: `${tablePadding}px`,
+    border: '1px solid #cbd5e1',
+    fontSize: `${globalFontSize}px`,
+  };
+
+  const thStyle = {
+    ...cellStyle,
+    backgroundColor: `${accentColor}15`,
+    color: accentColor,
+    fontWeight: 700,
+  };
+
+  const renderBanner = (title, code, date = '24/12/2026') => (
+    <div
+      style={{
+        backgroundColor: accentColor,
+        color: '#ffffff',
+        padding: '6px 12px',
+        borderRadius: '4px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        margin: '8px 0 10px',
+      }}
+    >
+      <span style={{ fontWeight: 800, fontSize: `${Math.max(globalFontSize + 1, 12)}px`, letterSpacing: '0.4px' }}>
+        {title}
+      </span>
+      <span style={{ fontWeight: 600, fontSize: `${Math.max(globalFontSize - 1, 10)}px` }}>
+        {code} &nbsp;|&nbsp; {date}
+      </span>
+    </div>
+  );
+
+  const renderDraggableHeaderMeta = (leftLabel, leftTitle, rows) => (
+    <section
+      style={{
+        width: '100%',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        marginBottom: '10px',
+        fontSize: `${globalFontSize}px`,
+      }}
+    >
+      <address
+        onMouseDown={(e) => handleMouseDown(e, 'client')}
+        title="Drag horizontally to adjust client block offset"
+        style={{
+          marginLeft: localConfig['--client-block-left-offset'] || '0px',
+          lineHeight: 1.35,
+          minWidth: '180px',
+          cursor: 'ew-resize',
+          fontStyle: 'normal',
+        }}
+      >
+        <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase' }}>{leftLabel}</div>
+        <div style={{ fontWeight: 700, fontSize: `${globalFontSize + 2}px` }}>{leftTitle}</div>
+        <div style={{ fontSize: `${Math.max(globalFontSize - 1, 9)}px`, color: '#475569' }}>
+          SALONGO AV., KOLWEZI, DRC
         </div>
-        <address style={{ textAlign: textAlign, fontStyle: 'normal', margin: 0, lineHeight: 1.5 }}>
-          <p style={{ fontWeight: 'bold', margin: '0 0 2px', fontSize: `${nameFontSize}px` }}>GLOBAL GATE SARL</p>
-          <p style={{ fontWeight: 'normal', margin: 0, fontSize: `${detailsFontSize}px`, lineHeight: 1.4 }}>
-            RCCM CD/KWZ/RCCM/22-B-00317 <br />
-            ID NAT 14-H5300N11179P <br />
-            AVENUE SALONGO Q/INDUSTRIEL C/MANIKA <br />
-            KOLWEZI LUALABA <br />
-            DR CONGO
-          </p>
-        </address>
+      </address>
+      <div
+        onMouseDown={(e) => handleMouseDown(e, 'metadata')}
+        title="Drag horizontally to adjust metadata block offset"
+        style={{
+          marginLeft: 'auto',
+          marginRight: localConfig['--metadata-block-right-offset'] || '0px',
+          cursor: 'ew-resize',
+        }}
+      >
+        <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: '16px', rowGap: '3px' }}>
+          {rows.map(([k, v]) => (
+            <React.Fragment key={k}>
+              <div style={{ fontWeight: 700, color: accentColor }}>{k}</div>
+              <div>{v}</div>
+            </React.Fragment>
+          ))}
+        </div>
       </div>
-      <hr /><p style={{ textAlign: 'center', fontWeight: 'bold', margin: '10px 0' }}>{title}</p>
+    </section>
+  );
+
+  const renderBankAndTerms = () => (
+    <div style={{ marginTop: '10px', fontSize: `${Math.max(globalFontSize - 1, 9.5)}px` }}>
+      {showBank && (
+        <div style={{ backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 4, padding: '6px 10px', marginBottom: '6px' }}>
+          <strong style={{ color: accentColor }}>Bank Details:</strong>{' '}
+          {branchInfo.bankName || 'SOFIBANQUE SA'} | Entitled: {branchInfo.entitled || branchInfo.companyName} | Acct: {branchInfo.bankAccount || '00023233330214247020073'} | SWIFT: {branchInfo.codeSwift || 'SFBXCDKIXXX'}
+        </div>
+      )}
+      {showTerms && (
+        <div style={{ color: '#475569', fontSize: `${Math.max(globalFontSize - 2, 8.5)}px`, lineHeight: 1.35 }}>
+          <strong style={{ color: accentColor }}>Terms &amp; Conditions:</strong>{' '}
+          {(branchInfo.termsCondition || 'Materials sold are neither taken back nor exchanged.').slice(0, 180)}
+        </div>
+      )}
+    </div>
+  );
+
+  const renderStampBlock = (leftTitle = 'Prepared By (Global Gate)', rightTitle = 'Authorized / Client Signature') => {
+    if (!showStamp) return null;
+    return (
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: '24px',
+          marginTop: '14px',
+          paddingTop: '8px',
+          borderTop: '1px dashed #cbd5e1',
+          fontSize: `${Math.max(globalFontSize - 1, 9.5)}px`,
+        }}
+      >
+        <div>
+          <div style={{ fontWeight: 700, color: accentColor, marginBottom: '18px' }}>{leftTitle}</div>
+          <div style={{ borderBottom: '1px solid #94a3b8', width: '80%' }} />
+        </div>
+        <div>
+          <div style={{ fontWeight: 700, color: accentColor, marginBottom: '18px' }}>{rightTitle}</div>
+          <div style={{ borderBottom: '1px solid #94a3b8', width: '80%' }} />
+        </div>
+      </div>
+    );
+  };
+
+  const renderCommercialLines = (docType) => (
+    <>
+      <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: '6px' }}>
+        <thead>
+          <tr>
+            <th style={{ ...thStyle, textAlign: 'left' }}>Description</th>
+            <th style={{ ...thStyle, textAlign: 'center', width: '14%' }}>Qty</th>
+            <th style={{ ...thStyle, textAlign: 'right', width: '18%' }}>Rate</th>
+            <th style={{ ...thStyle, textAlign: 'right', width: '20%' }}>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style={cellStyle}>Industrial Breaker 3P 100A + Installation</td>
+            <td style={{ ...cellStyle, textAlign: 'center' }}>2 PCS</td>
+            <td style={{ ...cellStyle, textAlign: 'right' }}>$250.00</td>
+            <td style={{ ...cellStyle, textAlign: 'right' }}>$500.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px', fontSize: `${globalFontSize}px` }}>
+        <div style={{ minWidth: '210px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0' }}>
+            <span>Sub Total</span>
+            <strong>$500.00</strong>
+          </div>
+          {showTva && (
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#475569' }}>
+              <span>TVA (16%)</span>
+              <span>$80.00</span>
+            </div>
+          )}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              padding: '4px 6px',
+              marginTop: '3px',
+              backgroundColor: accentColor,
+              color: '#fff',
+              borderRadius: '3px',
+              fontWeight: 700,
+            }}
+          >
+            <span>{docType === 'quotation' ? 'Quotation Total' : 'Total Due'}</span>
+            <span>{showTva ? '$580.00' : '$500.00'}</span>
+          </div>
+        </div>
+      </div>
     </>
   );
 
-  const renderTableContent = () => (
-    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: `${globalFontSize}px`, marginTop: '10px', border: '1px solid #DDD' }}>
-      <thead>
-        <tr style={{ backgroundColor: '#e8f7fe' }}>
-          <th style={{ padding: `${tablePadding}px`, textAlign: 'left', border: '1px solid #DDD' }}>Description</th>
-          <th style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>Qty</th>
-          <th style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>Price</th>
-          <th style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style={{ padding: `${tablePadding}px`, border: '1px solid #DDD' }}>Sample Service Retainer</td>
-          <td style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>1</td>
-          <td style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>$500.00</td>
-          <td style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>$500.00</td>
-        </tr>
-      </tbody>
-    </table>
-  );
-
-  return (
-    <div style={{
-      border: '1px solid #ddd',
-      borderRadius: 8,
-      backgroundColor: '#fff',
-      marginBottom: 24,
-      overflow: 'hidden'
-    }}
-      onMouseMove={handleMouseMove}
-      onMouseUp={handleMouseUp}
-      onMouseLeave={handleMouseUp}
-    >
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#f8f9ff' }}>
-        <Tabs value={tabIndex} onChange={(e, val) => setTabIndex(val)} aria-label="preview tabs">
-          <Tab label="Invoice Preview" />
-          <Tab label="Quotation Preview" />
-          <Tab label="Payment Slip Preview" />
-        </Tabs>
-      </Box>
-      <div style={{ padding: '20px', minHeight: '300px' }}>
-        {tabIndex === 0 && (
-          <div style={{ backgroundColor: 'white', padding: '10px', color: 'black' }}>
-            {renderHeader('INVOICE')}
-            <section style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', boxSizing: 'border-box', padding: '0px', marginBottom: '10px' }}>
-              <address 
-                onMouseDown={(e) => handleMouseDown(e, 'client')}
-                style={{ marginLeft: localConfig['--client-block-left-offset'] || '0px', lineHeight: 1.35, width: 'fit-content', minWidth: '200px', cursor: 'ew-resize' }}
-              >
-                <p><span style={{ fontSize: '10px' }}>Bill To</span><br /><span style={{ fontWeight: 'bold', fontSize: '15px' }}>JOHN DOE LLC</span></p>
-              </address>
-              <div 
-                onMouseDown={(e) => handleMouseDown(e, 'metadata')}
-                style={{ marginLeft: 'auto', marginRight: localConfig['--metadata-block-right-offset'] || '0px', width: 'fit-content', display: 'block', marginBottom: '10px', cursor: 'ew-resize' }}
-              >
-                <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: '24px', rowGap: '6px', fontSize: `${globalFontSize}px`, alignContent: 'start', position: 'relative' }}>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Invoice #</div>
-                  <div style={{ textAlign: 'left' }}>INV-000123</div>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Date</div>
-                  <div style={{ textAlign: 'left' }}>17/07/2026</div>
-                </div>
-              </div>
-            </section>
-            {renderTableContent()}
-          </div>
-        )}
-        {tabIndex === 1 && (
-          <div style={{ backgroundColor: 'white', padding: '10px', color: 'black' }}>
-            {renderHeader('QUOTATION')}
-            <section style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', boxSizing: 'border-box', padding: '0px', marginBottom: '10px' }}>
-              <address 
-                onMouseDown={(e) => handleMouseDown(e, 'client')}
-                style={{ marginLeft: localConfig['--client-block-left-offset'] || '0px', lineHeight: 1.35, width: 'fit-content', minWidth: '200px', cursor: 'ew-resize' }}
-              >
-                <p><span style={{ fontSize: '10px' }}>Quotation For</span><br /><span style={{ fontWeight: 'bold', fontSize: '15px' }}>ACME CORP</span></p>
-              </address>
-              <div 
-                onMouseDown={(e) => handleMouseDown(e, 'metadata')}
-                style={{ marginLeft: 'auto', marginRight: localConfig['--metadata-block-right-offset'] || '0px', width: 'fit-content', display: 'block', marginBottom: '10px', cursor: 'ew-resize' }}
-              >
-                <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: '24px', rowGap: '6px', fontSize: `${globalFontSize}px`, alignContent: 'start', position: 'relative' }}>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Quotation #</div>
-                  <div style={{ textAlign: 'left' }}>Q-000456</div>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Date</div>
-                  <div style={{ textAlign: 'left' }}>17/07/2026</div>
-                </div>
-              </div>
-            </section>
-            {renderTableContent()}
-          </div>
-        )}
-        {tabIndex === 2 && (
-          <div style={{ backgroundColor: 'white', padding: '10px', color: 'black' }}>
-            {renderHeader('PAYMENT')}
-            <section style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', boxSizing: 'border-box', padding: '0px', marginBottom: '10px' }}>
-              <address 
-                onMouseDown={(e) => handleMouseDown(e, 'client')}
-                style={{ marginLeft: localConfig['--client-block-left-offset'] || '0px', lineHeight: 1.35, width: 'fit-content', minWidth: '200px', cursor: 'ew-resize' }}
-              >
-                <p>Payment From<br /><span style={{ fontWeight: 'bold' }}>JANE SMITH</span></p>
-              </address>
-              <div 
-                onMouseDown={(e) => handleMouseDown(e, 'metadata')}
-                style={{ marginLeft: 'auto', marginRight: localConfig['--metadata-block-right-offset'] || '0px', width: 'fit-content', display: 'block', marginBottom: '10px', cursor: 'ew-resize' }}
-              >
-                <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', columnGap: '24px', rowGap: '6px', fontSize: `${globalFontSize}px`, alignContent: 'start', position: 'relative' }}>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>PAY #</div>
-                  <div style={{ textAlign: 'left' }}>PAY-000789</div>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Date</div>
-                  <div style={{ textAlign: 'left' }}>17/07/2026</div>
-                  <div style={{ fontWeight: 'bold', textAlign: 'left' }}>Mode</div>
-                  <div style={{ textAlign: 'left' }}>CASH</div>
-                </div>
-              </div>
-            </section>
-            <table style={{ width: '100%', fontSize: `${globalFontSize}px`, marginTop: '10px', border: '1px solid #DDD', borderCollapse: 'collapse' }}>
+  const renderModuleBody = () => {
+    switch (activeModule) {
+      case 'invoice':
+        return (
+          <>
+            {renderBanner('COMMERCIAL INVOICE', 'INV-002610')}
+            {renderDraggableHeaderMeta('Bill To', 'KAMOA COPPER SA', [
+              ['Invoice #', 'INV-002610'],
+              ['Date', '24/12/2026'],
+              ...(showDefect ? [['Defect / Ref', 'ELECTRICAL INSTALLATION']] : []),
+            ])}
+            {renderCommercialLines('invoice')}
+            {renderBankAndTerms()}
+            {renderStampBlock('Authorized Signature (Global Gate)', 'Client Stamp & Signature')}
+          </>
+        );
+      case 'quotation':
+        return (
+          <>
+            {renderBanner('QUOTATION / DEVIS', 'Q-001820')}
+            {renderDraggableHeaderMeta('Quotation For', 'ACME MINING CORP', [
+              ['Quotation #', 'Q-001820'],
+              ['Valid Until', '07/01/2027'],
+              ...(showDefect ? [['Reference', 'SITE GENERATOR OVERHAUL']] : []),
+            ])}
+            {renderCommercialLines('quotation')}
+            {renderBankAndTerms()}
+            {renderStampBlock('Prepared By (Sales)', 'Client Approval')}
+          </>
+        );
+      case 'payment':
+        return (
+          <>
+            {renderBanner('PAYMENT RECEIPT', 'PAY-001245')}
+            {renderDraggableHeaderMeta('Received From', 'KAMOA COPPER SA', [
+              ['Receipt #', 'PAY-001245'],
+              ['Date', '24/12/2026'],
+              ['Mode', 'BANK TRANSFER'],
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
-                <tr style={{ backgroundColor: '#e8f7fe' }}>
-                  <th style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>#</th>
-                  <th style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>Date</th>
-                  <th style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>Amount Paid</th>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Invoice #</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Date</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Amount Paid</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>INV-000123</td>
-                  <td style={{ padding: `${tablePadding}px`, textAlign: 'center', border: '1px solid #DDD' }}>17/07/2026</td>
-                  <td style={{ padding: `${tablePadding}px`, textAlign: 'right', border: '1px solid #DDD' }}>$500.00</td>
+                  <td style={cellStyle}>INV-002610</td>
+                  <td style={{ ...cellStyle, textAlign: 'center' }}>24/12/2026</td>
+                  <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700 }}>$580.00</td>
                 </tr>
               </tbody>
             </table>
-          </div>
-        )}
-      </div>
-    </div>
+            {renderStampBlock('Cashier / Accounts', 'Customer Signature')}
+          </>
+        );
+      case 'itemPurchase':
+        return (
+          <>
+            {renderBanner('ITEM PURCHASE VOUCHER', 'IP-003912')}
+            {renderDraggableHeaderMeta('Supplier', 'ELECTRICITY WORLD SARL', [
+              ['Purchase #', 'IP-003912'],
+              ['Date', '24/12/2026'],
+              ...(showDefect ? [['Reason', 'Warehouse Stock']] : []),
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Item</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Qty</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Unit Cost</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>Cable 4x16mm² Armored</td>
+                  <td style={{ ...cellStyle, textAlign: 'center' }}>100 M</td>
+                  <td style={{ ...cellStyle, textAlign: 'right' }}>$12.00</td>
+                  <td style={{ ...cellStyle, textAlign: 'right' }}>$1,200.00</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Prepared By (Global Gate)', 'Acknowledged By (Supplier)')}
+          </>
+        );
+      case 'supplierReturn':
+        return (
+          <>
+            {renderBanner('SUPPLIER RETURN NOTE', 'R-000758')}
+            {renderDraggableHeaderMeta('Returned To Supplier', 'ELECTRICITY WORLD SARL', [
+              ['Return #', 'R-000758'],
+              ['Linked IP', 'IP-003912'],
+              ['Reason', 'Supplier Return'],
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Returned Item</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Qty</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Credit Deducted</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>Cable 4x16mm² Armored (Damaged Reel)</td>
+                  <td style={{ ...cellStyle, textAlign: 'center' }}>-10 M</td>
+                  <td style={{ ...cellStyle, textAlign: 'right', color: '#dc2626', fontWeight: 700 }}>-$120.00</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Storekeeper (Global Gate)', 'Supplier Representative')}
+          </>
+        );
+      case 'deliveryNote':
+        return (
+          <>
+            {renderBanner('DELIVERY NOTE / BORDEREAU DE LIVRAISON', 'DN-000418')}
+            {renderDraggableHeaderMeta('Deliver To', 'KAMOA COPPER SA', [
+              ['Delivery #', 'DN-000418'],
+              ['Date', '24/12/2026'],
+              ...(showDefect ? [['Ref Invoice', 'INV-002610']] : []),
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'center', width: '10%' }}>#</th>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Item Description</th>
+                  <th style={{ ...thStyle, textAlign: 'center', width: '20%' }}>Delivered Qty</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={{ ...cellStyle, textAlign: 'center' }}>1</td>
+                  <td style={cellStyle}>Industrial Breaker 3P 100A</td>
+                  <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700 }}>2 PCS</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Dispatched By (Global Gate)', 'Received in Good Condition (Client)')}
+          </>
+        );
+      case 'maintenance':
+        return (
+          <>
+            {renderBanner('MAINTENANCE SERVICE ORDER', 'M-001095')}
+            {renderDraggableHeaderMeta('Client / Site', 'TENKE FUNGURUME MINING', [
+              ['Order #', 'M-001095'],
+              ['Technician', 'J. KABONGO'],
+              ...(showDefect ? [['Defect', 'AC Compressor Overheating']] : []),
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Part / Service</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Qty</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>Refrigerant Gas R410A + Service Labor</td>
+                  <td style={{ ...cellStyle, textAlign: 'center' }}>1</td>
+                  <td style={{ ...cellStyle, textAlign: 'right' }}>$320.00</td>
+                </tr>
+              </tbody>
+            </table>
+            {showTerms && (
+              <div style={{ marginTop: 8, fontSize: `${Math.max(globalFontSize - 2, 8.5)}px`, color: '#475569' }}>
+                <strong style={{ color: accentColor }}>Warranty / Terms:</strong> {(branchInfo.termsCondition || '').slice(0, 140)}
+              </div>
+            )}
+            {renderStampBlock('Technician Signature', 'Client Sign-Off')}
+          </>
+        );
+      case 'inspection':
+        return (
+          <>
+            {renderBanner('TECHNICAL INSPECTION REPORT', 'IR-000142')}
+            {renderDraggableHeaderMeta('Inspected Site', 'PALM CENTER BLD', [
+              ['Report #', 'IR-000142'],
+              ['Status', 'COMPLETED'],
+              ...(showDefect ? [['Equipment', '250kVA Standby Generator']] : []),
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Finding / Diagnostic</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Severity</th>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Recommendation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>Low coolant pressure &amp; worn drive belt</td>
+                  <td style={{ ...cellStyle, textAlign: 'center', fontWeight: 700, color: '#d97706' }}>HIGH</td>
+                  <td style={cellStyle}>Replace belt &amp; pressure-test radiator</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Inspecting Engineer', 'Site Manager Approval')}
+          </>
+        );
+      case 'tdr':
+        return (
+          <>
+            {renderBanner('TECHNICIAN DAILY REPORT', 'TDR-0084')}
+            {renderDraggableHeaderMeta('Technician', 'PATRICK MUKENDI', [
+              ['Report #', 'TDR-0084'],
+              ['Date', '24/12/2026'],
+              ['Branch', 'HQ'],
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Linked Job</th>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Work Done</th>
+                  <th style={{ ...thStyle, textAlign: 'center' }}>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>M-001095 (TFM)</td>
+                  <td style={cellStyle}>Completed electrical panel rewiring &amp; insulation test.</td>
+                  <td style={{ ...cellStyle, textAlign: 'center', color: '#16a34a', fontWeight: 700 }}>COMPLETED</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Technician Signature', 'Operations Supervisor')}
+          </>
+        );
+      case 'supplierStatement':
+        return (
+          <>
+            {renderBanner('SUPPLIER STATEMENT OF ACCOUNT', 'STMT-2026')}
+            {renderDraggableHeaderMeta('Supplier', 'ELECTRICITY WORLD SARL', [
+              ['Period', '01/12/2026 - 24/12/2026'],
+              ['Currency', 'USD ($)'],
+            ])}
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ ...thStyle, textAlign: 'left' }}>Ref #</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Purchased</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Paid / Ret</th>
+                  <th style={{ ...thStyle, textAlign: 'right' }}>Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style={cellStyle}>IP-003912</td>
+                  <td style={{ ...cellStyle, textAlign: 'right' }}>$1,200.00</td>
+                  <td style={{ ...cellStyle, textAlign: 'right' }}>$120.00</td>
+                  <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700 }}>$1,080.00</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('Accounts Payable (Global Gate)', 'Supplier Confirmation')}
+          </>
+        );
+      case 'payroll':
+        return (
+          <>
+            {renderBanner('EMPLOYEE SALARY SLIP', 'PR-2026-12')}
+            <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '8px' }}>
+              <tbody>
+                <tr>
+                  <td style={{ ...cellStyle, fontWeight: 700, width: '25%' }}>Employee</td>
+                  <td style={cellStyle}>PATRICK MUKENDI</td>
+                  <td style={{ ...cellStyle, fontWeight: 700, width: '22%' }}>Paid Days</td>
+                  <td style={cellStyle}>26 / 26</td>
+                </tr>
+                <tr>
+                  <td style={{ ...cellStyle, fontWeight: 700 }}>Department</td>
+                  <td style={cellStyle}>TECHNICIAN</td>
+                  <td style={{ ...cellStyle, fontWeight: 700 }}>Net Pay</td>
+                  <td style={{ ...cellStyle, fontWeight: 800, color: accentColor }}>$650.00</td>
+                </tr>
+              </tbody>
+            </table>
+            {renderStampBlock('HR / Finance', 'Employee Signature')}
+          </>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <Paper elevation={0} sx={{ border: '1px solid #cbd5e1', borderRadius: 2.5, overflow: 'hidden', bgcolor: '#fff' }} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp}>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#f8fafc', px: 1 }}>
+        <Tabs
+          value={tabIndex}
+          onChange={(e, val) => setTabIndex(val)}
+          variant="scrollable"
+          scrollButtons="auto"
+          sx={{
+            minHeight: 42,
+            '& .MuiTab-root': { minHeight: 42, fontSize: '0.75rem', fontWeight: 700, textTransform: 'none', px: 1.5 },
+            '& .Mui-selected': { color: `${accentColor} !important` },
+            '& .MuiTabs-indicator': { backgroundColor: accentColor },
+          }}
+        >
+          {PREVIEW_MODULES.map((m) => (
+            <Tab key={m.id} label={m.label} />
+          ))}
+        </Tabs>
+      </Box>
+
+      {/* Paper Canvas Indicator */}
+      <Box sx={{ bgcolor: '#eef2f6', p: 2.5, display: 'flex', justifyContent: 'center' }}>
+        <Box
+          sx={{
+            width: '100%',
+            maxWidth: paperSize === 'A5' ? '520px' : '720px',
+            bgcolor: '#ffffff',
+            boxShadow: '0 4px 16px rgba(15, 23, 42, 0.12)',
+            borderRadius: '4px',
+            p: 2.5,
+            color: '#0f172a',
+            transition: 'max-width 0.25s ease',
+          }}
+        >
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
+            <Chip
+              label={`${paperSize} | Margins: ${localConfig.pageMarginTop || '8mm'} ${localConfig.pageMarginRight || '10mm'} ${localConfig.pageMarginBottom || '10mm'} ${localConfig.pageMarginLeft || '10mm'}`}
+              size="small"
+              sx={{ fontSize: '0.68rem', height: 20, bgcolor: '#f1f5f9', color: '#475569' }}
+            />
+            <Typography variant="caption" color="text.secondary">
+              Live Preview (Real Company Profile)
+            </Typography>
+          </Box>
+          <PrintHeader configOverride={localConfig} />
+          {renderModuleBody()}
+          <PrintFooter configOverride={localConfig} />
+        </Box>
+      </Box>
+    </Paper>
   );
 }
 
 function LayoutTemplateManager() {
-  const { config, setConfigVar, resetConfig } = useLayoutConfig();
+  const { config, saving, saveConfigToServer, resetConfig } = useLayoutConfig();
+  const { getBranchDetails } = useCompanyProfile();
+  const branchInfo = getBranchDetails(localStorage.getItem('selectedBranch') || 'HQ');
 
-  // Local shadow state for the sliders so preview updates live without saving yet
-  const [localConfig, setLocalConfig] = useState({ ...config });
+  const [localConfig, setLocalConfig] = useState({ ...defaultConfig, ...config });
   const [saved, setSaved] = useState(false);
 
-  const handleSlider = (key, rawValue) => {
-    const value = rawValue + 'px';
-    setLocalConfig(prev => ({ ...prev, [key]: value }));
+  useEffect(() => {
+    setLocalConfig({ ...defaultConfig, ...config });
+  }, [config]);
+
+  const updateField = (key, value) => {
+    setLocalConfig((prev) => ({ ...prev, [key]: value }));
     setSaved(false);
   };
 
-  const handleAlignment = (key, value) => {
-    setLocalConfig(prev => ({ ...prev, [key]: value }));
-    setSaved(false);
+  const handleSave = async () => {
+    const result = await saveConfigToServer(localConfig);
+    if (result?.success) {
+      setSaved(true);
+      toast.success('Layout & Print settings saved to company profile and synced across devices!');
+      setTimeout(() => setSaved(false), 3500);
+    } else {
+      toast.error(result?.error || 'Could not save to server; applied locally.');
+    }
   };
 
-  const handleSave = () => {
-    Object.entries(localConfig).forEach(([key, value]) => {
-      setConfigVar(key, value);
-    });
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
-  };
-
-  const handleReset = () => {
+  const handleReset = async () => {
     setLocalConfig({ ...defaultConfig });
-    resetConfig();
+    const result = await resetConfig(true);
+    if (result?.success) {
+      toast.info('Layout & Print settings reset to factory defaults.');
+    }
     setSaved(false);
   };
 
   return (
-    <div style={{ display: 'flex', gap: '24px', alignItems: 'stretch', maxWidth: '100%', padding: '8px 0' }}>
+    <Grid container spacing={3} alignItems="flex-start">
+      {/* Left Column: Controls */}
+      <Grid item xs={12} lg={5}>
+        <Box sx={{ mb: 2 }}>
+          <Typography variant="h6" fontWeight={800} color="#30368a">
+            Layout &amp; Print Template Manager
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            Saved per-company in MongoDB and synced automatically across Web, Desktop (.exe), and Android (.apk) for all 11 printable modules.
+          </Typography>
+        </Box>
 
-      {/* Left Column: Tools (35-40%) */}
-      <div style={{ flex: '0 0 38%', minWidth: '350px' }}>
-        <div style={{ marginBottom: 20 }}>
-          <h3 style={{ margin: '0 0 4px', color: '#30368a', fontSize: 16 }}>Layout &amp; Print Template Manager</h3>
-          <p style={{ margin: 0, fontSize: 12, color: '#666' }}>
-            Adjust these values to control how document headers and tables look across ALL modules —
-            Payment, Invoice, Dashboard Reports, Maintenance, and more. Changes apply instantly.
-            Click <strong>Save &amp; Apply</strong> to persist across sessions.
-          </p>
-        </div>
+        {saved && (
+          <Alert icon={<CheckCircleIcon fontSize="inherit" />} severity="success" sx={{ mb: 2, borderRadius: 2 }}>
+            Template settings saved and applied to all printable modules.
+          </Alert>
+        )}
 
-        {/* Sliders */}
-      {sliders.map(({ key, label, unit, min, max, step, description }) => {
-        const currentPx = parsePx(localConfig[key]);
-        return (
-          <div key={key} style={{ marginBottom: 20, backgroundColor: '#f8f9ff', borderRadius: 8, padding: '12px 16px', border: '1px solid #e8eaf6' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={{ fontWeight: 600, fontSize: 13, color: '#30368a', display: 'block', padding: 0, margin: 0 }}>
-                {label}
-              </label>
-              <span style={{ fontWeight: 700, color: '#30368a', fontSize: 14, minWidth: 52, textAlign: 'right' }}>
-                {currentPx}{unit}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={min}
-              max={max}
-              step={step}
-              value={currentPx}
-              onChange={e => handleSlider(key, Number(e.target.value))}
-              style={{ width: '100%', accentColor: '#30368a', cursor: 'pointer' }}
-            />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#999', marginTop: 2 }}>
-              <span>{min}{unit}</span>
-              <span style={{ fontSize: 11, color: '#888', textAlign: 'center', flex: 1, padding: '0 8px' }}>{description}</span>
-              <span>{max}{unit}</span>
-            </div>
-          </div>
-        );
-      })}
+        {/* Section 1: Branding, Alignment & Accent Color */}
+        <Paper variant="outlined" sx={{ p: 2, mb: 2, borderRadius: 2.5, bgcolor: '#f8fafc' }}>
+          <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+            1. Logo Alignment &amp; Accent Color
+          </Typography>
 
-      {/* Header Text Alignment Dropdown */}
-      <div style={{ marginBottom: 24, backgroundColor: '#f8f9ff', borderRadius: 8, padding: '12px 16px', border: '1px solid #e8eaf6' }}>
-        <label style={{ fontWeight: 600, fontSize: 13, color: '#30368a', display: 'block', marginBottom: 6, padding: 0 }}>
-          Header Text Alignment
-        </label>
-        <div style={{ display: 'flex', gap: 10 }}>
-          {['left', 'center', 'right'].map(align => (
-            <button
-              key={align}
-              onClick={() => handleAlignment('--header-text-alignment', align)}
-              style={{
-                padding: '6px 20px',
-                borderRadius: 6,
-                border: '2px solid',
-                borderColor: localConfig['--header-text-alignment'] === align ? '#30368a' : '#ccc',
-                backgroundColor: localConfig['--header-text-alignment'] === align ? '#30368a' : '#fff',
-                color: localConfig['--header-text-alignment'] === align ? '#fff' : '#555',
-                fontWeight: 600,
-                fontSize: 12,
-                cursor: 'pointer',
-                textTransform: 'capitalize',
-                transition: 'all 0.15s',
-              }}
-            >
-              {align}
-            </button>
-          ))}
-        </div>
-        <p style={{ fontSize: 11, color: '#888', margin: '6px 0 0' }}>
-          Aligns the company name and address block in all document headers.
-        </p>
-      </div>
+          <Box sx={{ mb: 1.5 }}>
+            <Typography variant="caption" fontWeight={700} color="#475569" display="block" sx={{ mb: 0.5 }}>
+              Logo Position
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              {['left', 'center', 'right'].map((align) => (
+                <Button
+                  key={align}
+                  size="small"
+                  variant={localConfig['--header-logo-alignment'] === align ? 'contained' : 'outlined'}
+                  onClick={() => updateField('--header-logo-alignment', align)}
+                  sx={{
+                    flex: 1,
+                    textTransform: 'capitalize',
+                    fontWeight: 700,
+                    bgcolor: localConfig['--header-logo-alignment'] === align ? '#30368a' : '#fff',
+                  }}
+                >
+                  {align}
+                </Button>
+              ))}
+            </Box>
+          </Box>
 
+          <Box sx={{ mb: 1.5 }}>
+            <Typography variant="caption" fontWeight={700} color="#475569" display="block" sx={{ mb: 0.5 }}>
+              Company Text Alignment
+            </Typography>
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              {['left', 'center', 'right'].map((align) => (
+                <Button
+                  key={align}
+                  size="small"
+                  variant={localConfig['--header-text-alignment'] === align ? 'contained' : 'outlined'}
+                  onClick={() => updateField('--header-text-alignment', align)}
+                  sx={{
+                    flex: 1,
+                    textTransform: 'capitalize',
+                    fontWeight: 700,
+                    bgcolor: localConfig['--header-text-alignment'] === align ? '#30368a' : '#fff',
+                  }}
+                >
+                  {align}
+                </Button>
+              ))}
+            </Box>
+          </Box>
 
-      <div style={{ display: 'flex', gap: 16, marginTop: 32 }}>
-        <button
-          onClick={handleReset}
-          style={{ padding: '10px 24px', borderRadius: 8, border: 'none', backgroundColor: '#f5f5f5', color: '#333', fontWeight: 'bold', cursor: 'pointer', flex: 1 }}
-        >
-          Reset Defaults
-        </button>
-        <button
-          onClick={handleSave}
-          style={{ padding: '10px 24px', borderRadius: 8, border: 'none', backgroundColor: saved ? '#4caf50' : '#30368a', color: 'white', fontWeight: 'bold', cursor: 'pointer', flex: 2, transition: 'background-color 0.3s' }}
-        >
-          {saved ? 'Saved!' : 'Save & Apply'}
-        </button>
-      </div>
-    </div>
+          <Box>
+            <Typography variant="caption" fontWeight={700} color="#475569" display="block" sx={{ mb: 0.75 }}>
+              Document Accent Color
+            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
+              {ACCENT_PRESETS.map((preset) => (
+                <Box
+                  key={preset.color}
+                  onClick={() => updateField('--print-accent-color', preset.color)}
+                  title={preset.label}
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: '50%',
+                    bgcolor: preset.color,
+                    cursor: 'pointer',
+                    border: localConfig['--print-accent-color'] === preset.color ? '3px solid #0f172a' : '2px solid #fff',
+                    boxShadow: '0 1px 4px rgba(0,0,0,0.25)',
+                  }}
+                />
+              ))}
+              <input
+                type="color"
+                value={localConfig['--print-accent-color'] || '#202a5a'}
+                onChange={(e) => updateField('--print-accent-color', e.target.value)}
+                style={{ width: 34, height: 28, border: 'none', background: 'transparent', cursor: 'pointer' }}
+                title="Custom Accent Color"
+              />
+              <Typography variant="caption" sx={{ fontFamily: 'monospace', color: '#334155', fontWeight: 700 }}>
+                {localConfig['--print-accent-color'] || '#202a5a'}
+              </Typography>
+            </Box>
+          </Box>
+        </Paper>
 
-    {/* Right Column: Sticky Preview (62%) */}
-    <div style={{ flex: '1' }}>
-      <div style={{ position: 'sticky', top: '24px' }}>
-        <LiveDocumentPreview localConfig={localConfig} setLocalConfig={setLocalConfig} setSaved={setSaved} />
-      </div>
-    </div>
+        {/* Section 2: Typography & Spacing Sliders */}
+        <Paper variant="outlined" sx={{ p: 2, mb: 2, borderRadius: 2.5, bgcolor: '#f8fafc' }}>
+          <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+            2. Logo Size, Typography &amp; Table Spacing
+          </Typography>
+          {SLIDERS.map(({ key, label, unit, min, max, step, description }) => {
+            const currentPx = parsePx(localConfig[key], min);
+            return (
+              <Box key={key} sx={{ mb: 1.5 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Typography variant="caption" fontWeight={700} color="#1e293b">
+                    {label}
+                  </Typography>
+                  <Typography variant="caption" fontWeight={800} color="#30368a">
+                    {currentPx}{unit}
+                  </Typography>
+                </Box>
+                <input
+                  type="range"
+                  min={min}
+                  max={max}
+                  step={step}
+                  value={currentPx}
+                  onChange={(e) => updateField(key, `${Number(e.target.value)}${unit}`)}
+                  style={{ width: '100%', accentColor: '#30368a', cursor: 'pointer' }}
+                />
+                <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.68rem', display: 'block', mt: -0.5 }}>
+                  {description}
+                </Typography>
+              </Box>
+            );
+          })}
+        </Paper>
 
-  </div>
+        {/* Section 3: Paper Size & Margins */}
+        <Paper variant="outlined" sx={{ p: 2, mb: 2, borderRadius: 2.5, bgcolor: '#f8fafc' }}>
+          <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+            3. Paper Size &amp; Page Margins
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 1, mb: 1.5 }}>
+            {['A4', 'A5'].map((size) => (
+              <Button
+                key={size}
+                size="small"
+                variant={(localConfig.paperSize || 'A4') === size ? 'contained' : 'outlined'}
+                onClick={() => updateField('paperSize', size)}
+                sx={{
+                  flex: 1,
+                  fontWeight: 700,
+                  bgcolor: (localConfig.paperSize || 'A4') === size ? '#30368a' : '#fff',
+                }}
+              >
+                {size} Paper
+              </Button>
+            ))}
+          </Box>
+          <Grid container spacing={1}>
+            {[
+              ['pageMarginTop', 'Top (mm)'],
+              ['pageMarginRight', 'Right (mm)'],
+              ['pageMarginBottom', 'Bottom (mm)'],
+              ['pageMarginLeft', 'Left (mm)'],
+            ].map(([key, label]) => (
+              <Grid item xs={6} sm={3} key={key}>
+                <TextField
+                  label={label}
+                  size="small"
+                  type="number"
+                  inputProps={{ min: 0, max: 35 }}
+                  value={parsePx(localConfig[key], 10)}
+                  onChange={(e) => {
+                    const v = Math.max(0, Math.min(35, Number(e.target.value) || 0));
+                    updateField(key, `${v}mm`);
+                  }}
+                  fullWidth
+                  sx={{ bgcolor: '#fff' }}
+                />
+              </Grid>
+            ))}
+          </Grid>
+        </Paper>
+
+        {/* Section 4: Section Visibility Toggles */}
+        <Paper variant="outlined" sx={{ p: 2, mb: 2.5, borderRadius: 2.5, bgcolor: '#f8fafc' }}>
+          <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1 }}>
+            4. Document Section Visibility
+          </Typography>
+          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+            {[
+              ['showBankDetails', 'Show Bank Details (Invoice & Quotation)'],
+              ['showTermsAndConditions', 'Show Terms & Conditions'],
+              ['showStampSignature', 'Show Stamp / Signature Sign-Off Block'],
+              ['showDefectReference', 'Show Defect / Reference Line'],
+              ['showTvaLine', 'Show TVA / Tax Summary Line'],
+            ].map(([key, label]) => (
+              <FormControlLabel
+                key={key}
+                control={
+                  <Switch
+                    size="small"
+                    checked={localConfig[key] !== false}
+                    onChange={(e) => updateField(key, e.target.checked)}
+                    sx={{
+                      '& .MuiSwitch-switchBase.Mui-checked': { color: '#30368a' },
+                      '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { backgroundColor: '#30368a' },
+                    }}
+                  />
+                }
+                label={<Typography variant="body2" fontWeight={500}>{label}</Typography>}
+              />
+            ))}
+          </Box>
+        </Paper>
+
+        {/* Action Buttons */}
+        <Box sx={{ display: 'flex', gap: 1.5 }}>
+          <Button
+            variant="outlined"
+            startIcon={<RestartAltIcon />}
+            onClick={handleReset}
+            disabled={saving}
+            sx={{ flex: 1, textTransform: 'none', fontWeight: 700, borderRadius: 2, py: 1.1 }}
+          >
+            Reset to Defaults
+          </Button>
+          <Button
+            variant="contained"
+            startIcon={saving ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
+            onClick={handleSave}
+            disabled={saving}
+            sx={{
+              flex: 1.5,
+              bgcolor: saved ? '#16a34a' : '#30368a',
+              '&:hover': { bgcolor: saved ? '#15803d' : '#202a5a' },
+              textTransform: 'none',
+              fontWeight: 700,
+              borderRadius: 2,
+              py: 1.1,
+            }}
+          >
+            {saving ? 'Saving...' : saved ? 'Saved & Synced!' : 'Save & Apply'}
+          </Button>
+        </Box>
+      </Grid>
+
+      {/* Right Column: Sticky Live Preview across all 11 modules */}
+      <Grid item xs={12} lg={7}>
+        <Box sx={{ position: { lg: 'sticky' }, top: { lg: 80 } }}>
+          <LiveDocumentPreview
+            localConfig={localConfig}
+            setLocalConfig={setLocalConfig}
+            setSaved={setSaved}
+            branchInfo={branchInfo}
+          />
+        </Box>
+      </Grid>
+    </Grid>
   );
 }
 

@@ -11,73 +11,76 @@ const companyProfileSchema = new Schema({
     logo: {
       type: String,
       trim: true,
-      required: true,
+      default: ''
     },
     rccm: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     natId: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     address: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     province: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     country: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     bankName: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     entitled: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     bankAccount: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     codeSwift: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     termsCondition: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
     website: {
       type: String,
       trim: true,
-      required: true
+      default: ''
     },
-   
     email: {
       type: String,
       trim: true,
-      required: true,
+      default: ''
     },
     phone: {
       type: String,
       trim: true,
-      required: true
+      default: ''
+    },
+    layoutConfig: {
+      type: Schema.Types.Mixed,
+      default: {}
     },
     branches: [{
       branchId: String,
@@ -96,6 +99,7 @@ const companyProfileSchema = new Schema({
     branchId: { type: String, default: 'HQ' },
 },
   {
-    collection:"companyProfile"
+    collection:"companyProfile",
+    timestamps: true
   });
 module.exports = mongoose.model("companyProfileSchema", companyProfileSchema);

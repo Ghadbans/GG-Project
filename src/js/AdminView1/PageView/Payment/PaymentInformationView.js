@@ -126,7 +126,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 
 function PaymentInformationView() {
-  const { config } = useLayoutConfig();
+  const { config, buildPrintPageStyle } = useLayoutConfig();
   let { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -294,7 +294,7 @@ function PaymentInformationView() {
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
 
   const handleOpenPrint = () => {

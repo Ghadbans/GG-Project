@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.111';
+const APP_VERSION = '3.7.112';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Upgrade (v3.7.112): Moved Layout & Print into a modernized 3-tab Company Profile hub (COMPANY INFO, BRANCHES, LAYOUT & PRINT) with standard top bar, kept User Profile focused on personal details + Password Change + Windows/Android downloads, fixed broken C:\\fakepath\\ logo uploads with client-side compression & backend sanitization, and upgraded Layout & Print with MongoDB per-company persistence and live previews/support across all 11 printable modules.',
   'Hotfix (v3.7.111): Fixed Mobile Detail Sheet header edge-to-edge width (removed 95vw / 14px rounded-corner override from view.css leaking into MUI Drawers) and locked Print / PDF + Edit header buttons to a single horizontal line across 360px–430px mobile viewports.',
-  'Hotfix (v3.7.110): Synced server-side WhatsApp PDF generators (Quotation, Invoice & Payment Receipt) with the full desktop/web print templates: added dynamic DISCOUNT column (%15, %20), QTY + UNIT labels (1 BOX, 1 EACH), full customer billing address (street + city + country) & customerType name resolution, DEFECT & NOTE metadata blocks, multi-currency (USD/FC) formatting, and authoritative MongoDB hydration of Customer billingCity and catalog Item units before PDF generation.',
-  'Hotfix (v3.7.109): Updated Item Purchase table (TOTAL & TOTALFC columns) to subtract Supplier Returns and show a red RET: -$X.XX badge underneath; updated Item Purchase View modal and printable layout to display a Supplier Returns / Returned Amount breakdown table (Return #, Date, Item Returned, Qty, Note/Collector, Deducted $), 4-column summary (Total Amount, Returned, Total Paid, Rest Amount), and a formal Prepared By (Global Gate) & Acknowledged / Received By (Supplier) sign-off block when returnedAmount > 0.'
+  'Hotfix (v3.7.110): Synced server-side WhatsApp PDF generators (Quotation, Invoice & Payment Receipt) with the full desktop/web print templates: added dynamic DISCOUNT column (%15, %20), QTY + UNIT labels (1 BOX, 1 EACH), full customer billing address (street + city + country) & customerType name resolution, DEFECT & NOTE metadata blocks, multi-currency (USD/FC) formatting, and authoritative MongoDB hydration of Customer billingCity and catalog Item units before PDF generation.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

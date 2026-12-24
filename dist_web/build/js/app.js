@@ -93761,9 +93761,16 @@ function NetworkLogoutIcon(_ref) {
 "use strict";
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86200);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(41845);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(67415);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(99076);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(41845);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(67415);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
 
 
 
@@ -93775,24 +93782,30 @@ var DEFAULT_FOOTER = {
   website: 'www.GlobalGate.sarl'
 };
 var PrintFooter = _ref => {
-  var branchId = _ref.branchId;
+  var branchId = _ref.branchId,
+    configOverride = _ref.configOverride;
   var _useCompanyProfile = (0,_hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)(),
     getBranchDetails = _useCompanyProfile.getBranchDetails;
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .Ay)(),
+    liveConfig = _useLayoutConfig.config;
+  var cfg = configOverride ? _objectSpread(_objectSpread({}, liveConfig), configOverride) : liveConfig;
   var fetched = getBranchDetails ? getBranchDetails(branchId) : null;
   var branchInfo = fetched || DEFAULT_FOOTER;
   var email = branchInfo.email || DEFAULT_FOOTER.email;
   var phone = branchInfo.phone || DEFAULT_FOOTER.phone;
   var website = branchInfo.website || DEFAULT_FOOTER.website;
+  var accentColor = cfg['--print-accent-color'] || '#d1d5db';
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("section", {
     className: "avoid-page-break",
     style: {
       width: '100%',
-      borderTop: '1px solid #d1d5db',
+      borderTop: "1.5px solid ".concat(accentColor),
       marginTop: '12px',
       paddingTop: '6px',
       justifyContent: 'center',
       display: 'flex',
       alignItems: 'center',
+      flexWrap: 'wrap',
       gap: '16px',
       backgroundColor: 'transparent',
       fontSize: '9px',
@@ -93805,9 +93818,10 @@ var PrintFooter = _ref => {
       alignItems: 'center',
       margin: 0
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
     sx: {
-      fontSize: '13px'
+      fontSize: '13px',
+      color: accentColor
     }
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, email)), phone && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
@@ -93816,9 +93830,10 @@ var PrintFooter = _ref => {
       alignItems: 'center',
       margin: 0
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     sx: {
-      fontSize: '13px'
+      fontSize: '13px',
+      color: accentColor
     }
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, phone)), website && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
@@ -93827,9 +93842,10 @@ var PrintFooter = _ref => {
       alignItems: 'center',
       margin: 0
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     sx: {
-      fontSize: '13px'
+      fontSize: '13px',
+      color: accentColor
     }
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, website)));
 };
@@ -93848,8 +93864,15 @@ var PrintFooter = _ref => {
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58240);
 /* harmony import */ var _hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(86200);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(99076);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_4__);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
 
 
 
@@ -93865,44 +93888,42 @@ var DEFAULT_HQ = {
 var PrintHeader = _ref => {
   var branchId = _ref.branchId,
     fontSize = _ref.fontSize,
-    marginTop = _ref.marginTop;
+    marginTop = _ref.marginTop,
+    configOverride = _ref.configOverride;
   var _useCompanyProfile = (0,_hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A)(),
     getBranchDetails = _useCompanyProfile.getBranchDetails;
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .Ay)(),
+    liveConfig = _useLayoutConfig.config;
+  var cfg = configOverride ? _objectSpread(_objectSpread({}, liveConfig), configOverride) : liveConfig;
   var fetched = getBranchDetails ? getBranchDetails(branchId) : null;
   var branchInfo = fetched || DEFAULT_HQ;
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  var safeLogo = (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__/* .normalizeImageSrc */ .Xv)(branchInfo.logo);
+  var logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : (_img_images_png__WEBPACK_IMPORTED_MODULE_4___default());
+  var logoWidth = cfg['--header-logo-width'] || '210px';
+  var logoAlign = cfg['--header-logo-alignment'] || 'left';
+  var textAlign = logoAlign === 'center' ? 'center' : cfg['--header-text-alignment'] || (logoAlign === 'right' ? 'left' : 'right');
+  var accentColor = cfg['--print-accent-color'] || '#202a5a';
+  var nameSize = fontSize || cfg['--header-name-font-size'] || '12px';
+  var detailsSize = cfg['--header-details-font-size'] || '9.5px';
+  var logoEl = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      width: '100%',
-      marginBottom: '6px'
+      textAlign: logoAlign === 'center' ? 'center' : undefined
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, branchInfo.logo && branchInfo.logo.length > 50 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__/* .normalizeImageSrc */ .Xv)(branchInfo.logo),
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
+    src: logoSrc,
     alt: "Company Logo",
     style: {
       maxHeight: '65px',
-      maxWidth: 'var(--header-logo-width, 210px)',
+      maxWidth: logoWidth,
       objectFit: 'contain',
       margin: 0,
       float: 'none',
       display: 'inline-block'
     }
-  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("img", {
-    src: (_img_images_png__WEBPACK_IMPORTED_MODULE_3___default()),
-    alt: "Default Logo",
+  }));
+  var infoEl = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("address", {
     style: {
-      maxHeight: '65px',
-      maxWidth: 'var(--header-logo-width, 210px)',
-      objectFit: 'contain',
-      margin: 0,
-      float: 'none',
-      display: 'inline-block'
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("address", {
-    style: {
-      textAlign: 'var(--header-text-alignment, right)',
+      textAlign,
       fontStyle: 'normal',
       marginTop: marginTop || '0',
       margin: 0,
@@ -93912,16 +93933,40 @@ var PrintHeader = _ref => {
     style: {
       fontWeight: 'bold',
       margin: '0 0 2px',
-      fontSize: fontSize || 'var(--header-name-font-size, 12px)'
+      fontSize: nameSize,
+      color: accentColor
     }
   }, branchInfo.companyName || DEFAULT_HQ.companyName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
       fontWeight: 'normal',
       margin: 0,
-      fontSize: 'var(--header-details-font-size, 9.5px)',
+      fontSize: detailsSize,
       lineHeight: 1.35
     }
-  }, (branchInfo.rccm || DEFAULT_HQ.rccm) && "RCCM ".concat(branchInfo.rccm || DEFAULT_HQ.rccm), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), (branchInfo.natId || DEFAULT_HQ.natId) && "ID NAT ".concat(branchInfo.natId || DEFAULT_HQ.natId), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.address || DEFAULT_HQ.address, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.province || DEFAULT_HQ.province, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.country || DEFAULT_HQ.country)));
+  }, (branchInfo.rccm || DEFAULT_HQ.rccm) && "RCCM ".concat(branchInfo.rccm || DEFAULT_HQ.rccm), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), (branchInfo.natId || DEFAULT_HQ.natId) && "ID NAT ".concat(branchInfo.natId || DEFAULT_HQ.natId), " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.address || DEFAULT_HQ.address, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.province || DEFAULT_HQ.province, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), branchInfo.country || DEFAULT_HQ.country));
+  if (logoAlign === 'center') {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+      style: {
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%',
+        marginBottom: '8px',
+        gap: '4px'
+      }
+    }, logoEl, infoEl);
+  }
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      flexDirection: logoAlign === 'right' ? 'row-reverse' : 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      width: '100%',
+      marginBottom: '6px'
+    }
+  }, logoEl, infoEl);
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PrintHeader);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
@@ -96247,9 +96292,13 @@ var selectCurrentUser = state => state.user;
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   N: () => (/* binding */ broadcastCompanyProfileUpdated)
+/* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(46986);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(71510);
+/* harmony import */ var _utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(58240);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -96262,6 +96311,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+var COMPANY_PROFILE_EVENT = 'gg-company-profile-updated';
 var DEFAULT_HQ_DETAILS = {
   companyName: 'GLOBAL GATE SARL',
   rccm: 'RCM CD/KWZ/RCCM/22-B-00317',
@@ -96278,6 +96328,12 @@ var DEFAULT_HQ_DETAILS = {
   codeSwift: 'SFBXCDKIXXX',
   termsCondition: 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.'
 };
+function broadcastCompanyProfileUpdated(profile) {
+  (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_1__/* .invalidateCache */ .gm)('/companyProfile');
+  window.dispatchEvent(new CustomEvent(COMPANY_PROFILE_EVENT, {
+    detail: profile || null
+  }));
+}
 var useCompanyProfile = () => {
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(DEFAULT_HQ_DETAILS),
     _useState2 = _slicedToArray(_useState, 2),
@@ -96287,34 +96343,41 @@ var useCompanyProfile = () => {
     _useState4 = _slicedToArray(_useState3, 2),
     loading = _useState4[0],
     setLoading = _useState4[1];
+  var fetchProfile = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    var force = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+    try {
+      if (force) (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_1__/* .invalidateCache */ .gm)('/companyProfile');
+      var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_1__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_2__/* .ENDPOINT_URL */ .m, "/companyProfile"));
+      if (res.data && res.data.data && res.data.data.length > 0) {
+        var _res$data;
+        setProfileData((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data[0]);
+      }
+    } catch (error) {
+      console.error('Error fetching company profile:', error);
+    } finally {
+      setLoading(false);
+    }
+  }), []);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchProfile();
-  }, []);
-  var fetchProfile = /*#__PURE__*/function () {
-    var _ref = _asyncToGenerator(function* () {
-      try {
-        var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_1__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_2__/* .ENDPOINT_URL */ .m, "/companyProfile"));
-        if (res.data && res.data.data && res.data.data.length > 0) {
-          var _res$data;
-          setProfileData((_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data[0]);
-        }
-      } catch (error) {
-        console.error('Error fetching company profile:', error);
-      } finally {
-        setLoading(false);
+  }, [fetchProfile]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var handleUpdate = e => {
+      if (e !== null && e !== void 0 && e.detail && typeof e.detail === 'object') {
+        setProfileData(e.detail);
+      } else {
+        fetchProfile(true);
       }
-    });
-    return function fetchProfile() {
-      return _ref.apply(this, arguments);
     };
-  }();
+    window.addEventListener(COMPANY_PROFILE_EVENT, handleUpdate);
+    return () => window.removeEventListener(COMPANY_PROFILE_EVENT, handleUpdate);
+  }, [fetchProfile]);
   var getBranchDetails = branchId => {
     var base = profileData || DEFAULT_HQ_DETAILS;
-
-    // Default to HQ details (root fields of the profile)
+    var cleanHqLogo = (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_3__/* .normalizeImageSrc */ .Xv)(base.logo);
     var hqDetails = {
       companyName: base.companyName || DEFAULT_HQ_DETAILS.companyName,
-      logo: base.logo,
+      logo: cleanHqLogo,
       rccm: base.rccm || DEFAULT_HQ_DETAILS.rccm,
       natId: base.natId || DEFAULT_HQ_DETAILS.natId,
       address: base.address || DEFAULT_HQ_DETAILS.address,
@@ -96327,16 +96390,16 @@ var useCompanyProfile = () => {
       entitled: base.entitled || DEFAULT_HQ_DETAILS.entitled,
       bankAccount: base.bankAccount || DEFAULT_HQ_DETAILS.bankAccount,
       codeSwift: base.codeSwift || DEFAULT_HQ_DETAILS.codeSwift,
-      termsCondition: base.termsCondition || DEFAULT_HQ_DETAILS.termsCondition
+      termsCondition: base.termsCondition || DEFAULT_HQ_DETAILS.termsCondition,
+      layoutConfig: base.layoutConfig || {}
     };
-
-    // If a specific branch is requested (and it's not HQ explicitly), look it up
     if (branchId && branchId !== 'HQ' && base.branches) {
       var branch = base.branches.find(b => b.branchId === branchId);
       if (branch) {
+        var cleanBranchLogo = (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_3__/* .normalizeImageSrc */ .Xv)(branch.logo);
         return {
           companyName: branch.companyName || hqDetails.companyName,
-          logo: branch.logo || hqDetails.logo,
+          logo: cleanBranchLogo || hqDetails.logo,
           rccm: branch.rccm || hqDetails.rccm,
           natId: branch.natId || hqDetails.natId,
           address: branch.address || hqDetails.address,
@@ -96349,7 +96412,8 @@ var useCompanyProfile = () => {
           entitled: hqDetails.entitled,
           bankAccount: hqDetails.bankAccount,
           codeSwift: hqDetails.codeSwift,
-          termsCondition: hqDetails.termsCondition
+          termsCondition: hqDetails.termsCondition,
+          layoutConfig: hqDetails.layoutConfig
         };
       }
     }
@@ -96374,56 +96438,150 @@ var useCompanyProfile = () => {
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
+/* unused harmony exports getLayoutConfigSnapshot, applyCssVariables, buildPrintPageStyle */
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _config_layout_config_json__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(96597);
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86701);
+/* harmony import */ var _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96597);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(71510);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(46986);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
 
+
+
+
 var STORAGE_KEY = 'gg-layout-config';
+var UPDATE_EVENT = 'gg-layout-config-updated';
+var serverSyncAttempted = false;
+function getLayoutConfigSnapshot() {
+  try {
+    var stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      return _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), JSON.parse(stored));
+    }
+  } catch (e) {
+    // Corrupt localStorage — fall back to defaults
+  }
+  return _objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__);
+}
+function applyCssVariables(cfg) {
+  if (!cfg || typeof document === 'undefined') return;
+  Object.entries(cfg).forEach(_ref => {
+    var _ref2 = _slicedToArray(_ref, 2),
+      key = _ref2[0],
+      value = _ref2[1];
+    if (key.startsWith('--') && value !== undefined && value !== null) {
+      document.documentElement.style.setProperty(key, String(value));
+    }
+  });
+}
 
 /**
- * useLayoutConfig
- * Manages the global layout CSS variable configuration.
- * Merges layout-config.json defaults with any user overrides persisted in localStorage.
- * Exposes config, setConfigVar, resetConfig.
+ * Builds a consistent @page print stylesheet from the active Layout & Print config.
+ * Note: Thermal POS receipts (SellShopInvoiceView / ReportPos) remain isolated (Rule 37).
  */
+function _buildPrintPageStyle(cfg) {
+  var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), cfg || {});
+  var paper = options.paperSize || merged.paperSize || 'A4';
+  var orientation = options.orientation || 'portrait';
+  var top = merged.pageMarginTop || '8mm';
+  var right = merged.pageMarginRight || '10mm';
+  var bottom = merged.pageMarginBottom || '10mm';
+  var left = merged.pageMarginLeft || '10mm';
+  var extraCss = options.extraCss || '';
+  return "@page { size: ".concat(paper, " ").concat(orientation, "; margin: ").concat(top, " ").concat(right, " ").concat(bottom, " ").concat(left, "; }\n@media print {\n  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n  ").concat(extraCss, "\n}");
+}
+
+/**
+ * useLayoutConfig (Rule 208)
+ * Manages the per-company Layout & Print configuration:
+ * - Hydrates from MongoDB (`GET /endpoint/companyProfile` -> `layoutConfig`) so settings
+ *   sync across devices, sessions, Web, Electron, and Android.
+ * - Caches locally in `localStorage` for instant zero-flicker CSS variable injection.
+ * - Broadcasts live updates across all mounted components via `gg-layout-config-updated`.
+ */
+
 function useLayoutConfig() {
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-      try {
-        var stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-          return _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_1__), JSON.parse(stored));
-        }
-      } catch (e) {
-        // Corrupt localStorage — fall back to defaults silently
-      }
-      return _objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_1__);
-    }),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => getLayoutConfigSnapshot()),
     _useState2 = _slicedToArray(_useState, 2),
     config = _useState2[0],
     setConfig = _useState2[1];
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    saving = _useState4[0],
+    setSaving = _useState4[1];
 
-  // Apply all CSS variables to :root whenever config changes
+  // Apply CSS custom properties to :root whenever config changes
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    Object.entries(config).forEach(_ref => {
-      var _ref2 = _slicedToArray(_ref, 2),
-        key = _ref2[0],
-        value = _ref2[1];
-      document.documentElement.style.setProperty(key, value);
-    });
+    applyCssVariables(config);
   }, [config]);
 
-  // Update a single CSS variable and persist
+  // Listen for live cross-component updates
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var handleExternalUpdate = e => {
+      if (e !== null && e !== void 0 && e.detail && typeof e.detail === 'object') {
+        setConfig(_objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), e.detail));
+      } else {
+        setConfig(getLayoutConfigSnapshot());
+      }
+    };
+    window.addEventListener(UPDATE_EVENT, handleExternalUpdate);
+    return () => window.removeEventListener(UPDATE_EVENT, handleExternalUpdate);
+  }, []);
+
+  // Hydrate from MongoDB companyProfile once per session (when authenticated)
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (serverSyncAttempted) return;
+    var token = localStorage.getItem('token');
+    if (!token) return;
+    serverSyncAttempted = true;
+    var cancelled = false;
+    var syncFromServer = /*#__PURE__*/function () {
+      var _ref3 = _asyncToGenerator(function* () {
+        try {
+          var _res$data;
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_4__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_3__/* .ENDPOINT_URL */ .m, "/companyProfile"));
+          var profile = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data[0];
+          if (!cancelled && profile && profile.layoutConfig && typeof profile.layoutConfig === 'object' && Object.keys(profile.layoutConfig).length > 0) {
+            var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), profile.layoutConfig);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            } catch (e) {}
+            applyCssVariables(merged);
+            setConfig(merged);
+            window.dispatchEvent(new CustomEvent(UPDATE_EVENT, {
+              detail: merged
+            }));
+          }
+        } catch (err) {
+          // Non-blocking fallback to localStorage/defaults
+          serverSyncAttempted = false;
+        }
+      });
+      return function syncFromServer() {
+        return _ref3.apply(this, arguments);
+      };
+    }();
+    syncFromServer();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Update a single key locally
   var setConfigVar = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)((key, value) => {
     setConfig(prev => {
       var next = _objectSpread(_objectSpread({}, prev), {}, {
@@ -96432,26 +96590,82 @@ function useLayoutConfig() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
       } catch (e) {}
+      applyCssVariables(next);
+      window.dispatchEvent(new CustomEvent(UPDATE_EVENT, {
+        detail: next
+      }));
       return next;
     });
   }, []);
 
-  // Reset all variables to factory defaults
-  var resetConfig = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(() => {
+  // Save full config to MongoDB (per-company) + localStorage + broadcast
+  var saveConfigToServer = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* (nextConfig) {
+      var merged = _objectSpread(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__), nextConfig || {});
+      setSaving(true);
+      try {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch (e) {}
+        applyCssVariables(merged);
+        setConfig(merged);
+        window.dispatchEvent(new CustomEvent(UPDATE_EVENT, {
+          detail: merged
+        }));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_3__/* .ENDPOINT_URL */ .m, "/companyProfile/layout-config"), {
+          layoutConfig: merged
+        });
+        (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_4__/* .invalidateCache */ .gm)('/companyProfile');
+        return {
+          success: true,
+          data: res === null || res === void 0 ? void 0 : res.data
+        };
+      } catch (error) {
+        var _error$response;
+        return {
+          success: false,
+          error: (error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || (error === null || error === void 0 ? void 0 : error.message) || 'Failed to save settings'
+        };
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function (_x) {
+      return _ref4.apply(this, arguments);
+    };
+  }(), []);
+
+  // Reset all variables to factory defaults (and optionally persist to server)
+  var resetConfig = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    var persistToServer = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+    var factory = _objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_2__);
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {}
-    setConfig(_objectSpread({}, _config_layout_config_json__WEBPACK_IMPORTED_MODULE_1__));
-  }, []);
+    applyCssVariables(factory);
+    setConfig(factory);
+    window.dispatchEvent(new CustomEvent(UPDATE_EVENT, {
+      detail: factory
+    }));
+    if (persistToServer) {
+      return saveConfigToServer(factory);
+    }
+    return {
+      success: true
+    };
+  }), [saveConfigToServer]);
   return {
     config,
+    saving,
     setConfigVar,
-    resetConfig
+    saveConfigToServer,
+    resetConfig,
+    buildPrintPageStyle: options => _buildPrintPageStyle(config, options)
   };
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useLayoutConfig);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */   "Ay", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
 
@@ -96992,6 +97206,66 @@ function getCacheStats() {
 
 /***/ },
 
+/***/ 24841
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   _: () => (/* binding */ handleUserLogout)
+/* harmony export */ });
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(86701);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(71510);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(32005);
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+;
+
+
+
+/**
+ * Centrally handle user logout with audit trail recording
+ * @param {Function} dispatch - Redux dispatch
+ * @param {Function} navigate - React Router navigate
+ * @param {Object} currentUser - Current user object from redux (optional)
+ */
+var handleUserLogout = /*#__PURE__*/function () {
+  var _ref = _asyncToGenerator(function* (dispatch, navigate) {
+    var _currentUser$data, _currentUser$data2, _currentUser$data3, _currentUser$data4;
+    var currentUser = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || localStorage.getItem('currentUserName') || '';
+    var role = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) || (currentUser === null || currentUser === void 0 || (_currentUser$data2 = currentUser.data) === null || _currentUser$data2 === void 0 ? void 0 : _currentUser$data2.role) || '';
+    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || localStorage.getItem('user') || '';
+    var branchId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.selectedBranch) || (currentUser === null || currentUser === void 0 || (_currentUser$data4 = currentUser.data) === null || _currentUser$data4 === void 0 ? void 0 : _currentUser$data4.selectedBranch) || localStorage.getItem('selectedBranch') || 'HQ';
+    try {
+      if (userName) {
+        yield axios__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_1__/* .API_BASE_URL */ .J, "/auth/logout"), {
+          employeeName: userName,
+          role: role,
+          userId: userId,
+          branchId: branchId
+        });
+      }
+    } catch (err) {
+      console.error('Failed to notify logout to backend:', err);
+    } finally {
+      localStorage.removeItem('user');
+      localStorage.removeItem('token');
+      localStorage.removeItem('currentUserName');
+      if (dispatch) {
+        dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_2__/* .logOut */ .je)());
+      }
+      if (navigate) {
+        navigate('/');
+      }
+    }
+  });
+  return function handleUserLogout(_x, _x2) {
+    return _ref.apply(this, arguments);
+  };
+}();
+
+/***/ },
+
 /***/ 79015
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -97132,24 +97406,34 @@ function findMatchingPurchaseLine(targetItem, purchaseLines) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   C4: () => (/* binding */ compressLogoFile),
 /* harmony export */   Xv: () => (/* binding */ normalizeImageSrc)
 /* harmony export */ });
-/* unused harmony export detectRawBase64Mime */
+/* unused harmony exports isInvalidFakePath, detectRawBase64Mime */
 /**
- * Shared Image `src` Normalizer (Rule 184)
+ * Shared Image `src` Normalizer & Logo Compression Utility (Rule 184 & Rule 208)
  *
- * Prevents raw Base64 image strings (especially JPEGs starting with `/9j/`,
- * PNGs starting with `iVBOR`, GIFs `R0lGOD`, WebP `UklGR`, SVG `PHN2Zy`)
- * from being treated as relative server paths (e.g. `GET /9j/4AAQ...` -> 404).
+ * 1. Prevents raw Base64 image strings (especially JPEGs starting with `/9j/`,
+ *    PNGs starting with `iVBOR`, GIFs `R0lGOD`, WebP `UklGR`, SVG `PHN2Zy`)
+ *    from being treated as relative server paths.
+ * 2. Rejects browser fake paths (`C:\fakepath\...`, `/fakepath/...`, `file://...`)
+ *    so `<img>` never triggers `net::ERR_FILE_NOT_FOUND` on Web, Electron, or Android.
+ * 3. Provides `compressLogoFile(file)` to convert uploaded logos into compact
+ *    base64 data URLs suitable for MongoDB storage and cross-device rendering.
  */
 
 var KNOWN_PATH_PREFIX_RE = /^(?:\/?(?:uploads|images|endpoint|api|static|assets|build|public|downloads)\/|\.{1,2}\/)/i;
+var FAKE_PATH_RE = /(?:^|[\\/])fakepath[\\/]|^[a-zA-Z]:[\\/]|^file:\/\//i;
+function isInvalidFakePath(str) {
+  if (!str || typeof str !== 'string') return false;
+  return FAKE_PATH_RE.test(str.trim());
+}
 function detectRawBase64Mime(str) {
   if (!str || typeof str !== 'string') return null;
   var s = str.trim();
   if (!s || s.length < 16) return null;
   if (s.startsWith('data:') || s.startsWith('blob:') || /^https?:\/\//i.test(s)) return null;
-  if (KNOWN_PATH_PREFIX_RE.test(s)) return null;
+  if (KNOWN_PATH_PREFIX_RE.test(s) || isInvalidFakePath(s)) return null;
   if (s.startsWith('/9j/')) return 'image/jpeg';
   if (s.startsWith('iVBOR')) return 'image/png';
   if (s.startsWith('R0lGOD')) return 'image/gif';
@@ -97168,6 +97452,9 @@ function normalizeImageSrc(val) {
   if (!val || typeof val !== 'string') return '';
   var trimmed = val.trim();
   if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return '';
+
+  // Reject Windows/browser fakepaths and local file:// URLs
+  if (isInvalidFakePath(trimmed)) return '';
   if (trimmed.startsWith('data:') || trimmed.startsWith('blob:') || /^https?:\/\//i.test(trimmed)) {
     return trimmed;
   }
@@ -97178,6 +97465,77 @@ function normalizeImageSrc(val) {
     return "data:".concat(mime, ";base64,").concat(cleanPayload);
   }
   return trimmed;
+}
+
+/**
+ * Compresses an uploaded logo File into a compact base64 data URL.
+ * Preserves PNG transparency for PNG/WebP/SVG files; uses JPEG for photos.
+ */
+function compressLogoFile(file) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+    _ref$maxWidth = _ref.maxWidth,
+    maxWidth = _ref$maxWidth === void 0 ? 600 : _ref$maxWidth,
+    _ref$maxHeight = _ref.maxHeight,
+    maxHeight = _ref$maxHeight === void 0 ? 240 : _ref$maxHeight,
+    _ref$quality = _ref.quality,
+    quality = _ref$quality === void 0 ? 0.85 : _ref$quality;
+  return new Promise((resolve, reject) => {
+    if (!file) {
+      reject(new Error('No file selected'));
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = () => reject(new Error('Failed to read image file'));
+    reader.onload = () => {
+      var dataUrl = reader.result;
+      if (typeof dataUrl !== 'string') {
+        reject(new Error('Invalid file data'));
+        return;
+      }
+
+      // Keep small SVGs directly
+      if (file.type === 'image/svg+xml' && dataUrl.length < 120000) {
+        resolve(dataUrl);
+        return;
+      }
+      var img = new Image();
+      img.onerror = () => resolve(dataUrl);
+      img.onload = () => {
+        try {
+          var width = img.naturalWidth || img.width;
+          var height = img.naturalHeight || img.height;
+          if (width > maxWidth || height > maxHeight) {
+            var ratio = Math.min(maxWidth / width, maxHeight / height);
+            width = Math.max(1, Math.round(width * ratio));
+            height = Math.max(1, Math.round(height * ratio));
+          }
+          var canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          var ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          var isTransparentCapable = file.type === 'image/png' || file.type === 'image/webp' || file.type === 'image/gif';
+          var compressed = isTransparentCapable ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+
+          // If PNG is still large (> 250KB), fall back to compressed WebP/JPEG
+          if (compressed.length > 260000 && isTransparentCapable) {
+            var webp = canvas.toDataURL('image/webp', 0.85);
+            if (webp.startsWith('data:image/webp') && webp.length < compressed.length) {
+              compressed = webp;
+            } else {
+              compressed = canvas.toDataURL('image/jpeg', 0.85);
+            }
+          }
+          resolve(compressed);
+        } catch (err) {
+          resolve(dataUrl);
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
 }
 /* unused harmony default export */ var __WEBPACK_DEFAULT_EXPORT__ = ((/* unused pure expression or super */ null && (normalizeImageSrc)));
 
@@ -127326,7 +127684,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.111"};
+module.exports = {"rE":"3.7.112"};
 
 /***/ },
 
@@ -127334,7 +127692,7 @@ module.exports = {"rE":"3.7.111"};
 (module) {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--global-font-size":"12px","--table-padding":"4px","--header-text-alignment":"right","--header-name-font-size":"12px","--header-details-font-size":"10px","--client-block-left-offset":"0px","--metadata-block-right-offset":"0px"}');
+module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"210px","--header-logo-alignment":"left","--header-text-alignment":"right","--print-accent-color":"#202a5a","--header-name-font-size":"12px","--header-details-font-size":"10px","--global-font-size":"12px","--table-padding":"5px","--client-block-left-offset":"0px","--metadata-block-right-offset":"0px","paperSize":"A4","pageMarginTop":"8mm","pageMarginRight":"10mm","pageMarginBottom":"10mm","pageMarginLeft":"10mm","showBankDetails":true,"showTermsAndConditions":true,"showStampSignature":true,"showDefectReference":true,"showTvaLine":true}');
 
 /***/ }
 
@@ -127458,7 +127816,7 @@ module.exports = /*#__PURE__*/JSON.parse('{"--header-logo-width":"240px","--glob
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"c70e3d6eacbc3a0f06d3","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"4c4959b882a638826d88","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1390":"dd6062e106ff93b3afc5","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"afaa787134e1925183ed","2120":"0e93f3312cb72246dfe4","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0d09f4ddc90fb8223d7d","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"a6726d499f1cb6856e43","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"0b46e406fb8c0920faa4","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"2d57f9f984f964ea9d51","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"67bc1dfc0b07e619b7a9","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"61b944d26a6ae3d2be3c","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"df6810d7a19cdee3627a","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"1bf3167da72776610831","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"c27668f95b3d36119ee4","7444":"b53c12d6ba889fd7ff49","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"c22621c6568b0c8d94f7","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"c0269ce67a64233d7c2a","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"f3eb9540bd9558d2cae8","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"cd1da01fc3ef2a41a25a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"5f929af2149bbce3ac85","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"4c4959b882a638826d88","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"641d4f19d3be70977f40","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"eb56c77389f8ce92a782","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0d09f4ddc90fb8223d7d","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"279fecb0dcb149f8661d","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"09bb0daefd5e9ddf170a","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"6a460736bd620c6f7f26","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"bc2a9be11c4a6b5237ed","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"5bbdc1ec8a45a67bb231","5450":"f4ed8f40ef06e0fed5b9","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"07a0d46a5eec913bf918","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"e788212b125d76b5be8e","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"df140887af5189501784","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"cbc94ebe6c3801da593c","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"dc70a0f3ddb5dcb6709f","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"7b430a2ddec360b1c464","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"38480b991a7e905a468a","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"cd1da01fc3ef2a41a25a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -138389,54 +138747,8 @@ function DashboardAuditDrilldown(_ref) {
     }
   }, /*#__PURE__*/react.createElement(PrintFooter/* default */.A, null))));
 }
-;// ./src/js/utils/authUtils.js
-function authUtils_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function authUtils_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { authUtils_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-;
-
-
-
-/**
- * Centrally handle user logout with audit trail recording
- * @param {Function} dispatch - Redux dispatch
- * @param {Function} navigate - React Router navigate
- * @param {Object} currentUser - Current user object from redux (optional)
- */
-var handleUserLogout = /*#__PURE__*/function () {
-  var _ref = authUtils_asyncToGenerator(function* (dispatch, navigate) {
-    var _currentUser$data, _currentUser$data2, _currentUser$data3, _currentUser$data4;
-    var currentUser = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || localStorage.getItem('currentUserName') || '';
-    var role = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) || (currentUser === null || currentUser === void 0 || (_currentUser$data2 = currentUser.data) === null || _currentUser$data2 === void 0 ? void 0 : _currentUser$data2.role) || '';
-    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || localStorage.getItem('user') || '';
-    var branchId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.selectedBranch) || (currentUser === null || currentUser === void 0 || (_currentUser$data4 = currentUser.data) === null || _currentUser$data4 === void 0 ? void 0 : _currentUser$data4.selectedBranch) || localStorage.getItem('selectedBranch') || 'HQ';
-    try {
-      if (userName) {
-        yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/auth/logout"), {
-          employeeName: userName,
-          role: role,
-          userId: userId,
-          branchId: branchId
-        });
-      }
-    } catch (err) {
-      console.error('Failed to notify logout to backend:', err);
-    } finally {
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-      localStorage.removeItem('currentUserName');
-      if (dispatch) {
-        dispatch((0,authSlice/* logOut */.je)());
-      }
-      if (navigate) {
-        navigate('/');
-      }
-    }
-  });
-  return function handleUserLogout(_x, _x2) {
-    return _ref.apply(this, arguments);
-  };
-}();
+// EXTERNAL MODULE: ./src/js/utils/authUtils.js
+var authUtils = __webpack_require__(24841);
 // EXTERNAL MODULE: ./src/js/utils/nonBlockingDialog.js
 var nonBlockingDialog = __webpack_require__(46542);
 // EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/js/AdminView1/Dashboard.css
@@ -138734,7 +139046,7 @@ function AdminHome() {
     }
   }, [user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName]);
   var doLogout = () => {
-    handleUserLogout(dispatch, navigate, user === null || user === void 0 ? void 0 : user.data);
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user === null || user === void 0 ? void 0 : user.data);
   };
   var handleLogout = () => {
     if (hasBackupAccess) {
@@ -144117,7 +144429,7 @@ function MobileDrawer(_ref) {
   };
   var handleLogout = () => {
     onClose();
-    handleUserLogout(dispatch, navigate, user);
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user);
   };
   return /*#__PURE__*/react.createElement(Drawer/* default */.Ay, {
     anchor: "left",
@@ -144814,7 +145126,7 @@ function MobileLayout(_ref) {
   var pathname = location.pathname;
   var isAuthPage = pathname === '/' || pathname === '/Loginadmin' || pathname === '/Loginemployee' || pathname === '';
   var handleLogout = () => {
-    handleUserLogout(dispatch, navigate, user);
+    (0,authUtils/* handleUserLogout */._)(dispatch, navigate, user);
   };
   var handleHierarchicalBack = () => {
     var target = resolveMobileBackTarget(pathname);
@@ -146434,7 +146746,7 @@ var InspectionReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/
 var InspectionReportPrintView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5934).then(__webpack_require__.bind(__webpack_require__, 85934)));
 var TechnicianDailyReportView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2685).then(__webpack_require__.bind(__webpack_require__, 22685)));
 var TechnicianDailyReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6214).then(__webpack_require__.bind(__webpack_require__, 36214)));
-var SettingsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2120).then(__webpack_require__.bind(__webpack_require__, 12120)));
+var SettingsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 787).then(__webpack_require__.bind(__webpack_require__, 40787)));
 var ReportsViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4369).then(__webpack_require__.bind(__webpack_require__, 84369)));
 var PaymentView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5391).then(__webpack_require__.bind(__webpack_require__, 85391)));
 var PointOfSale = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6744).then(__webpack_require__.bind(__webpack_require__, 86744)));
@@ -146572,7 +146884,7 @@ var SupplierFormUpdate = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* 
 var SupplierViewInformation = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2821).then(__webpack_require__.bind(__webpack_require__, 52821)));
 
 // Settings
-var CompanyProfile = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 1390).then(__webpack_require__.bind(__webpack_require__, 21390)));
+var CompanyProfile = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 5450).then(__webpack_require__.bind(__webpack_require__, 85450)));
 var CompanyProfileForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 7444).then(__webpack_require__.bind(__webpack_require__, 27444)));
 var RolePermission = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3741).then(__webpack_require__.bind(__webpack_require__, 13741)));
 var UserAccount = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8442).then(__webpack_require__.bind(__webpack_require__, 78442)));
@@ -146596,7 +146908,7 @@ var BlockDamageView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* imp
 var BlockMixerView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2122).then(__webpack_require__.bind(__webpack_require__, 12122)));
 var BlockFactoryLayout = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4237).then(__webpack_require__.bind(__webpack_require__, 44237)));
 function App_App() {
-  (0,useLayoutConfig/* default */.A)();
+  (0,useLayoutConfig/* default */.Ay)();
   (0,react.useEffect)(() => {
     var handleGlobalError = event => {
       console.error("Global Error Caught:", event.error || event.message);

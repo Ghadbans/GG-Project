@@ -147,7 +147,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 
 function EstimateViewAdminAll() {
-  const { config } = useLayoutConfig();
+  const { config, buildPrintPageStyle } = useLayoutConfig();
   let { id } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -301,7 +301,7 @@ function EstimateViewAdminAll() {
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'DEVIS-' : 'Q-') + String(estimateNumber).padStart(6, '0') + ' For ' + customerName1,
     onAfterPrint: () => { setPrintLang('en'); setFrTranslations({}); },
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
   const handleOpenPrint = async (lang = 'en') => {
     setAnchorEl(null);
@@ -991,7 +991,7 @@ function EstimateViewAdminAll() {
                                                     </>
                                                   )}
                                                   
-                                                  {row.estimateDefect !== '' && (
+                                                  {config.showDefectReference !== false && row.estimateDefect !== '' && (
                                                     <>
                                                       <div style={{ fontWeight: 'bold', textAlign: 'left' }}>{L.defect}</div>
                                                       <div style={{ textAlign: 'left', wordBreak: 'break-word', maxWidth: '400px' }}>{row.estimateDefect.toUpperCase()}</div>
@@ -1112,7 +1112,7 @@ function EstimateViewAdminAll() {
                                                         : ''
                                                     }
                                                     {
-                                                      (row.CheckTvA || Number(row.tax || 0) > 0) ?
+                                                      config.showTvaLine !== false && (row.CheckTvA || Number(row.tax || 0) > 0) ?
                                                         (
                                                           <tr>
                                                             <td style={{ textAlign: 'left', width: '200px' }} colSpan={3}></td>
@@ -1151,14 +1151,20 @@ function EstimateViewAdminAll() {
                                                   </tbody>
                                                 </table>
                                                 <address style={{ float: 'left', fontSize: '70%', textAlign: 'left' }}>
-                                                  <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                                                    {L.bank}: SOFIBANQUE SA <br />
-                                                    {L.entitled}: GLOBAL GATE SARL<br />
-                                                    {L.bankAccount}: 00023233330214247020073<br />
-                                                    {L.codeSwift}: SFBXCDKIXXX
-                                                  </p>
-                                                  <p style={{ fontWeight: 'bold' }}>{L.termsTitle} </p>
-                                                  <p>{printLang === 'fr' ? translateTermsToFrench(row.terms) : row.terms.toUpperCase()}</p>
+                                                  {config.showBankDetails !== false && (
+                                                    <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
+                                                      {L.bank}: SOFIBANQUE SA <br />
+                                                      {L.entitled}: GLOBAL GATE SARL<br />
+                                                      {L.bankAccount}: 00023233330214247020073<br />
+                                                      {L.codeSwift}: SFBXCDKIXXX
+                                                    </p>
+                                                  )}
+                                                  {config.showTermsAndConditions !== false && (
+                                                    <>
+                                                      <p style={{ fontWeight: 'bold' }}>{L.termsTitle} </p>
+                                                      <p>{printLang === 'fr' ? translateTermsToFrench(row.terms) : row.terms.toUpperCase()}</p>
+                                                    </>
+                                                  )}
                                                 </address>
                                               </section>
                                             </div>

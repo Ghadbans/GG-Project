@@ -129,12 +129,18 @@ var authSlice = __webpack_require__(32005);
 var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/react-to-print/lib/index.js
 var lib = __webpack_require__(57240);
+// EXTERNAL MODULE: ./src/js/hooks/useLayoutConfig.js
+var useLayoutConfig = __webpack_require__(99076);
 // EXTERNAL MODULE: ./src/js/img/images.png
 var img_images = __webpack_require__(72761);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
 var Close = __webpack_require__(39781);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/KeyboardArrowDown.js
 var KeyboardArrowDown = __webpack_require__(9483);
+// EXTERNAL MODULE: ./src/js/component/PrintHeader.js
+var PrintHeader = __webpack_require__(77438);
+// EXTERNAL MODULE: ./src/js/component/PrintFooter.js
+var PrintFooter = __webpack_require__(61296);
 ;// ./src/js/AdminView1/PageView/PayRoll/PrintPayRoll.js
 /* unused harmony import specifier */ var React;
 /* unused harmony import specifier */ var useState;
@@ -143,6 +149,8 @@ var KeyboardArrowDown = __webpack_require__(9483);
 /* unused harmony import specifier */ var PrintPayRoll_axios;
 /* unused harmony import specifier */ var toast;
 /* unused harmony import specifier */ var ENDPOINT_URL;
+/* unused harmony import specifier */ var PrintPayRoll_PrintHeader;
+/* unused harmony import specifier */ var PrintPayRoll_useLayoutConfig;
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -157,9 +165,15 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+
 var PrintPayRoll = /*#__PURE__*/(/* unused pure expression or super */ null && (React.forwardRef((_ref, ref) => {
   var _payRoll$filter;
   var id = _ref.id;
+  var _useLayoutConfig = PrintPayRoll_useLayoutConfig(),
+    layoutConfig = _useLayoutConfig.config;
+  var accentColor = layoutConfig['--print-accent-color'] || '#316FF6';
   var _useState = useState([]),
     _useState2 = _slicedToArray(_useState, 2),
     payRoll = _useState2[0],
@@ -191,34 +205,36 @@ var PrintPayRoll = /*#__PURE__*/(/* unused pure expression or super */ null && (
       key: row._id,
       ref: ref,
       style: {
-        fontSize: '11px',
+        fontSize: layoutConfig['--global-font-size'] || '11px',
         width: '210mm',
         maxWidth: '100%',
         minHeight: '148mm',
         margin: '0 auto',
-        paddingTop: '20px',
-        paddingBottom: '20px',
+        paddingTop: '12px',
+        paddingBottom: '12px',
         paddingLeft: '10px',
         paddingRight: '10px',
         boxSizing: 'border-box'
       }
-    }, /*#__PURE__*/React.createElement("style", null, "@media print { @page { size: A5 landscape; margin: 10mm; } body { -webkit-print-color-adjust: exact; } }"), /*#__PURE__*/React.createElement("table", {
+    }, /*#__PURE__*/React.createElement("style", null, "@media print { @page { size: ".concat(layoutConfig.paperSize || 'A4', " portrait; margin: ").concat(layoutConfig.pageMarginTop || '8mm', " ").concat(layoutConfig.pageMarginRight || '10mm', " ").concat(layoutConfig.pageMarginBottom || '10mm', " ").concat(layoutConfig.pageMarginLeft || '10mm', "; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }")), /*#__PURE__*/React.createElement(PrintPayRoll_PrintHeader, {
+      branchId: row.branchId
+    }), /*#__PURE__*/React.createElement("table", {
       className: "secondTable",
       style: {
         width: '100%',
-        fontSize: '10px',
+        fontSize: layoutConfig['--global-font-size'] || '10px',
         marginBottom: '0px',
         border: '1px solid #DDD'
       }
     }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
       colSpan: 5,
       style: {
-        padding: '5px',
+        padding: layoutConfig['--table-padding'] || '5px',
         border: '1px solid #DDD',
-        backgroundColor: '#316FF6',
+        backgroundColor: accentColor,
         color: 'white'
       }
-    }, "Global Gate")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    }, "Salary Slip")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
       style: {
         padding: '5px',
         border: '1px solid #DDD',
@@ -729,6 +745,7 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
+
 var EditTooltip = (0,styled/* default */.Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
@@ -1025,10 +1042,12 @@ function PayRollViewInformation() {
     setShow(e);
     setAnchorEl(null);
   };
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var componentRef = react.useRef();
   var handlePrint = (0,lib.useReactToPrint)({
     content: () => componentRef.current,
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   var handleOpenPrint = () => {
     handlePrint();

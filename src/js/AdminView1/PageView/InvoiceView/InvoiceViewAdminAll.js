@@ -174,7 +174,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 
 function InvoiceViewAdminAll() {
-  const { config } = useLayoutConfig();
+  const { config, buildPrintPageStyle } = useLayoutConfig();
   let { id } = useParams()
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -545,7 +545,7 @@ function InvoiceViewAdminAll() {
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'FACTURE-' : 'INV-') + String(invoiceNumber).padStart(6, '0') + ' For ' + customerName1,
     onAfterPrint: () => { setPrintLang('en'); setFrTranslations({}); },
-    pageStyle: `@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`,
+    pageStyle: buildPrintPageStyle(),
   });
 
   const [printCoverLetter, setPrintCoverLetter] = useState(false);
@@ -1769,7 +1769,7 @@ function InvoiceViewAdminAll() {
                                                         </>
                                                       )}
                                                       
-                                                      {row.invoiceDefect !== undefined && row.invoiceDefect !== "" && (
+                                                      {config.showDefectReference !== false && row.invoiceDefect !== undefined && row.invoiceDefect !== "" && (
                                                         <>
                                                           <div style={{ fontWeight: 'bold', textAlign: 'left' }}>{L.defect}</div>
                                                           <div style={{ textAlign: 'left', wordBreak: 'break-word', maxWidth: '400px' }}>{row.invoiceDefect.toUpperCase()}</div>
@@ -1904,7 +1904,7 @@ function InvoiceViewAdminAll() {
                                                             : ''
                                                         }
                                                         {
-                                                          (row.CheckTvA || Number(row.tax || 0) > 0) ?
+                                                          config.showTvaLine !== false && (row.CheckTvA || Number(row.tax || 0) > 0) ?
                                                             (
                                                               <tr>
                                                                 <td style={{ textAlign: 'left', width: '200px' }} colSpan={3}></td>
@@ -1942,7 +1942,7 @@ function InvoiceViewAdminAll() {
                                                         </tr>
                                                       </tbody>
                                                     </table>
-                                                    {printSignedStamped && (
+                                                    {printSignedStamped && config.showStampSignature !== false && (
                                                       <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginTop: '14px', paddingRight: '40px', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
                                                         <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                                                           <img src={normalizeImageSrc(signatureImg, 'image/png')} alt="Authorized Signature" style={{ height: '72px', width: 'auto', objectFit: 'contain', mixBlendMode: 'multiply' }} />
@@ -1951,14 +1951,20 @@ function InvoiceViewAdminAll() {
                                                       </div>
                                                     )}
                                                     <address style={{ float: 'left', fontSize: '70%', textAlign: 'left' }}>
-                                                      <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                                                        {L.bank}: SOFIBANQUE SA <br />
-                                                        {L.entitled}: GLOBAL GATE SARL<br />
-                                                        {L.bankAccount}: 00023233330214247020073<br />
-                                                        {L.codeSwift}: SFBXCDKIXXX
-                                                      </p>
-                                                      <p style={{ fontWeight: 'bold' }}>{L.termsTitle} </p>
-                                                      <p>{printLang === 'fr' ? translateTermsToFrench(row.terms) : row.terms.toUpperCase()}</p>
+                                                      {config.showBankDetails !== false && (
+                                                        <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
+                                                          {L.bank}: SOFIBANQUE SA <br />
+                                                          {L.entitled}: GLOBAL GATE SARL<br />
+                                                          {L.bankAccount}: 00023233330214247020073<br />
+                                                          {L.codeSwift}: SFBXCDKIXXX
+                                                        </p>
+                                                      )}
+                                                      {config.showTermsAndConditions !== false && (
+                                                        <>
+                                                          <p style={{ fontWeight: 'bold' }}>{L.termsTitle} </p>
+                                                          <p>{printLang === 'fr' ? translateTermsToFrench(row.terms) : row.terms.toUpperCase()}</p>
+                                                        </>
+                                                      )}
                                                     </address>
                                                   </section>
                                                 </div>

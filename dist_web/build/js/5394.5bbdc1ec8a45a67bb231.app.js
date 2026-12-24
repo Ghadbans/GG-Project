@@ -964,8 +964,9 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay
 });
 function EstimateViewAdminAll() {
   var _user$data, _estimate$filter, _user$data2;
-  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A)(),
-    config = _useLayoutConfig.config;
+  var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay)(),
+    config = _useLayoutConfig.config,
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .useParams */ .g)(),
     id = _useParams.id;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .useNavigate */ .Zp)();
@@ -1190,7 +1191,7 @@ function EstimateViewAdminAll() {
       setPrintLang('en');
       setFrTranslations({});
     },
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   var handleOpenPrint = /*#__PURE__*/function () {
     var _ref11 = _asyncToGenerator(function* () {
@@ -2112,7 +2113,7 @@ function EstimateViewAdminAll() {
         wordBreak: 'break-word',
         maxWidth: '400px'
       }
-    }, row.estimateSubject.toUpperCase())), row.estimateDefect !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, row.estimateSubject.toUpperCase())), config.showDefectReference !== false && row.estimateDefect !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         fontWeight: 'bold',
         textAlign: 'left'
@@ -2340,7 +2341,7 @@ function EstimateViewAdminAll() {
       colSpan: 2
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
       "data-prefix": true
-    }, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, (parseFloat(row.total) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))) : '', row.CheckTvA || Number(row.tax || 0) > 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, (parseFloat(row.total) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))) : '', config.showTvaLine !== false && (row.CheckTvA || Number(row.tax || 0) > 0) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         width: '200px'
@@ -2447,16 +2448,16 @@ function EstimateViewAdminAll() {
         fontSize: '70%',
         textAlign: 'left'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    }, config.showBankDetails !== false && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       style: {
         lineHeight: '14px',
         fontWeight: 'bold'
       }
-    }, L.bank, ": SOFIBANQUE SA ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.entitled, ": GLOBAL GATE SARL", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.bankAccount, ": 00023233330214247020073", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.codeSwift, ": SFBXCDKIXXX"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    }, L.bank, ": SOFIBANQUE SA ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.entitled, ": GLOBAL GATE SARL", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.bankAccount, ": 00023233330214247020073", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), L.codeSwift, ": SFBXCDKIXXX"), config.showTermsAndConditions !== false && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       style: {
         fontWeight: 'bold'
       }
-    }, L.termsTitle, " "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateTermsToFrench */ .Fq)(row.terms) : row.terms.toUpperCase())))))))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", {
+    }, L.termsTitle, " "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateTermsToFrench */ .Fq)(row.terms) : row.terms.toUpperCase()))))))))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", {
       style: {
         pageBreakBefore: 'always'
       }

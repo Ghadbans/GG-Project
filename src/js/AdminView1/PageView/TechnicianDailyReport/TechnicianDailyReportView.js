@@ -58,6 +58,7 @@ import MessageAdminView from '../../MessageAdminView';
 import Logout from '../../../component/NetworkLogoutIcon';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 
 const drawerWidth = 240;
 
@@ -160,6 +161,7 @@ function TechnicianDailyReportView() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
+  const { buildPrintPageStyle } = useLayoutConfig();
   // Always-mounted printable ref (Rule 197: never inside conditional Dialog/TabPanel)
   const printRef = useRef(null);
 
@@ -168,15 +170,13 @@ function TechnicianDailyReportView() {
     documentTitle: printTargets.length === 1
       ? `Technician-Daily-Report-${printTargets[0].reportCode}`
       : `Technician-Daily-Reports-${dayjs().format('YYYY-MM-DD')}`,
-    pageStyle: `
-      @page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; }
-      @media print {
-        body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    pageStyle: buildPrintPageStyle({
+      extraCss: `
         .tdr-print-root { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
         .tdr-print-card { page-break-inside: avoid !important; break-inside: avoid !important; }
         .tdr-print-entry { page-break-inside: avoid !important; break-inside: avoid !important; }
-      }
-    `
+      `,
+    })
   });
 
   // Hydrate Redux user if needed

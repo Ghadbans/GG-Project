@@ -25,12 +25,16 @@ import { selectCurrentUser } from '../../../features/auth/authSlice';
 import { cachedGet } from '../../../utils/apiCache';
 import { getInspectionReportPermissions } from '../../../utils/permissionUtils';
 import { resolveInspectionPhotoUrl } from '../../../utils/inspectionPhotoUtils';
-import defaultLogo from '../../../img/images.png';
+import PrintHeader from '../../../component/PrintHeader';
+import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 
 function InspectionReportPrintView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const user = useSelector(selectCurrentUser);
+  const { config: layoutConfig } = useLayoutConfig();
+  const accentColor = layoutConfig['--print-accent-color'] || '#093170';
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
@@ -261,24 +265,11 @@ function InspectionReportPrintView() {
           fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
         }}
       >
-        {/* ── 1. CORPORATE HEADER ── */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <img
-              src={defaultLogo}
-              alt="Global Gate Logo"
-              style={{ maxHeight: '70px', maxWidth: '200px', objectFit: 'contain' }}
-            />
-          </Box>
-          <Box sx={{ textAlign: 'right', fontSize: '9.5px', color: '#475569', lineHeight: 1.4 }}>
-            <Typography sx={{ fontSize: '9.5px', color: '#475569' }}>Avenue Salongo, Q/Industriel, C/Manika, Kolwezi</Typography>
-            <Typography sx={{ fontSize: '9.5px', color: '#475569' }}>Tel: +243 827 722 222 • contact@globalgate.sarl</Typography>
-            <Typography sx={{ fontSize: '9.5px', fontWeight: 600, color: '#093170' }}>www.GlobalGate.sarl</Typography>
-          </Box>
-        </Box>
+        {/* ── 1. CORPORATE HEADER (Unified PrintHeader) ── */}
+        <PrintHeader branchId={report.branchId} />
 
         {/* Corporate Divider Line */}
-        <Box sx={{ width: '100%', height: '2px', backgroundColor: '#093170', mb: 2.5 }} />
+        <Box sx={{ width: '100%', height: '2px', backgroundColor: accentColor, mb: 2.5 }} />
 
         {/* ── 2. REPORT TITLE & METADATA ACCENT BOX ── */}
         <Box
@@ -512,30 +503,25 @@ function InspectionReportPrintView() {
         )}
 
         {/* ── 6. DUAL SIGN-OFF & APPROVAL BLOCK ── */}
-        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, pt: 2, mb: 4, pageBreakInside: 'avoid' }}>
-          <Box sx={{ borderTop: '1px solid #94a3b8', pt: 1 }}>
-            <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#0f172a' }}>
-              Prepared By: <span style={{ fontWeight: 500 }}>Global Gate SARL — Technical Department</span>
-            </Typography>
-            <Typography sx={{ fontSize: '9px', color: '#64748b', mt: 0.5 }}>Engineering Specialist Signature & Date</Typography>
+        {layoutConfig.showStampSignature !== false && (
+          <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4, pt: 2, mb: 4, pageBreakInside: 'avoid' }}>
+            <Box sx={{ borderTop: '1px solid #94a3b8', pt: 1 }}>
+              <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#0f172a' }}>
+                Prepared By: <span style={{ fontWeight: 500 }}>Global Gate SARL — Technical Department</span>
+              </Typography>
+              <Typography sx={{ fontSize: '9px', color: '#64748b', mt: 0.5 }}>Engineering Specialist Signature & Date</Typography>
+            </Box>
+            <Box sx={{ borderTop: '1px solid #94a3b8', pt: 1 }}>
+              <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#0f172a' }}>
+                Client Acknowledgment / Approval: <span style={{ fontWeight: 500 }}>Name, Signature & Stamp</span>
+              </Typography>
+              <Typography sx={{ fontSize: '9px', color: '#64748b', mt: 0.5 }}>Authorized Client Representative</Typography>
+            </Box>
           </Box>
-          <Box sx={{ borderTop: '1px solid #94a3b8', pt: 1 }}>
-            <Typography sx={{ fontSize: '10.5px', fontWeight: 700, color: '#0f172a' }}>
-              Client Acknowledgment / Approval: <span style={{ fontWeight: 500 }}>Name, Signature & Stamp</span>
-            </Typography>
-            <Typography sx={{ fontSize: '9px', color: '#64748b', mt: 0.5 }}>Authorized Client Representative</Typography>
-          </Box>
-        </Box>
+        )}
 
         {/* ── 7. FOOTER ── */}
-        <Box sx={{ borderTop: '1px solid #e2e8f0', pt: 1.5, display: 'flex', justifyContent: 'space-between', fontSize: '9px', color: '#94a3b8' }}>
-          <Typography sx={{ fontSize: '9px', color: '#94a3b8' }}>
-            Global Gate SARL — Technical Inspection Report ({report.subject})
-          </Typography>
-          <Typography sx={{ fontSize: '9px', color: '#94a3b8' }}>
-            Official Engineering Document • {report.reportCode}
-          </Typography>
-        </Box>
+        <PrintFooter branchId={report.branchId} />
       </Container>
 
       {/* ── CSS PRINT STYLES ── */}
@@ -558,8 +544,8 @@ function InspectionReportPrintView() {
             width: 100% !important;
           }
           @page {
-            size: A4 portrait;
-            margin: 8mm;
+            size: ${layoutConfig.paperSize || 'A4'} portrait;
+            margin: ${layoutConfig.pageMarginTop || '8mm'} ${layoutConfig.pageMarginRight || '10mm'} ${layoutConfig.pageMarginBottom || '10mm'} ${layoutConfig.pageMarginLeft || '10mm'};
           }
         }
       `}</style>

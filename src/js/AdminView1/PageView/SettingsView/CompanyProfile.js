@@ -1,316 +1,804 @@
-import React, { useEffect, useState } from 'react'
-import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
-import '../Chartview.css'
-import SidebarDashE2 from '../../../component/SidebarDashE2'
-import SearchIcon from '@mui/icons-material/Search';
-import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { Grid, Table, TableBody,TableCell,TableHead,TableRow,Checkbox, TableContainer, Paper, Typography, Box, Drawer  } from '@mui/material'
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import CloseIcon from '@mui/icons-material/Close';
-import DeleteIcon from '@mui/icons-material/Delete';
+import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import axios from 'axios';
+import { toast, ToastContainer } from 'react-toastify';
+import {
+  Box,
+  Container,
+  CssBaseline,
+  Divider,
+  Grid,
+  IconButton,
+  List,
+  Paper,
+  Tab,
+  Tabs,
+  Toolbar,
+  Typography,
+  Button,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  TextField,
+  Chip,
+  CircularProgress,
+  styled,
+  Alert,
+} from '@mui/material';
+import MuiAppBar from '@mui/material/AppBar';
+import MuiDrawer from '@mui/material/Drawer';
+import MenuIcon from '@mui/icons-material/Menu';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import EditIcon from '@mui/icons-material/Edit';
+import AddBusinessIcon from '@mui/icons-material/AddBusiness';
+import BusinessIcon from '@mui/icons-material/Business';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import ContactPhoneIcon from '@mui/icons-material/ContactPhone';
+import GavelIcon from '@mui/icons-material/Gavel';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import PrintIcon from '@mui/icons-material/Print';
+import StorefrontIcon from '@mui/icons-material/Storefront';
+import CloseIcon from '@mui/icons-material/Close';
+
 import { ENDPOINT_URL } from '../../../apiConfig';
-import { Add } from '@mui/icons-material';
-import { Edit} from '@mui/icons-material';
-import { NavLink } from 'react-router-dom';
-import { notifyError, notifyWarning } from '../../../utils/nonBlockingDialog';
-function CompanyProfile() {
-  const [profile,setProfile]= useState([]);
-  const [show1, setShow1] = useState(false);
-  const [editData, setEditData] = useState(null);
-  const [logoBase64, setLogoBase64] = useState('');
+import { selectCurrentUser, setUser } from '../../../features/auth/authSlice';
+import { cachedGet } from '../../../utils/apiCache';
+import { normalizeImageSrc, compressLogoFile } from '../../../utils/imageSrcUtils';
+import { broadcastCompanyProfileUpdated } from '../../../hooks/useCompanyProfile';
+import { handleUserLogout } from '../../../utils/authUtils';
+import defaultLogo from '../../../img/images.png';
+import SidebarDashE2 from '../../../component/SidebarDashE2';
+import BranchSwitcher from '../../../component/BranchSwitcher';
+import NotificationVIewInfo from '../../NotificationVIewInfo';
+import MessageAdminView from '../../MessageAdminView';
+import Logout from '../../../component/NetworkLogoutIcon';
+import BranchManagement from './BranchManagement';
+import LayoutTemplateManager from './LayoutTemplateManager';
 
-  const handleLogoUpload = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setLogoBase64(reader.result);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
+const drawerWidth = 240;
 
-  useEffect(()=> {
-    fetchProfile();
-  },[]);
+const AppBar = styled(MuiAppBar, {
+  shouldForwardProp: (prop) => prop !== 'open',
+})(({ theme, open }) => ({
+  zIndex: theme.zIndex.drawer + 1,
+  transition: theme.transitions.create(['width', 'margin'], {
+    easing: theme.transitions.easing.sharp,
+    duration: theme.transitions.duration.leavingScreen,
+  }),
+  ...(open && {
+    marginLeft: drawerWidth,
+    width: `calc(100% - ${drawerWidth}px)`,
+    transition: theme.transitions.create(['width', 'margin'], {
+      easing: theme.transitions.easing.sharp,
+      duration: theme.transitions.duration.enteringScreen,
+    }),
+  }),
+}));
 
-  const fetchProfile = () => {
-    axios.get(`${ENDPOINT_URL}/companyProfile`)
-    .then(res => {
-      setProfile(res.data);
-    })
-    .catch(error => {
-      console.error('Error fetching data:', error);
-    });
-  };
+const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' })(
+  ({ theme, open }) => ({
+    '& .MuiDrawer-paper': {
+      position: 'relative',
+      whiteSpace: 'nowrap',
+      width: drawerWidth,
+      transition: theme.transitions.create('width', {
+        easing: theme.transitions.easing.sharp,
+        duration: theme.transitions.duration.enteringScreen,
+      }),
+      boxSizing: 'border-box',
+      ...(!open && {
+        overflowX: 'hidden',
+        transition: theme.transitions.create('width', {
+          easing: theme.transitions.easing.sharp,
+          duration: theme.transitions.duration.leavingScreen,
+        }),
+        width: theme.spacing(7),
+        [theme.breakpoints.up('sm')]: {
+          width: theme.spacing(9),
+        },
+      }),
+    },
+  })
+);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const target = e.target;
-    const data = {
-      companyName: target.companyName.value,
-      logo: logoBase64,
-      rccm: target.rccm.value,
-      natId: target.natId.value,
-      address : target.address.value,
-      province: target.province.value,
-      country: target.country.value,
-      bankName: target.bankName.value,
-      entitled: target.entitled.value,
-      bankAccount: target.bankAccount.value,
-      codeSwift: target.codeSwift.value,
-      termsCondition : target.termsCondition.value,
-      email: target.email.value,
-      phone: target.phone.value,
-      website: target.website.value,
-    }; 
-    
-    if (editData && editData._id) {
-      // Attempt update
-      axios.put(`${ENDPOINT_URL}/update-companyProfile/${editData._id}`, data)
-        .then((response) => {
-          console.log('Update successful!');
-          setShow1(false);
-          fetchProfile();
-        })
-        .catch((error) => {
-          console.error('Error updating profile:', error);
-          notifyWarning('Update failed! Please ensure the backend has an /update-companyProfile/:id route.');
-        });
-    } else {
-      // Create new
-      axios.post(`${ENDPOINT_URL}/create-companyProfile`, data)
-        .then((response) => {
-          console.log('Create successful!');
-          setShow1(false);
-          fetchProfile();
-        })
-        .catch((error) => {
-          console.error('Error creating profile:', error);
-        });
-    }
-  };
+const EMPTY_FORM = {
+  companyName: '',
+  logo: '',
+  rccm: '',
+  natId: '',
+  address: '',
+  province: '',
+  country: '',
+  bankName: '',
+  entitled: '',
+  bankAccount: '',
+  codeSwift: '',
+  termsCondition: '',
+  email: '',
+  phone: '',
+  website: '',
+};
 
-  const toggleModal = () => {
-    setShow1(!show1);
-  };
-
-  const handleEditClick = (profData) => {
-    setEditData(profData);
-    setLogoBase64(profData.logo || '');
-    setShow1(true);
-  };
-
+function InfoRow({ label, value }) {
   return (
-    <Box sx={{ display: 'flex', width: '100%', height: '100vh', overflow: 'hidden' }}>
-      <Box sx={{ flexShrink: 0 }}>
-        <Drawer variant="permanent"
-          sx={{
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              position: 'relative',
-              height: '100vh',
-              backgroundColor: '#202a5a',
-              overflowY: 'auto'
-            },
-          }}
-        >
-          <SidebarDashE2 />
-        </Drawer>
-      </Box>
-      <Box sx={{ flexGrow: 1, height: '100vh', overflow: 'auto', display: 'flex', flexDirection: 'column' }}>
-        <Box className='header' sx={{ margin: 0, width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#202a5a', color: 'white', px: 2, py: 1 }}>
-          <Typography variant='h5'>Company Profile</Typography>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', backgroundColor: 'white', borderRadius: 1, px: 1 }}>
-              <input type="text" placeholder="Type here..." style={{ border: 'none', outline: 'none', padding: '4px' }}/>
-              <SearchIcon sx={{ color: 'gray' }} />
-            </Box>
-            <NotificationsNoneIcon />
-            <Typography>User Name</Typography>
-            <AccountCircleIcon />
-          </Box>
-        </Box>
-
-      {show1 ? (
-        <div className='modalView7'>
-          <div className='Modal10' style={{maxHeight:'80vh', overflowY:'auto'}}>
-            <div className='modalhead1'>
-              <div className='Submitbtn'> 
-              </div>
-              <div>
-                <CloseIcon style={{cursor:'pointer'}} onClick={() => toggleModal()}/>
-              </div>
-            </div>
-            <form onSubmit={handleSubmit}>  
-              <button type='submit' className='btnCustomer'>Save</button>
-              <br/>
-              <Grid container style={{alignItems:'center'}}>    
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='companyName'> Company Name</label>
-                    <input type="text" name="companyName" id="companyName" defaultValue={editData?.companyName} placeholder='Name'/>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='logo'>Logo</label>
-                    <div style={{ width: '100%', height: '50px', backgroundColor: '#202a5a', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', position: 'relative', marginTop: '10px' }}>
-                      {logoBase64 ? (
-                        <img src={normalizeImageSrc(logoBase64)} alt="Company Logo" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
-                      ) : (
-                        <Typography variant="body2">Choose File</Typography>
-                      )}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer' }}
-                        onChange={handleLogoUpload}
-                      />
-                    </div>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='rccm'> RCCM</label>
-                    <input type="text" name="rccm" id="rccm" defaultValue={editData?.rccm} placeholder='RCCM'/>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='natId'> National Id</label>
-                    <input type="text" name="natId" id="natId" defaultValue={editData?.natId} placeholder='Id'/>
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='address'> Address</label>
-                    <input type="text" name="address" id="address" defaultValue={editData?.address} placeholder='Address' />
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='province'> Province</label>
-                    <input type="text" name="province" id="province" defaultValue={editData?.province} placeholder=' Province' />
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='country'> Country</label>
-                    <input type="text" name="country" id="country" defaultValue={editData?.country} placeholder='Country' />
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='bankName'> Bank Name</label>
-                    <input type="text" name="bankName" id="bankName" defaultValue={editData?.bankName} placeholder='Name'/>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='entitled'> Entitled</label>
-                    <input type="text" name="entitled" id="entitled" defaultValue={editData?.entitled} placeholder='Entitled'/>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='bankAccount'> Bank Account</label>
-                    <input type="text" name="bankAccount" id="bankAccount" defaultValue={editData?.bankAccount} placeholder='Account'/>
-                  </div>
-                </Grid>
-                <Grid item xs={6}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='codeSwift'> Code Swift</label>
-                    <input type="text" name="codeSwift" id="codeSwift" defaultValue={editData?.codeSwift} placeholder='codeSwift'/>
-                  </div>
-                </Grid>
-                <Grid item xs={12}> 
-                  <div className='InvoiceFormView'>
-                    <label htmlFor='termsCondition'> Terms & Condition</label>
-                    <textarea name="termsCondition" id="termsCondition" defaultValue={editData?.termsCondition} placeholder='Terms & Condition'/>
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='email'> Email</label>
-                    <input type="text" name="email" id="email" defaultValue={editData?.email} placeholder='Email' />
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='phone'> Phone Number</label>
-                    <input type="text" name="phone" id="phone" defaultValue={editData?.phone} placeholder=' Phone Number' />
-                  </div>
-                </Grid>
-                <Grid item xs={4}> 
-                  <div className='InvoiceFormView'> 
-                    <label htmlFor='website'> Website</label>
-                    <input type="text" name="website" id="website" defaultValue={editData?.website} placeholder='Website' />
-                  </div>
-                </Grid>
-              </Grid>
-            </form>
-          </div>
-        </div>
-      ) : null}
-
-      <div className='invoice' style={{ marginLeft: '20px', marginRight: '20px' }}>
-        <div style={{display:'flex',justifyContent:'space-between', alignItems:'center'}}> 
-          <NavLink to="/CompanyProfileForm" className='ItemsName'>
-            <button className='btnCustomer'> Create a Profile</button>
-          </NavLink>
-          <div style={{display: 'flex', gap: '10px'}}>
-            <NavLink to="/BranchManagement" className='ItemsName'>
-              <button className='btnCustomer' style={{ backgroundColor: '#202a5a', color: 'white' }}>Manage Branches</button>
-            </NavLink>
-            <Edit className='btnCustomer' style={{ cursor: 'pointer' }} onClick={() => profile.data && profile.data.length > 0 ? handleEditClick(profile.data[0]) : notifyError('No profile to edit')} />
-          </div>
-        </div>
-
-        {profile.data?.map((i) => (    
-          <div key={i._id} >
-            <div style={{display:'flex', justifyContent:'space-between'}}>
-              <div>
-                <p>Company Name <span>{i.companyName}</span></p>
-                <p>{i.logo}</p>
-              </div>
-              <div> 
-                <p>RCCM <span> {i.rccm}</span></p>
-                <p>National Id <span> {i.natId}</span></p>
-                <p>Address <span> {i.address}</span></p>
-                <p>Province <span> {i.province}</span></p>
-                <p>Country <span>{i.country}</span></p>
-              </div>
-              <div>
-                <p>Bank <span> {i.bankName}</span></p>
-                <p>Entitled <span> {i.entitled}</span></p>
-                <p>Bank Account <span> {i.bankAccount}</span></p>
-                <p>Code Swift <span> {i.codeSwift}</span></p>
-              </div>
-            </div>
-            <div>
-              <p>Terms & Condition</p> 
-              <span>{i.termsCondition}</span>
-            </div>
-            <div style={{display:'flex', justifyContent:'space-between'}}>
-              <div>
-                <p>Email Address <span>{i.email}</span></p>
-              </div>
-              <div> 
-                <p>Phone Number <span> {i.phone}</span></p>
-              </div>
-              <div>
-                <p>Website <span> {i.website}</span></p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      </Box>
+    <Box sx={{ display: 'grid', gridTemplateColumns: '125px 1fr', gap: 1, py: 0.65, borderBottom: '1px dashed #eef2f6' }}>
+      <Typography variant="body2" sx={{ color: '#64748b', fontWeight: 600 }}>
+        {label}
+      </Typography>
+      <Typography variant="body2" sx={{ color: '#0f172a', fontWeight: 500, wordBreak: 'break-word' }}>
+        {value || '—'}
+      </Typography>
     </Box>
-  )
+  );
 }
 
-export default CompanyProfile
+function CompanyProfile() {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const user = useSelector(selectCurrentUser);
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialTab = (() => {
+    const t = (searchParams.get('tab') || '').toLowerCase();
+    if (t === 'branches') return 1;
+    if (t === 'layout' || t === 'print') return 2;
+    return 0;
+  })();
+
+  const [sideBar, setSideBar] = useState(true);
+  const [tabIndex, setTabIndex] = useState(initialTab);
+  const [profiles, setProfiles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [editModalOpen, setEditModalOpen] = useState(false);
+  const [editId, setEditId] = useState(null);
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [hasLayoutAccess, setHasLayoutAccess] = useState(true);
+
+  useEffect(() => {
+    const storesUserId = localStorage.getItem('user');
+    const fetchUser = async () => {
+      if (storesUserId) {
+        try {
+          const res = await axios.get(`${ENDPOINT_URL}/get-employeeuser/${storesUserId}`);
+          const Name = res.data?.data?.employeeName;
+          const Role = res.data?.data?.role;
+          dispatch(setUser({ userName: Name, role: Role, id: res.data?.data?._id }));
+        } catch (error) {
+          console.error('Error fetching user in CompanyProfile:', error);
+        }
+      } else {
+        navigate('/');
+      }
+    };
+    fetchUser();
+  }, [dispatch, navigate]);
+
+  useEffect(() => {
+    const checkLayoutAccess = async () => {
+      const userName = user?.data?.userName;
+      const role = String(user?.data?.role || '').toUpperCase();
+      const userId = user?.data?.id || user?.data?._id;
+      if (!userName) return;
+
+      if (userName === 'GG' || role === 'CEO' || role === 'ADMIN') {
+        setHasLayoutAccess(true);
+        return;
+      }
+      try {
+        const res = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
+        const myAccess = (res?.data?.data || []).slice().reverse().find((a) => a.userID === userId);
+        const allowed = Array.isArray(myAccess?.modules) && myAccess.modules.some((m) => {
+          const name = typeof m === 'string' ? m : (m?.moduleName || m?.name || m?.module || '');
+          return name === 'Layout-Print' && (m?.access?.viewM || m?.access?.editM);
+        });
+        setHasLayoutAccess(allowed);
+      } catch (err) {
+        setHasLayoutAccess(false);
+      }
+    };
+    checkLayoutAccess();
+  }, [user]);
+
+  const fetchProfile = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get(`${ENDPOINT_URL}/companyProfile`);
+      setProfiles(Array.isArray(res?.data?.data) ? res.data.data : []);
+    } catch (error) {
+      console.error('Error fetching company profile:', error);
+      toast.error('Failed to load company profile.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchProfile();
+  }, [fetchProfile]);
+
+  const activeProfile = profiles[0] || null;
+  const safeActiveLogo = normalizeImageSrc(activeProfile?.logo);
+
+  const handleTabChange = (event, newValue) => {
+    setTabIndex(newValue);
+    const tabKey = newValue === 1 ? 'branches' : newValue === 2 ? 'layout' : 'info';
+    setSearchParams({ tab: tabKey }, { replace: true });
+  };
+
+  const handleOpenEdit = (prof) => {
+    if (prof) {
+      setEditId(prof._id);
+      setFormData({
+        companyName: prof.companyName || '',
+        logo: normalizeImageSrc(prof.logo) || '',
+        rccm: prof.rccm || '',
+        natId: prof.natId || '',
+        address: prof.address || '',
+        province: prof.province || '',
+        country: prof.country || '',
+        bankName: prof.bankName || '',
+        entitled: prof.entitled || '',
+        bankAccount: prof.bankAccount || '',
+        codeSwift: prof.codeSwift || '',
+        termsCondition: prof.termsCondition || '',
+        email: prof.email || '',
+        phone: prof.phone || '',
+        website: prof.website || '',
+      });
+    } else {
+      setEditId(null);
+      setFormData(EMPTY_FORM);
+    }
+    setEditModalOpen(true);
+  };
+
+  const handleFieldChange = (field) => (e) => {
+    setFormData((prev) => ({ ...prev, [field]: e.target.value }));
+  };
+
+  const handleLogoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const compressedDataUrl = await compressLogoFile(file);
+      setFormData((prev) => ({ ...prev, logo: compressedDataUrl }));
+      toast.success('Logo loaded and optimized for web & print.');
+    } catch (err) {
+      toast.error('Could not process selected image file.');
+    } finally {
+      e.target.value = '';
+    }
+  };
+
+  const handleSubmitProfile = async (e) => {
+    e.preventDefault();
+    if (!formData.companyName.trim()) {
+      toast.error('Company Name is required.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const payload = {
+        ...formData,
+        logo: normalizeImageSrc(formData.logo) || '',
+      };
+
+      let savedDoc = null;
+      if (editId) {
+        const res = await axios.put(`${ENDPOINT_URL}/update-companyProfile/${editId}`, payload);
+        savedDoc = res?.data?.data || null;
+        toast.success('Company Profile updated successfully!');
+      } else {
+        const res = await axios.post(`${ENDPOINT_URL}/create-companyProfile`, payload);
+        savedDoc = res?.data?.data || null;
+        toast.success('Company Profile created successfully!');
+      }
+
+      setEditModalOpen(false);
+      await fetchProfile();
+      broadcastCompanyProfileUpdated(savedDoc);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to save Company Profile.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const displayName = user?.data?.userName || localStorage.getItem('currentUserName') || 'User';
+  const displayRole = user?.data?.role || 'USER';
+
+  return (
+    <div className="Homeemployee">
+      <ToastContainer position="top-right" autoClose={3000} />
+      <Box sx={{ display: 'flex' }}>
+        <CssBaseline />
+        <AppBar position="absolute" open={sideBar} sx={{ backgroundColor: '#30368a' }}>
+          <Toolbar sx={{ pr: '24px' }}>
+            <IconButton
+              edge="start"
+              color="inherit"
+              aria-label="open drawer"
+              onClick={() => setSideBar(!sideBar)}
+              sx={{
+                marginRight: '36px',
+                ...(sideBar && { display: 'none' }),
+              }}
+            >
+              <MenuIcon />
+            </IconButton>
+            <Typography component="h1" variant="h6" color="inherit" noWrap sx={{ flexGrow: 1 }}>
+              Company Profile
+            </Typography>
+            <BranchSwitcher />
+            <NotificationVIewInfo />
+            <MessageAdminView name={displayName} role={displayRole} />
+            <IconButton color="inherit" onClick={() => handleUserLogout(dispatch, navigate, user)} title="Logout">
+              <Logout style={{ color: 'white' }} />
+            </IconButton>
+          </Toolbar>
+        </AppBar>
+
+        <Drawer
+          variant="permanent"
+          open={sideBar}
+          onMouseEnter={() => setSideBar(true)}
+          onMouseLeave={() => setSideBar(false)}
+        >
+          <Toolbar sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', px: [1] }}>
+            <IconButton onClick={() => setSideBar(!sideBar)}>
+              <ChevronLeftIcon />
+            </IconButton>
+          </Toolbar>
+          <Divider />
+          <List sx={{ height: '700px' }}>
+            <SidebarDashE2 />
+          </List>
+        </Drawer>
+
+        <Box
+          component="main"
+          sx={{
+            backgroundColor: '#f4f6fb',
+            flexGrow: 1,
+            width: '100%',
+            height: '100vh',
+            overflow: 'auto',
+          }}
+        >
+          <Toolbar />
+          <Container maxWidth="xl" sx={{ py: 2.5 }}>
+            {/* Top Tab Bar */}
+            <Paper
+              elevation={0}
+              sx={{
+                mb: 2.5,
+                borderRadius: 2.5,
+                border: '1px solid #e2e8f0',
+                px: 2,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: 1,
+              }}
+            >
+              <Tabs
+                value={tabIndex}
+                onChange={handleTabChange}
+                textColor="primary"
+                indicatorColor="primary"
+                sx={{
+                  '& .MuiTab-root': { fontWeight: 700, fontSize: '0.84rem', minHeight: 54 },
+                  '& .Mui-selected': { color: '#30368a !important' },
+                  '& .MuiTabs-indicator': { backgroundColor: '#30368a', height: 3 },
+                }}
+              >
+                <Tab icon={<BusinessIcon sx={{ fontSize: 18 }} />} iconPosition="start" label="COMPANY INFO" />
+                <Tab icon={<StorefrontIcon sx={{ fontSize: 18 }} />} iconPosition="start" label="BRANCHES" />
+                {hasLayoutAccess && (
+                  <Tab icon={<PrintIcon sx={{ fontSize: 18 }} />} iconPosition="start" label="LAYOUT & PRINT" />
+                )}
+              </Tabs>
+
+              {tabIndex === 0 && (
+                <Box sx={{ py: 1 }}>
+                  {activeProfile ? (
+                    <Button
+                      variant="contained"
+                      startIcon={<EditIcon />}
+                      onClick={() => handleOpenEdit(activeProfile)}
+                      sx={{
+                        bgcolor: '#30368a',
+                        '&:hover': { bgcolor: '#202a5a' },
+                        textTransform: 'none',
+                        fontWeight: 700,
+                        borderRadius: 2,
+                      }}
+                    >
+                      Edit Company Profile
+                    </Button>
+                  ) : (
+                    !loading && (
+                      <Button
+                        variant="contained"
+                        startIcon={<AddBusinessIcon />}
+                        onClick={() => handleOpenEdit(null)}
+                        sx={{
+                          bgcolor: '#30368a',
+                          '&:hover': { bgcolor: '#202a5a' },
+                          textTransform: 'none',
+                          fontWeight: 700,
+                          borderRadius: 2,
+                        }}
+                      >
+                        Create Company Profile
+                      </Button>
+                    )
+                  )}
+                </Box>
+              )}
+            </Paper>
+
+            {/* TAB 1: COMPANY INFO */}
+            {tabIndex === 0 && (
+              loading ? (
+                <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                  <CircularProgress sx={{ color: '#30368a' }} />
+                </Box>
+              ) : !activeProfile ? (
+                <Paper elevation={0} sx={{ p: 5, textAlign: 'center', borderRadius: 3, border: '1px solid #e2e8f0' }}>
+                  <BusinessIcon sx={{ fontSize: 48, color: '#94a3b8', mb: 1 }} />
+                  <Typography variant="h6" fontWeight={700} color="#0f172a">
+                    No Company Profile Configured Yet
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
+                    Set up your company branding, legal registration, bank details, and default terms &amp; conditions.
+                  </Typography>
+                  <Button
+                    variant="contained"
+                    startIcon={<AddBusinessIcon />}
+                    onClick={() => handleOpenEdit(null)}
+                    sx={{ bgcolor: '#30368a', textTransform: 'none', fontWeight: 700, borderRadius: 2 }}
+                  >
+                    Create Company Profile
+                  </Button>
+                </Paper>
+              ) : (
+                <Grid container spacing={2.5}>
+                  {/* Branding & Logo Card */}
+                  <Grid item xs={12} md={4}>
+                    <Paper
+                      elevation={0}
+                      sx={{
+                        p: 2.5,
+                        borderRadius: 3,
+                        border: '1px solid #e2e8f0',
+                        height: '100%',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                      }}
+                    >
+                      <Box>
+                        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
+                          <Typography variant="subtitle1" fontWeight={700} color="#30368a">
+                            Company Branding
+                          </Typography>
+                          <Chip
+                            label={safeActiveLogo ? 'Custom Logo' : 'Default Logo'}
+                            size="small"
+                            color={safeActiveLogo ? 'success' : 'default'}
+                            variant="outlined"
+                            sx={{ fontWeight: 600, fontSize: '0.72rem' }}
+                          />
+                        </Box>
+                        <Box
+                          sx={{
+                            border: '1px dashed #cbd5e1',
+                            borderRadius: 2,
+                            bgcolor: '#f8fafc',
+                            height: 140,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            p: 2,
+                            mb: 2,
+                          }}
+                        >
+                          <img
+                            src={safeActiveLogo || defaultLogo}
+                            alt="Company Logo"
+                            style={{ maxWidth: '100%', maxHeight: '110px', objectFit: 'contain' }}
+                          />
+                        </Box>
+                        <Typography variant="h6" fontWeight={800} color="#0f172a" align="center">
+                          {activeProfile.companyName || 'GLOBAL GATE SARL'}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" display="block" align="center" sx={{ mt: 0.5 }}>
+                          {activeProfile.province ? `${activeProfile.province}, ` : ''}{activeProfile.country || ''}
+                        </Typography>
+                      </Box>
+
+                      <Button
+                        variant="outlined"
+                        startIcon={<CloudUploadIcon />}
+                        fullWidth
+                        onClick={() => handleOpenEdit(activeProfile)}
+                        sx={{
+                          mt: 2,
+                          borderColor: '#30368a',
+                          color: '#30368a',
+                          textTransform: 'none',
+                          fontWeight: 700,
+                          borderRadius: 2,
+                        }}
+                      >
+                        Upload / Replace Logo
+                      </Button>
+                    </Paper>
+                  </Grid>
+
+                  {/* Legal Information Card */}
+                  <Grid item xs={12} md={4}>
+                    <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0', height: '100%' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                        <BusinessIcon sx={{ color: '#30368a', fontSize: 20 }} />
+                        <Typography variant="subtitle1" fontWeight={700} color="#30368a">
+                          Legal Information
+                        </Typography>
+                      </Box>
+                      <InfoRow label="Company Name" value={activeProfile.companyName} />
+                      <InfoRow label="RCCM" value={activeProfile.rccm} />
+                      <InfoRow label="ID NAT" value={activeProfile.natId} />
+                      <InfoRow label="Address" value={activeProfile.address} />
+                      <InfoRow label="Province" value={activeProfile.province} />
+                      <InfoRow label="Country" value={activeProfile.country} />
+                    </Paper>
+                  </Grid>
+
+                  {/* Bank Details Card */}
+                  <Grid item xs={12} md={4}>
+                    <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0', height: '100%' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                        <AccountBalanceIcon sx={{ color: '#30368a', fontSize: 20 }} />
+                        <Typography variant="subtitle1" fontWeight={700} color="#30368a">
+                          Bank Details
+                        </Typography>
+                      </Box>
+                      <InfoRow label="Bank Name" value={activeProfile.bankName} />
+                      <InfoRow label="Entitled" value={activeProfile.entitled} />
+                      <InfoRow label="Bank Account" value={activeProfile.bankAccount} />
+                      <InfoRow label="SWIFT Code" value={activeProfile.codeSwift} />
+                    </Paper>
+                  </Grid>
+
+                  {/* Contact Info Card */}
+                  <Grid item xs={12} md={5}>
+                    <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0', height: '100%' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                        <ContactPhoneIcon sx={{ color: '#30368a', fontSize: 20 }} />
+                        <Typography variant="subtitle1" fontWeight={700} color="#30368a">
+                          Contact Information
+                        </Typography>
+                      </Box>
+                      <InfoRow label="Email" value={activeProfile.email} />
+                      <InfoRow label="Phone" value={activeProfile.phone} />
+                      <InfoRow label="Website" value={activeProfile.website} />
+                    </Paper>
+                  </Grid>
+
+                  {/* Terms & Conditions Card */}
+                  <Grid item xs={12} md={7}>
+                    <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0', height: '100%' }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5 }}>
+                        <GavelIcon sx={{ color: '#30368a', fontSize: 20 }} />
+                        <Typography variant="subtitle1" fontWeight={700} color="#30368a">
+                          Default Terms &amp; Conditions
+                        </Typography>
+                      </Box>
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: '#334155',
+                          lineHeight: 1.65,
+                          whiteSpace: 'pre-line',
+                          bgcolor: '#f8fafc',
+                          p: 2,
+                          borderRadius: 2,
+                          border: '1px solid #e2e8f0',
+                        }}
+                      >
+                        {activeProfile.termsCondition || 'No default terms & conditions configured.'}
+                      </Typography>
+                    </Paper>
+                  </Grid>
+                </Grid>
+              )
+            )}
+
+            {/* TAB 2: BRANCHES */}
+            {tabIndex === 1 && (
+              <BranchManagement embedded={true} />
+            )}
+
+            {/* TAB 3: LAYOUT & PRINT */}
+            {tabIndex === 2 && hasLayoutAccess && (
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0' }}>
+                <LayoutTemplateManager />
+              </Paper>
+            )}
+          </Container>
+        </Box>
+      </Box>
+
+      {/* Modern Edit / Create Company Profile Modal */}
+      <Dialog
+        open={editModalOpen}
+        onClose={() => !saving && setEditModalOpen(false)}
+        maxWidth="md"
+        fullWidth
+        disableEnforceFocus
+        disableRestoreFocus
+      >
+        <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', bgcolor: '#30368a', color: 'white', py: 1.75 }}>
+          <Typography variant="h6" fontWeight={700}>
+            {editId ? 'Edit Company Profile' : 'Create Company Profile'}
+          </Typography>
+          <IconButton onClick={() => !saving && setEditModalOpen(false)} sx={{ color: 'white' }} size="small">
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
+        <Box component="form" onSubmit={handleSubmitProfile}>
+          <DialogContent dividers sx={{ pt: 2.5 }}>
+            {/* Logo Upload Preview */}
+            <Paper variant="outlined" sx={{ p: 2, mb: 2.5, borderRadius: 2, bgcolor: '#f8fafc' }}>
+              <Grid container spacing={2} alignItems="center">
+                <Grid item xs={12} sm={4}>
+                  <Box
+                    sx={{
+                      height: 96,
+                      borderRadius: 2,
+                      border: '1px dashed #cbd5e1',
+                      bgcolor: '#ffffff',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      p: 1,
+                    }}
+                  >
+                    <img
+                      src={normalizeImageSrc(formData.logo) || defaultLogo}
+                      alt="Logo Preview"
+                      style={{ maxWidth: '100%', maxHeight: '80px', objectFit: 'contain' }}
+                    />
+                  </Box>
+                </Grid>
+                <Grid item xs={12} sm={8}>
+                  <Typography variant="subtitle2" fontWeight={700} color="#0f172a">
+                    Company Logo
+                  </Typography>
+                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
+                    PNG, JPG, WebP, or SVG. Automatically compressed and stored as a clean base64 image so it renders reliably on Web, Desktop, and Android.
+                  </Typography>
+                  <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+                    <Button
+                      component="label"
+                      variant="contained"
+                      size="small"
+                      startIcon={<CloudUploadIcon />}
+                      sx={{ bgcolor: '#30368a', textTransform: 'none', fontWeight: 700 }}
+                    >
+                      {formData.logo ? 'Replace Logo' : 'Upload Logo'}
+                      <input type="file" hidden accept="image/*" onChange={handleLogoUpload} />
+                    </Button>
+                    {formData.logo && (
+                      <Button
+                        variant="outlined"
+                        color="error"
+                        size="small"
+                        startIcon={<DeleteOutlineIcon />}
+                        onClick={() => setFormData((prev) => ({ ...prev, logo: '' }))}
+                        sx={{ textTransform: 'none', fontWeight: 600 }}
+                      >
+                        Reset to Default
+                      </Button>
+                    )}
+                  </Box>
+                </Grid>
+              </Grid>
+            </Paper>
+
+            <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+              Legal Information
+            </Typography>
+            <Grid container spacing={2} sx={{ mb: 2.5 }}>
+              <Grid item xs={12} sm={6}>
+                <TextField label="Company Name" value={formData.companyName} onChange={handleFieldChange('companyName')} fullWidth required size="small" />
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <TextField label="RCCM" value={formData.rccm} onChange={handleFieldChange('rccm')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <TextField label="ID NAT" value={formData.natId} onChange={handleFieldChange('natId')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField label="Address" value={formData.address} onChange={handleFieldChange('address')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <TextField label="Province" value={formData.province} onChange={handleFieldChange('province')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={3}>
+                <TextField label="Country" value={formData.country} onChange={handleFieldChange('country')} fullWidth size="small" />
+              </Grid>
+            </Grid>
+
+            <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+              Bank Details
+            </Typography>
+            <Grid container spacing={2} sx={{ mb: 2.5 }}>
+              <Grid item xs={12} sm={6}>
+                <TextField label="Bank Name" value={formData.bankName} onChange={handleFieldChange('bankName')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField label="Entitled" value={formData.entitled} onChange={handleFieldChange('entitled')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField label="Bank Account" value={formData.bankAccount} onChange={handleFieldChange('bankAccount')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField label="SWIFT Code" value={formData.codeSwift} onChange={handleFieldChange('codeSwift')} fullWidth size="small" />
+              </Grid>
+            </Grid>
+
+            <Typography variant="subtitle2" fontWeight={700} color="#30368a" sx={{ mb: 1.5 }}>
+              Contact Information &amp; Terms
+            </Typography>
+            <Grid container spacing={2}>
+              <Grid item xs={12} sm={4}>
+                <TextField label="Email" value={formData.email} onChange={handleFieldChange('email')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField label="Phone" value={formData.phone} onChange={handleFieldChange('phone')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField label="Website" value={formData.website} onChange={handleFieldChange('website')} fullWidth size="small" />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField
+                  label="Default Terms & Conditions"
+                  value={formData.termsCondition}
+                  onChange={handleFieldChange('termsCondition')}
+                  fullWidth
+                  multiline
+                  rows={3}
+                  size="small"
+                />
+              </Grid>
+            </Grid>
+          </DialogContent>
+          <DialogActions sx={{ px: 3, py: 2 }}>
+            <Button onClick={() => setEditModalOpen(false)} disabled={saving} sx={{ textTransform: 'none' }}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="contained"
+              disabled={saving}
+              startIcon={saving ? <CircularProgress size={16} color="inherit" /> : null}
+              sx={{ bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' }, textTransform: 'none', fontWeight: 700, px: 3 }}
+            >
+              {saving ? 'Saving...' : 'Save Company Profile'}
+            </Button>
+          </DialogActions>
+        </Box>
+      </Dialog>
+    </div>
+  );
+}
+
+export default CompanyProfile;

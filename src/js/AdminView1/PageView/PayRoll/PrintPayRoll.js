@@ -6,9 +6,14 @@ import { CurrencyExchange } from '@mui/icons-material';
 import { toast } from 'react-toastify';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import 'react-toastify/dist/ReactToastify.css';
+import PrintHeader from '../../../component/PrintHeader';
+import PrintFooter from '../../../component/PrintFooter';
+import useLayoutConfig from '../../../hooks/useLayoutConfig';
 
 
 const PrintPayRoll = React.forwardRef(({id},ref) => {
+    const { config: layoutConfig } = useLayoutConfig();
+    const accentColor = layoutConfig['--print-accent-color'] || '#316FF6';
     const [payRoll,setPayRoll] = useState([]);
     const [employee,setEmployee] = useState([]);
     useEffect(()=> {
@@ -37,12 +42,13 @@ const PrintPayRoll = React.forwardRef(({id},ref) => {
            {payRoll?.filter(row=> row._id === id)?.map((row)=>{
            const related = employee.find((Item)=>Item._id === row.employeeName.id) 
             return(
-           <div key={row._id} ref={ref} style={{fontSize:'11px', width: '210mm', maxWidth: '100%', minHeight: '148mm', margin: '0 auto', paddingTop: '20px', paddingBottom: '20px', paddingLeft: '10px', paddingRight: '10px', boxSizing: 'border-box'}}>
-             <style>{`@media print { @page { size: A5 landscape; margin: 10mm; } body { -webkit-print-color-adjust: exact; } }`}</style>
-             <table className="secondTable" style={{width:'100%', fontSize:'10px',marginBottom:'0px',border:'1px solid #DDD'}}>
+           <div key={row._id} ref={ref} style={{fontSize: layoutConfig['--global-font-size'] || '11px', width: '210mm', maxWidth: '100%', minHeight: '148mm', margin: '0 auto', paddingTop: '12px', paddingBottom: '12px', paddingLeft: '10px', paddingRight: '10px', boxSizing: 'border-box'}}>
+             <style>{`@media print { @page { size: ${layoutConfig.paperSize || 'A4'} portrait; margin: ${layoutConfig.pageMarginTop || '8mm'} ${layoutConfig.pageMarginRight || '10mm'} ${layoutConfig.pageMarginBottom || '10mm'} ${layoutConfig.pageMarginLeft || '10mm'}; } body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`}</style>
+             <PrintHeader branchId={row.branchId} />
+             <table className="secondTable" style={{width:'100%', fontSize: layoutConfig['--global-font-size'] || '10px',marginBottom:'0px',border:'1px solid #DDD'}}>
            <thead>
              <tr>
-               <th colSpan={5}  style={{padding:'5px',border:'1px solid #DDD',backgroundColor:'#316FF6', color:'white'}}>Global Gate</th>
+               <th colSpan={5}  style={{padding: layoutConfig['--table-padding'] || '5px',border:'1px solid #DDD',backgroundColor: accentColor, color:'white'}}>Salary Slip</th>
              </tr>
              <tr>
                <th  style={{padding:'5px',border:'1px solid #DDD',backgroundColor:'#e8f7fe', color:'black'}} colSpan={5}>

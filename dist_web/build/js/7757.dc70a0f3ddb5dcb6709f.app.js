@@ -1076,8 +1076,9 @@ var InvoiceViewAdminAll_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.
 });
 function InvoiceViewAdminAll() {
   var _user$data3, _invoice$filter;
-  var _useLayoutConfig = (0,useLayoutConfig/* default */.A)(),
-    config = _useLayoutConfig.config;
+  var _useLayoutConfig = (0,useLayoutConfig/* default */.Ay)(),
+    config = _useLayoutConfig.config,
+    buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
   var _useParams = (0,dist/* useParams */.g)(),
     id = _useParams.id;
   var navigate = (0,dist/* useNavigate */.Zp)();
@@ -1594,7 +1595,7 @@ function InvoiceViewAdminAll() {
       setPrintLang('en');
       setFrTranslations({});
     },
-    pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
+    pageStyle: buildPrintPageStyle()
   });
   var _useState57 = (0,react.useState)(false),
     _useState58 = InvoiceViewAdminAll_slicedToArray(_useState57, 2),
@@ -3149,7 +3150,7 @@ function InvoiceViewAdminAll() {
         wordBreak: 'break-word',
         maxWidth: '400px'
       }
-    }, row.invoiceSubject.toUpperCase())), row.invoiceDefect !== undefined && row.invoiceDefect !== "" && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+    }, row.invoiceSubject.toUpperCase())), config.showDefectReference !== false && row.invoiceDefect !== undefined && row.invoiceDefect !== "" && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
       style: {
         fontWeight: 'bold',
         textAlign: 'left'
@@ -3417,7 +3418,7 @@ function InvoiceViewAdminAll() {
       colSpan: 2
     }, /*#__PURE__*/react.createElement("span", {
       "data-prefix": true
-    }, "$"), /*#__PURE__*/react.createElement("span", null, (_row$adjustmentNumber = row.adjustmentNumber) === null || _row$adjustmentNumber === void 0 ? void 0 : _row$adjustmentNumber.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))) : '', row.CheckTvA || Number(row.tax || 0) > 0 ? /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    }, "$"), /*#__PURE__*/react.createElement("span", null, (_row$adjustmentNumber = row.adjustmentNumber) === null || _row$adjustmentNumber === void 0 ? void 0 : _row$adjustmentNumber.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')))) : '', config.showTvaLine !== false && (row.CheckTvA || Number(row.tax || 0) > 0) ? /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
       style: {
         textAlign: 'left',
         width: '200px'
@@ -3518,7 +3519,7 @@ function InvoiceViewAdminAll() {
         width: '150px'
       },
       colSpan: 2
-    }, /*#__PURE__*/react.createElement("span", null, printLang === 'fr' ? (0,frenchPrintHelper/* numberToFrenchWords */.Am)(row.totalInvoice) : row.totalW))))), printSignedStamped && /*#__PURE__*/react.createElement("div", {
+    }, /*#__PURE__*/react.createElement("span", null, printLang === 'fr' ? (0,frenchPrintHelper/* numberToFrenchWords */.Am)(row.totalInvoice) : row.totalW))))), printSignedStamped && config.showStampSignature !== false && /*#__PURE__*/react.createElement("div", {
       style: {
         display: 'flex',
         justifyContent: 'flex-end',
@@ -3559,16 +3560,16 @@ function InvoiceViewAdminAll() {
         fontSize: '70%',
         textAlign: 'left'
       }
-    }, /*#__PURE__*/react.createElement("p", {
+    }, config.showBankDetails !== false && /*#__PURE__*/react.createElement("p", {
       style: {
         lineHeight: '14px',
         fontWeight: 'bold'
       }
-    }, L.bank, ": SOFIBANQUE SA ", /*#__PURE__*/react.createElement("br", null), L.entitled, ": GLOBAL GATE SARL", /*#__PURE__*/react.createElement("br", null), L.bankAccount, ": 00023233330214247020073", /*#__PURE__*/react.createElement("br", null), L.codeSwift, ": SFBXCDKIXXX"), /*#__PURE__*/react.createElement("p", {
+    }, L.bank, ": SOFIBANQUE SA ", /*#__PURE__*/react.createElement("br", null), L.entitled, ": GLOBAL GATE SARL", /*#__PURE__*/react.createElement("br", null), L.bankAccount, ": 00023233330214247020073", /*#__PURE__*/react.createElement("br", null), L.codeSwift, ": SFBXCDKIXXX"), config.showTermsAndConditions !== false && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("p", {
       style: {
         fontWeight: 'bold'
       }
-    }, L.termsTitle, " "), /*#__PURE__*/react.createElement("p", null, printLang === 'fr' ? (0,frenchPrintHelper/* translateTermsToFrench */.Fq)(row.terms) : row.terms.toUpperCase())))))))), printCoverLetter && row.attachedLetter && /*#__PURE__*/react.createElement(CoverLetterSection/* CoverLetterPrintBlock */.Qf, {
+    }, L.termsTitle, " "), /*#__PURE__*/react.createElement("p", null, printLang === 'fr' ? (0,frenchPrintHelper/* translateTermsToFrench */.Fq)(row.terms) : row.terms.toUpperCase()))))))))), printCoverLetter && row.attachedLetter && /*#__PURE__*/react.createElement(CoverLetterSection/* CoverLetterPrintBlock */.Qf, {
       asTableBody: true,
       branchId: (row === null || row === void 0 ? void 0 : row.branchId) || '',
       date: row.invoiceDate,

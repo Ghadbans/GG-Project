@@ -1,6 +1,7 @@
 import React from 'react';
 import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import useCompanyProfile from '../hooks/useCompanyProfile';
+import useLayoutConfig from '../hooks/useLayoutConfig';
 import defaultLogo from '../img/images.png';
 
 const DEFAULT_HQ = {
@@ -12,30 +13,98 @@ const DEFAULT_HQ = {
   country: 'DRC'
 };
 
-const PrintHeader = ({ branchId, fontSize, marginTop }) => {
+const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
   const { getBranchDetails } = useCompanyProfile();
+  const { config: liveConfig } = useLayoutConfig();
+  const cfg = configOverride ? { ...liveConfig, ...configOverride } : liveConfig;
+
   const fetched = getBranchDetails ? getBranchDetails(branchId) : null;
   const branchInfo = fetched || DEFAULT_HQ;
 
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', marginBottom: '6px' }}>
-      <div>
-        {branchInfo.logo && branchInfo.logo.length > 50 ? (
-          <img src={normalizeImageSrc(branchInfo.logo)} alt="Company Logo" style={{ maxHeight: '65px', maxWidth: 'var(--header-logo-width, 210px)', objectFit: 'contain', margin: 0, float: 'none', display: 'inline-block' }} />
-        ) : (
-          <img src={defaultLogo} alt="Default Logo" style={{ maxHeight: '65px', maxWidth: 'var(--header-logo-width, 210px)', objectFit: 'contain', margin: 0, float: 'none', display: 'inline-block' }} />
-        )}
+  const safeLogo = normalizeImageSrc(branchInfo.logo);
+  const logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : defaultLogo;
+
+  const logoWidth = cfg['--header-logo-width'] || '210px';
+  const logoAlign = cfg['--header-logo-alignment'] || 'left';
+  const textAlign = logoAlign === 'center'
+    ? 'center'
+    : (cfg['--header-text-alignment'] || (logoAlign === 'right' ? 'left' : 'right'));
+  const accentColor = cfg['--print-accent-color'] || '#202a5a';
+  const nameSize = fontSize || cfg['--header-name-font-size'] || '12px';
+  const detailsSize = cfg['--header-details-font-size'] || '9.5px';
+
+  const logoEl = (
+    <div style={{ textAlign: logoAlign === 'center' ? 'center' : undefined }}>
+      <img
+        src={logoSrc}
+        alt="Company Logo"
+        style={{
+          maxHeight: '65px',
+          maxWidth: logoWidth,
+          objectFit: 'contain',
+          margin: 0,
+          float: 'none',
+          display: 'inline-block',
+        }}
+      />
+    </div>
+  );
+
+  const infoEl = (
+    <address
+      style={{
+        textAlign,
+        fontStyle: 'normal',
+        marginTop: marginTop || '0',
+        margin: 0,
+        lineHeight: 1.35,
+      }}
+    >
+      <p style={{ fontWeight: 'bold', margin: '0 0 2px', fontSize: nameSize, color: accentColor }}>
+        {branchInfo.companyName || DEFAULT_HQ.companyName}
+      </p>
+      <p style={{ fontWeight: 'normal', margin: 0, fontSize: detailsSize, lineHeight: 1.35 }}>
+        {(branchInfo.rccm || DEFAULT_HQ.rccm) && `RCCM ${branchInfo.rccm || DEFAULT_HQ.rccm}`} <br />
+        {(branchInfo.natId || DEFAULT_HQ.natId) && `ID NAT ${branchInfo.natId || DEFAULT_HQ.natId}`} <br />
+        {branchInfo.address || DEFAULT_HQ.address} <br />
+        {branchInfo.province || DEFAULT_HQ.province} <br />
+        {branchInfo.country || DEFAULT_HQ.country}
+      </p>
+    </address>
+  );
+
+  if (logoAlign === 'center') {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '100%',
+          marginBottom: '8px',
+          gap: '4px',
+        }}
+      >
+        {logoEl}
+        {infoEl}
       </div>
-      <address style={{ textAlign: 'var(--header-text-alignment, right)', fontStyle: 'normal', marginTop: marginTop || '0', margin: 0, lineHeight: 1.35 }}>
-        <p style={{ fontWeight: 'bold', margin: '0 0 2px', fontSize: fontSize || 'var(--header-name-font-size, 12px)' }}>{branchInfo.companyName || DEFAULT_HQ.companyName}</p>
-        <p style={{ fontWeight: 'normal', margin: 0, fontSize: 'var(--header-details-font-size, 9.5px)', lineHeight: 1.35 }}>
-          {(branchInfo.rccm || DEFAULT_HQ.rccm) && `RCCM ${branchInfo.rccm || DEFAULT_HQ.rccm}`} <br />
-          {(branchInfo.natId || DEFAULT_HQ.natId) && `ID NAT ${branchInfo.natId || DEFAULT_HQ.natId}`} <br />
-          {branchInfo.address || DEFAULT_HQ.address} <br />
-          {branchInfo.province || DEFAULT_HQ.province} <br />
-          {branchInfo.country || DEFAULT_HQ.country}
-        </p>
-      </address>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: logoAlign === 'right' ? 'row-reverse' : 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        width: '100%',
+        marginBottom: '6px',
+      }}
+    >
+      {logoEl}
+      {infoEl}
     </div>
   );
 };
