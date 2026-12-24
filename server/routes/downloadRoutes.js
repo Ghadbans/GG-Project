@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.113';
+const APP_VERSION = '3.7.114';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Hotfix (v3.7.114): Fixed 403 Forbidden on PUT /endpoint/companyProfile/layout-config when saving Layout & Print settings as GG / CEO / Admin (corrected isAdminOrCEO(req) -> isAdminOrCEO(req.user) and added case-insensitive GG / CEO / Admin / SuperAdmin + Layout-Print Grant Access authorization).',
   'Upgrade (v3.7.113): Fixed duplicate HQ branch switcher in User Profile / Company Profile / Branch Management top bars, eliminated duplicate RCCM/ID NAT prefixes in PrintHeader, upgraded Layout & Print previews to match real module print layouts (Invoice INV-002839, Quotation Q-001782, Maintenance M-001474 Job Card, and all other modules), and added a dedicated 12th POS Receipt (Thermal) tab with isolated posConfig settings wired into SellShopInvoiceView (Rule 37 preserved).',
-  'Upgrade (v3.7.112): Moved Layout & Print into a modernized 3-tab Company Profile hub (COMPANY INFO, BRANCHES, LAYOUT & PRINT) with standard top bar, kept User Profile focused on personal details + Password Change + Windows/Android downloads, fixed broken C:\\fakepath\\ logo uploads with client-side compression & backend sanitization, and upgraded Layout & Print with MongoDB per-company persistence and live previews/support across all 11 printable modules.',
-  'Hotfix (v3.7.111): Fixed Mobile Detail Sheet header edge-to-edge width (removed 95vw / 14px rounded-corner override from view.css leaking into MUI Drawers) and locked Print / PDF + Edit header buttons to a single horizontal line across 360px–430px mobile viewports.'
+  'Upgrade (v3.7.112): Moved Layout & Print into a modernized 3-tab Company Profile hub (COMPANY INFO, BRANCHES, LAYOUT & PRINT) with standard top bar, kept User Profile focused on personal details + Password Change + Windows/Android downloads, fixed broken C:\\fakepath\\ logo uploads with client-side compression & backend sanitization, and upgraded Layout & Print with MongoDB per-company persistence and live previews/support across all 11 printable modules.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

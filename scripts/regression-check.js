@@ -4597,6 +4597,27 @@ async function runTests() {
     );
   }
 
+  // Group 2bl: Rule 210 — Hotfix PUT /endpoint/companyProfile/layout-config Auth Guard (No 403 for GG/CEO/Admin)
+  console.log('\n[Group 2bl: Rule 210 — PUT /endpoint/companyProfile/layout-config Auth Guard]');
+  {
+    const { isAdminOrCEO } = require('../server/Middleware/auth');
+    const routes210 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+
+    assert(
+      !routes210.includes('isAdminOrCEO(req)') &&
+        routes210.includes('isAdminOrCEO(authUser)') &&
+        routes210.includes("authRole === 'SUPERADMIN'"),
+      'Routes.js passes req.user (authUser) to isAdminOrCEO and checks GG/CEO/ADMIN/SUPERADMIN case-insensitively'
+    );
+    assert(
+      isAdminOrCEO({ employeeName: 'GG', role: 'CEO' }) === true &&
+        isAdminOrCEO({ employeeName: 'GG', role: 'User' }) === true &&
+        isAdminOrCEO({ employeeName: 'Manager', role: 'Admin' }) === true &&
+        isAdminOrCEO({ employeeName: 'StaffUser', role: 'User' }) === false,
+      'isAdminOrCEO(user) accurately authorizes GG, CEO, and Admin while denying standard User without Grant Access'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
@@ -4877,6 +4898,17 @@ async function runTests() {
     assert(
       activeEmpRes.statusCode === 200 && Array.isArray(activeEmpJson?.data) && !hasInactiveLeak,
       `GET /endpoint/employee?activeOnly=true returns 200 OK with zero RESIGN/FIRED leaks (got ${activeEmpRes.statusCode}, count=${activeEmpRows.length})`
+    );
+
+    // Live HTTP verification for Rule 210: GG / CEO can PUT /endpoint/companyProfile/layout-config (200 OK, not 403)
+    const layoutSaveRes = await request({
+      path: '/endpoint/companyProfile/layout-config',
+      method: 'PUT',
+      headers: { ...authHeaders, 'Content-Type': 'application/json' }
+    }, JSON.stringify({ layoutConfig: { paperSize: 'A4' } }));
+    assert(
+      layoutSaveRes.statusCode === 200,
+      `PUT /endpoint/companyProfile/layout-config succeeds with 200 OK for GG/CEO (got ${layoutSaveRes.statusCode})`
     );
   }
 

@@ -7979,3 +7979,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bk: Rule 209 — Single HQ Switcher, Real Module Previews & Isolated POS Thermal]` in `scripts/regression-check.js`.
    - Synchronized `3.7.113` (`versionCode 30813`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.113.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.113.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 210 (v3.7.114 - Hotfix: Fix `403 Forbidden` on `PUT /endpoint/companyProfile/layout-config` Auth Guard):
+1. **Root Cause & Backend Fix (`server/routes/Routes.js`)**:
+   - `isAdminOrCEO(user)` in `server/Middleware/auth.js` expects the authenticated user object (`req.user`), not the Express `req` object. Calling `isAdminOrCEO(req)` evaluated `req.role` and `req.employeeName` as `undefined`, causing `PUT /endpoint/companyProfile/layout-config` to return `403 Forbidden` even for `GG` / `CEO` / `Admin`.
+   - Fixed the guard to pass `authUser = req.user || {}` into `isAdminOrCEO(authUser)` alongside explicit case-insensitive checks for `GG`, `CEO`, `ADMIN`, and `SUPERADMIN`, preserving the `Layout-Print` (`editM` / `viewM`) `grantAccessSchema` fallback for non-admin users.
+   - Verified frontend `useLayoutConfig.js` uses the shared Axios JWT interceptor (`Authorization: Bearer <token>`), matching `PUT /endpoint/update-companyProfile/:id`.
+2. **Verification, Version Bump & Backend Deployment (`v3.7.114`)**:
+   - Added `[Group 2bl: Rule 210 — PUT /endpoint/companyProfile/layout-config Auth Guard]` and live HTTP `200 OK` check in `scripts/regression-check.js`.
+   - Synchronized `3.7.114` (`versionCode 30814`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures), and pushed directly to `origin main` for immediate Railway backend redeployment (pure backend hotfix; zero client code changed).
