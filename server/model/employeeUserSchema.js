@@ -33,6 +33,7 @@ const employeeUserSchema = new Schema(
     },
 
 
+    employeeRecordId: { type: String, trim: true, default: '' },
     branchId: { type: String, default: 'HQ' },
     branches: [{ type: String }],
 },

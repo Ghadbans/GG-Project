@@ -356,6 +356,14 @@ function MobileDrawer({ open, onClose }) {
             </>
           )}
 
+          {/* My Attendance (Self-Service QR + GPS — available to all logged-in employees) */}
+          <ListItemButton onClick={() => handleNav('/SelfAttendance')} sx={{ py: 1, px: 2 }}>
+            <ListItemIcon sx={{ minWidth: 38, color: '#15803d' }}>
+              <BadgeIcon fontSize="small" />
+            </ListItemIcon>
+            <ListItemText primary="My Attendance (QR)" primaryTypographyProps={{ fontSize: '0.9rem' }} />
+          </ListItemButton>
+
           {/* 9. Employees */}
           {canAccess('Employee') && (
             <ListItemButton onClick={() => handleNav('/EmployeeViewAdminAll')} sx={{ py: 1, px: 2 }}>

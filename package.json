@@ -1,6 +1,6 @@
 {
   "name": "gg-management",
-  "version": "3.7.114",
+  "version": "3.7.115",
   "private": true,
   "description": "",
   "main": "main.js",
@@ -41,6 +41,8 @@
     ],
     "files": [
       "build/**/*",
+      "!build/**/*.map",
+      "!build/**/*.LICENSE.txt",
       "src/js/img/**/*",
       "Icon.png",
       "index.html",
@@ -105,6 +107,7 @@
     "@capacitor/android": "^6.2.2",
     "@capacitor/app": "^8.1.1",
     "@capacitor/core": "^6.0.0",
+    "@capacitor/geolocation": "^6.1.1",
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
     "@mui/icons-material": "^5.14.9",
@@ -129,6 +132,7 @@
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
     "html-to-image": "^1.11.13",
+    "html5-qrcode": "^2.3.9",
     "jsonwebtoken": "^9.0.2",
     "jwt-decode": "^4.0.0",
     "loader": "^2.1.1",

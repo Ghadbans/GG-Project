@@ -988,18 +988,22 @@ function EmployeeUpdateView() {
     _useState44 = _slicedToArray(_useState43, 2),
     status = _useState44[0],
     setStatus = _useState44[1];
-  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
+  var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)('BRANCH_STRICT'),
     _useState46 = _slicedToArray(_useState45, 2),
-    reason1 = _useState46[0],
-    setReason1 = _useState46[1];
+    attendanceMode = _useState46[0],
+    setAttendanceMode = _useState46[1];
   var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
     _useState48 = _slicedToArray(_useState47, 2),
-    reason = _useState48[0],
-    setReason = _useState48[1];
-  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    reason1 = _useState48[0],
+    setReason1 = _useState48[1];
+  var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(""),
     _useState50 = _slicedToArray(_useState49, 2),
-    unitInfo = _useState50[0],
-    setUnitInfo = _useState50[1];
+    reason = _useState50[0],
+    setReason = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]),
+    _useState52 = _slicedToArray(_useState51, 2),
+    unitInfo = _useState52[0],
+    setUnitInfo = _useState52[1];
   var unitOptions = (0,react__WEBPACK_IMPORTED_MODULE_1__.useMemo)(() => Array.isArray(unitInfo) ? unitInfo : [], [unitInfo]);
   var DepartmentPaper = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref0 => {
     var children = _ref0.children,
@@ -1020,10 +1024,10 @@ function EmployeeUpdateView() {
       }
     }, "Add New Department")));
   }, [user.data.role]);
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(''),
-    _useState52 = _slicedToArray(_useState51, 2),
-    departmentInfo = _useState52[0],
-    setDepartmentInfo = _useState52[1];
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(''),
+    _useState54 = _slicedToArray(_useState53, 2),
+    departmentInfo = _useState54[0],
+    setDepartmentInfo = _useState54[1];
   (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
     var handleFetch = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
@@ -1072,6 +1076,7 @@ function EmployeeUpdateView() {
           setFoodBasic(res.data.data.foodBasic);
           setBasicTransport(res.data.data.basicTransport);
           setStatus(res.data.data.status);
+          setAttendanceMode(res.data.data.attendanceMode || 'BRANCH_STRICT');
           setReason1(res.data.data.reason1);
         } catch (error) {
           console.error('Error fetching data:', error);
@@ -1088,10 +1093,10 @@ function EmployeeUpdateView() {
     setDepartment('');
   };
   {/** Reason Modal start */}
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState54 = _slicedToArray(_useState53, 2),
-    open2 = _useState54[0],
-    setOpen2 = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState56 = _slicedToArray(_useState55, 2),
+    open2 = _useState56[0],
+    setOpen2 = _useState56[1];
   var handleOpenUpdateReason = e => {
     e.preventDefault();
     setOpen2(true);
@@ -1102,10 +1107,10 @@ function EmployeeUpdateView() {
   var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_42___default()(Date.now());
   {/** Reason Modal end */}
   {/** Loading Start */}
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState56 = _slicedToArray(_useState55, 2),
-    openBack = _useState56[0],
-    setOpenBack = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    openBack = _useState58[0],
+    setOpenBack = _useState58[1];
   var handleOpenBack = e => {
     e.preventDefault();
     setOpenBack(true);
@@ -1113,26 +1118,26 @@ function EmployeeUpdateView() {
   var handleCloseBack = () => {
     setOpenBack(false);
   };
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
-    _useState58 = _slicedToArray(_useState57, 2),
-    loading = _useState58[0],
-    setLoading = _useState58[1];
   var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState60 = _slicedToArray(_useState59, 2),
-    loadingOpenModal = _useState60[0],
-    setLoadingOpenModal = _useState60[1];
+    loading = _useState60[0],
+    setLoading = _useState60[1];
   var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState62 = _slicedToArray(_useState61, 2),
-    ErrorOpenModal = _useState62[0],
-    setErrorOpenModal = _useState62[1];
+    loadingOpenModal = _useState62[0],
+    setLoadingOpenModal = _useState62[1];
   var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState64 = _slicedToArray(_useState63, 2),
-    openAutocomplete2 = _useState64[0],
-    setOpenAutocomplete2 = _useState64[1];
+    ErrorOpenModal = _useState64[0],
+    setErrorOpenModal = _useState64[1];
   var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
     _useState66 = _slicedToArray(_useState65, 2),
-    modalOpenLoading = _useState66[0],
-    setModalOpenLoading = _useState66[1];
+    openAutocomplete2 = _useState66[0],
+    setOpenAutocomplete2 = _useState66[1];
+  var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)(false),
+    _useState68 = _slicedToArray(_useState67, 2),
+    modalOpenLoading = _useState68[0],
+    setModalOpenLoading = _useState68[1];
   var handleOpenOpenAutocomplete2 = e => {
     e.stopPropagation();
     setOpenAutocomplete2(true);
@@ -1238,6 +1243,7 @@ function EmployeeUpdateView() {
         identifierNumber,
         expireDate,
         status,
+        attendanceMode,
         reason1,
         salary,
         description,
@@ -1882,7 +1888,26 @@ function EmployeeUpdateView() {
     value: "Fired"
   }, "Fired"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     value: "Resign"
-  }, "Resign")))), status !== undefined && status !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+  }, "Resign")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    htmlFor: "attendanceMode"
+  }, "Attendance Mode"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    id: "attendanceMode",
+    value: attendanceMode || 'BRANCH_STRICT',
+    onChange: e => setAttendanceMode(e.target.value),
+    label: "Attendance Mode"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    value: "BRANCH_STRICT"
+  }, "Branch Strict (Wall QR + GPS)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    value: "REMOTE_FIELD"
+  }, "Remote Field (GPS Only)")))), status !== undefined && status !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 6
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {

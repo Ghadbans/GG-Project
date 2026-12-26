@@ -65,10 +65,15 @@ function sanitizeCompanyProfileDoc(doc) {
   if (!doc) return doc;
   const plain = typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
   plain.logo = sanitizeLogoValue(plain.logo);
+  // Rule 211: Never leak raw branch qrSecret on public/general companyProfile reads
+  delete plain.qrSecret;
   if (Array.isArray(plain.branches)) {
-    plain.branches = plain.branches.map((b) =>
-      b && typeof b === 'object' ? { ...b, logo: sanitizeLogoValue(b.logo) } : b
-    );
+    plain.branches = plain.branches.map((b) => {
+      if (!b || typeof b !== 'object') return b;
+      const copy = { ...b, logo: sanitizeLogoValue(b.logo) };
+      delete copy.qrSecret;
+      return copy;
+    });
   }
   return plain;
 }

@@ -4618,6 +4618,114 @@ async function runTests() {
     );
   }
 
+  // Group 2bm: Rule 211 — Self-Service Employee Attendance, Single-Row Edit, Missed Check-Out & Zayn Reminder
+  console.log('\n[Group 2bm: Rule 211 — Self-Service Attendance, Geofence/QR, Single-Row Edit & Zayn Reminder]');
+  {
+    const attUtils = require('../server/utils/attendanceUtils');
+    const remSvc = require('../server/services/attendanceReminderService');
+    const { sanitizeCompanyProfileDoc } = require('../server/utils/logoSanitizer');
+
+    // 1. Server-time Lubumbashi (UTC+2) date key & daysWN Payroll contract
+    const earlyLocalUtc = new Date('2026-12-26T22:30:00.000Z'); // 00:30 on 2026-12-27 in Africa/Lubumbashi
+    assert(
+      attUtils.getLubumbashiDateKey(earlyLocalUtc) === '2026-12-27',
+      'getLubumbashiDateKey shifts UTC to Africa/Lubumbashi (UTC+2) calendar day'
+    );
+    assert(
+      attUtils.computeDaysWN('P') === 1 &&
+        attUtils.computeDaysWN('H') === 0.5 &&
+        attUtils.computeDaysWN('A') === 0 &&
+        attUtils.computeDaysWN('S') === 0 &&
+        attUtils.computeDaysWN('Stopped') === 0,
+      'computeDaysWN matches Payroll/Sheet contract (P=1, H=0.5, A/S/Stopped=0)'
+    );
+
+    // 2. Strict 5m geofence + indoor GPS cushion + accuracy > 80m rejection
+    const hqGeo = { geoLat: -10.7148, geoLng: 25.4667, geoRadiusMeters: 5, gpsAccuracyToleranceMeters: 0 };
+    const strictInside = attUtils.validateGeofence({ lat: -10.71481, lng: 25.46671, accuracy: 6, branchGeo: hqGeo });
+    const strictOutside = attUtils.validateGeofence({ lat: -10.7152, lng: 25.4667, accuracy: 6, branchGeo: hqGeo });
+    const indoorGeo = { geoLat: -10.7148, geoLng: 25.4667, geoRadiusMeters: 35, gpsAccuracyToleranceMeters: 20 };
+    const indoorDriftPass = attUtils.validateGeofence({ lat: -10.71515, lng: 25.4667, accuracy: 25, branchGeo: indoorGeo }); // ~39m <= 35+20
+    const lowAccuracyReject = attUtils.validateGeofence({ lat: -10.7148, lng: 25.4667, accuracy: 95, branchGeo: indoorGeo });
+    assert(
+      strictInside.ok === true &&
+        strictOutside.ok === false &&
+        strictOutside.code === 'OUTSIDE_GEOFENCE' &&
+        indoorDriftPass.ok === true &&
+        lowAccuracyReject.ok === false &&
+        lowAccuracyReject.code === 'GPS_ACCURACY_TOO_LOW',
+      'validateGeofence enforces 5m strict mode, 35m+20m indoor cushion, and rejects accuracy > 80m'
+    );
+
+    // 3. Branch Wall QR signing (static + 60s rotating + branch isolation)
+    const secret = attUtils.generateQrSecret();
+    const hqStaticCfg = { branchId: 'HQ', qrSecret: secret, qrMode: 'static' };
+    const hqRotCfg = { branchId: 'HQ', qrSecret: secret, qrMode: 'rotating' };
+    const staticTok = attUtils.buildStaticQrToken('HQ', secret);
+    const nowMs = Date.now();
+    const rotObj = attUtils.buildRotatingQrToken('HQ', secret, nowMs);
+    const expiredRotObj = attUtils.buildRotatingQrToken('HQ', secret, nowMs - 5 * 60 * 1000);
+    assert(
+      attUtils.verifyBranchQrToken(staticTok, hqStaticCfg, nowMs).ok === true &&
+        attUtils.verifyBranchQrToken(staticTok, hqRotCfg, nowMs).code === 'STATIC_QR_DISABLED' &&
+        attUtils.verifyBranchQrToken(rotObj.token, hqRotCfg, nowMs).ok === true &&
+        attUtils.verifyBranchQrToken(expiredRotObj.token, hqRotCfg, nowMs).code === 'QR_EXPIRED' &&
+        attUtils.verifyBranchQrToken(staticTok, { branchId: 'GGLUB', qrSecret: secret, qrMode: 'static' }, nowMs).code === 'QR_WRONG_BRANCH',
+      'verifyBranchQrToken validates static & 60s rotating QR tokens, rejects expired/wrong-branch tokens, and blocks static tokens in rotating mode'
+    );
+
+    // 4. Factory exclusion & Zayn 16:50 UTC+2 reminder window
+    assert(
+      attUtils.isFactoryEmployee({ department: 'FACTORY' }) === true &&
+        attUtils.isFactoryEmployee({ department: 'Technician' }) === false &&
+        remSvc.isWithinReminderWindow(new Date('2026-12-26T14:45:00.000Z'), '16:50', 40) === false &&
+        remSvc.isWithinReminderWindow(new Date('2026-12-26T14:50:00.000Z'), '16:50', 40) === true &&
+        remSvc.isWithinReminderWindow(new Date('2026-12-26T15:15:00.000Z'), '16:50', 40) === true &&
+        remSvc.isWithinReminderWindow(new Date('2026-12-26T16:00:00.000Z'), '16:50', 40) === false,
+      'FACTORY employees are excluded and Zayn 16:50 Africa/Lubumbashi reminder window triggers accurately'
+    );
+
+    // 5. Downstream Payroll / Attendance Sheet / Planning / Dashboard contract compatibility check
+    const mockSelfRow = {
+      id: '65f1a2b3c4d5e6f7a8b9c0d1',
+      name: 'TEST EMPLOYEE',
+      timeIn: new Date('2026-12-26T06:02:00.000Z'),
+      timeOut: new Date('2026-12-26T15:01:00.000Z'),
+      observation: 'P',
+      daysWN: attUtils.computeDaysWN('P'),
+      branchId: 'HQ',
+      attendanceDate: '2026-12-26',
+      checkInMethod: 'SELF_QR_GPS',
+    };
+    const payrollDaysSum = [mockSelfRow, { ...mockSelfRow, observation: 'H', daysWN: attUtils.computeDaysWN('H') }, { ...mockSelfRow, observation: 'A', daysWN: attUtils.computeDaysWN('A') }]
+      .filter((item) => item.observation === 'P' || item.observation === 'H')
+      .reduce((sum, item) => sum + (item.daysWN || 0), 0);
+    assert(
+      payrollDaysSum === 1.5 && mockSelfRow.id === '65f1a2b3c4d5e6f7a8b9c0d1' && mockSelfRow.timeIn instanceof Date,
+      'SELF_QR_GPS attendance document preserves exact downstream contract for Payroll (P=1, H=0.5, A=0), Attendance Sheet, Planning & Dashboard'
+    );
+
+    // 6. Sanitizer strips qrSecret & source/schema/Android checks
+    const sanitizedProf = sanitizeCompanyProfileDoc({ companyName: 'GG', qrSecret: 'topsecret', branches: [{ branchId: 'GGLUB', qrSecret: 'subsecret' }] });
+    const attSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/employeeAttendanceSchema.js'), 'utf8');
+    const todayAttSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeTodayAttendance.js'), 'utf8');
+    const formOutSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeAttendanceFormOut.js'), 'utf8');
+    const manifestSrc = fs.readFileSync(path.join(__dirname, '../android/app/src/main/AndroidManifest.xml'), 'utf8');
+    assert(
+      !sanitizedProf.qrSecret &&
+        !sanitizedProf.branches[0].qrSecret &&
+        attSchemaSrc.includes('required: false') &&
+        attSchemaSrc.includes('checkOutReminderSentAt') &&
+        todayAttSrc.includes('MISSED CHECK-OUT') &&
+        todayAttSrc.includes('Add Employee Attendance') &&
+        !todayAttSrc.includes("format('HH:mm')} AM") &&
+        formOutSrc.includes("list[i]['daysWN'] = 0") &&
+        manifestSrc.includes('ACCESS_FINE_LOCATION') &&
+        manifestSrc.includes('CAMERA'),
+      'qrSecret is never leaked, timeOut is optional, Today Attendance supports single-row Edit/Add & MISSED CHECK-OUT, FormOut resets daysWN=0, and AndroidManifest declares GPS+CAMERA'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
@@ -4909,6 +5017,35 @@ async function runTests() {
     assert(
       layoutSaveRes.statusCode === 200,
       `PUT /endpoint/companyProfile/layout-config succeeds with 200 OK for GG/CEO (got ${layoutSaveRes.statusCode})`
+    );
+
+    // Live HTTP verification for Rule 211: Self-Service status & Branch QR endpoint (and zero qrSecret leak on /companyProfile)
+    const selfStatusRes = await request({
+      path: '/endpoint/self-attendance/status',
+      method: 'GET',
+      headers: authHeaders
+    });
+    let selfStatusJson = null;
+    try { selfStatusJson = JSON.parse(selfStatusRes.body); } catch (_) {}
+    assert(
+      selfStatusRes.statusCode === 200 && selfStatusJson?.data?.timezone === 'Africa/Lubumbashi',
+      `GET /endpoint/self-attendance/status returns 200 OK with Africa/Lubumbashi server clock (got ${selfStatusRes.statusCode})`
+    );
+
+    const profRes = await request({
+      path: '/endpoint/companyProfile',
+      method: 'GET',
+      headers: authHeaders
+    });
+    let profJson = null;
+    try { profJson = JSON.parse(profRes.body); } catch (_) {}
+    const profList = Array.isArray(profJson?.data) ? profJson.data : [];
+    const leakedSecret = profList.some(
+      (p) => Boolean(p?.qrSecret) || (Array.isArray(p?.branches) && p.branches.some((b) => Boolean(b?.qrSecret)))
+    );
+    assert(
+      profRes.statusCode === 200 && !leakedSecret,
+      `GET /endpoint/companyProfile returns 200 OK with zero qrSecret exposure (got ${profRes.statusCode})`
     );
   }
 

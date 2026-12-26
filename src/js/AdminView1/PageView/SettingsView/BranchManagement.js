@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { useReactToPrint } from 'react-to-print';
 import {
   Grid,
   IconButton,
@@ -29,6 +30,8 @@ import {
   List,
   Toolbar,
   Container,
+  CircularProgress,
+  Alert,
   styled,
 } from '@mui/material';
 import MuiAppBar from '@mui/material/AppBar';
@@ -40,6 +43,11 @@ import EditIcon from '@mui/icons-material/Edit';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import AddBusinessIcon from '@mui/icons-material/AddBusiness';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
+import MyLocationIcon from '@mui/icons-material/MyLocation';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import PrintIcon from '@mui/icons-material/Print';
+import TvIcon from '@mui/icons-material/Tv';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { toast, ToastContainer } from 'react-toastify';
@@ -120,6 +128,11 @@ function BranchManagement({ embedded = false }) {
   const [newWebsite, setNewWebsite] = useState('');
   const [newRccm, setNewRccm] = useState('');
   const [newNatId, setNewNatId] = useState('');
+  const [newGeoLat, setNewGeoLat] = useState('');
+  const [newGeoLng, setNewGeoLng] = useState('');
+  const [newGeoRadiusMeters, setNewGeoRadiusMeters] = useState(35);
+  const [newGpsToleranceMeters, setNewGpsToleranceMeters] = useState(20);
+  const [newQrMode, setNewQrMode] = useState('static');
 
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingBranch, setEditingBranch] = useState(null);
@@ -135,6 +148,83 @@ function BranchManagement({ embedded = false }) {
   const [editWebsite, setEditWebsite] = useState('');
   const [editRccm, setEditRccm] = useState('');
   const [editNatId, setEditNatId] = useState('');
+  const [editGeoLat, setEditGeoLat] = useState('');
+  const [editGeoLng, setEditGeoLng] = useState('');
+  const [editGeoRadiusMeters, setEditGeoRadiusMeters] = useState(35);
+  const [editGpsToleranceMeters, setEditGpsToleranceMeters] = useState(20);
+  const [editQrMode, setEditQrMode] = useState('static');
+
+  const [capturingGeo, setCapturingGeo] = useState(false);
+  const [qrDialogOpen, setQrDialogOpen] = useState(false);
+  const [qrLoading, setQrLoading] = useState(false);
+  const [qrRotating, setQrRotating] = useState(false);
+  const [qrData, setQrData] = useState(null);
+  const qrPosterRef = useRef(null);
+
+  const handlePrintQrPoster = useReactToPrint({
+    content: () => qrPosterRef.current,
+    documentTitle: `Attendance_QR_${qrData?.branchId || 'Branch'}`,
+    pageStyle: '@page { size: A4 portrait; margin: 12mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }',
+  });
+
+  const captureCurrentLocation = (isEdit) => {
+    if (!navigator.geolocation) {
+      toast.error('Geolocation is not supported by this browser.');
+      return;
+    }
+    setCapturingGeo(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        if (isEdit) {
+          setEditGeoLat(String(lat));
+          setEditGeoLng(String(lng));
+        } else {
+          setNewGeoLat(String(lat));
+          setNewGeoLng(String(lng));
+        }
+        setCapturingGeo(false);
+        toast.success(`Captured GPS: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy || 0)}m)`);
+      },
+      (err) => {
+        setCapturingGeo(false);
+        toast.error(err?.message || 'Unable to capture current GPS location.');
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  };
+
+  const handleOpenQrPoster = async (branchId) => {
+    setQrDialogOpen(true);
+    setQrLoading(true);
+    setQrData(null);
+    try {
+      const res = await axios.get(`${ENDPOINT_URL}/companyProfile/branch-qr/${encodeURIComponent(branchId || 'HQ')}`);
+      setQrData(res?.data?.data || null);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to load branch QR code.');
+      setQrDialogOpen(false);
+    } finally {
+      setQrLoading(false);
+    }
+  };
+
+  const handleRotateBranchQr = async () => {
+    if (!qrData?.branchId) return;
+    setQrRotating(true);
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/companyProfile/branch-qr/${encodeURIComponent(qrData.branchId)}/rotate`);
+      if (res?.data?.data) {
+        setQrData((prev) => ({ ...(prev || {}), ...res.data.data }));
+      }
+      toast.success(res?.data?.message || 'QR code regenerated. Previous wall posters are now invalid.');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to regenerate branch QR code.');
+    } finally {
+      setQrRotating(false);
+    }
+  };
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [branchToDelete, setBranchToDelete] = useState(null);
@@ -196,12 +286,12 @@ function BranchManagement({ embedded = false }) {
     }
   };
 
-  const saveBranchesToProfile = async (updatedBranches) => {
+  const saveBranchesToProfile = async (updatedBranches, rootOverrides = {}) => {
     if (!fullProfile) {
       toast.error('No company profile found. Please create a Company Profile first.');
       return;
     }
-    const updatedProfile = { ...fullProfile, branches: updatedBranches };
+    const updatedProfile = { ...fullProfile, ...rootOverrides, branches: updatedBranches };
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-companyProfile/${fullProfile._id}`, {
         ...updatedProfile,
@@ -233,6 +323,11 @@ function BranchManagement({ embedded = false }) {
       return;
     }
 
+    const parsedLat = newGeoLat !== '' && Number.isFinite(Number(newGeoLat)) ? Number(newGeoLat) : null;
+    const parsedLng = newGeoLng !== '' && Number.isFinite(Number(newGeoLng)) ? Number(newGeoLng) : null;
+    const parsedRadius = Math.max(5, Number(newGeoRadiusMeters) || 35);
+    const parsedTol = Math.max(0, Number.isFinite(Number(newGpsToleranceMeters)) ? Number(newGpsToleranceMeters) : 20);
+
     const newBranch = {
       branchId: cleanId,
       branchName: newBranchName.trim(),
@@ -246,6 +341,11 @@ function BranchManagement({ embedded = false }) {
       website: newWebsite.trim(),
       rccm: newRccm.trim(),
       natId: newNatId.trim(),
+      geoLat: parsedLat,
+      geoLng: parsedLng,
+      geoRadiusMeters: parsedRadius,
+      gpsAccuracyToleranceMeters: parsedTol,
+      qrMode: newQrMode || 'static',
     };
     const updatedBranches = [...branches, newBranch];
     setBranches(updatedBranches);
@@ -261,29 +361,77 @@ function BranchManagement({ embedded = false }) {
     setNewWebsite('');
     setNewRccm('');
     setNewNatId('');
+    setNewGeoLat('');
+    setNewGeoLng('');
+    setNewGeoRadiusMeters(35);
+    setNewGpsToleranceMeters(20);
+    setNewQrMode('static');
 
     await saveBranchesToProfile(updatedBranches);
   };
 
   const handleEditClick = (branch) => {
+    const isHq = String(branch.branchId || '').toUpperCase() === 'HQ';
     setEditingBranch(branch);
-    setEditBranchName(branch.branchName || '');
+    setEditBranchName(branch.branchName || (isHq ? 'HeadQuarters' : ''));
     setEditBranchId(branch.branchId || '');
-    setEditCompanyName(branch.companyName || '');
-    setEditLogo(normalizeImageSrc(branch.logo) || '');
-    setEditAddress(branch.address || '');
-    setEditProvince(branch.province || '');
-    setEditCountry(branch.country || '');
-    setEditPhone(branch.phone || '');
-    setEditEmail(branch.email || '');
-    setEditWebsite(branch.website || '');
-    setEditRccm(branch.rccm || '');
-    setEditNatId(branch.natId || '');
+    setEditCompanyName(branch.companyName || (isHq ? fullProfile?.companyName || '' : ''));
+    setEditLogo(normalizeImageSrc(branch.logo) || (isHq ? normalizeImageSrc(fullProfile?.logo) || '' : ''));
+    setEditAddress(branch.address || (isHq ? fullProfile?.address || '' : ''));
+    setEditProvince(branch.province || (isHq ? fullProfile?.province || '' : ''));
+    setEditCountry(branch.country || (isHq ? fullProfile?.country || '' : ''));
+    setEditPhone(branch.phone || (isHq ? fullProfile?.phone || '' : ''));
+    setEditEmail(branch.email || (isHq ? fullProfile?.email || '' : ''));
+    setEditWebsite(branch.website || (isHq ? fullProfile?.website || '' : ''));
+    setEditRccm(branch.rccm || (isHq ? fullProfile?.rccm || '' : ''));
+    setEditNatId(branch.natId || (isHq ? fullProfile?.natId || '' : ''));
+    const latVal = isHq ? fullProfile?.geoLat : branch.geoLat;
+    const lngVal = isHq ? fullProfile?.geoLng : branch.geoLng;
+    const radVal = isHq ? (fullProfile?.geoRadiusMeters ?? 35) : (branch.geoRadiusMeters ?? 35);
+    const tolVal = isHq ? (fullProfile?.gpsAccuracyToleranceMeters ?? 20) : (branch.gpsAccuracyToleranceMeters ?? 20);
+    const modeVal = isHq ? (fullProfile?.qrMode || 'static') : (branch.qrMode || 'static');
+    setEditGeoLat(latVal !== null && latVal !== undefined ? String(latVal) : '');
+    setEditGeoLng(lngVal !== null && lngVal !== undefined ? String(lngVal) : '');
+    setEditGeoRadiusMeters(radVal);
+    setEditGpsToleranceMeters(tolVal);
+    setEditQrMode(modeVal);
     setEditDialogOpen(true);
   };
 
   const handleSaveEdit = async () => {
     const cleanId = editBranchId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const isHq = cleanId === 'HQ';
+    const parsedLat = editGeoLat !== '' && Number.isFinite(Number(editGeoLat)) ? Number(editGeoLat) : null;
+    const parsedLng = editGeoLng !== '' && Number.isFinite(Number(editGeoLng)) ? Number(editGeoLng) : null;
+    const parsedRadius = Math.max(5, Number(editGeoRadiusMeters) || 35);
+    const parsedTol = Math.max(0, Number.isFinite(Number(editGpsToleranceMeters)) ? Number(editGpsToleranceMeters) : 20);
+    const safeMode = editQrMode === 'rotating' ? 'rotating' : 'static';
+
+    if (isHq) {
+      const updatedBranches = branches.map((b) =>
+        String(b.branchId || '').toUpperCase() === 'HQ'
+          ? {
+              ...b,
+              geoLat: parsedLat,
+              geoLng: parsedLng,
+              geoRadiusMeters: parsedRadius,
+              gpsAccuracyToleranceMeters: parsedTol,
+              qrMode: safeMode,
+            }
+          : b
+      );
+      setBranches(updatedBranches);
+      await saveBranchesToProfile(updatedBranches, {
+        geoLat: parsedLat,
+        geoLng: parsedLng,
+        geoRadiusMeters: parsedRadius,
+        gpsAccuracyToleranceMeters: parsedTol,
+        qrMode: safeMode,
+      });
+      setEditDialogOpen(false);
+      return;
+    }
+
     const updatedBranches = branches.map((b) =>
       b.branchId === editingBranch.branchId
         ? {
@@ -299,6 +447,11 @@ function BranchManagement({ embedded = false }) {
             website: editWebsite.trim(),
             rccm: editRccm.trim(),
             natId: editNatId.trim(),
+            geoLat: parsedLat,
+            geoLng: parsedLng,
+            geoRadiusMeters: parsedRadius,
+            gpsAccuracyToleranceMeters: parsedTol,
+            qrMode: safeMode,
           }
         : b
     );
@@ -411,6 +564,40 @@ function BranchManagement({ embedded = false }) {
             <TextField fullWidth size="small" label="ID NAT" value={newNatId} onChange={(e) => setNewNatId(e.target.value)} />
           </Grid>
           <Grid item xs={12} sm={4}>
+            <FormControl fullWidth size="small">
+              <InputLabel>Attendance QR Mode</InputLabel>
+              <Select value={newQrMode} label="Attendance QR Mode" onChange={(e) => setNewQrMode(e.target.value)}>
+                <MenuItem value="static">Static Wall QR (Printable)</MenuItem>
+                <MenuItem value="rotating">Rotating 60s Kiosk QR</MenuItem>
+              </Select>
+            </FormControl>
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <TextField fullWidth size="small" label="GPS Latitude" type="number" inputProps={{ step: 'any' }} value={newGeoLat} onChange={(e) => setNewGeoLat(e.target.value)} placeholder="-10.714800" />
+          </Grid>
+          <Grid item xs={12} sm={3}>
+            <TextField fullWidth size="small" label="GPS Longitude" type="number" inputProps={{ step: 'any' }} value={newGeoLng} onChange={(e) => setNewGeoLng(e.target.value)} placeholder="25.466700" />
+          </Grid>
+          <Grid item xs={6} sm={2}>
+            <TextField fullWidth size="small" label="Radius (m)" type="number" inputProps={{ min: 5, max: 500 }} value={newGeoRadiusMeters} onChange={(e) => setNewGeoRadiusMeters(e.target.value)} helperText="Min 5m (def 35m)" />
+          </Grid>
+          <Grid item xs={6} sm={2}>
+            <TextField fullWidth size="small" label="GPS Cushion (m)" type="number" inputProps={{ min: 0, max: 80 }} value={newGpsToleranceMeters} onChange={(e) => setNewGpsToleranceMeters(e.target.value)} helperText="0 = strict" />
+          </Grid>
+          <Grid item xs={12} sm={2}>
+            <Button
+              variant="outlined"
+              fullWidth
+              size="small"
+              startIcon={capturingGeo ? <CircularProgress size={14} /> : <MyLocationIcon />}
+              onClick={() => captureCurrentLocation(false)}
+              disabled={capturingGeo}
+              sx={{ height: '40px', textTransform: 'none', fontWeight: 600 }}
+            >
+              Capture GPS
+            </Button>
+          </Grid>
+          <Grid item xs={12} sm={4}>
             <Button
               variant="contained"
               onClick={handleAddBranch}
@@ -433,12 +620,19 @@ function BranchManagement({ embedded = false }) {
               <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Branch Name</TableCell>
               <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Company / Location</TableCell>
               <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Contact</TableCell>
+              <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Attendance Geofence &amp; QR</TableCell>
               <TableCell align="right" sx={{ fontWeight: 700, color: '#334155' }}>Actions</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {branches.map((row) => {
+              const isHq = String(row.branchId || '').toUpperCase() === 'HQ';
               const branchLogoSrc = normalizeImageSrc(row.logo) || normalizeImageSrc(fullProfile?.logo) || defaultLogo;
+              const lat = isHq ? fullProfile?.geoLat : row.geoLat;
+              const lng = isHq ? fullProfile?.geoLng : row.geoLng;
+              const radius = isHq ? (fullProfile?.geoRadiusMeters ?? 35) : (row.geoRadiusMeters ?? 35);
+              const qrMode = isHq ? (fullProfile?.qrMode || 'static') : (row.qrMode || 'static');
+              const hasGeo = Number.isFinite(Number(lat)) && Number.isFinite(Number(lng)) && lat !== null && lng !== null;
               return (
                 <TableRow key={row.branchId} hover>
                   <TableCell sx={{ width: 84 }}>
@@ -454,8 +648,8 @@ function BranchManagement({ embedded = false }) {
                       size="small"
                       sx={{
                         fontWeight: 700,
-                        bgcolor: row.branchId === 'HQ' ? '#30368a' : '#eef2ff',
-                        color: row.branchId === 'HQ' ? '#fff' : '#30368a',
+                        bgcolor: isHq ? '#30368a' : '#eef2ff',
+                        color: isHq ? '#fff' : '#30368a',
                       }}
                     />
                   </TableCell>
@@ -472,18 +666,34 @@ function BranchManagement({ embedded = false }) {
                     <Typography variant="body2">{row.phone || '—'}</Typography>
                     <Typography variant="caption" color="text.secondary">{row.email || ''}</Typography>
                   </TableCell>
-                  <TableCell align="right">
-                    {row.branchId !== 'HQ' ? (
-                      <>
-                        <IconButton color="primary" size="small" onClick={() => handleEditClick(row)} title="Edit Branch">
-                          <EditIcon fontSize="small" />
-                        </IconButton>
-                        <IconButton color="error" size="small" onClick={() => handleDeleteClick(row.branchId)} title="Delete Branch">
-                          <DeleteIcon fontSize="small" />
-                        </IconButton>
-                      </>
-                    ) : (
-                      <Chip label="Primary HQ" size="small" variant="outlined" />
+                  <TableCell>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                      <Chip
+                        size="small"
+                        label={hasGeo ? `GPS ${radius}m` : 'GPS Not Set'}
+                        color={hasGeo ? 'success' : 'warning'}
+                        variant={hasGeo ? 'filled' : 'outlined'}
+                        sx={{ fontWeight: 600, fontSize: '0.7rem' }}
+                      />
+                      <Chip
+                        size="small"
+                        label={qrMode === 'rotating' ? '60s Kiosk QR' : 'Static Wall QR'}
+                        variant="outlined"
+                        sx={{ fontWeight: 600, fontSize: '0.7rem' }}
+                      />
+                    </Box>
+                  </TableCell>
+                  <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                    <IconButton color="secondary" size="small" onClick={() => handleOpenQrPoster(row.branchId)} title="Branch Attendance QR Poster & Kiosk">
+                      <QrCode2Icon fontSize="small" />
+                    </IconButton>
+                    <IconButton color="primary" size="small" onClick={() => handleEditClick(row)} title={isHq ? 'Configure HQ Geofence & QR' : 'Edit Branch & Geofence'}>
+                      <EditIcon fontSize="small" />
+                    </IconButton>
+                    {!isHq && (
+                      <IconButton color="error" size="small" onClick={() => handleDeleteClick(row.branchId)} title="Delete Branch">
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
                     )}
                   </TableCell>
                 </TableRow>
@@ -544,10 +754,49 @@ function BranchManagement({ embedded = false }) {
               <TextField fullWidth size="small" label="Country" value={editCountry} onChange={(e) => setEditCountry(e.target.value)} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <TextField fullWidth size="small" label="RCCM" value={editRccm} onChange={(e) => setEditRccm(e.target.value)} />
+              <TextField fullWidth size="small" label="RCCM" value={editRccm} onChange={(e) => setEditRccm(e.target.value)} disabled={String(editBranchId || '').toUpperCase() === 'HQ'} />
             </Grid>
             <Grid item xs={12} sm={6}>
-              <TextField fullWidth size="small" label="ID NAT" value={editNatId} onChange={(e) => setEditNatId(e.target.value)} />
+              <TextField fullWidth size="small" label="ID NAT" value={editNatId} onChange={(e) => setEditNatId(e.target.value)} disabled={String(editBranchId || '').toUpperCase() === 'HQ'} />
+            </Grid>
+            <Grid item xs={12}>
+              <Divider sx={{ my: 1 }}>
+                <Chip label="Attendance GPS Geofence & Wall QR" size="small" color="primary" variant="outlined" />
+              </Divider>
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth size="small" label="GPS Latitude" type="number" inputProps={{ step: 'any' }} value={editGeoLat} onChange={(e) => setEditGeoLat(e.target.value)} placeholder="-10.714800" />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth size="small" label="GPS Longitude" type="number" inputProps={{ step: 'any' }} value={editGeoLng} onChange={(e) => setEditGeoLng(e.target.value)} placeholder="25.466700" />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <Button
+                variant="outlined"
+                fullWidth
+                size="small"
+                startIcon={capturingGeo ? <CircularProgress size={14} /> : <MyLocationIcon />}
+                onClick={() => captureCurrentLocation(true)}
+                disabled={capturingGeo}
+                sx={{ height: '40px', textTransform: 'none', fontWeight: 600 }}
+              >
+                Capture My Location
+              </Button>
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth size="small" label="Geofence Radius (meters)" type="number" inputProps={{ min: 5, max: 500 }} value={editGeoRadiusMeters} onChange={(e) => setEditGeoRadiusMeters(e.target.value)} helperText="Min 5m, Recommended 35m indoors" />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField fullWidth size="small" label="GPS Accuracy Cushion (meters)" type="number" inputProps={{ min: 0, max: 80 }} value={editGpsToleranceMeters} onChange={(e) => setEditGpsToleranceMeters(e.target.value)} helperText="Default 20m (0 = strict zero-cushion)" />
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth size="small">
+                <InputLabel>Attendance QR Mode</InputLabel>
+                <Select value={editQrMode} label="Attendance QR Mode" onChange={(e) => setEditQrMode(e.target.value)}>
+                  <MenuItem value="static">Static Wall QR (Printable)</MenuItem>
+                  <MenuItem value="rotating">Rotating 60s Kiosk QR</MenuItem>
+                </Select>
+              </FormControl>
             </Grid>
           </Grid>
         </DialogContent>
@@ -556,6 +805,108 @@ function BranchManagement({ embedded = false }) {
           <Button variant="contained" onClick={handleSaveEdit} sx={{ bgcolor: '#30368a', textTransform: 'none', fontWeight: 700 }}>
             Save Changes
           </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Branch Attendance QR Poster & Kiosk Dialog */}
+      <Dialog disableEnforceFocus disableRestoreFocus open={qrDialogOpen} onClose={() => setQrDialogOpen(false)} maxWidth="sm" fullWidth>
+        <DialogTitle sx={{ bgcolor: '#30368a', color: 'white', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <span>Branch Attendance QR — {qrData?.branchId || ''}</span>
+          <Chip
+            size="small"
+            label={qrData?.qrMode === 'rotating' ? 'Rotating 60s Kiosk Mode' : 'Static Wall Poster Mode'}
+            sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#fff', fontWeight: 700 }}
+          />
+        </DialogTitle>
+        <DialogContent sx={{ pt: 2.5 }}>
+          {qrLoading ? (
+            <Box sx={{ py: 5, textAlign: 'center' }}>
+              <CircularProgress />
+              <Typography variant="body2" sx={{ mt: 1.5 }} color="text.secondary">Generating signed branch QR...</Typography>
+            </Box>
+          ) : qrData ? (
+            <Box>
+              {qrData.qrMode === 'rotating' && (
+                <Alert severity="info" sx={{ mb: 2 }}>
+                  This branch is set to <strong>Rotating 60s Kiosk Mode</strong>. Static printed posters are disabled — open the Live Kiosk Screen on your reception tablet/PC.
+                </Alert>
+              )}
+              <Box
+                ref={qrPosterRef}
+                sx={{
+                  border: '2px solid #30368a',
+                  borderRadius: 3,
+                  p: 3,
+                  textAlign: 'center',
+                  bgcolor: '#ffffff',
+                }}
+              >
+                <img
+                  src={normalizeImageSrc(fullProfile?.logo) || defaultLogo}
+                  alt="Company Logo"
+                  style={{ height: 48, objectFit: 'contain', marginBottom: 8 }}
+                />
+                <Typography variant="h5" fontWeight={800} color="#30368a">
+                  {fullProfile?.companyName || 'GLOBAL GATE SARL'}
+                </Typography>
+                <Typography variant="subtitle1" fontWeight={700} color="#0f172a" sx={{ mb: 0.5 }}>
+                  EMPLOYEE ATTENDANCE — {qrData.branchName || qrData.branchId} ({qrData.branchId})
+                </Typography>
+                {qrData.address && (
+                  <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1.5 }}>
+                    {qrData.address}
+                  </Typography>
+                )}
+                <Box sx={{ my: 1.5 }}>
+                  <img
+                    src={qrData.staticQrDataUrl}
+                    alt={`Attendance QR ${qrData.branchId}`}
+                    style={{ width: 260, height: 260, border: '1px solid #e2e8f0', borderRadius: 8, padding: 8 }}
+                  />
+                </Box>
+                <Typography variant="body2" fontWeight={700} color="#1e293b">
+                  Scan with Global Gate App → My Attendance
+                </Typography>
+                <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
+                  GPS Geofence Required ({qrData.geoRadiusMeters || 35}m) • One Phone Per Employee Per Day • Server Time (UTC+2)
+                </Typography>
+              </Box>
+            </Box>
+          ) : null}
+        </DialogContent>
+        <DialogActions sx={{ px: 3, py: 2, flexWrap: 'wrap', gap: 1, justifyContent: 'space-between' }}>
+          <Button
+            variant="outlined"
+            color="warning"
+            startIcon={qrRotating ? <CircularProgress size={14} /> : <RefreshIcon />}
+            onClick={handleRotateBranchQr}
+            disabled={qrRotating || qrLoading}
+            sx={{ textTransform: 'none', fontWeight: 700 }}
+          >
+            Regenerate QR
+          </Button>
+          <Box sx={{ display: 'flex', gap: 1 }}>
+            <Button
+              variant="outlined"
+              startIcon={<TvIcon />}
+              onClick={() => {
+                setQrDialogOpen(false);
+                navigate(`/AttendanceKiosk?branchId=${encodeURIComponent(qrData?.branchId || 'HQ')}`);
+              }}
+              sx={{ textTransform: 'none', fontWeight: 700 }}
+            >
+              Open Live Kiosk
+            </Button>
+            <Button
+              variant="contained"
+              startIcon={<PrintIcon />}
+              onClick={handlePrintQrPoster}
+              disabled={!qrData || qrLoading}
+              sx={{ bgcolor: '#30368a', textTransform: 'none', fontWeight: 700 }}
+            >
+              Print QR Poster
+            </Button>
+          </Box>
         </DialogActions>
       </Dialog>
 

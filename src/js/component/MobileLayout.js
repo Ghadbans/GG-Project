@@ -58,6 +58,8 @@ function getTitleFromPath(pathname) {
   if (pathname.includes('Purchase')) return 'Purchases';
   if (pathname.includes('ShopPos') || pathname.includes('Pos')) return 'POS';
   if (pathname.includes('Report')) return 'Reports';
+  if (pathname.includes('SelfAttendance')) return 'My Attendance';
+  if (pathname.includes('AttendanceKiosk')) return 'Attendance Kiosk';
   if (pathname.includes('Employee')) return 'Employees';
   if (pathname.includes('Fleet')) return 'Fleet';
   if (pathname.includes('Setting') || pathname.includes('Access')) return 'Settings';
@@ -85,6 +87,7 @@ const mainListRoutes = [
   '/techniciandailyreportview',
   '/employeeviewadminall',
   '/tewmviewadmin',
+  '/selfattendance',
   '/supplieradminview'
 ];
 

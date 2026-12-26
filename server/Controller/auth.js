@@ -54,7 +54,13 @@ const register = async (req, res, next) => {
           ? employeeEmail 
           : `${employeeName.replace(/\s+/g, '').toLowerCase()}@globalgate.com`;
           
-      const user = new User({ employeeName, employeeEmail: userEmailToSave, password: hashedPassword, role });
+      const user = new User({
+        employeeName,
+        employeeEmail: userEmailToSave,
+        password: hashedPassword,
+        role,
+        employeeRecordId: matchedEmployee ? String(matchedEmployee._id) : '',
+      });
       await user.save();
       res.json({ message: 'Registration successful' });
     } catch (error) {

@@ -209,6 +209,12 @@ function SidebarDashE2({ onView, isSubmenu }) {
             </ListItemIcon>
             <ListItemText primary="Fleet Management" />
           </ListItemButton>
+          <ListItemButton sx={{ color: 'gray' }} component={NavLink} to="/SelfAttendance" onClick={handleNavClick} style={isActive('/SelfAttendance') ? { backgroundColor: '#30368a', color: 'white' } : null}>
+            <ListItemIcon sx={{ color: 'gray' }} style={isActive('/SelfAttendance') ? { backgroundColor: '#30368a', color: 'white' } : null}>
+              <GroupsIcon />
+            </ListItemIcon>
+            <ListItemText primary="My Attendance" />
+          </ListItemButton>
           <ListItemButton disabled={loadingAccess || (user.data?.userName !== 'GG' && EmployeeInfo.length === 0)} sx={{ color: 'gray' }} component={NavLink} to="/TewmViewAdmin" onClick={handleNavClick} style={isActive('/TewmViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>
             <ListItemIcon sx={{ color: 'gray' }} style={isActive('/TewmViewAdmin') ? { backgroundColor: '#30368a', color: 'white' } : null}>
               <GroupsIcon />

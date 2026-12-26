@@ -82,6 +82,13 @@ const companyProfileSchema = new Schema({
       type: Schema.Types.Mixed,
       default: {}
     },
+    // Rule 211: HQ Geofence & Branch Wall QR Configuration
+    geoLat: { type: Number, default: null },
+    geoLng: { type: Number, default: null },
+    geoRadiusMeters: { type: Number, default: 35 },
+    gpsAccuracyToleranceMeters: { type: Number, default: 20 },
+    qrSecret: { type: String, trim: true, default: '' },
+    qrMode: { type: String, enum: ['static', 'rotating'], default: 'static' },
     branches: [{
       branchId: String,
       branchName: String,
@@ -94,7 +101,13 @@ const companyProfileSchema = new Schema({
       email: String,
       website: String,
       rccm: String,
-      natId: String
+      natId: String,
+      geoLat: { type: Number, default: null },
+      geoLng: { type: Number, default: null },
+      geoRadiusMeters: { type: Number, default: 35 },
+      gpsAccuracyToleranceMeters: { type: Number, default: 20 },
+      qrSecret: { type: String, default: '' },
+      qrMode: { type: String, default: 'static' }
     }],
     branchId: { type: String, default: 'HQ' },
 },

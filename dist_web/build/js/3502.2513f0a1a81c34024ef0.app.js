@@ -994,14 +994,18 @@ function EmployeeFormView() {
     _useState52 = _slicedToArray(_useState51, 2),
     status = _useState52[0],
     setStatus = _useState52[1];
-  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+  var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)('BRANCH_STRICT'),
     _useState54 = _slicedToArray(_useState53, 2),
-    reason1 = _useState54[0],
-    setReason = _useState54[1];
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    attendanceMode = _useState54[0],
+    setAttendanceMode = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
     _useState56 = _slicedToArray(_useState55, 2),
-    unitInfo = _useState56[0],
-    setUnitInfo = _useState56[1];
+    reason1 = _useState56[0],
+    setReason = _useState56[1];
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)([]),
+    _useState58 = _slicedToArray(_useState57, 2),
+    unitInfo = _useState58[0],
+    setUnitInfo = _useState58[1];
   var unitOptions = (0,react__WEBPACK_IMPORTED_MODULE_2__.useMemo)(() => Array.isArray(unitInfo) ? unitInfo : [], [unitInfo]);
   var DepartmentPaper = (0,react__WEBPACK_IMPORTED_MODULE_2__.useCallback)(_ref8 => {
     var children = _ref8.children,
@@ -1071,18 +1075,18 @@ function EmployeeFormView() {
   var handleShowInput = () => {
     setImages('');
   };
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState58 = _slicedToArray(_useState57, 2),
-    loading = _useState58[0],
-    setLoading = _useState58[1];
   var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState60 = _slicedToArray(_useState59, 2),
-    loadingOpenModal = _useState60[0],
-    setLoadingOpenModal = _useState60[1];
+    loading = _useState60[0],
+    setLoading = _useState60[1];
   var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState62 = _slicedToArray(_useState61, 2),
-    ErrorOpenModal = _useState62[0],
-    setErrorOpenModal = _useState62[1];
+    loadingOpenModal = _useState62[0],
+    setLoadingOpenModal = _useState62[1];
+  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    ErrorOpenModal = _useState64[0],
+    setErrorOpenModal = _useState64[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1090,10 +1094,10 @@ function EmployeeFormView() {
       setLoading(false);
     }, 500);
   };
-  var _useState63 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState64 = _slicedToArray(_useState63, 2),
-    openReason = _useState64[0],
-    setOpenReason = _useState64[1];
+  var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState66 = _slicedToArray(_useState65, 2),
+    openReason = _useState66[0],
+    setOpenReason = _useState66[1];
   var handleOpenUpdateReasonStatus = () => {
     setOpenReason(true);
   };
@@ -1114,14 +1118,14 @@ function EmployeeFormView() {
       setLoading(false);
     }, 500);
   };
-  var _useState65 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
-    _useState66 = _slicedToArray(_useState65, 2),
-    openAutocomplete2 = _useState66[0],
-    setOpenAutocomplete2 = _useState66[1];
   var _useState67 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
     _useState68 = _slicedToArray(_useState67, 2),
-    modalOpenLoading = _useState68[0],
-    setModalOpenLoading = _useState68[1];
+    openAutocomplete2 = _useState68[0],
+    setOpenAutocomplete2 = _useState68[1];
+  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(false),
+    _useState70 = _slicedToArray(_useState69, 2),
+    modalOpenLoading = _useState70[0],
+    setModalOpenLoading = _useState70[1];
   var handleOpenOpenAutocomplete2 = e => {
     e.stopPropagation();
     setOpenAutocomplete2(true);
@@ -1234,10 +1238,10 @@ function EmployeeFormView() {
       return _ref10.apply(this, arguments);
     };
   }();
-  var _useState69 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
-    _useState70 = _slicedToArray(_useState69, 2),
-    saving = _useState70[0],
-    setSaving = _useState70[1];
+  var _useState71 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+    _useState72 = _slicedToArray(_useState71, 2),
+    saving = _useState72[0],
+    setSaving = _useState72[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref11 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -1284,6 +1288,7 @@ function EmployeeFormView() {
           dateOfBirth,
           Gender,
           status,
+          attendanceMode,
           statusMarital,
           identifier,
           identifierNumber,
@@ -1908,6 +1913,25 @@ function EmployeeFormView() {
   }, "Fired"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     value: "Resign"
   }, "Resign")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 4
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+    htmlFor: "attendanceMode"
+  }, "Attendance Mode"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    id: "attendanceMode",
+    value: attendanceMode,
+    onChange: e => setAttendanceMode(e.target.value),
+    label: "Attendance Mode"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    value: "BRANCH_STRICT"
+  }, "Branch Strict (Wall QR + GPS)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    value: "REMOTE_FIELD"
+  }, "Remote Field (GPS Only)")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("table", {

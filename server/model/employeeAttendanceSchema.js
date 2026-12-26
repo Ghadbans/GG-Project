@@ -9,7 +9,8 @@ const employeeAttendanceSchema = new Schema({
     timeOut: {
       type: Date,
       trim: true,
-      required: true
+      required: false,
+      default: null
     },
     id: {
       type: String,
@@ -32,6 +33,27 @@ const employeeAttendanceSchema = new Schema({
       trim: true,
     },
     branchId: { type: String, default: 'HQ' },
+    // Additive Rule 211 Self-Service & Audit fields (strictly optional with safe defaults)
+    attendanceDate: { type: String, trim: true, default: '' },
+    checkInMethod: { type: String, trim: true, default: 'HR_MANUAL' },
+    checkOutMethod: { type: String, trim: true, default: '' },
+    checkInGeo: {
+      lat: { type: Number, default: null },
+      lng: { type: Number, default: null },
+      accuracy: { type: Number, default: null },
+      distanceMeters: { type: Number, default: null },
+    },
+    checkOutGeo: {
+      lat: { type: Number, default: null },
+      lng: { type: Number, default: null },
+      accuracy: { type: Number, default: null },
+      distanceMeters: { type: Number, default: null },
+    },
+    qrBranchId: { type: String, trim: true, default: '' },
+    deviceId: { type: String, trim: true, default: '' },
+    checkOutReminderSentAt: { type: Date, default: null },
+    editedBy: { type: String, trim: true, default: '' },
+    editedAt: { type: Date, default: null },
 },
   {
     collection:"employeeAttendance"
@@ -40,4 +62,6 @@ const employeeAttendanceSchema = new Schema({
   
   employeeAttendanceSchema.index({ branchId: 1, timeIn: -1 });
   employeeAttendanceSchema.index({ id: 1, timeIn: -1 });
+  employeeAttendanceSchema.index({ branchId: 1, attendanceDate: 1, deviceId: 1 });
+  employeeAttendanceSchema.index({ attendanceDate: 1, timeOut: 1 });
   module.exports = mongoose.model("employeeAttendanceSchema", employeeAttendanceSchema);

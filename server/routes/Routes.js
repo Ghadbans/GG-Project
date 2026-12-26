@@ -1319,23 +1319,45 @@ Route.route("/companyProfile/layout-config").put(async (req, res, next) => {
 // Update single companyProfile
 
 Route.route("/update-companyProfile/:id").put(requireCEOOrAdmin, async (req, res, next) => {
-  const safeId = toSafeObjectId(req.params.id);
-  if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
-  const safePayload = sanitizeCompanyProfilePayload(req.body);
-  delete safePayload._id;
-  await companyProfileSchema
-    .findByIdAndUpdate(safeId, {
-      $set: safePayload,
-    }, { new: true })
-    .then((result) => {
-      res.json({
-        data: sanitizeCompanyProfileDoc(result),
-        msg: "Data successfully updated.",
-      });
-    })
-    .catch((err) => {
-      return next(err);
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) return res.status(400).json({ message: "Invalid companyProfile ID", status: 400 });
+    const existing = await companyProfileSchema.findById(safeId).lean();
+    const safePayload = sanitizeCompanyProfilePayload(req.body);
+    delete safePayload._id;
+
+    // Rule 211: Preserve existing qrSecret on root HQ and each branch so general edits never wipe QR keys
+    if (existing) {
+      if (!safePayload.qrSecret && existing.qrSecret) {
+        safePayload.qrSecret = existing.qrSecret;
+      }
+      if (Array.isArray(safePayload.branches) && Array.isArray(existing.branches)) {
+        const secretByBranchId = new Map(
+          existing.branches.map((b) => [String(b?.branchId || '').trim().toUpperCase(), b?.qrSecret || ''])
+        );
+        safePayload.branches = safePayload.branches.map((b) => {
+          if (!b || typeof b !== 'object') return b;
+          const key = String(b.branchId || '').trim().toUpperCase();
+          if (!b.qrSecret && secretByBranchId.get(key)) {
+            return { ...b, qrSecret: secretByBranchId.get(key) };
+          }
+          return b;
+        });
+      }
+    }
+
+    const result = await companyProfileSchema.findByIdAndUpdate(
+      safeId,
+      { $set: safePayload },
+      { new: true }
+    );
+    res.json({
+      data: sanitizeCompanyProfileDoc(result),
+      msg: "Data successfully updated.",
     });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 // Delete single companyProfile

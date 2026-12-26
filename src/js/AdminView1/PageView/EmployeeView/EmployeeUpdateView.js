@@ -184,6 +184,7 @@ function EmployeeUpdateView() {
   const [basicTransport, setBasicTransport] = useState(0);
   const [employeeId, setEmployeeId] = useState('');
   const [status, setStatus] = useState('')
+  const [attendanceMode, setAttendanceMode] = useState('BRANCH_STRICT')
   const [reason1, setReason1] = useState("");
   const [reason, setReason] = useState("");
   const [unitInfo, setUnitInfo] = useState([]);
@@ -241,6 +242,7 @@ function EmployeeUpdateView() {
         setFoodBasic(res.data.data.foodBasic);
         setBasicTransport(res.data.data.basicTransport);
         setStatus(res.data.data.status);
+        setAttendanceMode(res.data.data.attendanceMode || 'BRANCH_STRICT');
         setReason1(res.data.data.reason1);
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -382,6 +384,7 @@ function EmployeeUpdateView() {
       identifierNumber,
       expireDate,
       status,
+      attendanceMode,
       reason1,
       salary,
       description, bankAccountNumber, bankName,
@@ -848,6 +851,20 @@ function EmployeeUpdateView() {
                         <MenuItem value="Suspended">Suspended</MenuItem>
                         <MenuItem value="Fired">Fired</MenuItem>
                         <MenuItem value="Resign">Resign</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                  <Grid item xs={4}>
+                    <FormControl sx={{ width: '100%', backgroundColor: 'white' }}>
+                      <InputLabel htmlFor='attendanceMode'>Attendance Mode</InputLabel>
+                      <Select
+                        id='attendanceMode'
+                        value={attendanceMode || 'BRANCH_STRICT'}
+                        onChange={(e) => setAttendanceMode(e.target.value)}
+                        label='Attendance Mode'
+                      >
+                        <MenuItem value="BRANCH_STRICT">Branch Strict (Wall QR + GPS)</MenuItem>
+                        <MenuItem value="REMOTE_FIELD">Remote Field (GPS Only)</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>

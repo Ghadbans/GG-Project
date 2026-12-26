@@ -304,6 +304,8 @@ const ProjectPhase = React.lazy(() => import('./AdminView1/PageView/ProjectView/
 // Employee
 const EmployeeAttendanceForm = React.lazy(() => import('./AdminView1/PageView/EmployeeView/EmployeeAttendanceForm'))
 const EmployeeAttendanceFormOut = React.lazy(() => import('./AdminView1/PageView/EmployeeView/EmployeeAttendanceFormOut'))
+const SelfServiceAttendance = React.lazy(() => import('./AdminView1/PageView/EmployeeView/SelfServiceAttendance'))
+const AttendanceKiosk = React.lazy(() => import('./AdminView1/PageView/EmployeeView/AttendanceKiosk'))
 const EmployeeFormView = React.lazy(() => import('./AdminView1/PageView/EmployeeView/EmployeeFormView'))
 const EmployeePlaningForm = React.lazy(() => import('./AdminView1/PageView/EmployeeView/EmployeePlaningForm'))
 const EmployeeUpdateView = React.lazy(() => import('./AdminView1/PageView/EmployeeView/EmployeeUpdateView'))
@@ -518,6 +520,8 @@ function App() {
             <Route path='TewmViewAdmin' element={<TewmViewAdmin />}></Route>
             <Route path='EmployeeAttendanceForm' element={<EmployeeAttendanceForm />}></Route>
             <Route path='EmployeeAttendanceFormOut' element={<EmployeeAttendanceFormOut />}></Route>
+            <Route path='SelfAttendance' element={<SelfServiceAttendance />}></Route>
+            <Route path='AttendanceKiosk' element={<AttendanceKiosk />}></Route>
             <Route path='EmployeeFormView' element={<EmployeeFormView />}></Route>
             <Route path='EmployeePlaningForm' element={<EmployeePlaningForm />}></Route>
             <Route path='EmployeeUpdateView/:id' element={<EmployeeUpdateView />}></Route>

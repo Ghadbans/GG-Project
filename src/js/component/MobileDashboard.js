@@ -511,6 +511,15 @@ function MobileDashboardContent() {
         color: '#EEF2FF'
       },
       {
+        module: 'Self-Attendance',
+        specialFlag: true,
+        title: 'My Attendance (QR)',
+        desc: 'Scan branch QR & GPS to check in / out',
+        icon: <BadgeIcon sx={{ fontSize: 26, color: '#15803D' }} />,
+        path: '/SelfAttendance',
+        color: '#DCFCE7'
+      },
+      {
         module: 'Employee',
         title: 'Employees & Attendance',
         desc: 'Staff directory & work check-in',

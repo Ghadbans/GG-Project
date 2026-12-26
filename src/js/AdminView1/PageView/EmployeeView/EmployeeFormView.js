@@ -188,6 +188,7 @@ function EmployeeFormView() {
   const [foodBasic, setFoodBasic] = useState(0);
   const [basicTransport, setBasicTransport] = useState(0);
   const [status, setStatus] = useState('')
+  const [attendanceMode, setAttendanceMode] = useState('BRANCH_STRICT')
   const [reason1, setReason] = useState('')
   const [unitInfo, setUnitInfo] = useState([]);
   const unitOptions = useMemo(() => (Array.isArray(unitInfo) ? unitInfo : []), [unitInfo]);
@@ -414,7 +415,7 @@ function EmployeeFormView() {
     try {
       const selectedB = localStorage.getItem('selectedBranch');
       const safeBranchId = selectedB && selectedB !== 'ALL' ? selectedB : 'HQ';
-      const res = await axios.post(apiUrl, { joinDate, employeeName, employeeAddress, employeeEmail, employeePhone, employeeRole, department, dateOfBirth, Gender, status, statusMarital, identifier, identifierNumber, expireDate, salary, reason1, description, bankAccountNumber, bankName, employeeId, other, bounceAllowances, foodBasic, basicTransport, branchId: safeBranchId })
+      const res = await axios.post(apiUrl, { joinDate, employeeName, employeeAddress, employeeEmail, employeePhone, employeeRole, department, dateOfBirth, Gender, status, attendanceMode, statusMarital, identifier, identifierNumber, expireDate, salary, reason1, description, bankAccountNumber, bankName, employeeId, other, bounceAllowances, foodBasic, basicTransport, branchId: safeBranchId })
       if (res) {
         handleOpen();
         if (imagesUrl) handleImageSubmit(); // only upload if a photo was selected
@@ -856,6 +857,20 @@ function EmployeeFormView() {
                         <MenuItem value="Suspended">Suspended</MenuItem>
                         <MenuItem value="Fired">Fired</MenuItem>
                         <MenuItem value="Resign">Resign</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </Grid>
+                  <Grid item xs={4}>
+                    <FormControl sx={{ width: '100%', backgroundColor: 'white' }}>
+                      <InputLabel htmlFor='attendanceMode'>Attendance Mode</InputLabel>
+                      <Select
+                        id='attendanceMode'
+                        value={attendanceMode}
+                        onChange={(e) => setAttendanceMode(e.target.value)}
+                        label='Attendance Mode'
+                      >
+                        <MenuItem value="BRANCH_STRICT">Branch Strict (Wall QR + GPS)</MenuItem>
+                        <MenuItem value="REMOTE_FIELD">Remote Field (GPS Only)</MenuItem>
                       </Select>
                     </FormControl>
                   </Grid>

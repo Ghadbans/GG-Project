@@ -96055,6 +96055,27 @@ function SidebarDashE2(_ref) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_DirectionsCar__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     primary: "Fleet Management"
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    sx: {
+      color: 'gray'
+    },
+    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
+    to: "/SelfAttendance",
+    onClick: handleNavClick,
+    style: isActive('/SelfAttendance') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : null
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/SelfAttendance') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : null
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Groups__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    primary: "My Attendance"
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && EmployeeInfo.length === 0,
     sx: {
       color: 'gray'
@@ -127720,7 +127741,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.114"};
+module.exports = {"rE":"3.7.115"};
 
 /***/ }
 
@@ -127844,7 +127865,7 @@ module.exports = {"rE":"3.7.114"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"d363bcabcbf702796bbf","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"4c4959b882a638826d88","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"166ad3715f8a3c05338e","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"12a11f6ffb6e02cc9beb","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"6cb1cf7d168ccb78871b","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"0d09f4ddc90fb8223d7d","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"417f4eca7a5bbf0d2f9b","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"8982d2c0ba9d71dd99e6","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"edd0d3443d0655757232","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"139d5f6776886254a182","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"3bae98b04705fb3a06df","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"b59bb2e6d3eb401dee7e","5450":"e173705d3e5dc643d178","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"c97d938b5f494ec6ca58","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"8c2435c1c618539f832e","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"15a301857ff4a1fa86ab","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"07dcf303ae65bdaf9fff","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"a8f855dd1a0d2466fce3","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"bc65a060e37f6d3262bb","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"cd1da01fc3ef2a41a25a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"d363bcabcbf702796bbf","163":"64416b114efca0f0fc14","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"166ad3715f8a3c05338e","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"b2f690e1d5399977dcaf","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"6cb1cf7d168ccb78871b","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"48379202100fdef64f4b","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"417f4eca7a5bbf0d2f9b","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"8982d2c0ba9d71dd99e6","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"edd0d3443d0655757232","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4199":"dea849bf9318d04d293c","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"3bae98b04705fb3a06df","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"b59bb2e6d3eb401dee7e","5450":"4df5f211f91dc12b2536","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"c97d938b5f494ec6ca58","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"8c2435c1c618539f832e","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"15a301857ff4a1fa86ab","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"7b25f2d02c4d58fe80ed","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"a8f855dd1a0d2466fce3","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8289":"40b35f85e3ef2e1d06e1","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"f8a74de60ba5dd3f1ded","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"b5bb65b20b32f93ae48a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -132920,6 +132941,19 @@ function MobileDashboardContent() {
       }),
       path: '/ProjectViewAdmin',
       color: '#EEF2FF'
+    }, {
+      module: 'Self-Attendance',
+      specialFlag: true,
+      title: 'My Attendance (QR)',
+      desc: 'Scan branch QR & GPS to check in / out',
+      icon: /*#__PURE__*/react.createElement(Badge/* default */.A, {
+        sx: {
+          fontSize: 26,
+          color: '#15803D'
+        }
+      }),
+      path: '/SelfAttendance',
+      color: '#DCFCE7'
     }, {
       module: 'Employee',
       title: 'Employees & Attendance',
@@ -144924,7 +144958,25 @@ function MobileDrawer(_ref) {
     primaryTypographyProps: {
       fontSize: '0.85rem'
     }
-  }))))), canAccess('Employee') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  }))))), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/SelfAttendance'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#15803d'
+    }
+  }, /*#__PURE__*/react.createElement(Badge/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "My Attendance (QR)",
+    primaryTypographyProps: {
+      fontSize: '0.9rem'
+    }
+  })), canAccess('Employee') && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     onClick: () => handleNav('/EmployeeViewAdminAll'),
     sx: {
       py: 1,
@@ -145056,12 +145108,14 @@ function getTitleFromPath(pathname) {
   if (pathname.includes('Purchase')) return 'Purchases';
   if (pathname.includes('ShopPos') || pathname.includes('Pos')) return 'POS';
   if (pathname.includes('Report')) return 'Reports';
+  if (pathname.includes('SelfAttendance')) return 'My Attendance';
+  if (pathname.includes('AttendanceKiosk')) return 'Attendance Kiosk';
   if (pathname.includes('Employee')) return 'Employees';
   if (pathname.includes('Fleet')) return 'Fleet';
   if (pathname.includes('Setting') || pathname.includes('Access')) return 'Settings';
   return 'Dashboard';
 }
-var mainListRoutes = ['/adminhome', '/customerviewadmin', '/itemviewadmin', '/storeitemdisplay', '/deliverynoteviewadmin', '/invoiceviewadmin', '/dailyexpenses', '/rateviewadmin', '/rate', '/estimateviewadmin', '/paymentview', '/projectviewadmin', '/purchasesviewadmin', '/maintenanceviewadmin', '/maintenanceorderadmin', '/technicianstoredisplay', '/inspectionreportview', '/techniciandailyreportview', '/employeeviewadminall', '/tewmviewadmin', '/supplieradminview'];
+var mainListRoutes = ['/adminhome', '/customerviewadmin', '/itemviewadmin', '/storeitemdisplay', '/deliverynoteviewadmin', '/invoiceviewadmin', '/dailyexpenses', '/rateviewadmin', '/rate', '/estimateviewadmin', '/paymentview', '/projectviewadmin', '/purchasesviewadmin', '/maintenanceviewadmin', '/maintenanceorderadmin', '/technicianstoredisplay', '/inspectionreportview', '/techniciandailyreportview', '/employeeviewadminall', '/tewmviewadmin', '/selfattendance', '/supplieradminview'];
 function isMainListRoute(pathname) {
   var p = (pathname || '').toLowerCase().replace(/\/$/, '');
   return mainListRoutes.includes(p);
@@ -146885,6 +146939,8 @@ var ProjectPhase = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import
 // Employee
 var EmployeeAttendanceForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 7120).then(__webpack_require__.bind(__webpack_require__, 37120)));
 var EmployeeAttendanceFormOut = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 590).then(__webpack_require__.bind(__webpack_require__, 40590)));
+var SelfServiceAttendance = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 163).then(__webpack_require__.bind(__webpack_require__, 40163)));
+var AttendanceKiosk = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4199).then(__webpack_require__.bind(__webpack_require__, 14199)));
 var EmployeeFormView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3502).then(__webpack_require__.bind(__webpack_require__, 53502)));
 var EmployeePlaningForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9246).then(__webpack_require__.bind(__webpack_require__, 89246)));
 var EmployeeUpdateView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8849).then(__webpack_require__.bind(__webpack_require__, 58849)));
@@ -147248,6 +147304,12 @@ function App_App() {
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "EmployeeAttendanceFormOut",
     element: /*#__PURE__*/react.createElement(EmployeeAttendanceFormOut, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "SelfAttendance",
+    element: /*#__PURE__*/react.createElement(SelfServiceAttendance, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "AttendanceKiosk",
+    element: /*#__PURE__*/react.createElement(AttendanceKiosk, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "EmployeeFormView",
     element: /*#__PURE__*/react.createElement(EmployeeFormView, null)

@@ -108,6 +108,11 @@ const employeeSchema = new Schema({
     }
     ,Create: {
     },
+    attendanceMode: {
+      type: String,
+      enum: ['BRANCH_STRICT', 'REMOTE_FIELD'],
+      default: 'BRANCH_STRICT',
+    },
     branchId: { type: String, default: 'HQ' },
 },
   {
