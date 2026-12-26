@@ -554,35 +554,81 @@ function BranchManagement(_ref3) {
     documentTitle: "Attendance_QR_".concat((qrData === null || qrData === void 0 ? void 0 : qrData.branchId) || 'Branch'),
     pageStyle: '@page { size: A4 portrait; margin: 12mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }'
   });
-  var captureCurrentLocation = isEdit => {
-    if (!navigator.geolocation) {
-      react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error('Geolocation is not supported by this browser.');
-      return;
-    }
-    setCapturingGeo(true);
-    navigator.geolocation.getCurrentPosition(pos => {
-      var lat = Number(pos.coords.latitude.toFixed(6));
-      var lng = Number(pos.coords.longitude.toFixed(6));
-      if (isEdit) {
-        setEditGeoLat(String(lat));
-        setEditGeoLng(String(lng));
-      } else {
-        setNewGeoLat(String(lat));
-        setNewGeoLng(String(lng));
+  var DESKTOP_NO_GPS_MSG = 'Desktop PC has no built-in GPS. Please capture coordinates from your phone (Global Gate APK / Web portal) or paste Latitude & Longitude from Google Maps.';
+  var captureCurrentLocation = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* (isEdit) {
+      var isElectronDesktop = typeof window !== 'undefined' && (Boolean(window.electronAPI) || /Electron/i.test(navigator.userAgent || ''));
+      if (isElectronDesktop) {
+        react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.info(DESKTOP_NO_GPS_MSG, {
+          autoClose: 6000
+        });
+        return;
       }
-      setCapturingGeo(false);
-      react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.success("Captured GPS: ".concat(lat, ", ").concat(lng, " (\xB1").concat(Math.round(pos.coords.accuracy || 0), "m)"));
-    }, err => {
-      setCapturingGeo(false);
-      react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error((err === null || err === void 0 ? void 0 : err.message) || 'Unable to capture current GPS location.');
-    }, {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
+      var applyCapturedCoords = (latitude, longitude, accuracy) => {
+        var lat = Number(Number(latitude).toFixed(6));
+        var lng = Number(Number(longitude).toFixed(6));
+        if (isEdit) {
+          setEditGeoLat(String(lat));
+          setEditGeoLng(String(lng));
+        } else {
+          setNewGeoLat(String(lat));
+          setNewGeoLng(String(lng));
+        }
+        setCapturingGeo(false);
+        react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.success("Captured GPS: ".concat(lat, ", ").concat(lng, " (\xB1").concat(Math.round(accuracy || 0), "m)"));
+      };
+      var handleGeoFailure = err => {
+        setCapturingGeo(false);
+        var rawMsg = String((err === null || err === void 0 ? void 0 : err.message) || '');
+        var isNetworkOrUnavailable = (err === null || err === void 0 ? void 0 : err.code) === 2 || /network service|403|POSITION_UNAVAILABLE/i.test(rawMsg);
+        if (isNetworkOrUnavailable) {
+          react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.warning(DESKTOP_NO_GPS_MSG, {
+            autoClose: 6000
+          });
+        } else {
+          react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error(rawMsg || 'Unable to capture current GPS location.');
+        }
+      };
+      var isCapacitorNative = typeof window !== 'undefined' && window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
+      setCapturingGeo(true);
+      if (isCapacitorNative) {
+        try {
+          var _yield$import = yield __webpack_require__.e(/* import() */ 7149).then(__webpack_require__.bind(__webpack_require__, 77149)),
+            Geolocation = _yield$import.Geolocation;
+          var perm = yield Geolocation.checkPermissions();
+          if (perm.location !== 'granted') {
+            yield Geolocation.requestPermissions();
+          }
+          var pos = yield Geolocation.getCurrentPosition({
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+          });
+          applyCapturedCoords(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+          return;
+        } catch (capErr) {
+          // Fallback to browser navigator.geolocation if Capacitor call fails
+        }
+      }
+      if (!navigator.geolocation) {
+        setCapturingGeo(false);
+        react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.warning(DESKTOP_NO_GPS_MSG, {
+          autoClose: 6000
+        });
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(pos => applyCapturedCoords(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy), err => handleGeoFailure(err), {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
+      });
     });
-  };
+    return function captureCurrentLocation(_x) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
   var handleOpenQrPoster = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (branchId) {
+    var _ref5 = _asyncToGenerator(function* (branchId) {
       setQrDialogOpen(true);
       setQrLoading(true);
       setQrData(null);
@@ -598,12 +644,12 @@ function BranchManagement(_ref3) {
         setQrLoading(false);
       }
     });
-    return function handleOpenQrPoster(_x) {
-      return _ref4.apply(this, arguments);
+    return function handleOpenQrPoster(_x2) {
+      return _ref5.apply(this, arguments);
     };
   }();
   var handleRotateBranchQr = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* () {
+    var _ref6 = _asyncToGenerator(function* () {
       if (!(qrData !== null && qrData !== void 0 && qrData.branchId)) return;
       setQrRotating(true);
       try {
@@ -621,7 +667,7 @@ function BranchManagement(_ref3) {
       }
     });
     return function handleRotateBranchQr() {
-      return _ref5.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
   var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
@@ -640,7 +686,7 @@ function BranchManagement(_ref3) {
     if (embedded) return;
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
-      var _ref6 = _asyncToGenerator(function* () {
+      var _ref7 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
             var _res$data4, _res$data5, _res$data6;
@@ -658,13 +704,13 @@ function BranchManagement(_ref3) {
         }
       });
       return function fetchUser() {
-        return _ref6.apply(this, arguments);
+        return _ref7.apply(this, arguments);
       };
     }();
     fetchUser();
   }, [dispatch, navigate, embedded]);
   var handleLogoUpload = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(function* (e, isEdit) {
+    var _ref8 = _asyncToGenerator(function* (e, isEdit) {
       var _e$target$files;
       var file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
       if (!file) return;
@@ -678,15 +724,15 @@ function BranchManagement(_ref3) {
         e.target.value = '';
       }
     });
-    return function handleLogoUpload(_x2, _x3) {
-      return _ref7.apply(this, arguments);
+    return function handleLogoUpload(_x3, _x4) {
+      return _ref8.apply(this, arguments);
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchBranches();
   }, []);
   var fetchBranches = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(function* () {
+    var _ref9 = _asyncToGenerator(function* () {
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_49__/* .ENDPOINT_URL */ .m, "/companyProfile"));
         if (res.data && res.data.data && res.data.data.length > 0) {
@@ -701,11 +747,11 @@ function BranchManagement(_ref3) {
       }
     });
     return function fetchBranches() {
-      return _ref8.apply(this, arguments);
+      return _ref9.apply(this, arguments);
     };
   }();
   var saveBranchesToProfile = /*#__PURE__*/function () {
-    var _ref9 = _asyncToGenerator(function* (updatedBranches) {
+    var _ref0 = _asyncToGenerator(function* (updatedBranches) {
       var rootOverrides = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       if (!fullProfile) {
         react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error('No company profile found. Please create a Company Profile first.');
@@ -728,12 +774,12 @@ function BranchManagement(_ref3) {
         react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error('Failed to update branches.');
       }
     });
-    return function saveBranchesToProfile(_x4) {
-      return _ref9.apply(this, arguments);
+    return function saveBranchesToProfile(_x5) {
+      return _ref0.apply(this, arguments);
     };
   }();
   var handleAddBranch = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(function* () {
+    var _ref1 = _asyncToGenerator(function* () {
       if (!newBranchName.trim() || !newBranchId.trim()) {
         react_toastify__WEBPACK_IMPORTED_MODULE_50__/* .toast */ .oR.error('Please provide both Branch Name and Branch Short ID.');
         return;
@@ -792,7 +838,7 @@ function BranchManagement(_ref3) {
       yield saveBranchesToProfile(updatedBranches);
     });
     return function handleAddBranch() {
-      return _ref0.apply(this, arguments);
+      return _ref1.apply(this, arguments);
     };
   }();
   var handleEditClick = branch => {
@@ -824,7 +870,7 @@ function BranchManagement(_ref3) {
     setEditDialogOpen(true);
   };
   var handleSaveEdit = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* () {
+    var _ref10 = _asyncToGenerator(function* () {
       var cleanId = editBranchId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
       var isHq = cleanId === 'HQ';
       var parsedLat = editGeoLat !== '' && Number.isFinite(Number(editGeoLat)) ? Number(editGeoLat) : null;
@@ -886,7 +932,7 @@ function BranchManagement(_ref3) {
       setEditDialogOpen(false);
     });
     return function handleSaveEdit() {
-      return _ref1.apply(this, arguments);
+      return _ref10.apply(this, arguments);
     };
   }();
   var handleDeleteClick = branchId => {
@@ -895,7 +941,7 @@ function BranchManagement(_ref3) {
     setDeleteDialogOpen(true);
   };
   var confirmDelete = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* () {
+    var _ref11 = _asyncToGenerator(function* () {
       try {
         var payload = {
           branchIdToDelete: branchToDelete
@@ -918,7 +964,7 @@ function BranchManagement(_ref3) {
       }
     });
     return function confirmDelete() {
-      return _ref10.apply(this, arguments);
+      return _ref11.apply(this, arguments);
     };
   }();
   var content = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {

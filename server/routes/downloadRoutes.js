@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.115';
+const APP_VERSION = '3.7.116';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'UX Fix (v3.7.116): Replaced raw Electron 403 network location error on Capture GPS / Capture My Location in Company Profile -> Branches with a friendly Desktop PC guidance toast while adding native @capacitor/geolocation support for Android APK and preserving mobile web GPS capture.',
   'Feature (v3.7.115): Self-Service Employee Attendance (/SelfAttendance) with Railway server-only Africa/Lubumbashi (UTC+2) time, per-branch GPS geofence (5m-500m + configurable indoor accuracy cushion) & signed Branch Wall QR + optional 60s Rotating Kiosk (/AttendanceKiosk) in Company Profile -> Branches, 1-device-per-day anti-buddy-punching, REMOTE_FIELD GPS-only mode, individually editable Today\'s Attendance with orange MISSED CHECK-OUT badges, and automated 16:50 Zayn WhatsApp Check-Out Reminders.',
-  'Hotfix (v3.7.114): Fixed 403 Forbidden on PUT /endpoint/companyProfile/layout-config when saving Layout & Print settings as GG / CEO / Admin (corrected isAdminOrCEO(req) -> isAdminOrCEO(req.user) and added case-insensitive GG / CEO / Admin / SuperAdmin + Layout-Print Grant Access authorization).',
-  'Upgrade (v3.7.113): Fixed duplicate HQ branch switcher in User Profile / Company Profile / Branch Management top bars, eliminated duplicate RCCM/ID NAT prefixes in PrintHeader, upgraded Layout & Print previews to match real module print layouts (Invoice INV-002839, Quotation Q-001782, Maintenance M-001474 Job Card, and all other modules), and added a dedicated 12th POS Receipt (Thermal) tab with isolated posConfig settings wired into SellShopInvoiceView (Rule 37 preserved).'
+  'Hotfix (v3.7.114): Fixed 403 Forbidden on PUT /endpoint/companyProfile/layout-config when saving Layout & Print settings as GG / CEO / Admin (corrected isAdminOrCEO(req) -> isAdminOrCEO(req.user) and added case-insensitive GG / CEO / Admin / SuperAdmin + Layout-Print Grant Access authorization).'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

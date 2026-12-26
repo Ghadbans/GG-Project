@@ -167,30 +167,82 @@ function BranchManagement({ embedded = false }) {
     pageStyle: '@page { size: A4 portrait; margin: 12mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }',
   });
 
-  const captureCurrentLocation = (isEdit) => {
-    if (!navigator.geolocation) {
-      toast.error('Geolocation is not supported by this browser.');
+  const DESKTOP_NO_GPS_MSG =
+    'Desktop PC has no built-in GPS. Please capture coordinates from your phone (Global Gate APK / Web portal) or paste Latitude & Longitude from Google Maps.';
+
+  const captureCurrentLocation = async (isEdit) => {
+    const isElectronDesktop =
+      typeof window !== 'undefined' &&
+      (Boolean(window.electronAPI) || /Electron/i.test(navigator.userAgent || ''));
+
+    if (isElectronDesktop) {
+      toast.info(DESKTOP_NO_GPS_MSG, { autoClose: 6000 });
       return;
     }
+
+    const applyCapturedCoords = (latitude, longitude, accuracy) => {
+      const lat = Number(Number(latitude).toFixed(6));
+      const lng = Number(Number(longitude).toFixed(6));
+      if (isEdit) {
+        setEditGeoLat(String(lat));
+        setEditGeoLng(String(lng));
+      } else {
+        setNewGeoLat(String(lat));
+        setNewGeoLng(String(lng));
+      }
+      setCapturingGeo(false);
+      toast.success(`Captured GPS: ${lat}, ${lng} (±${Math.round(accuracy || 0)}m)`);
+    };
+
+    const handleGeoFailure = (err) => {
+      setCapturingGeo(false);
+      const rawMsg = String(err?.message || '');
+      const isNetworkOrUnavailable =
+        err?.code === 2 ||
+        /network service|403|POSITION_UNAVAILABLE/i.test(rawMsg);
+      if (isNetworkOrUnavailable) {
+        toast.warning(DESKTOP_NO_GPS_MSG, { autoClose: 6000 });
+      } else {
+        toast.error(rawMsg || 'Unable to capture current GPS location.');
+      }
+    };
+
+    const isCapacitorNative =
+      typeof window !== 'undefined' &&
+      window.Capacitor &&
+      typeof window.Capacitor.isNativePlatform === 'function' &&
+      window.Capacitor.isNativePlatform();
+
     setCapturingGeo(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = Number(pos.coords.latitude.toFixed(6));
-        const lng = Number(pos.coords.longitude.toFixed(6));
-        if (isEdit) {
-          setEditGeoLat(String(lat));
-          setEditGeoLng(String(lng));
-        } else {
-          setNewGeoLat(String(lat));
-          setNewGeoLng(String(lng));
+
+    if (isCapacitorNative) {
+      try {
+        const { Geolocation } = await import('@capacitor/geolocation');
+        const perm = await Geolocation.checkPermissions();
+        if (perm.location !== 'granted') {
+          await Geolocation.requestPermissions();
         }
-        setCapturingGeo(false);
-        toast.success(`Captured GPS: ${lat}, ${lng} (±${Math.round(pos.coords.accuracy || 0)}m)`);
-      },
-      (err) => {
-        setCapturingGeo(false);
-        toast.error(err?.message || 'Unable to capture current GPS location.');
-      },
+        const pos = await Geolocation.getCurrentPosition({
+          enableHighAccuracy: true,
+          timeout: 15000,
+          maximumAge: 0,
+        });
+        applyCapturedCoords(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+        return;
+      } catch (capErr) {
+        // Fallback to browser navigator.geolocation if Capacitor call fails
+      }
+    }
+
+    if (!navigator.geolocation) {
+      setCapturingGeo(false);
+      toast.warning(DESKTOP_NO_GPS_MSG, { autoClose: 6000 });
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => applyCapturedCoords(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy),
+      (err) => handleGeoFailure(err),
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
     );
   };

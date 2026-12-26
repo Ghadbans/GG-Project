@@ -4726,6 +4726,22 @@ async function runTests() {
     );
   }
 
+  // Group 2bn: Rule 212 — BranchManagement Friendly Desktop GPS Fallback & Capacitor Native GPS
+  console.log('\n[Group 2bn: Rule 212 — BranchManagement Electron GPS Fallback & Capacitor Native GPS]');
+  {
+    const branchSrc212 = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BranchManagement.js'),
+      'utf8'
+    );
+    assert(
+      branchSrc212.includes('window.electronAPI') &&
+        branchSrc212.includes('Desktop PC has no built-in GPS.') &&
+        branchSrc212.includes('network service|403|POSITION_UNAVAILABLE') &&
+        branchSrc212.includes('@capacitor/geolocation'),
+      'BranchManagement.js handles Electron/network-service GPS errors with friendly toast while keeping Capacitor APK & mobile web GPS capture intact'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

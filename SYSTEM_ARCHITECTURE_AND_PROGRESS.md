@@ -8012,3 +8012,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bm: Rule 211]` in `scripts/regression-check.js`.
    - Synchronized `3.7.115` (`versionCode 30815`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (281 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (421/421 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.115.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.115.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 212 (v3.7.116 - UX Fix: Friendly Desktop Electron GPS Capture Message & Native Capacitor Geolocation in `BranchManagement.js`):
+1. **Desktop Electron & Network-Location Fallback (`src/js/AdminView1/PageView/SettingsView/BranchManagement.js`)**:
+   - Updated `captureCurrentLocation(isEdit)` (shared by both Add Branch and Edit Branch dialogs) to detect Windows Electron (`window.electronAPI` / Electron user agent) upfront and also intercept `network service` / `403` / `POSITION_UNAVAILABLE` (`code === 2`) geolocation errors, displaying a friendly toast (`"Desktop PC has no built-in GPS. Please capture coordinates from your phone (Global Gate APK / Web portal) or paste Latitude & Longitude from Google Maps."`) instead of Electron's raw Google network-location `403` error.
+   - Added native `@capacitor/geolocation` support when running inside the Android APK (`window.Capacitor.isNativePlatform()`), while preserving standard high-accuracy `navigator.geolocation` capture on mobile web browsers.
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.116`)**:
+   - Added `[Group 2bn: Rule 212 — BranchManagement Electron GPS Fallback & Capacitor Native GPS]` in `scripts/regression-check.js`.
+   - Synchronized `3.7.116` (`versionCode 30816`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Verified `node scripts/pre-build-check.js` (281 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (422/422 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.116.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.116.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
