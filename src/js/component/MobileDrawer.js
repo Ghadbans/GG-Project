@@ -76,7 +76,7 @@ function MobileDrawer({ open, onClose }) {
     }
   }, [open, user]);
 
-  const userName = user?.data?.userName || 'Global Gate User';
+  const userName = user?.data?.userName || 'GG ERP User';
   const userRole = user?.data?.role || 'Staff';
 
   const canAccess = (moduleName) => {

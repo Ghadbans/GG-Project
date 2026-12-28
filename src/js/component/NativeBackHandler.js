@@ -132,7 +132,7 @@ function NativeBackHandler() {
         </DialogTitle>
         <DialogContent sx={{ pb: 1 }}>
           <DialogContentText sx={{ color: '#64748B', fontSize: '0.9rem' }}>
-            Are you sure you want to exit Global Gate Management?
+            Are you sure you want to exit GG ERP?
           </DialogContentText>
         </DialogContent>
         <DialogActions sx={{ px: 2, pb: 2, gap: 1 }}>

@@ -1,6 +1,6 @@
 {
   "appId": "com.globalgate.app",
-  "appName": "Global Gate",
+  "appName": "GG ERP",
   "webDir": "dist_web",
   "bundledWebRuntime": false,
   "server": {

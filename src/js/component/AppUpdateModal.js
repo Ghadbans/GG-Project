@@ -293,7 +293,7 @@ export default function AppUpdateModal() {
             {mandatory ? 'Mandatory Update Required' : 'New Update Available'}
           </Typography>
           <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.8)' }}>
-            Global Gate {isAndroid ? 'Android App' : 'Desktop App'}
+            GG ERP {isAndroid ? 'Android App' : 'Desktop App'}
           </Typography>
         </Box>
         <Chip
@@ -307,7 +307,7 @@ export default function AppUpdateModal() {
         {mandatory && (
           <Alert severity="warning" sx={{ mb: 2 }}>
             Your installed version (<strong>v{currentVersion}</strong>) is below the minimum supported version (
-            <strong>v{serverInfo?.minSupportedVersion}</strong>). Please update now to continue using Global Gate.
+            <strong>v{serverInfo?.minSupportedVersion}</strong>). Please update now to continue using GG ERP.
           </Alert>
         )}
 

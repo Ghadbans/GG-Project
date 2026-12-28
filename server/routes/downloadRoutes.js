@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.117';
+const APP_VERSION = '3.7.118';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Rebrand (v3.7.118): Rebranded app display name from Global Gate to GG ERP across Android launcher (strings.xml), Capacitor config, HTML title, landing/footer headers, exit dialog, and updater modal while preserving com.globalgate.app applicationId, keystore, and Global Gate sarl legal notices.',
   'Play Store Readiness (v3.7.117): Added direct vs playStore Android product flavors (isolating REQUEST_INSTALL_PACKAGES and sideloading strictly to direct APK), Google Play In-App Updates (AppUpdateType.IMMEDIATE), Capacitor 6 plugin alignment, Android 15/16 edge-to-edge insets, and public /privacy-policy page.',
-  'UX Fix (v3.7.116): Replaced raw Electron 403 network location error on Capture GPS / Capture My Location in Company Profile -> Branches with a friendly Desktop PC guidance toast while adding native @capacitor/geolocation support for Android APK and preserving mobile web GPS capture.',
-  'Feature (v3.7.115): Self-Service Employee Attendance (/SelfAttendance) with Railway server-only Africa/Lubumbashi (UTC+2) time, per-branch GPS geofence (5m-500m + configurable indoor accuracy cushion) & signed Branch Wall QR + optional 60s Rotating Kiosk (/AttendanceKiosk) in Company Profile -> Branches, 1-device-per-day anti-buddy-punching, REMOTE_FIELD GPS-only mode, individually editable Today\'s Attendance with orange MISSED CHECK-OUT badges, and automated 16:50 Zayn WhatsApp Check-Out Reminders.'
+  'UX Fix (v3.7.116): Replaced raw Electron 403 network location error on Capture GPS / Capture My Location in Company Profile -> Branches with a friendly Desktop PC guidance toast while adding native @capacitor/geolocation support for Android APK and preserving mobile web GPS capture.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

@@ -4,7 +4,7 @@ function Footer() {
   return (
     <div className='Footer'>
 
-      <h2>GLOBAL GATE</h2>
+      <h2>GG ERP</h2>
     </div>
   )
 }

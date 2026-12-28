@@ -4782,6 +4782,27 @@ async function runTests() {
     );
   }
 
+  // Group 2bp: Rule 214 — GG ERP Display Name Rebrand (applicationId & legal notices preserved)
+  console.log('\n[Group 2bp: Rule 214 — GG ERP Rebrand]');
+  {
+    const stringsXml214 = fs.readFileSync(path.join(__dirname, '../android/app/src/main/res/values/strings.xml'), 'utf8');
+    const capCfg214 = fs.readFileSync(path.join(__dirname, '../capacitor.config.json'), 'utf8');
+    const indexHtml214 = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+    const privacyHtml214 = fs.readFileSync(path.join(__dirname, '../public/privacy-policy.html'), 'utf8');
+    assert(
+      stringsXml214.includes('<string name="app_name">GG ERP</string>') &&
+        stringsXml214.includes('<string name="title_activity_main">GG ERP</string>') &&
+        stringsXml214.includes('<string name="package_name">com.globalgate.app</string>') &&
+        stringsXml214.includes('<string name="custom_url_scheme">com.globalgate.app</string>') &&
+        capCfg214.includes('"appName": "GG ERP"') &&
+        capCfg214.includes('"appId": "com.globalgate.app"') &&
+        indexHtml214.includes('<title>GG ERP</title>') &&
+        privacyHtml214.includes('GG ERP') &&
+        privacyHtml214.includes('Global Gate sarl'),
+      'Android/Capacitor/HTML rebranded to GG ERP while preserving com.globalgate.app and Global Gate sarl legal ownership'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

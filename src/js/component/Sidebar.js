@@ -15,7 +15,7 @@ function Sidebar() {
                 <Link to="/" className='LinkName' style={{ flexShrink: 0 }}>
                   <img src={Image} style={{ width: 'clamp(48px, 6vw, 90px)', height: 'auto', maxHeight: '48px', objectFit: 'contain' }} alt="Logo" />
                 </Link>
-                <span style={{ whiteSpace: 'nowrap', fontWeight: 'bold', letterSpacing: '1px', flexShrink: 0 }}>GLOBAL GATE</span>
+                <span style={{ whiteSpace: 'nowrap', fontWeight: 'bold', letterSpacing: '1px', flexShrink: 0 }}>GG ERP</span>
               </div>
             </li>
           </ul>

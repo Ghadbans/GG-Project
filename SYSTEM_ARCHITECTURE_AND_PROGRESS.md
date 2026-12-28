@@ -8044,3 +8044,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 5. **Version Synchronization & Verification (`v3.7.117`, `versionCode 30817`)**:
    - Synchronized `3.7.117` (`versionCode 30817`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2bo: Rule 213]` and live `GET /privacy-policy` check in `scripts/regression-check.js`; awaiting user local `keytool` keystore generation and explicit go-ahead before building/pushing release binaries.
+
+
+### Rule 214 (v3.7.118 - Rebrand: Display Name "GG ERP" for Google Play International Launch):
+1. **Android & Capacitor Display Name Rebrand (`android/app/src/main/res/values/strings.xml`, `capacitor.config.json`)**:
+   - Updated `app_name` and `title_activity_main` in `strings.xml` and `appName` in `capacitor.config.json` from `"Global Gate"` to **`"GG ERP"`**.
+   - Preserved `applicationId`, `package_name`, and `custom_url_scheme` strictly as `com.globalgate.app` and preserved the existing upload keystore (`android/app/globalgate-release.jks`).
+2. **Product UI & Privacy Policy Naming (`index.html`, `Sidebar.js`, `Footer.js`, `NativeBackHandler.js`, `AppUpdateModal.js`, `MobileDrawer.js`, `public/privacy-policy.html`, `server/public/privacy-policy.html`)**:
+   - Updated product title/header/exit/update branding text to **`GG ERP`** while preserving **`Global Gate sarl`** / **`Global Gate SARL`** in legal/company/copyright notices, privacy policy owner name, and printed ERP headers.
+3. **Version Synchronization, Verification & Dual-Flavor Release Builds (`v3.7.118`, `versionCode 30818`)**:
+   - Synchronized `3.7.118` (`versionCode 30818`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2bp: Rule 214 — GG ERP Rebrand]` in `scripts/regression-check.js`; rebuilt Web (`dist_web/`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.118.apk` / `GlobalGate.apk`), and pushed to `origin main`.

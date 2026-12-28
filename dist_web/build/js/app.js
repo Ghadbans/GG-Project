@@ -127741,7 +127741,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.117"};
+module.exports = {"rE":"3.7.118"};
 
 /***/ }
 
@@ -132089,7 +132089,7 @@ function Sidebar() {
       letterSpacing: '1px',
       flexShrink: 0
     }
-  }, "GLOBAL GATE")))), /*#__PURE__*/react.createElement("div", {
+  }, "GG ERP")))), /*#__PURE__*/react.createElement("div", {
     className: "nav-menu1"
   }, /*#__PURE__*/react.createElement("div", {
     className: "cardNav"
@@ -144480,7 +144480,7 @@ function MobileDrawer(_ref) {
       fetchAccess();
     }
   }, [open, user]);
-  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'Global Gate User';
+  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'GG ERP User';
   var userRole = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || 'Staff';
   var canAccess = moduleName => {
     return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
@@ -145695,7 +145695,7 @@ function NativeBackHandler() {
       color: '#64748B',
       fontSize: '0.9rem'
     }
-  }, "Are you sure you want to exit Global Gate Management?")), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+  }, "Are you sure you want to exit GG ERP?")), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
     sx: {
       px: 2,
       pb: 2,
@@ -146143,7 +146143,7 @@ function AppUpdateModal() {
     sx: {
       color: 'rgba(255,255,255,0.8)'
     }
-  }, "Global Gate ", isAndroid ? 'Android App' : 'Desktop App')), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+  }, "GG ERP ", isAndroid ? 'Android App' : 'Desktop App')), /*#__PURE__*/react.createElement(Chip/* default */.A, {
     label: "v".concat((serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.version) || ''),
     size: "small",
     sx: {
@@ -146160,7 +146160,7 @@ function AppUpdateModal() {
     sx: {
       mb: 2
     }
-  }, "Your installed version (", /*#__PURE__*/react.createElement("strong", null, "v", currentVersion), ") is below the minimum supported version (", /*#__PURE__*/react.createElement("strong", null, "v", serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.minSupportedVersion), "). Please update now to continue using Global Gate."), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, "Your installed version (", /*#__PURE__*/react.createElement("strong", null, "v", currentVersion), ") is below the minimum supported version (", /*#__PURE__*/react.createElement("strong", null, "v", serverInfo === null || serverInfo === void 0 ? void 0 : serverInfo.minSupportedVersion), "). Please update now to continue using GG ERP."), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "body2",
     sx: {
       mb: 1.5,
