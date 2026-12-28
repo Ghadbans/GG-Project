@@ -16,7 +16,6 @@ function Sidebar() {
                   <img src={Image} className='brand-logo-img' alt="GG ERP Logo" />
                 </Link>
                 <span className='brand-wordmark'>
-                  <span className='brand-wordmark-gg'>GG</span>
                   <span className='brand-wordmark-erp'>ERP</span>
                 </span>
               </div>

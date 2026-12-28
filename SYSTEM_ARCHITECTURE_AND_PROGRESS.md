@@ -8065,3 +8065,13 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `build.nsis.shortcutName: "GG ERP"` while preserving `build.productName: "Global Gate"` so existing NSIS installer filenames (`Global Gate Setup 3.7.118.exe`), `latest.yml`, and in-place auto-updates remain intact.
 3. **Verification & Release Sync (Version unchanged at `v3.7.118` / `30818`)**:
    - Rebuilt Web (`dist_web/`), Electron Windows installer (`.exe` + `.blockmap` + `latest.yml`), synced Capacitor Android, and rebuilt both signed flavors (`app-playStore-release.aab` and `GlobalGate-v3.7.118.apk` / `GlobalGate.apk`).
+
+
+### Rule 216 (v3.7.119 - Polish: Option 1 Minimal Login Brand Lockup `[GG Symbol] ERP`):
+1. **Minimal Login Lockup (`src/js/component/Sidebar.js`, `src/js/css/Side.css`)**:
+   - Removed the duplicate `"GG"` text next to the GG symbol (`Images4.png`) on the login landing header so it displays **`[GG Symbol] ERP`** cleanly.
+   - Kept `Plus Jakarta Sans` and ice-blue `#93c5fd` accent on **`ERP`** (`font-weight: 700`, `0.1em` letter-spacing, vertically centered with the icon).
+   - Preserved `"GG ERP"` everywhere else (window title, NSIS shortcut name, Android app display name, Capacitor config, exit dialog, and updater modal).
+2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.119`, `versionCode 30819`)**:
+   - Synchronized `3.7.119` (`versionCode 30819`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
+   - Rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `origin main`.

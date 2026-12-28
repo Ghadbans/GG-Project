@@ -394,8 +394,7 @@ table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-cas
 }
 .brand-wordmark {
     display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
+    align-items: center;
     font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: clamp(28px, 3.8vw, 46px);
     line-height: 1;
@@ -403,14 +402,10 @@ table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-cas
     flex-shrink: 0;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
 }
-.brand-wordmark-gg {
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-}
 .brand-wordmark-erp {
-    font-weight: 600;
-    font-size: 0.78em;
-    letter-spacing: 0.16em;
+    font-weight: 700;
+    font-size: 0.92em;
+    letter-spacing: 0.1em;
     color: #93c5fd;
+    line-height: 1;
 }
