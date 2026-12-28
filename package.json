@@ -1,6 +1,6 @@
 {
   "name": "gg-management",
-  "version": "3.7.116",
+  "version": "3.7.117",
   "private": true,
   "description": "",
   "main": "main.js",
@@ -105,7 +105,7 @@
     "@babel/preset-env": "^7.22.15",
     "@babel/preset-react": "^7.22.15",
     "@capacitor/android": "^6.2.2",
-    "@capacitor/app": "^8.1.1",
+    "@capacitor/app": "^6.0.3",
     "@capacitor/core": "^6.0.0",
     "@capacitor/geolocation": "^6.1.1",
     "@emotion/react": "^11.11.1",

@@ -41,14 +41,6 @@ class AppWeb extends _capacitor_core__WEBPACK_IMPORTED_MODULE_0__/* .WebPlugin *
     async minimizeApp() {
         throw this.unimplemented('Not implemented on web.');
     }
-    async toggleBackButtonHandler() {
-        throw this.unimplemented('Not implemented on web.');
-    }
-    async getAppLanguage() {
-        return {
-            value: navigator.language.split('-')[0].toLowerCase(),
-        };
-    }
 }
 //# sourceMappingURL=web.js.map
 

@@ -4742,6 +4742,46 @@ async function runTests() {
     );
   }
 
+  // Group 2bo: Rule 213 — Google Play Store Compliance, Flavors, Privacy Policy & In-App Updates
+  console.log('\n[Group 2bo: Rule 213 — Google Play Compliance, Flavors, Privacy Policy & In-App Updates]');
+  {
+    const appGradle213 = fs.readFileSync(path.join(__dirname, '../android/app/build.gradle'), 'utf8');
+    const varsGradle213 = fs.readFileSync(path.join(__dirname, '../android/variables.gradle'), 'utf8');
+    const mainManifest213 = fs.readFileSync(path.join(__dirname, '../android/app/src/main/AndroidManifest.xml'), 'utf8');
+    const directManifest213 = fs.readFileSync(path.join(__dirname, '../android/app/src/direct/AndroidManifest.xml'), 'utf8');
+    const playBridge213 = fs.readFileSync(path.join(__dirname, '../android/app/src/playStore/java/com/globalgate/app/AppDistributionBridge.java'), 'utf8');
+    const directBridge213 = fs.readFileSync(path.join(__dirname, '../android/app/src/direct/java/com/globalgate/app/AppDistributionBridge.java'), 'utf8');
+    const modal213 = fs.readFileSync(path.join(__dirname, '../src/js/component/AppUpdateModal.js'), 'utf8');
+    const privacyHtml213 = fs.readFileSync(path.join(__dirname, '../public/privacy-policy.html'), 'utf8');
+    const security213 = fs.readFileSync(path.join(__dirname, '../server/Middleware/security.js'), 'utf8');
+
+    assert(
+      varsGradle213.includes('compileSdkVersion = 36') &&
+        varsGradle213.includes('targetSdkVersion = 36') &&
+        appGradle213.includes('playStore') &&
+        appGradle213.includes('direct') &&
+        appGradle213.includes('com.google.android.play:app-update') &&
+        appGradle213.includes('useLegacyPackaging = false'),
+      'Android Gradle targets API 36 with direct vs playStore flavors, Play In-App Update dependency, and 16 KB safe jniLibs packaging'
+    );
+    assert(
+      !mainManifest213.includes('REQUEST_INSTALL_PACKAGES') &&
+        directManifest213.includes('REQUEST_INSTALL_PACKAGES') &&
+        !playBridge213.includes('downloadAndInstallApk') &&
+        playBridge213.includes('AppUpdateType.IMMEDIATE') &&
+        directBridge213.includes('AndroidAppUpdater'),
+      'REQUEST_INSTALL_PACKAGES and APK sideloading are strictly isolated to the direct flavor; playStore flavor uses Play Core AppUpdateType.IMMEDIATE only'
+    );
+    assert(
+      modal213.includes('isPlayStoreAndroidBuild') &&
+        privacyHtml213.includes('contact@globalgate.sarl') &&
+        privacyHtml213.includes('ACCESS_FINE_LOCATION') &&
+        privacyHtml213.includes('CAMERA') &&
+        security213.includes("'/privacy-policy'"),
+      'AppUpdateModal defers to Play Core on playStore builds, and public /privacy-policy documents GPS/Camera/encryption/deletion contact with originLock exemption'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
@@ -5062,6 +5102,18 @@ async function runTests() {
     assert(
       profRes.statusCode === 200 && !leakedSecret,
       `GET /endpoint/companyProfile returns 200 OK with zero qrSecret exposure (got ${profRes.statusCode})`
+    );
+
+    // Live HTTP verification for Rule 213: Public /privacy-policy endpoint returns 200 OK HTML without JWT
+    const privacyRes = await request({
+      path: '/privacy-policy',
+      method: 'GET'
+    });
+    assert(
+      privacyRes.statusCode === 200 &&
+        privacyRes.body.includes('Global Gate sarl') &&
+        privacyRes.body.includes('contact@globalgate.sarl'),
+      `GET /privacy-policy returns public 200 OK HTML with Global Gate sarl & contact@globalgate.sarl (got ${privacyRes.statusCode})`
     );
   }
 

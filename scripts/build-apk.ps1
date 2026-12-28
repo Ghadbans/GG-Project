@@ -63,7 +63,7 @@ if (-not (Test-Path "gradlew.bat")) {
 }
 
 $useRelease = (Test-Path "$androidDir\keystore.properties") -and (Test-Path "$androidDir\app\globalgate-release.jks")
-$gradleTask = if ($useRelease) { "assembleRelease" } else { "assembleDebug" }
+$gradleTask = if ($useRelease) { "assembleDirectRelease" } else { "assembleDirectDebug" }
 Write-Host "Building Android APK ($gradleTask)..." -ForegroundColor Cyan
 cmd.exe /c "gradlew.bat --no-daemon clean $gradleTask"
 
@@ -74,11 +74,15 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "=== 3. VERIFYING GENERATED APK ==="
 $apkPaths = if ($useRelease) {
     @(
+        "$androidDir\app\build\outputs\apk\direct\release\app-direct-release.apk",
+        "$androidDir\app\build\outputs\apk\direct\release\app-direct-universal-release.apk",
         "$androidDir\app\build\outputs\apk\release\app-release.apk",
         "$androidDir\app\build\outputs\apk\release\app-universal-release.apk"
     )
 } else {
     @(
+        "$androidDir\app\build\outputs\apk\direct\debug\app-direct-debug.apk",
+        "$androidDir\app\build\outputs\apk\direct\debug\app-direct-universal-debug.apk",
         "$androidDir\app\build\outputs\apk\debug\app-debug.apk",
         "$androidDir\app\build\outputs\apk\debug\app-universal-debug.apk"
     )

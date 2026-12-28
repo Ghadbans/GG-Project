@@ -40,14 +40,24 @@ function compareSemver(a, b) {
   return 0;
 }
 
+function isPlayStoreAndroidBuild() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return Boolean(window.AndroidPlayUpdater?.isPlayStoreBuild?.());
+  } catch (_) {
+    return false;
+  }
+}
+
 export default function AppUpdateModal() {
   const location = useLocation();
   const isElectron = typeof window !== 'undefined' && Boolean(window.electron?.updater);
   const isAndroid = isNativeMobile();
+  const isPlayStore = isAndroid && isPlayStoreAndroidBuild();
 
   const [open, setOpen] = useState(false);
   const [mandatory, setMandatory] = useState(false);
-  const [currentVersion, setCurrentVersion] = useState(pkg.version || '3.7.5');
+  const [currentVersion, setCurrentVersion] = useState(pkg.version || '3.7.117');
   const [serverInfo, setServerInfo] = useState(null);
   const [phase, setPhase] = useState('idle'); // idle | downloading | downloaded | installing | permission | error
   const [progress, setProgress] = useState(0);
@@ -58,11 +68,12 @@ export default function AppUpdateModal() {
   const checkingRef = useRef(false);
 
   const checkVersion = async () => {
+    if (isPlayStore) return;
     if (!isElectron && !isAndroid) return;
     if (checkingRef.current) return;
     checkingRef.current = true;
     try {
-      let localVer = pkg.version || '3.7.5';
+      let localVer = pkg.version || '3.7.117';
       if (isElectron && window.electron?.updater?.getVersion) {
         try {
           const eVer = await window.electron.updater.getVersion();
@@ -107,15 +118,27 @@ export default function AppUpdateModal() {
 
   // Check on app launch and whenever returning to login screens
   useEffect(() => {
+    if (isPlayStore) return;
     if (!isElectron && !isAndroid) return;
     const p = location.pathname || '';
     if (p === '/' || p === '/Loginadmin' || p === '/Loginemployee' || !serverInfo) {
       checkVersion();
     }
-  }, [location.pathname]);
+  }, [location.pathname, isPlayStore]);
 
   // Re-check on Android foreground resume, network recovery, cold-start retry, and 15m interval
   useEffect(() => {
+    if (isPlayStore) {
+      // Play Store builds delegate update prompts strictly to Play Core AppUpdateManager (AppUpdateType.IMMEDIATE).
+      // Re-trigger check only if connectivity recovers after an offline cold start.
+      const handlePlayOnline = () => {
+        try {
+          window.AndroidPlayUpdater?.checkForPlayUpdate?.();
+        } catch (_) {}
+      };
+      window.addEventListener('online', handlePlayOnline);
+      return () => window.removeEventListener('online', handlePlayOnline);
+    }
     if (!isElectron && !isAndroid) return undefined;
 
     const retryTimer = setTimeout(() => {
@@ -148,7 +171,7 @@ export default function AppUpdateModal() {
         appStateHandle.remove();
       }
     };
-  }, [isElectron, isAndroid]);
+  }, [isElectron, isAndroid, isPlayStore]);
 
   // Subscribe to Electron autoUpdater events
   useEffect(() => {
@@ -251,7 +274,7 @@ export default function AppUpdateModal() {
     ? serverInfo.releaseNotes.slice(0, 3)
     : [];
 
-  if (!isElectron && !isAndroid) {
+  if (isPlayStore || (!isElectron && !isAndroid)) {
     return null;
   }
 

@@ -5,17 +5,34 @@ def keystoreProperties = new Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
+def hasCompleteKeystoreProps = keystorePropertiesFile.exists() &&
+    keystoreProperties['storeFile']?.trim() &&
+    keystoreProperties['storePassword']?.trim() &&
+    keystoreProperties['keyAlias']?.trim() &&
+    keystoreProperties['keyPassword']?.trim()
+def resolveKeystoreFile = { String configuredPath ->
+    if (!configuredPath) return null
+    def directCandidate = file(configuredPath)
+    if (directCandidate.exists()) return directCandidate
+    def rootCandidate = rootProject.file(configuredPath)
+    return rootCandidate.exists() ? rootCandidate : directCandidate
+}
+def releaseKeystoreFile = hasCompleteKeystoreProps ? resolveKeystoreFile(keystoreProperties['storeFile'].trim()) : null
+def canSignRelease = hasCompleteKeystoreProps && releaseKeystoreFile != null && releaseKeystoreFile.exists()
 
 android {
     namespace = "com.globalgate.app"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures {
+        buildConfig true
+    }
     signingConfigs {
         release {
-            if (keystorePropertiesFile.exists()) {
-                storeFile file(keystoreProperties['storeFile'])
-                storePassword keystoreProperties['storePassword']
-                keyAlias keystoreProperties['keyAlias']
-                keyPassword keystoreProperties['keyPassword']
+            if (canSignRelease) {
+                storeFile releaseKeystoreFile
+                storePassword keystoreProperties['storePassword'].trim()
+                keyAlias keystoreProperties['keyAlias'].trim()
+                keyPassword keystoreProperties['keyPassword'].trim()
             }
         }
     }
@@ -23,8 +40,8 @@ android {
         applicationId "com.globalgate.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30816
-        versionName "3.7.116"
+        versionCode 30817
+        versionName "3.7.117"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -32,9 +49,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    flavorDimensions = ["distribution"]
+    productFlavors {
+        direct {
+            dimension "distribution"
+            buildConfigField "boolean", "IS_PLAY_STORE", "false"
+        }
+        playStore {
+            dimension "distribution"
+            buildConfigField "boolean", "IS_PLAY_STORE", "true"
+        }
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
     buildTypes {
         release {
-            if (keystorePropertiesFile.exists()) {
+            if (canSignRelease) {
                 signingConfig signingConfigs.release
             }
             minifyEnabled false
@@ -55,6 +88,7 @@ dependencies {
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
+    playStoreImplementation "com.google.android.play:app-update:$playAppUpdateVersion"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

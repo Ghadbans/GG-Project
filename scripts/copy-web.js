@@ -32,4 +32,15 @@ if (fs.existsSync(iconSrcPath)) {
   fs.copyFileSync(iconSrcPath, iconDestBuild);
 }
 
-console.log('Copied index.html and Icon.png to dist_web/ and build/ with cache busting!');
+// Copy public Privacy Policy HTML for direct Cloudflare Pages serving (/privacy-policy & /privacy-policy.html)
+const privacySrcPath = path.join(__dirname, '../public/privacy-policy.html');
+if (fs.existsSync(privacySrcPath)) {
+  fs.copyFileSync(privacySrcPath, path.join(distWebDir, 'privacy-policy.html'));
+  const privacyCleanDir = path.join(distWebDir, 'privacy-policy');
+  if (!fs.existsSync(privacyCleanDir)) {
+    fs.mkdirSync(privacyCleanDir, { recursive: true });
+  }
+  fs.copyFileSync(privacySrcPath, path.join(privacyCleanDir, 'index.html'));
+}
+
+console.log('Copied index.html, Icon.png, and privacy-policy.html to dist_web/ (and build/) with cache busting!');

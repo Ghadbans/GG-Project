@@ -77,7 +77,7 @@ function getClientIp(req) {
 // ---------------------------------------------------------------------------
 // 2. Origin lock (opt-in via ORIGIN_VERIFY_SECRET)
 // ---------------------------------------------------------------------------
-const ORIGIN_LOCK_EXEMPT = new Set(['/status', '/health', '/favicon.ico', '/robots.txt']);
+const ORIGIN_LOCK_EXEMPT = new Set(['/status', '/health', '/favicon.ico', '/robots.txt', '/privacy-policy']);
 
 function safeEqual(a, b) {
   const ba = Buffer.from(String(a || ''));

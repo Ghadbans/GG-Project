@@ -8023,3 +8023,24 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `[Group 2bn: Rule 212 — BranchManagement Electron GPS Fallback & Capacitor Native GPS]` in `scripts/regression-check.js`.
    - Synchronized `3.7.116` (`versionCode 30816`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Verified `node scripts/pre-build-check.js` (281 files, 0 errors), `node scripts/security-check.js --auto-start` (21/21 passed), and `node scripts/regression-check.js --auto-start` (422/422 passed, 0 failures); built & synced Web (`dist_web/`), Electron (`Global Gate Setup 3.7.116.exe`, `.blockmap`, `latest.yml`), and Android APK (`GlobalGate-v3.7.116.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 213 (v3.7.117 - Android Google Play Store Readiness: Product Flavors, Play In-App Updates, Capacitor 6 Alignment, Edge-to-Edge & Public Privacy Policy):
+1. **Capacitor 6 Plugin Alignment & Gradle Compliance (`package.json`, `android/variables.gradle`, `android/app/build.gradle`, `android/keystore.properties.example`, `scripts/build-apk.ps1`)**:
+   - Aligned `@capacitor/app` from `^8.1.1` (incompatible with Capacitor 6 / Java 17) to `^6.0.2` (`6.0.3` installed) matching `@capacitor/core@6.2.2`, `@capacitor/android@6.2.2`, `@capacitor/cli@6.2.2`, and `@capacitor/geolocation@6.1.1`.
+   - Kept `compileSdkVersion = 36`, `targetSdkVersion = 36`, `minSdkVersion = 24`, AGP `8.13.0`, Gradle `8.14.3`, and pinned `playServicesLocationVersion = '21.3.0'` and `playAppUpdateVersion = '2.1.0'`.
+   - Confirmed permanent `applicationId "com.globalgate.app"`, added `packaging.jniLibs.useLegacyPackaging = false` for 16 KB memory page-size safety, enabled `buildFeatures { buildConfig true }`, and hardened `signingConfigs.release` to validate all 4 properties in gitignored `android/keystore.properties` (with template `android/keystore.properties.example`).
+   - Added `flavorDimensions = ["distribution"]` with **`direct`** (preserves sideload APK & `scripts/build-apk.ps1` via `assembleDirectRelease`/`assembleDirectDebug`) and **`playStore`** (clean Google Play `.aab` via `bundlePlayStoreRelease`).
+2. **Permissions Split & Android 15/16 Edge-to-Edge (`android/app/src/main/AndroidManifest.xml`, `android/app/src/direct/AndroidManifest.xml`, `android/app/src/main/res/values/styles.xml`, `android/app/src/main/res/values-v35/styles.xml`, `MainActivity.java`)**:
+   - Removed `REQUEST_INSTALL_PACKAGES` from `main/AndroidManifest.xml` and isolated it exclusively to `src/direct/AndroidManifest.xml`, keeping `INTERNET`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, and `CAMERA` (with zero broad storage permissions) in `main`.
+   - Enabled `EdgeToEdge.enable(this)` with `systemBars() | displayCutout()` and `ime()` insets (returning `WindowInsetsCompat.CONSUMED`), set `fitsSystemWindows=false`, and added `values-v35/styles.xml` without deprecated `statusBarColor` / `navigationBarColor` overrides.
+3. **Flavor-Isolated Google Play In-App Updates (`src/direct/.../AppDistributionBridge.java`, `src/playStore/.../AppDistributionBridge.java`, `src/js/component/AppUpdateModal.js`)**:
+   - Moved the existing `AndroidAppUpdater` APK sideloader into the `direct` flavor (untouched for non-Play installs and Electron).
+   - Implemented Google Play Core In-App Updates (`com.google.android.play:app-update:2.1.0`, `AppUpdateType.IMMEDIATE`) in the `playStore` flavor with zero sideloading code, resuming in-progress updates in `onResume()`, and updated `AppUpdateModal.js` to suppress custom APK download dialogs when `window.AndroidPlayUpdater.isPlayStoreBuild()` is `true`.
+4. **Public Privacy Policy Page (`public/privacy-policy.html`, `server/public/privacy-policy.html`, `server/routes/privacyRoutes.js`, `server/index.js`, `server/Middleware/security.js`, `scripts/copy-web.js`)**:
+   - Published a clean static + Express HTML Privacy Policy for **Global Gate sarl** covering camera (QR/image search), location (attendance geofencing, no background tracking), encryption in transit (HTTPS/TLS + JWT), third-party processors, and data deletion contact (`contact@globalgate.sarl`).
+   - Served at both `/privacy-policy` on Express API (added to `ORIGIN_LOCK_EXEMPT`) and `/privacy-policy` + `/privacy-policy.html` in `dist_web/` for Cloudflare Pages.
+5. **Version Synchronization & Verification (`v3.7.117`, `versionCode 30817`)**:
+   - Synchronized `3.7.117` (`versionCode 30817`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
+   - Added `[Group 2bo: Rule 213]` and live `GET /privacy-policy` check in `scripts/regression-check.js`; awaiting user local `keytool` keystore generation and explicit go-ahead before building/pushing release binaries.
