@@ -72,6 +72,9 @@
         "NSIS"
       ]
     },
+    "nsis": {
+      "shortcutName": "GG ERP"
+    },
     "mac": {
       "category": "public.app-category.business",
       "icon": "Icon.png",

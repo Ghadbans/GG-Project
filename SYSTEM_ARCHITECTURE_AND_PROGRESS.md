@@ -8055,3 +8055,13 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 3. **Version Synchronization, Verification & Dual-Flavor Release Builds (`v3.7.118`, `versionCode 30818`)**:
    - Synchronized `3.7.118` (`versionCode 30818`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js` (`RELEASE_NOTES` capped at 3), and `android/app/build.gradle`.
    - Added `[Group 2bp: Rule 214 — GG ERP Rebrand]` in `scripts/regression-check.js`; rebuilt Web (`dist_web/`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.118.apk` / `GlobalGate.apk`), and pushed to `origin main`.
+
+
+### Rule 215 (v3.7.118 - Polish: Modern "GG ERP" Login Typography & Windows Shortcut Name):
+1. **Login Brand Lockup (`index.html`, `src/js/component/Sidebar.js`, `src/js/css/Side.css`)**:
+   - Loaded Google Font `Plus Jakarta Sans` (weights 500–800) with crisp system fallback (`"Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif`) and replaced `"Gill Sans"` on the login header.
+   - Styled the centered `.brand-lockup` with vertically aligned GG symbol icon (`Images4.png`), bold white **`GG`** (`font-weight: 800`, `-0.02em`), and spaced ice-blue **`ERP`** (`font-weight: 600`, `0.16em`, `#93c5fd`).
+2. **Windows Desktop Shortcut Name (`package.json`)**:
+   - Added `build.nsis.shortcutName: "GG ERP"` while preserving `build.productName: "Global Gate"` so existing NSIS installer filenames (`Global Gate Setup 3.7.118.exe`), `latest.yml`, and in-place auto-updates remain intact.
+3. **Verification & Release Sync (Version unchanged at `v3.7.118` / `30818`)**:
+   - Rebuilt Web (`dist_web/`), Electron Windows installer (`.exe` + `.blockmap` + `latest.yml`), synced Capacitor Android, and rebuilt both signed flavors (`app-playStore-release.aab` and `GlobalGate-v3.7.118.apk` / `GlobalGate.apk`).

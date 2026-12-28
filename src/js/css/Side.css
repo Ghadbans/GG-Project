@@ -7,7 +7,7 @@
 }
 .nav-menu{
     justify-content: center;
-    display: inline-block;
+    display: flex;
     align-items: center;
     text-align: center;
 }
@@ -23,17 +23,17 @@
 }
 .menu-item1 {
     list-style-type: none;
-    margin: 30px;
+    margin: 24px 0;
     height: 20%;
     display: block;
     color: white;
-    font-family: "Gill Sans", sans-serif;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 .menu-item2 {
     list-style-type: none;
     display: block;
     color: black;
-    font-family: "Gill Sans", sans-serif;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .LinkName  {
@@ -360,4 +360,57 @@ table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-cas
 .MuiDataGrid-cell:not(.no-uppercase):not(.keep-case),
 .MuiDataGrid-columnHeaderTitle:not(.no-uppercase):not(.keep-case) {
     text-transform: uppercase !important;
+}
+
+/* Modern GG ERP Login Brand Lockup (Rule 215) */
+.nav-menu {
+    padding: 0;
+    margin: 0 auto 12px;
+}
+.menu-item1 {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+}
+.brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+}
+.brand-logo-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.brand-logo-img {
+    height: clamp(42px, 5vw, 54px);
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+.brand-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(28px, 3.8vw, 46px);
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+.brand-wordmark-gg {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+.brand-wordmark-erp {
+    font-weight: 600;
+    font-size: 0.78em;
+    letter-spacing: 0.16em;
+    color: #93c5fd;
 }

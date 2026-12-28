@@ -11,11 +11,14 @@ function Sidebar() {
         <div className='nav1Item'>
           <ul className='nav-menu '>
             <li className='menu-item1'>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'clamp(22px, 3.8vw, 46px)', gap: "12px", whiteSpace: 'nowrap', flexWrap: 'nowrap' }}>
-                <Link to="/" className='LinkName' style={{ flexShrink: 0 }}>
-                  <img src={Image} style={{ width: 'clamp(48px, 6vw, 90px)', height: 'auto', maxHeight: '48px', objectFit: 'contain' }} alt="Logo" />
+              <div className='brand-lockup'>
+                <Link to="/" className='LinkName brand-logo-link'>
+                  <img src={Image} className='brand-logo-img' alt="GG ERP Logo" />
                 </Link>
-                <span style={{ whiteSpace: 'nowrap', fontWeight: 'bold', letterSpacing: '1px', flexShrink: 0 }}>GG ERP</span>
+                <span className='brand-wordmark'>
+                  <span className='brand-wordmark-gg'>GG</span>
+                  <span className='brand-wordmark-erp'>ERP</span>
+                </span>
               </div>
             </li>
           </ul>
