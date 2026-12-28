@@ -188,6 +188,9 @@ export default function AppUpdateModal() {
         setPhase('downloaded');
         setProgress(100);
         setStatusMessage('Update downloaded and ready to install.');
+      } else if (payload.status === 'up-to-date') {
+        setPhase('error');
+        setErrorMessage('The desktop installer is still syncing on the update server. Please try again shortly or use Direct Download.');
       } else if (payload.status === 'error') {
         setPhase('error');
         setErrorMessage(payload.error || 'Auto-update failed. Please use Direct Download.');
