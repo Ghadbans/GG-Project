@@ -8107,3 +8107,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Removed the unnecessary top-right exit/logout arrow icon (`.btnBack`) from both login forms while keeping the exact Option 3 lockup, subtitle, avatar ring, inputs, `Remember Me`, bright blue `LOGIN` button, and `Forgot Password?` link untouched.
 3. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
    - Passed `pre-build-check.js`, `security-check.js --auto-start`, and `regression-check.js --auto-start`; rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.
+
+
+### Rule 220 (v3.7.119 - Security/UX: Session-Only Auth Token & Username-Only "Remember Me"):
+1. **Session-Only Auth Storage (`src/js/utils/authSession.js`, `src/js/index.js`, `src/js/RequireAuth.js`, `src/js/utils/authUtils.js`, `src/js/Loginadmin.js`, `src/js/Loginemployee.js`)**:
+   - Created `installSessionOnlyAuthStorage()` invoked before React mounts in `src/js/index.js`, purging any legacy `token`, `user`, `currentUserName`, and `UserPassInfo` entries from `localStorage` on every cold launch and transparently routing all `token`, `user`, and `currentUserName` reads/writes strictly to `sessionStorage` so closing and reopening Web, Electron, or Android always clears the session and prompts for password.
+   - Explicitly updated `index.js`, `RequireAuth.js`, `authUtils.js`, `Loginadmin.js`, and `Loginemployee.js` to read/write/clear `sessionStorage` directly.
+2. **Removed Auto-Login Bypass & Enforced Username-Only "Remember Me" (`Loginadmin.js`, `Loginemployee.js`)**:
+   - Removed the Rule 219 mount auto-login redirect (`navigate('/AdminHome', { replace: true })`) so fresh launches always display the Option 3 Login Form.
+   - Ensured "Remember Me" stores ONLY `Check` and `UserNameInfo` in `localStorage` (pre-filling username only when checked, clearing `UserNameInfo` when unchecked, and never storing or reading `UserPassInfo`).
+3. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
+   - Added `[Group 2bq: Rule 220]` in `scripts/regression-check.js`; passed all 3 gates; rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.

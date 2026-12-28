@@ -31,7 +31,7 @@ function Loginadmin() {
 		localStorage.getItem('Check') === 'true'
 	);
 	const [employeeName, setEmployeeName] = useState(
-		localStorage.getItem('UserNameInfo') || ''
+		localStorage.getItem('Check') === 'true' ? (localStorage.getItem('UserNameInfo') || '') : ''
 	);
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
@@ -41,17 +41,11 @@ function Loginadmin() {
 	};
 	const navigate = useNavigate();
 	useEffect(() => {
+		// Rule 220: Never auto-login from stored tokens on fresh launch; clear any legacy password entry.
 		try {
-			const token = localStorage.getItem('token');
-			const userId = localStorage.getItem('user');
-			if (token && userId) {
-				const decoded = jwtDecode(token);
-				if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
-					navigate('/AdminHome', { replace: true });
-				}
-			}
+			localStorage.removeItem('UserPassInfo');
 		} catch (_) {}
-	}, [navigate]);
+	}, []);
 	const [login, { data }] = useLoginMutation();
 	const [isLoading, setIsLoading] = useState(false);
 	const [isErrorLoading, setIsErrorLoading] = useState(false);
@@ -67,13 +61,14 @@ function Loginadmin() {
 	}, [checkUser])
 
 	const handleCheck = () => {
-		setCheckUser(!checkUser)
-		if (!checkUser) {
-			localStorage.setItem('UserNameInfo', employeeName)
-			localStorage.removeItem('UserPassInfo', password)
+		const next = !checkUser;
+		setCheckUser(next);
+		if (next) {
+			localStorage.setItem('UserNameInfo', employeeName);
+			localStorage.removeItem('UserPassInfo');
 		} else {
-			localStorage.removeItem('UserNameInfo')
-			localStorage.removeItem('UserPassInfo')
+			localStorage.removeItem('UserNameInfo');
+			localStorage.removeItem('UserPassInfo');
 		}
 	}
 
@@ -85,9 +80,7 @@ function Loginadmin() {
 	}
 	const handleChangePass = (e) => {
 		setPassword(e.target.value)
-		if (checkUser) {
-			localStorage.removeItem('UserPassInfo', e.target.value)
-		}
+		localStorage.removeItem('UserPassInfo');
 	}
 
 	const handleSubmit = async (e) => {
@@ -98,7 +91,7 @@ function Loginadmin() {
 			setIsLoading(true);
 			const userData = await login({ employeeName, password }).unwrap()
 			if (userData && userData.token) {
-				localStorage.setItem('token', userData.token);
+				sessionStorage.setItem('token', userData.token);
 			}
 			await new Promise((resolve) => setTimeout(resolve, 500));
 			const user = jwtDecode(userData.token);
@@ -140,6 +133,7 @@ function Loginadmin() {
 							setSelectedBranch(myBranches[0].branchId);
 						} else {
 							localStorage.removeItem('token');
+							sessionStorage.removeItem('token');
 							setIsErrorLoading(true);
 							setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
 							return;
@@ -173,8 +167,14 @@ function Loginadmin() {
 	const handleBranchSelectSubmit = () => {
 		if (tempUserData) {
 			const { user, userData } = tempUserData;
-			localStorage.setItem('user', user.userId);
-			localStorage.setItem('token', userData.token);
+			sessionStorage.setItem('user', user.userId);
+			sessionStorage.setItem('token', userData.token);
+			if (checkUser) {
+				localStorage.setItem('UserNameInfo', employeeName || user?.employeeName || '');
+			} else {
+				localStorage.removeItem('UserNameInfo');
+			}
+			localStorage.removeItem('UserPassInfo');
 			localStorage.setItem('activeSidebarMenu', '1');
 			localStorage.setItem('activeSidebarMenuE2', '1');
 			localStorage.setItem('selectedBranch', selectedBranch);

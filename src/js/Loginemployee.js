@@ -24,17 +24,11 @@ function Loginemployee() {
 	const [showPassword, setShowPassword] = useState(false);
 	const navigate = useNavigate();
 	useEffect(() => {
+		// Rule 220: Never auto-login from stored tokens on fresh launch.
 		try {
-			const token = localStorage.getItem('token');
-			const userId = localStorage.getItem('user');
-			if (token && userId) {
-				const decoded = jwtDecode(token);
-				if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
-					navigate('/AdminHome', { replace: true });
-				}
-			}
+			localStorage.removeItem('UserPassInfo');
 		} catch (_) {}
-	}, [navigate]);
+	}, []);
 	const [login, { data }] = useLoginMutation();
 
 	const [isLoading, setIsLoading] = useState(false);
@@ -53,7 +47,7 @@ function Loginemployee() {
 			setIsLoading(true);
 			const userData = await login({ employeeName, password }).unwrap()
 			if (userData && userData.token) {
-				localStorage.setItem('token', userData.token);
+				sessionStorage.setItem('token', userData.token);
 			}
 			await new Promise((resolve) => setTimeout(resolve, 500));
 			const user = jwtDecode(userData.token);
@@ -86,6 +80,7 @@ function Loginemployee() {
 							setSelectedBranch(myBranches[0].branchId);
 						} else {
 							localStorage.removeItem('token');
+							sessionStorage.removeItem('token');
 							setIsErrorLoading(true);
 							setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
 							return;
@@ -117,8 +112,9 @@ function Loginemployee() {
 	const handleBranchSelectSubmit = () => {
 		if (tempUserData) {
 			const { user, userData } = tempUserData;
-			localStorage.setItem('user', user.userId);
-			localStorage.setItem('token', userData.token);
+			sessionStorage.setItem('user', user.userId);
+			sessionStorage.setItem('token', userData.token);
+			localStorage.removeItem('UserPassInfo');
 			localStorage.setItem('activeSidebarMenu', '1');
 			localStorage.setItem('activeSidebarMenuE2', '1');
 			localStorage.setItem('selectedBranch', selectedBranch);

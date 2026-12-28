@@ -11,7 +11,7 @@ import Loader from "./component/Loader";
 
 function isStoredTokenValid() {
   try {
-    const token = localStorage.getItem("token");
+    const token = sessionStorage.getItem("token");
     if (!token) return false;
     const decoded = jwtDecode(token);
     if (decoded && typeof decoded.exp === "number") {
@@ -42,9 +42,9 @@ const RequireAuth = () => {
 
     if (!validToken) {
       try {
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
-        localStorage.removeItem("currentUserName");
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("currentUserName");
       } catch (_) {}
       dispatch(logOut());
       if (isMounted) setChecking(false);
@@ -59,7 +59,7 @@ const RequireAuth = () => {
       // 1. If Redux is not yet hydrated (e.g. Shift + Click new window, fresh tab, or page refresh),
       // hydrate user credentials from localStorage before evaluating permissions!
       if (!currentId || !currentName) {
-        const storedUserId = localStorage.getItem("user");
+        const storedUserId = sessionStorage.getItem("user");
         if (!storedUserId) {
           if (isMounted) setChecking(false);
           return;
@@ -132,7 +132,7 @@ const RequireAuth = () => {
   const effectiveUser = (reduxUserName ? user?.data : resolvedUser) || {};
   const effectiveUserName = effectiveUser?.userName || "";
   const effectiveUserRole = effectiveUser?.role || "";
-  const storedUserId = localStorage.getItem("user");
+  const storedUserId = sessionStorage.getItem("user");
 
   // Authentication check: if no valid JWT token or no user session at all, redirect to login
   if (!validToken || (!effectiveUserName && !storedUserId && !reduxUserId)) {

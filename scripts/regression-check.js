@@ -4803,6 +4803,27 @@ async function runTests() {
     );
   }
 
+  // Group 2bq: Rule 220 — Session-Only Auth Storage & Username-Only Remember Me
+  console.log('\n[Group 2bq: Rule 220 — Session-Only Auth Storage & Username-Only Remember Me]');
+  {
+    const authSessionSrc220 = fs.readFileSync(path.join(__dirname, '../src/js/utils/authSession.js'), 'utf8');
+    const indexSrc220 = fs.readFileSync(path.join(__dirname, '../src/js/index.js'), 'utf8');
+    const reqAuthSrc220 = fs.readFileSync(path.join(__dirname, '../src/js/RequireAuth.js'), 'utf8');
+    const loginAdminSrc220 = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const loginEmpSrc220 = fs.readFileSync(path.join(__dirname, '../src/js/Loginemployee.js'), 'utf8');
+    assert(
+      authSessionSrc220.includes("SESSION_AUTH_KEYS = new Set(['token', 'user', 'currentUserName'])") &&
+        authSessionSrc220.includes("'UserPassInfo'") &&
+        indexSrc220.includes('installSessionOnlyAuthStorage()') &&
+        indexSrc220.includes("sessionStorage.getItem('token')") &&
+        reqAuthSrc220.includes('sessionStorage.getItem("token")') &&
+        loginAdminSrc220.includes("sessionStorage.setItem('token'") &&
+        !loginAdminSrc220.includes("navigate('/AdminHome', { replace: true })") &&
+        !loginEmpSrc220.includes("navigate('/AdminHome', { replace: true })"),
+      'Auth token/user live strictly in sessionStorage, legacy localStorage tokens/passwords are purged on boot, and auto-login bypass is completely removed'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

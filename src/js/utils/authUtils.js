@@ -9,9 +9,9 @@ import { logOut } from '../features/auth/authSlice';
  * @param {Object} currentUser - Current user object from redux (optional)
  */
 export const handleUserLogout = async (dispatch, navigate, currentUser = null) => {
-  const userName = currentUser?.userName || currentUser?.data?.userName || localStorage.getItem('currentUserName') || '';
+  const userName = currentUser?.userName || currentUser?.data?.userName || sessionStorage.getItem('currentUserName') || '';
   const role = currentUser?.role || currentUser?.data?.role || '';
-  const userId = currentUser?.id || currentUser?.data?.id || localStorage.getItem('user') || '';
+  const userId = currentUser?.id || currentUser?.data?.id || sessionStorage.getItem('user') || '';
   const branchId = currentUser?.selectedBranch || currentUser?.data?.selectedBranch || localStorage.getItem('selectedBranch') || 'HQ';
 
   try {
@@ -26,9 +26,10 @@ export const handleUserLogout = async (dispatch, navigate, currentUser = null) =
   } catch (err) {
     console.error('Failed to notify logout to backend:', err);
   } finally {
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    localStorage.removeItem('currentUserName');
+    sessionStorage.removeItem('user');
+    sessionStorage.removeItem('token');
+    sessionStorage.removeItem('currentUserName');
+    localStorage.removeItem('UserPassInfo');
     if (dispatch) {
       dispatch(logOut());
     }

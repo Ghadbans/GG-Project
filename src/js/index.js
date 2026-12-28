@@ -1,3 +1,6 @@
+import { installSessionOnlyAuthStorage, clearAuthSession } from "./utils/authSession";
+installSessionOnlyAuthStorage();
+
 import { createRoot } from "react-dom/client";
 import React from 'react';
 import App from './App'
@@ -15,8 +18,8 @@ axios.interceptors.request.use((config) => {
   const selectedBranch = localStorage.getItem('selectedBranch') || 'ALL';
   const url = config.url || '';
 
-  // 1. Automatically attach JWT Bearer token to outbound API requests (v3.7.0)
-  const token = localStorage.getItem('token');
+  // 1. Automatically attach JWT Bearer token to outbound API requests (v3.7.0, session-only per Rule 220)
+  const token = sessionStorage.getItem('token');
   const isLocalAgentDaemon = url.includes('127.0.0.1:5055') || url.includes(':5055');
   if (token && !isLocalAgentDaemon) {
     config.headers = config.headers || {};
@@ -161,9 +164,7 @@ axios.interceptors.response.use((response) => {
     if (!isAuthAttempt && !isAlreadyOnLoginScreen && !isHandling401) {
       isHandling401 = true;
       try {
-        localStorage.removeItem('user');
-        localStorage.removeItem('token');
-        localStorage.removeItem('currentUserName');
+        clearAuthSession();
       } catch (_) {}
       try {
         clearAllCache();

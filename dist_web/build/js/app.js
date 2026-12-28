@@ -97268,9 +97268,9 @@ var handleUserLogout = /*#__PURE__*/function () {
   var _ref = _asyncToGenerator(function* (dispatch, navigate) {
     var _currentUser$data, _currentUser$data2, _currentUser$data3, _currentUser$data4;
     var currentUser = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
-    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || localStorage.getItem('currentUserName') || '';
+    var userName = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.userName) || (currentUser === null || currentUser === void 0 || (_currentUser$data = currentUser.data) === null || _currentUser$data === void 0 ? void 0 : _currentUser$data.userName) || sessionStorage.getItem('currentUserName') || '';
     var role = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.role) || (currentUser === null || currentUser === void 0 || (_currentUser$data2 = currentUser.data) === null || _currentUser$data2 === void 0 ? void 0 : _currentUser$data2.role) || '';
-    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || localStorage.getItem('user') || '';
+    var userId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.id) || (currentUser === null || currentUser === void 0 || (_currentUser$data3 = currentUser.data) === null || _currentUser$data3 === void 0 ? void 0 : _currentUser$data3.id) || sessionStorage.getItem('user') || '';
     var branchId = (currentUser === null || currentUser === void 0 ? void 0 : currentUser.selectedBranch) || (currentUser === null || currentUser === void 0 || (_currentUser$data4 = currentUser.data) === null || _currentUser$data4 === void 0 ? void 0 : _currentUser$data4.selectedBranch) || localStorage.getItem('selectedBranch') || 'HQ';
     try {
       if (userName) {
@@ -97284,9 +97284,10 @@ var handleUserLogout = /*#__PURE__*/function () {
     } catch (err) {
       console.error('Failed to notify logout to backend:', err);
     } finally {
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-      localStorage.removeItem('currentUserName');
+      sessionStorage.removeItem('user');
+      sessionStorage.removeItem('token');
+      sessionStorage.removeItem('currentUserName');
+      localStorage.removeItem('UserPassInfo');
       if (dispatch) {
         dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_2__/* .logOut */ .je)());
       }
@@ -128045,6 +128046,85 @@ let __webpack_exports__ = {};
 (() => {
 "use strict";
 
+;// ./src/js/utils/authSession.js
+/**
+ * authSession.js (Rule 220)
+ *
+ * Ensures active authentication credentials (`token`, `user`, `currentUserName`)
+ * live STRICTLY in `sessionStorage` (cleared automatically whenever the browser tab,
+ * Electron desktop app, or Android app closes) so every fresh launch lands on the
+ * Option 3 Login Form and asks for the password.
+ *
+ * "Remember Me" stores ONLY `Check` and `UserNameInfo` in `localStorage`.
+ * Legacy `token`, `user`, `currentUserName`, and `UserPassInfo` entries found in
+ * `localStorage` are purged immediately on startup.
+ */
+var SESSION_AUTH_KEYS = new Set(['token', 'user', 'currentUserName']);
+var BANNED_LOCAL_KEYS = ['token', 'user', 'currentUserName', 'UserPassInfo'];
+var installed = false;
+function clearLegacyLocalAuth(rawRemoveItem, localStore) {
+  if (!localStore || typeof rawRemoveItem !== 'function') return;
+  for (var key of BANNED_LOCAL_KEYS) {
+    try {
+      rawRemoveItem.call(localStore, key);
+    } catch (_) {}
+  }
+}
+function installSessionOnlyAuthStorage() {
+  if (installed || typeof window === 'undefined') return;
+  installed = true;
+  var proto = window.Storage && window.Storage.prototype;
+  var localStore = window.localStorage;
+  var sessionStore = window.sessionStorage;
+  if (!proto || !localStore || !sessionStore) return;
+  var rawGet = proto.getItem;
+  var rawSet = proto.setItem;
+  var rawRemove = proto.removeItem;
+
+  // Purge any legacy saved tokens or passwords from localStorage immediately on cold launch
+  clearLegacyLocalAuth(rawRemove, localStore);
+  proto.getItem = function patchedGetItem(key) {
+    var k = String(key);
+    if (this === localStore) {
+      if (k === 'UserPassInfo') return null;
+      if (SESSION_AUTH_KEYS.has(k)) {
+        return rawGet.call(sessionStore, k);
+      }
+    }
+    return rawGet.call(this, key);
+  };
+  proto.setItem = function patchedSetItem(key, value) {
+    var k = String(key);
+    if (this === localStore) {
+      if (k === 'UserPassInfo') {
+        rawRemove.call(localStore, 'UserPassInfo');
+        return;
+      }
+      if (SESSION_AUTH_KEYS.has(k)) {
+        rawRemove.call(localStore, k);
+        return rawSet.call(sessionStore, k, value);
+      }
+    }
+    return rawSet.call(this, key, value);
+  };
+  proto.removeItem = function patchedRemoveItem(key) {
+    var k = String(key);
+    if (this === localStore && SESSION_AUTH_KEYS.has(k)) {
+      rawRemove.call(localStore, k);
+      return rawRemove.call(sessionStore, k);
+    }
+    return rawRemove.call(this, key);
+  };
+}
+function clearAuthSession() {
+  if (typeof window === 'undefined') return;
+  try {
+    SESSION_AUTH_KEYS.forEach(k => {
+      var _window$sessionStorag;
+      (_window$sessionStorag = window.sessionStorage) === null || _window$sessionStorag === void 0 || _window$sessionStorag.removeItem(k);
+    });
+  } catch (_) {}
+}
 ;// ./node_modules/react-dom/client.js
 var __WEBPACK_CJS_EXPORT_createRoot__;
 var __webpack_unused_export__;
@@ -131265,7 +131345,7 @@ function Loginadmin() {
     _useState2 = _slicedToArray(_useState, 2),
     checkUser = _useState2[0],
     setCheckUser = _useState2[1];
-  var _useState3 = (0,react.useState)(localStorage.getItem('UserNameInfo') || ''),
+  var _useState3 = (0,react.useState)(localStorage.getItem('Check') === 'true' ? localStorage.getItem('UserNameInfo') || '' : ''),
     _useState4 = _slicedToArray(_useState3, 2),
     employeeName = _useState4[0],
     setEmployeeName = _useState4[1];
@@ -131282,19 +131362,11 @@ function Loginadmin() {
   };
   var navigate = (0,dist/* useNavigate */.Zp)();
   (0,react.useEffect)(() => {
+    // Rule 220: Never auto-login from stored tokens on fresh launch; clear any legacy password entry.
     try {
-      var token = localStorage.getItem('token');
-      var userId = localStorage.getItem('user');
-      if (token && userId) {
-        var decoded = jwtDecode(token);
-        if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
-          navigate('/AdminHome', {
-            replace: true
-          });
-        }
-      }
+      localStorage.removeItem('UserPassInfo');
     } catch (_) {}
-  }, [navigate]);
+  }, []);
   var _useLoginMutation = useLoginMutation(),
     _useLoginMutation2 = _slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
@@ -131334,10 +131406,11 @@ function Loginadmin() {
     localStorage.setItem('Check', checkUser ? 'true' : 'false');
   }, [checkUser]);
   var handleCheck = () => {
-    setCheckUser(!checkUser);
-    if (!checkUser) {
+    var next = !checkUser;
+    setCheckUser(next);
+    if (next) {
       localStorage.setItem('UserNameInfo', employeeName);
-      localStorage.removeItem('UserPassInfo', password);
+      localStorage.removeItem('UserPassInfo');
     } else {
       localStorage.removeItem('UserNameInfo');
       localStorage.removeItem('UserPassInfo');
@@ -131351,9 +131424,7 @@ function Loginadmin() {
   };
   var handleChangePass = e => {
     setPassword(e.target.value);
-    if (checkUser) {
-      localStorage.removeItem('UserPassInfo', e.target.value);
-    }
+    localStorage.removeItem('UserPassInfo');
   };
   var handleSubmit = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* (e) {
@@ -131366,7 +131437,7 @@ function Loginadmin() {
           password
         }).unwrap();
         if (userData && userData.token) {
-          localStorage.setItem('token', userData.token);
+          sessionStorage.setItem('token', userData.token);
         }
         yield new Promise(resolve => setTimeout(resolve, 500));
         var user = jwtDecode(userData.token);
@@ -131416,6 +131487,7 @@ function Loginadmin() {
                 setSelectedBranch(myBranches[0].branchId);
               } else {
                 localStorage.removeItem('token');
+                sessionStorage.removeItem('token');
                 setIsErrorLoading(true);
                 setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
                 return;
@@ -131451,8 +131523,14 @@ function Loginadmin() {
     if (tempUserData) {
       var user = tempUserData.user,
         userData = tempUserData.userData;
-      localStorage.setItem('user', user.userId);
-      localStorage.setItem('token', userData.token);
+      sessionStorage.setItem('user', user.userId);
+      sessionStorage.setItem('token', userData.token);
+      if (checkUser) {
+        localStorage.setItem('UserNameInfo', employeeName || (user === null || user === void 0 ? void 0 : user.employeeName) || '');
+      } else {
+        localStorage.removeItem('UserNameInfo');
+      }
+      localStorage.removeItem('UserPassInfo');
       localStorage.setItem('activeSidebarMenu', '1');
       localStorage.setItem('activeSidebarMenuE2', '1');
       localStorage.setItem('selectedBranch', selectedBranch);
@@ -131667,19 +131745,11 @@ function Loginemployee() {
     setShowPassword = _useState6[1];
   var navigate = (0,dist/* useNavigate */.Zp)();
   (0,react.useEffect)(() => {
+    // Rule 220: Never auto-login from stored tokens on fresh launch.
     try {
-      var token = localStorage.getItem('token');
-      var userId = localStorage.getItem('user');
-      if (token && userId) {
-        var decoded = jwtDecode(token);
-        if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
-          navigate('/AdminHome', {
-            replace: true
-          });
-        }
-      }
+      localStorage.removeItem('UserPassInfo');
     } catch (_) {}
-  }, [navigate]);
+  }, []);
   var _useLoginMutation = useLoginMutation(),
     _useLoginMutation2 = Loginemployee_slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
@@ -131726,7 +131796,7 @@ function Loginemployee() {
           password
         }).unwrap();
         if (userData && userData.token) {
-          localStorage.setItem('token', userData.token);
+          sessionStorage.setItem('token', userData.token);
         }
         yield new Promise(resolve => setTimeout(resolve, 500));
         var user = jwtDecode(userData.token);
@@ -131764,6 +131834,7 @@ function Loginemployee() {
                 setSelectedBranch(myBranches[0].branchId);
               } else {
                 localStorage.removeItem('token');
+                sessionStorage.removeItem('token');
                 setIsErrorLoading(true);
                 setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
                 return;
@@ -131798,8 +131869,9 @@ function Loginemployee() {
     if (tempUserData) {
       var user = tempUserData.user,
         userData = tempUserData.userData;
-      localStorage.setItem('user', user.userId);
-      localStorage.setItem('token', userData.token);
+      sessionStorage.setItem('user', user.userId);
+      sessionStorage.setItem('token', userData.token);
+      localStorage.removeItem('UserPassInfo');
       localStorage.setItem('activeSidebarMenu', '1');
       localStorage.setItem('activeSidebarMenuE2', '1');
       localStorage.setItem('selectedBranch', selectedBranch);
@@ -143719,7 +143791,7 @@ function RequireAuth_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 function isStoredTokenValid() {
   try {
-    var token = localStorage.getItem("token");
+    var token = sessionStorage.getItem("token");
     if (!token) return false;
     var decoded = jwtDecode(token);
     if (decoded && typeof decoded.exp === "number") {
@@ -143755,9 +143827,9 @@ var RequireAuth = () => {
     var isMounted = true;
     if (!validToken) {
       try {
-        localStorage.removeItem("user");
-        localStorage.removeItem("token");
-        localStorage.removeItem("currentUserName");
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("currentUserName");
       } catch (_) {}
       dispatch((0,authSlice/* logOut */.je)());
       if (isMounted) setChecking(false);
@@ -143772,7 +143844,7 @@ var RequireAuth = () => {
         // 1. If Redux is not yet hydrated (e.g. Shift + Click new window, fresh tab, or page refresh),
         // hydrate user credentials from localStorage before evaluating permissions!
         if (!currentId || !currentName) {
-          var _storedUserId = localStorage.getItem("user");
+          var _storedUserId = sessionStorage.getItem("user");
           if (!_storedUserId) {
             if (isMounted) setChecking(false);
             return;
@@ -143846,7 +143918,7 @@ var RequireAuth = () => {
   var effectiveUser = (reduxUserName ? user === null || user === void 0 ? void 0 : user.data : resolvedUser) || {};
   var effectiveUserName = (effectiveUser === null || effectiveUser === void 0 ? void 0 : effectiveUser.userName) || "";
   var effectiveUserRole = (effectiveUser === null || effectiveUser === void 0 ? void 0 : effectiveUser.role) || "";
-  var storedUserId = localStorage.getItem("user");
+  var storedUserId = sessionStorage.getItem("user");
 
   // Authentication check: if no valid JWT token or no user session at all, redirect to login
   if (!validToken || !effectiveUserName && !storedUserId && !reduxUserId) {
@@ -147403,6 +147475,8 @@ function js_defineProperty(e, r, t) { return (r = js_toPropertyKey(r)) in e ? Ob
 function js_toPropertyKey(t) { var i = js_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function js_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+installSessionOnlyAuthStorage();
+
 
 
 
@@ -147418,8 +147492,8 @@ axios/* default */.A.interceptors.request.use(config => {
   var selectedBranch = localStorage.getItem('selectedBranch') || 'ALL';
   var url = config.url || '';
 
-  // 1. Automatically attach JWT Bearer token to outbound API requests (v3.7.0)
-  var token = localStorage.getItem('token');
+  // 1. Automatically attach JWT Bearer token to outbound API requests (v3.7.0, session-only per Rule 220)
+  var token = sessionStorage.getItem('token');
   var isLocalAgentDaemon = url.includes('127.0.0.1:5055') || url.includes(':5055');
   if (token && !isLocalAgentDaemon) {
     config.headers = config.headers || {};
@@ -147555,9 +147629,7 @@ axios/* default */.A.interceptors.response.use(response => {
     if (!isAuthAttempt && !isAlreadyOnLoginScreen && !isHandling401) {
       isHandling401 = true;
       try {
-        localStorage.removeItem('user');
-        localStorage.removeItem('token');
-        localStorage.removeItem('currentUserName');
+        clearAuthSession();
       } catch (_) {}
       try {
         ;(0,apiCache/* clearAllCache */.pc)();
