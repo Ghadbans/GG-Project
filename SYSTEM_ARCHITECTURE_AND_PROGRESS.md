@@ -8075,3 +8075,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
 2. **Version Synchronization, Verification & Multi-Platform Releases (`v3.7.119`, `versionCode 30819`)**:
    - Synchronized `3.7.119` (`versionCode 30819`) across `package.json`, `server/package.json`, `server/index.js`, `server/routes/downloadRoutes.js`, and `android/app/build.gradle`.
    - Rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 217 (v3.7.119 - Polish: Option 3 Premium Enterprise Block Login Lockup & Optical Centering):
+1. **Option 3 Brand Header Lockup (`src/js/component/Sidebar.js`, `src/js/css/Side.css`, `src/js/css/Home.css`)**:
+   - Updated the frosted glass landing card (`.homepanel1content`) to true optical flexbox centering on both desktop and mobile (removing legacy `top: 15%` and `padding-left: 50px` / `margin-left: 20px` offsets).
+   - Centered the Option 3 header lockup above the login card: **`[GG Icon]` | `|` (vertical divider) | stacked bold white `GG` + ice-blue `ERP` (`#93c5fd`)**, using `Plus Jakarta Sans`.
+   - Added centered uppercase subtitle **`FIELD OPERATION & WORKFORCE MANAGEMENT`** directly beneath the lockup.
+2. **Login Card Balance (`src/js/css/Login.css`)**:
+   - Centered `.wrap-login100` (`justify-content: center; gap: 56px;`) while preserving existing authentication flow and avoiding any hardcoded personal user name/email/avatar on the public login screen.
+3. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
+   - Rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.

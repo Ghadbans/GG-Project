@@ -409,3 +409,132 @@ table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-cas
     color: #93c5fd;
     line-height: 1;
 }
+
+/* Option 3: Premium Enterprise Block Login Lockup & Optical Centering (Rule 217) */
+.nav1 {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.nav1Item {
+    width: 100%;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 0;
+}
+.brand-header-block {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: 0 auto 28px;
+}
+.brand-lockup-opt3 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 0 auto;
+}
+.brand-lockup-opt3 .brand-logo-img {
+    height: clamp(50px, 6.2vw, 68px);
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+.brand-divider {
+    width: 1.5px;
+    height: clamp(46px, 5.6vw, 60px);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0.08) 100%
+    );
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+.brand-wordmark-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 0.96;
+    text-align: left;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+.brand-wordmark-stack .brand-wordmark-gg {
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+.brand-wordmark-stack .brand-wordmark-erp {
+    font-size: clamp(22px, 2.7vw, 29px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #93c5fd;
+    margin-top: 2px;
+}
+.brand-tagline {
+    margin: 16px auto 0;
+    padding: 0 8px;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(10.5px, 1.3vw, 12.5px);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(226, 232, 240, 0.88);
+    text-align: center;
+    line-height: 1.5;
+    max-width: 440px;
+}
+.nav-menu1 {
+    padding-left: 0 !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100%;
+    gap: 0 !important;
+}
+.cardNav {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.cardNav .face.face2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cardNav .face.face2 .cardNavContent {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cardNav .face.face2 .cardNavContent .LinkName {
+    width: 100%;
+    justify-content: center;
+}
+.cardNav .face.face2 .cardNavContent .btnLoginAs {
+    margin: 0 auto !important;
+    min-width: 120px;
+    border: none;
+    border-radius: 8px;
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}

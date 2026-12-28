@@ -36,15 +36,17 @@
 
 .wrap-login100 {
   width: 850px;
+  max-width: 96vw;
   min-height: 480px;
   background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-around;
+  justify-content: center;
   align-items: center;
-  padding: 60px 80px 40px 80px;
+  gap: 56px;
+  padding: 56px 64px 44px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
   position: relative;
 }
