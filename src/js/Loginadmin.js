@@ -5,7 +5,6 @@ import './css/Side.css'
 import { NavLink, useNavigate } from 'react-router-dom'
 import LockIcon from '@mui/icons-material/Lock';
 import Image from './img/Images4.png'
-import LogoutIcon from './component/NetworkLogoutIcon';
 import { Person, VisibilityOff } from '@mui/icons-material';
 import LoadingView from './component/LoadingView';
 import { jwtDecode } from 'jwt-decode';
@@ -41,6 +40,18 @@ function Loginadmin() {
 		setShowPassword(!showPassword)
 	};
 	const navigate = useNavigate();
+	useEffect(() => {
+		try {
+			const token = localStorage.getItem('token');
+			const userId = localStorage.getItem('user');
+			if (token && userId) {
+				const decoded = jwtDecode(token);
+				if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
+					navigate('/AdminHome', { replace: true });
+				}
+			}
+		} catch (_) {}
+	}, [navigate]);
 	const [login, { data }] = useLoginMutation();
 	const [isLoading, setIsLoading] = useState(false);
 	const [isErrorLoading, setIsErrorLoading] = useState(false);
@@ -79,10 +90,6 @@ function Loginadmin() {
 		}
 	}
 
-	const handleClick = () => {
-		// Now you can navigate programmatically to other pages using navigate
-		navigate('/');
-	};
 	const handleSubmit = async (e) => {
 		e.preventDefault()
 		if (isLoading) return;
@@ -189,9 +196,6 @@ function Loginadmin() {
 			<div className="limiter">
 				<div className="container-login100">
 					<div className="wrap-login100">
-						<button onClick={handleClick} className='btnBack' title="Back">
-							<LogoutIcon className='btnBackIcon' />
-						</button>
 						<div className='brand-header-block'>
 							<div className='brand-lockup brand-lockup-opt3'>
 								<span className='brand-logo-link'>

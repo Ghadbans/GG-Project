@@ -4171,27 +4171,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 71432
-(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-var __webpack_unused_export__;
-
-"use client";
-
-var _interopRequireDefault = __webpack_require__(24994);
-__webpack_unused_export__ = ({
-  value: true
-});
-exports.A = void 0;
-var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
-var _jsxRuntime = __webpack_require__(74848);
-var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
-  d: "M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4m0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4"
-}), 'Person');
-
-/***/ },
-
 /***/ 40425
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -98703,30 +98682,6 @@ ___CSS_LOADER_EXPORT___.push([module.id, `:root{--sidebar-width: 240px;--sidebar
 
 /***/ },
 
-/***/ 99206
-(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(31601);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(76314);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
-// Imports
-
-
-var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
-// Module
-___CSS_LOADER_EXPORT___.push([module.id, `.homepanel1{position:absolute;inset:0;width:100vw;min-height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;box-sizing:border-box;background:#202a5a;background:-webkit-linear-gradient(-135deg, #202a5a, #4158d0);background:-o-linear-gradient(-135deg, #202a5a, #4158d0);background:-moz-linear-gradient(-135deg, #202a5a, #4158d0);background:linear-gradient(-135deg, #202a5a, #4158d0)}.homepanel1content{position:relative;margin:0 auto;width:92%;max-width:780px;min-height:440px;padding:48px 36px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.24);border-radius:20px;background:rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(9,14,42,.42),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff}.txt3{font-size:13px;line-height:1.5;color:#fff}@media screen and (max-width: 899px){.homepanel1{position:relative !important;width:100% !important;min-height:100vh !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:16px 12px !important;box-sizing:border-box !important;margin:0 auto !important}.homepanel1content{position:relative !important;width:94% !important;max-width:360px !important;height:auto !important;min-height:auto !important;top:0 !important;margin:0 auto !important;padding:36px 20px 32px !important;box-sizing:border-box !important;border-radius:20px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important}}`, ""]);
-// Exports
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
-
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
 /***/ 8344
 (module, __webpack_exports__, __webpack_require__) {
 
@@ -128455,8 +128410,6 @@ var Lock = __webpack_require__(29898);
 // EXTERNAL MODULE: ./src/js/img/Images4.png
 var Images4 = __webpack_require__(44857);
 var Images4_default = /*#__PURE__*/__webpack_require__.n(Images4);
-// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
-var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
 var createSvgIcon = __webpack_require__(20561);
 ;// ./node_modules/@mui/icons-material/esm/Person.js
@@ -131295,7 +131248,6 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 
 
 
-
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function Loginadmin() {
   (0,react.useEffect)(() => {
@@ -131329,6 +131281,20 @@ function Loginadmin() {
     setShowPassword(!showPassword);
   };
   var navigate = (0,dist/* useNavigate */.Zp)();
+  (0,react.useEffect)(() => {
+    try {
+      var token = localStorage.getItem('token');
+      var userId = localStorage.getItem('user');
+      if (token && userId) {
+        var decoded = jwtDecode(token);
+        if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
+          navigate('/AdminHome', {
+            replace: true
+          });
+        }
+      }
+    } catch (_) {}
+  }, [navigate]);
   var _useLoginMutation = useLoginMutation(),
     _useLoginMutation2 = _slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
@@ -131388,10 +131354,6 @@ function Loginadmin() {
     if (checkUser) {
       localStorage.removeItem('UserPassInfo', e.target.value);
     }
-  };
-  var handleClick = () => {
-    // Now you can navigate programmatically to other pages using navigate
-    navigate('/');
   };
   var handleSubmit = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(function* (e) {
@@ -131511,13 +131473,7 @@ function Loginadmin() {
     className: "container-login100"
   }, /*#__PURE__*/react.createElement("div", {
     className: "wrap-login100"
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleClick,
-    className: "btnBack",
-    title: "Back"
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
-    className: "btnBackIcon"
-  })), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement("div", {
     className: "brand-header-block"
   }, /*#__PURE__*/react.createElement("div", {
     className: "brand-lockup brand-lockup-opt3"
@@ -131695,7 +131651,6 @@ function Loginemployee_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
-
 var Loginemployee_isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function Loginemployee() {
   var _useState = (0,react.useState)(''),
@@ -131711,6 +131666,20 @@ function Loginemployee() {
     showPassword = _useState6[0],
     setShowPassword = _useState6[1];
   var navigate = (0,dist/* useNavigate */.Zp)();
+  (0,react.useEffect)(() => {
+    try {
+      var token = localStorage.getItem('token');
+      var userId = localStorage.getItem('user');
+      if (token && userId) {
+        var decoded = jwtDecode(token);
+        if (decoded && typeof decoded.exp === 'number' && decoded.exp * 1000 > Date.now()) {
+          navigate('/AdminHome', {
+            replace: true
+          });
+        }
+      }
+    } catch (_) {}
+  }, [navigate]);
   var _useLoginMutation = useLoginMutation(),
     _useLoginMutation2 = Loginemployee_slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
@@ -131746,10 +131715,6 @@ function Loginemployee() {
     _useState18 = Loginemployee_slicedToArray(_useState17, 2),
     tempUserData = _useState18[0],
     setTempUserData = _useState18[1];
-  var handleClick = () => {
-    // Now you can navigate programmatically to other pages using navigate
-    navigate('/');
-  };
   var handleSubmit = /*#__PURE__*/function () {
     var _ref = Loginemployee_asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -131851,13 +131816,7 @@ function Loginemployee() {
     className: "container-login100"
   }, /*#__PURE__*/react.createElement("div", {
     className: "wrap-login100"
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleClick,
-    className: "btnBack",
-    title: "Back"
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
-    className: "btnBackIcon"
-  })), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement("div", {
     className: "brand-header-block"
   }, /*#__PURE__*/react.createElement("div", {
     className: "brand-lockup brand-lockup-opt3"
@@ -131994,108 +131953,6 @@ function Loginemployee() {
   }, "Continue")))));
 }
 /* harmony default export */ const js_Loginemployee = (Loginemployee);
-// EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/js/css/Home.css
-var Home = __webpack_require__(99206);
-;// ./src/js/css/Home.css
-
-      
-      
-      
-      
-      
-      
-      
-      
-      
-
-var Home_options = {};
-
-Home_options.styleTagTransform = (styleTagTransform_default());
-Home_options.setAttributes = (setAttributesWithoutAttributes_default());
-
-      Home_options.insert = insertBySelector_default().bind(null, "head");
-    
-Home_options.domAPI = (styleDomAPI_default());
-Home_options.insertStyleElement = (insertStyleElement_default());
-
-var Home_update = injectStylesIntoStyleTag_default()(Home/* default */.A, Home_options);
-
-
-
-
-       /* harmony default export */ const css_Home = (Home/* default */.A && Home/* default */.A.locals ? Home/* default */.A.locals : undefined);
-
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Person.js
-var icons_material_Person = __webpack_require__(71432);
-;// ./src/js/component/Sidebar.js
-
-
-
-
-
-function Sidebar() {
-  return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
-    className: "nav1"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "nav1Item"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "brand-header-block"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "brand-lockup brand-lockup-opt3"
-  }, /*#__PURE__*/react.createElement(react_router_dom_dist/* Link */.N_, {
-    to: "/",
-    className: "LinkName brand-logo-link"
-  }, /*#__PURE__*/react.createElement("img", {
-    src: (Images4_default()),
-    className: "brand-logo-img",
-    alt: "GG ERP Logo"
-  })), /*#__PURE__*/react.createElement("span", {
-    className: "brand-divider",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/react.createElement("div", {
-    className: "brand-wordmark-stack"
-  }, /*#__PURE__*/react.createElement("span", {
-    className: "brand-wordmark-gg"
-  }, "GG"), /*#__PURE__*/react.createElement("span", {
-    className: "brand-wordmark-erp"
-  }, "ERP"))), /*#__PURE__*/react.createElement("p", {
-    className: "brand-tagline"
-  }, "FIELD OPERATION & WORKFORCE MANAGEMENT")), /*#__PURE__*/react.createElement("div", {
-    className: "nav-menu1"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "cardNav"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "face face1"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "cardNavContent"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "cardNavIcon"
-  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(icons_material_Person/* default */.A, {
-    className: "cardNavIcon1"
-  }))))), /*#__PURE__*/react.createElement("div", {
-    className: "face face2"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "cardNavContent"
-  }, /*#__PURE__*/react.createElement(react_router_dom_dist/* Link */.N_, {
-    to: "Loginadmin",
-    className: "LinkName"
-  }, /*#__PURE__*/react.createElement("button", {
-    className: "btnLoginAs"
-  }, "LOGIN")))))))));
-}
-/* harmony default export */ const component_Sidebar = (Sidebar);
-;// ./src/js/Home.js
-
-
-
-function Home_Home() {
-  return /*#__PURE__*/react.createElement("div", {
-    className: "homepanel1"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "homepanel1content"
-  }, /*#__PURE__*/react.createElement(component_Sidebar, null)));
-}
-/* harmony default export */ const js_Home = (Home_Home);
 // EXTERNAL MODULE: ./src/js/AdminView1/view.css
 var view = __webpack_require__(68525);
 // EXTERNAL MODULE: ./src/js/component/SidebarDash.js
@@ -134064,6 +133921,8 @@ function MobileDashboard() {
   return /*#__PURE__*/react.createElement(DashboardErrorBoundary, null, /*#__PURE__*/react.createElement(MobileDashboardContent, null));
 }
 /* harmony default export */ const component_MobileDashboard = (MobileDashboard);
+// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
+var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/ShoppingBagOutlined.js
 var ShoppingBagOutlined = __webpack_require__(24457);
 ;// ./node_modules/@mui/icons-material/esm/ShoppingCart.js
@@ -146665,7 +146524,6 @@ var ErrorBoundary = __webpack_require__(54168);
 
 
 
-
 var globalMuiTheme = (0,createTheme/* default */.A)({
   components: {
     MuiInputBase: {
@@ -147018,7 +146876,7 @@ function App_App() {
     element: /*#__PURE__*/react.createElement(js_Loginemployee, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "/",
-    element: /*#__PURE__*/react.createElement(js_Home, null)
+    element: /*#__PURE__*/react.createElement(js_Loginadmin, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     element: /*#__PURE__*/react.createElement(js_RequireAuth, null)
   }, /*#__PURE__*/react.createElement(dist/* Route */.qh, {

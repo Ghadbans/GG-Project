@@ -8096,3 +8096,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Preserved 100% of existing authentication logic, branch-selection modal, routes, and security rules untouched (zero hardcoded personal name/email/avatar).
 2. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
    - Passed `pre-build-check.js`, `security-check.js --auto-start`, and `regression-check.js --auto-start`; rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.
+
+
+### Rule 219 (v3.7.119 - Polish: Direct Entry to Option 3 Login Form & Clean Header):
+1. **Direct Entry Routing (`src/js/App.js`)**:
+   - Routed `/` directly to `<Loginadmin />` (removing the extra pre-login landing/welcome `<Home />` click/hover screen and intermediate `LOGIN` button across Web, Windows Electron, and Android).
+   - Preserved `RequireAuth` redirecting unauthenticated routes directly to `/Loginadmin`.
+2. **Auto-Login Check & Clean Card Header (`src/js/Loginadmin.js`, `src/js/Loginemployee.js`)**:
+   - Added valid-JWT auto-login redirect on mount (`localStorage.token` non-expired + `localStorage.user` present → `navigate('/AdminHome', { replace: true })`) so already-signed-in users go straight to the Dashboard.
+   - Removed the unnecessary top-right exit/logout arrow icon (`.btnBack`) from both login forms while keeping the exact Option 3 lockup, subtitle, avatar ring, inputs, `Remember Me`, bright blue `LOGIN` button, and `Forgot Password?` link untouched.
+3. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
+   - Passed `pre-build-check.js`, `security-check.js --auto-start`, and `regression-check.js --auto-start`; rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.

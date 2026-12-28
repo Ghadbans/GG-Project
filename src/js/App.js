@@ -6,7 +6,6 @@ import { createTheme, ThemeProvider } from '@mui/material/styles'
 import '../js/css/Side.css'
 import Loginadmin from './Loginadmin'
 import Loginemployee from './Loginemployee'
-import Home from './Home'
 import AdminHome from './AdminView1/AdminHome'
 import RequireAuth from './RequireAuth'
 import Loader from './component/Loader'
@@ -388,7 +387,7 @@ function App() {
             <Routes>
           <Route path='Loginadmin' element={<Loginadmin />}></Route>
           <Route path='Loginemployee' element={<Loginemployee />}></Route>
-          <Route path='/' element={<Home />}></Route>
+          <Route path='/' element={<Loginadmin />}></Route>
 
           <Route element={<RequireAuth />}>
             <Route path='AdminHome' element={<AdminHome />}></Route>
