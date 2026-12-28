@@ -98740,7 +98740,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.homepanel1{position:absolute;inset:0;
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `.limiter,.limiter *,.container-login100,.container-login100 *,.wrap-login100,.wrap-login100 *,.wrap-input100,.wrap-input100 *,.container-login100-form-btn,.login100-form-btn{box-sizing:border-box !important}.limiter{width:100vw;min-height:100vh;margin:0 auto}.container-login100{width:100%;min-height:100vh;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0;padding:15px;background:#202a5a;background:-webkit-linear-gradient(-135deg, #202a5a, #4158d0);background:-o-linear-gradient(-135deg, #202a5a, #4158d0);background:-moz-linear-gradient(-135deg, #202a5a, #4158d0);background:linear-gradient(-135deg, #202a5a, #4158d0)}.wrap-login100{width:850px;max-width:96vw;min-height:480px;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:56px;padding:56px 64px 44px;box-shadow:0 10px 40px rgba(0,0,0,.25);position:relative}.login100-pic{width:316px;display:flex;justify-content:center;align-items:center}.login100-pic img{max-width:100%;height:auto}.btnBack{position:absolute;top:24px;right:24px;border:none;cursor:pointer;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;color:#ef4444;padding:6px;border-radius:50%;transition:all .2s ease}.btnBack:hover{background:#fee2e2}.btnBackIcon{font-size:2rem !important}.login100-form{width:300px;max-width:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}.login100-form-title{font-size:24px;font-weight:700;color:#1e293b;line-height:1.2;text-align:center;width:100%;display:block;padding-bottom:28px}.wrap-input100{position:relative;width:100%;margin-bottom:14px}.wrap-input100 input.input100,.wrap-input100 input[type=text],.wrap-input100 input[type=password]{font-size:15px;line-height:1.5;color:#1e293b;display:block;border:1.5px solid #cbd5e1;width:100% !important;max-width:100% !important;background:#f8fafc;height:50px;border-radius:25px;padding:0 45px 0 50px !important;outline:none;transition:all .3s ease}.wrap-input100 input.input100:focus,.wrap-input100 input[type=text]:focus,.wrap-input100 input[type=password]:focus{border-color:#30368a;background:#fff;box-shadow:0 0 0 3px rgba(48,54,138,.12)}.focus-input100{display:block;position:absolute;border-radius:25px;bottom:0;left:0;z-index:-1;width:100%;height:100%}.symbol-input100{font-size:16px;display:flex;align-items:center;position:absolute;border-radius:25px;top:0;bottom:0;left:0;right:0;width:100%;height:100%;padding:0 16px 0 18px;pointer-events:none;color:#64748b;justify-content:space-between}.symbol-input100 button{pointer-events:auto !important;background:rgba(0,0,0,0) !important;border:none !important;color:#64748b !important;cursor:pointer !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:4px !important}.container-login100-form-btn{position:relative;width:100%;display:flex;justify-content:center;padding-top:10px}.login100-form-btn{font-size:15px;font-weight:700;line-height:1.5;color:#fff;text-transform:uppercase;width:100%;height:50px;border-radius:25px;background:#202a5a;border:none;display:flex;justify-content:center;align-items:center;padding:0 25px;cursor:pointer;transition:all .3s ease;box-shadow:0 4px 14px rgba(32,42,90,.35)}.login100-form-btn:hover{background:#30368a;transform:translateY(-1px);box-shadow:0 6px 20px rgba(48,54,138,.4)}.text-center{padding:16px 0 8px 0;text-align:center}.txt1{font-size:13px;line-height:1.5;color:#64748b;padding-right:6px}.txt2{font-size:13px;font-weight:600;line-height:1.5;color:#30368a}@media screen and (max-width: 899px){.limiter{width:100vw !important;min-height:100vh !important;padding:0 !important;margin:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}.container-login100{width:100% !important;min-height:100vh !important;padding:20px 16px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;margin:0 auto !important}.wrap-login100{width:100% !important;max-width:360px !important;height:auto !important;min-height:auto !important;padding:32px 20px 24px 20px !important;margin:0 auto !important;border-radius:24px !important;box-shadow:0 10px 30px rgba(0,0,0,.25) !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;position:relative !important;overflow:visible !important}.login100-pic{width:100% !important;display:flex !important;justify-content:center !important;align-items:center !important;margin-bottom:8px !important}.login100-pic img{height:48px !important;width:auto !important;object-fit:contain !important;margin:0 auto !important}.btnBack{position:absolute !important;top:14px !important;right:14px !important;margin:0 !important;background:#fee2e2 !important;border-radius:50% !important;width:36px !important;height:36px !important;display:flex !important;align-items:center !important;justify-content:center !important;border:none !important;cursor:pointer !important;color:#ef4444 !important;box-shadow:0 2px 6px rgba(239,68,68,.15) !important}.btnBackIcon{font-size:1.25rem !important;color:#ef4444 !important}.login100-form{width:100% !important;max-width:100% !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;margin:0 auto !important}.login100-form-title{padding-bottom:18px !important;font-size:22px !important;font-weight:800 !important;color:#1e293b !important;text-align:center !important;width:100% !important}.wrap-input100{width:100% !important;max-width:100% !important;margin:0 0 14px 0 !important;position:relative !important}.wrap-input100 input.input100,.wrap-input100 input[type=text],.wrap-input100 input[type=password]{width:100% !important;max-width:100% !important;height:48px !important;border-radius:24px !important;padding:0 45px 0 48px !important;font-size:15px !important}.container-login100-form-btn{width:100% !important;max-width:100% !important;display:flex !important;justify-content:center !important;margin:8px 0 0 0 !important;padding:0 !important}.login100-form-btn{width:100% !important;max-width:100% !important;height:48px !important;margin:0 !important;display:flex !important;justify-content:center !important;align-items:center !important;background:#202a5a !important;color:#fff !important;font-weight:700 !important;font-size:15px !important;border-radius:24px !important;border:none !important;box-shadow:0 4px 14px rgba(32,42,90,.35) !important}}.wrap-input100 input.input100,.wrap-input100 input[type=text],.wrap-input100 input[type=password],.login100-form input,.wrap-login100 input{text-transform:none !important;-webkit-text-transform:none !important}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `.limiter,.limiter *,.container-login100,.container-login100 *,.wrap-login100,.wrap-login100 *,.wrap-input100,.wrap-input100 *,.container-login100-form-btn,.login100-form-btn{box-sizing:border-box !important}.limiter{width:100vw;min-height:100vh;margin:0 auto}.container-login100{width:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;padding:20px 16px;background:#1b2452;background:-webkit-linear-gradient(-135deg, #1b2452 0%, #253375 48%, #3044a8 100%);background:linear-gradient(-135deg, #1b2452 0%, #253375 48%, #3044a8 100%)}.wrap-login100{width:100%;max-width:500px;min-height:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:44px 42px 34px;box-shadow:0 24px 60px rgba(7,11,35,.45),inset 0 1px 0 rgba(255,255,255,.16);position:relative;color:#fff}.wrap-login100 .brand-header-block{margin:0 auto 22px}.login-avatar-ring{width:72px;height:72px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg, rgba(147, 197, 253, 0.24), rgba(59, 130, 246, 0.18));border:2px solid rgba(147,197,253,.65);box-shadow:0 0 0 5px rgba(147,197,253,.12),0 8px 20px rgba(7,11,35,.35);color:#f8fafc}.login-avatar-ring svg{font-size:38px !important;color:#f8fafc}.btnBack{position:absolute;top:16px;right:16px;border:1px solid rgba(255,255,255,.16);cursor:pointer;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(248,250,252,.85);width:36px;height:36px;padding:0;border-radius:50%;transition:all .2s ease}.btnBack:hover{background:rgba(239,68,68,.28);border-color:rgba(248,113,113,.6);color:#fff}.btnBackIcon{font-size:1.25rem !important}.login100-form{width:100%;max-width:340px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;margin:0 auto}.login100-form-title{font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(147,197,253,.92);line-height:1.2;text-align:center;width:100%;display:block;margin-bottom:14px}.login-error-banner{color:#fecaca;background-color:rgba(220,38,38,.24);border:1px solid rgba(248,113,113,.5);border-radius:10px;padding:9px 12px;font-size:.84rem;font-weight:600;margin-bottom:14px;text-align:center;width:100%}.wrap-input100{position:relative;width:100%;margin-bottom:14px}.wrap-input100 input.input100,.wrap-input100 input[type=text],.wrap-input100 input[type=password]{font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.5;color:#fff;display:block;border:1px solid rgba(255,255,255,.28);width:100% !important;max-width:100% !important;background:rgba(255,255,255,.1);height:48px;border-radius:24px;padding:0 46px 0 48px !important;outline:none;transition:all .25s ease}.wrap-input100 input::placeholder{color:rgba(226,232,240,.72)}.wrap-input100 input.input100:focus,.wrap-input100 input[type=text]:focus,.wrap-input100 input[type=password]:focus{border-color:#93c5fd;background:rgba(255,255,255,.16);box-shadow:0 0 0 3px rgba(147,197,253,.24)}.wrap-input100 input:-webkit-autofill,.wrap-input100 input:-webkit-autofill:hover,.wrap-input100 input:-webkit-autofill:focus{-webkit-text-fill-color:#fff !important;-webkit-box-shadow:0 0 0 40px #2b3c86 inset !important;caret-color:#fff}.focus-input100{display:block;position:absolute;border-radius:24px;bottom:0;left:0;z-index:-1;width:100%;height:100%}.symbol-input100{font-size:16px;display:flex;align-items:center;position:absolute;border-radius:24px;top:0;bottom:0;left:0;right:0;width:100%;height:100%;padding:0 14px 0 17px;pointer-events:none;color:rgba(226,232,240,.85);justify-content:space-between}.symbol-input100 svg{font-size:20px !important}.symbol-input100 button{pointer-events:auto !important;background:rgba(0,0,0,0) !important;border:none !important;color:rgba(226,232,240,.85) !important;cursor:pointer !important;display:flex !important;align-items:center !important;justify-content:center !important;padding:4px !important;transition:color .2s ease}.symbol-input100 button:hover{color:#fff !important}.login-remember-row{width:100%;display:flex;align-items:center;justify-content:flex-start;margin:-2px 0 8px 2px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:13.5px;font-weight:500;color:rgba(241,245,249,.92)}.container-login100-form-btn{position:relative;width:100%;display:flex;justify-content:center;padding-top:6px}.login100-form-btn{font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.5;color:#fff;text-transform:uppercase;width:100%;height:48px;border-radius:24px;background:linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);border:none;display:flex;justify-content:center;align-items:center;padding:0 25px;cursor:pointer;transition:all .25s ease;box-shadow:0 8px 22px rgba(37,99,235,.45)}.login100-form-btn:hover{background:linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);transform:translateY(-1px);box-shadow:0 10px 26px rgba(59,130,246,.55)}.login-footer-links{width:100%;max-width:340px;margin:18px auto 0;padding:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px}.txt1{font-size:13px;line-height:1.5;color:rgba(226,232,240,.78)}.txt2{font-size:13px;font-weight:600;line-height:1.5;color:#93c5fd}.login-download-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;font-weight:600;color:#e2e8f0;text-decoration:none;padding:7px 15px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);transition:all .2s ease}.login-download-link:hover{background:rgba(255,255,255,.18);color:#fff}@media screen and (max-width: 899px){.limiter{width:100vw !important;min-height:100vh !important;padding:0 !important;margin:0 !important;display:flex !important;align-items:center !important;justify-content:center !important}.container-login100{width:100% !important;min-height:100vh !important;padding:20px 14px !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;margin:0 auto !important}.wrap-login100{width:100% !important;max-width:380px !important;padding:40px 22px 28px !important;margin:0 auto !important;border-radius:22px !important}.login-avatar-ring{width:64px;height:64px;margin-bottom:18px}.login-avatar-ring svg{font-size:34px !important}.login100-form{max-width:100% !important}}.wrap-input100 input.input100,.wrap-input100 input[type=text],.wrap-input100 input[type=password],.login100-form input,.wrap-login100 input{text-transform:none !important;-webkit-text-transform:none !important}`, ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -106093,13 +106093,6 @@ function styleTagTransform(css, styleElement) {
   }
 }
 module.exports = styleTagTransform;
-
-/***/ },
-
-/***/ 91435
-(module) {
-
-module.exports = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAATwAAAEhCAYAAADiTRxDAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6NEQ1NDlGNDlFMjZEMTFFNzhFRUVCREQ3RUYyNzE1RTkiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6NEQ1NDlGNEFFMjZEMTFFNzhFRUVCREQ3RUYyNzE1RTkiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo0RDU0OUY0N0UyNkQxMUU3OEVFRUJERDdFRjI3MTVFOSIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo0RDU0OUY0OEUyNkQxMUU3OEVFRUJERDdFRjI3MTVFOSIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PtrRntcAAB4LSURBVHja7J0HlJXVtcf3FPoMjBQFRBQQRBCkKCJKfIqxm2XU2N5LsSTRxJhoTJ5mGV1JXCkvURMTU2xoYouJLp/G3gs8C6FYQboioLSBYejl7X2/c4cZmBlmbvna+f3W+nPvMHduOd8+/3vqPiXbt28XAAAfKMHwAADDAwDA8AAAMDwACJElS5a0qvL26tWrxPcyKyVsAMAXyikCgMRzn+rlJn53lOo8igjDA0gLr2l39dYmur1lGB5dWgDA8AAAMDwAAAwPAADDAwCIGczSAiSfI5csWbK1qd9RPDtgpwVAQmGnBV1aAABaeAAAGB4AYHgAABgeAACGBwCA4QEAYHgAABgeAEAaDG/dunWUOgDsQseOHYv+Guy0AABvIHkA5Es31T5OPZ16qLqr9lBVObVVdXFfsh1U7Xd6ng2q9aptqtWqTapqp1Wq5aplqqVOHzut4BIAXVooJO1UQ1XDVENU+zsNUHWK+L3Vquaq5ji9r3pH9Z5qI5eOLi2GB81hrbBxqpGqg53JDUxgb2CLarYzvxmqaarJrvUIGB6G5yn9ncGNd7dDJL1ju9tcC9CM71V3O48QwPAwvPRi42nHq05wt708L48lqqdVT6meVa0kRDA8DC/ZjHQGd4JrxTFZ1TiWNXiSM7+nXDcYMDwMLwGMUJ2tOst1W6H1zFf93Wk6xYHhYXjx4iDVOc7kBlIcBcUmQB5UPaB6l+LA8DC8aOiqOk/1NdVoiiMU/q26S3WfMOaH4WF4oXCE6mLVlyRYJwfhY+v8/qn6kwRjf4DhYXgFxHYrnKu6QjWc4ogVb6tuVN0vwS4RwPAwvByxpSTfVF2m6k1xxJrFqptVf5FgWxxgeNBC9lN9V3WhqpLiSBQ1qomqm1QLKA4MD5qmj+oa1fmuGwvJZZMzvutViygODA92YJlGrnbdVyYi0sVG1839hQTZXgDD8xZLsXSV6tsSpE6C9GIpsG5R/UqClFeA4XmDbfH6huonEuSPA38ws7tOdasEmV0wPAwv1di+1hskyE4C/mLZW74vwd5dDK/IkOI9fCxx5mOqJzE7cDFgsfC4iw3A8FJBO9eFsX2Yp1AcsBMnudi4TpiwokubcD4nwVjNAYQctIBZEoztvkKXlhZekqhQ/V71ImYHreAAFzN/cDEEtPBij23u/5uqH2EGeWA5+b4qQUp6Wni08GKHLTWxZSYvYXZQAPq5WLJ1e4zt0cKLFXZs4T2qsYQWFAFLOW/ZcmbRwqOFFzVfcQGJ2UGxsLNJpkiQ7BUwvEhor7pddbeQ0QSKj01iTHQx157ioEsbJn0lyHh7KKEEEWCtvTNUH9GlpYVXbCa4gMPsICoOcTE4gaLA8IrJDyU4vLkHRQER08PF4g8pCrq0haaN6s+qCwgdiCF3SnCw02a6tBhevnRR/UP1eeoVxJhnJTjJbjWGVyTDK3luxTESnHJvt33df9tA6guqB7cf2+35hBuefaZ/qYZRnyABvCNBgopETWbE3vDU6AZLcCbnf+zmoS+pLlHjm5lAwxslQTonTguDJLFEdbIEa0MxvHwNT83uKGcELV17Zqc4nVo7rsPLCQoa+4yPqjpTfyCBrHYtvdcwvDwMz7XsXpdgXEvalopcvHd7ObdnOzmooizzmHfXbpV7l26UWz/ZIJu2NbgAY9X0Ziag/E9V/V04YwKSTa3qNNVzGF4OhqdmV6I3k8VtoerdrlT+NaJSRlaWN/r46TVb5OTpNbJ4Y53rmVGOU9PbHuOyP1N1r3BEIqSDDaqzXI/Ma8PLZR3ehKzZtSstkcebMTtjhP7uCX2MPdYxVuK9UPI81QOYHaQI24JmO4LO9r0gcjG8s7J3LunTLmNou+NgfYw9trHniBnnqP6qKqOOQMpo63otXpteLoZ3TPbO2Xu1PD3XTo89Jqbd2HswO0gxZc70zsTwWs4+2TujWtC6yzKysqzR54gJp7pAwOzAF9P7AobXMjbm8kKb4ztFYUtPGLMD37q398vu189ieMri7J2pNS0/MN2WqdRjUUw+v+2c+F9VR+oAeIbF/CPi2e6hXAzvzeyd+5a2vLF3b8PHTorBZ++jekLcWkIAD+ni6kAfDK8Z78reufWTjTKjBa28t7V1d9snDQzvHi40QCzw6os/F8N7RoLFw7Jx2/bMouLpzZie/e6kaWsyj3XY3z4b4We28YuHhUQAAFmGuTqR+nHsgm8tG+a2lr3T9Nayw2vHdfggws/8FwlOdQeAhtg5GV+P6sVJHlB4rlT9mrgGaJIfqH6D4TXd0rMTlHZ3NKG1Bs+POD2UbWezVNistQNoGltOcYJEkGygMcO7/u3zC/b81wyfmN+ZFmZgejNOdbzqNtU8CdJLW4aGme7/7Hfj3GOjwhY634/ZAewWqyP3yY5EvnHB0rTtn++TlOf7BGpk1kR8ximO2J42G5DlwB2AlmF15SHVkZLjRoMiYLuhjlXdoPq5an0uT+LDqWW3SHCcHQC0nENc3YkTlpvyGtd7PB3D25Wvqi4kdgFy4kJXh+LEetfdfsj1Kg/E8AIOUP2BmAXIu4c0OEbvx7rZtnzGFrvZCYLTJVh5UeGz4WU3R1cQrwB50UmCSYx2MXk/yyVYK2grQ95wdd2Wm30oQfLeEh8N72eqkcQqQEEY6epUnHhLghUiFzoT7CXBtldb5zvCJ8Mbr/o+MQpQUK5QfS5m78m6tXeqBkowfLXF1f+33M9VaTc8a37fLay3Ayg0VqfucnUsblSrviPBzPIrEiy3+7ZqtmsBlqbV8KzZ3Y/YBCgK/WLYta3PDNXRqn+4n7tLMMFxcxoN71DVZcQkQFG5zNW1ODJc9YLqS+7n7ATHZWkzvDbOyenKAhS/a3u7q3Nxocq14v4twZENNpb3RwnG9rJLWFJleFc6dweAcFpSP4zB+zD/ukCCJSk2hmdjd6+qxkgwhlfd2B8kHXPxa4lBgFC5xtW9qLAJCjsq4g4J9v4uUf2Xa+FNa84hk86NEpysDgDh0d7VvbCxiYhbJVh0bIuPN0mQUGCQBOvwms13V57wQj9OdQqxBxAJp7g6GGampNckSCJgWM6+76reb00fOKmUR/QNAwA7uCnkhpOZ3UeqMyXYS/t+a/44yYZ3iWoo8QYQKUNU3wrptSxTyvUSJDN4KJcnSKrhdVNdR6wBxIJrXZ0sJnZ+js0O/1hyTP6ZZMO7KoQCBoCWN0CuKvJrfEE1J98nyesQn1wowCE+PVVzVR2JM4DYYK2uARIsD8mJME4tS2IL70eYHUDssMmEq+P+JpPWwuvjmrVxSUYoa2vXyQMPPyYvT3pDFi/9TLZt20boQ26tj9JS6d1zTznqiMPknNNPlYpOiftetwN/bDHyx3Ft4SXN8P6s+mZcru6ceQvl6p/9WpavWElthYLSvVtX+eW1P5AB/fZN2lv/i+piDC9/w9tPgj1zsdi0XL16jVx42VWyclU1tROKQtc9quSOm38pVV06J+lt27nUdp7M/DgaXpLG8K6QGGVouOfBRzA7KCoWXxZnCcPq6OWxHTZISCFa+pfz4/SGnn9lMjUSiLPGOV8aSa+O4bUc21URmxPIVq+pyXRpAYqNxZnFW8KwuvqtOL6xJBieHcP2nTi9ofUbNlATgXhrnktd3cXwWsk5EhzBBgDJwersuXF7U0lID3VlUq94SUkJYQ/NEvYqiZCx41LvxvBazmGqYUm80mXl5VJZ1ZUaDc1SU71Stm7ZktaPN8zV4Tfo0raMr1MlABLNN+L0ZuJseJWqs4kXgERzlqvLGN5usAHPCuIFINFYHT4Pw9s9FxErAKkgNnU5roZng52HEicAqeAQicnkY1wN7zxiBCBVxKJOx9HwbPHaucQHQKo419VtDG8nDlftS3wApAqr0+MwvF05k9gASCVnYHi7dme/SFwApJLTo+7Wxs3wRkqQ2RgA0tmtHYnh7eBkYgIg1URax+NmeKcSDwCp5jQML2AvCRYoAkB6sS5tTwxP5FiJwTodACgqJa6ue294xxMLAF5wHIYnMoE4APCCY3w3vP6q3sQBgBfs7ep86MQlxfsRxED66FbVWXr26CZdKhumNfx0+UqZ+9EnFJDf2DazeRgeJJqOHdrJiAMHyQH77yedOnVs9rGz5y2UOfM/xvz85EjVPb4a3pFc/xR8ZY8aJgcdOFDatm3ToscP7L9vRks/Wy4vTnpLVlRzuLlHRNLIiYPh7aE6kOuf7FbdsUeMkb777BiGra1dJ7PmLNil+5rt5vbpvVfG7Iyee3aXM04+VqbMeE+mvjuLAvWDIaoqVbVvhjdWknEgODRhdqcdf7R03aNLndG9Oe1deW/2/EYfb604k/3+1TenyfgxIzPGZ63CcYeOyDwG0/MCq/OWCu5J3wxvFNc+HWZnY3JmYuvWb2zR39vjnn759cw43oTxh2F6/jEqbMOLQ8tqGNc9mYw5eGgDszPzaqnZ1ce6vI8//6ps2rQ58/Mh+rzW9YXUE3rdj4PhDee6J48BfffOTFAYNulgZpcPnyxdJs+/GhxQby29o4/gDCcML32G10E1iOuePEYOG5y5tVaZzbAWAmvpvfvB7Mx9m8gwU4VUM8h5gDeGZzM1ZVz3ZJGZaVVDMj6cu6Cgy0nenPFeXdd2/377UNjpptx5gDeGx/hdAjmg/44zlt6ZOaegz21jgAsXLc7c37cPuw3p1qavhQcJo3evPTO3K1etLspi4UWLP83c2lge3drU41ULbyDXO3lUui1jK1YVZ83o0mUr6u7v1b0rBZ5u9vfJ8AZwvZNHdo9sTU1tUZ6fLWYYXloNrz/XG8BrQvWAKA2vmzUWuN4AfncYVN19MLy+XOtkYguNjezkRaGpP1GxumYtBZ5++vhgeCyySig1a4Oxu65VXYry/PUnKupPYEBqCa3xE6Xh9eA6J5P6y0ZGHXRAwZ/fkocalnmFCQwvCM0Loh7DgwRiqZ2yuyH671vY3oh1Z7OzwJZPD7wgtLVHtPAgJ+rvebVMx4XA0k19bmyQLcwMdfoHH1LQfrBnWC8UpeGxojTBmBlZl9OwrCl798z/+8uSgWZbd2aouaSaAlp4dGmh4JgZvfL61Mx9G8s7ecL4vEzv+KPG1qV8t1ngyVPfoZD9ITQvoEsLOWPpnCa/Nb2B6bW2e2uZV848eUKd2dn+3CdeeI3C9YvQvCDKFO+ktE0B2VTslpo9M2t78BDZr+/eMnPO/GbTtJvRDRu8vwwasF/dKWdmdo88/SJdWf/oEtYLYXhQENNbvWZtZsLBxuAs7bsZoKVqX1m9WhYv+azusZWVnaTbHlV1qeGz2Jid5cLD7Lyk0gfD68B1Tlf3dsmy5ZlDuLNn05psFjebLLQxbLxu2jszOYzbb9r7YHhtuc7pwlpnNtlgGjqwX+bs2cqKTg0Mz2Z2a1TW6ps1byELi8Fo54PhteE6pxdbnNzU2bQAUflQlLO0HbnOACAhZk0qp6yh0GSznXTpXCHt2zY+cvHp8pWZ2+o1NXRrIX1NSUgntth43949pXvXKummyu6UaC2Z8zFWVcuyFatk5twFzNYChgfxILuGrl+9jf75YstUTLYA2Za0fPTxYlm09LNm1/JBaggt6WGUhmcbMRnHS1hrbvRBg6XvPrsen2izr4s/XZY558KSdm7YuKnZ7mq222u572z5SvduezSYzbXXMNlaPlujx1azVLPVB8PbzHVOBpbFZIwaj62vq4+toZu3cJEsXLSk1eNw2XV3O6+/MyPcp/dedTswsrs3LEee7d1lvV4qCW38IkrD28R1Tkar7qixoxvsjJg9b6FMmfF+USYbzNBML6m5WXLRg4cMynSbTSdOOFKm6uvS2ksdG3wwvPVc5/ibnSUEyO51tRbdi5PeCm1W1cbvTJaQILt7w1p7tj3t6Zdf5wLRpU2U4bEWIUFmF2XLyl534eKldS3NbGYVTC81hDZpEeXCYwwvptiY3XGfG1tndpYCKupu5CdLl2UyqdjyFSMzm1ugTMsQOTU+GN4yrnM8OfaIMXXLTaxlF5elIbY2z0wvm2nZureFyLQMkROaF0RpeJy/F0NsljS77MTWwsVtgqB+pmXj8NHDuWjJJzQviNLwVnKd48fIYYMzt3aIzqQpM2L5Hm0W12aKDVu7V//gbkgkoXkBXVqow7qH2cW/ttg3zntcbVlMlqGD+nPx6NLSpYXWYXtis8xyLajY9oHUjLMTGI3t/AC6tLTwoFksAYBhkwJJyGCyoN6uC7q1tPDibngfc53jRUVFkJasxs2Cxp1siimjfTsSaCeY0LwAw4M6stvH6h+6E2fq76vtUlnBBcTwYm14y633xLWODzYza/TutWdm8XHcsXMzIPHUOi8Ihajz4c1TsVw+Jnw4d0Fmz6rN1F5wzmmJMuq4T7JAk4R68ElpxB92Ltc7Pti5sJYgIGmt0in6vkkTn1hmh/li5T59WGge28Xwz8efz3QVkzImxlGPiWeOT4b3Ptc7fnC8IqTVA6Lu0pLJEcBvQvWAqA3P3H0r1xzAS7b61sKzrMeM4wH4ySwJOfN5aQw+9AyuOwDdWV8Mj3E8AAzPG8ObynUH8JLQ634cDO8N1TauPYBXWJ0P/RSmOBiepbz4gOsP4BU2O7vKR8MzXuP6A3jFpCheNC6GN5nrD4Dh+WJ4k7j+ABieL4ZnWVMWEwMAXmB1fZ7Phmc8TxwAeEFkdT1OhvcMcQDgBZHV9TgZ3nOq7cQCQKrZ7uq694a3VDWNeABINdNcXffe8IxHiAeAVPNYlC8eN8N7nHgASDWPYngNm7scPwWQThZKxMNWcTM8G9B8mLgASCUPS8QTk6UxLJSHiAuAVBJ53Y6j4U2mWwuQyu5s5Hvmy2NYMNbkvV91VZKv7tYtW2T1imWEOTQf7Nu9WXp6v8RgnW15TAvnvqQbnmfBDNCSOh05pTEtHMt1P4UYAUgFUyQmZ9eUxriQbidOAFLBHXF5I3E2PGsCryVWABKN1eF7MbzdU6N6kHgBSDQPurqM4bWAW4kXgERzW5zeTNwNz45w5KBugGRidff1OL2h0gQU2g2FfDJbKlIIAYRFgmP2xriVZUnYBbFu3brW/klb1QJVr0K8/qo1a6hBrWT9+vWyYsWK2Lyfbt26SYcOHbgwrWSPzp3DfLklqv1Um1r6Bx07dqSF5wrsD4RrdGzdupX3A63lj60xO7q0uxYeS1QioqysjPcDrWFtXBspSTG8atVE4iga2rVrJ6Wl8QgVex/2fiDWTHR1FsPLg5tUm/P+wCUlhGMOJlNVVRWL92LvIy7mm6hrGF7cb3Z1NZ7lkKBrNl91Z75PUl5eTvTngA0o9+jRI9O6Kgn5S8Nez17XXj+Mge00EmLcT3R1NZYkYZa2PvuoZlsvK+evny1bZG1+7wEgcVToF0Wb4pveRtVA1ce5fqnSwmuIFWReuy/sojPoDT5h8d4mnBbebbmaHS28prH1eHNVOS/EsmUNNbW1nPoNqccGHyo7dQrjS369aoAE6+9yghZe41iB3pLvN14nLVymLyDtZmdxHlKP5pZ8zI4WXvN0U81ytzljLb3a9etl67Zt1A5IVze2tFQ6degQltmtVA1S5bUdhxZe01jB/jTvoNBg6FxRIRUaGG3btGHJCiQai1+LY4tni+sQx6p/kq/Z0cLbPTYK+7bqQEIdIDI+UA1Xbcn3iWjhNY8V8PeIN4BIubwQZhdaKzjhhf2M6nFiDiASrO49naQ3nOQubZaBrmvbnvgDCI2Nriv7YaGekC5ty7CdF9cTfwChcn0hzY4WXutoI8HZl8OJQ4CiY6nbR0sBknnQwssNK/iLVGSGBCguVse+XmizC4s05dl5S3Uz8QhQVH4vweFaiSQtXdosnVxzux9xCVBwLO3TMFVtMZ6cLm3rsQvxNbq2AAVnm6tbtUn+EGlMHfuKxPB4OICEc6OrW4kmbV3aLHa0ox0APJI4Bcib6aqxEqy9Kxp0aXPHjoc7N+nNb4AYUOvq0sY0fJg0n4Zi6aMuJV4B8sLq0My0fJi0H/90l+oOYhYgJ+50dSg1pHUMrz524M9rqkOIX4AWYzuXxqs2hPWCjOEVBht7OEO1jBgGaBHLXJ3ZkLYP5suJxh+p/lNYnwewO7a6uvJRGj+cT0e4P6u6ingGaJarXV1JJT6M4e2MTWJcQFwD7MJdqvOjevEwxvB8NDxblPyk6hjiG6COF1QnSrCGNbWGV+rhhbULeroESQYAIKgLp0dpdmFR6ukFXq06SbWIWAfPWeTqwmofPmyp5xf6ZF8uNEATX/yn+vTFX+r5BbfDf76oWkfsg2esc7E/3acPXcp1lxcl2By9iaIAT8gm13jRtw+O4QU8KixMBj/ILix+1McPj+Ht4J+qL2N6kHKz+7KLdS8pt3+uf7vwaw2vGT4xieVxv6pE9VdVGfUDUoSdMvYV1QM+F0JpKx/7ew9ahfdJML6xmToCKSGbQOMB3wuiNeZl27EuFT+2Zf1DUpotArzDZmNPUT1GUbTc8KpUP3f3f+5+TjsWILbVZg1hAgnF1tkdr3qOomid4f1E1cPdt9ufelI+L6mOVi0hVCBhLJVgv/hrFEXrDG+E6tv1unrGt9z/+8BUCU5sepdwgYRgsXqYi11oheHZjOXNEsxYvqo6x92Wuf8v8aScLBnikXQNIAE852L1I4qi9YZns5WW136L6jsSnD5+qft5vPu9L2QTDkwkbCCmTBSPEgEU2vA6q/7H3f+jaoa7/7b7WdzvO3tUXrZUxWapLXMyC5QhLmx1MXmBsJwqZ8O7VrW3BAd6XLfT765z/7+3e5xv/Ep1gmo5IQQRs9zF4q8oitwNb7DqMnf/R6rqnX5f7f5f3OMGe1h2NlYyWoLj7ACiYIqLQcaW8zS836naqF6X4DDexrjD/b6Ne7yP2MDweOGwbwifO13sMTmRp+F9SXWcBBMU2YmKxthe7/f2+DM9LUPbjXGRBIef1BBSUGRqXKxdKOwEytvw7BSN39T7Btldd21KvRbgDe7vfeUu1UjVG4QVFIk3XYzdRVEUxvBspqev++a4XdW/BbLHrXN/5/u5r3MlWAN1vTCLC4Vjq4upI1yMQY6U17u/v+oH7n57CcbnWov9/d2eXxRbo/hj1VOqv6n6EWaQB/MlyGE3iaIobAvvt87o8sH+/ncUawYL0GGuXGntQWvZ5mJnOGZXnBbeKRRHwalVXS5BYtHbnQEC7A47J9Ymwt5M8ofoNHn9vhIMc9nuj54SJDR4QvXL2nEdFkbdwoPiYYE72nV1mVmDptjgYmR0CszuBGfcF0swvt/W3drP77jfh07J9u3bQ33Bdeu8PxFxkOv2n0D9hnrYmO/3VLOS/kHUzPaTYCtqc9tObXnNcG3pLcj+R8eOxV/kQQsvfD6UILGonQk6h+LwnjkuFk5Mg9k5rs6aXb8OpfL8qM5Sc3TXzK397KhU/TddWn94RDVUdaXsunUP0k+1u/ZDXSykiROzd+4cUiHHdG0jFWUlmdu/Dq2s/7iTMDy/sAORbcH2QNVNwvieD9g1/q275jdIOg+A3yt755DO5Q1+Mabhzz0xPD+xjBdXqA6QYF/uFookdWxx19au8eWS7kw7n2bvvL66YShPXt0ge9VSDM9vbCO4LUew7DMTMb7UGN1Ed00vEj82+z+ZvXPh+2vluZWbZe3W7Znbr763tv7jngr7jTFLG2/6udaAJXbsRHEkCluDeacbqpjv0wd3s7SWKLiymYdFMkuL4SWDrhKsX7LsND0pjlhj3TQ7sP7PqpW+FoJbZ/dgE6ZnZneWml2DFh6GBzvTToJzRKzVN5ziiBW2yNYmI+5VbaQ46nZa2BIVm421iQwb27OdFr9obKcFhgfNYVlZLlGd4YwQwseM7SHVn4TzX/MGw4OWdnfPU31Ngi1JUHz+LUFOuvt87rZieBhe1FhygrNVZ0mwzgsKx2wJDqK3cakZFAeGh+HFi1HO+Ezk5MuN+c7gTFMpDgwPw0sGh0iw3cc0RlVGkTSK5S20LCVPOnEiHYaH4SUcG/P7vATZWo5X9fK8PJaonpZgEeyzwpgchofhpZoBEsz4jnMaIundgWNZhN9XTXaymVXOiMDwMDzPW4CHq0ZIsNbPNDCB3WDrntpEw9tO01X/RwsOw8PwYHfYWSWWxmiYu7UDn/q726iP5rSAspxy89ztexIsArZbss9geBgeFJTuqj4SpO/u6dTD/X9VPbV1tyUSJIcsa6S7uVqCA94tV9wmd5uVZRdZJsHWLZNtwl8k6c46guFheACA4SXE8AAAogLDAwBv+H8BBgDZzud/LKh9xwAAAABJRU5ErkJggg=="
 
 /***/ },
 
@@ -128459,9 +128452,9 @@ var Login_update = injectStylesIntoStyleTag_default()(Login/* default */.A, Logi
 
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Lock.js
 var Lock = __webpack_require__(29898);
-// EXTERNAL MODULE: ./src/js/img/Image1.png
-var Image1 = __webpack_require__(91435);
-var Image1_default = /*#__PURE__*/__webpack_require__.n(Image1);
+// EXTERNAL MODULE: ./src/js/img/Images4.png
+var Images4 = __webpack_require__(44857);
+var Images4_default = /*#__PURE__*/__webpack_require__.n(Images4);
 // EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
 var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
@@ -131302,6 +131295,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
 
 
 
+
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function Loginadmin() {
   (0,react.useEffect)(() => {
@@ -131517,40 +131511,49 @@ function Loginadmin() {
     className: "container-login100"
   }, /*#__PURE__*/react.createElement("div", {
     className: "wrap-login100"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "login100-pic js-tilt"
-  }, /*#__PURE__*/react.createElement("img", {
-    src: (Image1_default())
-  })), /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react.createElement("button", {
     onClick: handleClick,
-    className: "btnBack"
+    className: "btnBack",
+    title: "Back"
   }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
     className: "btnBackIcon"
-  })), /*#__PURE__*/react.createElement("form", {
+  })), /*#__PURE__*/react.createElement("div", {
+    className: "brand-header-block"
+  }, /*#__PURE__*/react.createElement("div", {
+    className: "brand-lockup brand-lockup-opt3"
+  }, /*#__PURE__*/react.createElement("span", {
+    className: "brand-logo-link"
+  }, /*#__PURE__*/react.createElement("img", {
+    src: (Images4_default()),
+    className: "brand-logo-img",
+    alt: "GG ERP Logo"
+  })), /*#__PURE__*/react.createElement("span", {
+    className: "brand-divider",
+    "aria-hidden": "true"
+  }), /*#__PURE__*/react.createElement("div", {
+    className: "brand-wordmark-stack"
+  }, /*#__PURE__*/react.createElement("span", {
+    className: "brand-wordmark-gg"
+  }, "GG"), /*#__PURE__*/react.createElement("span", {
+    className: "brand-wordmark-erp"
+  }, "ERP"))), /*#__PURE__*/react.createElement("p", {
+    className: "brand-tagline"
+  }, "FIELD OPERATION & WORKFORCE MANAGEMENT")), /*#__PURE__*/react.createElement("div", {
+    className: "login-avatar-ring",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/react.createElement(Person, null)), /*#__PURE__*/react.createElement("form", {
     onSubmit: handleSubmit,
     className: "login100-form"
-  }, /*#__PURE__*/react.createElement("span", {
-    className: "login100-form-title"
-  }, "Login"), errorMsg && /*#__PURE__*/react.createElement("p", {
-    style: {
-      color: '#ef4444',
-      backgroundColor: '#fee2e2',
-      borderRadius: '8px',
-      padding: '8px 12px',
-      fontSize: '0.85rem',
-      fontWeight: '600',
-      marginBottom: '14px',
-      textAlign: 'center',
-      width: '100%'
-    }
+  }, errorMsg && /*#__PURE__*/react.createElement("p", {
+    className: "login-error-banner"
   }, errorMsg), /*#__PURE__*/react.createElement("div", {
-    className: "wrap-input100 "
+    className: "wrap-input100"
   }, /*#__PURE__*/react.createElement("input", {
     required: true,
     className: "input100 no-uppercase",
     type: "text",
     name: "employeeName",
-    placeholder: "User Name",
+    placeholder: "Username / Email",
     value: employeeName,
     onChange: handleChangeUser,
     onKeyDown: handleKeyDown,
@@ -131565,7 +131568,7 @@ function Loginadmin() {
   }), /*#__PURE__*/react.createElement("span", {
     className: "symbol-input100"
   }, /*#__PURE__*/react.createElement(Person, null))), /*#__PURE__*/react.createElement("div", {
-    className: "wrap-input100 "
+    className: "wrap-input100"
   }, /*#__PURE__*/react.createElement("input", {
     required: true,
     className: "input100 no-uppercase",
@@ -131587,65 +131590,41 @@ function Loginadmin() {
     className: "symbol-input100"
   }, /*#__PURE__*/react.createElement(Lock/* default */.A, null), /*#__PURE__*/react.createElement("button", {
     type: "button",
+    onClick: handleClickShowPassword,
+    "aria-label": showPassword ? 'Hide password' : 'Show password'
+  }, showPassword ? /*#__PURE__*/react.createElement(Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), /*#__PURE__*/react.createElement("label", {
+    className: "login-remember-row",
     style: {
-      border: 'none',
-      backgroundColor: '#e6e6e6'
-    },
-    onClick: handleClickShowPassword
-  }, showPassword ? /*#__PURE__*/react.createElement(Visibility/* default */.A, {
-    style: {
-      cursor: 'pointer',
-      pointerEvents: 'auto'
-    }
-  }) : /*#__PURE__*/react.createElement(VisibilityOff, {
-    style: {
-      cursor: 'pointer',
-      pointerEvents: 'auto'
-    }
-  })))), /*#__PURE__*/react.createElement("span", {
-    className: "txt2",
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      textAlign: 'center',
-      color: '#4158d0'
+      cursor: 'pointer'
     }
   }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
     checked: checkUser,
-    onChange: handleCheck
-  }), " Remember Me"), /*#__PURE__*/react.createElement("div", {
+    onChange: handleCheck,
+    size: "small",
+    sx: {
+      color: 'rgba(226, 232, 240, 0.72)',
+      p: '4px 8px 4px 0',
+      '&.Mui-checked': {
+        color: '#60a5fa'
+      }
+    }
+  }), /*#__PURE__*/react.createElement("span", null, "Remember Me")), /*#__PURE__*/react.createElement("div", {
     className: "container-login100-form-btn"
   }, /*#__PURE__*/react.createElement("button", {
     type: "submit",
     className: "login100-form-btn"
-  }, "Login"))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("div", {
-    className: "text-center p-t-12"
+  }, "LOGIN"))), /*#__PURE__*/react.createElement("div", {
+    className: "login-footer-links"
   }, /*#__PURE__*/react.createElement("span", {
     className: "txt1"
-  }, "Forgot Password"), /*#__PURE__*/react.createElement("span", {
+  }, "Forgot Password?"), /*#__PURE__*/react.createElement("span", {
     className: "txt2"
-  }, "Contact The Admin")), !isInstalledApp && /*#__PURE__*/react.createElement("div", {
-    className: "text-center",
-    style: {
-      marginTop: '14px'
-    }
-  }, /*#__PURE__*/react.createElement("a", {
+  }, "Contact The Admin")), !isInstalledApp && /*#__PURE__*/react.createElement("a", {
     href: "https://api.globalgate.sarl/download",
     target: "_blank",
     rel: "noopener noreferrer",
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      fontSize: '12px',
-      fontWeight: '700',
-      color: '#1a237e',
-      textDecoration: 'none',
-      padding: '6px 14px',
-      borderRadius: '20px',
-      background: 'rgba(26, 35, 126, 0.08)'
-    }
-  }, "\uD83D\uDCF1 DOWNLOAD MOBILE & DESKTOP APP"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    className: "login-download-link"
+  }, "Download Mobile & Desktop App")))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: showBranchModal,
@@ -131689,6 +131668,8 @@ function Loginadmin() {
   }, "Continue")))));
 }
 /* harmony default export */ const js_Loginadmin = (Loginadmin);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Visibility.js
+var esm_Visibility = __webpack_require__(52653);
 ;// ./src/js/Loginemployee.js
 function Loginemployee_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function Loginemployee_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { Loginemployee_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { Loginemployee_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -131714,6 +131695,7 @@ function Loginemployee_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 var Loginemployee_isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 function Loginemployee() {
   var _useState = (0,react.useState)(''),
@@ -131724,42 +131706,46 @@ function Loginemployee() {
     _useState4 = Loginemployee_slicedToArray(_useState3, 2),
     password = _useState4[0],
     setPassword = _useState4[1];
+  var _useState5 = (0,react.useState)(false),
+    _useState6 = Loginemployee_slicedToArray(_useState5, 2),
+    showPassword = _useState6[0],
+    setShowPassword = _useState6[1];
   var navigate = (0,dist/* useNavigate */.Zp)();
   var _useLoginMutation = useLoginMutation(),
     _useLoginMutation2 = Loginemployee_slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
     data = _useLoginMutation2[1].data;
-  var _useState5 = (0,react.useState)(false),
-    _useState6 = Loginemployee_slicedToArray(_useState5, 2),
-    isLoading = _useState6[0],
-    setIsLoading = _useState6[1];
   var _useState7 = (0,react.useState)(false),
     _useState8 = Loginemployee_slicedToArray(_useState7, 2),
-    isErrorLoading = _useState8[0],
-    setIsErrorLoading = _useState8[1];
-  var _useState9 = (0,react.useState)(null),
+    isLoading = _useState8[0],
+    setIsLoading = _useState8[1];
+  var _useState9 = (0,react.useState)(false),
     _useState0 = Loginemployee_slicedToArray(_useState9, 2),
-    errorMsg = _useState0[0],
-    setErrorMsg = _useState0[1];
-  var _useState1 = (0,react.useState)(false),
+    isErrorLoading = _useState0[0],
+    setIsErrorLoading = _useState0[1];
+  var _useState1 = (0,react.useState)(null),
     _useState10 = Loginemployee_slicedToArray(_useState1, 2),
-    showBranchModal = _useState10[0],
-    setShowBranchModal = _useState10[1];
-  var _useState11 = (0,react.useState)([{
+    errorMsg = _useState10[0],
+    setErrorMsg = _useState10[1];
+  var _useState11 = (0,react.useState)(false),
+    _useState12 = Loginemployee_slicedToArray(_useState11, 2),
+    showBranchModal = _useState12[0],
+    setShowBranchModal = _useState12[1];
+  var _useState13 = (0,react.useState)([{
       branchId: 'HQ',
       branchName: 'HeadQuarters'
     }]),
-    _useState12 = Loginemployee_slicedToArray(_useState11, 2),
-    availableBranches = _useState12[0],
-    setAvailableBranches = _useState12[1];
-  var _useState13 = (0,react.useState)('HQ'),
     _useState14 = Loginemployee_slicedToArray(_useState13, 2),
-    selectedBranch = _useState14[0],
-    setSelectedBranch = _useState14[1];
-  var _useState15 = (0,react.useState)(null),
+    availableBranches = _useState14[0],
+    setAvailableBranches = _useState14[1];
+  var _useState15 = (0,react.useState)('HQ'),
     _useState16 = Loginemployee_slicedToArray(_useState15, 2),
-    tempUserData = _useState16[0],
-    setTempUserData = _useState16[1];
+    selectedBranch = _useState16[0],
+    setSelectedBranch = _useState16[1];
+  var _useState17 = (0,react.useState)(null),
+    _useState18 = Loginemployee_slicedToArray(_useState17, 2),
+    tempUserData = _useState18[0],
+    setTempUserData = _useState18[1];
   var handleClick = () => {
     // Now you can navigate programmatically to other pages using navigate
     navigate('/');
@@ -131865,40 +131851,55 @@ function Loginemployee() {
     className: "container-login100"
   }, /*#__PURE__*/react.createElement("div", {
     className: "wrap-login100"
-  }, /*#__PURE__*/react.createElement("div", {
-    className: "login100-pic js-tilt"
-  }, /*#__PURE__*/react.createElement("img", {
-    src: (Image1_default())
-  })), /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react.createElement("button", {
     onClick: handleClick,
-    className: "btnBack"
+    className: "btnBack",
+    title: "Back"
   }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
     className: "btnBackIcon"
-  })), isLoading ? /*#__PURE__*/react.createElement(component_LoadingView, null) : /*#__PURE__*/react.createElement("div", null, " ", isErrorLoading ? /*#__PURE__*/react.createElement(component_LoadingView, null) : /*#__PURE__*/react.createElement("form", {
+  })), /*#__PURE__*/react.createElement("div", {
+    className: "brand-header-block"
+  }, /*#__PURE__*/react.createElement("div", {
+    className: "brand-lockup brand-lockup-opt3"
+  }, /*#__PURE__*/react.createElement("span", {
+    className: "brand-logo-link"
+  }, /*#__PURE__*/react.createElement("img", {
+    src: (Images4_default()),
+    className: "brand-logo-img",
+    alt: "GG ERP Logo"
+  })), /*#__PURE__*/react.createElement("span", {
+    className: "brand-divider",
+    "aria-hidden": "true"
+  }), /*#__PURE__*/react.createElement("div", {
+    className: "brand-wordmark-stack"
+  }, /*#__PURE__*/react.createElement("span", {
+    className: "brand-wordmark-gg"
+  }, "GG"), /*#__PURE__*/react.createElement("span", {
+    className: "brand-wordmark-erp"
+  }, "ERP"))), /*#__PURE__*/react.createElement("p", {
+    className: "brand-tagline"
+  }, "FIELD OPERATION & WORKFORCE MANAGEMENT")), /*#__PURE__*/react.createElement("div", {
+    className: "login-avatar-ring",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/react.createElement(Person, null)), isLoading ? /*#__PURE__*/react.createElement(component_LoadingView, null) : /*#__PURE__*/react.createElement("div", {
+    style: {
+      width: '100%'
+    }
+  }, " ", isErrorLoading ? /*#__PURE__*/react.createElement(component_LoadingView, null) : /*#__PURE__*/react.createElement("form", {
     onSubmit: handleSubmit,
     className: "login100-form"
   }, /*#__PURE__*/react.createElement("span", {
     className: "login100-form-title"
   }, "Employee Login"), errorMsg && /*#__PURE__*/react.createElement("p", {
-    style: {
-      color: '#ef4444',
-      backgroundColor: '#fee2e2',
-      borderRadius: '8px',
-      padding: '8px 12px',
-      fontSize: '0.85rem',
-      fontWeight: '600',
-      marginBottom: '14px',
-      textAlign: 'center',
-      width: '100%'
-    }
+    className: "login-error-banner"
   }, errorMsg), /*#__PURE__*/react.createElement("div", {
-    className: "wrap-input100 "
+    className: "wrap-input100"
   }, /*#__PURE__*/react.createElement("input", {
     required: true,
     className: "input100 no-uppercase",
     type: "text",
     name: "employeeName",
-    placeholder: "User Name",
+    placeholder: "Username / Email",
     onChange: e => setEmployeeName(e.target.value),
     autoCapitalize: "none",
     autoCorrect: "off",
@@ -131911,11 +131912,11 @@ function Loginemployee() {
   }), /*#__PURE__*/react.createElement("span", {
     className: "symbol-input100"
   }, /*#__PURE__*/react.createElement(Person, null))), /*#__PURE__*/react.createElement("div", {
-    className: "wrap-input100 "
+    className: "wrap-input100"
   }, /*#__PURE__*/react.createElement("input", {
     required: true,
     className: "input100 no-uppercase",
-    type: "password",
+    type: showPassword ? 'text' : 'password',
     name: "password",
     placeholder: "Password",
     onChange: e => setPassword(e.target.value),
@@ -131929,39 +131930,27 @@ function Loginemployee() {
     className: "focus-input100"
   }), /*#__PURE__*/react.createElement("span", {
     className: "symbol-input100"
-  }, /*#__PURE__*/react.createElement(Lock/* default */.A, null))), /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react.createElement(Lock/* default */.A, null), /*#__PURE__*/react.createElement("button", {
+    type: "button",
+    onClick: () => setShowPassword(!showPassword),
+    "aria-label": showPassword ? 'Hide password' : 'Show password'
+  }, showPassword ? /*#__PURE__*/react.createElement(esm_Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), /*#__PURE__*/react.createElement("div", {
     className: "container-login100-form-btn"
   }, /*#__PURE__*/react.createElement("button", {
     type: "submit",
     className: "login100-form-btn"
-  }, "Login")), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement("div", {
-    className: "text-center p-t-12"
+  }, "LOGIN")), /*#__PURE__*/react.createElement("div", {
+    className: "login-footer-links"
   }, /*#__PURE__*/react.createElement("span", {
     className: "txt1"
-  }, "Forgot Password"), /*#__PURE__*/react.createElement("span", {
+  }, "Forgot Password?"), /*#__PURE__*/react.createElement("span", {
     className: "txt2"
-  }, "Contact The Admin")), !Loginemployee_isInstalledApp && /*#__PURE__*/react.createElement("div", {
-    className: "text-center",
-    style: {
-      marginTop: '14px'
-    }
-  }, /*#__PURE__*/react.createElement("a", {
+  }, "Contact The Admin")), !Loginemployee_isInstalledApp && /*#__PURE__*/react.createElement("a", {
     href: "https://api.globalgate.sarl/download",
     target: "_blank",
     rel: "noopener noreferrer",
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      fontSize: '12px',
-      fontWeight: '700',
-      color: '#1a237e',
-      textDecoration: 'none',
-      padding: '6px 14px',
-      borderRadius: '20px',
-      background: 'rgba(26, 35, 126, 0.08)'
-    }
-  }, "\uD83D\uDCF1 DOWNLOAD MOBILE & DESKTOP APP"))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    className: "login-download-link"
+  }, "Download Mobile & Desktop App")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: showBranchModal,
@@ -132038,9 +132027,6 @@ var Home_update = injectStylesIntoStyleTag_default()(Home/* default */.A, Home_o
 
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Person.js
 var icons_material_Person = __webpack_require__(71432);
-// EXTERNAL MODULE: ./src/js/img/Images4.png
-var Images4 = __webpack_require__(44857);
-var Images4_default = /*#__PURE__*/__webpack_require__.n(Images4);
 ;// ./src/js/component/Sidebar.js
 
 
@@ -138270,8 +138256,6 @@ var InputAdornment = __webpack_require__(25239);
 /* harmony default export */ const esm_Search = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"
 }), 'Search'));
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Visibility.js
-var esm_Visibility = __webpack_require__(52653);
 ;// ./src/js/AdminView1/PageView/DashboardInfo/DashboardAuditDrilldown.js
 function DashboardAuditDrilldown_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function DashboardAuditDrilldown_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { DashboardAuditDrilldown_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { DashboardAuditDrilldown_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }

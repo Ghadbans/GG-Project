@@ -2,11 +2,12 @@ import React, { useState, useRef, useEffect } from 'react'
 import { useDispatch } from 'react-redux';
 import { setCredentials } from './features/auth/authSlice';
 import './css/Login.css'
+import './css/Side.css'
 import { NavLink, useNavigate } from 'react-router-dom'
 import LockIcon from '@mui/icons-material/Lock';
-import Image from './img/Image1.png'
+import Image from './img/Images4.png'
 import LogoutIcon from './component/NetworkLogoutIcon';
-import { Person } from '@mui/icons-material';
+import { Person, Visibility, VisibilityOff } from '@mui/icons-material';
 import LoadingView from './component/LoadingView';
 import { jwtDecode } from 'jwt-decode';
 import { useLoginMutation } from './app/api/apiSlice';
@@ -21,6 +22,7 @@ const isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron 
 function Loginemployee() {
 	const [employeeName, setEmployeeName] = useState('');
 	const [password, setPassword] = useState('');
+	const [showPassword, setShowPassword] = useState(false);
 	const navigate = useNavigate();
 	const [login, { data }] = useLoginMutation();
 
@@ -127,69 +129,67 @@ function Loginemployee() {
 			<div className="limiter">
 				<div className="container-login100">
 					<div className="wrap-login100">
-						<div className="login100-pic js-tilt" >
-							<img  src={Image} />
-						</div>
-						<button onClick={handleClick} className='btnBack'>
+						<button onClick={handleClick} className='btnBack' title="Back">
 							<LogoutIcon className='btnBackIcon' />
 						</button>
-						{isLoading ? (<LoadingView />) : (<div> {isErrorLoading ? (<LoadingView />) : (<form onSubmit={handleSubmit} className="login100-form">
+						<div className='brand-header-block'>
+							<div className='brand-lockup brand-lockup-opt3'>
+								<span className='brand-logo-link'>
+									<img src={Image} className='brand-logo-img' alt="GG ERP Logo" />
+								</span>
+								<span className='brand-divider' aria-hidden='true' />
+								<div className='brand-wordmark-stack'>
+									<span className='brand-wordmark-gg'>GG</span>
+									<span className='brand-wordmark-erp'>ERP</span>
+								</div>
+							</div>
+							<p className='brand-tagline'>FIELD OPERATION &amp; WORKFORCE MANAGEMENT</p>
+						</div>
+						<div className='login-avatar-ring' aria-hidden='true'>
+							<Person />
+						</div>
+						{isLoading ? (<LoadingView />) : (<div style={{ width: '100%' }}> {isErrorLoading ? (<LoadingView />) : (<form onSubmit={handleSubmit} className="login100-form">
 							<span className="login100-form-title">
 								Employee Login
 							</span>
 							{errorMsg && (
-								<p style={{ color: '#ef4444', backgroundColor: '#fee2e2', borderRadius: '8px', padding: '8px 12px', fontSize: '0.85rem', fontWeight: '600', marginBottom: '14px', textAlign: 'center', width: '100%' }}>
+								<p className='login-error-banner'>
 									{errorMsg}
 								</p>
 							)}
-							<div className="wrap-input100 " >
-								<input required className="input100 no-uppercase" type="text" name="employeeName" placeholder="User Name" onChange={(e) => setEmployeeName(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+							<div className="wrap-input100">
+								<input required className="input100 no-uppercase" type="text" name="employeeName" placeholder="Username / Email" onChange={(e) => setEmployeeName(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
 								<span className="focus-input100"></span>
 								<span className="symbol-input100">
 									<Person />
 								</span>
 							</div>
-							<div className="wrap-input100 ">
-								<input required className="input100 no-uppercase" type="password" name="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+							<div className="wrap-input100">
+								<input required className="input100 no-uppercase" type={showPassword ? 'text' : 'password'} name="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
 								<span className="focus-input100"></span>
 								<span className="symbol-input100">
 									<LockIcon />
+									<button type='button' onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+										{showPassword ? <Visibility /> : <VisibilityOff />}
+									</button>
 								</span>
 							</div>
 							<div className="container-login100-form-btn">
-								<button type='submit' className="login100-form-btn">Login</button>
+								<button type='submit' className="login100-form-btn">LOGIN</button>
 							</div>
-							<br />
-							<div className="text-center p-t-12">
-								<span className="txt1">
-									Forgot Password
-								</span>
-								<span className="txt2">
-									Contact The Admin
-								</span>
+							<div className="login-footer-links">
+								<span className="txt1">Forgot Password?</span>
+								<span className="txt2">Contact The Admin</span>
 							</div>
 							{!isInstalledApp && (
-							<div className="text-center" style={{ marginTop: '14px' }}>
 								<a
 									href="https://api.globalgate.sarl/download"
 									target="_blank"
 									rel="noopener noreferrer"
-									style={{
-										display: 'inline-flex',
-										alignItems: 'center',
-										gap: '6px',
-										fontSize: '12px',
-										fontWeight: '700',
-										color: '#1a237e',
-										textDecoration: 'none',
-										padding: '6px 14px',
-										borderRadius: '20px',
-										background: 'rgba(26, 35, 126, 0.08)'
-									}}
+									className="login-download-link"
 								>
-									📱 DOWNLOAD MOBILE & DESKTOP APP
+									Download Mobile &amp; Desktop App
 								</a>
-							</div>
 							)}
 						</form>)}
 						</div>

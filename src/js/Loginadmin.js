@@ -1,9 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { setCredentials } from './features/auth/authSlice';
 import './css/Login.css'
+import './css/Side.css'
 import { NavLink, useNavigate } from 'react-router-dom'
 import LockIcon from '@mui/icons-material/Lock';
-import Image from './img/Image1.png'
+import Image from './img/Images4.png'
 import LogoutIcon from './component/NetworkLogoutIcon';
 import { Person, VisibilityOff } from '@mui/icons-material';
 import LoadingView from './component/LoadingView';
@@ -188,74 +189,78 @@ function Loginadmin() {
 			<div className="limiter">
 				<div className="container-login100">
 					<div className="wrap-login100">
-						<div className="login100-pic js-tilt" >
-							<img  src={Image} />
-						</div>
-						<button onClick={handleClick} className='btnBack'>
+						<button onClick={handleClick} className='btnBack' title="Back">
 							<LogoutIcon className='btnBackIcon' />
 						</button>
+						<div className='brand-header-block'>
+							<div className='brand-lockup brand-lockup-opt3'>
+								<span className='brand-logo-link'>
+									<img src={Image} className='brand-logo-img' alt="GG ERP Logo" />
+								</span>
+								<span className='brand-divider' aria-hidden='true' />
+								<div className='brand-wordmark-stack'>
+									<span className='brand-wordmark-gg'>GG</span>
+									<span className='brand-wordmark-erp'>ERP</span>
+								</div>
+							</div>
+							<p className='brand-tagline'>FIELD OPERATION &amp; WORKFORCE MANAGEMENT</p>
+						</div>
+						<div className='login-avatar-ring' aria-hidden='true'>
+							<Person />
+						</div>
 						<form onSubmit={handleSubmit} className="login100-form">
-							<span className="login100-form-title">
-								Login
-							</span>
 							{errorMsg && (
-								<p style={{ color: '#ef4444', backgroundColor: '#fee2e2', borderRadius: '8px', padding: '8px 12px', fontSize: '0.85rem', fontWeight: '600', marginBottom: '14px', textAlign: 'center', width: '100%' }}>
+								<p className='login-error-banner'>
 									{errorMsg}
 								</p>
 							)}
-							<div className="wrap-input100 " >
-								<input required className="input100 no-uppercase" type="text" name="employeeName" placeholder="User Name" value={employeeName} onChange={handleChangeUser} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+							<div className="wrap-input100">
+								<input required className="input100 no-uppercase" type="text" name="employeeName" placeholder="Username / Email" value={employeeName} onChange={handleChangeUser} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
 								<span className="focus-input100"></span>
 								<span className="symbol-input100">
 									<Person />
 								</span>
 							</div>
-							<div className="wrap-input100 ">
+							<div className="wrap-input100">
 								<input required className="input100 no-uppercase" type={showPassword ? 'text' : 'password'} name="password" placeholder="Password" value={password} onChange={handleChangePass} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
 								<span className="focus-input100"></span>
 								<span className="symbol-input100">
 									<LockIcon />
-									<button type='button' style={{ border: 'none', backgroundColor: '#e6e6e6' }} onClick={handleClickShowPassword}>{showPassword ? <Visibility style={{ cursor: 'pointer', pointerEvents: 'auto' }} /> : <VisibilityOff style={{ cursor: 'pointer', pointerEvents: 'auto' }} />}</button>
+									<button type='button' onClick={handleClickShowPassword} aria-label={showPassword ? 'Hide password' : 'Show password'}>
+										{showPassword ? <Visibility /> : <VisibilityOff />}
+									</button>
 								</span>
 							</div>
-							<span className="txt2" style={{ display: 'flex', alignItems: 'center', textAlign: 'center', color: '#4158d0' }}>
-								<Checkbox checked={checkUser} onChange={handleCheck} /> Remember Me
-							</span>
+							<label className="login-remember-row" style={{ cursor: 'pointer' }}>
+								<Checkbox
+									checked={checkUser}
+									onChange={handleCheck}
+									size="small"
+									sx={{
+										color: 'rgba(226, 232, 240, 0.72)',
+										p: '4px 8px 4px 0',
+										'&.Mui-checked': { color: '#60a5fa' }
+									}}
+								/>
+								<span>Remember Me</span>
+							</label>
 							<div className="container-login100-form-btn">
-								<button type='submit' className="login100-form-btn">Login</button>
+								<button type='submit' className="login100-form-btn">LOGIN</button>
 							</div>
 						</form>
-						<br />
-						<div className="text-center p-t-12">
-							<span className="txt1">
-								Forgot Password
-							</span>
-							<span className="txt2">
-								Contact The Admin
-							</span>
+						<div className="login-footer-links">
+							<span className="txt1">Forgot Password?</span>
+							<span className="txt2">Contact The Admin</span>
 						</div>
 						{!isInstalledApp && (
-						<div className="text-center" style={{ marginTop: '14px' }}>
 							<a
 								href="https://api.globalgate.sarl/download"
 								target="_blank"
 								rel="noopener noreferrer"
-								style={{
-									display: 'inline-flex',
-									alignItems: 'center',
-									gap: '6px',
-									fontSize: '12px',
-									fontWeight: '700',
-									color: '#1a237e',
-									textDecoration: 'none',
-									padding: '6px 14px',
-									borderRadius: '20px',
-									background: 'rgba(26, 35, 126, 0.08)'
-								}}
+								className="login-download-link"
 							>
-								📱 DOWNLOAD MOBILE & DESKTOP APP
+								Download Mobile &amp; Desktop App
 							</a>
-						</div>
 						)}
 					</div>
 				</div>

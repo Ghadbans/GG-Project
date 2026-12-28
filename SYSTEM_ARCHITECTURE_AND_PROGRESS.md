@@ -8086,3 +8086,13 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Centered `.wrap-login100` (`justify-content: center; gap: 56px;`) while preserving existing authentication flow and avoiding any hardcoded personal user name/email/avatar on the public login screen.
 3. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
    - Rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.
+
+
+### Rule 218 (v3.7.119 - Polish: Option 3 Frosted-Glass Login Form Redesign for `Loginadmin.js` & `Loginemployee.js`):
+1. **Frosted-Glass Dark-Blue Login Card (`src/js/Loginadmin.js`, `src/js/Loginemployee.js`, `src/js/css/Login.css`)**:
+   - Replaced the white split card and laptop/logo illustration with the matching Option 3 frosted-glass dark-blue container (`rgba(255,255,255,0.08)`, `blur(20px)`, subtle white border and shadow).
+   - Added the exact Option 3 brand lockup at the top of both login forms (**`[GG Icon]` | `|` | stacked bold white `GG` + ice-blue `ERP` (`#93c5fd`)**, with **`FIELD OPERATION & WORKFORCE MANAGEMENT`** centered underneath) and a centered glowing circular user avatar emblem.
+   - Styled translucent pill inputs (`Username / Email`, `Password` with show/hide eye toggle on both forms, autofill-safe dark fill), `Remember Me` checkbox, bright blue `LOGIN` button, and centered `Forgot Password? Contact The Admin` footer.
+   - Preserved 100% of existing authentication logic, branch-selection modal, routes, and security rules untouched (zero hardcoded personal name/email/avatar).
+2. **Verification & Rebuilds (Version kept at `v3.7.119` / `versionCode 30819`)**:
+   - Passed `pre-build-check.js`, `security-check.js --auto-start`, and `regression-check.js --auto-start`; rebuilt Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.119.exe`, `.blockmap`, `latest.yml`), signed `playStore` bundle (`app-playStore-release.aab`), and signed `direct` APK (`GlobalGate-v3.7.119.apk` / `GlobalGate.apk`), synced via `scripts/sync-releases.js`, and pushed to `main`.

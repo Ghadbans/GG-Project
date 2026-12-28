@@ -19,95 +19,130 @@
 }
 
 .container-login100 {
-  width: 100%;  
+  width: 100%;
   min-height: 100vh;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   margin: 0;
-  padding: 15px;
-  background: #202a5a;
-  background: -webkit-linear-gradient(-135deg, #202a5a, #4158d0);
-  background: -o-linear-gradient(-135deg, #202a5a, #4158d0);
-  background: -moz-linear-gradient(-135deg, #202a5a, #4158d0);
-  background: linear-gradient(-135deg, #202a5a, #4158d0);
+  padding: 20px 16px;
+  background: #1b2452;
+  background: -webkit-linear-gradient(-135deg, #1b2452 0%, #253375 48%, #3044a8 100%);
+  background: linear-gradient(-135deg, #1b2452 0%, #253375 48%, #3044a8 100%);
 }
 
+/* Option 3 Frosted Glass Dark-Blue Login Card */
 .wrap-login100 {
-  width: 850px;
-  max-width: 96vw;
-  min-height: 480px;
-  background: #ffffff;
-  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  min-height: auto;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 56px;
-  padding: 56px 64px 44px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  padding: 44px 42px 34px;
+  box-shadow: 0 24px 60px rgba(7, 11, 35, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   position: relative;
+  color: #ffffff;
 }
 
-.login100-pic {
-  width: 316px;
+.wrap-login100 .brand-header-block {
+  margin: 0 auto 22px;
+}
+
+.login-avatar-ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 22px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(147, 197, 253, 0.24), rgba(59, 130, 246, 0.18));
+  border: 2px solid rgba(147, 197, 253, 0.65);
+  box-shadow: 0 0 0 5px rgba(147, 197, 253, 0.12), 0 8px 20px rgba(7, 11, 35, 0.35);
+  color: #f8fafc;
 }
 
-.login100-pic img {
-  max-width: 100%;
-  height: auto;
+.login-avatar-ring svg {
+  font-size: 38px !important;
+  color: #f8fafc;
 }
 
 .btnBack {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  border: none;
+  top: 16px;
+  right: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   cursor: pointer;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ef4444;
-  padding: 6px;
+  color: rgba(248, 250, 252, 0.85);
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 50%;
   transition: all 0.2s ease;
 }
 
 .btnBack:hover {
-  background: #fee2e2;
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(248, 113, 113, 0.6);
+  color: #ffffff;
 }
 
 .btnBackIcon {
-  font-size: 2rem !important;
+  font-size: 1.25rem !important;
 }
 
 .login100-form {
-  width: 300px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 340px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   text-align: center;
+  margin: 0 auto;
 }
 
 .login100-form-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: #1e293b;
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.92);
   line-height: 1.2;
   text-align: center;
   width: 100%;
   display: block;
-  padding-bottom: 28px;
+  margin-bottom: 14px;
 }
 
-/* Input Fields */
+.login-error-banner {
+  color: #fecaca;
+  background-color: rgba(220, 38, 38, 0.24);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  text-align: center;
+  width: 100%;
+}
+
+/* Input Fields (Frosted Glass Pill) */
 .wrap-input100 {
   position: relative;
   width: 100%;
@@ -117,33 +152,47 @@
 .wrap-input100 input.input100,
 .wrap-input100 input[type='text'],
 .wrap-input100 input[type='password'] {
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 15px;
   line-height: 1.5;
-  color: #1e293b;
+  color: #ffffff;
   display: block;
-  border: 1.5px solid #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   width: 100% !important;
   max-width: 100% !important;
-  background: #f8fafc;
-  height: 50px;
-  border-radius: 25px;
-  padding: 0 45px 0 50px !important;
+  background: rgba(255, 255, 255, 0.10);
+  height: 48px;
+  border-radius: 24px;
+  padding: 0 46px 0 48px !important;
   outline: none;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+}
+
+.wrap-input100 input::placeholder {
+  color: rgba(226, 232, 240, 0.72);
 }
 
 .wrap-input100 input.input100:focus,
 .wrap-input100 input[type='text']:focus,
 .wrap-input100 input[type='password']:focus {
-  border-color: #30368a;
-  background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(48, 54, 138, 0.12);
+  border-color: #93c5fd;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.24);
+}
+
+/* Keep browser autofill readable on dark frosted inputs */
+.wrap-input100 input:-webkit-autofill,
+.wrap-input100 input:-webkit-autofill:hover,
+.wrap-input100 input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 40px #2b3c86 inset !important;
+  caret-color: #ffffff;
 }
 
 .focus-input100 {
   display: block;
   position: absolute;
-  border-radius: 25px;
+  border-radius: 24px;
   bottom: 0;
   left: 0;
   z-index: -1;
@@ -156,83 +205,136 @@
   display: flex;
   align-items: center;
   position: absolute;
-  border-radius: 25px;
+  border-radius: 24px;
   top: 0;
   bottom: 0;
   left: 0;
   right: 0;
   width: 100%;
   height: 100%;
-  padding: 0 16px 0 18px;
+  padding: 0 14px 0 17px;
   pointer-events: none;
-  color: #64748b;
+  color: rgba(226, 232, 240, 0.85);
   justify-content: space-between;
+}
+
+.symbol-input100 svg {
+  font-size: 20px !important;
 }
 
 .symbol-input100 button {
   pointer-events: auto !important;
   background: transparent !important;
   border: none !important;
-  color: #64748b !important;
+  color: rgba(226, 232, 240, 0.85) !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 4px !important;
+  transition: color 0.2s ease;
 }
 
-/* Submit Button */
+.symbol-input100 button:hover {
+  color: #ffffff !important;
+}
+
+.login-remember-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: -2px 0 8px 2px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(241, 245, 249, 0.92);
+}
+
+/* Submit Button (Bright Blue Pill) */
 .container-login100-form-btn {
   position: relative;
   width: 100%;
   display: flex;
   justify-content: center;
-  padding-top: 10px;
+  padding-top: 6px;
 }
 
 .login100-form-btn {
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 15px;
   font-weight: 700;
+  letter-spacing: 0.08em;
   line-height: 1.5;
   color: #ffffff;
   text-transform: uppercase;
   width: 100%;
-  height: 50px;
-  border-radius: 25px;
-  background: #202a5a;
+  height: 48px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   border: none;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 0 25px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 14px rgba(32, 42, 90, 0.35);
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
 }
 
 .login100-form-btn:hover {
-  background: #30368a;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(48, 54, 138, 0.4);
+  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.55);
 }
 
-.text-center {
-  padding: 16px 0 8px 0;
-  text-align: center;
+.login-footer-links {
+  width: 100%;
+  max-width: 340px;
+  margin: 18px auto 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
 }
 
 .txt1 {
   font-size: 13px;
   line-height: 1.5;
-  color: #64748b;
-  padding-right: 6px;
+  color: rgba(226, 232, 240, 0.78);
 }
 
 .txt2 {
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
-  color: #30368a;
+  color: #93c5fd;
+}
+
+.login-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-decoration: none;
+  padding: 7px 15px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: all 0.2s ease;
+}
+
+.login-download-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }
 
 /* ── STRICT MOBILE SCOPE (WIDTH < 900PX) ── */
@@ -250,7 +352,7 @@
   .container-login100 {
     width: 100% !important;
     min-height: 100vh !important;
-    padding: 20px 16px !important;
+    padding: 20px 14px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -261,122 +363,24 @@
 
   .wrap-login100 {
     width: 100% !important;
-    max-width: 360px !important;
-    height: auto !important;
-    min-height: auto !important;
-    padding: 32px 20px 24px 20px !important;
+    max-width: 380px !important;
+    padding: 40px 22px 28px !important;
     margin: 0 auto !important;
-    border-radius: 24px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    position: relative !important;
-    overflow: visible !important;
+    border-radius: 22px !important;
   }
 
-  .login100-pic {
-    width: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    margin-bottom: 8px !important;
+  .login-avatar-ring {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
   }
 
-  .login100-pic img {
-    height: 48px !important;
-    width: auto !important;
-    object-fit: contain !important;
-    margin: 0 auto !important;
-  }
-
-  .btnBack {
-    position: absolute !important;
-    top: 14px !important;
-    right: 14px !important;
-    margin: 0 !important;
-    background: #fee2e2 !important;
-    border-radius: 50% !important;
-    width: 36px !important;
-    height: 36px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border: none !important;
-    cursor: pointer !important;
-    color: #ef4444 !important;
-    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.15) !important;
-  }
-
-  .btnBackIcon {
-    font-size: 1.25rem !important;
-    color: #ef4444 !important;
+  .login-avatar-ring svg {
+    font-size: 34px !important;
   }
 
   .login100-form {
-    width: 100% !important;
     max-width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    margin: 0 auto !important;
-  }
-
-  .login100-form-title {
-    padding-bottom: 18px !important;
-    font-size: 22px !important;
-    font-weight: 800 !important;
-    color: #1e293b !important;
-    text-align: center !important;
-    width: 100% !important;
-  }
-
-  .wrap-input100 {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 0 14px 0 !important;
-    position: relative !important;
-  }
-
-  .wrap-input100 input.input100,
-  .wrap-input100 input[type='text'],
-  .wrap-input100 input[type='password'] {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 48px !important;
-    border-radius: 24px !important;
-    padding: 0 45px 0 48px !important;
-    font-size: 15px !important;
-  }
-
-  .container-login100-form-btn {
-    width: 100% !important;
-    max-width: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-    margin: 8px 0 0 0 !important;
-    padding: 0 !important;
-  }
-
-  .login100-form-btn {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 48px !important;
-    margin: 0 !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background: #202a5a !important;
-    color: #ffffff !important;
-    font-weight: 700 !important;
-    font-size: 15px !important;
-    border-radius: 24px !important;
-    border: none !important;
-    box-shadow: 0 4px 14px rgba(32, 42, 90, 0.35) !important;
   }
 }
 
