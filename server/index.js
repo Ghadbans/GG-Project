@@ -14,10 +14,12 @@ const { Server } = require('socket.io')
 // Security: cap every query at 60s server-side so one slow/abusive query cannot lock the database
 // (long enough for backups/exports, short enough to stop runaway scans).
 mongoose.set('maxTimeMS', 60000);
-// Rule 223: Register global multi-tenant Mongoose plugin BEFORE any model/route is loaded
+// Rule 223 & Rule 225: Register global multi-tenant & currency-snapshot Mongoose plugins BEFORE any model/route is loaded
 const { mongooseTenantPlugin } = require("./utils/mongooseTenantPlugin");
+const { currencySnapshotPlugin } = require("./utils/currencySnapshotPlugin");
 const { DEFAULT_TENANT_ID, getTenantRoomName, emitToTenant, runWithTenant } = require("./utils/tenantContext");
 mongoose.plugin(mongooseTenantPlugin);
+mongoose.plugin(currencySnapshotPlugin);
 let mongoInitDone = false;
 async function mongoDbConnection() {
   const mongoUri = process.env.MONGODB_URI || process.env.MONGO_URL || process.env.DATABASE_URL || "mongodb://127.0.0.1:27017/globalgatedb";
@@ -342,14 +344,14 @@ app.use('/endpoint/items', itemImageSearchRoutes);
 const zaynBridgeRoutes = require('./routes/zaynBridgeRoutes');
 app.use('/api/zayn-bridge', zaynBridgeRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.123', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.124', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
 });
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.123]'));
-app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.123', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
+app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.124]'));
+app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.124', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
 
 // SECURITY GUARD FOR INTERNAL INIT & DEBUG ROUTES
 // Key comes ONLY from env (ADMIN_SETUP_KEY, else SECRET_KEY). No hardcoded fallback; timing-safe compare.

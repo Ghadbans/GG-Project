@@ -100,6 +100,27 @@ const companyProfileSchema = new Schema({
       accountName: { type: String, trim: true, default: '' },
       accountNumber: { type: String, trim: true, default: '' }
     }],
+    // Rule 225 (SaaS Phase 1C): Per-Tenant Dynamic Dual Currency Configuration
+    currencyConfig: {
+      enableDualCurrency: { type: Boolean, default: true },
+      primary: {
+        code: { type: String, trim: true, uppercase: true, default: 'USD' },
+        symbol: { type: String, trim: true, default: '$' },
+        position: { type: String, enum: ['before', 'after'], default: 'before' },
+        decimals: { type: Number, min: 0, max: 4, default: 2 }
+      },
+      secondary: {
+        code: { type: String, trim: true, uppercase: true, default: 'CDF' },
+        symbol: { type: String, trim: true, default: 'FC' },
+        position: { type: String, enum: ['before', 'after'], default: 'before' },
+        decimals: { type: Number, min: 0, max: 4, default: 0 }
+      },
+      rateLabels: {
+        dailyRateLabel: { type: String, trim: true, default: "Today's Rate" },
+        posRateLabel: { type: String, trim: true, default: 'POS Rate' },
+        paymentRateLabel: { type: String, trim: true, default: 'Paying Rate' }
+      }
+    },
     layoutConfig: {
       type: Schema.Types.Mixed,
       default: {}

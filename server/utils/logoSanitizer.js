@@ -76,6 +76,33 @@ function sanitizeMobileMoneyDetails(list) {
     .filter((item) => item.provider || item.accountNumber);
 }
 
+function sanitizeCurrencyEntry(entry, fallback) {
+  const src = entry && typeof entry === 'object' ? entry : {};
+  const code = String(src.code || fallback.code).trim().toUpperCase().slice(0, 8) || fallback.code;
+  const symbol = String(src.symbol || fallback.symbol).trim().slice(0, 8) || fallback.symbol;
+  const position = String(src.position || fallback.position).trim().toLowerCase() === 'after' ? 'after' : 'before';
+  const decNum = Number(src.decimals);
+  const decimals = Number.isFinite(decNum) ? Math.min(4, Math.max(0, Math.round(decNum))) : fallback.decimals;
+  return { code, symbol, position, decimals };
+}
+
+function sanitizeCurrencyConfig(raw) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const primary = sanitizeCurrencyEntry(raw.primary, { code: 'USD', symbol: '$', position: 'before', decimals: 2 });
+  const secondary = sanitizeCurrencyEntry(raw.secondary, { code: 'CDF', symbol: 'FC', position: 'before', decimals: 0 });
+  const labels = raw.rateLabels && typeof raw.rateLabels === 'object' ? raw.rateLabels : {};
+  return {
+    enableDualCurrency: raw.enableDualCurrency !== false,
+    primary,
+    secondary,
+    rateLabels: {
+      dailyRateLabel: String(labels.dailyRateLabel || "Today's Rate").trim().slice(0, 40) || "Today's Rate",
+      posRateLabel: String(labels.posRateLabel || 'POS Rate').trim().slice(0, 40) || 'POS Rate',
+      paymentRateLabel: String(labels.paymentRateLabel || 'Paying Rate').trim().slice(0, 40) || 'Paying Rate',
+    },
+  };
+}
+
 function sanitizeCompanyProfilePayload(body = {}) {
   if (!body || typeof body !== 'object') return {};
   const cleaned = { ...body };
@@ -95,6 +122,11 @@ function sanitizeCompanyProfilePayload(body = {}) {
 
   if (Object.prototype.hasOwnProperty.call(cleaned, 'mobileMoneyDetails')) {
     cleaned.mobileMoneyDetails = sanitizeMobileMoneyDetails(cleaned.mobileMoneyDetails);
+  }
+
+  if (Object.prototype.hasOwnProperty.call(cleaned, 'currencyConfig')) {
+    const safeCurr = sanitizeCurrencyConfig(cleaned.currencyConfig);
+    if (safeCurr) cleaned.currencyConfig = safeCurr;
   }
 
   if (Object.prototype.hasOwnProperty.call(cleaned, 'phones') && Array.isArray(cleaned.phones)) {
@@ -144,6 +176,7 @@ module.exports = {
   sanitizeRegistrationFields,
   sanitizeTaxConfig,
   sanitizeMobileMoneyDetails,
+  sanitizeCurrencyConfig,
   sanitizeCompanyProfilePayload,
   sanitizeCompanyProfileDoc,
 };

@@ -1,6 +1,7 @@
 const path = require('path');
 const fs = require('fs');
 const PDFDocument = require('pdfkit');
+const { normalizeCurrencyConfig, formatMoneyServer } = require('../utils/currencyUtils');
 let PdfLibDocument = null;
 try {
   ({ PDFDocument: PdfLibDocument } = require('pdf-lib'));
@@ -29,13 +30,8 @@ const DEFAULT_COMPANY_INFO = {
   logoBuffer: null,
 };
 
-function formatCurrency(val, currency = 'USD') {
-  const num = Number(val || 0);
-  const formatted = num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  if (String(currency || '').trim().toUpperCase() === 'FC' || String(currency || '').trim().toUpperCase() === 'CDF') {
-    return `FC ${formatted}`;
-  }
-  return '$' + formatted;
+function formatCurrency(val, currency = 'USD', currencyConfig = null) {
+  return formatMoneyServer(val, currency, currencyConfig);
 }
 
 function safeString(val, fallback = '') {
@@ -144,6 +140,7 @@ function resolveCompanyHeaderInfo(record) {
     natIdLine: formatNatIdLine(source?.natId),
     registrationLines: resolveRegistrationLinesForPdf(source),
     taxConfig: taxCfg,
+    currencyConfig: normalizeCurrencyConfig(source?.currencyConfig),
     address: safeString(source?.address, '').toUpperCase(),
     province: safeString(source?.province, '').toUpperCase(),
     country: safeString(source?.country, '').toUpperCase(),
@@ -198,7 +195,9 @@ function resolveCustomerDisplay(cust, fallbackAddress = 'DRC CONGO, KOLWEZI') {
  */
 function buildDocumentPdfModel(record, docType = 'invoice') {
   const isQuote = String(docType || '').toLowerCase() === 'quotation';
-  const currency = safeString(record?.currency, 'USD').toUpperCase();
+  const tenantCurrCfg = normalizeCurrencyConfig(record?._companyProfile?.currencyConfig);
+  // Honor immutable transaction snapshot (currencyCode) first, then legacy currency, then tenant primary
+  const currency = safeString(record?.currencyCode || record?.currency, tenantCurrCfg.primary.code).toUpperCase();
   const { custName, custAddress, custCity } = resolveCustomerDisplay(record?.customerName);
 
   const docNum = isQuote
@@ -821,7 +820,7 @@ async function generateInvoiceOrQuotationPdfBuffer(record, docType = 'invoice') 
         if (it.isLaborFees) {
           doc.text('LABOR FEES', cols.item[0], currentY + 4.5, { width: cols.qty[0] - cols.item[0] - 6 });
           doc.text(it.qtyLabel, cols.qty[0], currentY + 4.5, { width: cols.qty[1], align: 'right', lineBreak: false });
-          doc.text(formatCurrency(it.rate, currency), cols.rate[0], currentY + 4.5, { width: cols.rate[1], align: 'right', lineBreak: false });
+          doc.text(formatCurrency(it.rate, currency, companyInfo.currencyConfig), cols.rate[0], currentY + 4.5, { width: cols.rate[1], align: 'right', lineBreak: false });
           if (showDiscount && cols.disc) {
             doc.text(it.discountLabel, cols.disc[0], currentY + 4.5, { width: cols.disc[1], align: 'right', lineBreak: false });
           }
@@ -831,12 +830,12 @@ async function generateInvoiceOrQuotationPdfBuffer(record, docType = 'invoice') 
             doc.text(it.displayDesc, cols.desc[0], currentY + 4.5, { width: cols.desc[1] });
           }
           doc.text(it.qtyLabel, cols.qty[0], currentY + 4.5, { width: cols.qty[1], align: 'right', lineBreak: false });
-          doc.text(formatCurrency(it.rate, currency), cols.rate[0], currentY + 4.5, { width: cols.rate[1], align: 'right', lineBreak: false });
+          doc.text(formatCurrency(it.rate, currency, companyInfo.currencyConfig), cols.rate[0], currentY + 4.5, { width: cols.rate[1], align: 'right', lineBreak: false });
           if (showDiscount && cols.disc) {
             doc.text(it.discountLabel, cols.disc[0], currentY + 4.5, { width: cols.disc[1], align: 'right', lineBreak: false });
           }
         }
-        doc.font('Helvetica-Bold').text(formatCurrency(it.lineTotal, currency), cols.total[0], currentY + 4.5, { width: cols.total[1], align: 'right', lineBreak: false });
+        doc.font('Helvetica-Bold').text(formatCurrency(it.lineTotal, currency, companyInfo.currencyConfig), cols.total[0], currentY + 4.5, { width: cols.total[1], align: 'right', lineBreak: false });
 
         currentY += rowH;
       });
@@ -879,16 +878,17 @@ async function generateInvoiceOrQuotationPdfBuffer(record, docType = 'invoice') 
       const taxLabel = companyInfo?.taxConfig?.label || 'TVA';
       const taxRate = Number.isFinite(Number(companyInfo?.taxConfig?.defaultRate)) ? Number(companyInfo.taxConfig.defaultRate) : 16;
       const taxModeLabel = companyInfo?.taxConfig?.defaultMode === 'included' ? 'TAX INCLUDED' : 'TAX EXCLUDED';
-      drawSummaryRow(`SUB TOTAL (${taxModeLabel})`, formatCurrency(subTotal, currency));
-      if (hasTva && tax > 0) drawSummaryRow(`${taxLabel} (${taxRate}%)`, formatCurrency(tax, currency));
-      if (shipping > 0) drawSummaryRow('SHIPPING', formatCurrency(shipping, currency));
-      if (adjustmentNumber !== 0) drawSummaryRow(adjustmentLabel, formatCurrency(adjustmentNumber, currency));
-      drawSummaryRow('TOTAL', formatCurrency(totalInvoice, currency), true, '#0f172a');
-      if (!isQuote && paid > 0) drawSummaryRow('AMOUNT PAID', formatCurrency(paid, currency));
+      const cCfg = companyInfo.currencyConfig;
+      drawSummaryRow(`SUB TOTAL (${taxModeLabel})`, formatCurrency(subTotal, currency, cCfg));
+      if (hasTva && tax > 0) drawSummaryRow(`${taxLabel} (${taxRate}%)`, formatCurrency(tax, currency, cCfg));
+      if (shipping > 0) drawSummaryRow('SHIPPING', formatCurrency(shipping, currency, cCfg));
+      if (adjustmentNumber !== 0) drawSummaryRow(adjustmentLabel, formatCurrency(adjustmentNumber, currency, cCfg));
+      drawSummaryRow('TOTAL', formatCurrency(totalInvoice, currency, cCfg), true, '#0f172a');
+      if (!isQuote && paid > 0) drawSummaryRow('AMOUNT PAID', formatCurrency(paid, currency, cCfg));
 
       doc.rect(sBoxX + 15, sY, 212, 0.8).fill('#cbd5e1');
       sY += 4;
-      drawSummaryRow('BALANCE DUE', formatCurrency(balanceDue, currency), true, '#093170');
+      drawSummaryRow('BALANCE DUE', formatCurrency(balanceDue, currency, cCfg), true, '#093170');
 
       currentY = Math.max(sY + 3, sumY + 36);
       doc.rect(32, currentY, 533, wordsH).fillAndStroke('#f8fafc', '#e2e8f0');
@@ -1077,11 +1077,18 @@ async function generatePaymentPdfBuffer(payment) {
         doc.fillColor('#0f172a').font('Helvetica-Bold').text(val, 470, y + 4, { width: 92, align: 'right', lineBreak: false });
         y += 18;
       };
-      drawSummaryLine('AMOUNT RECEIVED', formatCurrency(amtUsd));
-      drawSummaryLine('AMOUNT PAID FC', `FC ${amtFc.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
-      drawSummaryLine('AMOUNT PAID $', formatCurrency(amtUsd));
-      drawSummaryLine('TOTAL PAID USD', formatCurrency(totalPaidUsd));
-      drawSummaryLine('CREDIT', formatCurrency(creditVal));
+      const pCfg = companyInfo.currencyConfig;
+      const payPrimCode = safeString(payment.currencyCode || payment.currency, pCfg.primary.code).toUpperCase();
+      const paySecCode = safeString(payment.secondaryCurrencyCode, pCfg.secondary.code).toUpperCase();
+      const payPrimSym = pCfg.primary.symbol || '$';
+      const paySecSym = pCfg.secondary.symbol || 'FC';
+      drawSummaryLine('AMOUNT RECEIVED', formatCurrency(amtUsd, payPrimCode, pCfg));
+      if (amtFc > 0 || pCfg.enableDualCurrency) {
+        drawSummaryLine(`AMOUNT PAID ${paySecSym}`, formatCurrency(amtFc, paySecCode, pCfg));
+      }
+      drawSummaryLine(`AMOUNT PAID ${payPrimSym}`, formatCurrency(amtUsd, payPrimCode, pCfg));
+      drawSummaryLine(`TOTAL PAID ${payPrimCode}`, formatCurrency(totalPaidUsd, payPrimCode, pCfg));
+      drawSummaryLine('CREDIT', formatCurrency(creditVal, payPrimCode, pCfg));
 
       y += 10;
       drawBankDetailsBlock(doc, y, companyInfo);

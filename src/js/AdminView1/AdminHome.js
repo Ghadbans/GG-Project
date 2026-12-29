@@ -21,6 +21,7 @@ import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
+import useCurrencyConfig from '../hooks/useCurrencyConfig';
 import Loader from '../component/Loader';
 import { useNavigate, NavLink } from 'react-router-dom';
 import { isNativeMobile, useIsMobile } from '../utils/isMobile';
@@ -156,6 +157,7 @@ const xLabels = [
 function AdminHome() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
+  const { primary, rateLabels, formatSecondary } = useCurrencyConfig();
 
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
@@ -2956,7 +2958,7 @@ function AdminHome() {
                             <h2>Welcome {user.data.userName}</h2>
                             <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
                               <section style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                <h2> Today's Rate: $ 1 = FC {systemRate} </h2>
+                                <h2> {rateLabels.dailyRateLabel}: {primary.symbol} 1 = {formatSecondary(systemRate)} </h2>
                                 <CurrencyExchangeIcon />
                               </section>
                             </div>

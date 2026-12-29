@@ -8,6 +8,7 @@ const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../uti
 const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require("../utils/historyUtils");
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const { sanitizeCompanyProfilePayload, sanitizeCompanyProfileDoc } = require("../utils/logoSanitizer");
+const { invalidateCurrencyConfigCache } = require("../utils/currencySnapshotPlugin");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -1362,6 +1363,48 @@ Route.route("/companyProfile/localization-tax").put(requireCEOOrAdmin, async (re
     return res.json({
       data: sanitizeCompanyProfileDoc(updated),
       msg: "Localization & Tax settings saved.",
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Update Per-Tenant Dynamic Dual Currency Configuration (Rule 225 / SaaS Phase 1C)
+Route.route("/companyProfile/currency-config").put(requireCEOOrAdmin, async (req, res, next) => {
+  try {
+    const rawConfig = req.body?.currencyConfig || req.body || {};
+    const safePayload = sanitizeCompanyProfilePayload({ currencyConfig: rawConfig });
+    const currencyConfig = safePayload.currencyConfig;
+    if (!currencyConfig) {
+      return res.status(400).json({ message: "Valid currencyConfig is required", status: 400 });
+    }
+
+    const existing = await companyProfileSchema.findOne({});
+    if (!existing) {
+      const created = await companyProfileSchema.create({
+        companyName: req.tenant?.companyName || 'Company Profile',
+        branchId: 'HQ',
+        currencyConfig,
+      });
+      return res.json({
+        data: sanitizeCompanyProfileDoc(created),
+        currencyConfig: created.currencyConfig,
+        msg: "Currency configuration saved.",
+        status: 200,
+      });
+    }
+
+    const updated = await companyProfileSchema.findByIdAndUpdate(
+      existing._id,
+      { $set: { currencyConfig } },
+      { new: true }
+    );
+    invalidateCurrencyConfigCache(req.tenantId);
+    return res.json({
+      data: sanitizeCompanyProfileDoc(updated),
+      currencyConfig: updated?.currencyConfig || currencyConfig,
+      msg: "Currency configuration saved.",
       status: 200,
     });
   } catch (err) {

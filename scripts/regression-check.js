@@ -5141,6 +5141,78 @@ async function runTests() {
     );
   }
 
+  // Group 2bv: Rule 225 — Sub-Phase 1C Dynamic Dual Currency & Historical Transaction Snapshots
+  console.log('\n[Group 2bv: Rule 225 — Dynamic Dual Currency & Historical Transaction Snapshots]');
+  {
+    const currUtils225 = require('../server/utils/currencyUtils');
+    const snapPlug225 = require('../server/utils/currencySnapshotPlugin');
+    const logoSan225 = require('../server/utils/logoSanitizer');
+    const pdfGen225 = require('../server/services/invoicePdfGenerator');
+
+    // 1. Dynamic formatting across international currency configs (position before/after, 0 vs 2 decimals)
+    const lbCfg = logoSan225.sanitizeCurrencyConfig({
+      enableDualCurrency: true,
+      primary: { code: 'USD', symbol: '$', position: 'before', decimals: 2 },
+      secondary: { code: 'LBP', symbol: 'LBP', position: 'after', decimals: 0 },
+      rateLabels: { dailyRateLabel: 'Market Rate', posRateLabel: 'POS Rate', paymentRateLabel: 'Payment Rate' },
+    });
+    const euCfg = logoSan225.sanitizeCurrencyConfig({
+      enableDualCurrency: true,
+      primary: { code: 'EUR', symbol: '€', position: 'after', decimals: 2 },
+      secondary: { code: 'XAF', symbol: 'FCFA', position: 'after', decimals: 0 },
+    });
+    assert(
+      currUtils225.formatMoneyServer(1250.5, 'USD', lbCfg) === '$1,250.50' &&
+        currUtils225.formatMoneyServer(89500, 'LBP', lbCfg) === '89,500 LBP' &&
+        currUtils225.formatMoneyServer(450, 'EUR', euCfg) === '450.00 €' &&
+        currUtils225.formatMoneyServer(655000, 'XAF', euCfg) === '655,000 FCFA',
+      'currencyUtils formats primary & secondary currencies accurately across before/after positions and 0/2 decimals'
+    );
+
+    // 2. Historical transaction snapshot immutability: saved USD invoice stays USD even if tenant switches to EUR
+    const histModel = pdfGen225.buildDocumentPdfModel({
+      invoiceNumber: 9001,
+      currencyCode: 'USD',
+      exchangeRateUsed: 2850,
+      _companyProfile: { companyName: 'EURO TEST', currencyConfig: euCfg },
+      customerName: { Customer: 'CLIENT A' },
+      items: [{ itemName: { itemName: 'PART' }, itemQty: 1, itemRate: 100, itemAmount: 100 }],
+      subTotal: 100,
+      totalInvoice: 100,
+      balanceDue: 100,
+    }, 'invoice');
+    assert(
+      histModel.currency === 'USD',
+      'Historical saved transaction retains its immutable currencyCode snapshot (USD) even after tenant switches primary currency to EUR'
+    );
+
+    // 3. currencySnapshotPlugin injects snapshot fields onto transactional schemas and skips non-transactional ones
+    const txSchema = new mongoose.Schema({ amount: Number }, { collection: 'invoice' });
+    snapPlug225.currencySnapshotPlugin(txSchema);
+    const nonTxSchema = new mongoose.Schema({ name: String }, { collection: 'department' });
+    snapPlug225.currencySnapshotPlugin(nonTxSchema);
+    assert(
+      Boolean(txSchema.path('currencyCode')) &&
+        Boolean(txSchema.path('secondaryCurrencyCode')) &&
+        Boolean(txSchema.path('exchangeRateUsed')) &&
+        !nonTxSchema.path('currencyCode'),
+      'currencySnapshotPlugin adds currencyCode/secondaryCurrencyCode/exchangeRateUsed to transactional collections only'
+    );
+
+    // 4. Frontend currency utilities, hook, CurrencyConfigManager & RateViewAdmin wiring exist
+    const rateViewSrc225 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/RateViewAdmin.js'), 'utf8');
+    const adminHomeSrc225 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/AdminHome.js'), 'utf8');
+    assert(
+      fs.existsSync(path.join(__dirname, '../src/js/utils/currencyUtils.js')) &&
+        fs.existsSync(path.join(__dirname, '../src/js/hooks/useCurrencyConfig.js')) &&
+        fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/CurrencyConfigManager.js')) &&
+        rateViewSrc225.includes('CurrencyConfigManager') &&
+        rateViewSrc225.includes('rateLabels.dailyRateLabel') &&
+        adminHomeSrc225.includes('rateLabels.dailyRateLabel'),
+      'Frontend CurrencyConfigManager, useCurrencyConfig hook, RateViewAdmin & AdminHome wire dynamic dual currency'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

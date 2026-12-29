@@ -1,4 +1,25 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2993],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[8791],{
+
+/***/ 98984
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
+}), 'Save');
+
+/***/ },
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -140,7 +161,7 @@
 
 /***/ },
 
-/***/ 32993
+/***/ 28791
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -2447,6 +2468,428 @@ function PosTerminalsManager(_ref) {
   }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Terminal')))))));
 }
 /* harmony default export */ const SettingsView_PosTerminalsManager = (PosTerminalsManager);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Save.js
+var Save = __webpack_require__(98984);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CurrencyExchange.js
+var CurrencyExchange = __webpack_require__(67775);
+// EXTERNAL MODULE: ./src/js/hooks/useCurrencyConfig.js
+var useCurrencyConfig = __webpack_require__(77389);
+// EXTERNAL MODULE: ./src/js/hooks/useCompanyProfile.js
+var useCompanyProfile = __webpack_require__(86200);
+// EXTERNAL MODULE: ./src/js/utils/currencyUtils.js
+var currencyUtils = __webpack_require__(95662);
+;// ./src/js/AdminView1/PageView/SettingsView/CurrencyConfigManager.js
+function CurrencyConfigManager_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function CurrencyConfigManager_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { CurrencyConfigManager_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { CurrencyConfigManager_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function CurrencyConfigManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function CurrencyConfigManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? CurrencyConfigManager_ownKeys(Object(t), !0).forEach(function (r) { CurrencyConfigManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : CurrencyConfigManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function CurrencyConfigManager_defineProperty(e, r, t) { return (r = CurrencyConfigManager_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function CurrencyConfigManager_toPropertyKey(t) { var i = CurrencyConfigManager_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function CurrencyConfigManager_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function CurrencyConfigManager_slicedToArray(r, e) { return CurrencyConfigManager_arrayWithHoles(r) || CurrencyConfigManager_iterableToArrayLimit(r, e) || CurrencyConfigManager_unsupportedIterableToArray(r, e) || CurrencyConfigManager_nonIterableRest(); }
+function CurrencyConfigManager_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function CurrencyConfigManager_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return CurrencyConfigManager_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? CurrencyConfigManager_arrayLikeToArray(r, a) : void 0; } }
+function CurrencyConfigManager_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function CurrencyConfigManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function CurrencyConfigManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+function CurrencyConfigManager() {
+  var _form$primary, _form$primary2, _form$primary3, _form$primary$decimal, _form$primary4, _form$secondary, _form$secondary2, _form$secondary3, _form$secondary$decim, _form$secondary4, _form$rateLabels, _form$rateLabels2, _form$rateLabels3;
+  var _useCurrencyConfig = (0,useCurrencyConfig/* default */.A)(),
+    currencyConfig = _useCurrencyConfig.currencyConfig,
+    refetch = _useCurrencyConfig.refetch;
+  var _useState = (0,react.useState)(currencyConfig),
+    _useState2 = CurrencyConfigManager_slicedToArray(_useState, 2),
+    form = _useState2[0],
+    setForm = _useState2[1];
+  var _useState3 = (0,react.useState)(false),
+    _useState4 = CurrencyConfigManager_slicedToArray(_useState3, 2),
+    saving = _useState4[0],
+    setSaving = _useState4[1];
+  (0,react.useEffect)(() => {
+    setForm(currencyConfig);
+  }, [currencyConfig]);
+  var updatePrimary = (key, val) => {
+    setForm(prev => CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev), {}, {
+      primary: CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev.primary), {}, {
+        [key]: val
+      })
+    }));
+  };
+  var updateSecondary = (key, val) => {
+    setForm(prev => CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev), {}, {
+      secondary: CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev.secondary), {}, {
+        [key]: val
+      })
+    }));
+  };
+  var updateRateLabel = (key, val) => {
+    setForm(prev => CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev), {}, {
+      rateLabels: CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev.rateLabels), {}, {
+        [key]: val
+      })
+    }));
+  };
+  var applyPreset = preset => {
+    setForm(CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, preset.config), {}, {
+      primary: CurrencyConfigManager_objectSpread({}, preset.config.primary),
+      secondary: CurrencyConfigManager_objectSpread({}, preset.config.secondary),
+      rateLabels: CurrencyConfigManager_objectSpread({}, preset.config.rateLabels)
+    }));
+    react_toastify_esm/* toast */.oR.info("Applied ".concat(preset.label, " preset. Click Save Currency Settings to apply."));
+  };
+  var handleSave = /*#__PURE__*/function () {
+    var _ref = CurrencyConfigManager_asyncToGenerator(function* () {
+      setSaving(true);
+      try {
+        var _res$data;
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/companyProfile/currency-config"), {
+          currencyConfig: form
+        });
+        var savedDoc = (res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || null;
+        react_toastify_esm/* toast */.oR.success('Currency configuration saved! Historical records remain unchanged.');
+        (0,useCompanyProfile/* broadcastCompanyProfileUpdated */.Nd)(savedDoc);
+        if (typeof refetch === 'function') refetch(true);
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save currency configuration.');
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleSave() {
+      return _ref.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      mb: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0',
+      bgcolor: '#ffffff'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: 1,
+      mb: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(CurrencyExchange/* default */.A, {
+    sx: {
+      color: '#30368a',
+      fontSize: 22
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    color: "#0f172a"
+  }, "Company Currency Configuration (Primary & Secondary)")), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: Boolean(form.enableDualCurrency),
+      onChange: e => setForm(prev => CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, prev), {}, {
+        enableDualCurrency: e.target.checked
+      })),
+      color: "primary"
+    }),
+    label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      fontWeight: 600
+    }, "Enable Dual Currency")
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 0.75,
+      mb: 2
+    }
+  }, currencyUtils/* CURRENCY_PRESETS */.l6.map(preset => /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    key: preset.id,
+    size: "small",
+    label: preset.label,
+    variant: "outlined",
+    onClick: () => applyPreset(preset),
+    sx: {
+      fontWeight: 600,
+      borderColor: '#cbd5e1',
+      '&:hover': {
+        bgcolor: '#eef2ff',
+        borderColor: '#30368a',
+        color: '#30368a'
+      }
+    }
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 6
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 1.75,
+      borderRadius: 2,
+      bgcolor: '#f8fafc',
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      mb: 1.25
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 800,
+    color: "#30368a",
+    sx: {
+      textTransform: 'uppercase'
+    }
+  }, "Primary Currency"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Preview: ".concat((0,currencyUtils/* formatPrimaryAmount */.gJ)(1250.5, form)),
+    sx: {
+      bgcolor: '#eef2ff',
+      color: '#30368a',
+      fontWeight: 700
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.25
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Code",
+    placeholder: "USD",
+    value: ((_form$primary = form.primary) === null || _form$primary === void 0 ? void 0 : _form$primary.code) || '',
+    onChange: e => updatePrimary('code', e.target.value.toUpperCase())
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Symbol",
+    placeholder: "$",
+    value: ((_form$primary2 = form.primary) === null || _form$primary2 === void 0 ? void 0 : _form$primary2.symbol) || '',
+    onChange: e => updatePrimary('symbol', e.target.value)
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    label: "Position",
+    value: ((_form$primary3 = form.primary) === null || _form$primary3 === void 0 ? void 0 : _form$primary3.position) || 'before',
+    onChange: e => updatePrimary('position', e.target.value)
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "before"
+  }, "Before ($100)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "after"
+  }, "After (100 \u20AC)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    label: "Decimals",
+    value: (_form$primary$decimal = (_form$primary4 = form.primary) === null || _form$primary4 === void 0 ? void 0 : _form$primary4.decimals) !== null && _form$primary$decimal !== void 0 ? _form$primary$decimal : 2,
+    onChange: e => updatePrimary('decimals', Number(e.target.value))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: 0
+  }, "0"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: 2
+  }, "2"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: 3
+  }, "3")))))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 6
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 1.75,
+      borderRadius: 2,
+      bgcolor: '#f8fafc',
+      border: '1px solid #e2e8f0',
+      opacity: form.enableDualCurrency ? 1 : 0.55
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      mb: 1.25
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 800,
+    color: "#0f766e",
+    sx: {
+      textTransform: 'uppercase'
+    }
+  }, "Secondary Currency"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Preview: ".concat((0,currencyUtils/* formatSecondaryAmount */.c9)(2850000, form)),
+    sx: {
+      bgcolor: '#ecfdf5',
+      color: '#0f766e',
+      fontWeight: 700
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.25
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    disabled: !form.enableDualCurrency,
+    label: "Code",
+    placeholder: "CDF",
+    value: ((_form$secondary = form.secondary) === null || _form$secondary === void 0 ? void 0 : _form$secondary.code) || '',
+    onChange: e => updateSecondary('code', e.target.value.toUpperCase())
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    disabled: !form.enableDualCurrency,
+    label: "Symbol",
+    placeholder: "FC",
+    value: ((_form$secondary2 = form.secondary) === null || _form$secondary2 === void 0 ? void 0 : _form$secondary2.symbol) || '',
+    onChange: e => updateSecondary('symbol', e.target.value)
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    disabled: !form.enableDualCurrency,
+    label: "Position",
+    value: ((_form$secondary3 = form.secondary) === null || _form$secondary3 === void 0 ? void 0 : _form$secondary3.position) || 'before',
+    onChange: e => updateSecondary('position', e.target.value)
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "before"
+  }, "Before (FC 100)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "after"
+  }, "After (100 LBP)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    disabled: !form.enableDualCurrency,
+    label: "Decimals",
+    value: (_form$secondary$decim = (_form$secondary4 = form.secondary) === null || _form$secondary4 === void 0 ? void 0 : _form$secondary4.decimals) !== null && _form$secondary$decim !== void 0 ? _form$secondary$decim : 0,
+    onChange: e => updateSecondary('decimals', Number(e.target.value))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: 0
+  }, "0 (FC / LBP)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: 2
+  }, "2 (EUR / USD)"))))))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 1.75
+    }
+  }), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5,
+    alignItems: "center"
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Daily Rate Label",
+    value: ((_form$rateLabels = form.rateLabels) === null || _form$rateLabels === void 0 ? void 0 : _form$rateLabels.dailyRateLabel) || '',
+    onChange: e => updateRateLabel('dailyRateLabel', e.target.value)
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "POS Rate Label",
+    value: ((_form$rateLabels2 = form.rateLabels) === null || _form$rateLabels2 === void 0 ? void 0 : _form$rateLabels2.posRateLabel) || '',
+    onChange: e => updateRateLabel('posRateLabel', e.target.value)
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Payment Rate Label",
+    value: ((_form$rateLabels3 = form.rateLabels) === null || _form$rateLabels3 === void 0 ? void 0 : _form$rateLabels3.paymentRateLabel) || '',
+    onChange: e => updateRateLabel('paymentRateLabel', e.target.value)
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3,
+    sx: {
+      display: 'flex',
+      justifyContent: 'flex-end'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    startIcon: saving ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+      size: 16,
+      color: "inherit"
+    }) : /*#__PURE__*/react.createElement(Save/* default */.A, null),
+    disabled: saving,
+    onClick: handleSave,
+    sx: {
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      },
+      textTransform: 'none',
+      fontWeight: 700,
+      borderRadius: 2
+    }
+  }, saving ? 'Saving...' : 'Save Currency Settings'))));
+}
 // EXTERNAL MODULE: ./src/js/utils/isMobile.js
 var utils_isMobile = __webpack_require__(2650);
 ;// ./src/js/AdminView1/RateViewAdmin.js
@@ -2469,6 +2912,8 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
+
 
 
 
@@ -2611,6 +3056,11 @@ var RateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
 function RateViewAdmin() {
   var _user$data4, _user$data5, _user$data6, _user$data7, _user$data8;
   var navigate = (0,dist/* useNavigate */.Zp)();
+  var _useCurrencyConfig = (0,useCurrencyConfig/* default */.A)(),
+    primary = _useCurrencyConfig.primary,
+    secondary = _useCurrencyConfig.secondary,
+    rateLabels = _useCurrencyConfig.rateLabels,
+    formatSecondary = _useCurrencyConfig.formatSecondary;
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
   var isMobile = (0,utils_isMobile/* useIsMobile */.al)();
@@ -3103,6 +3553,12 @@ function RateViewAdmin() {
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
+    style: {
+      textAlign: 'left'
+    }
+  }, /*#__PURE__*/react.createElement(CurrencyConfigManager, null)), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
     md: 6
   }, /*#__PURE__*/react.createElement(Card/* default */.A, {
     sx: {
@@ -3121,9 +3577,9 @@ function RateViewAdmin() {
     style: {
       textAlign: 'center'
     }
-  }, "Today's Rate"))), /*#__PURE__*/react.createElement("tbody", null, rate.map(row => /*#__PURE__*/react.createElement("tr", {
+  }, rateLabels.dailyRateLabel, " (", primary.code, " / ", secondary.code, ")"))), /*#__PURE__*/react.createElement("tbody", null, rate.map(row => /*#__PURE__*/react.createElement("tr", {
     key: row._id
-  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.rate), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, primary.symbol), " 1"), /*#__PURE__*/react.createElement("td", null, formatSecondary(row.rate)), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
     title: "Edit"
   }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     onClick: () => handleOpenUpdate(row._id)
@@ -3148,9 +3604,9 @@ function RateViewAdmin() {
     style: {
       textAlign: 'center'
     }
-  }, "POS Rate"))), /*#__PURE__*/react.createElement("tbody", null, rateReturned === null || rateReturned === void 0 ? void 0 : rateReturned.map(row => /*#__PURE__*/react.createElement("tr", {
+  }, rateLabels.posRateLabel, " (", primary.code, " / ", secondary.code, ")"))), /*#__PURE__*/react.createElement("tbody", null, rateReturned === null || rateReturned === void 0 ? void 0 : rateReturned.map(row => /*#__PURE__*/react.createElement("tr", {
     key: row._id
-  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.rateR), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, primary.symbol), " 1"), /*#__PURE__*/react.createElement("td", null, formatSecondary(row.rateR)), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
     title: "Edit"
   }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     onClick: () => handleOpenUpdateReturn(row._id)
@@ -3174,9 +3630,9 @@ function RateViewAdmin() {
     style: {
       textAlign: 'center'
     }
-  }, "Paying Rate"))), /*#__PURE__*/react.createElement("tbody", null, PayRate.map(row => /*#__PURE__*/react.createElement("tr", {
+  }, rateLabels.paymentRateLabel, " (", primary.code, " / ", secondary.code, ")"))), /*#__PURE__*/react.createElement("tbody", null, PayRate.map(row => /*#__PURE__*/react.createElement("tr", {
     key: row._id
-  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "$"), " 1"), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, "FC"), " ", row.paymentRate), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
+  }, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("span", null, primary.symbol), " 1"), /*#__PURE__*/react.createElement("td", null, formatSecondary(row.paymentRate)), /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement(EditTooltip, {
     title: "Edit"
   }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
     onClick: () => handleOpenUpdatePayment(row._id)

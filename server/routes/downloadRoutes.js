@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.123';
+const APP_VERSION = '3.7.124';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Release (v3.7.123 / SaaS Phase 1B): International Legal, Tax & Branding — per-tenant Localization & Tax tab in Company Profile (up to 4 custom registration fields with DRC/Lebanon/France/UAE presets, configurable TVA/VAT/GST label/rate/mode, bank & mobile money channels), and zero hardcoded Global Gate SARL / SOFIBANQUE / RCCM / ID NAT fallbacks across all print templates and unified PDF engine.',
-  'Backend Core (v3.7.122 / SaaS Phase 1A): Multi-tenant data isolation foundation (global Mongoose tenantId plugin, AsyncLocalStorage tenantContext, live tenantGuard with suspension/OTP/trial/grace/read-only enforcement, Socket.IO per-tenant rooms, Super Admin Owner vs Staff middleware, 46 unique indexes upgraded to tenantId-prefixed compounds, and one-time CLI backfill script).',
-  'Release (v3.7.121): Unified single-source-of-truth PDF generator for ERP Download & WhatsApp across Invoice, Quotation & Payment.'
+  'Release (v3.7.124 / SaaS Phase 1C): Dynamic Dual Currency & Historical Transaction Snapshots — per-tenant Primary/Secondary currency configuration (code, symbol, before/after position, 0-4 decimals, custom rate labels, regional presets) in Finance, immutable currencyCode/secondaryCurrencyCode/exchangeRateUsed snapshots across all 14 transactional collections, and dynamic currency rendering in Finance, Dashboard, and unified PDF engine.',
+  'Release (v3.7.123 / SaaS Phase 1B): International Legal, Tax & Branding — per-tenant Localization & Tax tab in Company Profile (up to 4 custom registration fields, configurable TVA/VAT/GST, bank & mobile money channels) with zero hardcoded Global Gate SARL / SOFIBANQUE fallbacks across all print templates and PDF engine.',
+  'Backend Core (v3.7.122 / SaaS Phase 1A): Multi-tenant data isolation foundation (global Mongoose tenantId plugin, tenantGuard, Socket.IO per-tenant rooms, Super Admin Owner vs Staff permissions, and tenant-scoped unique indexes).'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

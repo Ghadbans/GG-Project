@@ -37,6 +37,8 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import BankAccountsManager from './PageView/SettingsView/BankAccountsManager';
 import PosTerminalsManager from './PageView/SettingsView/PosTerminalsManager';
+import CurrencyConfigManager from './PageView/SettingsView/CurrencyConfigManager';
+import useCurrencyConfig from '../hooks/useCurrencyConfig';
 import { useIsMobile } from '../utils/isMobile';
 import { toast } from 'react-toastify';
 
@@ -118,6 +120,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 
 function RateViewAdmin() {
   const navigate = useNavigate();
+  const { primary, secondary, rateLabels, formatSecondary } = useCurrencyConfig();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
   const isMobile = useIsMobile();
@@ -475,20 +478,23 @@ function RateViewAdmin() {
   ]
   const financeContent = (
     <Grid container style={{ textAlign: 'center', padding: isMobile ? '8px' : '10px' }} spacing={1.5}>
+      <Grid item xs={12} style={{ textAlign: 'left' }}>
+        <CurrencyConfigManager />
+      </Grid>
       <Grid item xs={12} md={6}>
         <Card sx={{ width: '100%', marginBottom: '20px' }}>
           <CardContent>
             <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
               <thead>
                 <tr>
-                  <th colSpan={3} style={{ textAlign: 'center' }}>Today's Rate</th>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>{rateLabels.dailyRateLabel} ({primary.code} / {secondary.code})</th>
                 </tr>
               </thead>
               <tbody>
                 {rate.map((row) =>
                   <tr key={row._id}>
-                    <td><span>$</span> 1</td>
-                    <td ><span>FC</span> {row.rate}</td>
+                    <td><span>{primary.symbol}</span> 1</td>
+                    <td>{formatSecondary(row.rate)}</td>
                     <td><EditTooltip title="Edit">
                       <span>
                         <IconButton onClick={() => handleOpenUpdate(row._id)}>  <EditIcon style={{ color: 'gray' }} />
@@ -507,14 +513,14 @@ function RateViewAdmin() {
             <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
               <thead>
                 <tr>
-                  <th colSpan={3} style={{ textAlign: 'center' }}>POS Rate</th>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>{rateLabels.posRateLabel} ({primary.code} / {secondary.code})</th>
                 </tr>
               </thead>
               <tbody>
                 {rateReturned?.map((row) =>
                   <tr key={row._id}>
-                    <td><span>$</span> 1</td>
-                    <td ><span>FC</span> {row.rateR}</td>
+                    <td><span>{primary.symbol}</span> 1</td>
+                    <td>{formatSecondary(row.rateR)}</td>
                     <td><EditTooltip title="Edit">
                       <span>
                         <IconButton onClick={() => handleOpenUpdateReturn(row._id)}>  <EditIcon style={{ color: 'gray' }} />
@@ -533,14 +539,14 @@ function RateViewAdmin() {
             <table style={{ width: '100%', fontSize: '20px', marginTop: '16px', marginBottom: '16px' }}>
               <thead>
                 <tr>
-                  <th colSpan={3} style={{ textAlign: 'center' }}>Paying Rate</th>
+                  <th colSpan={3} style={{ textAlign: 'center' }}>{rateLabels.paymentRateLabel} ({primary.code} / {secondary.code})</th>
                 </tr>
               </thead>
               <tbody>
                 {PayRate.map((row) =>
                   <tr key={row._id}>
-                    <td><span>$</span> 1</td>
-                    <td ><span>FC</span> {row.paymentRate}</td>
+                    <td><span>{primary.symbol}</span> 1</td>
+                    <td>{formatSecondary(row.paymentRate)}</td>
                     <td><EditTooltip title="Edit">
                       <span>
                         <IconButton onClick={() => handleOpenUpdatePayment(row._id)}>  <EditIcon style={{ color: 'gray' }} />
