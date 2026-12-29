@@ -124,6 +124,14 @@ function connectWithRetry(attempt = 1) {
     } catch (remErr) {
       console.warn('⚠️ Attendance reminder scheduler warning:', remErr.message);
     }
+
+    // Rule 227: Initialize deferred 30-day unpaid trial cleanup scheduler (zero boot mutations)
+    try {
+      const { initTrialCleanupScheduler } = require('./services/trialCleanupService');
+      initTrialCleanupScheduler();
+    } catch (trialErr) {
+      console.warn('⚠️ Trial cleanup scheduler warning:', trialErr.message);
+    }
   });
   }).catch((err) => {
     console.error(`Could not connect to database (attempt ${attempt}): ${err.message}`);
@@ -251,6 +259,9 @@ app.use(['/endpoint', '/api'], (req, res, next) => {
     // Authenticated via X-GG-Webhook-Secret inside zaynBridgeRoutes; bind to primary tenant context
     return runWithTenant({ tenantId: DEFAULT_TENANT_ID, isSuperAdmin: false, bypassTenant: false }, () => next());
   }
+  if (req.baseUrl === '/api' && (req.path.startsWith('/webhooks/') || req.path === '/saas/verify-email-otp')) {
+    return next(); // Verified via provider HMAC signatures or Email OTP hash
+  }
   if (req.method === 'GET' && PUBLIC_API_GETS.has(req.baseUrl + req.path.replace(/\/$/, ''))) {
     return next();
   }
@@ -348,14 +359,20 @@ app.use('/endpoint/items', itemImageSearchRoutes);
 const zaynBridgeRoutes = require('./routes/zaynBridgeRoutes');
 app.use('/api/zayn-bridge', zaynBridgeRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.125', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+const superAdminRoutes = require('./routes/superAdminRoutes');
+app.use('/api/super-admin', superAdminRoutes);
+
+const billingWebhookRoutes = require('./routes/billingWebhookRoutes');
+app.use('/api', billingWebhookRoutes);
+
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.126', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
 });
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.125]'));
-app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.125', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
+app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.126]'));
+app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.126', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
 
 // SECURITY GUARD FOR INTERNAL INIT & DEBUG ROUTES
 // Key comes ONLY from env (ADMIN_SETUP_KEY, else SECRET_KEY). No hardcoded fallback; timing-safe compare.

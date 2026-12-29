@@ -1,0 +1,391 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import axios from 'axios';
+import { toast, ToastContainer } from 'react-toastify';
+import {
+  Box,
+  AppBar,
+  Toolbar,
+  Typography,
+  Container,
+  Grid,
+  Paper,
+  Button,
+  Chip,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  IconButton,
+  Tabs,
+  Tab,
+  TextField,
+  CircularProgress,
+  Alert,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+} from '@mui/material';
+import AddBusinessIcon from '@mui/icons-material/AddBusiness';
+import EditIcon from '@mui/icons-material/Edit';
+import PaymentsIcon from '@mui/icons-material/Payments';
+import PauseCircleOutlineIcon from '@mui/icons-material/PauseCircleOutline';
+import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
+import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
+
+import { API_BASE_URL } from '../apiConfig';
+import { selectCurrentTenant } from '../features/auth/authSlice';
+import TenantFormDialog from './TenantFormDialog';
+import ManualPaymentDialog from './ManualPaymentDialog';
+import SuperAdminStaffManager from './SuperAdminStaffManager';
+
+const STATUS_COLOR = {
+  active: 'success',
+  grace: 'warning',
+  read_only: 'error',
+  suspended: 'error',
+  archived: 'default',
+  pending_verification: 'info',
+};
+
+export default function SuperAdminConsole() {
+  const navigate = useNavigate();
+  const currentTenant = useSelector(selectCurrentTenant);
+
+  const [tab, setTab] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [dashboard, setDashboard] = useState(null);
+  const [tenants, setTenants] = useState([]);
+  const [gateways, setGateways] = useState(null);
+  const [search, setSearch] = useState('');
+  const [tenantModalOpen, setTenantModalOpen] = useState(false);
+  const [editingTenant, setEditingTenant] = useState(null);
+  const [billingTenant, setBillingTenant] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const isOwner = currentTenant?.superAdminRole === 'owner';
+  const perms = currentTenant?.superAdminPermissions || {};
+  const canOnboard = isOwner || Boolean(perms.onboardTenants);
+  const canRecordPay = isOwner || Boolean(perms.recordManualPayments);
+  const canSuspend = isOwner || Boolean(perms.suspendReactivateTenants);
+
+  const loadAll = useCallback(async () => {
+    setLoading(true);
+    try {
+      const [dashRes, tenRes] = await Promise.all([
+        axios.get(`${API_BASE_URL}/api/super-admin/dashboard`),
+        axios.get(`${API_BASE_URL}/api/super-admin/tenants`),
+      ]);
+      setDashboard(dashRes?.data?.data || null);
+      setTenants(Array.isArray(tenRes?.data?.data) ? tenRes.data.data : []);
+      if (isOwner) {
+        const gwRes = await axios.get(`${API_BASE_URL}/api/super-admin/gateways`).catch(() => null);
+        setGateways(gwRes?.data?.data || null);
+      }
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Access denied or failed to load Super Admin console.');
+    } finally {
+      setLoading(false);
+    }
+  }, [isOwner]);
+
+  useEffect(() => {
+    loadAll();
+  }, [loadAll]);
+
+  const handleToggleStatus = async (t) => {
+    const nextStatus = t.effectiveStatus === 'suspended' ? 'active' : 'suspended';
+    try {
+      await axios.patch(`${API_BASE_URL}/api/super-admin/tenants/${t.tenantId}/status`, { status: nextStatus });
+      toast.success(`${t.companyName} is now ${nextStatus.toUpperCase()}.`);
+      loadAll();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to update status.');
+    }
+  };
+
+  const handleDeleteTenant = (t) => {
+    setDeleteTarget(t);
+  };
+
+  const handleConfirmDeleteTenant = async () => {
+    if (!deleteTarget) return;
+    const t = deleteTarget;
+    setDeleteTarget(null);
+    try {
+      const res = await axios.delete(`${API_BASE_URL}/api/super-admin/tenants/${t.tenantId}`);
+      toast.success(res?.data?.message || 'Tenant permanently deleted.');
+      loadAll();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to delete tenant.');
+    }
+  };
+
+  const handleRunTrialCleanupDryRun = async () => {
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/trial-cleanup`, { dryRun: true });
+      const count = res?.data?.data?.eligibleCount || 0;
+      toast.info(`Trial Cleanup Preview: ${count} expired unpaid trial tenant(s) eligible for permanent purge.`);
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Trial cleanup preview failed.');
+    }
+  };
+
+  const filteredTenants = tenants.filter((t) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      String(t.companyName || '').toLowerCase().includes(q) ||
+      String(t.tenantId || '').toLowerCase().includes(q) ||
+      String(t.country || '').toLowerCase().includes(q)
+    );
+  });
+
+  if (currentTenant && !currentTenant.isSuperAdmin) {
+    return (
+      <Container maxWidth="sm" sx={{ py: 10 }}>
+        <Alert severity="error" sx={{ mb: 2 }}>
+          Forbidden: The Super Admin Console is restricted strictly to Platform Owner and authorized SaaS Staff.
+        </Alert>
+        <Button variant="contained" onClick={() => navigate('/AdminHome')}>Back to Dashboard</Button>
+      </Container>
+    );
+  }
+
+  const counts = dashboard?.counts || {};
+  const revEntries = Object.entries(dashboard?.revenueByCurrency || {});
+
+  return (
+    <Box sx={{ minHeight: '100vh', bgcolor: '#f1f5f9' }}>
+      <ToastContainer position="top-right" autoClose={3000} />
+      <AppBar position="sticky" sx={{ bgcolor: '#0f172a' }}>
+        <Toolbar>
+          <AdminPanelSettingsIcon sx={{ mr: 1.25, color: '#60a5fa' }} />
+          <Typography variant="h6" fontWeight={800} sx={{ flexGrow: 1 }}>
+            GG ERP — Super Admin Console
+          </Typography>
+          <Chip
+            size="small"
+            label={isOwner ? 'PLATFORM OWNER' : 'SAAS STAFF'}
+            sx={{ bgcolor: isOwner ? '#2563eb' : '#0f766e', color: '#fff', fontWeight: 700, mr: 2 }}
+          />
+          <Button
+            color="inherit"
+            startIcon={<ArrowBackIcon />}
+            onClick={() => navigate('/AdminHome')}
+            sx={{ textTransform: 'none', fontWeight: 600 }}
+          >
+            Back to ERP
+          </Button>
+        </Toolbar>
+      </AppBar>
+
+      <Container maxWidth="xl" sx={{ py: 3 }}>
+        {/* KPI Strip */}
+        <Grid container spacing={2} sx={{ mb: 2.5 }}>
+          {[
+            { label: 'Total Tenants', val: counts.total ?? 0, color: '#0f172a' },
+            { label: 'Active', val: counts.active ?? 0, color: '#16a34a' },
+            { label: '7-Day Trials', val: counts.trial ?? 0, color: '#2563eb' },
+            { label: 'Grace / Read-Only', val: (counts.grace ?? 0) + (counts.read_only ?? 0), color: '#d97706' },
+            { label: 'Suspended', val: counts.suspended ?? 0, color: '#dc2626' },
+            { label: 'Revenue Recorded', val: revEntries.length ? revEntries.map(([c, v]) => `${v} ${c}`).join(' | ') : '$0.00', color: '#30368a' },
+          ].map((kpi) => (
+            <Grid item xs={6} sm={4} md={2} key={kpi.label}>
+              <Paper elevation={0} sx={{ p: 1.75, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="caption" color="text.secondary" fontWeight={700}>{kpi.label}</Typography>
+                <Typography variant="h6" fontWeight={800} sx={{ color: kpi.color }}>{kpi.val}</Typography>
+              </Paper>
+            </Grid>
+          ))}
+        </Grid>
+
+        {/* Tabs */}
+        <Paper elevation={0} sx={{ mb: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', px: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+          <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+            <Tab label="CLIENT TENANTS" sx={{ fontWeight: 700 }} />
+            {isOwner && <Tab label="SUPER ADMIN STAFF" sx={{ fontWeight: 700 }} />}
+            {isOwner && <Tab label="GATEWAYS & MAINTENANCE" sx={{ fontWeight: 700 }} />}
+          </Tabs>
+          {tab === 0 && canOnboard && (
+            <Button
+              variant="contained"
+              startIcon={<AddBusinessIcon />}
+              onClick={() => { setEditingTenant(null); setTenantModalOpen(true); }}
+              sx={{ bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' }, textTransform: 'none', fontWeight: 700, my: 1 }}
+            >
+              Onboard Client Company
+            </Button>
+          )}
+        </Paper>
+
+        {tab === 0 && (
+          <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+            <Box sx={{ mb: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
+              <TextField
+                size="small"
+                placeholder="Search tenants by name, code, or country..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                sx={{ width: 340 }}
+              />
+              <Button size="small" onClick={loadAll}>Refresh</Button>
+            </Box>
+
+            {loading ? (
+              <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}><CircularProgress /></Box>
+            ) : (
+              <Table size="small">
+                <TableHead>
+                  <TableRow sx={{ bgcolor: '#f8fafc' }}>
+                    <TableCell><strong>Company</strong></TableCell>
+                    <TableCell><strong>Code</strong></TableCell>
+                    <TableCell><strong>Plan</strong></TableCell>
+                    <TableCell><strong>Status</strong></TableCell>
+                    <TableCell><strong>Users</strong></TableCell>
+                    <TableCell><strong>Expiry</strong></TableCell>
+                    <TableCell align="right"><strong>Actions</strong></TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {filteredTenants.map((t) => (
+                    <TableRow key={t.tenantId} hover>
+                      <TableCell>
+                        <Typography variant="body2" fontWeight={700}>{t.companyName}</Typography>
+                        <Typography variant="caption" color="text.secondary">{t.country || '—'} • {t.contactEmail || '—'}</Typography>
+                      </TableCell>
+                      <TableCell><code>{t.tenantId}</code></TableCell>
+                      <TableCell>{t.planName}</TableCell>
+                      <TableCell>
+                        <Chip
+                          size="small"
+                          label={String(t.effectiveStatus || t.status).toUpperCase()}
+                          color={STATUS_COLOR[t.effectiveStatus || t.status] || 'default'}
+                          sx={{ fontWeight: 700 }}
+                        />
+                      </TableCell>
+                      <TableCell>{t.activeUsersCount ?? 0} / {t.maxActiveUsers}</TableCell>
+                      <TableCell>{t.subscriptionExpiresAt ? String(t.subscriptionExpiresAt).slice(0, 10) : 'Perpetual'}</TableCell>
+                      <TableCell align="right">
+                        {canOnboard && (
+                          <IconButton size="small" title="Edit Limits & Modules" onClick={() => { setEditingTenant(t); setTenantModalOpen(true); }}>
+                            <EditIcon fontSize="small" />
+                          </IconButton>
+                        )}
+                        <IconButton size="small" color="primary" title="Billing & Manual Payments" onClick={() => setBillingTenant(t)}>
+                          <PaymentsIcon fontSize="small" />
+                        </IconButton>
+                        {canSuspend && t.tenantId !== 'global-gate-sarl' && (
+                          <IconButton size="small" color={t.effectiveStatus === 'suspended' ? 'success' : 'warning'} title={t.effectiveStatus === 'suspended' ? 'Reactivate' : 'Suspend'} onClick={() => handleToggleStatus(t)}>
+                            {t.effectiveStatus === 'suspended' ? <PlayCircleOutlineIcon fontSize="small" /> : <PauseCircleOutlineIcon fontSize="small" />}
+                          </IconButton>
+                        )}
+                        {isOwner && t.tenantId !== 'global-gate-sarl' && (
+                          <IconButton size="small" color="error" title="Owner Only: Permanently Delete Tenant" onClick={() => handleDeleteTenant(t)}>
+                            <DeleteForeverIcon fontSize="small" />
+                          </IconButton>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </Paper>
+        )}
+
+        {tab === 1 && isOwner && <SuperAdminStaffManager />}
+
+        {tab === 2 && isOwner && (
+          <Grid container spacing={2.5}>
+            <Grid item xs={12} md={6}>
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1.5 }}>
+                  Online Payment Gateway Webhooks (Owner-Only)
+                </Typography>
+                {['stripe', 'flutterwave', 'whish'].map((gw) => (
+                  <Box key={gw} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', py: 1, borderBottom: '1px dashed #e2e8f0' }}>
+                    <Box>
+                      <Typography variant="body2" fontWeight={700} sx={{ textTransform: 'uppercase' }}>{gw}</Typography>
+                      <Typography variant="caption" color="text.secondary">{gateways?.[gw]?.webhookPath || `/api/webhooks/${gw}`}</Typography>
+                    </Box>
+                    <Chip
+                      size="small"
+                      label={gateways?.[gw]?.configured ? 'CONFIGURED' : 'STUB READY'}
+                      color={gateways?.[gw]?.configured ? 'success' : 'default'}
+                      sx={{ fontWeight: 700 }}
+                    />
+                  </Box>
+                ))}
+              </Paper>
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+                  Expired Unpaid Trial Cleanup (30-Day Retention)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Unpaid 7-day trials automatically enter read-only mode on Day 8 and are scheduled for permanent deletion 30 days after expiry.
+                </Typography>
+                <Button
+                  variant="outlined"
+                  startIcon={<CleaningServicesIcon />}
+                  onClick={handleRunTrialCleanupDryRun}
+                  sx={{ textTransform: 'none', fontWeight: 700 }}
+                >
+                  Preview Eligible Trial Purges (Dry-Run)
+                </Button>
+              </Paper>
+            </Grid>
+          </Grid>
+        )}
+      </Container>
+
+      <TenantFormDialog
+        open={tenantModalOpen}
+        onClose={() => setTenantModalOpen(false)}
+        tenant={editingTenant}
+        canonicalModules={dashboard?.canonicalModules || []}
+        onSaved={loadAll}
+      />
+
+      <ManualPaymentDialog
+        open={Boolean(billingTenant)}
+        onClose={() => setBillingTenant(null)}
+        tenant={billingTenant}
+        canRecordPayments={canRecordPay}
+        onRenewed={loadAll}
+      />
+
+      <Dialog
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        maxWidth="xs"
+        fullWidth
+        disableEnforceFocus
+        disableRestoreFocus
+      >
+        <DialogTitle sx={{ fontWeight: 700, color: '#b91c1c' }}>
+          Permanently Delete Tenant?
+        </DialogTitle>
+        <DialogContent dividers>
+          <Typography variant="body2">
+            Permanently delete <strong>{deleteTarget?.companyName}</strong> (<code>{deleteTarget?.tenantId}</code>) and ALL its database records? This action cannot be undone.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setDeleteTarget(null)}>Cancel</Button>
+          <Button variant="contained" color="error" onClick={handleConfirmDeleteTenant}>
+            Permanently Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </Box>
+  );
+}

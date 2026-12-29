@@ -1,0 +1,556 @@
+const express = require('express');
+const bcrypt = require('bcrypt');
+const crypto = require('crypto');
+const mongoose = require('mongoose');
+const router = express.Router();
+
+const Tenant = require('../model/tenantSchema');
+const { ALL_CANONICAL_MODULES, ALL_SUB_MODULES } = require('../model/tenantSchema');
+const SubscriptionPayment = require('../model/subscriptionPaymentSchema');
+const User = require('../model/employeeUserSchema');
+const CompanyProfile = require('../model/companyProfileSchema');
+const GrantAccess = require('../model/grantAccessSchema');
+const Rate = require('../model/rateSchema');
+const PaymentRate = require('../model/paymentRateSchema');
+const RateReturn = require('../model/rateReturnSchema');
+
+const {
+  requireSuperAdmin,
+  requireSuperAdminOwner,
+  requireSuperAdminPermission,
+  DELEGATABLE_STAFF_PERMISSIONS,
+} = require('../Middleware/superAdmin');
+const { invalidateTenantCache, resolveEffectiveTenantState } = require('../Middleware/tenantGuard');
+const { invalidateUserAuthCache } = require('../Middleware/auth');
+const { DEFAULT_TENANT_ID, normalizeTenantId } = require('../utils/tenantContext');
+const { toSafeObjectId } = require('../utils/objectIdUtils');
+const {
+  recordPaymentAndRenew,
+  generateSubscriptionReceiptPdfBuffer,
+} = require('../services/billing/renewalService');
+const { isStripeConfigured } = require('../services/billing/stripeService');
+const { isFlutterwaveConfigured } = require('../services/billing/flutterwaveService');
+const { isWhishConfigured } = require('../services/billing/whishPayService');
+const {
+  computeScheduledDeleteAt,
+  markExpiredTrialsReadOnly,
+  purgeDueUnpaidTrials,
+} = require('../services/trialCleanupService');
+
+// Every route under /api/super-admin requires Platform Super Admin (Owner or delegated Staff)
+router.use(requireSuperAdmin);
+
+function slugifyTenantId(raw) {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48);
+}
+
+// 1. Dashboard Overview KPIs
+router.get('/dashboard', requireSuperAdminPermission('viewTenants'), async (req, res, next) => {
+  try {
+    const tenants = await Tenant.find({}).lean();
+    const now = new Date();
+    const in14Days = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+
+    const counts = { total: tenants.length, active: 0, trial: 0, grace: 0, read_only: 0, suspended: 0, pending_verification: 0, expiringSoon: 0 };
+    for (const t of tenants) {
+      const st = resolveEffectiveTenantState(t, now).effectiveStatus;
+      if (counts[st] !== undefined) counts[st] += 1;
+      if (t.isTrial) counts.trial += 1;
+      if (t.subscriptionExpiresAt && new Date(t.subscriptionExpiresAt) <= in14Days && new Date(t.subscriptionExpiresAt) > now) {
+        counts.expiringSoon += 1;
+      }
+    }
+
+    let revenueByCurrency = {};
+    let recentPayments = [];
+    const canViewRev = req.user.superAdminRole === 'owner' || Boolean(req.user.superAdminPermissions?.viewRevenue);
+    if (canViewRev) {
+      const payments = await SubscriptionPayment.find({}).sort({ createdAt: -1 }).limit(100).lean();
+      recentPayments = payments.slice(0, 10);
+      for (const p of payments) {
+        const cur = p.currency || 'USD';
+        revenueByCurrency[cur] = Math.round(((revenueByCurrency[cur] || 0) + (Number(p.amount) || 0)) * 100) / 100;
+      }
+    }
+
+    return res.json({
+      data: {
+        counts,
+        revenueByCurrency,
+        recentPayments,
+        canonicalModules: ALL_CANONICAL_MODULES,
+        canonicalSubModules: ALL_SUB_MODULES,
+        delegatableStaffPermissions: DELEGATABLE_STAFF_PERMISSIONS,
+      },
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 2. List All Client Tenants
+router.get('/tenants', requireSuperAdminPermission('viewTenants'), async (req, res, next) => {
+  try {
+    const tenants = await Tenant.find({}).sort({ createdAt: -1 }).lean();
+    const userCountsRaw = await User.aggregate([
+      { $group: { _id: '$tenantId', count: { $sum: 1 } } },
+    ]).option({ bypassTenant: true });
+    const countMap = new Map(userCountsRaw.map((r) => [normalizeTenantId(r._id), r.count]));
+    const now = new Date();
+
+    const enriched = tenants.map((t) => {
+      const state = resolveEffectiveTenantState(t, now);
+      return {
+        ...t,
+        emailOtpHash: undefined,
+        paymentMethodToken: t.paymentMethodToken ? '••••(tokenized)' : '',
+        effectiveStatus: state.effectiveStatus,
+        graceEndsAt: state.graceEndsAt,
+        activeUsersCount: countMap.get(normalizeTenantId(t.tenantId)) || 0,
+      };
+    });
+
+    return res.json({ data: enriched, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 3. Provision / Onboard New Client Tenant
+router.post('/tenants', requireSuperAdminPermission('onboardTenants'), async (req, res, next) => {
+  try {
+    const {
+      companyName,
+      slug,
+      country = '',
+      contactEmail = '',
+      contactPhone = '',
+      planName = 'Standard',
+      maxActiveUsers = 10,
+      enabledModules,
+      enabledSubModules,
+      subscriptionExpiresAt,
+      gracePeriodDays = 7,
+      isTrial = false,
+      trialPaymentStatus = 'none',
+      paymentMethodToken = '',
+      requireEmailOtp = false,
+      adminUsername = 'Admin',
+      adminEmail = '',
+      adminPassword = '',
+      currencyConfig,
+      taxConfig,
+      registrationFields,
+      notes = '',
+    } = req.body || {};
+
+    if (!companyName || !String(companyName).trim()) {
+      return res.status(400).json({ message: 'Company Name is required.' });
+    }
+    const cleanSlug = slugifyTenantId(slug || companyName);
+    if (!cleanSlug || cleanSlug === DEFAULT_TENANT_ID) {
+      return res.status(400).json({ message: 'Please provide a valid unique company code / slug.' });
+    }
+
+    // Anti-spam rule: 7-day trial requires card verification token or paid trial fee
+    if (isTrial) {
+      const validTrialProof =
+        (trialPaymentStatus === 'card_verified' && String(paymentMethodToken || '').trim().length >= 4) ||
+        trialPaymentStatus === 'fee_paid';
+      if (!validTrialProof) {
+        return res.status(400).json({
+          code: 'TRIAL_PAYMENT_OR_CARD_REQUIRED',
+          message: 'Open free trials are disabled. A verified card token or paid trial fee is required to start a 7-day trial.',
+        });
+      }
+    }
+
+    if (requireEmailOtp && (!contactEmail || !String(contactEmail).includes('@'))) {
+      return res.status(400).json({ message: 'A valid contact email is required for OTP verification.' });
+    }
+
+    const existing = await Tenant.findOne({ $or: [{ tenantId: cleanSlug }, { slug: cleanSlug }] }).lean();
+    if (existing) {
+      return res.status(409).json({ message: `Tenant '${cleanSlug}' already exists.` });
+    }
+
+    const now = new Date();
+    const resolvedMaxUsers = isTrial
+      ? Math.min(3, Math.max(1, Number(maxActiveUsers) || 3))
+      : Math.max(1, Number(maxActiveUsers) || 10);
+
+    let resolvedExpiry = subscriptionExpiresAt ? new Date(subscriptionExpiresAt) : null;
+    let scheduledDeleteAt = null;
+    if (isTrial) {
+      resolvedExpiry = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
+      scheduledDeleteAt = computeScheduledDeleteAt(resolvedExpiry);
+    }
+
+    let emailOtpPlain = null;
+    let emailOtpHash = '';
+    let emailOtpExpiresAt = null;
+    if (requireEmailOtp) {
+      emailOtpPlain = String(crypto.randomInt(100000, 999999));
+      emailOtpHash = crypto.createHash('sha256').update(emailOtpPlain).digest('hex');
+      emailOtpExpiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    }
+
+    const modulesList = Array.isArray(enabledModules) && enabledModules.length > 0
+      ? enabledModules
+      : [...ALL_CANONICAL_MODULES];
+    const subModulesList = Array.isArray(enabledSubModules) ? enabledSubModules : [];
+
+    const tenant = await Tenant.create({
+      tenantId: cleanSlug,
+      companyName: String(companyName).trim(),
+      slug: cleanSlug,
+      country: String(country || '').trim(),
+      contactEmail: String(contactEmail || '').trim().toLowerCase(),
+      contactPhone: String(contactPhone || '').trim(),
+      status: requireEmailOtp ? 'pending_verification' : 'active',
+      planName: isTrial ? '7-Day Trial' : String(planName || 'Standard').trim(),
+      maxActiveUsers: resolvedMaxUsers,
+      enabledModules: modulesList,
+      enabledSubModules: subModulesList,
+      subscriptionExpiresAt: resolvedExpiry,
+      gracePeriodDays: Math.max(0, Number(gracePeriodDays) || 7),
+      emailVerified: !requireEmailOtp,
+      emailOtpHash,
+      emailOtpExpiresAt,
+      isTrial: Boolean(isTrial),
+      trialStartedAt: isTrial ? now : null,
+      trialPaymentStatus: isTrial ? trialPaymentStatus : 'converted_paid',
+      paymentMethodToken: String(paymentMethodToken || '').trim(),
+      scheduledDeleteAt,
+      notes: String(notes || '').trim(),
+    });
+
+    // Bootstrap tenant's initial CompanyProfile, default Rates, and initial CEO Admin user
+    await CompanyProfile.create({
+      tenantId: cleanSlug,
+      companyName: String(companyName).trim(),
+      country: String(country || '').trim(),
+      email: String(contactEmail || '').trim(),
+      phone: String(contactPhone || '').trim(),
+      branchId: 'HQ',
+      branches: [{ branchId: 'HQ', branchName: 'HeadQuarters', companyName: String(companyName).trim() }],
+      ...(currencyConfig ? { currencyConfig } : {}),
+      ...(taxConfig ? { taxConfig } : {}),
+      ...(Array.isArray(registrationFields) ? { registrationFields } : {}),
+    });
+
+    await Rate.create({ tenantId: cleanSlug, rate: 1, branchId: 'HQ' }).catch(() => {});
+    await PaymentRate.create({ tenantId: cleanSlug, paymentRate: 1, branchId: 'HQ' }).catch(() => {});
+    await RateReturn.create({ tenantId: cleanSlug, rateR: 1, branchId: 'HQ' }).catch(() => {});
+
+    let initialAdmin = null;
+    if (adminPassword && String(adminPassword).length >= 4) {
+      const hashedPassword = await bcrypt.hash(String(adminPassword), 10);
+      const createdUser = await User.create({
+        tenantId: cleanSlug,
+        employeeName: String(adminUsername || 'Admin').trim(),
+        employeeEmail: String(adminEmail || contactEmail || `admin@${cleanSlug}.local`).trim().toLowerCase(),
+        password: hashedPassword,
+        role: 'CEO',
+        isSuperAdmin: false,
+        superAdminRole: 'none',
+        emailVerified: !requireEmailOtp,
+        branchId: 'HQ',
+        branches: ['HQ'],
+      });
+      await GrantAccess.create({
+        tenantId: cleanSlug,
+        employeeName: createdUser.employeeName,
+        userID: String(createdUser._id),
+        branches: ['HQ'],
+        modules: modulesList.map((modName, idx) => ({
+          id: idx + 1,
+          moduleName: modName,
+          access: { readM: true, createM: true, viewM: true, editM: true, deleteM: true },
+        })),
+        costVisibility: true,
+        notificationVisibility: true,
+        messageVisibility: true,
+        branchId: 'HQ',
+      });
+      initialAdmin = { _id: createdUser._id, employeeName: createdUser.employeeName, employeeEmail: createdUser.employeeEmail };
+    }
+
+    invalidateTenantCache(cleanSlug);
+    return res.status(201).json({
+      data: tenant.toObject(),
+      initialAdmin,
+      otpIssued: Boolean(emailOtpPlain),
+      message: `Tenant '${companyName}' provisioned successfully.`,
+      status: 201,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 4. Update Tenant Plan Limits, Modules & Expiry
+router.put('/tenants/:tenantId', requireSuperAdminPermission('onboardTenants'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const tenant = await Tenant.findOne({ tenantId: tid });
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+
+    const {
+      companyName,
+      country,
+      contactEmail,
+      contactPhone,
+      planName,
+      maxActiveUsers,
+      enabledModules,
+      enabledSubModules,
+      subscriptionExpiresAt,
+      gracePeriodDays,
+      trialLimits,
+      notes,
+    } = req.body || {};
+
+    if (companyName !== undefined) tenant.companyName = String(companyName).trim();
+    if (country !== undefined) tenant.country = String(country).trim();
+    if (contactEmail !== undefined) tenant.contactEmail = String(contactEmail).trim().toLowerCase();
+    if (contactPhone !== undefined) tenant.contactPhone = String(contactPhone).trim();
+    if (planName !== undefined) tenant.planName = String(planName).trim();
+    if (maxActiveUsers !== undefined) tenant.maxActiveUsers = Math.max(1, Number(maxActiveUsers) || 1);
+    if (Array.isArray(enabledModules)) tenant.enabledModules = enabledModules;
+    if (Array.isArray(enabledSubModules)) tenant.enabledSubModules = enabledSubModules;
+    if (subscriptionExpiresAt !== undefined) {
+      tenant.subscriptionExpiresAt = subscriptionExpiresAt ? new Date(subscriptionExpiresAt) : null;
+    }
+    if (gracePeriodDays !== undefined) tenant.gracePeriodDays = Math.max(0, Number(gracePeriodDays) || 0);
+    if (trialLimits && typeof trialLimits === 'object') {
+      tenant.trialLimits = {
+        whatsappDispatches: Math.max(0, Number(trialLimits.whatsappDispatches) || 25),
+        pdfExports: Math.max(0, Number(trialLimits.pdfExports) || 50),
+      };
+    }
+    if (notes !== undefined) tenant.notes = String(notes).trim();
+
+    await tenant.save();
+    invalidateTenantCache(tid);
+    return res.json({ data: tenant.toObject(), message: 'Tenant updated successfully.', status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 5. Activate / Suspend / Archive Tenant (Immediate Block)
+router.patch('/tenants/:tenantId/status', requireSuperAdminPermission('suspendReactivateTenants'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const nextStatus = String(req.body?.status || '').trim().toLowerCase();
+    const allowed = ['active', 'suspended', 'archived', 'read_only'];
+    if (!allowed.includes(nextStatus)) {
+      return res.status(400).json({ message: `Invalid status. Allowed: ${allowed.join(', ')}` });
+    }
+    if (tid === DEFAULT_TENANT_ID && nextStatus !== 'active') {
+      return res.status(400).json({ message: 'Primary Global Gate SARL tenant cannot be suspended or archived.' });
+    }
+    const tenant = await Tenant.findOneAndUpdate(
+      { tenantId: tid },
+      { $set: { status: nextStatus } },
+      { new: true }
+    );
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+    invalidateTenantCache(tid);
+    return res.json({ data: tenant.toObject(), message: `Tenant status updated to '${nextStatus}'.`, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 6. Extend Trial Window
+router.post('/tenants/:tenantId/extend-trial', requireSuperAdminPermission('extendTrials'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const days = Math.min(90, Math.max(1, Number(req.body?.days) || 7));
+    const tenant = await Tenant.findOne({ tenantId: tid });
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+
+    const now = new Date();
+    const base = tenant.subscriptionExpiresAt && new Date(tenant.subscriptionExpiresAt) > now
+      ? new Date(tenant.subscriptionExpiresAt)
+      : now;
+    const nextExpiry = new Date(base.getTime() + days * 24 * 60 * 60 * 1000);
+    tenant.subscriptionExpiresAt = nextExpiry;
+    tenant.status = 'active';
+    if (tenant.isTrial) {
+      tenant.scheduledDeleteAt = computeScheduledDeleteAt(nextExpiry);
+    }
+    await tenant.save();
+    invalidateTenantCache(tid);
+    return res.json({ data: tenant.toObject(), message: `Trial extended by ${days} day(s).`, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 7. Record Manual Payment (+1 Month / +1 Year Renewal)
+router.post('/tenants/:tenantId/payments', requireSuperAdminPermission('recordManualPayments'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const { amount, currency = 'USD', paymentMethod = 'cash', reference = '', renewalDuration = '1m', customDays = 30, notes = '' } = req.body || {};
+    const result = await recordPaymentAndRenew({
+      tenantId: tid,
+      amount,
+      currency,
+      paymentMethod,
+      reference,
+      renewalDuration,
+      customDays,
+      recordedBy: req.user?.employeeName || 'SuperAdmin',
+      notes,
+    });
+    return res.status(201).json({ data: result, message: 'Manual payment recorded & subscription renewed.', status: 201 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 8. List Tenant Payment History
+router.get('/tenants/:tenantId/payments', requireSuperAdminPermission('viewTenants'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const payments = await SubscriptionPayment.find({ tenantId: tid }).sort({ createdAt: -1 }).lean();
+    return res.json({ data: payments, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 9. Download Renewal Receipt PDF
+router.get('/tenants/:tenantId/payments/:paymentId/receipt', requireSuperAdminPermission('viewTenants'), async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.paymentId);
+    if (!safeId) return res.status(400).json({ message: 'Invalid paymentId' });
+    const payment = await SubscriptionPayment.findById(safeId).lean();
+    if (!payment) return res.status(404).json({ message: 'Payment receipt not found' });
+    const tenant = await Tenant.findOne({ tenantId: payment.tenantId }).lean();
+    const pdfBuffer = await generateSubscriptionReceiptPdfBuffer(payment, tenant);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${payment.receiptNumber || 'receipt'}.pdf"`);
+    return res.send(pdfBuffer);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 10. OWNER-ONLY: Permanently Delete a Tenant & All Its Data
+router.delete('/tenants/:tenantId', requireSuperAdminOwner, async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    if (tid === DEFAULT_TENANT_ID) {
+      return res.status(400).json({ message: 'Primary Global Gate SARL tenant cannot be deleted.' });
+    }
+    const tenant = await Tenant.findOne({ tenantId: tid });
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+
+    const db = mongoose.connection.db;
+    const collections = await db.listCollections().toArray();
+    let deletedDocs = 0;
+    for (const c of collections) {
+      if (c.name.startsWith('system.') || c.name === 'tenants' || c.name === 'subscriptionPayments') continue;
+      try {
+        const delRes = await db.collection(c.name).deleteMany({ tenantId: tid });
+        deletedDocs += delRes.deletedCount || 0;
+      } catch (_) {}
+    }
+    await Tenant.deleteOne({ _id: tenant._id });
+    invalidateTenantCache(tid);
+    return res.json({ message: `Tenant '${tid}' permanently deleted (${deletedDocs} documents purged).`, deletedDocs, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 11. OWNER-ONLY: Super Admin Staff Grant Access Management
+router.get('/staff', requireSuperAdminOwner, async (req, res, next) => {
+  try {
+    const users = await User.find({
+      $or: [{ tenantId: DEFAULT_TENANT_ID }, { isSuperAdmin: true }],
+    })
+      .setOptions({ bypassTenant: true })
+      .select('employeeName employeeEmail role tenantId isSuperAdmin superAdminRole superAdminPermissions')
+      .lean();
+    return res.json({ data: users, delegatablePermissions: DELEGATABLE_STAFF_PERMISSIONS, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.put('/staff/:userId', requireSuperAdminOwner, async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.userId);
+    if (!safeId) return res.status(400).json({ message: 'Invalid userId' });
+    const target = await User.findById(safeId).setOptions({ bypassTenant: true });
+    if (!target) return res.status(404).json({ message: 'User not found.' });
+    if (String(target.employeeName || '').toUpperCase() === 'GG' && req.body?.isSuperAdmin === false) {
+      return res.status(400).json({ message: 'Cannot revoke Platform Owner status from primary GG account.' });
+    }
+
+    const enableStaff = Boolean(req.body?.isSuperAdmin);
+    const incomingPerms = req.body?.superAdminPermissions || {};
+    const cleanPerms = {};
+    for (const key of DELEGATABLE_STAFF_PERMISSIONS) {
+      cleanPerms[key] = Boolean(incomingPerms[key]);
+    }
+
+    target.isSuperAdmin = enableStaff;
+    target.superAdminRole = enableStaff
+      ? (target.superAdminRole === 'owner' ? 'owner' : 'staff')
+      : 'none';
+    target.superAdminPermissions = cleanPerms;
+    await target.save();
+    invalidateUserAuthCache(target._id);
+
+    return res.json({
+      data: {
+        _id: target._id,
+        employeeName: target.employeeName,
+        isSuperAdmin: target.isSuperAdmin,
+        superAdminRole: target.superAdminRole,
+        superAdminPermissions: target.superAdminPermissions,
+      },
+      message: 'Super Admin Staff permissions updated.',
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 12. OWNER-ONLY: Gateway Status & Trial Auto-Delete Maintenance Sweep
+router.get('/gateways', requireSuperAdminOwner, (req, res) => {
+  return res.json({
+    data: {
+      stripe: { configured: isStripeConfigured(), webhookPath: '/api/webhooks/stripe' },
+      flutterwave: { configured: isFlutterwaveConfigured(), webhookPath: '/api/webhooks/flutterwave' },
+      whish: { configured: isWhishConfigured(), webhookPath: '/api/webhooks/whish' },
+    },
+    status: 200,
+  });
+});
+
+router.post('/maintenance/trial-cleanup', requireSuperAdminOwner, async (req, res, next) => {
+  try {
+    const dryRun = req.body?.dryRun !== false;
+    const transitionRes = dryRun ? { transitioned: 0 } : await markExpiredTrialsReadOnly(new Date());
+    const purgeRes = await purgeDueUnpaidTrials({ now: new Date(), dryRun });
+    return res.json({ data: { ...transitionRes, ...purgeRes }, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+module.exports = router;

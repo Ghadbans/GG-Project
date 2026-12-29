@@ -1,0 +1,1798 @@
+"use strict";
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1976],{
+
+/***/ 69088
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M15 17h2v-3h1v-2l-1-5H2l-1 5v2h1v6h9v-6h4zm-6 1H4v-4h5zM2 4h15v2H2z"
+}, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M20 18v-3h-2v3h-3v2h3v3h2v-3h3v-2z"
+}, "1")], 'AddBusiness');
+
+/***/ },
+
+/***/ 26431
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6"
+}, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 1.38c.62 0 1.12.51 1.12 1.12s-.51 1.12-1.12 1.12-1.12-.51-1.12-1.12.5-1.12 1.12-1.12m0 5.37c-.93 0-1.74-.46-2.24-1.17.05-.72 1.51-1.08 2.24-1.08s2.19.36 2.24 1.08c-.5.71-1.31 1.17-2.24 1.17"
+}, "1")], 'AdminPanelSettings');
+
+/***/ },
+
+/***/ 3718
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M16 11h-1V3c0-1.1-.9-2-2-2h-2c-1.1 0-2 .9-2 2v8H8c-2.76 0-5 2.24-5 5v7h18v-7c0-2.76-2.24-5-5-5m3 10h-2v-3c0-.55-.45-1-1-1s-1 .45-1 1v3h-2v-3c0-.55-.45-1-1-1s-1 .45-1 1v3H9v-3c0-.55-.45-1-1-1s-1 .45-1 1v3H5v-5c0-1.65 1.35-3 3-3h8c1.65 0 3 1.35 3 3z"
+}), 'CleaningServices');
+
+/***/ },
+
+/***/ 32987
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6zm2.46-7.12 1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"
+}), 'DeleteForever');
+
+/***/ },
+
+/***/ 98277
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M9 16h2V8H9zm3-14C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8m1-4h2V8h-2z"
+}), 'PauseCircleOutline');
+
+/***/ },
+
+/***/ 8845
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5zm4-3H19v1h1.5V11H19v2h-1.5V7h3zM9 9.5h1v-1H9zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm10 5.5h1v-3h-1z"
+}), 'PictureAsPdf');
+
+/***/ },
+
+/***/ 42941
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "m10 16.5 6-4.5-6-4.5zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"
+}), 'PlayCircleOutline');
+
+/***/ },
+
+/***/ 98984
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
+}), 'Save');
+
+/***/ },
+
+/***/ 51976
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  "default": () => (/* binding */ SuperAdminConsole)
+});
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
+var dist = __webpack_require__(47767);
+// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
+var es = __webpack_require__(13561);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
+var react_toastify_esm = __webpack_require__(99571);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Container/Container.js + 1 modules
+var Container = __webpack_require__(97834);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Alert/Alert.js + 5 modules
+var Alert = __webpack_require__(36632);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
+var AppBar = __webpack_require__(89828);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
+var Toolbar = __webpack_require__(8532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Chip/Chip.js + 2 modules
+var Chip = __webpack_require__(82022);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
+var Grid = __webpack_require__(8239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
+var Paper = __webpack_require__(60538);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tabs/Tabs.js + 6 modules
+var Tabs = __webpack_require__(17532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tab/Tab.js + 1 modules
+var Tab = __webpack_require__(10423);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
+var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Table/Table.js + 1 modules
+var Table = __webpack_require__(64137);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableHead/TableHead.js + 1 modules
+var TableHead = __webpack_require__(96627);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableRow/TableRow.js + 1 modules
+var TableRow = __webpack_require__(86798);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableCell/TableCell.js
+var TableCell = __webpack_require__(70691);
+// EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
+var TableBody = __webpack_require__(43884);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Dialog/Dialog.js
+var Dialog = __webpack_require__(77037);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogTitle/DialogTitle.js
+var DialogTitle = __webpack_require__(46831);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogContent/DialogContent.js + 1 modules
+var DialogContent = __webpack_require__(22477);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
+var DialogActions = __webpack_require__(58763);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AddBusiness.js
+var AddBusiness = __webpack_require__(69088);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Edit.js
+var Edit = __webpack_require__(28597);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Payments.js
+var Payments = __webpack_require__(52182);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/PauseCircleOutline.js
+var PauseCircleOutline = __webpack_require__(98277);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/PlayCircleOutline.js
+var PlayCircleOutline = __webpack_require__(42941);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/DeleteForever.js
+var DeleteForever = __webpack_require__(32987);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ArrowBack.js
+var ArrowBack = __webpack_require__(92659);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AdminPanelSettings.js
+var AdminPanelSettings = __webpack_require__(26431);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CleaningServices.js
+var CleaningServices = __webpack_require__(3718);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
+var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/FormControlLabel/FormControlLabel.js + 1 modules
+var FormControlLabel = __webpack_require__(68864);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Switch/Switch.js
+var Switch = __webpack_require__(72205);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Checkbox/Checkbox.js + 4 modules
+var Checkbox = __webpack_require__(27558);
+;// ./src/js/SuperAdmin/TenantFormDialog.js
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+function TenantFormDialog(_ref) {
+  var open = _ref.open,
+    _onClose = _ref.onClose,
+    tenant = _ref.tenant,
+    _ref$canonicalModules = _ref.canonicalModules,
+    canonicalModules = _ref$canonicalModules === void 0 ? [] : _ref$canonicalModules,
+    onSaved = _ref.onSaved;
+  var isEdit = Boolean(tenant);
+  var _useState = (0,react.useState)(false),
+    _useState2 = _slicedToArray(_useState, 2),
+    saving = _useState2[0],
+    setSaving = _useState2[1];
+  var _useState3 = (0,react.useState)({
+      companyName: '',
+      slug: '',
+      country: '',
+      contactEmail: '',
+      contactPhone: '',
+      planName: 'Standard',
+      maxActiveUsers: 10,
+      enabledModules: [],
+      subscriptionExpiresAt: '',
+      gracePeriodDays: 7,
+      isTrial: false,
+      trialPaymentStatus: 'card_verified',
+      paymentMethodToken: '',
+      requireEmailOtp: true,
+      adminUsername: 'Admin',
+      adminEmail: '',
+      adminPassword: '',
+      notes: ''
+    }),
+    _useState4 = _slicedToArray(_useState3, 2),
+    form = _useState4[0],
+    setForm = _useState4[1];
+  (0,react.useEffect)(() => {
+    if (!open) return;
+    if (tenant) {
+      var _tenant$maxActiveUser, _tenant$gracePeriodDa;
+      setForm({
+        companyName: tenant.companyName || '',
+        slug: tenant.tenantId || tenant.slug || '',
+        country: tenant.country || '',
+        contactEmail: tenant.contactEmail || '',
+        contactPhone: tenant.contactPhone || '',
+        planName: tenant.planName || 'Standard',
+        maxActiveUsers: (_tenant$maxActiveUser = tenant.maxActiveUsers) !== null && _tenant$maxActiveUser !== void 0 ? _tenant$maxActiveUser : 10,
+        enabledModules: Array.isArray(tenant.enabledModules) ? [...tenant.enabledModules] : [...canonicalModules],
+        subscriptionExpiresAt: tenant.subscriptionExpiresAt ? String(tenant.subscriptionExpiresAt).slice(0, 10) : '',
+        gracePeriodDays: (_tenant$gracePeriodDa = tenant.gracePeriodDays) !== null && _tenant$gracePeriodDa !== void 0 ? _tenant$gracePeriodDa : 7,
+        isTrial: Boolean(tenant.isTrial),
+        trialPaymentStatus: tenant.trialPaymentStatus || 'none',
+        paymentMethodToken: '',
+        requireEmailOtp: false,
+        adminUsername: '',
+        adminEmail: '',
+        adminPassword: '',
+        notes: tenant.notes || ''
+      });
+    } else {
+      setForm({
+        companyName: '',
+        slug: '',
+        country: '',
+        contactEmail: '',
+        contactPhone: '',
+        planName: 'Standard',
+        maxActiveUsers: 10,
+        enabledModules: [...canonicalModules],
+        subscriptionExpiresAt: '',
+        gracePeriodDays: 7,
+        isTrial: false,
+        trialPaymentStatus: 'card_verified',
+        paymentMethodToken: '',
+        requireEmailOtp: true,
+        adminUsername: 'Admin',
+        adminEmail: '',
+        adminPassword: '',
+        notes: ''
+      });
+    }
+  }, [open, tenant, canonicalModules]);
+  var toggleModule = modName => {
+    setForm(prev => {
+      var exists = prev.enabledModules.includes(modName);
+      return _objectSpread(_objectSpread({}, prev), {}, {
+        enabledModules: exists ? prev.enabledModules.filter(m => m !== modName) : [...prev.enabledModules, modName]
+      });
+    });
+  };
+  var handleSubmit = /*#__PURE__*/function () {
+    var _ref2 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (!form.companyName.trim()) {
+        react_toastify_esm/* toast */.oR.error('Company Name is required.');
+        return;
+      }
+      setSaving(true);
+      try {
+        var payload = _objectSpread(_objectSpread({}, form), {}, {
+          maxActiveUsers: form.isTrial ? Math.min(3, Number(form.maxActiveUsers) || 3) : Number(form.maxActiveUsers) || 10,
+          subscriptionExpiresAt: form.subscriptionExpiresAt || null
+        });
+        if (isEdit) {
+          yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(tenant.tenantId), payload);
+          react_toastify_esm/* toast */.oR.success('Tenant updated successfully.');
+        } else {
+          yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants"), payload);
+          react_toastify_esm/* toast */.oR.success('Tenant provisioned successfully.');
+        }
+        if (typeof onSaved === 'function') onSaved();
+        _onClose();
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save tenant.');
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleSubmit(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: open,
+    onClose: () => !saving && _onClose(),
+    maxWidth: "md",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      bgcolor: '#0f172a',
+      color: '#fff',
+      fontWeight: 700
+    }
+  }, isEdit ? "Edit Tenant \u2014 ".concat(tenant === null || tenant === void 0 ? void 0 : tenant.companyName) : 'Onboard New Client Company'), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "form",
+    onSubmit: handleSubmit
+  }, /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    required: true,
+    label: "Company Name",
+    value: form.companyName,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      companyName: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    disabled: isEdit,
+    label: "Company Code / Slug",
+    placeholder: "e.g. cedar-trading",
+    value: form.slug,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      slug: e.target.value.toLowerCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Country",
+    value: form.country,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      country: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Contact Email",
+    value: form.contactEmail,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      contactEmail: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Contact Phone",
+    value: form.contactPhone,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      contactPhone: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Plan Name",
+    value: form.planName,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      planName: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    label: "Max Active Users",
+    inputProps: {
+      min: 1,
+      max: form.isTrial ? 3 : 9999
+    },
+    value: form.maxActiveUsers,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      maxActiveUsers: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "date",
+    label: "Subscription Expiry",
+    InputLabelProps: {
+      shrink: true
+    },
+    value: form.subscriptionExpiresAt,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      subscriptionExpiresAt: e.target.value
+    }))
+  })), !isEdit && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.5
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 2,
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: form.isTrial,
+      onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+        isTrial: e.target.checked,
+        maxActiveUsers: e.target.checked ? 3 : 10
+      }))
+    }),
+    label: "7-Day Trial (Max 3 Users, Card/Fee Required)"
+  }), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      checked: form.requireEmailOtp,
+      onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+        requireEmailOtp: e.target.checked
+      }))
+    }),
+    label: "Require Email OTP Verification"
+  }))), form.isTrial && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    label: "Anti-Spam Trial Verification",
+    value: form.trialPaymentStatus,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      trialPaymentStatus: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "card_verified"
+  }, "Verified Card Token (Stripe SetupIntent)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "fee_paid"
+  }, "Paid Trial Fee Received"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Card Token / Payment Ref",
+    placeholder: "seti_... or fee ref",
+    value: form.paymentMethodToken,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      paymentMethodToken: e.target.value
+    }))
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    fontWeight: 700,
+    color: "text.secondary"
+  }, "Initial Client CEO Account")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "CEO Username",
+    value: form.adminUsername,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      adminUsername: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "CEO Email",
+    value: form.adminEmail,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      adminEmail: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "password",
+    label: "Initial Password",
+    value: form.adminPassword,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      adminPassword: e.target.value
+    }))
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.75
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    fontWeight: 700
+  }, "Licensed Modules (", form.enabledModules.length, " / ", canonicalModules.length, ")"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Select All",
+    onClick: () => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      enabledModules: [...canonicalModules]
+    }))
+  }), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Clear",
+    onClick: () => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      enabledModules: ['Dashboard']
+    }))
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))',
+      gap: 0.25,
+      maxHeight: 190,
+      overflowY: 'auto',
+      p: 1,
+      bgcolor: '#f8fafc',
+      borderRadius: 1.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, canonicalModules.map(mod => /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    key: mod,
+    control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+      size: "small",
+      checked: form.enabledModules.includes(mod),
+      onChange: () => toggleModule(mod)
+    }),
+    label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      fontWeight: 600
+    }, mod)
+  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    multiline: true,
+    rows: 2,
+    label: "Internal Owner Notes",
+    value: form.notes,
+    onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      notes: e.target.value
+    }))
+  })))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+    sx: {
+      px: 3,
+      py: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: _onClose,
+    disabled: saving
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: saving,
+    sx: {
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      }
+    }
+  }, saving ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 18,
+    color: "inherit"
+  }) : isEdit ? 'Save Changes' : 'Create Tenant'))));
+}
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/PictureAsPdf.js
+var PictureAsPdf = __webpack_require__(8845);
+;// ./src/js/SuperAdmin/ManualPaymentDialog.js
+function ManualPaymentDialog_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function ManualPaymentDialog_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ManualPaymentDialog_ownKeys(Object(t), !0).forEach(function (r) { ManualPaymentDialog_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ManualPaymentDialog_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function ManualPaymentDialog_defineProperty(e, r, t) { return (r = ManualPaymentDialog_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function ManualPaymentDialog_toPropertyKey(t) { var i = ManualPaymentDialog_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function ManualPaymentDialog_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function ManualPaymentDialog_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function ManualPaymentDialog_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { ManualPaymentDialog_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { ManualPaymentDialog_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ManualPaymentDialog_slicedToArray(r, e) { return ManualPaymentDialog_arrayWithHoles(r) || ManualPaymentDialog_iterableToArrayLimit(r, e) || ManualPaymentDialog_unsupportedIterableToArray(r, e) || ManualPaymentDialog_nonIterableRest(); }
+function ManualPaymentDialog_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function ManualPaymentDialog_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return ManualPaymentDialog_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? ManualPaymentDialog_arrayLikeToArray(r, a) : void 0; } }
+function ManualPaymentDialog_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ManualPaymentDialog_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function ManualPaymentDialog_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+function ManualPaymentDialog(_ref) {
+  var open = _ref.open,
+    _onClose = _ref.onClose,
+    tenant = _ref.tenant,
+    _ref$canRecordPayment = _ref.canRecordPayments,
+    canRecordPayments = _ref$canRecordPayment === void 0 ? true : _ref$canRecordPayment,
+    onRenewed = _ref.onRenewed;
+  var _useState = (0,react.useState)([]),
+    _useState2 = ManualPaymentDialog_slicedToArray(_useState, 2),
+    payments = _useState2[0],
+    setPayments = _useState2[1];
+  var _useState3 = (0,react.useState)(false),
+    _useState4 = ManualPaymentDialog_slicedToArray(_useState3, 2),
+    loadingList = _useState4[0],
+    setLoadingList = _useState4[1];
+  var _useState5 = (0,react.useState)(false),
+    _useState6 = ManualPaymentDialog_slicedToArray(_useState5, 2),
+    saving = _useState6[0],
+    setSaving = _useState6[1];
+  var _useState7 = (0,react.useState)({
+      amount: '',
+      currency: 'USD',
+      paymentMethod: 'cash',
+      reference: '',
+      renewalDuration: '1m',
+      notes: ''
+    }),
+    _useState8 = ManualPaymentDialog_slicedToArray(_useState7, 2),
+    form = _useState8[0],
+    setForm = _useState8[1];
+  var loadPayments = (0,react.useCallback)(/*#__PURE__*/ManualPaymentDialog_asyncToGenerator(function* () {
+    if (!(tenant !== null && tenant !== void 0 && tenant.tenantId)) return;
+    setLoadingList(true);
+    try {
+      var _res$data;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(tenant.tenantId, "/payments"));
+      setPayments(Array.isArray(res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
+    } catch (_) {
+      setPayments([]);
+    } finally {
+      setLoadingList(false);
+    }
+  }), [tenant === null || tenant === void 0 ? void 0 : tenant.tenantId]);
+  (0,react.useEffect)(() => {
+    if (open && tenant !== null && tenant !== void 0 && tenant.tenantId) {
+      loadPayments();
+      setForm({
+        amount: '',
+        currency: 'USD',
+        paymentMethod: 'cash',
+        reference: '',
+        renewalDuration: '1m',
+        notes: ''
+      });
+    }
+  }, [open, tenant === null || tenant === void 0 ? void 0 : tenant.tenantId, loadPayments]);
+  var handleRecord = /*#__PURE__*/function () {
+    var _ref3 = ManualPaymentDialog_asyncToGenerator(function* (durationOverride) {
+      if (!(tenant !== null && tenant !== void 0 && tenant.tenantId)) return;
+      var duration = durationOverride || form.renewalDuration;
+      if (form.amount === '' || Number(form.amount) < 0) {
+        react_toastify_esm/* toast */.oR.error('Enter a valid payment amount.');
+        return;
+      }
+      setSaving(true);
+      try {
+        yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(tenant.tenantId, "/payments"), ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, form), {}, {
+          amount: Number(form.amount),
+          renewalDuration: duration
+        }));
+        react_toastify_esm/* toast */.oR.success("Payment recorded & subscription renewed (".concat(duration === '1y' ? '+1 Year' : '+1 Month', ")!"));
+        yield loadPayments();
+        if (typeof onRenewed === 'function') onRenewed();
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to record payment.');
+      } finally {
+        setSaving(false);
+      }
+    });
+    return function handleRecord(_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleDownloadReceipt = /*#__PURE__*/function () {
+    var _ref4 = ManualPaymentDialog_asyncToGenerator(function* (payment) {
+      try {
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(tenant.tenantId, "/payments/").concat(payment._id, "/receipt"), {
+          responseType: 'blob'
+        });
+        var url = window.URL.createObjectURL(new Blob([res.data], {
+          type: 'application/pdf'
+        }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = "".concat(payment.receiptNumber || 'receipt', ".pdf");
+        a.click();
+        window.URL.revokeObjectURL(url);
+      } catch (_) {
+        react_toastify_esm/* toast */.oR.error('Failed to download receipt PDF.');
+      }
+    });
+    return function handleDownloadReceipt(_x2) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: open,
+    onClose: () => !saving && _onClose(),
+    maxWidth: "md",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      bgcolor: '#0f172a',
+      color: '#fff',
+      fontWeight: 700
+    }
+  }, "Billing & Manual Payments \u2014 ", tenant === null || tenant === void 0 ? void 0 : tenant.companyName, " (", tenant === null || tenant === void 0 ? void 0 : tenant.tenantId, ")"), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, canRecordPayments && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 2,
+      mb: 2,
+      bgcolor: '#f8fafc',
+      borderRadius: 2,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    fontWeight: 700,
+    sx: {
+      mb: 1.5
+    }
+  }, "Record Manual Payment & One-Click Renewal"), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "number",
+    label: "Amount",
+    value: form.amount,
+    onChange: e => setForm(p => ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, p), {}, {
+      amount: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 2
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Currency",
+    value: form.currency,
+    onChange: e => setForm(p => ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, p), {}, {
+      currency: e.target.value.toUpperCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 3
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    label: "Method",
+    value: form.paymentMethod,
+    onChange: e => setForm(p => ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, p), {}, {
+      paymentMethod: e.target.value
+    }))
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "cash"
+  }, "Cash"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "bank_transfer"
+  }, "Bank Transfer"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "whish_link"
+  }, "Whish Payment Link"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "mobile_money"
+  }, "Mobile Money"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Reference #",
+    placeholder: "Receipt / Tx ID",
+    value: form.reference,
+    onChange: e => setForm(p => ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, p), {}, {
+      reference: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Notes",
+    value: form.notes,
+    onChange: e => setForm(p => ManualPaymentDialog_objectSpread(ManualPaymentDialog_objectSpread({}, p), {}, {
+      notes: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    sx: {
+      display: 'flex',
+      gap: 1,
+      justifyContent: 'flex-end',
+      alignItems: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    disabled: saving,
+    onClick: () => handleRecord('1m'),
+    sx: {
+      bgcolor: '#16a34a',
+      '&:hover': {
+        bgcolor: '#15803d'
+      },
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "+1 Month Renew"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    disabled: saving,
+    onClick: () => handleRecord('1y'),
+    sx: {
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      },
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "+1 Year Renew")))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 1.5
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    fontWeight: 700,
+    sx: {
+      mb: 1
+    }
+  }, "Payment & Renewal History"), loadingList ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'center',
+      py: 3
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 24
+  })) : payments.length === 0 ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary"
+  }, "No payments recorded yet for this tenant.") : /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f1f5f9'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Receipt #")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Date")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Method")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Amount")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "New Expiry")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement("strong", null, "PDF")))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, payments.map(p => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    key: p._id
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: p.receiptNumber,
+    sx: {
+      fontWeight: 700
+    }
+  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, p.createdAt ? String(p.createdAt).slice(0, 10) : '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, String(p.paymentMethod || '').replace(/_/g, ' ').toUpperCase()), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, Number(p.amount || 0).toFixed(2), " ", p.currency)), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, p.newExpiry ? String(p.newExpiry).slice(0, 10) : '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    color: "primary",
+    onClick: () => handleDownloadReceipt(p),
+    title: "Download PDF Receipt"
+  }, /*#__PURE__*/react.createElement(PictureAsPdf/* default */.A, {
+    fontSize: "small"
+  })))))))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: _onClose
+  }, "Close")));
+}
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Save.js
+var Save = __webpack_require__(98984);
+;// ./src/js/SuperAdmin/SuperAdminStaffManager.js
+function SuperAdminStaffManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function SuperAdminStaffManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? SuperAdminStaffManager_ownKeys(Object(t), !0).forEach(function (r) { SuperAdminStaffManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : SuperAdminStaffManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function SuperAdminStaffManager_defineProperty(e, r, t) { return (r = SuperAdminStaffManager_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function SuperAdminStaffManager_toPropertyKey(t) { var i = SuperAdminStaffManager_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function SuperAdminStaffManager_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function SuperAdminStaffManager_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function SuperAdminStaffManager_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { SuperAdminStaffManager_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { SuperAdminStaffManager_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function SuperAdminStaffManager_slicedToArray(r, e) { return SuperAdminStaffManager_arrayWithHoles(r) || SuperAdminStaffManager_iterableToArrayLimit(r, e) || SuperAdminStaffManager_unsupportedIterableToArray(r, e) || SuperAdminStaffManager_nonIterableRest(); }
+function SuperAdminStaffManager_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function SuperAdminStaffManager_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return SuperAdminStaffManager_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? SuperAdminStaffManager_arrayLikeToArray(r, a) : void 0; } }
+function SuperAdminStaffManager_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function SuperAdminStaffManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function SuperAdminStaffManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+var PERM_COLUMNS = [{
+  key: 'viewTenants',
+  label: 'View'
+}, {
+  key: 'onboardTenants',
+  label: 'Onboard'
+}, {
+  key: 'extendTrials',
+  label: 'Extend Trial'
+}, {
+  key: 'recordManualPayments',
+  label: 'Payments'
+}, {
+  key: 'viewRevenue',
+  label: 'Revenue'
+}, {
+  key: 'suspendReactivateTenants',
+  label: 'Suspend'
+}];
+function SuperAdminStaffManager() {
+  var _useState = (0,react.useState)([]),
+    _useState2 = SuperAdminStaffManager_slicedToArray(_useState, 2),
+    staffList = _useState2[0],
+    setStaffList = _useState2[1];
+  var _useState3 = (0,react.useState)(true),
+    _useState4 = SuperAdminStaffManager_slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react.useState)(null),
+    _useState6 = SuperAdminStaffManager_slicedToArray(_useState5, 2),
+    savingId = _useState6[0],
+    setSavingId = _useState6[1];
+  var loadStaff = (0,react.useCallback)(/*#__PURE__*/SuperAdminStaffManager_asyncToGenerator(function* () {
+    setLoading(true);
+    try {
+      var _res$data;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/staff"));
+      setStaffList(Array.isArray(res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
+    } catch (err) {
+      var _err$response;
+      react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to load Super Admin staff.');
+    } finally {
+      setLoading(false);
+    }
+  }), []);
+  (0,react.useEffect)(() => {
+    loadStaff();
+  }, [loadStaff]);
+  var toggleStaffEnabled = (userId, checked) => {
+    setStaffList(prev => prev.map(u => u._id === userId ? SuperAdminStaffManager_objectSpread(SuperAdminStaffManager_objectSpread({}, u), {}, {
+      isSuperAdmin: checked
+    }) : u));
+  };
+  var togglePerm = (userId, permKey, checked) => {
+    setStaffList(prev => prev.map(u => u._id === userId ? SuperAdminStaffManager_objectSpread(SuperAdminStaffManager_objectSpread({}, u), {}, {
+      superAdminPermissions: SuperAdminStaffManager_objectSpread(SuperAdminStaffManager_objectSpread({}, u.superAdminPermissions || {}), {}, {
+        [permKey]: checked
+      })
+    }) : u));
+  };
+  var handleSave = /*#__PURE__*/function () {
+    var _ref2 = SuperAdminStaffManager_asyncToGenerator(function* (u) {
+      setSavingId(u._id);
+      try {
+        yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/staff/").concat(u._id), {
+          isSuperAdmin: Boolean(u.isSuperAdmin),
+          superAdminPermissions: u.superAdminPermissions || {}
+        });
+        react_toastify_esm/* toast */.oR.success("Updated Super Admin permissions for ".concat(u.employeeName, "."));
+        yield loadStaff();
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to update staff permissions.');
+      } finally {
+        setSavingId(null);
+      }
+    });
+    return function handleSave(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  if (loading) {
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'center',
+        py: 5
+      }
+    }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, null));
+  }
+  return /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    color: "#0f172a",
+    sx: {
+      mb: 0.5
+    }
+  }, "Super Admin Staff Grant Access (Owner-Only)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary",
+    display: "block",
+    sx: {
+      mb: 2
+    }
+  }, "Delegate operational SaaS tasks to internal staff. Destructive actions (deleting tenants, managing owner/staff roles, editing payment gateway keys) remain strictly locked to the Platform Owner."), /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f1f5f9'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "User")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Role")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center"
+  }, /*#__PURE__*/react.createElement("strong", null, "Console Access")), PERM_COLUMNS.map(c => /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    key: c.key,
+    align: "center"
+  }, /*#__PURE__*/react.createElement("strong", null, c.label))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement("strong", null, "Save")))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, staffList.map(u => {
+    var isOwner = u.superAdminRole === 'owner';
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: u._id
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, u.employeeName)), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: isOwner ? 'OWNER' : u.isSuperAdmin ? 'STAFF' : 'CLIENT',
+      color: isOwner ? 'primary' : u.isSuperAdmin ? 'success' : 'default',
+      sx: {
+        fontWeight: 700
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "center"
+    }, /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      size: "small",
+      disabled: isOwner,
+      checked: Boolean(u.isSuperAdmin),
+      onChange: e => toggleStaffEnabled(u._id, e.target.checked)
+    })), PERM_COLUMNS.map(c => {
+      var _u$superAdminPermissi;
+      return /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+        key: c.key,
+        align: "center"
+      }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+        size: "small",
+        disabled: isOwner || !u.isSuperAdmin,
+        checked: isOwner || Boolean((_u$superAdminPermissi = u.superAdminPermissions) === null || _u$superAdminPermissi === void 0 ? void 0 : _u$superAdminPermissi[c.key]),
+        onChange: e => togglePerm(u._id, c.key, e.target.checked)
+      }));
+    }), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right"
+    }, !isOwner && /*#__PURE__*/react.createElement(Button/* default */.A, {
+      size: "small",
+      variant: "contained",
+      disabled: savingId === u._id,
+      startIcon: /*#__PURE__*/react.createElement(Save/* default */.A, null),
+      onClick: () => handleSave(u),
+      sx: {
+        bgcolor: '#30368a',
+        textTransform: 'none',
+        fontWeight: 700
+      }
+    }, "Save")));
+  }))));
+}
+;// ./src/js/SuperAdmin/SuperAdminConsole.js
+function SuperAdminConsole_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function SuperAdminConsole_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function SuperAdminConsole_slicedToArray(r, e) { return SuperAdminConsole_arrayWithHoles(r) || SuperAdminConsole_iterableToArrayLimit(r, e) || SuperAdminConsole_unsupportedIterableToArray(r, e) || SuperAdminConsole_nonIterableRest(); }
+function SuperAdminConsole_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function SuperAdminConsole_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return SuperAdminConsole_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? SuperAdminConsole_arrayLikeToArray(r, a) : void 0; } }
+function SuperAdminConsole_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function SuperAdminConsole_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function SuperAdminConsole_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+var STATUS_COLOR = {
+  active: 'success',
+  grace: 'warning',
+  read_only: 'error',
+  suspended: 'error',
+  archived: 'default',
+  pending_verification: 'info'
+};
+function SuperAdminConsole() {
+  var _counts$total, _counts$active, _counts$trial, _counts$grace, _counts$read_only, _counts$suspended;
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var currentTenant = (0,es/* useSelector */.d4)(authSlice/* selectCurrentTenant */.eV);
+  var _useState = (0,react.useState)(0),
+    _useState2 = SuperAdminConsole_slicedToArray(_useState, 2),
+    tab = _useState2[0],
+    setTab = _useState2[1];
+  var _useState3 = (0,react.useState)(true),
+    _useState4 = SuperAdminConsole_slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react.useState)(null),
+    _useState6 = SuperAdminConsole_slicedToArray(_useState5, 2),
+    dashboard = _useState6[0],
+    setDashboard = _useState6[1];
+  var _useState7 = (0,react.useState)([]),
+    _useState8 = SuperAdminConsole_slicedToArray(_useState7, 2),
+    tenants = _useState8[0],
+    setTenants = _useState8[1];
+  var _useState9 = (0,react.useState)(null),
+    _useState0 = SuperAdminConsole_slicedToArray(_useState9, 2),
+    gateways = _useState0[0],
+    setGateways = _useState0[1];
+  var _useState1 = (0,react.useState)(''),
+    _useState10 = SuperAdminConsole_slicedToArray(_useState1, 2),
+    search = _useState10[0],
+    setSearch = _useState10[1];
+  var _useState11 = (0,react.useState)(false),
+    _useState12 = SuperAdminConsole_slicedToArray(_useState11, 2),
+    tenantModalOpen = _useState12[0],
+    setTenantModalOpen = _useState12[1];
+  var _useState13 = (0,react.useState)(null),
+    _useState14 = SuperAdminConsole_slicedToArray(_useState13, 2),
+    editingTenant = _useState14[0],
+    setEditingTenant = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = SuperAdminConsole_slicedToArray(_useState15, 2),
+    billingTenant = _useState16[0],
+    setBillingTenant = _useState16[1];
+  var _useState17 = (0,react.useState)(null),
+    _useState18 = SuperAdminConsole_slicedToArray(_useState17, 2),
+    deleteTarget = _useState18[0],
+    setDeleteTarget = _useState18[1];
+  var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
+  var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
+  var canOnboard = isOwner || Boolean(perms.onboardTenants);
+  var canRecordPay = isOwner || Boolean(perms.recordManualPayments);
+  var canSuspend = isOwner || Boolean(perms.suspendReactivateTenants);
+  var loadAll = (0,react.useCallback)(/*#__PURE__*/SuperAdminConsole_asyncToGenerator(function* () {
+    setLoading(true);
+    try {
+      var _dashRes$data, _tenRes$data;
+      var _yield$Promise$all = yield Promise.all([axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/dashboard")), axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants"))]),
+        _yield$Promise$all2 = SuperAdminConsole_slicedToArray(_yield$Promise$all, 2),
+        dashRes = _yield$Promise$all2[0],
+        tenRes = _yield$Promise$all2[1];
+      setDashboard((dashRes === null || dashRes === void 0 || (_dashRes$data = dashRes.data) === null || _dashRes$data === void 0 ? void 0 : _dashRes$data.data) || null);
+      setTenants(Array.isArray(tenRes === null || tenRes === void 0 || (_tenRes$data = tenRes.data) === null || _tenRes$data === void 0 ? void 0 : _tenRes$data.data) ? tenRes.data.data : []);
+      if (isOwner) {
+        var _gwRes$data;
+        var gwRes = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/gateways")).catch(() => null);
+        setGateways((gwRes === null || gwRes === void 0 || (_gwRes$data = gwRes.data) === null || _gwRes$data === void 0 ? void 0 : _gwRes$data.data) || null);
+      }
+    } catch (err) {
+      var _err$response;
+      react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Access denied or failed to load Super Admin console.');
+    } finally {
+      setLoading(false);
+    }
+  }), [isOwner]);
+  (0,react.useEffect)(() => {
+    loadAll();
+  }, [loadAll]);
+  var handleToggleStatus = /*#__PURE__*/function () {
+    var _ref2 = SuperAdminConsole_asyncToGenerator(function* (t) {
+      var nextStatus = t.effectiveStatus === 'suspended' ? 'active' : 'suspended';
+      try {
+        yield axios/* default */.A.patch("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(t.tenantId, "/status"), {
+          status: nextStatus
+        });
+        react_toastify_esm/* toast */.oR.success("".concat(t.companyName, " is now ").concat(nextStatus.toUpperCase(), "."));
+        loadAll();
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to update status.');
+      }
+    });
+    return function handleToggleStatus(_x) {
+      return _ref2.apply(this, arguments);
+    };
+  }();
+  var handleDeleteTenant = t => {
+    setDeleteTarget(t);
+  };
+  var handleConfirmDeleteTenant = /*#__PURE__*/function () {
+    var _ref3 = SuperAdminConsole_asyncToGenerator(function* () {
+      if (!deleteTarget) return;
+      var t = deleteTarget;
+      setDeleteTarget(null);
+      try {
+        var _res$data;
+        var res = yield axios/* default */.A.delete("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(t.tenantId));
+        react_toastify_esm/* toast */.oR.success((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.message) || 'Tenant permanently deleted.');
+        loadAll();
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to delete tenant.');
+      }
+    });
+    return function handleConfirmDeleteTenant() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleRunTrialCleanupDryRun = /*#__PURE__*/function () {
+    var _ref4 = SuperAdminConsole_asyncToGenerator(function* () {
+      try {
+        var _res$data2;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/trial-cleanup"), {
+          dryRun: true
+        });
+        var count = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.eligibleCount) || 0;
+        react_toastify_esm/* toast */.oR.info("Trial Cleanup Preview: ".concat(count, " expired unpaid trial tenant(s) eligible for permanent purge."));
+      } catch (err) {
+        var _err$response4;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Trial cleanup preview failed.');
+      }
+    });
+    return function handleRunTrialCleanupDryRun() {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var filteredTenants = tenants.filter(t => {
+    var q = search.trim().toLowerCase();
+    if (!q) return true;
+    return String(t.companyName || '').toLowerCase().includes(q) || String(t.tenantId || '').toLowerCase().includes(q) || String(t.country || '').toLowerCase().includes(q);
+  });
+  if (currentTenant && !currentTenant.isSuperAdmin) {
+    return /*#__PURE__*/react.createElement(Container/* default */.A, {
+      maxWidth: "sm",
+      sx: {
+        py: 10
+      }
+    }, /*#__PURE__*/react.createElement(Alert/* default */.A, {
+      severity: "error",
+      sx: {
+        mb: 2
+      }
+    }, "Forbidden: The Super Admin Console is restricted strictly to Platform Owner and authorized SaaS Staff."), /*#__PURE__*/react.createElement(Button/* default */.A, {
+      variant: "contained",
+      onClick: () => navigate('/AdminHome')
+    }, "Back to Dashboard"));
+  }
+  var counts = (dashboard === null || dashboard === void 0 ? void 0 : dashboard.counts) || {};
+  var revEntries = Object.entries((dashboard === null || dashboard === void 0 ? void 0 : dashboard.revenueByCurrency) || {});
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      minHeight: '100vh',
+      bgcolor: '#f1f5f9'
+    }
+  }, /*#__PURE__*/react.createElement(react_toastify_esm/* ToastContainer */.N9, {
+    position: "top-right",
+    autoClose: 3000
+  }), /*#__PURE__*/react.createElement(AppBar/* default */.A, {
+    position: "sticky",
+    sx: {
+      bgcolor: '#0f172a'
+    }
+  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, null, /*#__PURE__*/react.createElement(AdminPanelSettings/* default */.A, {
+    sx: {
+      mr: 1.25,
+      color: '#60a5fa'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    fontWeight: 800,
+    sx: {
+      flexGrow: 1
+    }
+  }, "GG ERP \u2014 Super Admin Console"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: isOwner ? 'PLATFORM OWNER' : 'SAAS STAFF',
+    sx: {
+      bgcolor: isOwner ? '#2563eb' : '#0f766e',
+      color: '#fff',
+      fontWeight: 700,
+      mr: 2
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    color: "inherit",
+    startIcon: /*#__PURE__*/react.createElement(ArrowBack/* default */.A, null),
+    onClick: () => navigate('/AdminHome'),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 600
+    }
+  }, "Back to ERP"))), /*#__PURE__*/react.createElement(Container/* default */.A, {
+    maxWidth: "xl",
+    sx: {
+      py: 3
+    }
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2,
+    sx: {
+      mb: 2.5
+    }
+  }, [{
+    label: 'Total Tenants',
+    val: (_counts$total = counts.total) !== null && _counts$total !== void 0 ? _counts$total : 0,
+    color: '#0f172a'
+  }, {
+    label: 'Active',
+    val: (_counts$active = counts.active) !== null && _counts$active !== void 0 ? _counts$active : 0,
+    color: '#16a34a'
+  }, {
+    label: '7-Day Trials',
+    val: (_counts$trial = counts.trial) !== null && _counts$trial !== void 0 ? _counts$trial : 0,
+    color: '#2563eb'
+  }, {
+    label: 'Grace / Read-Only',
+    val: ((_counts$grace = counts.grace) !== null && _counts$grace !== void 0 ? _counts$grace : 0) + ((_counts$read_only = counts.read_only) !== null && _counts$read_only !== void 0 ? _counts$read_only : 0),
+    color: '#d97706'
+  }, {
+    label: 'Suspended',
+    val: (_counts$suspended = counts.suspended) !== null && _counts$suspended !== void 0 ? _counts$suspended : 0,
+    color: '#dc2626'
+  }, {
+    label: 'Revenue Recorded',
+    val: revEntries.length ? revEntries.map(_ref5 => {
+      var _ref6 = SuperAdminConsole_slicedToArray(_ref5, 2),
+        c = _ref6[0],
+        v = _ref6[1];
+      return "".concat(v, " ").concat(c);
+    }).join(' | ') : '$0.00',
+    color: '#30368a'
+  }].map(kpi => /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 6,
+    sm: 4,
+    md: 2,
+    key: kpi.label
+  }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 1.75,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary",
+    fontWeight: 700
+  }, kpi.label), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    fontWeight: 800,
+    sx: {
+      color: kpi.color
+    }
+  }, kpi.val))))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      mb: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0',
+      px: 2,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
+    value: tab,
+    onChange: (_, v) => setTab(v)
+  }, /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    label: "CLIENT TENANTS",
+    sx: {
+      fontWeight: 700
+    }
+  }), isOwner && /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    label: "SUPER ADMIN STAFF",
+    sx: {
+      fontWeight: 700
+    }
+  }), isOwner && /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    label: "GATEWAYS & MAINTENANCE",
+    sx: {
+      fontWeight: 700
+    }
+  })), tab === 0 && canOnboard && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    startIcon: /*#__PURE__*/react.createElement(AddBusiness/* default */.A, null),
+    onClick: () => {
+      setEditingTenant(null);
+      setTenantModalOpen(true);
+    },
+    sx: {
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      },
+      textTransform: 'none',
+      fontWeight: 700,
+      my: 1
+    }
+  }, "Onboard Client Company")), tab === 0 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mb: 2,
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: 2
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    placeholder: "Search tenants by name, code, or country...",
+    value: search,
+    onChange: e => setSearch(e.target.value),
+    sx: {
+      width: 340
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    onClick: loadAll
+  }, "Refresh")), loading ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'center',
+      py: 6
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, null)) : /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Company")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Code")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Plan")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Status")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Users")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Expiry")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement("strong", null, "Actions")))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, filteredTenants.map(t => {
+    var _t$activeUsersCount;
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: t.tenantId,
+      hover: true
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      fontWeight: 700
+    }, t.companyName), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, t.country || '—', " \u2022 ", t.contactEmail || '—')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("code", null, t.tenantId)), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, t.planName), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: String(t.effectiveStatus || t.status).toUpperCase(),
+      color: STATUS_COLOR[t.effectiveStatus || t.status] || 'default',
+      sx: {
+        fontWeight: 700
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, (_t$activeUsersCount = t.activeUsersCount) !== null && _t$activeUsersCount !== void 0 ? _t$activeUsersCount : 0, " / ", t.maxActiveUsers), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, t.subscriptionExpiresAt ? String(t.subscriptionExpiresAt).slice(0, 10) : 'Perpetual'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right"
+    }, canOnboard && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      title: "Edit Limits & Modules",
+      onClick: () => {
+        setEditingTenant(t);
+        setTenantModalOpen(true);
+      }
+    }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+      fontSize: "small"
+    })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      color: "primary",
+      title: "Billing & Manual Payments",
+      onClick: () => setBillingTenant(t)
+    }, /*#__PURE__*/react.createElement(Payments/* default */.A, {
+      fontSize: "small"
+    })), canSuspend && t.tenantId !== 'global-gate-sarl' && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      color: t.effectiveStatus === 'suspended' ? 'success' : 'warning',
+      title: t.effectiveStatus === 'suspended' ? 'Reactivate' : 'Suspend',
+      onClick: () => handleToggleStatus(t)
+    }, t.effectiveStatus === 'suspended' ? /*#__PURE__*/react.createElement(PlayCircleOutline/* default */.A, {
+      fontSize: "small"
+    }) : /*#__PURE__*/react.createElement(PauseCircleOutline/* default */.A, {
+      fontSize: "small"
+    })), isOwner && t.tenantId !== 'global-gate-sarl' && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      color: "error",
+      title: "Owner Only: Permanently Delete Tenant",
+      onClick: () => handleDeleteTenant(t)
+    }, /*#__PURE__*/react.createElement(DeleteForever/* default */.A, {
+      fontSize: "small"
+    }))));
+  })))), tab === 1 && isOwner && /*#__PURE__*/react.createElement(SuperAdminStaffManager, null), tab === 2 && isOwner && /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 2.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 6
+  }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 1.5
+    }
+  }, "Online Payment Gateway Webhooks (Owner-Only)"), ['stripe', 'flutterwave', 'whish'].map(gw => {
+    var _gateways$gw, _gateways$gw2, _gateways$gw3;
+    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+      key: gw,
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        py: 1,
+        borderBottom: '1px dashed #e2e8f0'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "body2",
+      fontWeight: 700,
+      sx: {
+        textTransform: 'uppercase'
+      }
+    }, gw), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, (gateways === null || gateways === void 0 || (_gateways$gw = gateways[gw]) === null || _gateways$gw === void 0 ? void 0 : _gateways$gw.webhookPath) || "/api/webhooks/".concat(gw))), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: gateways !== null && gateways !== void 0 && (_gateways$gw2 = gateways[gw]) !== null && _gateways$gw2 !== void 0 && _gateways$gw2.configured ? 'CONFIGURED' : 'STUB READY',
+      color: gateways !== null && gateways !== void 0 && (_gateways$gw3 = gateways[gw]) !== null && _gateways$gw3 !== void 0 && _gateways$gw3.configured ? 'success' : 'default',
+      sx: {
+        fontWeight: 700
+      }
+    }));
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    md: 6
+  }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 1
+    }
+  }, "Expired Unpaid Trial Cleanup (30-Day Retention)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 2
+    }
+  }, "Unpaid 7-day trials automatically enter read-only mode on Day 8 and are scheduled for permanent deletion 30 days after expiry."), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react.createElement(CleaningServices/* default */.A, null),
+    onClick: handleRunTrialCleanupDryRun,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "Preview Eligible Trial Purges (Dry-Run)"))))), /*#__PURE__*/react.createElement(TenantFormDialog, {
+    open: tenantModalOpen,
+    onClose: () => setTenantModalOpen(false),
+    tenant: editingTenant,
+    canonicalModules: (dashboard === null || dashboard === void 0 ? void 0 : dashboard.canonicalModules) || [],
+    onSaved: loadAll
+  }), /*#__PURE__*/react.createElement(ManualPaymentDialog, {
+    open: Boolean(billingTenant),
+    onClose: () => setBillingTenant(null),
+    tenant: billingTenant,
+    canRecordPayments: canRecordPay,
+    onRenewed: loadAll
+  }), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: Boolean(deleteTarget),
+    onClose: () => setDeleteTarget(null),
+    maxWidth: "xs",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      color: '#b91c1c'
+    }
+  }, "Permanently Delete Tenant?"), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2"
+  }, "Permanently delete ", /*#__PURE__*/react.createElement("strong", null, deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.companyName), " (", /*#__PURE__*/react.createElement("code", null, deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.tenantId), ") and ALL its database records? This action cannot be undone.")), /*#__PURE__*/react.createElement(DialogActions/* default */.A, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => setDeleteTarget(null)
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    color: "error",
+    onClick: handleConfirmDeleteTenant
+  }, "Permanently Delete"))));
+}
+
+/***/ }
+
+}]);

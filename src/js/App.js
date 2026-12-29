@@ -355,6 +355,7 @@ const WorkerPaymentView = React.lazy(() => import('./AdminView1/PageView/BlockFa
 const BlockDamageView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockDamageView'))
 const BlockMixerView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockMixerView'))
 const BlockFactoryLayout = React.lazy(() => import('./BlockFactoryLayout'))
+const SuperAdminConsole = React.lazy(() => import('./SuperAdmin/SuperAdminConsole'))
 
 function App() {
   useLayoutConfig();
@@ -391,6 +392,7 @@ function App() {
 
           <Route element={<RequireAuth />}>
             <Route path='AdminHome' element={<AdminHome />}></Route>
+            <Route path='super-admin' element={<SuperAdminConsole />}></Route>
 
             {/**Customer Routes */}
             <Route path='CustomerViewAdmin' element={<CustomerViewAdmin />}></Route>

@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.125';
+const APP_VERSION = '3.7.126';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Release (v3.7.125 / SaaS Phase 1D): Modular Licensing Ceiling & Subscription Lifecycle — backend moduleLicenseGuard (403 MODULE_NOT_LICENSED), maxActiveUsers seat enforcement (403 USER_LIMIT_REACHED), Grant Access module ceiling, /endpoint/tenant/me hydration, global SubscriptionBanner (grace countdown + read-only/expired trial banner), Axios 402/403 interceptors, and optional expandable Company Code on Loginadmin & Loginemployee.',
-  'Release (v3.7.124 / SaaS Phase 1C): Dynamic Dual Currency & Historical Transaction Snapshots — per-tenant Primary/Secondary currency configuration in Finance, immutable currencyCode/secondaryCurrencyCode/exchangeRateUsed snapshots across all 14 transactional collections, and dynamic currency rendering in Finance, Dashboard, and unified PDF engine.',
-  'Release (v3.7.123 / SaaS Phase 1B): International Legal, Tax & Branding — per-tenant Localization & Tax tab in Company Profile with zero hardcoded Global Gate SARL / SOFIBANQUE fallbacks.'
+  'Release (v3.7.126 / SaaS Phase 1E): Private /super-admin Console, Super Admin Staff Grant Access (Owner vs delegated Staff), Manual Payments (Cash/Bank/Whish/Mobile Money) + one-click +1 Month/+1 Year PDF Renewal Receipts, Email OTP Verification, Card-Required/Paid 7-Day Trial + 30-Day Unpaid Trial Cleanup Service, and Stripe/Flutterwave/Whish Webhook Stubs.',
+  'Release (v3.7.125 / SaaS Phase 1D): Modular Licensing Ceiling & Subscription Lifecycle — backend moduleLicenseGuard, maxActiveUsers seat enforcement, Grant Access module ceiling, global SubscriptionBanner, Axios 402/403 interceptors, and optional expandable Company Code login.',
+  'Release (v3.7.124 / SaaS Phase 1C): Dynamic Dual Currency & Historical Transaction Snapshots — per-tenant Primary/Secondary currency configuration in Finance and immutable currency snapshots across all 14 transactional collections.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
