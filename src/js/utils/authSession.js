@@ -1,10 +1,15 @@
 /**
- * authSession.js (Rule 220)
+ * authSession.js (Rule 220 & Rule 221)
  *
  * Ensures active authentication credentials (`token`, `user`, `currentUserName`)
  * live STRICTLY in `sessionStorage` (cleared automatically whenever the browser tab,
  * Electron desktop app, or Android app closes) so every fresh launch lands on the
  * Option 3 Login Form and asks for the password.
+ *
+ * Rule 221: In Electron, active session credentials are also synced strictly in
+ * main-process RAM (via `window.electron.syncAuthSession` / `getAuthSessionSync`,
+ * never written to disk) so SHIFT + Click / Window -> New Window opens the exact
+ * target route without prompting for re-login while the app is running.
  *
  * "Remember Me" stores ONLY `Check` and `UserNameInfo` in `localStorage`.
  * Legacy `token`, `user`, `currentUserName`, and `UserPassInfo` entries found in
@@ -14,6 +19,24 @@ export const SESSION_AUTH_KEYS = new Set(['token', 'user', 'currentUserName']);
 const BANNED_LOCAL_KEYS = ['token', 'user', 'currentUserName', 'UserPassInfo'];
 
 let installed = false;
+
+function syncSessionToElectronRam(rawGet, sessionStore) {
+  try {
+    if (typeof window === 'undefined' || typeof window.electron?.syncAuthSession !== 'function') return;
+    const token = rawGet.call(sessionStore, 'token');
+    const user = rawGet.call(sessionStore, 'user');
+    const currentUserName = rawGet.call(sessionStore, 'currentUserName');
+    if (token) {
+      window.electron.syncAuthSession({
+        token,
+        user: user || '',
+        currentUserName: currentUserName || '',
+      });
+    } else {
+      window.electron.syncAuthSession(null);
+    }
+  } catch (_) {}
+}
 
 export function clearLegacyLocalAuth(rawRemoveItem, localStore) {
   if (!localStore || typeof rawRemoveItem !== 'function') return;
@@ -40,6 +63,20 @@ export function installSessionOnlyAuthStorage() {
   // Purge any legacy saved tokens or passwords from localStorage immediately on cold launch
   clearLegacyLocalAuth(rawRemove, localStore);
 
+  // Rule 221: Hydrate sessionStorage synchronously from Electron main-process RAM
+  // when opened via SHIFT + Click or New Window in an already-authenticated app session.
+  // On a fresh cold launch, main-process RAM holds `null`, so Login form is always shown.
+  try {
+    if (!rawGet.call(sessionStore, 'token') && typeof window.electron?.getAuthSessionSync === 'function') {
+      const inherited = window.electron.getAuthSessionSync();
+      if (inherited && inherited.token) {
+        rawSet.call(sessionStore, 'token', inherited.token);
+        if (inherited.user) rawSet.call(sessionStore, 'user', inherited.user);
+        if (inherited.currentUserName) rawSet.call(sessionStore, 'currentUserName', inherited.currentUserName);
+      }
+    }
+  } catch (_) {}
+
   proto.getItem = function patchedGetItem(key) {
     const k = String(key);
     if (this === localStore) {
@@ -60,19 +97,31 @@ export function installSessionOnlyAuthStorage() {
       }
       if (SESSION_AUTH_KEYS.has(k)) {
         rawRemove.call(localStore, k);
-        return rawSet.call(sessionStore, k, value);
+        const res = rawSet.call(sessionStore, k, value);
+        syncSessionToElectronRam(rawGet, sessionStore);
+        return res;
       }
     }
-    return rawSet.call(this, key, value);
+    const res = rawSet.call(this, key, value);
+    if (this === sessionStore && SESSION_AUTH_KEYS.has(k)) {
+      syncSessionToElectronRam(rawGet, sessionStore);
+    }
+    return res;
   };
 
   proto.removeItem = function patchedRemoveItem(key) {
     const k = String(key);
     if (this === localStore && SESSION_AUTH_KEYS.has(k)) {
       rawRemove.call(localStore, k);
-      return rawRemove.call(sessionStore, k);
+      const res = rawRemove.call(sessionStore, k);
+      syncSessionToElectronRam(rawGet, sessionStore);
+      return res;
     }
-    return rawRemove.call(this, key);
+    const res = rawRemove.call(this, key);
+    if (this === sessionStore && SESSION_AUTH_KEYS.has(k)) {
+      syncSessionToElectronRam(rawGet, sessionStore);
+    }
+    return res;
   };
 }
 
@@ -82,5 +131,8 @@ export function clearAuthSession() {
     SESSION_AUTH_KEYS.forEach((k) => {
       window.sessionStorage?.removeItem(k);
     });
+    if (typeof window.electron?.syncAuthSession === 'function') {
+      window.electron.syncAuthSession(null);
+    }
   } catch (_) {}
 }

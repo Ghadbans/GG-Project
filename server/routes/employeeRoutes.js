@@ -3,6 +3,7 @@ const Route = express.Router();
 const qrcode = require("qrcode");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
 const { ACTIVE_EMPLOYEE_QUERY, isActiveEmployee } = require("../utils/employeeStatusUtils");
+const { cascadeEmployeeRename } = require("../utils/employeeRenameCascade");
 const {
   ATTENDANCE_TIMEZONE,
   getLubumbashiDateKey,
@@ -869,21 +870,12 @@ Route.route("/update-employee/:id").put(async (req, res, next) => {
       { new: true }
     );
     if (employeeName) {
-      await Promise.all([
-        expenseSchema.updateMany(
-          { 'employeeName.idRow': id },
-          { $set: { 'employeeName.$[elem].employee': employeeName } },
-          { arrayFilters: [{ 'elem.idRow': id }] }
-        ),
-        payRollSchema.updateMany({ 'employeeName.id': id }, { $set: { 'employeeName.name': employeeName } }),
-        itemOutSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
-        itemReturnSchema.updateMany({ 'reference._id': id }, { $set: { 'reference.referenceName': employeeName } }),
-        employeeAttendanceShema.updateMany({ id }, { $set: { name: employeeName } }),
-        planingSchema.updateMany({ employeeID: id }, { $set: { employeeName } }),
-        ...(beforeEmp?.employeeName && beforeEmp.employeeName !== employeeName
-          ? [employeeUserSchema.updateMany({ employeeName: beforeEmp.employeeName }, { $set: { employeeName } })]
-          : []),
-      ]);
+      await cascadeEmployeeRename({
+        employeeId: id,
+        oldName: beforeEmp?.employeeName || "",
+        newName: employeeName,
+        dryRun: false,
+      });
     }
     res.json({
       data: result,

@@ -3751,6 +3751,27 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 31656
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"
+}), 'ExpandLess');
+
+/***/ },
+
 /***/ 72048
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -83399,7 +83420,7 @@ function NotificationVIewInfo() {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(50779);
@@ -84276,7 +84297,7 @@ function DailyExpensesReportInfo(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(86798);
@@ -85524,7 +85545,7 @@ function InvoiceReportInfo(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(50779);
@@ -86004,7 +86025,7 @@ function ItemReportInfo(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(86798);
@@ -87591,7 +87612,7 @@ function MaintenanceReportInfo(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(50779);
@@ -89969,7 +89990,7 @@ function PosReportInvoice(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(86798);
@@ -91282,7 +91303,7 @@ function ProjectReportInfo(_ref3) {
 /* harmony import */ var _component_PrintHeader__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(77438);
 /* harmony import */ var _component_PrintFooter__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(61296);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(96540);
-/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(4640);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(13045);
 /* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(68525);
 /* harmony import */ var _Chartview_css__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(55746);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(50779);
@@ -93961,194 +93982,6 @@ var PrintHeader = _ref => {
 
 /***/ },
 
-/***/ 34620
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(47767);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(37211);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(57873);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(82241);
-/* harmony import */ var _mui_icons_material_Construction__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(43144);
-/* harmony import */ var _mui_icons_material_ReceiptLong__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(77095);
-/* harmony import */ var _mui_icons_material_Assessment__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(61299);
-/* harmony import */ var _mui_icons_material_Payments__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(52182);
-/* harmony import */ var _mui_icons_material_SettingsSuggest__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(63444);
-/* harmony import */ var _mui_icons_material_ReportProblem__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(58856);
-/* harmony import */ var _mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(72350);
-/* harmony import */ var _mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(64569);
-
-
-
-
-
-
-
-
-
-
-
-function SideBlockFactory(_ref) {
-  var _grantAccess$find, _user$data;
-  var _ref$grantAccess = _ref.grantAccess,
-    grantAccess = _ref$grantAccess === void 0 ? [] : _ref$grantAccess,
-    _ref$user = _ref.user,
-    user = _ref$user === void 0 ? {
-      data: {}
-    } : _ref$user;
-  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .useLocation */ .zy)();
-  var isActive = paths => Array.isArray(paths) ? paths.includes(location.pathname) : location.pathname === paths;
-  var blockAccess = ((_grantAccess$find = grantAccess.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')) === null || _grantAccess$find === void 0 ? void 0 : _grantAccess$find.access) || {
-    readM: false,
-    createM: false,
-    viewM: false,
-    editM: false,
-    deleteM: false
-  };
-  var isGG = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG';
-  var canConfigure = isGG || blockAccess.editM;
-  var canProduce = isGG || blockAccess.createM;
-  var canRead = isGG || blockAccess.readM;
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canRead,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/FactoryProductsView",
-    style: isActive('/FactoryProductsView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Products & Recipes"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canConfigure,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockConfigView",
-    style: isActive(['/BlockConfigView', '/FactoryConfigView']) ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_SettingsSuggest__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Configuration"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canProduce,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockProductionView",
-    style: isActive('/BlockProductionView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Construction__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Production"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canProduce,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockMixerView",
-    style: isActive('/BlockMixerView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Mixer"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canProduce,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockDamageView",
-    style: isActive('/BlockDamageView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ReportProblem__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Damage"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canRead,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockSalesView",
-    style: isActive('/BlockSalesView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ReceiptLong__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Sales"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canRead,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/BlockTrackingView",
-    style: isActive('/BlockTrackingView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Assessment__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Inventory"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    disabled: !canRead,
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
-    to: "/WorkerPaymentView",
-    style: isActive('/WorkerPaymentView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      color: 'inherit'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Payments__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    primary: "Payments"
-  })));
-}
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SideBlockFactory);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
 /***/ 69610
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -94193,8 +94026,8 @@ var ListAlt = __webpack_require__(60450);
 var ContentPasteGo = __webpack_require__(20807);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/LocalShipping.js
 var LocalShipping = __webpack_require__(37856);
-// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
-var SidebarDash = __webpack_require__(4640);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash.js + 1 modules
+var SidebarDash = __webpack_require__(13045);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
 var Close = __webpack_require__(39781);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/MoreVert.js
@@ -94564,7 +94397,7 @@ function SideMaintenance(_ref) {
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(84976);
 /* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(47767);
 /* harmony import */ var _mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(72350);
-/* harmony import */ var _SidebarDash__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4640);
+/* harmony import */ var _SidebarDash__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(13045);
 /* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(39781);
 /* harmony import */ var _mui_icons_material_MoreVert__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(1795);
 /* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(13561);
@@ -94825,8 +94658,8 @@ var jsx_runtime = __webpack_require__(74848);
 }, "1")], 'SellOutlined'));
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Assessment.js
 var Assessment = __webpack_require__(6119);
-// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
-var SidebarDash = __webpack_require__(4640);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash.js + 1 modules
+var SidebarDash = __webpack_require__(13045);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
 var Close = __webpack_require__(39781);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/MoreVert.js
@@ -95073,49 +94906,293 @@ function SideShop(_ref) {
 
 /***/ },
 
-/***/ 4640
+/***/ 13045
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99571);
-/* harmony import */ var _css_SidebarNew_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(15419);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(47767);
-/* harmony import */ var _mui_icons_material_Dashboard__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(15985);
-/* harmony import */ var _mui_icons_material_PermIdentity__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(63941);
-/* harmony import */ var _mui_icons_material_ListAlt__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(60450);
-/* harmony import */ var _mui_icons_material_Description__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(58071);
-/* harmony import */ var _mui_icons_material_Receipt__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(5609);
-/* harmony import */ var _mui_icons_material_Moving__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(28531);
-/* harmony import */ var _mui_icons_material_RequestQuote__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(82574);
-/* harmony import */ var _mui_icons_material_MonetizationOn__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(56841);
-/* harmony import */ var _mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(72350);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(24457);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(78325);
-/* harmony import */ var _mui_icons_material_RoomPreferences__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(75430);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(37211);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(57873);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(82241);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(71543);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(48158);
-/* harmony import */ var _mui_icons_material_MoreVert__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(1795);
-/* harmony import */ var _SidebarDashE2__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(34687);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(39781);
-/* harmony import */ var _SideMaintenance__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(69610);
-/* harmony import */ var _SideMaintenanceMenu__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(14097);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(32005);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(86701);
-/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(46986);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(71510);
-/* harmony import */ var _package_json__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(8330);
-/* harmony import */ var _SideShop__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(70632);
-/* harmony import */ var _SideBlockFactory__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(34620);
-/* harmony import */ var _mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(64569);
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ component_SidebarDash)
+});
+
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
+var react_toastify_esm = __webpack_require__(99571);
+// EXTERNAL MODULE: ./src/js/css/SidebarNew.scss
+var SidebarNew = __webpack_require__(15419);
+// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
+var dist = __webpack_require__(47767);
+// EXTERNAL MODULE: ./node_modules/react-router-dom/dist/index.js
+var react_router_dom_dist = __webpack_require__(84976);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Dashboard.js
+var Dashboard = __webpack_require__(15985);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/PermIdentity.js
+var PermIdentity = __webpack_require__(63941);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ListAlt.js
+var ListAlt = __webpack_require__(60450);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Description.js
+var Description = __webpack_require__(58071);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Receipt.js
+var Receipt = __webpack_require__(5609);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Moving.js
+var Moving = __webpack_require__(28531);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/RequestQuote.js
+var RequestQuote = __webpack_require__(82574);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/MonetizationOn.js
+var MonetizationOn = __webpack_require__(56841);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Engineering.js
+var Engineering = __webpack_require__(72350);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Storefront.js
+var Storefront = __webpack_require__(78325);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/ShoppingBagOutlined.js
+var ShoppingBagOutlined = __webpack_require__(24457);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/CurrencyExchange.js
+var CurrencyExchange = __webpack_require__(56707);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/AccountBox.js
+var AccountBox = __webpack_require__(79725);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/AssignmentInd.js
+var AssignmentInd = __webpack_require__(78527);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/RoomPreferences.js
+var RoomPreferences = __webpack_require__(75430);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemButton/ListItemButton.js
+var ListItemButton = __webpack_require__(37211);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
+var Typography = __webpack_require__(14073);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
+var Box = __webpack_require__(69067);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Collapse/Collapse.js + 1 modules
+var Collapse = __webpack_require__(52848);
+// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
+var List = __webpack_require__(49799);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemIcon/ListItemIcon.js
+var ListItemIcon = __webpack_require__(57873);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListItemText/ListItemText.js
+var ListItemText = __webpack_require__(82241);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
+var Divider = __webpack_require__(71543);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ListSubheader/ListSubheader.js + 1 modules
+var ListSubheader = __webpack_require__(48158);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandLess.js
+var ExpandLess = __webpack_require__(31656);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandMore.js
+var ExpandMore = __webpack_require__(72048);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Store.js
+var Store = __webpack_require__(10420);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Close.js
+var Close = __webpack_require__(39781);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Category.js
+var Category = __webpack_require__(64569);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Campaign.js
+var Campaign = __webpack_require__(25099);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Assignment.js
+var Assignment = __webpack_require__(42376);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/BuildCircle.js
+var BuildCircle = __webpack_require__(73553);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/DirectionsCar.js
+var DirectionsCar = __webpack_require__(96849);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Groups.js
+var Groups = __webpack_require__(77649);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Payment.js
+var Payment = __webpack_require__(2291);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Contacts.js
+var Contacts = __webpack_require__(97484);
+// EXTERNAL MODULE: ./src/js/component/SideMaintenance.js + 1 modules
+var SideMaintenance = __webpack_require__(69610);
+// EXTERNAL MODULE: ./src/js/component/SideMaintenanceMenu.js
+var SideMaintenanceMenu = __webpack_require__(14097);
+// EXTERNAL MODULE: ./src/js/component/SideShop.js + 1 modules
+var SideShop = __webpack_require__(70632);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Construction.js
+var Construction = __webpack_require__(43144);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ReceiptLong.js
+var ReceiptLong = __webpack_require__(77095);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Assessment.js
+var Assessment = __webpack_require__(61299);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Payments.js
+var Payments = __webpack_require__(52182);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/SettingsSuggest.js
+var SettingsSuggest = __webpack_require__(63444);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ReportProblem.js
+var ReportProblem = __webpack_require__(58856);
+;// ./src/js/component/SideBlockFactory.js
+
+
+
+
+
+
+
+
+
+
+
+function SideBlockFactory(_ref) {
+  var _grantAccess$find, _user$data;
+  var _ref$grantAccess = _ref.grantAccess,
+    grantAccess = _ref$grantAccess === void 0 ? [] : _ref$grantAccess,
+    _ref$user = _ref.user,
+    user = _ref$user === void 0 ? {
+      data: {}
+    } : _ref$user;
+  var location = (0,dist/* useLocation */.zy)();
+  var isActive = paths => Array.isArray(paths) ? paths.includes(location.pathname) : location.pathname === paths;
+  var blockAccess = ((_grantAccess$find = grantAccess.find(m => m.moduleName === 'Block-Factory' || m.moduleName === 'Factory')) === null || _grantAccess$find === void 0 ? void 0 : _grantAccess$find.access) || {
+    readM: false,
+    createM: false,
+    viewM: false,
+    editM: false,
+    deleteM: false
+  };
+  var isGG = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG';
+  var canConfigure = isGG || blockAccess.editM;
+  var canProduce = isGG || blockAccess.createM;
+  var canRead = isGG || blockAccess.readM;
+  return /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canRead,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/FactoryProductsView",
+    style: isActive('/FactoryProductsView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(Category/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Products & Recipes"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canConfigure,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockConfigView",
+    style: isActive(['/BlockConfigView', '/FactoryConfigView']) ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(SettingsSuggest/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Configuration"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canProduce,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockProductionView",
+    style: isActive('/BlockProductionView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(Construction/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Production"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canProduce,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockMixerView",
+    style: isActive('/BlockMixerView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(Engineering/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Mixer"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canProduce,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockDamageView",
+    style: isActive('/BlockDamageView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(ReportProblem/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Damage"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canRead,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockSalesView",
+    style: isActive('/BlockSalesView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(ReceiptLong/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Sales"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canRead,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/BlockTrackingView",
+    style: isActive('/BlockTrackingView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(Assessment/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Inventory"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !canRead,
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/WorkerPaymentView",
+    style: isActive('/WorkerPaymentView') ? {
+      backgroundColor: '#30368a',
+      color: 'white'
+    } : {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'inherit'
+    }
+  }, /*#__PURE__*/react.createElement(Payments/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Payments"
+  })));
+}
+/* harmony default export */ const component_SideBlockFactory = (SideBlockFactory);
+// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
+var es = __webpack_require__(13561);
+// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
+var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
+var axios = __webpack_require__(86701);
+// EXTERNAL MODULE: ./src/js/utils/apiCache.js
+var apiCache = __webpack_require__(46986);
+// EXTERNAL MODULE: ./src/js/apiConfig.js
+var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./package.json
+var package_0 = __webpack_require__(8330);
+;// ./src/js/component/SidebarDash.js
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -95124,7 +95201,13 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
 
 
 
@@ -95162,23 +95245,71 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+var BLOCK_FACTORY_ROUTES = ['/FactoryProductsView', '/FactoryConfigView', '/FactoryProductionView', '/FactoryMixerView', '/FactoryDamageView', '/FactorySalesView', '/FactoryTrackingView', '/FactoryWorkerPaymentView', '/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'];
+function resolveGroupForPath(pathname) {
+  var p = String(pathname || '').toLowerCase();
+  if (p === '/adminhome') return 'overview';
+  if (p.startsWith('/customer') || p.startsWith('/estimate') || p.startsWith('/invoice') || p.startsWith('/payment') || p.startsWith('/pointofsale') || p.startsWith('/sellshop') || p.startsWith('/reportpos') || p.startsWith('/marketing')) {
+    return 'sales';
+  }
+  if (p.startsWith('/item') || p.startsWith('/supplier') || p.startsWith('/storeitemdisplay') || p.startsWith('/deliverynote') || p.startsWith('/purchaseorder') || p.startsWith('/factory') || p.startsWith('/block') || p.startsWith('/workerpayment')) {
+    return 'inventory';
+  }
+  if (p.startsWith('/project') || p.startsWith('/purchase') || p.startsWith('/maintenance') || p.startsWith('/technicianstore') || p.startsWith('/inspectionreport') || p.startsWith('/techniciandailyreport') || p.startsWith('/fleet')) {
+    return 'operations';
+  }
+  if (p.startsWith('/dailyexpense') || p.startsWith('/expense') || p.startsWith('/rate') || p.startsWith('/report')) {
+    return 'finance';
+  }
+  if (p.startsWith('/tewm') || p.startsWith('/employee') || p.startsWith('/selfattendance') || p.startsWith('/attendancekiosk') || p.startsWith('/payroll')) {
+    return 'hr';
+  }
+  if (p.startsWith('/useraccount') || p.startsWith('/rolepermission') || p.startsWith('/grantaccess') || p.startsWith('/settings') || p.startsWith('/companyprofile') || p.startsWith('/branchmanagement')) {
+    return 'admin';
+  }
+  return 'overview';
+}
+var DEFAULT_GROUP_STATE = {
+  overview: true,
+  sales: true,
+  inventory: false,
+  operations: false,
+  finance: false,
+  hr: false,
+  admin: false
+};
+function loadInitialGroupState(activeGroup) {
+  try {
+    var raw = sessionStorage.getItem('gg_sidebar_groups_open');
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        return _objectSpread(_objectSpread(_objectSpread({}, DEFAULT_GROUP_STATE), parsed), {}, {
+          [activeGroup]: true
+        });
+      }
+    }
+  } catch (_) {}
+  return _objectSpread(_objectSpread({}, DEFAULT_GROUP_STATE), {}, {
+    [activeGroup]: true
+  });
+}
 function SidebarDash(_ref) {
-  var _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _user$data8, _user$data9, _user$data0, _user$data1, _user$data10, _user$data11, _user$data12, _user$data13;
+  var _user$data3, _user$data4, _inspectionReportRow$, _techDailyReportRow$a;
   var onView2 = _ref.onView2,
     onView3 = _ref.onView3,
     onView4 = _ref.onView4,
     onView5 = _ref.onView5,
     onView6 = _ref.onView6,
     isSubmenu = _ref.isSubmenu;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__/* .useNavigate */ .Zp)();
-  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_4__/* .useLocation */ .zy)();
-  var isActive = path => {
-    return location.pathname === path;
-  };
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var location = (0,dist/* useLocation */.zy)();
+  var isActive = path => location.pathname === path;
   var isNestedSubmenu = Boolean(isSubmenu || onView2 || onView3 || onView4 || onView6);
-  var isBlockFactoryRoute = ['/FactoryProductsView', '/FactoryConfigView', '/FactoryProductionView', '/FactoryMixerView', '/FactoryDamageView', '/FactorySalesView', '/FactoryTrackingView', '/FactoryWorkerPaymentView', '/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'].includes(location.pathname);
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
-      if (onView2) return 2;
+  var isBlockFactoryRoute = BLOCK_FACTORY_ROUTES.includes(location.pathname);
+  var isTechReportsRoute = /^\/(InspectionReport|TechnicianDailyReport)/i.test(location.pathname || '');
+  var activeGroup = resolveGroupForPath(location.pathname);
+  var _useState = (0,react.useState)(() => {
       if (onView3) return 3;
       if (onView4) return 4;
       if (onView5) return 5;
@@ -95189,32 +95320,62 @@ function SidebarDash(_ref) {
     _useState2 = _slicedToArray(_useState, 2),
     show1 = _useState2[0],
     setShow1 = _useState2[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  var _useState3 = (0,react.useState)(() => loadInitialGroupState(activeGroup)),
+    _useState4 = _slicedToArray(_useState3, 2),
+    groupsOpen = _useState4[0],
+    setGroupsOpen = _useState4[1];
+  var _useState5 = (0,react.useState)(isTechReportsRoute),
+    _useState6 = _slicedToArray(_useState5, 2),
+    techReportsOpen = _useState6[0],
+    setTechReportsOpen = _useState6[1];
+  (0,react.useEffect)(() => {
     if (isBlockFactoryRoute) {
       setShow1(5);
     }
   }, [location.pathname, isBlockFactoryRoute]);
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState4 = _slicedToArray(_useState3, 2),
-    view = _useState4[0],
-    setView = _useState4[1];
+  (0,react.useEffect)(() => {
+    if (isTechReportsRoute) {
+      setTechReportsOpen(true);
+    }
+  }, [isTechReportsRoute]);
+  (0,react.useEffect)(() => {
+    setGroupsOpen(prev => {
+      if (prev[activeGroup]) return prev;
+      var next = _objectSpread(_objectSpread({}, prev), {}, {
+        [activeGroup]: true
+      });
+      try {
+        sessionStorage.setItem('gg_sidebar_groups_open', JSON.stringify(next));
+      } catch (_) {}
+      return next;
+    });
+  }, [activeGroup]);
+  var toggleGroup = key => {
+    setGroupsOpen(prev => {
+      var next = _objectSpread(_objectSpread({}, prev), {}, {
+        [key]: !prev[key]
+      });
+      try {
+        sessionStorage.setItem('gg_sidebar_groups_open', JSON.stringify(next));
+      } catch (_) {}
+      return next;
+    });
+  };
   var handleShow = e => {
     setShow1(e);
-    setView(e);
   };
   var handleNavClick = () => {
     setShow1(1);
     localStorage.removeItem('activeSidebarMenu');
     localStorage.removeItem('activeSidebarMenuE2');
   };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+  (0,react.useEffect)(() => {
     localStorage.removeItem('activeSidebarMenu');
     localStorage.removeItem('activeSidebarMenuE2');
   }, []);
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_27__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_27__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_28__/* .selectCurrentUser */ .xu);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    // Optimization: If we already have the user in Redux, don't re-fetch
+  var dispatch = (0,es/* useDispatch */.wA)();
+  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  (0,react.useEffect)(() => {
     if (user.data && user.data.id) {
       return;
     }
@@ -95223,10 +95384,10 @@ function SidebarDash(_ref) {
       var _ref2 = _asyncToGenerator(function* () {
         if (storesUserId && storesUserId !== 'null') {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_28__/* .setUser */ .gV)({
+            dispatch((0,authSlice/* setUser */.gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
@@ -95234,10 +95395,9 @@ function SidebarDash(_ref) {
           } catch (error) {
             console.error('Error fetching data:', error);
             setLoadingAccess(false);
-            react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Connection error. Please check your network.');
+            react_toastify_esm/* toast */.oR.error('Connection error. Please check your network.');
           }
         } else if (!user.data || !user.data.id) {
-          // Only navigate home if we don't have user data at all
           navigate('/');
         }
       });
@@ -95247,27 +95407,27 @@ function SidebarDash(_ref) {
     }();
     fetchUser();
   }, [dispatch, user.data, navigate]);
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState6 = _slicedToArray(_useState5, 2),
-    grantAccess = _useState6[0],
-    setGrantAccess = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+  var _useState7 = (0,react.useState)([]),
     _useState8 = _slicedToArray(_useState7, 2),
-    grantAccessDoc = _useState8[0],
-    setGrantAccessDoc = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
+    grantAccess = _useState8[0],
+    setGrantAccess = _useState8[1];
+  var _useState9 = (0,react.useState)(null),
     _useState0 = _slicedToArray(_useState9, 2),
-    loadingAccess = _useState0[0],
-    setLoadingAccess = _useState0[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    grantAccessDoc = _useState0[0],
+    setGrantAccessDoc = _useState0[1];
+  var _useState1 = (0,react.useState)(true),
+    _useState10 = _slicedToArray(_useState1, 2),
+    loadingAccess = _useState10[0],
+    setLoadingAccess = _useState10[1];
+  (0,react.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref3 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
           var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data;
-            return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '').trim().toLowerCase();
+            var _user$data, _user$data2;
+            return row.userID === ((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.id) || (row.employeeName || '').trim().toLowerCase() === (((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
           });
           if (userAccess) {
             setGrantAccessDoc(userAccess);
@@ -95275,7 +95435,7 @@ function SidebarDash(_ref) {
           }
         } catch (error) {
           console.error('Error fetching data:', error);
-          react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Connection error. Please check your network.');
+          react_toastify_esm/* toast */.oR.error('Connection error. Please check your network.');
         } finally {
           setLoadingAccess(false);
         }
@@ -95286,294 +95446,621 @@ function SidebarDash(_ref) {
     }();
     fetchNumber();
   }, [user]);
-  var customerInfo = grantAccess.filter(row => row.moduleName === "Customer" && row.access.readM === true);
-  var estimationInfo = grantAccess.filter(row => row.moduleName === "Estimate" && row.access.readM === true);
-  var InvoiceInfo = grantAccess.filter(row => row.moduleName === "Invoice" && row.access.readM === true);
-  var PaymentInfo = grantAccess.filter(row => row.moduleName === "Payment" && row.access.readM === true);
-  var DailyEInfo = grantAccess.filter(row => row.moduleName === "Expenses" && row.access.readM === true);
-  var ProjectInfo = grantAccess.filter(row => row.moduleName === "Project" && row.access.readM === true);
-  var PurchaseInfo = grantAccess.filter(row => row.moduleName === "Purchase" && row.access.readM === true);
-  var MaintenanceInfo = grantAccess.filter(row => row.moduleName === "Maintenance" && row.access.readM === true);
-  var MaintenanceOrderInfo = grantAccess.filter(row => row.moduleName === "Maintenance-Order" && row.access.readM === true);
-  var ReportsInfo = grantAccess.filter(row => row.moduleName === "Reports" && row.access.readM === true);
-  var PRollInfo = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.readM === true);
-  var BlockFactoryInfo = grantAccess.filter(row => (row.moduleName === "Block-Factory" || row.moduleName === "Factory") && row.access.readM === true);
-  var POSInfo = grantAccess.filter(row => row.moduleName === "Point-Of-Sell" && row.access.readM === true);
-  var StoreInfo = grantAccess.filter(row => (row.moduleName === "Item" || row.moduleName === "Supplier" || row.moduleName === "Item-Out" || row.moduleName === "Item-Return" || row.moduleName === "Item-Purchase" || row.moduleName === "Purchase-Order") && row.access.readM === true);
-  var MoreInfo = grantAccess.filter(row => {
+  var isGG = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG';
+  var isCEO = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) === 'CEO';
+  var hasRead = modName => grantAccess.some(row => {
     var _row$access;
-    return (row.moduleName === "Rate" || row.moduleName === "Fleet Management" || row.moduleName === "Employee" || row.moduleName === "Pay-Roll" || row.moduleName === "Marketing" || row.moduleName === "Inspection-Report" || row.moduleName === "Inspection Report" || row.moduleName === "Technician-Daily-Report" || row.moduleName === "Technician Daily Report") && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.readM) === true;
+    return row.moduleName === modName && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.readM) === true;
   });
-  var hasMoreSpecialAccess = Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport) || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  var customerAllowed = isGG || hasRead('Customer');
+  var estimationAllowed = isGG || hasRead('Estimate');
+  var invoiceAllowed = isGG || hasRead('Invoice');
+  var paymentAllowed = isGG || hasRead('Payment');
+  var dailyEAllowed = isGG || hasRead('Expenses');
+  var projectAllowed = isGG || hasRead('Project');
+  var purchaseAllowed = isGG || hasRead('Purchase');
+  var maintenanceAllowed = isGG || hasRead('Maintenance') || hasRead('Maintenance-Order');
+  var reportsAllowed = isGG || hasRead('Reports');
+  var pRollAllowed = isGG || hasRead('Pay-Roll');
+  var blockFactoryAllowed = isGG || hasRead('Block-Factory') || hasRead('Factory');
+  var posAllowed = isGG || hasRead('Point-Of-Sell');
+  var storeAllowed = isGG || grantAccess.some(row => {
+    var _row$access2;
+    return ['Item', 'Supplier', 'Item-Out', 'Item-Return', 'Item-Purchase', 'Purchase-Order'].includes(row.moduleName) && ((_row$access2 = row.access) === null || _row$access2 === void 0 ? void 0 : _row$access2.readM) === true;
+  });
+  var rateAllowed = isGG || hasRead('Rate');
+  var employeeAllowed = isGG || hasRead('Employee');
+  var fleetAllowed = isGG || hasRead('Fleet Management');
+  var hasMarketingAccess = isGG || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing) || hasRead('Marketing');
+  var inspectionReportRow = grantAccess.find(row => String((row === null || row === void 0 ? void 0 : row.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
+  var hasInspectionReportAccess = isGG || (inspectionReportRow ? Boolean((_inspectionReportRow$ = inspectionReportRow.access) === null || _inspectionReportRow$ === void 0 ? void 0 : _inspectionReportRow$.readM) : Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport));
+  var techDailyReportRow = grantAccess.find(row => String((row === null || row === void 0 ? void 0 : row.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport');
+  var hasTechDailyReportAccess = isGG || Boolean(techDailyReportRow === null || techDailyReportRow === void 0 || (_techDailyReportRow$a = techDailyReportRow.access) === null || _techDailyReportRow$a === void 0 ? void 0 : _techDailyReportRow$a.readM);
+  var hasTechReportsAccess = hasInspectionReportAccess || hasTechDailyReportAccess;
+  var activeStyle = {
+    backgroundColor: '#30368a',
+    color: 'white'
+  };
+  var renderGroupHeader = (groupKey, label) => {
+    var isOpen = Boolean(groupsOpen[groupKey]);
+    return /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+      onClick: () => toggleGroup(groupKey),
+      sx: {
+        py: 0.55,
+        px: 1.75,
+        mt: groupKey === 'overview' ? 0.25 : 0.6,
+        minHeight: 30,
+        justifyContent: 'space-between',
+        color: '#64748b',
+        '&:hover': {
+          backgroundColor: '#f1f5f9',
+          color: '#30368a'
+        }
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      noWrap: true,
+      sx: {
+        fontWeight: 700,
+        fontSize: '0.68rem',
+        letterSpacing: '0.07em',
+        textTransform: 'uppercase',
+        color: 'inherit'
+      }
+    }, label), isOpen ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+      sx: {
+        fontSize: 16,
+        color: 'inherit',
+        flexShrink: 0
+      }
+    }) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+      sx: {
+        fontSize: 16,
+        color: 'inherit',
+        flexShrink: 0
+      }
+    }));
+  };
+  return /*#__PURE__*/react.createElement(react.Fragment, null, show1 === 1 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
-      color: 'gray'
+      display: 'flex',
+      flexDirection: 'column',
+      minHeight: 'calc(100vh - 68px)'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      flex: 1,
+      pb: 1
+    }
+  }, renderGroupHeader('overview', 'Overview'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.overview),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/AdminHome",
     onClick: handleNavClick,
-    style: isActive('/AdminHome') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/AdminHome') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/AdminHome') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Dashboard__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/AdminHome') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Dashboard/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Dashboard"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) !== 'GG' && customerInfo.length === 0,
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
     sx: {
-      color: 'gray'
+      my: 0.4,
+      opacity: 0.6
+    }
+  }), renderGroupHeader('sales', 'Sales & Clients'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.sales),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !customerAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/CustomerViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/CustomerViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/CustomerViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/CustomerViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PermIdentity__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/CustomerViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(PermIdentity/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Customer"
-  })), isNestedSubmenu || parseInt(onView3) === 2 || parseInt(onView3) === 3 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) !== 'GG' && StoreInfo.length === 0,
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !estimationAllowed,
     sx: {
-      color: 'gray'
+      color: 'gray',
+      py: 0.7
     },
-    onClick: () => handleShow(3)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ListAlt__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "Store"
-  })), isNestedSubmenu || parseInt(onView4) === 2 || parseInt(onView4) === 4 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) !== 'GG' && POSInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(4)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "POS"
-  })), isNestedSubmenu ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) !== 'GG' && BlockFactoryInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(5)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Category__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "FACTORY"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && estimationInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/EstimateViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/EstimateViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/EstimateViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/EstimateViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_RequestQuote__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/EstimateViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(RequestQuote/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Quotation"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && InvoiceInfo.length === 0,
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !invoiceAllowed,
     sx: {
-      color: 'gray'
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/InvoiceViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/InvoiceViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/InvoiceViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/InvoiceViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Description__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/InvoiceViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Description/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Invoice"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && PaymentInfo.length === 0,
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !paymentAllowed,
     sx: {
-      color: 'gray'
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/PaymentView",
     onClick: handleNavClick,
-    style: isActive('/PaymentView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/PaymentView') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/PaymentView') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_MonetizationOn__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/PaymentView') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(MonetizationOn/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Payment"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) !== 'GG' && DailyEInfo.length === 0,
+  })), !(isNestedSubmenu || parseInt(onView4) === 2 || parseInt(onView4) === 4) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !posAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    onClick: () => handleShow(4)
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(Storefront/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "POS"
+  })), hasMarketingAccess && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess,
+    sx: {
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
-    to: "/DailyExpenses",
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/MarketingViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/DailyExpenses') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/MarketingViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/DailyExpenses') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "Daily Expenses"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.userName) !== 'GG' && ProjectInfo.length === 0,
+    style: isActive('/MarketingViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Campaign/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Marketing"
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.4,
+      opacity: 0.6
+    }
+  }), renderGroupHeader('inventory', 'Inventory & Production'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.inventory),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, !(isNestedSubmenu || parseInt(onView3) === 2 || parseInt(onView3) === 3) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !storeAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    onClick: () => handleShow(3)
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(ListAlt/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Store"
+  })), !isNestedSubmenu && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !blockFactoryAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    onClick: () => handleShow(5)
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    }
+  }, /*#__PURE__*/react.createElement(Category/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "FACTORY"
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.4,
+      opacity: 0.6
+    }
+  }), renderGroupHeader('operations', 'Operations & Field'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.operations),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !projectAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/ProjectViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/ProjectViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/ProjectViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/ProjectViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_RoomPreferences__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/ProjectViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(RoomPreferences/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Project"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data1 = user.data) === null || _user$data1 === void 0 ? void 0 : _user$data1.userName) !== 'GG' && PurchaseInfo.length === 0,
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !purchaseAllowed,
     sx: {
-      color: 'gray'
+      color: 'gray',
+      py: 0.7
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/PurchasesViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/PurchasesViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/PurchasesViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/PurchasesViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Receipt__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/PurchasesViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Receipt/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Purchases Request"
-  })), isNestedSubmenu || parseInt(onView6) === 6 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data10 = user.data) === null || _user$data10 === void 0 ? void 0 : _user$data10.userName) !== 'GG' && MaintenanceInfo.length === 0 && MaintenanceOrderInfo.length === 0,
+  })), !(isNestedSubmenu || parseInt(onView6) === 6) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !maintenanceAllowed,
     sx: {
-      color: 'gray'
+      color: 'gray',
+      py: 0.7
     },
     onClick: () => handleShow(6)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Engineering__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(Engineering/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Maintenance"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data11 = user.data) === null || _user$data11 === void 0 ? void 0 : _user$data11.userName) !== 'GG' && ReportsInfo.length === 0,
+  })), hasTechReportsAccess && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    onClick: () => setTechReportsOpen(prev => !prev),
+    style: isTechReportsRoute ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .NavLink */ .k2,
+    style: isTechReportsRoute ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Assignment/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Tech Reports"
+  })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: techReportsOpen,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, hasInspectionReportAccess && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess,
+    sx: {
+      pl: 4,
+      color: 'gray',
+      py: 0.6
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/InspectionReportView",
+    onClick: handleNavClick,
+    style: /^\/InspectionReport/i.test(location.pathname || '') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 34,
+      color: 'gray'
+    },
+    style: /^\/InspectionReport/i.test(location.pathname || '') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Assignment/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Inspection Reports"
+  })), hasTechDailyReportAccess && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess,
+    sx: {
+      pl: 4,
+      color: 'gray',
+      py: 0.6
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/TechnicianDailyReportView",
+    onClick: handleNavClick,
+    style: /^\/TechnicianDailyReport/i.test(location.pathname || '') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 34,
+      color: 'gray'
+    },
+    style: /^\/TechnicianDailyReport/i.test(location.pathname || '') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(BuildCircle/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Technician Daily Report"
+  }))))), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !fleetAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/FleetViewAdmin",
+    onClick: handleNavClick,
+    style: isActive('/FleetViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/FleetViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(DirectionsCar/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Fleet Management"
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.4,
+      opacity: 0.6
+    }
+  }), renderGroupHeader('finance', 'Finance & Accounting'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.finance),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !dailyEAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/DailyExpenses",
+    onClick: handleNavClick,
+    style: isActive('/DailyExpenses') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/DailyExpenses') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ShoppingBagOutlined/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Daily Expenses"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !rateAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/RateViewAdmin",
+    onClick: handleNavClick,
+    style: isActive('/RateViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/RateViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(CurrencyExchange/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Finance"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !reportsAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
     to: "/ReportsViewAdmin",
     onClick: handleNavClick,
-    style: isActive('/ReportsViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/ReportsViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    style: isActive('/ReportsViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Moving__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+    style: isActive('/ReportsViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Moving/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Reports"
-  })), isNestedSubmenu || parseInt(onView2) === 2 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data12 = user.data) === null || _user$data12 === void 0 ? void 0 : _user$data12.userName) !== 'GG' && ((_user$data13 = user.data) === null || _user$data13 === void 0 ? void 0 : _user$data13.role) !== 'CEO' && MoreInfo.length === 0 && !hasMoreSpecialAccess,
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.4,
+      opacity: 0.6
+    }
+  }), renderGroupHeader('hr', 'HR & Workforce'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.hr),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !employeeAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/TewmViewAdmin",
+    onClick: handleNavClick,
+    style: isActive('/TewmViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     },
-    onClick: () => handleShow(2)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+    style: isActive('/TewmViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Groups/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Employee"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/SelfAttendance",
+    onClick: handleNavClick,
+    style: isActive('/SelfAttendance') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
+    },
+    style: isActive('/SelfAttendance') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Groups/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "My Attendance"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: loadingAccess || !pRollAllowed,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/PayRollViewAdmin",
+    onClick: handleNavClick,
+    style: isActive('/PayRollViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/PayRollViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Payment/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "PayRoll"
+  })))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.4,
+      opacity: 0.6
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_MoreVert__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "More"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-    style: {
-      position: 'absolute',
-      bottom: 8,
-      left: 10,
+  }), renderGroupHeader('admin', 'Admin & Settings'), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: Boolean(groupsOpen.admin),
+    timeout: "auto"
+  }, /*#__PURE__*/react.createElement(List/* default */.A, {
+    component: "div",
+    disablePadding: true,
+    dense: true
+  }, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !isCEO && !isGG,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/UserAccount",
+    onClick: handleNavClick,
+    style: isActive('/UserAccount') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/UserAccount') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(AccountBox/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "User Account"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !isGG,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/RolePermission",
+    onClick: handleNavClick,
+    style: isActive('/RolePermission') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/RolePermission') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(AssignmentInd/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Grant Access"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/SettingsViewAdmin",
+    onClick: handleNavClick,
+    style: isActive('/SettingsViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/SettingsViewAdmin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Contacts/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "User Profile"
+  })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    disabled: !isCEO && !isGG,
+    sx: {
+      color: 'gray',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/CompanyProfile",
+    onClick: handleNavClick,
+    style: isActive('/CompanyProfile') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: 'gray'
+    },
+    style: isActive('/CompanyProfile') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(Store/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Company Profile"
+  }))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 'auto',
+      pt: 1.5,
+      pb: 1.25,
+      px: 1.5,
       fontSize: '0.7rem',
       color: 'lightgray',
       display: 'flex',
       flexDirection: 'column',
       gap: '2px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Version: ", _package_json__WEBPACK_IMPORTED_MODULE_32__/* .version */ .rE), !isInstalledApp && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("a", {
+  }, /*#__PURE__*/react.createElement("span", null, "Version: ", package_0/* version */.rE), !isInstalledApp && /*#__PURE__*/react.createElement("a", {
     href: "https://api.globalgate.sarl/download",
     target: "_blank",
     rel: "noopener noreferrer",
@@ -95584,647 +96071,77 @@ function SidebarDash(_ref) {
       fontWeight: 'bold'
     },
     title: "Download Mobile & Desktop Apps"
-  }, "\uD83D\uDCF2 Mobile & PC Apps"))) : null, show1 === 2 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  }, "\uD83D\uDCF2 Mobile & PC Apps"))) : null, show1 === 3 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       color: 'gray'
     },
     onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(ListSubheader/* default */.A, {
     component: "div",
     inset: true
-  }, "More Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SidebarDashE2__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
-    onView: 2,
-    isSubmenu: true
-  })) : null, show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
-    primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
-    component: "div",
-    inset: true
-  }, "Item Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideMaintenance__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+  }, "Item Menu"), /*#__PURE__*/react.createElement(SideMaintenance/* default */.A, {
     onView: 3,
     isSubmenu: true
-  })) : null, show1 === 4 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  })) : null, show1 === 4 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       color: 'gray'
     },
     onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(ListSubheader/* default */.A, {
     component: "div",
     inset: true
-  }, "POS Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideShop__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
+  }, "POS Menu"), /*#__PURE__*/react.createElement(SideShop/* default */.A, {
     onView: 4,
     isSubmenu: true
-  })) : null, show1 === 5 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  })) : null, show1 === 5 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       color: 'gray'
     },
     onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(ListSubheader/* default */.A, {
     component: "div",
     inset: true
-  }, "FACTORY Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
+  }, "FACTORY Menu"), /*#__PURE__*/react.createElement(component_SideBlockFactory, {
     grantAccess: grantAccess,
     user: user
-  })) : null, show1 === 6 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+  })) : null, show1 === 6 ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       color: 'gray'
     },
     onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
     sx: {
       color: 'gray'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(ListSubheader/* default */.A, {
     component: "div",
     inset: true
-  }, "Maintenance Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideMaintenanceMenu__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
+  }, "Maintenance Menu"), /*#__PURE__*/react.createElement(SideMaintenanceMenu/* default */.A, {
     onView: 6,
     isSubmenu: true
   })) : null);
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SidebarDash);
-
-/***/ },
-
-/***/ 34687
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var _css_SidebarNew_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(15419);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(47767);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(79725);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(78527);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(56707);
-/* harmony import */ var _mui_icons_material_Payment__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(2291);
-/* harmony import */ var _mui_icons_material_Contacts__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(97484);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(37211);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(57873);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(82241);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(52848);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(49799);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(71543);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(48158);
-/* harmony import */ var _mui_icons_material_BuildCircle__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(73553);
-/* harmony import */ var _SidebarDash__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(4640);
-/* harmony import */ var _mui_icons_material_Groups__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(77649);
-/* harmony import */ var _mui_icons_material_MoreVert__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(1795);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(39781);
-/* harmony import */ var _mui_icons_material_Store__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(10420);
-/* harmony import */ var _mui_icons_material_DirectionsCar__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(96849);
-/* harmony import */ var _mui_icons_material_Campaign__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(25099);
-/* harmony import */ var _mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(42376);
-/* harmony import */ var _SideBlockFactory__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(34620);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(32005);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(86701);
-/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(46986);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(71510);
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function SidebarDashE2(_ref) {
-  var _user$data3, _user$data4, _inspectionReportRow$, _user$data5, _techDailyReportRow$a, _user$data6, _user$data7, _user$data8, _user$data9;
-  var onView = _ref.onView,
-    isSubmenu = _ref.isSubmenu;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .useNavigate */ .Zp)();
-  var location = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_3__/* .useLocation */ .zy)();
-  var isActive = path => {
-    return location.pathname === path;
-  };
-  var isNestedSubmenu = Boolean(isSubmenu || onView);
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
-    _useState2 = _slicedToArray(_useState, 2),
-    view2 = _useState2[0],
-    setView = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState4 = _slicedToArray(_useState3, 2),
-    show1 = _useState4[0],
-    setShow1 = _useState4[1];
-  var isTechReportsRoute = /^\/(InspectionReport|TechnicianDailyReport)/i.test(location.pathname || '');
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isTechReportsRoute),
-    _useState6 = _slicedToArray(_useState5, 2),
-    techReportsOpen = _useState6[0],
-    setTechReportsOpen = _useState6[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (isTechReportsRoute) {
-      setTechReportsOpen(true);
-    }
-  }, [isTechReportsRoute]);
-  var handleShow = e => {
-    setShow1(e);
-    setView(e);
-  };
-  var handleNavClick = () => {
-    setShow1(1);
-    localStorage.removeItem('activeSidebarMenu');
-    localStorage.removeItem('activeSidebarMenuE2');
-  };
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    localStorage.removeItem('activeSidebarMenu');
-    localStorage.removeItem('activeSidebarMenuE2');
-  }, []);
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_26__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_26__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_27__/* .selectCurrentUser */ .xu);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var storesUserId = localStorage.getItem('user');
-    var fetchUser = /*#__PURE__*/function () {
-      var _ref2 = _asyncToGenerator(function* () {
-        if (storesUserId) {
-          try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
-            var Name = res.data.data.employeeName;
-            var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_27__/* .setUser */ .gV)({
-              userName: Name,
-              role: Role,
-              id: res.data.data._id
-            }));
-          } catch (error) {
-            console.error('Error fetching data:', error);
-            setLoadingAccess(false);
-          }
-        } else {
-          navigate('/');
-        }
-      });
-      return function fetchUser() {
-        return _ref2.apply(this, arguments);
-      };
-    }();
-    fetchUser();
-  }, [dispatch]);
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
-    _useState8 = _slicedToArray(_useState7, 2),
-    grantAccess = _useState8[0],
-    setGrantAccess = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState0 = _slicedToArray(_useState9, 2),
-    grantAccessDoc = _useState0[0],
-    setGrantAccessDoc = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
-    _useState10 = _slicedToArray(_useState1, 2),
-    loadingAccess = _useState10[0],
-    setLoadingAccess = _useState10[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    var _user$data;
-    if (user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id) {
-      var fetchNumber = /*#__PURE__*/function () {
-        var _ref3 = _asyncToGenerator(function* () {
-          try {
-            var _res$data;
-            var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_29__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_30__/* .ENDPOINT_URL */ .m, "/grantAccess"));
-            var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.filter(row => {
-              var _user$data2;
-              return row.userID === user.data.id || (row.employeeName || '').trim().toLowerCase() === (((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '').trim().toLowerCase();
-            });
-            if (userAccess.length > 0) {
-              setGrantAccessDoc(userAccess[0]);
-              userAccess.map(row => setGrantAccess(row.modules));
-            }
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          } finally {
-            setLoadingAccess(false);
-          }
-        });
-        return function fetchNumber() {
-          return _ref3.apply(this, arguments);
-        };
-      }();
-      fetchNumber();
-    }
-  }, [user]);
-  if (!user || !user.data) {
-    return null;
-  }
-  var MainInfo = grantAccess.filter(row => row.moduleName === "Main" && row.access.readM === true);
-  var MarketingInfo = grantAccess.filter(row => row.moduleName === "Marketing" && row.access.readM === true);
-  var hasMarketingAccess = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG' || Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.marketing) || MarketingInfo.length > 0;
-  var inspectionReportRow = grantAccess.find(row => String((row === null || row === void 0 ? void 0 : row.moduleName) || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "inspectionreport");
-  var hasInspectionReportAccess = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) === 'GG' || (inspectionReportRow ? Boolean((_inspectionReportRow$ = inspectionReportRow.access) === null || _inspectionReportRow$ === void 0 ? void 0 : _inspectionReportRow$.readM) : Boolean(grantAccessDoc === null || grantAccessDoc === void 0 ? void 0 : grantAccessDoc.inspectionReport));
-  var techDailyReportRow = grantAccess.find(row => String((row === null || row === void 0 ? void 0 : row.moduleName) || "").trim().toLowerCase().replace(/[\s_-]+/g, "") === "techniciandailyreport");
-  var hasTechDailyReportAccess = ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) === 'GG' || Boolean(techDailyReportRow === null || techDailyReportRow === void 0 || (_techDailyReportRow$a = techDailyReportRow.access) === null || _techDailyReportRow$a === void 0 ? void 0 : _techDailyReportRow$a.readM);
-  var hasTechReportsAccess = hasInspectionReportAccess || hasTechDailyReportAccess;
-  var RateInfo = grantAccess.filter(row => row.moduleName === "Rate" && row.access.readM === true);
-  var EmployeeInfo = grantAccess.filter(row => row.moduleName === "Employee" && row.access.readM === true);
-  var FleetInfo = grantAccess.filter(row => row.moduleName === "Fleet Management" && row.access.readM === true);
-  var PRollInfo = grantAccess.filter(row => row.moduleName === "Pay-Roll" && row.access.readM === true);
-  // Factory uses same permission level as Payroll/Employee for now
-  var FactoryInfo = PRollInfo;
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, isNestedSubmenu || parseInt(onView) === 2 ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(2)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_MoreVert__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Main"
-  })), hasMarketingAccess && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/MarketingViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/MarketingViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/MarketingViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Campaign__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Marketing"
-  })), hasTechReportsAccess && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess,
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => setTechReportsOpen(prev => !prev),
-    style: isTechReportsRoute ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isTechReportsRoute ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Tech Reports"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    in: techReportsOpen,
-    timeout: "auto",
-    unmountOnExit: true
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-    component: "div",
-    disablePadding: true
-  }, hasInspectionReportAccess && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess,
-    sx: {
-      pl: 4,
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/InspectionReportView",
-    onClick: handleNavClick,
-    style: /^\/InspectionReport/i.test(location.pathname || '') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      minWidth: 34,
-      color: 'gray'
-    },
-    style: /^\/InspectionReport/i.test(location.pathname || '') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Assignment__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Inspection Reports"
-  })), hasTechDailyReportAccess && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess,
-    sx: {
-      pl: 4,
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/TechnicianDailyReportView",
-    onClick: handleNavClick,
-    style: /^\/TechnicianDailyReport/i.test(location.pathname || '') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      minWidth: 34,
-      color: 'gray'
-    },
-    style: /^\/TechnicianDailyReport/i.test(location.pathname || '') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_BuildCircle__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
-    fontSize: "small"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Technician Daily Report"
-  }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) !== 'GG' && RateInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/RateViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/RateViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/RateViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Finance"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) !== 'GG' && FleetInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/FleetViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/FleetViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/FleetViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_DirectionsCar__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Fleet Management"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/SelfAttendance",
-    onClick: handleNavClick,
-    style: isActive('/SelfAttendance') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/SelfAttendance') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Groups__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "My Attendance"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) !== 'GG' && EmployeeInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/TewmViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/TewmViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/TewmViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Groups__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Employee"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: loadingAccess || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) !== 'GG' && PRollInfo.length === 0,
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/PayRollViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/PayRollViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/PayRollViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Payment__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "PayRoll"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: user.data.role !== 'CEO' && user.data.userName !== 'GG',
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/UserAccount",
-    onClick: handleNavClick,
-    style: isActive('/UserAccount') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/UserAccount') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "User Account"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: user.data.userName !== 'GG',
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/RolePermission",
-    onClick: handleNavClick,
-    style: isActive('/RolePermission') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/RolePermission') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Grant Access"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/SettingsViewAdmin",
-    onClick: handleNavClick,
-    style: isActive('/SettingsViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/SettingsViewAdmin') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Contacts__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "User Profile"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    disabled: user.data.role !== 'CEO' && user.data.userName !== 'GG',
-    sx: {
-      color: 'gray'
-    },
-    component: react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .NavLink */ .k2,
-    to: "/CompanyProfile",
-    onClick: handleNavClick,
-    style: isActive('/CompanyProfile') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    style: isActive('/CompanyProfile') ? {
-      backgroundColor: '#30368a',
-      color: 'white'
-    } : null
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Store__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Company Profile"
-  }))) : null, show1 === 2 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    component: "div",
-    inset: true,
-    sx: {
-      fontWeight: 'bold',
-      color: '#30368a'
-    }
-  }, "Main Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SidebarDash__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
-    isSubmenu: true
-  })) : null, show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    },
-    onClick: () => handleShow(1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    sx: {
-      color: 'gray'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-    primary: "Close"
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
-    component: "div",
-    inset: true
-  }, "FACTORY Menu"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_SideBlockFactory__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
-    grantAccess: grantAccess,
-    user: user
-  })) : null);
-}
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SidebarDashE2);
+/* harmony default export */ const component_SidebarDash = (SidebarDash);
 
 /***/ },
 
@@ -127690,7 +127607,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.119"};
+module.exports = {"rE":"3.7.120"};
 
 /***/ }
 
@@ -127814,7 +127731,7 @@ module.exports = {"rE":"3.7.119"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ea58a46eec037fcae82d","100":"1a8485e86b1cc2a96208","116":"f28b23f2c5581051f1b4","118":"d363bcabcbf702796bbf","163":"64416b114efca0f0fc14","223":"d827cb7dfeb4ac66870a","296":"7ed5df9cc6d66c7aa203","302":"7a7fe4d7997777e4a224","327":"64da888bd34471a9dd39","441":"caf83920f11c582ec757","457":"ee9c7ad9812b50a79183","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"2c476ecb8ca3a02570fc","742":"1853be485289146488ab","778":"92ce5882ca5899156566","787":"166ad3715f8a3c05338e","808":"34c7a823881814054ae9","864":"45a1dea2f858ca469c5f","885":"3847954d03de5cd81621","956":"66612eb24ec1b0639810","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"ed3c8fdd97f553b1b577","1223":"876111b4e39805673a3f","1251":"f88cf3b8d86d33ac4723","1364":"149d1d8732097879d561","1500":"64df35995a14e4230b37","1624":"0622934cdabc3fcd2dd7","1645":"1ee315d40f3fdf19ab59","1679":"419c84494e2408a3f311","1722":"f135600ea0eac62373fd","1853":"9c83faa802b930bae3ae","1861":"5f634c49935443feeafd","1919":"5154b76153432a74d17d","1985":"6cb1cf7d168ccb78871b","2122":"83a3d4750fdb5d1aec7e","2153":"5746d19f20a994141fef","2400":"e134ebd598b8673cb206","2410":"48379202100fdef64f4b","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"05df92680ac819a1409b","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"cd93e3ede0c9cd6e4d1d","2685":"417f4eca7a5bbf0d2f9b","2756":"3a9e6ac74a0dd1187515","2757":"37b9ffcea8df7a64ba31","2778":"7e4053dd8b2178482710","2821":"8982d2c0ba9d71dd99e6","2835":"ecf773bdf1cb7991a4f3","2982":"e2c4110f0590728ace78","2992":"fb3062cebf181031bba5","2993":"21c9356274cd7f78409d","3009":"7b115bba319921e1641a","3058":"99682624fc8b4dc48b77","3094":"edd0d3443d0655757232","3229":"4fb51fa3d4b972ba355b","3426":"b9317d598d933f4f32d9","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"58b8f957f250abda043b","3697":"c3a3aa2cec2f51ac053e","3741":"5ae7fd59d5531d021610","3808":"79041aa0b6176a3e702b","3970":"579baa2858f12ed44294","3976":"564c3e704202deb82568","4001":"b0d8dad0e833a93dc0c5","4006":"1e57c54c2c2e50753d8f","4107":"3782b7830a1c4ad9922e","4184":"df2c25ec94ffb07b737b","4199":"dea849bf9318d04d293c","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"fcc7b4ab3e72d6a62a61","4444":"1110a748f18119df593b","4783":"1b1bbda18a60d664bbcf","4796":"3bae98b04705fb3a06df","4841":"b1c652760df206413f8e","5059":"a695bb341249b07ac6ad","5194":"a2ad9ddca9e5bdfc669b","5391":"e9c49b70c480295c0498","5394":"b59bb2e6d3eb401dee7e","5450":"1de71408bd4acf81e697","5646":"434d548201d59fbfeed9","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"fb7174147743ce562c11","5910":"83a47bc92ac6b95075f4","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"68b3cd624d9bd4ce1421","6214":"33ccf110809a6a5bfca3","6226":"ffc254588c29655f1838","6619":"c1ba2e8844cef10ddbde","6671":"c97d938b5f494ec6ca58","6685":"8feca0c11392127b6c38","6725":"b03e52277eccf42a3054","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"342985be39af1e120a0c","7270":"5291d1810725a5f69f66","7384":"d53cb28587cb394815de","7405":"8c2435c1c618539f832e","7444":"cca11b25fc522a1b03bc","7445":"69a41d80ebb29d470c70","7539":"1fb9845d2883da30af7c","7592":"bb77c0952c8749ba9369","7612":"4f43894653bdc5402df1","7645":"d07346fff4408d59e442","7757":"15a301857ff4a1fa86ab","7801":"7dc39833e63625d68d02","7897":"cd49eac991e79e86e033","7941":"8345178a33157983a000","7997":"ddf89be2efd02f19d96f","8011":"59dc9f1b71463fbf366c","8017":"58c74293dac82742b3ab","8027":"23c4c2a4e30686e12f48","8060":"a8f855dd1a0d2466fce3","8083":"5a1b8135394460f14ab2","8117":"7b7f5f47f4512147a9b4","8282":"25a179db667a2074a3f3","8289":"40b35f85e3ef2e1d06e1","8354":"2659beecbc4d37fb883b","8442":"2a71991f93f09daf20c2","8520":"53fbf65ccd51d2959aab","8646":"37c8f7f242dd748a28d3","8685":"668e75089eaab7ca5d74","8838":"9340b773c866f8c25b65","8849":"f8a74de60ba5dd3f1ded","8970":"6b0895a6fba6286a8225","8979":"f8dc194f923306b8b362","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"d3d99dde9d5cdb6886c9","9528":"e50fc283d78eac87fca4","9564":"e2163f555a8013ab82ef","9573":"47de0bbcbfd209a40924","9575":"d2ef64a1cef93e74dee2","9670":"d836c000a0f5cf5b3219","9762":"be2ee7e239d3560c4879","9773":"b5bb65b20b32f93ae48a","9846":"70011a209d8923ce7343","9971":"e3706a9d15d078dd5110","9998":"dd394610b1cbb4b9847a"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"d827cb7dfeb4ac66870a","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"66eaeed413d2a6fee55a","457":"0ecdb3666fd90e8eb799","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"953db4690e5892eea270","742":"e1604d7203931a43bde7","778":"5d64afea059513a21be3","787":"14dde67a1f4abde4e0e7","808":"65725a1d2b1546372dec","864":"45a1dea2f858ca469c5f","885":"103dc990add06d159187","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"8f4af80e30e45a8a205c","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"64df35995a14e4230b37","1624":"196500e8119beb5f9dde","1645":"1ee315d40f3fdf19ab59","1679":"d274e437b93662142c6e","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4348d598fe39b9ab8014","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"b53ebf8e9ae7cf68afdc","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"196610b2fe261a57c86a","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"73967850328a7dcb695f","2992":"71403ec3e72c30980908","2993":"e883cd44f55d5f069851","3009":"5af2479b25249744e5d4","3058":"e5d8a71e024e943d2ca9","3094":"edd0d3443d0655757232","3229":"4fb51fa3d4b972ba355b","3426":"542dbd806776c33fd44d","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3808":"a051a269703dbf097e9c","3970":"6f5ab9a4419dc3e85cd2","3976":"cd245860a682f731d8a3","4001":"b0d8dad0e833a93dc0c5","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"dea849bf9318d04d293c","4237":"ae9e77c6d4f5a70c297a","4270":"22722be924a41d51b671","4369":"e98cac8da3eead5762aa","4444":"eb819a9574b2e4ae5920","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"91534cc27bc98357d6f1","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"5aa17c230986b9e62912","5394":"1d133ca04b8ce0b1b7ba","5450":"1b64b9d085e7bb25dbb2","5646":"6b893141bae39646428b","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"da9f30b1653523f5fd17","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"7356e3ae8d0777e4f076","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"aa6fdcf2cd6c5336ca46","7444":"cca11b25fc522a1b03bc","7445":"1463d8326ddfdd4e6db0","7539":"feb8d4ae0098b14595c9","7592":"16b92354166658160a31","7612":"8bc235186d370d3ff1cd","7645":"ccc095d2598d29294693","7757":"c863633b6655da85d6d0","7801":"32348d8228cec0200113","7897":"cd49eac991e79e86e033","7941":"2251f008d1a95b7b0556","7997":"6d7c790afd04de73b6f6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"7dd6c1b042c0eb8edd40","8060":"6029a9b7f7e2ae494a0f","8083":"00f1171b713aec07dff1","8117":"7b7f5f47f4512147a9b4","8282":"b212d036cfaf06238470","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"d59a1c724faaa353f8c8","8520":"53fbf65ccd51d2959aab","8646":"a93d5853b69328702f6a","8685":"3f7d57c044179f8cd97c","8838":"531fd5e12be0cb93e9d8","8849":"f8a74de60ba5dd3f1ded","8970":"5a6658323cd6ea6c883a","8979":"1d41e9826ba9e90b3b92","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"8cdeeec68a7781029e82","9573":"819ceb30a10a15d35d13","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"bc4e0baa76d066013feb","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"9399e4a7b49c538dbe73"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -128048,12 +127965,17 @@ let __webpack_exports__ = {};
 
 ;// ./src/js/utils/authSession.js
 /**
- * authSession.js (Rule 220)
+ * authSession.js (Rule 220 & Rule 221)
  *
  * Ensures active authentication credentials (`token`, `user`, `currentUserName`)
  * live STRICTLY in `sessionStorage` (cleared automatically whenever the browser tab,
  * Electron desktop app, or Android app closes) so every fresh launch lands on the
  * Option 3 Login Form and asks for the password.
+ *
+ * Rule 221: In Electron, active session credentials are also synced strictly in
+ * main-process RAM (via `window.electron.syncAuthSession` / `getAuthSessionSync`,
+ * never written to disk) so SHIFT + Click / Window -> New Window opens the exact
+ * target route without prompting for re-login while the app is running.
  *
  * "Remember Me" stores ONLY `Check` and `UserNameInfo` in `localStorage`.
  * Legacy `token`, `user`, `currentUserName`, and `UserPassInfo` entries found in
@@ -128062,6 +127984,24 @@ let __webpack_exports__ = {};
 var SESSION_AUTH_KEYS = new Set(['token', 'user', 'currentUserName']);
 var BANNED_LOCAL_KEYS = ['token', 'user', 'currentUserName', 'UserPassInfo'];
 var installed = false;
+function syncSessionToElectronRam(rawGet, sessionStore) {
+  try {
+    var _window$electron;
+    if (typeof window === 'undefined' || typeof ((_window$electron = window.electron) === null || _window$electron === void 0 ? void 0 : _window$electron.syncAuthSession) !== 'function') return;
+    var token = rawGet.call(sessionStore, 'token');
+    var user = rawGet.call(sessionStore, 'user');
+    var currentUserName = rawGet.call(sessionStore, 'currentUserName');
+    if (token) {
+      window.electron.syncAuthSession({
+        token,
+        user: user || '',
+        currentUserName: currentUserName || ''
+      });
+    } else {
+      window.electron.syncAuthSession(null);
+    }
+  } catch (_) {}
+}
 function clearLegacyLocalAuth(rawRemoveItem, localStore) {
   if (!localStore || typeof rawRemoveItem !== 'function') return;
   for (var key of BANNED_LOCAL_KEYS) {
@@ -128083,6 +128023,21 @@ function installSessionOnlyAuthStorage() {
 
   // Purge any legacy saved tokens or passwords from localStorage immediately on cold launch
   clearLegacyLocalAuth(rawRemove, localStore);
+
+  // Rule 221: Hydrate sessionStorage synchronously from Electron main-process RAM
+  // when opened via SHIFT + Click or New Window in an already-authenticated app session.
+  // On a fresh cold launch, main-process RAM holds `null`, so Login form is always shown.
+  try {
+    var _window$electron2;
+    if (!rawGet.call(sessionStore, 'token') && typeof ((_window$electron2 = window.electron) === null || _window$electron2 === void 0 ? void 0 : _window$electron2.getAuthSessionSync) === 'function') {
+      var inherited = window.electron.getAuthSessionSync();
+      if (inherited && inherited.token) {
+        rawSet.call(sessionStore, 'token', inherited.token);
+        if (inherited.user) rawSet.call(sessionStore, 'user', inherited.user);
+        if (inherited.currentUserName) rawSet.call(sessionStore, 'currentUserName', inherited.currentUserName);
+      }
+    }
+  } catch (_) {}
   proto.getItem = function patchedGetItem(key) {
     var k = String(key);
     if (this === localStore) {
@@ -128102,27 +128057,43 @@ function installSessionOnlyAuthStorage() {
       }
       if (SESSION_AUTH_KEYS.has(k)) {
         rawRemove.call(localStore, k);
-        return rawSet.call(sessionStore, k, value);
+        var _res = rawSet.call(sessionStore, k, value);
+        syncSessionToElectronRam(rawGet, sessionStore);
+        return _res;
       }
     }
-    return rawSet.call(this, key, value);
+    var res = rawSet.call(this, key, value);
+    if (this === sessionStore && SESSION_AUTH_KEYS.has(k)) {
+      syncSessionToElectronRam(rawGet, sessionStore);
+    }
+    return res;
   };
   proto.removeItem = function patchedRemoveItem(key) {
     var k = String(key);
     if (this === localStore && SESSION_AUTH_KEYS.has(k)) {
       rawRemove.call(localStore, k);
-      return rawRemove.call(sessionStore, k);
+      var _res2 = rawRemove.call(sessionStore, k);
+      syncSessionToElectronRam(rawGet, sessionStore);
+      return _res2;
     }
-    return rawRemove.call(this, key);
+    var res = rawRemove.call(this, key);
+    if (this === sessionStore && SESSION_AUTH_KEYS.has(k)) {
+      syncSessionToElectronRam(rawGet, sessionStore);
+    }
+    return res;
   };
 }
 function clearAuthSession() {
   if (typeof window === 'undefined') return;
   try {
+    var _window$electron3;
     SESSION_AUTH_KEYS.forEach(k => {
       var _window$sessionStorag;
       (_window$sessionStorag = window.sessionStorage) === null || _window$sessionStorag === void 0 || _window$sessionStorag.removeItem(k);
     });
+    if (typeof ((_window$electron3 = window.electron) === null || _window$electron3 === void 0 ? void 0 : _window$electron3.syncAuthSession) === 'function') {
+      window.electron.syncAuthSession(null);
+    }
   } catch (_) {}
 }
 ;// ./node_modules/react-dom/client.js
@@ -132027,8 +131998,8 @@ function Loginemployee() {
 /* harmony default export */ const js_Loginemployee = (Loginemployee);
 // EXTERNAL MODULE: ./src/js/AdminView1/view.css
 var view = __webpack_require__(68525);
-// EXTERNAL MODULE: ./src/js/component/SidebarDash.js
-var SidebarDash = __webpack_require__(4640);
+// EXTERNAL MODULE: ./src/js/component/SidebarDash.js + 1 modules
+var SidebarDash = __webpack_require__(13045);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ProductionQuantityLimits.js
 var ProductionQuantityLimits = __webpack_require__(29135);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/CurrencyExchange.js

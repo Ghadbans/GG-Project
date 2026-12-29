@@ -14,10 +14,18 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        // Rule 221: Apply NoActionBar theme BEFORE EdgeToEdge.enable() touches DecorView,
+        // preventing Android from inflating a native white ActionBar with squished splash background.
+        setTheme(R.style.AppTheme_NoActionBar);
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
         View decorView = getWindow().getDecorView();
+        decorView.setBackgroundColor(android.graphics.Color.parseColor("#30368a"));
         ViewCompat.setOnApplyWindowInsetsListener(decorView, (v, insets) -> {
             Insets systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout()

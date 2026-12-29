@@ -372,7 +372,7 @@ async function runTests() {
   assert(prRouteSrc155.includes('res.status(409)') && prRouteSrc155.includes('findOverlappingPayroll') && prRouteSrc155.includes('stampDeductedExpenses'), 'payrollRoutes.js enforces 409 Conflict overlap guard and stamps deductedInPayrollId on Employee expenses');
   assert(prRouteSrc155.includes('prPrefixMatch') && prRouteSrc155.includes('filterField'), 'GET /payRoll-Information parses PR- prefix search and supports filterField/filterValue');
   assert(expRoutesSrc154.includes('beforeExp?.deductedInPayrollId') && expRoutesSrc154.includes('status(409)'), 'DELETE /delete-expense/:id blocks deleting payroll-deducted expenses with 409 Conflict');
-  const empRouteSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+  const empRouteSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, '../server/utils/employeeRenameCascade.js'), 'utf8');
   assert(empRouteSrc155.includes('arrayFilters') && !empRouteSrc155.includes('employeeName.$.employee'), 'employeeRoutes.js awaits rename cascades and uses arrayFilters for all matching employee rows');
   const dashSrc155 = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
   assert(dashSrc155.includes("statusStr !== 'UnPaid'") && dashSrc155.includes('amountPayUSD: 1, amountPayFC: 1'), 'dashboardRoutes.js excludes UnPaid payroll slips from True Cash Out (mPayrollCash)');
@@ -831,10 +831,11 @@ async function runTests() {
     'payrollRoutes.js preserves amountPayUSD/FC on partial status update, runs overlap + expense re-stamping on edit, and uses HQ-aware branchFilter'
   );
   const empRouteSrc165 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+  const empCascadeSrc165 = fs.readFileSync(path.join(__dirname, '../server/utils/employeeRenameCascade.js'), 'utf8');
   assert(
     empRouteSrc165.includes('Cannot delete employee') &&
     empRouteSrc165.includes('Attendance for') &&
-    empRouteSrc165.includes('planingSchema.updateMany') &&
+    (empRouteSrc165.includes('planingSchema.updateMany') || (empRouteSrc165.includes('cascadeEmployeeRename') && empCascadeSrc165.includes('planingSchema'))) &&
     empRouteSrc165.includes('{ employeeEmail: regex }'),
     'employeeRoutes.js enforces 409 employee delete guard, duplicate attendance 409 guard, full rename cascade, and valid employee search fields'
   );
@@ -1405,7 +1406,7 @@ async function runTests() {
     const { calculateBankFee } = require('../server/utils/bankFeeUtils');
 
     // 1. Finance navigation, headers, Grant Access & Mobile labels (keeping /RateViewAdmin & /rate + DB 'Rate' intact)
-    const sideE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const sideE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
     const sideE3Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE3.js'), 'utf8');
     const rateViewSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/RateViewAdmin.js'), 'utf8');
     const mobileDrawerSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
@@ -3659,7 +3660,7 @@ async function runTests() {
   // Group 2az: Technician Daily Report (TDR-), TECH REPORTS Sidebar & Catalog Search by Image (Rule 198)
   console.log('\n[Group 2az: Technician Daily Report (TDR-), TECH REPORTS Sidebar & Catalog Search by Image (Rule 198)]');
   {
-    const sidebarE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const sidebarE2Src = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
     const mobileDrawerSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
     assert(
       sidebarE2Src.includes('Tech Reports') &&
@@ -3832,11 +3833,11 @@ async function runTests() {
   // Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling Consistency & Top-Bar Active Branch Only
   console.log('\n[Group 2ba: Rule 199 — TECH REPORTS Sidebar Styling & Top-Bar Active Branch Only]');
   {
-    const sidebarE2Src199 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+    const sidebarE2Src199 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
     const mobileDrawerSrc199 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
     assert(
-      !sidebarE2Src199.includes('ExpandLess') && !sidebarE2Src199.includes('ExpandMore') && sidebarE2Src199.includes('<ListItemText primary="Tech Reports" />'),
-      'SidebarDashE2.js renders Tech Reports with normal weight/styling and no chevron arrow'
+      sidebarE2Src199.includes('<ListItemText primary="Tech Reports" />') && !/Tech Reports[\s\S]{0,160}ExpandMore/.test(sidebarE2Src199),
+      'SidebarDash.js renders Tech Reports with normal weight/styling and no chevron arrow'
     );
     assert(
       mobileDrawerSrc199.includes('primary="Tech Reports"') && !/Tech Reports[\s\S]{0,160}ExpandMore/.test(mobileDrawerSrc199),
@@ -4821,6 +4822,55 @@ async function runTests() {
         !loginAdminSrc220.includes("navigate('/AdminHome', { replace: true })") &&
         !loginEmpSrc220.includes("navigate('/AdminHome', { replace: true })"),
       'Auth token/user live strictly in sessionStorage, legacy localStorage tokens/passwords are purged on boot, and auto-login bypass is completely removed'
+    );
+  }
+
+  // Group 2br: Rule 221 — Employee Rename Cascade, Android Top Bar Fix, Electron SHIFT+Click & 7-Group Sidebar
+  console.log('\n[Group 2br: Rule 221 — Employee Cascade, Android Top Bar, Electron SHIFT+Click & 7-Group Sidebar]');
+  {
+    const cascadeSrc = fs.readFileSync(path.join(__dirname, '../server/utils/employeeRenameCascade.js'), 'utf8');
+    const empRouteSrc221 = fs.readFileSync(path.join(__dirname, '../server/routes/employeeRoutes.js'), 'utf8');
+    const mainActSrc221 = fs.readFileSync(path.join(__dirname, '../android/app/src/main/java/com/globalgate/app/MainActivity.java'), 'utf8');
+    const stylesSrc221 = fs.readFileSync(path.join(__dirname, '../android/app/src/main/res/values/styles.xml'), 'utf8');
+    const mainElectronSrc221 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+    const preloadSrc221 = fs.readFileSync(path.join(__dirname, '../preload.js'), 'utf8');
+    const authSessionSrc221 = fs.readFileSync(path.join(__dirname, '../src/js/utils/authSession.js'), 'utf8');
+    const sidebarSrc221 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
+    const sidebarE2Src221 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDashE2.js'), 'utf8');
+
+    assert(
+      cascadeSrc.includes('maintenanceSchema') &&
+        cascadeSrc.includes('technicianDailyReportSchema') &&
+        cascadeSrc.includes('inspectionReportSchema') &&
+        cascadeSrc.includes('deliveryNoteSchema') &&
+        empRouteSrc221.includes('cascadeEmployeeRename'),
+      'Employee rename cascades across Maintenance, Payroll, Expenses, Attendance, Tech Reports, Delivery Notes, POS, Factory, and User Accounts'
+    );
+    assert(
+      mainActSrc221.indexOf('setTheme(R.style.AppTheme_NoActionBar)') !== -1 &&
+        mainActSrc221.indexOf('setTheme(R.style.AppTheme_NoActionBar)') < mainActSrc221.indexOf('EdgeToEdge.enable(this)') &&
+        stylesSrc221.includes('splash_centered') &&
+        !stylesSrc221.includes('android:background">@drawable/splash'),
+      'Android MainActivity applies NoActionBar before EdgeToEdge.enable() and uses centered splash windowBackground (no squished white top bar)'
+    );
+    assert(
+      mainElectronSrc221.includes('auth-session-sync') &&
+        mainElectronSrc221.includes('auth-session-get-sync') &&
+        mainElectronSrc221.includes('setWindowOpenHandler') &&
+        preloadSrc221.includes('getAuthSessionSync') &&
+        authSessionSrc221.includes('getAuthSessionSync'),
+      'Electron SHIFT + Click hands off RAM-only session via IPC and preserves target hash route without re-login'
+    );
+    assert(
+      sidebarSrc221.includes("renderGroupHeader('overview', 'Overview')") &&
+        sidebarSrc221.includes("renderGroupHeader('sales', 'Sales & Clients')") &&
+        sidebarSrc221.includes("renderGroupHeader('inventory', 'Inventory & Production')") &&
+        sidebarSrc221.includes("renderGroupHeader('operations', 'Operations & Field')") &&
+        sidebarSrc221.includes("renderGroupHeader('finance', 'Finance & Accounting')") &&
+        sidebarSrc221.includes("renderGroupHeader('hr', 'HR & Workforce')") &&
+        sidebarSrc221.includes("renderGroupHeader('admin', 'Admin & Settings')") &&
+        sidebarE2Src221.includes('<SidebarDash {...props} />'),
+      'SidebarDash organizes all 23 modules into 7 collapsible groups and SidebarDashE2 delegates cleanly'
     );
   }
 

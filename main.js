@@ -4,6 +4,49 @@ const url = require('url');
 
 let win;
 const windows = []; //Array to keep track of all windows
+// Rule 221: RAM-only active auth session for Electron SHIFT + Click / child windows.
+// Never persisted to disk; cleared automatically on logout or full app exit so cold launch always requires login.
+let activeAuthSession = null;
+
+ipcMain.on('auth-session-sync', (_event, payload) => {
+  if (payload && typeof payload === 'object' && payload.token) {
+    activeAuthSession = {
+      token: String(payload.token),
+      user: payload.user ? String(payload.user) : '',
+      currentUserName: payload.currentUserName ? String(payload.currentUserName) : '',
+    };
+  } else {
+    activeAuthSession = null;
+  }
+});
+
+ipcMain.on('auth-session-get-sync', (event) => {
+  event.returnValue = activeAuthSession;
+});
+
+function isInternalAppUrl(targetUrl) {
+  if (!targetUrl || typeof targetUrl !== 'string') return false;
+  if (/^file:\/\//i.test(targetUrl)) {
+    const withoutHash = targetUrl.split('#')[0].split('?')[0];
+    return /index\.html$/i.test(withoutHash);
+  }
+  return false;
+}
+
+function attachChildWindowHandler(targetWin) {
+  if (!targetWin || targetWin.isDestroyed()) return;
+  targetWin.webContents.setWindowOpenHandler(({ url: targetUrl }) => {
+    if (isInternalAppUrl(targetUrl)) {
+      createNewWindow(targetUrl);
+      return { action: 'deny' };
+    }
+    if (/^https?:\/\//i.test(targetUrl || '')) {
+      shell.openExternal(targetUrl).catch(() => {});
+      return { action: 'deny' };
+    }
+    return { action: 'deny' };
+  });
+}
 function getGgTypoCorrection(text) {
   if (!text || typeof text !== 'string') return null;
   const trimmed = text.trim();
@@ -270,6 +313,7 @@ function createWindow() {
   setupWebContentsSpellcheck(win);
   attachSafeUnloadHandler(win);
   attachElectronFocusRecovery(win);
+  attachChildWindowHandler(win);
   win.loadURL(url.format({
     pathname: path.join(__dirname, 'index.html'),
     protocol: 'file:',
@@ -343,7 +387,7 @@ function createWindow() {
   Menu.setApplicationMenu(mainMenu)
 }
 
-function createNewWindow() {
+function createNewWindow(targetUrl) {
   let newWin = new BrowserWindow({
     webPreferences: {
       devTools: false,
@@ -359,7 +403,8 @@ function createNewWindow() {
   setupWebContentsSpellcheck(newWin);
   attachSafeUnloadHandler(newWin);
   attachElectronFocusRecovery(newWin);
-  newWin.loadURL(url.format({
+  attachChildWindowHandler(newWin);
+  newWin.loadURL((targetUrl && isInternalAppUrl(targetUrl)) ? targetUrl : url.format({
     pathname: path.join(__dirname, 'index.html'),
     protocol: 'file:',
     slashes: true

@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.119';
+const APP_VERSION = '3.7.120';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
-  'Polish (v3.7.119): Switched login screen brand lockup to minimal Option 1 ([GG Symbol] ERP) using Plus Jakarta Sans and ice-blue #93c5fd accent while keeping "GG ERP" as window title, desktop shortcut, and app display name.',
-  'Rebrand (v3.7.118): Rebranded app display name from Global Gate to GG ERP across Android launcher (strings.xml), Capacitor config, HTML title, landing/footer headers, exit dialog, and updater modal while preserving com.globalgate.app applicationId, keystore, and Global Gate sarl legal notices.',
-  'Play Store Readiness (v3.7.117): Added direct vs playStore Android product flavors (isolating REQUEST_INSTALL_PACKAGES and sideloading strictly to direct APK), Google Play In-App Updates (AppUpdateType.IMMEDIATE), Capacitor 6 plugin alignment, Android 15/16 edge-to-edge insets, and public /privacy-policy page.'
+  'Release (v3.7.120): Full employee rename cascade across all linked collections, Android squished white top bar eliminated (NoActionBar before EdgeToEdge), Electron SHIFT+Click in-memory session handoff preserving target route without re-login, and unified 7-group collapsible sidebar menu.',
+  'Polish (v3.7.119): Session-only auth storage (sessionStorage), username-only Remember Me, and direct Option 3 frosted-glass login card.',
+  'Rebrand (v3.7.118): Rebranded app display name from Global Gate to GG ERP across Android launcher (strings.xml), Capacitor config, HTML title, landing/footer headers, exit dialog, and updater modal while preserving com.globalgate.app applicationId, keystore, and Global Gate sarl legal notices.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
