@@ -68,6 +68,6 @@ const bankAccountSchema = new Schema(
   }
 );
 
-bankAccountSchema.index({ branchId: 1, name: 1 }, { unique: true });
+bankAccountSchema.index({ tenantId: 1, branchId: 1, name: 1 }, { unique: true });
 
 module.exports = mongoose.model('bankAccountSchema', bankAccountSchema);

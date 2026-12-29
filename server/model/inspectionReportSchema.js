@@ -9,7 +9,6 @@ const inspectionReportSchema = new mongoose.Schema(
     reportCode: {
       type: String,
       required: true,
-      unique: true
     },
     reportTitle: {
       type: String,
@@ -149,8 +148,10 @@ const inspectionReportSchema = new mongoose.Schema(
 
 // Indexes for fast search
 inspectionReportSchema.index({ reportCode: 1 });
-inspectionReportSchema.index({ branchId: 1, createdAt: -1 });
+inspectionReportSchema.index({ tenantId: 1, branchId: 1, createdAt: -1 });
 inspectionReportSchema.index({ customerId: 1 });
 inspectionReportSchema.index({ linkedModule: 1, linkedRecordId: 1 });
+
+inspectionReportSchema.index({ tenantId: 1, reportCode: 1 }, { unique: true });
 
 module.exports = mongoose.model('InspectionReport', inspectionReportSchema);

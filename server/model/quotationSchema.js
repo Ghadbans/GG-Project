@@ -134,6 +134,6 @@ const quotationSchema = new Schema(
 );
 
 
-quotationSchema.index({ branchId: 1, quotationNumber: 1 }, { unique: true });
-quotationSchema.index({ branchId: 1, quotationName: 1 }, { unique: true });
+quotationSchema.index({ tenantId: 1, branchId: 1, quotationNumber: 1 }, { unique: true });
+quotationSchema.index({ tenantId: 1, branchId: 1, quotationName: 1 }, { unique: true });
 module.exports = mongoose.model("quotationSchema", quotationSchema);

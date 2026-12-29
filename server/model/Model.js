@@ -24,9 +24,7 @@ let customerSchema = new Schema(
     },
     Customer: {
       type: String,
-      trim: true,
-      unique:true
-    },
+      trim: true,    },
     companyName: {
       type: String,
       trim: true,
@@ -92,5 +90,7 @@ let customerSchema = new Schema(
     collection: "customer",
   }
 );
+
+customerSchema.index({ tenantId: 1, Customer: 1 }, { unique: true });
 
 module.exports = mongoose.model("customerSchema", customerSchema);

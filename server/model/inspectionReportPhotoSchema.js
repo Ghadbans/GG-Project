@@ -12,7 +12,6 @@ const inspectionReportPhotoSchema = new mongoose.Schema(
     filename: {
       type: String,
       required: true,
-      unique: true,
       trim: true
     },
     contentType: {
@@ -39,5 +38,7 @@ const inspectionReportPhotoSchema = new mongoose.Schema(
     collection: 'Inspection-Report-Photos'
   }
 );
+
+inspectionReportPhotoSchema.index({ tenantId: 1, filename: 1 }, { unique: true });
 
 module.exports = mongoose.model('InspectionReportPhoto', inspectionReportPhotoSchema);

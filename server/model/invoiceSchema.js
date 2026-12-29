@@ -213,11 +213,11 @@ const invoiceSchema = new Schema(
   }
 );
 
-invoiceSchema.index({ branchId: 1, invoiceNumber: 1 }, { unique: true });
-invoiceSchema.index({ branchId: 1, invoiceName: 1 }, { unique: true });
+invoiceSchema.index({ tenantId: 1, branchId: 1, invoiceNumber: 1 }, { unique: true });
+invoiceSchema.index({ tenantId: 1, branchId: 1, invoiceName: 1 }, { unique: true });
 invoiceSchema.index({ invoiceDate: -1 });
 invoiceSchema.index({ invoiceNumber: -1 });
-invoiceSchema.index({ branchId: 1, invoiceDate: -1 });
-invoiceSchema.index({ branchId: 1, status: 1 });
-invoiceSchema.index({ branchId: 1, _id: -1 });
+invoiceSchema.index({ tenantId: 1, branchId: 1, invoiceDate: -1 });
+invoiceSchema.index({ tenantId: 1, branchId: 1, status: 1 });
+invoiceSchema.index({ tenantId: 1, branchId: 1, _id: -1 });
 module.exports = mongoose.model("invoiceSchema", invoiceSchema);

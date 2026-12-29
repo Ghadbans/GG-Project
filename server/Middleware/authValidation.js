@@ -35,6 +35,7 @@ const loginSchema = Joi.object({
     'string.empty': 'Password is required',
     'any.required': 'Password is required'
   }),
+  companyCode: Joi.string().trim().max(100).allow('', null).optional(),
   branchId: Joi.string().trim().max(100).allow('', null).optional()
 });
 

@@ -10,9 +10,7 @@ const SupplierSchema = new Schema({
     storeName:{
       type: String,
       trim: true,
-      required: true,
-      unique: true
-    },
+      required: true,    },
     customerPhone1: {
         type: String,
         trim: true,
@@ -37,4 +35,6 @@ const SupplierSchema = new Schema({
   }
   );
   
-  module.exports = mongoose.model("SupplierSchema", SupplierSchema);
+  SupplierSchema.index({ tenantId: 1, supplierName: 1 }, { unique: true });
+
+module.exports = mongoose.model("SupplierSchema", SupplierSchema);

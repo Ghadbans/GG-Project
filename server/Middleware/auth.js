@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require("../model/employeeUserSchema");
+const { DEFAULT_TENANT_ID, normalizeTenantId } = require("../utils/tenantContext");
 
 // 60-second TTL cache for verified user records to avoid N+1 User.findById queries on dashboard loads
 const USER_CACHE_TTL_MS = 60 * 1000;
@@ -54,7 +55,11 @@ const authenticate = async (req, res, next) => {
       req.user = {
         _id: userId,
         employeeName: decodedToken.employeeName || 'VerifiedUser',
-        role: decodedToken.role || 'Staff'
+        role: decodedToken.role || 'Staff',
+        tenantId: normalizeTenantId(decodedToken.tenantId || DEFAULT_TENANT_ID),
+        isSuperAdmin: Boolean(decodedToken.isSuperAdmin),
+        superAdminRole: decodedToken.superAdminRole || (decodedToken.isSuperAdmin ? 'owner' : 'none'),
+        subscriptionStatus: decodedToken.subscriptionStatus || 'active',
       };
       return next();
     }
@@ -66,11 +71,13 @@ const authenticate = async (req, res, next) => {
       return next();
     }
 
-    const user = await User.findById(userId).select('-password').lean();
+    const user = await User.findById(userId).setOptions({ bypassTenant: true }).select('-password').lean();
     if (!user) {
       userCache.delete(userId);
       return res.status(401).json({ message: 'User session invalid or account no longer exists' });
     }
+    user.tenantId = normalizeTenantId(user.tenantId || decodedToken.tenantId || DEFAULT_TENANT_ID);
+    user.subscriptionStatus = decodedToken.subscriptionStatus || 'active';
 
     // Cap cache size at 500 entries to bound memory
     if (userCache.size > 500) {
@@ -88,9 +95,11 @@ const authenticate = async (req, res, next) => {
 
 function isMasterOrCEO(user) {
   if (!user) return false;
+  if (user.isSuperAdmin === true) return true;
   const role = String(user.role || '').trim().toUpperCase();
   const name = String(user.employeeName || '').trim().toUpperCase();
-  return role === 'CEO' || name === 'GG';
+  const tid = normalizeTenantId(user.tenantId || DEFAULT_TENANT_ID);
+  return role === 'CEO' || (name === 'GG' && tid === DEFAULT_TENANT_ID);
 }
 
 function isAdminOrCEO(user) {

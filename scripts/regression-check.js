@@ -562,7 +562,8 @@ async function runTests() {
   assert(
     !itemSchemaSrc159.includes('minimum: 0') &&
     itemSchemaSrc159.includes('openingStock:') &&
-    itemSchemaSrc159.includes('itemSchema.index({ branchId: 1, typeItem: 1, _id: -1 })'),
+    (itemSchemaSrc159.includes('itemSchema.index({ tenantId: 1, branchId: 1, typeItem: 1, _id: -1 })') ||
+      itemSchemaSrc159.includes('itemSchema.index({ branchId: 1, typeItem: 1, _id: -1 })')),
     'itemSchema.js fixes min: 0, adds openingStock, and adds compound indexes'
   );
   const ipUpdSrc159 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ItemPurchase/ItemPurchaseUpdateForm.js'), 'utf8');
@@ -580,8 +581,9 @@ async function runTests() {
 
   const invSchemaSrc160 = fs.readFileSync(path.join(__dirname, '../server/model/invoiceSchema.js'), 'utf8');
   assert(
-    invSchemaSrc160.includes('invoiceSchema.index({ branchId: 1, invoiceName: 1 }, { unique: true })'),
-    'invoiceSchema uses compound { branchId: 1, invoiceName: 1 } unique index instead of global unique'
+    invSchemaSrc160.includes('invoiceSchema.index({ tenantId: 1, branchId: 1, invoiceName: 1 }, { unique: true })') ||
+      invSchemaSrc160.includes('invoiceSchema.index({ branchId: 1, invoiceName: 1 }, { unique: true })'),
+    'invoiceSchema uses compound { tenantId: 1, branchId: 1, invoiceName: 1 } unique index instead of global unique'
   );
   const invRouteSrc160 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
   assert(
@@ -4934,6 +4936,126 @@ async function runTests() {
         payAllSrc222.includes('/invoice-whatsapp/download-payment-pdf') &&
         payAllSrc222.includes('screen-only-preview'),
       'ERP Download PDF & WhatsApp dispatch share the same backend generator with attachments across Invoice, Quotation & Payment, and screen previews are excluded from print'
+    );
+  }
+
+  // Group 2bt: Rule 223 — Sub-Phase 1A Multi-Tenant Foundation, Isolation Plugin, Guard & Super Admin Roles
+  console.log('\n[Group 2bt: Rule 223 — Multi-Tenant Isolation, Tenant Guard & Super Admin Staff Permissions]');
+  {
+    const tc223 = require('../server/utils/tenantContext');
+    const { mongooseTenantPlugin } = require('../server/utils/mongooseTenantPlugin');
+    const { resolveEffectiveTenantState } = require('../server/Middleware/tenantGuard');
+    const superAdmin223 = require('../server/Middleware/superAdmin');
+    const { isMasterOrCEO } = require('../server/Middleware/auth');
+
+    // 1. AsyncLocalStorage tenant context & safe filter merging
+    let capturedTid = null;
+    tc223.runWithTenant({ tenantId: 'Tenant-Beta' }, () => {
+      capturedTid = tc223.getCurrentTenantId();
+    });
+    assert(
+      capturedTid === 'tenant-beta' && tc223.getCurrentTenantId() === tc223.DEFAULT_TENANT_ID,
+      'tenantContext AsyncLocalStorage isolates per-request tenantId and cleans up outside runWithTenant'
+    );
+
+    const existingOr = { $or: [{ status: 'Paid' }, { status: 'Sent' }] };
+    const mergedDefault = tc223.mergeTenantFilter(existingOr, tc223.buildTenantFilter(tc223.DEFAULT_TENANT_ID));
+    const mergedOther = tc223.mergeTenantFilter(existingOr, tc223.buildTenantFilter('acme-corp'));
+    assert(
+      Array.isArray(mergedDefault.$and) && mergedDefault.$and.length === 2 && mergedOther.tenantId === 'acme-corp' && Array.isArray(mergedOther.$or),
+      'mergeTenantFilter safely combines tenant predicates without clobbering existing $or clauses'
+    );
+
+    // 2. Socket.IO tenant room isolation helper
+    const emitted223 = [];
+    const fakeIo = {
+      to: (room) => ({ emit: (ev, payload) => emitted223.push({ room, ev, payload }) }),
+    };
+    tc223.emitToTenant(fakeIo, 'acme-corp', 'newNotification', { id: 1 });
+    assert(
+      emitted223.length === 1 && emitted223[0].room === 'tenant:acme-corp' && emitted223[0].ev === 'newNotification',
+      'emitToTenant scopes Socket.IO broadcasts strictly to tenant:<tenantId> room'
+    );
+
+    // 3. Mongoose global tenant plugin injects tenantId path & skips platform schemas
+    const testTenantSchema = new mongoose.Schema({ title: String });
+    mongooseTenantPlugin(testTenantSchema);
+    const testPlatformSchema = new mongoose.Schema({ name: String });
+    testPlatformSchema.set('tenantScoped', false);
+    mongooseTenantPlugin(testPlatformSchema);
+    assert(
+      Boolean(testTenantSchema.path('tenantId')) && !testPlatformSchema.path('tenantId'),
+      'mongooseTenantPlugin injects tenantId onto tenant-scoped schemas and skips tenantScoped=false platform schemas'
+    );
+
+    // 4. Tenant subscription / trial / OTP / suspension state machine
+    const now223 = new Date('2026-12-29T12:00:00Z');
+    const stPerpetual = resolveEffectiveTenantState({ tenantId: 'global-gate-sarl', status: 'active', emailVerified: true, subscriptionExpiresAt: null }, now223);
+    const stUnverified = resolveEffectiveTenantState({ tenantId: 'new-co', status: 'pending_verification', emailVerified: false }, now223);
+    const stSuspended = resolveEffectiveTenantState({ tenantId: 'bad-co', status: 'suspended', emailVerified: true }, now223);
+    const stGrace = resolveEffectiveTenantState({ tenantId: 'paid-co', status: 'active', emailVerified: true, isTrial: false, subscriptionExpiresAt: new Date('2026-12-26T00:00:00Z'), gracePeriodDays: 7 }, now223);
+    const stReadOnly = resolveEffectiveTenantState({ tenantId: 'paid-co', status: 'active', emailVerified: true, isTrial: false, subscriptionExpiresAt: new Date('2026-12-01T00:00:00Z'), gracePeriodDays: 7 }, now223);
+    const stTrialExpired = resolveEffectiveTenantState({ tenantId: 'trial-co', status: 'active', emailVerified: true, isTrial: true, subscriptionExpiresAt: new Date('2026-12-28T00:00:00Z') }, now223);
+    assert(
+      stPerpetual.effectiveStatus === 'active' &&
+        stUnverified.effectiveStatus === 'pending_verification' && stUnverified.code === 'EMAIL_NOT_VERIFIED' &&
+        stSuspended.effectiveStatus === 'suspended' && stSuspended.code === 'TENANT_SUSPENDED' &&
+        stGrace.effectiveStatus === 'grace' &&
+        stReadOnly.effectiveStatus === 'read_only' && stReadOnly.code === 'SUBSCRIPTION_READ_ONLY' &&
+        stTrialExpired.effectiveStatus === 'read_only' && stTrialExpired.code === 'TRIAL_EXPIRED_READ_ONLY',
+      'resolveEffectiveTenantState enforces perpetual, unverified OTP, suspended, grace, read_only, and expired 7-day trial transitions'
+    );
+
+    // 5. Super Admin Owner vs Staff Grant Access boundaries
+    const ownerUser = { isSuperAdmin: true, superAdminRole: 'owner' };
+    const staffUser = {
+      isSuperAdmin: true,
+      superAdminRole: 'staff',
+      superAdminPermissions: { viewTenants: true, recordManualPayments: true, extendTrials: false },
+    };
+    const clientCeo = { isSuperAdmin: false, role: 'CEO', tenantId: 'acme-corp', employeeName: 'GG' };
+    assert(
+      superAdmin223.isSuperAdminOwner(ownerUser) === true &&
+        superAdmin223.hasSuperAdminPermission(ownerUser, 'deleteTenants') === true &&
+        superAdmin223.hasSuperAdminPermission(staffUser, 'recordManualPayments') === true &&
+        superAdmin223.hasSuperAdminPermission(staffUser, 'extendTrials') === false &&
+        superAdmin223.hasSuperAdminPermission(staffUser, 'deleteTenants') === false &&
+        superAdmin223.hasSuperAdminPermission(staffUser, 'manageGatewayKeys') === false &&
+        superAdmin223.hasSuperAdminPermission(staffUser, 'manageSuperAdminStaff') === false &&
+        superAdmin223.isSuperAdminUser(clientCeo) === false,
+      'superAdmin middleware enforces Owner-only destructive locks while allowing delegated Staff permissions'
+    );
+
+    // 6. Rule 11 multi-tenant GG spoofing prevention
+    assert(
+      isMasterOrCEO({ employeeName: 'GG', role: 'User', tenantId: 'global-gate-sarl' }) === true &&
+        isMasterOrCEO({ employeeName: 'GG', role: 'User', tenantId: 'other-tenant' }) === false,
+      'isMasterOrCEO restricts GG god-mode strictly to primary tenant or isSuperAdmin (blocks cross-tenant GG spoofing)'
+    );
+
+    // 7. Server wiring, Rule 92 compliance, and zero legacy non-tenant unique indexes
+    const srvIdx223 = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
+    const pluginPos = srvIdx223.indexOf('mongoose.plugin(mongooseTenantPlugin)');
+    const firstRoutePos = srvIdx223.indexOf("require('./routes/AuthRoutes')");
+    const modelDir223 = path.join(__dirname, '../server/model');
+    const badUniqueModels = [];
+    for (const f of fs.readdirSync(modelDir223)) {
+      if (!f.endsWith('.js') || f === 'tenantSchema.js' || f === 'whatsappCloudSessionSchema.js') continue;
+      const lines = fs.readFileSync(path.join(modelDir223, f), 'utf8').split(/\r?\n/);
+      for (const ln of lines) {
+        if (/unique\s*:\s*true/.test(ln) && !ln.includes('tenantId')) {
+          badUniqueModels.push(`${f}: ${ln.trim()}`);
+        }
+      }
+    }
+    const backfillExists = fs.existsSync(path.join(__dirname, '../server/scripts/migrate_multitenant_backfill.js'));
+    assert(
+      pluginPos > 0 && firstRoutePos > pluginPos &&
+        srvIdx223.includes('tenantGuard(req, res, next)') &&
+        srvIdx223.includes('getTenantRoomName(tid)') &&
+        badUniqueModels.length === 0 &&
+        backfillExists,
+      `server/index.js registers mongooseTenantPlugin before routes, mounts tenantGuard + Socket.IO tenant rooms, has 0 non-tenant unique indexes (found ${badUniqueModels.length}), and provides CLI backfill script`
     );
   }
 

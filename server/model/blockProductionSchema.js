@@ -20,9 +20,9 @@ const blockProductionSchema = new Schema({
     branchId: { type: String, default: 'HQ' },
 }, { strict: false, collection: "blockProduction" });
 
-blockProductionSchema.index({ branchId: 1, date: -1 });
-blockProductionSchema.index({ branchId: 1, blockType: 1 });
-blockProductionSchema.index({ branchId: 1, date: 1, machineNo: 1, blockType: 1 });
+blockProductionSchema.index({ tenantId: 1, branchId: 1, date: -1 });
+blockProductionSchema.index({ tenantId: 1, branchId: 1, blockType: 1 });
+blockProductionSchema.index({ tenantId: 1, branchId: 1, date: 1, machineNo: 1, blockType: 1 });
 
 if (mongoose.models && mongoose.models.blockProductionSchema) {
   delete mongoose.models.blockProductionSchema;

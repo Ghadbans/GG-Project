@@ -5,9 +5,7 @@ const hiddenSchema = new Schema(
   { 
     idRow: {
         type: String,
-        trim: true,
-        unique: true
-        },
+        trim: true,        },
     hiddenByCEO:{
       type: Boolean,
       trim: true,
@@ -18,5 +16,7 @@ const hiddenSchema = new Schema(
     collection: "hidden",
   }
 );
+
+hiddenSchema.index({ tenantId: 1, idRow: 1 }, { unique: true });
 
 module.exports = mongoose.model("hiddenSchema", hiddenSchema);

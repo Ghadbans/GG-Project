@@ -20,7 +20,7 @@ const oilChangeSchema = new Schema({
 const fleetSchema = new Schema({
     carMake: { type: String, required: true },
     carModel: { type: String, required: true },
-    plateNumber: { type: String, required: true, unique: true },
+    plateNumber: { type: String, required: true },
     chassisNumber: { type: String },
     vehicleColor: { type: String, default: '' },
     vehicleImage: { type: String, default: '' },
@@ -37,7 +37,9 @@ const fleetSchema = new Schema({
     collection: "Fleet"
 });
 
-fleetSchema.index({ branchId: 1, status: 1 });
-fleetSchema.index({ branchId: 1, createdAt: -1 });
+fleetSchema.index({ tenantId: 1, branchId: 1, status: 1 });
+fleetSchema.index({ tenantId: 1, branchId: 1, createdAt: -1 });
+
+fleetSchema.index({ tenantId: 1, plateNumber: 1 }, { unique: true });
 
 module.exports = mongoose.model("Fleet", fleetSchema);

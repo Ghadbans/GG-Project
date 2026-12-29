@@ -74,7 +74,7 @@ const deliveryNoteSchema = new Schema(
   }
 );
 
-deliveryNoteSchema.index({ branchId: 1, deliveryNumber: 1 }, { unique: true });
+deliveryNoteSchema.index({ tenantId: 1, branchId: 1, deliveryNumber: 1 }, { unique: true });
 deliveryNoteSchema.index({ "reference._id": 1 });
 deliveryNoteSchema.index({ deliveryDate: -1 });
 deliveryNoteSchema.index({ deliveryNumber: -1 });

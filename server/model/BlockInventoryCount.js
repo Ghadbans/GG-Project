@@ -22,6 +22,6 @@ const blockInventoryCountSchema = mongoose.Schema({
     branchId: { type: String, default: 'HQ' }
 }, { timestamps: true });
 
-blockInventoryCountSchema.index({ branchId: 1, blockType: 1 }, { unique: true });
+blockInventoryCountSchema.index({ tenantId: 1, branchId: 1, blockType: 1 }, { unique: true });
 
 module.exports = mongoose.models.BlockInventoryCount || mongoose.model("BlockInventoryCount", blockInventoryCountSchema);

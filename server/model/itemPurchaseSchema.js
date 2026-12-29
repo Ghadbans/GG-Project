@@ -60,13 +60,13 @@ const itemPurchaseSchema = new Schema(
 
 
 
-itemPurchaseSchema.index({ branchId: 1, itemPurchaseNumber: 1 }, { unique: true });
+itemPurchaseSchema.index({ tenantId: 1, branchId: 1, itemPurchaseNumber: 1 }, { unique: true });
 
 // Attach stock sync hooks
 require('./stockUtils').attachStockHooks(itemPurchaseSchema);
 itemPurchaseSchema.index({ itemPurchaseDate: -1 });
 itemPurchaseSchema.index({ itemPurchaseNumber: -1 });
-itemPurchaseSchema.index({ branchId: 1, itemPurchaseDate: -1 });
-itemPurchaseSchema.index({ branchId: 1, _id: -1 });
+itemPurchaseSchema.index({ tenantId: 1, branchId: 1, itemPurchaseDate: -1 });
+itemPurchaseSchema.index({ tenantId: 1, branchId: 1, _id: -1 });
 itemPurchaseSchema.index({ 'items.itemName._id': 1, itemPurchaseDate: -1 });
 module.exports = mongoose.model("itemPurchaseSchema", itemPurchaseSchema);

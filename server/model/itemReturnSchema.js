@@ -43,12 +43,12 @@ const itemReturnSchema = new Schema(
 
 
   
-itemReturnSchema.index({ branchId: 1, outNumber: 1 }, { unique: true });
+itemReturnSchema.index({ tenantId: 1, branchId: 1, outNumber: 1 }, { unique: true });
 
 // Attach stock sync hooks
 require('./stockUtils').attachStockHooks(itemReturnSchema);
 itemReturnSchema.index({ itemOutDate: -1 });
-itemReturnSchema.index({ branchId: 1, itemOutDate: -1 });
+itemReturnSchema.index({ tenantId: 1, branchId: 1, itemOutDate: -1 });
 itemReturnSchema.index({ outNumber: -1 });
 itemReturnSchema.index({ linkedPurchaseId: 1 });
 itemReturnSchema.index({ supplierId: 1 });

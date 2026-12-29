@@ -60,8 +60,8 @@ const employeeAttendanceSchema = new Schema({
   }
   );
   
-  employeeAttendanceSchema.index({ branchId: 1, timeIn: -1 });
+  employeeAttendanceSchema.index({ tenantId: 1, branchId: 1, timeIn: -1 });
   employeeAttendanceSchema.index({ id: 1, timeIn: -1 });
-  employeeAttendanceSchema.index({ branchId: 1, attendanceDate: 1, deviceId: 1 });
+  employeeAttendanceSchema.index({ tenantId: 1, branchId: 1, attendanceDate: 1, deviceId: 1 });
   employeeAttendanceSchema.index({ attendanceDate: 1, timeOut: 1 });
   module.exports = mongoose.model("employeeAttendanceSchema", employeeAttendanceSchema);

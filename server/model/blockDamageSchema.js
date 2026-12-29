@@ -13,8 +13,8 @@ const blockDamageSchema = new Schema({
     branchId: { type: String, default: 'HQ' },
 }, { strict: false, collection: "blockDamage" });
 
-blockDamageSchema.index({ branchId: 1, date: -1 });
-blockDamageSchema.index({ branchId: 1, productionId: 1 });
+blockDamageSchema.index({ tenantId: 1, branchId: 1, date: -1 });
+blockDamageSchema.index({ tenantId: 1, branchId: 1, productionId: 1 });
 
 if (mongoose.models && mongoose.models.blockDamageSchema) {
   delete mongoose.models.blockDamageSchema;

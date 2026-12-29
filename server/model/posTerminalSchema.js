@@ -61,7 +61,7 @@ const posTerminalSchema = new Schema(
   }
 );
 
-posTerminalSchema.index({ branchId: 1, name: 1 }, { unique: true });
-posTerminalSchema.index({ branchId: 1, isActive: 1 });
+posTerminalSchema.index({ tenantId: 1, branchId: 1, name: 1 }, { unique: true });
+posTerminalSchema.index({ tenantId: 1, branchId: 1, isActive: 1 });
 
 module.exports = mongoose.model('posTerminalSchema', posTerminalSchema);

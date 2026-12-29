@@ -62,7 +62,6 @@ const technicianDailyReportSchema = new mongoose.Schema(
     reportCode: {
       type: String,
       required: true,
-      unique: true,
       trim: true
     },
     reportDate: {
@@ -108,10 +107,12 @@ const technicianDailyReportSchema = new mongoose.Schema(
 
 technicianDailyReportSchema.index({ reportCode: 1 });
 technicianDailyReportSchema.index({ branch: 1, reportDate: -1 });
-technicianDailyReportSchema.index({ branchId: 1, reportDate: -1 });
+technicianDailyReportSchema.index({ tenantId: 1, branchId: 1, reportDate: -1 });
 technicianDailyReportSchema.index({ technicianId: 1, reportDate: -1 });
 technicianDailyReportSchema.index({ technicianName: 1, reportDate: -1 });
 technicianDailyReportSchema.index({ 'entries.category': 1, 'entries.linkedRecordId': 1 });
 technicianDailyReportSchema.index({ 'entries.customerId': 1 });
+
+technicianDailyReportSchema.index({ tenantId: 1, reportCode: 1 }, { unique: true });
 
 module.exports = mongoose.model('TechnicianDailyReport', technicianDailyReportSchema);

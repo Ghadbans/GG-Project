@@ -16,9 +16,9 @@ const blockSalesSchema = new Schema({
     branchId: { type: String, default: 'HQ' },
 }, { strict: false, collection: "blockSales" });
 
-blockSalesSchema.index({ branchId: 1, date: -1 });
-blockSalesSchema.index({ branchId: 1, blockType: 1 });
-blockSalesSchema.index({ branchId: 1, paymentStatus: 1, date: -1 });
+blockSalesSchema.index({ tenantId: 1, branchId: 1, date: -1 });
+blockSalesSchema.index({ tenantId: 1, branchId: 1, blockType: 1 });
+blockSalesSchema.index({ tenantId: 1, branchId: 1, paymentStatus: 1, date: -1 });
 
 if (mongoose.models && mongoose.models.blockSalesSchema) {
   delete mongoose.models.blockSalesSchema;

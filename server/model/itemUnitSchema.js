@@ -5,9 +5,7 @@ const Schema = mongoose.Schema;
 const itemUnitSchema = new Schema(
   {   
     itemUnit: {
-        type: String,
-        unique: true,
-        trim: true,
+        type: String,        trim: true,
       },
     branchId: { type: String, default: 'HQ' },
 },
@@ -15,4 +13,6 @@ const itemUnitSchema = new Schema(
     collection: "itemUnit",
   }
 );
+itemUnitSchema.index({ tenantId: 1, itemUnit: 1 }, { unique: true });
+
 module.exports = mongoose.model("itemUnitSchema",  itemUnitSchema);

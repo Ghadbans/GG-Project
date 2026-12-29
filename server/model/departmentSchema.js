@@ -14,5 +14,5 @@ const departmentSchema = new Schema(
     collection: "department",
   }
 );
-departmentSchema.index({ branchId: 1, department: 1 }, { unique: true });
+departmentSchema.index({ tenantId: 1, branchId: 1, department: 1 }, { unique: true });
 module.exports = mongoose.model("departmentSchema",  departmentSchema);

@@ -6,9 +6,7 @@ const dailyExpensesCategorySchema = new Schema({
     expensesCategory: {
         type: String,
         trim: true,
-        required: true,
-        unique:true
-      },
+        required: true,      },
     expensesRate: {
         type: Number,
         trim: true,
@@ -21,4 +19,6 @@ const dailyExpensesCategorySchema = new Schema({
   }
   );
   
-  module.exports = mongoose.model("dailyExpensesCategorySchema", dailyExpensesCategorySchema);
+  dailyExpensesCategorySchema.index({ tenantId: 1, expensesCategory: 1 }, { unique: true });
+
+module.exports = mongoose.model("dailyExpensesCategorySchema", dailyExpensesCategorySchema);

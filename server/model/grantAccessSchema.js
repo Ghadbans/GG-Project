@@ -6,12 +6,10 @@ const grantAccessSchema = new Schema(
     employeeName: {
       type: String,
       required: true,
-      unique: true,
     },
     userID: {
       type: String,
       required: true,
-      unique: true,
     },
     modules: [],
     branches: [{ type: String }],
@@ -32,5 +30,8 @@ const grantAccessSchema = new Schema(
     collection: "Grant-Access"
   }
 );
+
+grantAccessSchema.index({ tenantId: 1, employeeName: 1 }, { unique: true });
+grantAccessSchema.index({ tenantId: 1, userID: 1 }, { unique: true });
 
 module.exports = mongoose.model("grantAccessSchema", grantAccessSchema);

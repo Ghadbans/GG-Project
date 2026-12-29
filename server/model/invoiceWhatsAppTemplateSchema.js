@@ -6,7 +6,7 @@ const DEFAULT_INVOICE_WHATSAPP_MESSAGE =
 
 const invoiceWhatsAppTemplateSchema = new mongoose.Schema(
   {
-    key: { type: String, default: 'invoice_whatsapp_message', unique: true },
+    key: { type: String, default: 'invoice_whatsapp_message' },
     templateMessage: {
       type: String,
       default: DEFAULT_INVOICE_WHATSAPP_MESSAGE,
@@ -15,6 +15,8 @@ const invoiceWhatsAppTemplateSchema = new mongoose.Schema(
   },
   { timestamps: true, collection: 'invoicewhatsapptemplates' }
 );
+
+invoiceWhatsAppTemplateSchema.index({ tenantId: 1, key: 1 }, { unique: true });
 
 module.exports =
   mongoose.models.InvoiceWhatsAppTemplate ||

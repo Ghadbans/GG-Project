@@ -24,7 +24,7 @@ const blockConfigSchema = new mongoose.Schema({
   lastUpdated: { type: Date, default: Date.now }
 }, { strict: false, collection: 'blockConfig' });
 
-blockConfigSchema.index({ branchId: 1, lastUpdated: -1 });
-blockConfigSchema.index({ branchId: 1, blockType: 1 });
+blockConfigSchema.index({ tenantId: 1, branchId: 1, lastUpdated: -1 });
+blockConfigSchema.index({ tenantId: 1, branchId: 1, blockType: 1 });
 
 module.exports = mongoose.models.BlockConfig || mongoose.model("BlockConfig", blockConfigSchema);

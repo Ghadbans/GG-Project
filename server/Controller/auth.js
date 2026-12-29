@@ -5,10 +5,18 @@ const crypto =require("crypto");
 const nodemailer=require("nodemailer");
 const User = require("../model/employeeUserSchema");
 const Employee = require("../model/employeeSchema");
+const Tenant = require("../model/tenantSchema");
 const notificationSchema = require("../model/notificationSchema");
 const { getJwtSecret, invalidateUserAuthCache, isMasterOrCEO } = require("../Middleware/auth");
+const { getTenantCached, resolveEffectiveTenantState } = require("../Middleware/tenantGuard");
 const { isActiveEmployee } = require("../utils/employeeStatusUtils");
-const { setgroups } = require('process');
+const {
+  DEFAULT_TENANT_ID,
+  normalizeTenantId,
+  buildTenantFilter,
+  mergeTenantFilter,
+  emitToTenant,
+} = require("../utils/tenantContext");
 
 
 // Register a new user
@@ -26,22 +34,29 @@ const register = async (req, res, next) => {
       return res.status(403).json({ message: 'Forbidden: Only CEO can create a CEO account' });
     }
 
+    const activeTenantId = normalizeTenantId(req.tenantId || req.user?.tenantId || DEFAULT_TENANT_ID);
+    const tenantScope = buildTenantFilter(activeTenantId);
+
     // Rule 203: Block user account creation for inactive (RESIGN / FIRED / SUSPENDED) employees
     const safeEmpPattern = String(employeeName).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const matchedEmployee = await Employee.findOne({
-      employeeName: { $regex: new RegExp('^' + safeEmpPattern + '$', 'i') }
-    }).lean();
+    const matchedEmployee = await Employee.findOne(
+      mergeTenantFilter({ employeeName: { $regex: new RegExp('^' + safeEmpPattern + '$', 'i') } }, tenantScope)
+    ).setOptions({ bypassTenant: true }).lean();
     if (matchedEmployee && !isActiveEmployee(matchedEmployee)) {
       return res.status(400).json({
         message: `Cannot create user account for inactive employee (${matchedEmployee.status || 'INACTIVE'}). Only EMPLOYED employees can be assigned a user account.`
       });
     }
 
-    const existingUser = await User.findOne({ employeeName });
+    const existingUser = await User.findOne(
+      mergeTenantFilter({ employeeName }, tenantScope)
+    ).setOptions({ bypassTenant: true });
     
     let existingUserEmail = null;
     if (employeeEmail && employeeEmail.trim() !== '') {
-      existingUserEmail = await User.findOne({ employeeEmail });
+      existingUserEmail = await User.findOne(
+        mergeTenantFilter({ employeeEmail }, tenantScope)
+      ).setOptions({ bypassTenant: true });
     }
 
     if (existingUser || existingUserEmail) {
@@ -52,9 +67,10 @@ const register = async (req, res, next) => {
       // Generate a fallback email if not provided to satisfy the DB schema
       const userEmailToSave = (employeeEmail && employeeEmail.trim() !== '') 
           ? employeeEmail 
-          : `${employeeName.replace(/\s+/g, '').toLowerCase()}@globalgate.com`;
+          : `${employeeName.replace(/\s+/g, '').toLowerCase()}@${activeTenantId}.local`;
           
       const user = new User({
+        tenantId: activeTenantId,
         employeeName,
         employeeEmail: userEmailToSave,
         password: hashedPassword,
@@ -70,34 +86,83 @@ const register = async (req, res, next) => {
   
   // Login with an existing user
   const login = async (req, res, next) => {
-    const { employeeName, password } = req.body;
+    const { employeeName, password, companyCode } = req.body;
     try {
       const cleanName = (employeeName || '').trim();
+      const cleanCode = (companyCode || '').trim().toLowerCase();
       if (!cleanName || !password) {
         return res.status(400).json({ message: 'Name and password are required' });
       }
 
+      // Resolve target tenantId: optional companyCode defaults to global-gate-sarl when blank
+      let targetTenantId = DEFAULT_TENANT_ID;
+      if (cleanCode) {
+        const matchedTenant = await Tenant.findOne({
+          $or: [{ tenantId: cleanCode }, { slug: cleanCode }],
+        }).lean();
+        if (!matchedTenant && cleanCode !== DEFAULT_TENANT_ID) {
+          return res.status(404).json({ message: 'Company code not found' });
+        }
+        targetTenantId = matchedTenant ? matchedTenant.tenantId : DEFAULT_TENANT_ID;
+      }
+
+      const tenantFilter = buildTenantFilter(targetTenantId);
+
       // Finding a user in database (case-insensitive so lowercase or uppercase username matches)
       const safePattern = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      let user = await User.findOne({
-        employeeName: { $regex: new RegExp('^' + safePattern + '$', 'i') }
-      });
+      let user = await User.findOne(
+        mergeTenantFilter({ employeeName: { $regex: new RegExp('^' + safePattern + '$', 'i') } }, tenantFilter)
+      ).setOptions({ bypassTenant: true });
 
       if (!user) {
-        user = await User.findOne({ employeeName: cleanName });
+        user = await User.findOne(
+          mergeTenantFilter({ employeeName: cleanName }, tenantFilter)
+        ).setOptions({ bypassTenant: true });
       }
 
       // If no user is found with the provided employeeName, return a 404 error
       if (!user) {
         return res.status(404).json({ message: 'User not found' });
       }
+
+      // Email OTP verification gate
+      if (user.emailVerified === false) {
+        return res.status(403).json({
+          code: 'EMAIL_NOT_VERIFIED',
+          message: 'Please verify your email address before logging in.',
+        });
+      }
+
       // Compare the provided password with the hashed password stored in the database
       const passwordMatch = await bcrypt.compare(password, user.password);
       if (!passwordMatch) {   
         return res.status(401).json({ message: 'Incorrect password' });
       }
+
+      const userTenantId = normalizeTenantId(user.tenantId || targetTenantId);
+      const tenant = await getTenantCached(userTenantId);
+      const tenantState = resolveEffectiveTenantState(tenant, new Date());
+
+      // Immediately block suspended, archived, or unverified tenants on login (unless Platform Super Admin)
+      if (!user.isSuperAdmin) {
+        if (tenantState.effectiveStatus === 'pending_verification') {
+          return res.status(403).json({ code: tenantState.code, message: tenantState.message });
+        }
+        if (tenantState.effectiveStatus === 'suspended' || tenantState.effectiveStatus === 'archived') {
+          return res.status(403).json({ code: tenantState.code, message: tenantState.message });
+        }
+      }
+
       const token = jwt.sign(
-        { userId: user._id, employeeName: user.employeeName, role: user.role },
+        {
+          userId: user._id,
+          employeeName: user.employeeName,
+          role: user.role,
+          tenantId: userTenantId,
+          isSuperAdmin: Boolean(user.isSuperAdmin),
+          superAdminRole: user.superAdminRole || (user.isSuperAdmin ? 'owner' : 'none'),
+          subscriptionStatus: tenantState.effectiveStatus,
+        },
         getJwtSecret(),
         {
           expiresIn: process.env.JWT_EXPIRES_IN || '7d'
@@ -107,14 +172,17 @@ const register = async (req, res, next) => {
       // Automatically record Login Notification in database and emit real-time event (deduplicated within 15s)
       try {
         const recentWindow = new Date(Date.now() - 15000);
-        const existingRecent = await notificationSchema.findOne({
-          idInfo: String(user._id),
-          person: `${user.employeeName} Logged In`,
-          dateNotification: { $gte: recentWindow }
-        }).lean();
+        const existingRecent = await notificationSchema.findOne(
+          mergeTenantFilter({
+            idInfo: String(user._id),
+            person: `${user.employeeName} Logged In`,
+            dateNotification: { $gte: recentWindow }
+          }, buildTenantFilter(userTenantId))
+        ).setOptions({ bypassTenant: true }).lean();
 
         if (!existingRecent) {
           const loginNotification = new notificationSchema({
+            tenantId: userTenantId,
             idInfo: String(user._id),
             person: `${user.employeeName} Logged In`,
             reason: `User ${user.employeeName} (${user.role || 'Staff'}) successfully logged into the system`,
@@ -123,14 +191,18 @@ const register = async (req, res, next) => {
           });
           await loginNotification.save();
           if (req.io) {
-            req.io.emit('newNotification', loginNotification);
+            emitToTenant(req.io, userTenantId, 'newNotification', loginNotification);
           }
         }
       } catch (notifErr) {
         console.error("Error saving login notification:", notifErr);
       }
 
-      res.json({ token });
+      res.json({
+        token,
+        tenantId: userTenantId,
+        subscriptionStatus: tenantState.effectiveStatus,
+      });
     } catch (error) {
       // If an error occurs during the login process, pass the error to the error-handling middleware
       next(error);
@@ -229,8 +301,10 @@ const register = async (req, res, next) => {
       const userRole = (req.user?.role || '').trim() || 'Staff';
       const userId = req.user?._id ? String(req.user._id) : '';
       const bId = req.user?.branchId || req.body?.branchId || 'HQ';
+      const userTenantId = normalizeTenantId(req.user?.tenantId || req.tenantId || DEFAULT_TENANT_ID);
 
       const logoutNotification = new notificationSchema({
+        tenantId: userTenantId,
         idInfo: userId,
         person: `${name} Logged Out`,
         reason: `User ${name} (${userRole}) logged out of the system`,
@@ -239,7 +313,7 @@ const register = async (req, res, next) => {
       });
       await logoutNotification.save();
       if (req.io) {
-        req.io.emit('newNotification', logoutNotification);
+        emitToTenant(req.io, userTenantId, 'newNotification', logoutNotification);
       }
       res.status(200).json({ message: 'Logout recorded successfully' });
     } catch (error) {

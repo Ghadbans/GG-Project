@@ -124,9 +124,9 @@ const itemSchema = new Schema(
   }
 );
 
-itemSchema.index({ branchId: 1, _id: -1 });
-itemSchema.index({ branchId: 1, typeItem: 1, _id: -1 });
-itemSchema.index({ branchId: 1, itemName: 1 });
+itemSchema.index({ tenantId: 1, branchId: 1, _id: -1 });
+itemSchema.index({ tenantId: 1, branchId: 1, typeItem: 1, _id: -1 });
+itemSchema.index({ tenantId: 1, branchId: 1, itemName: 1 });
 itemSchema.index({ 'itemUpc.newCode': 1, 'itemUpc.itemNumber': -1 });
 
 module.exports = mongoose.model("itemSchema", itemSchema);

@@ -29,6 +29,6 @@ let lockSchema = new Schema({
 });
 
 // Compound unique index so only one lock per document exists
-lockSchema.index({ documentId: 1, collectionName: 1 }, { unique: true });
+lockSchema.index({ tenantId: 1, documentId: 1, collectionName: 1 }, { unique: true });
 
 module.exports = mongoose.model('Lock', lockSchema);

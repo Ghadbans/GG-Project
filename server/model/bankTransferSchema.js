@@ -118,8 +118,8 @@ const bankTransferSchema = new Schema(
   }
 );
 
-bankTransferSchema.index({ branchId: 1, date: -1 });
-bankTransferSchema.index({ branchId: 1, toAccountId: 1, date: -1 });
-bankTransferSchema.index({ branchId: 1, transferSeq: -1 });
+bankTransferSchema.index({ tenantId: 1, branchId: 1, date: -1 });
+bankTransferSchema.index({ tenantId: 1, branchId: 1, toAccountId: 1, date: -1 });
+bankTransferSchema.index({ tenantId: 1, branchId: 1, transferSeq: -1 });
 
 module.exports = mongoose.model('bankTransferSchema', bankTransferSchema);

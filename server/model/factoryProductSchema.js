@@ -52,7 +52,7 @@ const factoryProductSchema = new mongoose.Schema({
   collection: 'factoryProducts',
 });
 
-factoryProductSchema.index({ branchId: 1, name: 1 }, { unique: true });
-factoryProductSchema.index({ branchId: 1, isActive: 1, name: 1 });
+factoryProductSchema.index({ tenantId: 1, branchId: 1, name: 1 }, { unique: true });
+factoryProductSchema.index({ tenantId: 1, branchId: 1, isActive: 1, name: 1 });
 
 module.exports = mongoose.models.FactoryProduct || mongoose.model('FactoryProduct', factoryProductSchema);

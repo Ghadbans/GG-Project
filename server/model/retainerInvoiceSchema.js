@@ -70,5 +70,5 @@ const retainerInvoiceSchema= new Schema(
   );
 
   
-retainerInvoiceSchema.index({ branchId: 1, invoiceNumber: 1 }, { unique: true });
+retainerInvoiceSchema.index({ tenantId: 1, branchId: 1, invoiceNumber: 1 }, { unique: true });
 module.exports = mongoose.model("retainerInvoiceSchema", retainerInvoiceSchema);

@@ -18,9 +18,7 @@ const purchaseSchema = new Schema(
         trim: true },
       projectName:{
        type: String,
-       trim: true,
-       unique:true
-      }
+       trim: true,      }
     },
     purchaseDate: {
       type: Date,
@@ -109,9 +107,9 @@ const purchaseSchema = new Schema(
 
 
 
-purchaseSchema.index({ branchId: 1, purchaseNumber: 1 }, { unique: true });
+purchaseSchema.index({ tenantId: 1, branchId: 1, purchaseNumber: 1 }, { unique: true });
 
-purchaseSchema.index({ branchId: 1, purchaseName: 1 }, { unique: true });
+purchaseSchema.index({ tenantId: 1, branchId: 1, purchaseName: 1 }, { unique: true });
 purchaseSchema.index({ purchaseDate: -1 });
 purchaseSchema.index({ purchaseNumber: -1 });
 module.exports = mongoose.model("purchaseSchema", purchaseSchema);

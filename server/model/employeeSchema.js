@@ -14,9 +14,7 @@ const employeeSchema = new Schema({
   employeeName: {
       type: String,
       trim: true,
-      required: true,
-      unique: true
-    },
+      required: true,    },
     employeeAddress: {
       type: String,
       trim: true,
@@ -70,9 +68,7 @@ const employeeSchema = new Schema({
     },
     employeeId: {
       type: String,
-      trim: true,
-      unique: true
-    }, bounceAllowances:{
+      trim: true,    }, bounceAllowances:{
       type:Number,
       trim: true,
     },  foodBasic:{
@@ -120,6 +116,9 @@ const employeeSchema = new Schema({
   }
   );
 
-  employeeSchema.index({ branchId: 1, status: 1 });
-  employeeSchema.index({ branchId: 1, department: 1 });
-  module.exports = mongoose.model("employeeSchema", employeeSchema);
+  employeeSchema.index({ tenantId: 1, branchId: 1, status: 1 });
+  employeeSchema.index({ tenantId: 1, branchId: 1, department: 1 });
+  employeeSchema.index({ tenantId: 1, employeeName: 1 }, { unique: true });
+employeeSchema.index({ tenantId: 1, employeeId: 1 }, { unique: true });
+
+module.exports = mongoose.model("employeeSchema", employeeSchema);

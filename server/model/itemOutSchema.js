@@ -35,7 +35,7 @@ const itemOutSchema = new Schema(
 
 
 
-itemOutSchema.index({ branchId: 1, outNumber: 1 }, { unique: true });
+itemOutSchema.index({ tenantId: 1, branchId: 1, outNumber: 1 }, { unique: true });
 
 // Attach stock sync hooks
 require('./stockUtils').attachStockHooks(itemOutSchema);

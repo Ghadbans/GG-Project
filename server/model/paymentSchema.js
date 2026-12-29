@@ -140,9 +140,9 @@ const paymentSchema = new Schema({
   );
   
   
-paymentSchema.index({ branchId: 1, paymentNumber: 1 }, { unique: true });
+paymentSchema.index({ tenantId: 1, branchId: 1, paymentNumber: 1 }, { unique: true });
 paymentSchema.index({ paymentDate: -1 });
 paymentSchema.index({ paymentNumber: -1 });
-paymentSchema.index({ branchId: 1, paymentDate: -1 });
-paymentSchema.index({ branchId: 1, _id: -1 });
+paymentSchema.index({ tenantId: 1, branchId: 1, paymentDate: -1 });
+paymentSchema.index({ tenantId: 1, branchId: 1, _id: -1 });
 module.exports = mongoose.model("paymentSchema", paymentSchema);
