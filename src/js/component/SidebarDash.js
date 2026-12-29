@@ -42,12 +42,13 @@ import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import GroupsIcon from '@mui/icons-material/Groups';
 import PaymentIcon from '@mui/icons-material/Payment';
 import ContactsIcon from '@mui/icons-material/Contacts';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import SideMaintenance from './SideMaintenance';
 import SideMaintenanceMenu from './SideMaintenanceMenu';
 import SideShop from './SideShop';
 import SideBlockFactory from './SideBlockFactory';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectCurrentUser, setUser } from '../features/auth/authSlice';
+import { selectCurrentUser, selectCurrentTenant, setUser } from '../features/auth/authSlice';
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
@@ -296,6 +297,13 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
 
   const isGG = user.data?.userName === 'GG';
   const isCEO = user.data?.role === 'CEO';
+  const currentTenant = useSelector(selectCurrentTenant);
+  const hasSuperAdminAccess = Boolean(
+    user?.data?.isSuperAdmin === true ||
+    currentTenant?.isSuperAdmin === true ||
+    (user?.data?.superAdminRole && user.data.superAdminRole !== 'none') ||
+    (currentTenant?.superAdminRole && currentTenant.superAdminRole !== 'none')
+  );
 
   const hasRead = (modName) =>
     grantAccess.some((row) => row.moduleName === modName && row.access?.readM === true);
@@ -803,6 +811,21 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
                   </ListItemIcon>
                   <ListItemText primary="Company Profile" />
                 </ListItemButton>
+
+                {hasSuperAdminAccess && (
+                  <ListItemButton
+                    sx={{ color: '#30368a', py: 0.7 }}
+                    component={NavLink}
+                    to="/super-admin"
+                    onClick={handleNavClick}
+                    style={isActive('/super-admin') ? activeStyle : null}
+                  >
+                    <ListItemIcon sx={{ color: '#30368a' }} style={isActive('/super-admin') ? activeStyle : null}>
+                      <AdminPanelSettingsIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="SaaS Super Admin" primaryTypographyProps={{ fontWeight: 700 }} />
+                  </ListItemButton>
+                )}
               </List>
             </Collapse>
           </Box>

@@ -4959,8 +4959,12 @@ async function runTests() {
     );
 
     const existingOr = { $or: [{ status: 'Paid' }, { status: 'Sent' }] };
+    const prevFallback223 = process.env.TENANT_LEGACY_FALLBACK;
+    process.env.TENANT_LEGACY_FALLBACK = 'true';
     const mergedDefault = tc223.mergeTenantFilter(existingOr, tc223.buildTenantFilter(tc223.DEFAULT_TENANT_ID));
     const mergedOther = tc223.mergeTenantFilter(existingOr, tc223.buildTenantFilter('acme-corp'));
+    if (prevFallback223 === undefined) delete process.env.TENANT_LEGACY_FALLBACK;
+    else process.env.TENANT_LEGACY_FALLBACK = prevFallback223;
     assert(
       Array.isArray(mergedDefault.$and) && mergedDefault.$and.length === 2 && mergedOther.tenantId === 'acme-corp' && Array.isArray(mergedOther.$or),
       'mergeTenantFilter safely combines tenant predicates without clobbering existing $or clauses'
@@ -5344,6 +5348,55 @@ async function runTests() {
         fs.existsSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js')) &&
         fs.existsSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminStaffManager.js')),
       'Super Admin routes, Owner-only locks, card-required trial anti-spam, Email OTP verify, webhooks, and /super-admin console are all wired'
+    );
+  }
+
+  // Group 2by: Rule 228 — Sub-Phase 1F Final Hardening, TENANT_LEGACY_FALLBACK=false Cutover & Private Super Admin Shortcut
+  console.log('\n[Group 2by: Rule 228 — Sub-Phase 1F Strict Tenant Isolation & Private Super Admin Shortcut]');
+  {
+    const tc228 = require('../server/utils/tenantContext');
+    const savedFallback = process.env.TENANT_LEGACY_FALLBACK;
+    delete process.env.TENANT_LEGACY_FALLBACK;
+
+    const strictDefaultEnabled = tc228.isLegacyFallbackEnabled();
+    const strictFilter = tc228.buildTenantFilter(tc228.DEFAULT_TENANT_ID);
+    const tenantAFilter = tc228.buildTenantFilter('tenant-alpha');
+    const tenantBFilter = tc228.buildTenantFilter('tenant-beta');
+
+    process.env.TENANT_LEGACY_FALLBACK = 'true';
+    const overrideEnabled = tc228.isLegacyFallbackEnabled();
+    const overrideFilter = tc228.buildTenantFilter(tc228.DEFAULT_TENANT_ID);
+
+    if (savedFallback === undefined) delete process.env.TENANT_LEGACY_FALLBACK;
+    else process.env.TENANT_LEGACY_FALLBACK = savedFallback;
+
+    assert(
+      strictDefaultEnabled === false &&
+        strictFilter.tenantId === tc228.DEFAULT_TENANT_ID &&
+        !strictFilter.$or &&
+        tenantAFilter.tenantId === 'tenant-alpha' &&
+        tenantBFilter.tenantId === 'tenant-beta' &&
+        overrideEnabled === true &&
+        Array.isArray(overrideFilter.$or),
+      'TENANT_LEGACY_FALLBACK defaults to false (strict { tenantId } filter for global-gate-sarl) while honoring explicit =true override'
+    );
+
+    const sidebarDash228 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
+    const mobileDrawer228 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+    const superRoutes228 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+
+    assert(
+      sidebarDash228.includes('hasSuperAdminAccess') &&
+        sidebarDash228.includes('to="/super-admin"') &&
+        sidebarDash228.includes('SaaS Super Admin') &&
+        mobileDrawer228.includes('hasSuperAdminAccess') &&
+        mobileDrawer228.includes("handleNav('/super-admin')") &&
+        mobileDrawer228.includes('SaaS Super Admin'),
+      'SidebarDash.js (ADMIN & SETTINGS) and MobileDrawer.js expose private SaaS Super Admin shortcut gated strictly by hasSuperAdminAccess'
+    );
+    assert(
+      superRoutes228.includes('strictTenantIsolation: !isLegacyFallbackEnabled()'),
+      'superAdminRoutes.js dashboard exposes strictTenantIsolation & legacyFallbackEnabled status'
     );
   }
 

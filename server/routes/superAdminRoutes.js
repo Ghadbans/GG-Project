@@ -22,7 +22,7 @@ const {
 } = require('../Middleware/superAdmin');
 const { invalidateTenantCache, resolveEffectiveTenantState } = require('../Middleware/tenantGuard');
 const { invalidateUserAuthCache } = require('../Middleware/auth');
-const { DEFAULT_TENANT_ID, normalizeTenantId } = require('../utils/tenantContext');
+const { DEFAULT_TENANT_ID, normalizeTenantId, isLegacyFallbackEnabled } = require('../utils/tenantContext');
 const { toSafeObjectId } = require('../utils/objectIdUtils');
 const {
   recordPaymentAndRenew,
@@ -83,6 +83,8 @@ router.get('/dashboard', requireSuperAdminPermission('viewTenants'), async (req,
         counts,
         revenueByCurrency,
         recentPayments,
+        strictTenantIsolation: !isLegacyFallbackEnabled(),
+        legacyFallbackEnabled: isLegacyFallbackEnabled(),
         canonicalModules: ALL_CANONICAL_MODULES,
         canonicalSubModules: ALL_SUB_MODULES,
         delegatableStaffPermissions: DELEGATABLE_STAFF_PERMISSIONS,

@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.126';
+const APP_VERSION = '3.7.127';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Release (v3.7.127 / SaaS Phase 1F Final Hardening): Flipped TENANT_LEGACY_FALLBACK default to false (strict { tenantId } isolation across all collections with emergency env override support), surfaced strictTenantIsolation telemetry in /api/super-admin/dashboard, and added a private SaaS Super Admin shortcut under ADMIN & SETTINGS (SidebarDash.js) and MobileDrawer.js strictly visible only to Platform Owner / delegated Super Admin Staff.',
   'Release (v3.7.126 / SaaS Phase 1E): Private /super-admin Console, Super Admin Staff Grant Access (Owner vs delegated Staff), Manual Payments (Cash/Bank/Whish/Mobile Money) + one-click +1 Month/+1 Year PDF Renewal Receipts, Email OTP Verification, Card-Required/Paid 7-Day Trial + 30-Day Unpaid Trial Cleanup Service, and Stripe/Flutterwave/Whish Webhook Stubs.',
-  'Release (v3.7.125 / SaaS Phase 1D): Modular Licensing Ceiling & Subscription Lifecycle — backend moduleLicenseGuard, maxActiveUsers seat enforcement, Grant Access module ceiling, global SubscriptionBanner, Axios 402/403 interceptors, and optional expandable Company Code login.',
-  'Release (v3.7.124 / SaaS Phase 1C): Dynamic Dual Currency & Historical Transaction Snapshots — per-tenant Primary/Secondary currency configuration in Finance and immutable currency snapshots across all 14 transactional collections.'
+  'Release (v3.7.125 / SaaS Phase 1D): Modular Licensing Ceiling & Subscription Lifecycle — backend moduleLicenseGuard, maxActiveUsers seat enforcement, Grant Access module ceiling, global SubscriptionBanner, Axios 402/403 interceptors, and optional expandable Company Code login.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

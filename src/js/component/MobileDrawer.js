@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { selectCurrentUser, logOut } from '../features/auth/authSlice';
+import { selectCurrentUser, selectCurrentTenant, logOut } from '../features/auth/authSlice';
 import { handleUserLogout } from '../utils/authUtils';
 import { canAccessModule } from '../utils/permissionUtils';
 import axios from 'axios';
@@ -35,6 +35,7 @@ import BadgeIcon from '@mui/icons-material/Badge';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import BusinessIcon from '@mui/icons-material/Business';
 import AssignmentIcon from '@mui/icons-material/Assignment';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import LogoutIcon from './NetworkLogoutIcon';
 import pkg from '../../../package.json';
 
@@ -42,6 +43,13 @@ function MobileDrawer({ open, onClose }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector(selectCurrentUser);
+  const currentTenant = useSelector(selectCurrentTenant);
+  const hasSuperAdminAccess = Boolean(
+    user?.data?.isSuperAdmin === true ||
+    currentTenant?.isSuperAdmin === true ||
+    (user?.data?.superAdminRole && user.data.superAdminRole !== 'none') ||
+    (currentTenant?.superAdminRole && currentTenant.superAdminRole !== 'none')
+  );
 
   const [salesOpen, setSalesOpen] = useState(true);
   const [storeOpen, setStoreOpen] = useState(true);
@@ -382,6 +390,22 @@ function MobileDrawer({ open, onClose }) {
               </ListItemIcon>
               <ListItemText primary="Suppliers" primaryTypographyProps={{ fontSize: '0.9rem' }} />
             </ListItemButton>
+          )}
+
+          {/* Private Platform SaaS Super Admin Shortcut (Rule 228 — strictly Owner/Staff only) */}
+          {hasSuperAdminAccess && (
+            <>
+              <Divider sx={{ my: 0.75 }} />
+              <ListItemButton onClick={() => handleNav('/super-admin')} sx={{ py: 1, px: 2 }}>
+                <ListItemIcon sx={{ minWidth: 38, color: '#30368a' }}>
+                  <AdminPanelSettingsIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary="SaaS Super Admin"
+                  primaryTypographyProps={{ fontSize: '0.9rem', fontWeight: 700, color: '#30368a' }}
+                />
+              </ListItemButton>
+            </>
           )}
         </List>
       </Box>

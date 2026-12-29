@@ -3049,6 +3049,29 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 26431
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6"
+}, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4m0 1.38c.62 0 1.12.51 1.12 1.12s-.51 1.12-1.12 1.12-1.12-.51-1.12-1.12.5-1.12 1.12-1.12m0 5.37c-.93 0-1.74-.46-2.24-1.17.05-.72 1.51-1.08 2.24-1.08s2.19.36 2.24 1.08c-.5.71-1.31 1.17-2.24 1.17"
+}, "1")], 'AdminPanelSettings');
+
+/***/ },
+
 /***/ 40221
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -94985,6 +95008,8 @@ var Groups = __webpack_require__(77649);
 var Payment = __webpack_require__(2291);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Contacts.js
 var Contacts = __webpack_require__(97484);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AdminPanelSettings.js
+var AdminPanelSettings = __webpack_require__(26431);
 // EXTERNAL MODULE: ./src/js/component/SideMaintenance.js + 1 modules
 var SideMaintenance = __webpack_require__(69610);
 // EXTERNAL MODULE: ./src/js/component/SideMaintenanceMenu.js
@@ -95231,6 +95256,7 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 
 
+
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 var BLOCK_FACTORY_ROUTES = ['/FactoryProductsView', '/FactoryConfigView', '/FactoryProductionView', '/FactoryMixerView', '/FactoryDamageView', '/FactorySalesView', '/FactoryTrackingView', '/FactoryWorkerPaymentView', '/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'];
 function resolveGroupForPath(pathname) {
@@ -95282,7 +95308,7 @@ function loadInitialGroupState(activeGroup) {
   });
 }
 function SidebarDash(_ref) {
-  var _user$data3, _user$data4, _inspectionReportRow$, _techDailyReportRow$a;
+  var _user$data3, _user$data4, _user$data5, _user$data6, _inspectionReportRow$, _techDailyReportRow$a;
   var onView2 = _ref.onView2,
     onView3 = _ref.onView3,
     onView4 = _ref.onView4,
@@ -95435,6 +95461,8 @@ function SidebarDash(_ref) {
   }, [user]);
   var isGG = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG';
   var isCEO = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) === 'CEO';
+  var currentTenant = (0,es/* useSelector */.d4)(authSlice/* selectCurrentTenant */.eV);
+  var hasSuperAdminAccess = Boolean((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.isSuperAdmin) === true || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.isSuperAdmin) === true || (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.superAdminRole) && user.data.superAdminRole !== 'none' || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) && currentTenant.superAdminRole !== 'none');
   var hasRead = modName => grantAccess.some(row => {
     var _row$access;
     return row.moduleName === modName && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.readM) === true;
@@ -96035,6 +96063,25 @@ function SidebarDash(_ref) {
     style: isActive('/CompanyProfile') ? activeStyle : null
   }, /*#__PURE__*/react.createElement(Store/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Company Profile"
+  })), hasSuperAdminAccess && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      color: '#30368a',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/super-admin",
+    onClick: handleNavClick,
+    style: isActive('/super-admin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: '#30368a'
+    },
+    style: isActive('/super-admin') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(AdminPanelSettings/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "SaaS Super Admin",
+    primaryTypographyProps: {
+      fontWeight: 700
+    }
   }))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       mt: 'auto',
@@ -128101,7 +128148,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.126"};
+module.exports = {"rE":"3.7.127"};
 
 /***/ }
 
@@ -128225,7 +128272,7 @@ module.exports = {"rE":"3.7.126"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"d827cb7dfeb4ac66870a","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"c30c63c6e9cb2bce5015","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"5d64afea059513a21be3","787":"14dde67a1f4abde4e0e7","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"103dc990add06d159187","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"5c5d155308a10e446bd0","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"64df35995a14e4230b37","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1976":"ea84a440bca205f5a17e","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"75202660c930c5a606f2","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"196610b2fe261a57c86a","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"d261f74074976f013835","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"e0bb2477a2bf84bebc1b","3808":"6fdddad51f91799b84dd","3970":"6f5ab9a4419dc3e85cd2","3976":"e85327fb81cfc7f92fc6","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"e98cac8da3eead5762aa","4444":"153632839ad96b962ad3","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"24c513660f7fb7db206f","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"65b00d30931c4d9bd209","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"042ecb2d5920e3a97f2f","7645":"eb8b6da16d690f2623c5","7757":"f43e0d527d32e4484b42","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"00f1171b713aec07dff1","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"d59a1c724faaa353f8c8","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"f786fe5c564d946ca991","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8970":"5a6658323cd6ea6c883a","8979":"1d41e9826ba9e90b3b92","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"5df7773860d198b10bfd","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"d827cb7dfeb4ac66870a","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"c30c63c6e9cb2bce5015","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"5d64afea059513a21be3","787":"14dde67a1f4abde4e0e7","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"103dc990add06d159187","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"5c5d155308a10e446bd0","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"64df35995a14e4230b37","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1976":"c89fc5632180d169ba3c","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"75202660c930c5a606f2","2495":"b0e5bcf3137fe10f96fb","2517":"41ad854abfe9d517e073","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"196610b2fe261a57c86a","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"d261f74074976f013835","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"e0bb2477a2bf84bebc1b","3808":"6fdddad51f91799b84dd","3970":"6f5ab9a4419dc3e85cd2","3976":"e85327fb81cfc7f92fc6","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"e98cac8da3eead5762aa","4444":"153632839ad96b962ad3","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"24c513660f7fb7db206f","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"65b00d30931c4d9bd209","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"042ecb2d5920e3a97f2f","7645":"eb8b6da16d690f2623c5","7757":"f43e0d527d32e4484b42","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"00f1171b713aec07dff1","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"d59a1c724faaa353f8c8","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"f786fe5c564d946ca991","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8970":"5a6658323cd6ea6c883a","8979":"1d41e9826ba9e90b3b92","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"993a5b081080eba72db1","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"5df7773860d198b10bfd","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -144884,6 +144931,8 @@ var icons_material_ShoppingCart = __webpack_require__(68311);
 var Engineering = __webpack_require__(72350);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Business.js
 var icons_material_Business = __webpack_require__(78883);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AdminPanelSettings.js
+var AdminPanelSettings = __webpack_require__(26431);
 // EXTERNAL MODULE: ./package.json
 var package_0 = __webpack_require__(8330);
 ;// ./src/js/component/MobileDrawer.js
@@ -144922,13 +144971,16 @@ function MobileDrawer_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
 function MobileDrawer(_ref) {
-  var _user$data4, _user$data5, _user$data6, _user$data7, _user$data8;
+  var _user$data, _user$data2, _user$data6, _user$data7, _user$data8, _user$data9, _user$data0;
   var open = _ref.open,
     onClose = _ref.onClose;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,react_redux_es/* useDispatch */.wA)();
   var user = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  var currentTenant = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentTenant */.eV);
+  var hasSuperAdminAccess = Boolean((user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.isSuperAdmin) === true || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.isSuperAdmin) === true || (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.superAdminRole) && user.data.superAdminRole !== 'none' || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) && currentTenant.superAdminRole !== 'none');
   var _useState = (0,react.useState)(true),
     _useState2 = MobileDrawer_slicedToArray(_useState, 2),
     salesOpen = _useState2[0],
@@ -144960,14 +145012,14 @@ function MobileDrawer(_ref) {
   (0,react.useEffect)(() => {
     var fetchAccess = /*#__PURE__*/function () {
       var _ref2 = MobileDrawer_asyncToGenerator(function* () {
-        var _user$data;
-        if (!(user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id)) return;
+        var _user$data3;
+        if (!(user !== null && user !== void 0 && (_user$data3 = user.data) !== null && _user$data3 !== void 0 && _user$data3.id)) return;
         try {
           var _res$data;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
           var userAccess = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => {
-            var _user$data2, _user$data3;
-            return row.userID === (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '').trim().toLowerCase();
+            var _user$data4, _user$data5;
+            return row.userID === (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.id) || (row.employeeName || '').trim().toLowerCase() === ((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '').trim().toLowerCase();
           });
           if (userAccess) {
             var _irMod$access, _tdrMod$access;
@@ -144990,8 +145042,8 @@ function MobileDrawer(_ref) {
       fetchAccess();
     }
   }, [open, user]);
-  var userName = (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || 'GG ERP User';
-  var userRole = (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || 'Staff';
+  var userName = (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || 'GG ERP User';
+  var userRole = (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) || 'Staff';
   var canAccess = moduleName => {
     return (0,permissionUtils/* canAccessModule */.jI)(user === null || user === void 0 ? void 0 : user.data, grantAccess, moduleName, 'read');
   };
@@ -145354,7 +145406,7 @@ function MobileDrawer(_ref) {
     sx: {
       my: 0.5
     }
-  }), ((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) === 'GG' || hasInspectionReport || hasTechDailyReport) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  }), ((user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) === 'GG' || hasInspectionReport || hasTechDailyReport) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     onClick: () => setTechReportsOpen(!techReportsOpen),
     sx: {
       py: 1,
@@ -145380,7 +145432,7 @@ function MobileDrawer(_ref) {
     component: "div",
     disablePadding: true,
     dense: true
-  }, ((user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) === 'GG' || hasInspectionReport) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  }, ((user === null || user === void 0 || (_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) === 'GG' || hasInspectionReport) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       pl: 6,
       py: 0.7
@@ -145391,7 +145443,7 @@ function MobileDrawer(_ref) {
     primaryTypographyProps: {
       fontSize: '0.85rem'
     }
-  })), ((user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) === 'GG' || hasTechDailyReport) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+  })), ((user === null || user === void 0 || (_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.userName) === 'GG' || hasTechDailyReport) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       pl: 6,
       py: 0.7
@@ -145522,7 +145574,31 @@ function MobileDrawer(_ref) {
     primaryTypographyProps: {
       fontSize: '0.9rem'
     }
-  })))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  })), hasSuperAdminAccess && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Divider/* default */.A, {
+    sx: {
+      my: 0.75
+    }
+  }), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    onClick: () => handleNav('/super-admin'),
+    sx: {
+      py: 1,
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      minWidth: 38,
+      color: '#30368a'
+    }
+  }, /*#__PURE__*/react.createElement(AdminPanelSettings/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "SaaS Super Admin",
+    primaryTypographyProps: {
+      fontSize: '0.9rem',
+      fontWeight: 700,
+      color: '#30368a'
+    }
+  }))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       p: 1.5,
       borderTop: '1px solid #e2e8f0',

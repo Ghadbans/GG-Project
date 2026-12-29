@@ -5,13 +5,13 @@ const DEFAULT_TENANT_ID = String(process.env.DEFAULT_TENANT_ID || 'global-gate-s
 const tenantStorage = new AsyncLocalStorage();
 
 /**
- * During Sub-Phase 1A rollout, legacy Global Gate SARL documents that have not yet been
- * backfilled with `tenantId` still match `DEFAULT_TENANT_ID` when this flag is enabled.
- * Set `TENANT_LEGACY_FALLBACK=false` in Railway once 100% backfill is verified (Sub-Phase 1F).
+ * Sub-Phase 1F cutover (Rule 228): `TENANT_LEGACY_FALLBACK` now defaults to `false`
+ * so ALL queries for `DEFAULT_TENANT_ID` (`global-gate-sarl`) strictly enforce `{ tenantId }`.
+ * Set `TENANT_LEGACY_FALLBACK=true` explicitly only for emergency legacy rollback.
  */
 function isLegacyFallbackEnabled() {
-  const raw = String(process.env.TENANT_LEGACY_FALLBACK ?? 'true').trim().toLowerCase();
-  return raw !== 'false' && raw !== '0' && raw !== 'no';
+  const raw = String(process.env.TENANT_LEGACY_FALLBACK ?? 'false').trim().toLowerCase();
+  return raw === 'true' || raw === '1' || raw === 'yes';
 }
 
 function normalizeTenantId(raw) {
