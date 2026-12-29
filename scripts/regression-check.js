@@ -5400,6 +5400,128 @@ async function runTests() {
     );
   }
 
+  // Group 2bz: Rule 229 — SaaS Phase 2A Per-Tenant Integrations, Encrypted Tokens, WhatsApp/SMTP Isolation & Tenant Storage
+  console.log('\n[Group 2bz: Rule 229 — SaaS Phase 2A Per-Tenant Integrations & Storage Isolation]');
+  {
+    const crypto229 = require('../server/utils/integrationCrypto');
+    const storage229 = require('../server/utils/tenantStorageUtils');
+    const social229 = require('../server/model/socialIntegrationSchema');
+    const email229 = require('../server/services/emailService');
+    const waSess229 = require('../server/model/whatsappCloudSessionSchema');
+
+    // 1. AES-256-GCM token encryption & OAuth state HMAC round-trip
+    const secretVal = 'EAAG-test-meta-long-lived-token-12345';
+    const encrypted = crypto229.encryptSecret(secretVal);
+    const decrypted = crypto229.decryptSecret(encrypted);
+    const oauthState = crypto229.signOAuthState({ tenantId: 'acme-test-tenant', userId: 'u1' });
+    const parsedState = crypto229.verifyOAuthState(oauthState);
+    assert(
+      encrypted.startsWith('enc:v1:') &&
+        encrypted !== secretVal &&
+        decrypted === secretVal &&
+        parsedState?.tenantId === 'acme-test-tenant' &&
+        crypto229.verifyOAuthState(oauthState + 'tamper') === null,
+      'integrationCrypto.js encrypts/decrypts tokens via AES-256-GCM and verifies HMAC OAuth state'
+    );
+
+    // 2. Per-tenant integration resolution (GG preserves defaults; non-GG tenants never inherit GG credentials)
+    const ggResolved = await social229.resolveTenantIntegrations('global-gate-sarl');
+    const acmeResolved = await social229.resolveTenantIntegrations('acme-test-tenant-229');
+    const ggPublic = social229.toPublicIntegrationSummary(ggResolved);
+    const acmePublic = social229.toPublicIntegrationSummary(acmeResolved);
+    assert(
+      ggResolved.isPrimaryGG === true &&
+        ggResolved.whatsapp.senderPhone === '+243 827 722 222' &&
+        acmeResolved.isPrimaryGG === false &&
+        acmeResolved.facebook.connected === false &&
+        acmeResolved.instagram.connected === false &&
+        acmeResolved.whatsapp.connected === false &&
+        !acmeResolved.whatsapp.senderPhone &&
+        ggPublic.isDefaultTenant === true &&
+        acmePublic.isDefaultTenant === false &&
+        !ggPublic.facebook.accessToken &&
+        !ggPublic.smtpConfig.pass &&
+        !acmePublic.facebook.accessToken,
+      'resolveTenantIntegrations preserves global-gate-sarl defaults while isolating other tenants and stripping all raw secrets in public summaries'
+    );
+
+    // 3. Per-tenant SMTP builder (custom SMTP vs Reply-To fallback)
+    const customMail = email229.buildTenantMailOptions({
+      resolvedIntegration: {
+        smtpConfig: { enabled: true, host: 'smtp.acme.com', port: 587, user: 'billing@acme.com', pass: 'secret', fromName: 'Acme Billing', fromEmail: 'billing@acme.com' },
+      },
+      tenantDoc: { companyName: 'Acme Corp', contactEmail: 'contact@acme.com' },
+      to: 'client@example.com',
+      subject: 'Invoice INV-1',
+    });
+    const fallbackMail = email229.buildTenantMailOptions({
+      resolvedIntegration: { smtpConfig: { enabled: false } },
+      tenantDoc: { companyName: 'Acme Corp', contactEmail: 'owner@acme.com' },
+      to: 'client@example.com',
+      subject: 'Invoice INV-2',
+    });
+    assert(
+      customMail.mode === 'tenant_smtp' &&
+        customMail.mailOptions.from.includes('billing@acme.com') &&
+        fallbackMail.mode === 'platform_reply_to' &&
+        fallbackMail.mailOptions.replyTo === 'owner@acme.com',
+      'emailService.js uses tenant custom SMTP fromEmail when enabled and sets Reply-To: tenant.contactEmail when unset'
+    );
+
+    // 4. WhatsAppCloudSession compound tenant unique index
+    const waIndexes = waSess229.schema.indexes();
+    const hasCompoundWaIdx = waIndexes.some(([fields, opts]) => fields.tenantId === 1 && fields.key === 1 && opts && opts.unique === true);
+    const hasGlobalKeyUnique = Boolean(waSess229.schema.path('key')?.options?.unique);
+    assert(
+      hasCompoundWaIdx && !hasGlobalKeyUnique,
+      'whatsappCloudSessionSchema uses compound unique index { tenantId: 1, key: 1 } with no global unique key'
+    );
+
+    // 5. Tenant-prefixed storage paths & safe trial purge (strictly refuses global-gate-sarl)
+    const relPath = storage229.getTenantRelativeUploadPath('acme-solar', 'inspection-reports', 'ir-1.jpg');
+    const urlPath = storage229.buildTenantUploadUrl('acme-solar', 'inspection-reports', 'ir-1.jpg');
+    const refusedGG = await storage229.purgeTenantStorageFiles('global-gate-sarl');
+    const tempDir = storage229.ensureTenantUploadDir('regression-tmp-tenant-229', 'inspection-reports', { publicRoot: true });
+    fs.writeFileSync(path.join(tempDir, 'probe.txt'), 'ok');
+    const purgedTmp = await storage229.purgeTenantStorageFiles('regression-tmp-tenant-229');
+    assert(
+      relPath === 'tenants/acme-solar/inspection-reports/ir-1.jpg' &&
+        urlPath === '/uploads/tenants/acme-solar/inspection-reports/ir-1.jpg' &&
+        refusedGG.skipped === true &&
+        purgedTmp.skipped === false &&
+        !fs.existsSync(tempDir),
+      'tenantStorageUtils prefixes paths with tenants/<tenantId>/..., refuses to purge global-gate-sarl, and cleanly removes expired tenant directories'
+    );
+
+    // 6. Static wiring checks across Marketing UI/API, WhatsApp routes, InspectionPhotoStorage, Server & TrialCleanup
+    const mktUi229 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js'), 'utf8');
+    const mktRoute229 = fs.readFileSync(path.join(__dirname, '../server/routes/marketingRoutes.js'), 'utf8');
+    const waRoute229 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceWhatsAppRoutes.js'), 'utf8');
+    const photoStor229 = fs.readFileSync(path.join(__dirname, '../server/utils/inspectionPhotoStorage.js'), 'utf8');
+    const serverIdx229 = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
+    const trialSvc229 = fs.readFileSync(path.join(__dirname, '../server/services/trialCleanupService.js'), 'utf8');
+
+    assert(
+      !mktUi229.includes('Facebook Page (GG SARL)') &&
+        !mktUi229.includes('Instagram Feed (@globalgate.sarl)') &&
+        mktUi229.includes('Connect Accounts') &&
+        mktUi229.includes('/api/marketing/oauth/meta/start') &&
+        mktUi229.includes('/api/marketing/integrations/manual'),
+      'MarketingViewAdmin.js removes hardcoded GG SARL social labels and wires Option A (Meta OAuth) + Option B (Manual Entry & SMTP) UI'
+    );
+    assert(
+      mktRoute229.includes('/oauth/meta/start') &&
+        mktRoute229.includes('/oauth/meta/callback') &&
+        mktRoute229.includes('resolveTenantIntegrations') &&
+        waRoute229.includes('waMeFallback: true') &&
+        waRoute229.includes('buildWaMeFallbackLinks') &&
+        photoStor229.includes('buildTenantUploadUrl') &&
+        serverIdx229.includes('/uploads/tenants/:tenantId/inspection-reports/:filename') &&
+        trialSvc229.includes('purgeTenantStorageFiles'),
+      'marketingRoutes, invoiceWhatsAppRoutes, inspectionPhotoStorage, server/index.js & trialCleanupService wire full Phase 2A isolation'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

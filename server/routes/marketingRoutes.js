@@ -7,6 +7,10 @@ const axios = require('axios');
 const FormData = require('form-data');
 const GrantAccess = require('../model/grantAccessSchema');
 const MarketingRecipient = require('../model/marketingRecipientSchema');
+const SocialIntegration = require('../model/socialIntegrationSchema');
+const { resolveTenantIntegrations, toPublicIntegrationSummary } = require('../model/socialIntegrationSchema');
+const { encryptSecret, signOAuthState, verifyOAuthState } = require('../utils/integrationCrypto');
+const { DEFAULT_TENANT_ID, normalizeTenantId } = require('../utils/tenantContext');
 const cloudWhatsAppService = require('../services/cloudWhatsAppService');
 
 // Path to local fb-whatsapp-agent
@@ -530,6 +534,225 @@ router.get('/status', (req, res) => {
 });
 
 /**
+ * GET /integrations - Per-tenant social, WhatsApp & SMTP connection status (never returns raw tokens)
+ */
+router.get('/integrations', verifyMarketingAccess, async (req, res) => {
+  try {
+    const tid = normalizeTenantId(req.tenantId || DEFAULT_TENANT_ID);
+    const resolved = await resolveTenantIntegrations(tid);
+    const summary = toPublicIntegrationSummary(resolved);
+    return res.json({
+      success: true,
+      data: summary,
+      integrations: summary,
+      metaOAuthConfigured: Boolean(process.env.META_APP_ID && process.env.META_APP_SECRET),
+    });
+  } catch (err) {
+    console.error('[Marketing] Load integrations error:', err.message);
+    return res.status(500).json({ success: false, error: 'Failed to load integrations.' });
+  }
+});
+
+/**
+ * PUT /integrations/manual - Option B: Manual Entry for Facebook Page, Instagram Business, WhatsApp & SMTP
+ * All tokens/passwords are encrypted at rest with AES-256-GCM.
+ */
+router.put('/integrations/manual', verifyMarketingAccess, async (req, res) => {
+  try {
+    const tid = normalizeTenantId(req.tenantId || DEFAULT_TENANT_ID);
+    const body = req.body || {};
+    const existing = await SocialIntegration.findOne({ tenantId: tid });
+    const update = { updatedBy: req.user?.employeeName || req.user?.userName || 'admin' };
+
+    if (body.disconnect) {
+      const ch = String(body.disconnect).trim().toLowerCase();
+      if (ch === 'facebook') {
+        update.facebook = { connected: false, pageId: '', pageName: '', accessTokenEncrypted: '', connectedAt: null };
+      } else if (ch === 'instagram') {
+        update.instagram = { connected: false, igUserId: '', username: '', accessTokenEncrypted: '', connectedAt: null };
+      } else if (ch === 'whatsapp') {
+        update.whatsapp = { connected: false, senderPhone: '', sessionKey: tid, mode: 'wa_me_fallback', connectedAt: null };
+      } else if (ch === 'smtp') {
+        update.smtpConfig = { enabled: false, host: '', port: 587, secure: false, user: '', passEncrypted: '', fromName: '', fromEmail: '', replyToEmail: '' };
+      }
+    }
+
+    if (body.facebook && typeof body.facebook === 'object') {
+      const pageId = String(body.facebook.pageId || '').trim();
+      const pageName = String(body.facebook.pageName || '').trim();
+      const rawToken = String(body.facebook.accessToken || '').trim();
+      const accessTokenEncrypted = rawToken
+        ? encryptSecret(rawToken)
+        : (existing?.facebook?.accessTokenEncrypted || '');
+      update.facebook = {
+        connected: Boolean(pageId && accessTokenEncrypted),
+        pageId,
+        pageName: pageName || existing?.facebook?.pageName || pageId,
+        accessTokenEncrypted,
+        connectedAt: pageId && accessTokenEncrypted ? new Date() : null,
+      };
+    }
+
+    if (body.instagram && typeof body.instagram === 'object') {
+      const igUserId = String(body.instagram.igUserId || '').trim();
+      const username = String(body.instagram.username || '').trim().replace(/^@/, '');
+      const rawToken = String(body.instagram.accessToken || body.facebook?.accessToken || '').trim();
+      const accessTokenEncrypted = rawToken
+        ? encryptSecret(rawToken)
+        : (existing?.instagram?.accessTokenEncrypted || update.facebook?.accessTokenEncrypted || '');
+      update.instagram = {
+        connected: Boolean(igUserId && accessTokenEncrypted),
+        igUserId,
+        username: username || existing?.instagram?.username || igUserId,
+        accessTokenEncrypted,
+        connectedAt: igUserId && accessTokenEncrypted ? new Date() : null,
+      };
+    }
+
+    if (body.whatsapp && typeof body.whatsapp === 'object') {
+      const senderPhone = String(body.whatsapp.senderPhone || '').trim();
+      update.whatsapp = {
+        connected: Boolean(senderPhone),
+        senderPhone,
+        sessionKey: existing?.whatsapp?.sessionKey || tid,
+        mode: tid === DEFAULT_TENANT_ID ? (existing?.whatsapp?.mode || 'cloud_baileys') : 'wa_me_fallback',
+        connectedAt: senderPhone ? new Date() : null,
+      };
+    }
+
+    if (body.smtpConfig && typeof body.smtpConfig === 'object') {
+      const s = body.smtpConfig;
+      const rawPass = String(s.pass || '').trim();
+      const passEncrypted = rawPass ? encryptSecret(rawPass) : (existing?.smtpConfig?.passEncrypted || '');
+      update.smtpConfig = {
+        enabled: Boolean(s.enabled && s.host && s.user && passEncrypted),
+        host: String(s.host || '').trim(),
+        port: Number(s.port || 587),
+        secure: Boolean(s.secure),
+        user: String(s.user || '').trim(),
+        passEncrypted,
+        fromName: String(s.fromName || '').trim(),
+        fromEmail: String(s.fromEmail || '').trim(),
+        replyToEmail: String(s.replyToEmail || '').trim(),
+      };
+    }
+
+    const saved = await SocialIntegration.findOneAndUpdate(
+      { tenantId: tid },
+      { $set: { ...update, tenantId: tid } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    ).lean();
+
+    const resolved = await resolveTenantIntegrations(tid, saved);
+    const summary = toPublicIntegrationSummary(resolved);
+    return res.json({
+      success: true,
+      data: summary,
+      integrations: summary,
+      message: 'Integration settings saved securely.',
+    });
+  } catch (err) {
+    console.error('[Marketing] Save manual integrations error:', err.message);
+    return res.status(500).json({ success: false, error: 'Failed to save integration settings.' });
+  }
+});
+
+/**
+ * GET /oauth/meta/start - Option A: Standard Meta OAuth flow to connect Facebook Page + Instagram Business
+ */
+router.get('/oauth/meta/start', verifyMarketingAccess, (req, res) => {
+  const appId = process.env.META_APP_ID || '';
+  const redirectUri = process.env.META_OAUTH_REDIRECT_URI || 'https://api.globalgate.sarl/api/marketing/oauth/meta/callback';
+  if (!appId || !process.env.META_APP_SECRET) {
+    return res.json({
+      success: false,
+      configured: false,
+      message: 'Meta OAuth App credentials (META_APP_ID / META_APP_SECRET) are not configured on this server yet. Please use Option B (Manual Entry) to paste your Page ID and Access Token.',
+    });
+  }
+  const tid = normalizeTenantId(req.tenantId || DEFAULT_TENANT_ID);
+  const state = signOAuthState({ tenantId: tid, userId: String(req.user?.userId || req.user?.id || '') });
+  const scopes = ['pages_show_list', 'pages_read_engagement', 'pages_manage_posts', 'instagram_basic', 'instagram_content_publish'].join(',');
+  const authUrl = `https://www.facebook.com/v21.0/dialog/oauth?client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(redirectUri)}&state=${encodeURIComponent(state)}&scope=${encodeURIComponent(scopes)}`;
+  return res.json({ success: true, configured: true, authUrl });
+});
+
+/**
+ * GET /oauth/meta/callback - Exchanges Meta OAuth code for Page + Instagram Business tokens (encrypted at rest)
+ */
+router.get('/oauth/meta/callback', async (req, res) => {
+  try {
+    const { code, state, error: oauthErr } = req.query || {};
+    if (oauthErr) {
+      return res.status(400).send(`Meta OAuth canceled or failed: ${String(oauthErr)}`);
+    }
+    const verified = verifyOAuthState(state);
+    if (!verified || !verified.tenantId) {
+      return res.status(400).send('Invalid or expired OAuth state parameter.');
+    }
+    const appId = process.env.META_APP_ID || '';
+    const appSecret = process.env.META_APP_SECRET || '';
+    const redirectUri = process.env.META_OAUTH_REDIRECT_URI || 'https://api.globalgate.sarl/api/marketing/oauth/meta/callback';
+    if (!appId || !appSecret || !code) {
+      return res.status(400).send('Meta OAuth is not configured or missing authorization code.');
+    }
+
+    const tokenRes = await axios.get('https://graph.facebook.com/v21.0/oauth/access_token', {
+      params: { client_id: appId, client_secret: appSecret, redirect_uri: redirectUri, code },
+      timeout: 20000,
+    });
+    const userToken = tokenRes.data?.access_token;
+    if (!userToken) return res.status(400).send('Failed to obtain Meta access token.');
+
+    const pagesRes = await axios.get('https://graph.facebook.com/v21.0/me/accounts', {
+      params: { fields: 'id,name,access_token,instagram_business_account{id,username}', access_token: userToken },
+      timeout: 20000,
+    });
+    const firstPage = Array.isArray(pagesRes.data?.data) ? pagesRes.data.data[0] : null;
+    if (!firstPage || !firstPage.access_token) {
+      return res.status(400).send('No managed Facebook Pages found on this Meta account.');
+    }
+
+    const tid = normalizeTenantId(verified.tenantId);
+    const encPageToken = encryptSecret(firstPage.access_token);
+    const igBiz = firstPage.instagram_business_account || null;
+
+    const update = {
+      tenantId: tid,
+      facebook: {
+        connected: true,
+        pageId: String(firstPage.id),
+        pageName: String(firstPage.name || firstPage.id),
+        accessTokenEncrypted: encPageToken,
+        connectedAt: new Date(),
+      },
+    };
+    if (igBiz && igBiz.id) {
+      update.instagram = {
+        connected: true,
+        igUserId: String(igBiz.id),
+        username: String(igBiz.username || igBiz.id).replace(/^@/, ''),
+        accessTokenEncrypted: encPageToken,
+        connectedAt: new Date(),
+      };
+    }
+
+    await SocialIntegration.findOneAndUpdate(
+      { tenantId: tid },
+      { $set: update },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+
+    return res.send(
+      `<html><body style="font-family:sans-serif;text-align:center;padding:40px;"><h2>Connected ${firstPage.name || 'Facebook Page'}!</h2><p>You can close this window and return to Marketing.</p><script>if(window.opener){window.opener.postMessage({type:'META_OAUTH_CONNECTED'},'*');}setTimeout(()=>window.close(),1500);</script></body></html>`
+    );
+  } catch (err) {
+    console.error('[Marketing] Meta OAuth callback error:', err.response?.data || err.message);
+    return res.status(500).send('Meta OAuth connection failed. Please try Manual Entry.');
+  }
+});
+
+/**
  * GET /recipients - Saved WhatsApp recipient customer IDs (selection list)
  */
 router.get('/recipients', verifyMarketingAccess, async (req, res) => {
@@ -829,134 +1052,166 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
       latestFlyerMime = photoMime || 'image/png';
     }
 
-    // DISPATCH STAGE: User clicked "Approve & Publish"
+    // DISPATCH STAGE: User clicked "Approve & Publish" (Rule 229: strictly per-tenant credentials)
+    const tenantId = normalizeTenantId(req.tenantId || DEFAULT_TENANT_ID);
+    const tenantInteg = await resolveTenantIntegrations(tenantId);
+    const fbPageId = tenantInteg.facebook.pageId;
+    const fbToken = tenantInteg.facebook.accessToken;
+    const igAccountId = tenantInteg.instagram.igUserId;
+    const igToken = tenantInteg.instagram.accessToken;
+
     let fbResult = null;
-    if (postToFacebook && FB_PAGE_ACCESS_TOKEN && FB_PAGE_ID) {
-      try {
-        let photoId = null;
-
-        if (photoBuffer) {
-          try {
-            const uploadForm = new FormData();
-            uploadForm.append('source', photoBuffer, { filename: `flyer.${photoExt}`, contentType: photoMime });
-            uploadForm.append('published', 'false');
-            uploadForm.append('access_token', FB_PAGE_ACCESS_TOKEN);
-
-            const photoRes = await axios.post(
-              `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/photos`,
-              uploadForm,
-              { headers: uploadForm.getHeaders(), timeout: 30000 }
-            );
-            if (photoRes.data && photoRes.data.id) {
-              photoId = photoRes.data.id;
-            }
-          } catch (pErr) {
-            console.warn('[Marketing] Photo upload failed, continuing with feed post:', pErr.response?.data?.error?.message || pErr.message);
-          }
-        }
-
-        // Publish to Page Feed
-        const feedPayload = {
-          message: caption,
-          access_token: FB_PAGE_ACCESS_TOKEN
-        };
-        if (photoId) {
-          feedPayload.attached_media = JSON.stringify([{ media_fbid: photoId }]);
-        }
-
-        const feedRes = await axios.post(
-          `https://graph.facebook.com/v21.0/${FB_PAGE_ID}/feed`,
-          feedPayload,
-          { timeout: 30000 }
-        );
-
-        console.log('✅ Main Timeline Feed Post Created:', feedRes.data.id);
-        fbResult = {
-          success: true,
-          postId: feedRes.data.id,
-          photoId: photoId,
-          postUrl: `https://www.facebook.com/${feedRes.data.id}`
-        };
-      } catch (fbErr) {
-        console.error('[Marketing] Facebook publish error:', fbErr.response?.data || fbErr.message);
+    if (postToFacebook) {
+      if (!tenantInteg.facebook.connected || !fbToken || !fbPageId) {
         fbResult = {
           success: false,
-          error: fbErr.response?.data?.error?.message || fbErr.message || 'Facebook publication failed'
+          error: 'Facebook Page is not connected for this workspace. Open "Connect Accounts" to link your Page.'
         };
+      } else {
+        try {
+          let photoId = null;
+
+          if (photoBuffer) {
+            try {
+              const uploadForm = new FormData();
+              uploadForm.append('source', photoBuffer, { filename: `flyer.${photoExt}`, contentType: photoMime });
+              uploadForm.append('published', 'false');
+              uploadForm.append('access_token', fbToken);
+
+              const photoRes = await axios.post(
+                `https://graph.facebook.com/v21.0/${fbPageId}/photos`,
+                uploadForm,
+                { headers: uploadForm.getHeaders(), timeout: 30000 }
+              );
+              if (photoRes.data && photoRes.data.id) {
+                photoId = photoRes.data.id;
+              }
+            } catch (pErr) {
+              console.warn('[Marketing] Photo upload failed, continuing with feed post:', pErr.response?.data?.error?.message || pErr.message);
+            }
+          }
+
+          // Publish to Page Feed
+          const feedPayload = {
+            message: caption,
+            access_token: fbToken
+          };
+          if (photoId) {
+            feedPayload.attached_media = JSON.stringify([{ media_fbid: photoId }]);
+          }
+
+          const feedRes = await axios.post(
+            `https://graph.facebook.com/v21.0/${fbPageId}/feed`,
+            feedPayload,
+            { timeout: 30000 }
+          );
+
+          console.log(`✅ [${tenantId}] Main Timeline Feed Post Created:`, feedRes.data.id);
+          fbResult = {
+            success: true,
+            postId: feedRes.data.id,
+            photoId: photoId,
+            postUrl: `https://www.facebook.com/${feedRes.data.id}`
+          };
+        } catch (fbErr) {
+          console.error('[Marketing] Facebook publish error:', fbErr.response?.data || fbErr.message);
+          fbResult = {
+            success: false,
+            error: fbErr.response?.data?.error?.message || fbErr.message || 'Facebook publication failed'
+          };
+        }
       }
     }
 
     let igResult = null;
-    if (postToInstagram && FB_PAGE_ACCESS_TOKEN) {
-      try {
-        const igAccountId = process.env.IG_ACCOUNT_ID || '17841454469800173';
-        let imageUrl = null;
-        const fbLookupId = fbResult?.photoId || fbResult?.postId;
-        if (fbLookupId) {
-          try {
-            const photoRes = await fetch(`https://graph.facebook.com/v21.0/${fbLookupId}?fields=images&access_token=${FB_PAGE_ACCESS_TOKEN}`);
-            const pData = await photoRes.json();
-            imageUrl = pData.images?.[0]?.source;
-          } catch (_) {}
-        }
-        if (!imageUrl) {
-          imageUrl = 'https://api.globalgate.sarl/api/marketing/flyer';
-        }
-        const cRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media?image_url=${encodeURIComponent(imageUrl)}&caption=${encodeURIComponent(caption)}&access_token=${FB_PAGE_ACCESS_TOKEN}`, { method: 'POST' });
-        const cData = await cRes.json();
-        if (cData.id) {
-          // Wait for Meta's async media container to finish processing before calling media_publish
-          let containerError = null;
-          for (let attempt = 0; attempt < 10; attempt++) {
-            await new Promise((r) => setTimeout(r, 1500));
+    if (postToInstagram) {
+      if (!tenantInteg.instagram.connected || !igToken || !igAccountId) {
+        igResult = {
+          success: false,
+          error: 'Instagram Business account is not connected for this workspace. Open "Connect Accounts" to link Instagram.'
+        };
+      } else {
+        try {
+          let imageUrl = null;
+          const fbLookupId = fbResult?.photoId || fbResult?.postId;
+          if (fbLookupId && fbToken) {
             try {
-              const sRes = await fetch(`https://graph.facebook.com/v21.0/${cData.id}?fields=status_code,status&access_token=${FB_PAGE_ACCESS_TOKEN}`);
-              const sData = await sRes.json();
-              if (sData.status_code === 'FINISHED') break;
-              if (sData.status_code === 'ERROR' || sData.status_code === 'EXPIRED') {
-                containerError = sData.status || `Instagram media container ${sData.status_code.toLowerCase()}`;
-                break;
-              }
+              const photoRes = await fetch(`https://graph.facebook.com/v21.0/${fbLookupId}?fields=images&access_token=${fbToken}`);
+              const pData = await photoRes.json();
+              imageUrl = pData.images?.[0]?.source;
             } catch (_) {}
           }
-
-          if (containerError) {
-            igResult = { success: false, error: containerError };
-          } else {
-            let pRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media_publish?creation_id=${cData.id}&access_token=${FB_PAGE_ACCESS_TOKEN}`, { method: 'POST' });
-            let pData = await pRes.json();
-            if (!pData.id && /not available|not ready/i.test(pData.error?.message || '')) {
-              await new Promise((r) => setTimeout(r, 2000));
-              pRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media_publish?creation_id=${cData.id}&access_token=${FB_PAGE_ACCESS_TOKEN}`, { method: 'POST' });
-              pData = await pRes.json();
-            }
-            if (pData.id) {
-              igResult = { success: true, postId: pData.id, postUrl: `https://www.instagram.com/p/${pData.id}` };
-            } else {
-              igResult = { success: false, error: pData.error?.message || 'Instagram publish failed' };
-            }
+          if (!imageUrl) {
+            imageUrl = 'https://api.globalgate.sarl/api/marketing/flyer';
           }
-        } else {
-          igResult = { success: false, error: cData.error?.message || 'Instagram container creation failed' };
+          const cRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media?image_url=${encodeURIComponent(imageUrl)}&caption=${encodeURIComponent(caption)}&access_token=${igToken}`, { method: 'POST' });
+          const cData = await cRes.json();
+          if (cData.id) {
+            // Wait for Meta's async media container to finish processing before calling media_publish
+            let containerError = null;
+            for (let attempt = 0; attempt < 10; attempt++) {
+              await new Promise((r) => setTimeout(r, 1500));
+              try {
+                const sRes = await fetch(`https://graph.facebook.com/v21.0/${cData.id}?fields=status_code,status&access_token=${igToken}`);
+                const sData = await sRes.json();
+                if (sData.status_code === 'FINISHED') break;
+                if (sData.status_code === 'ERROR' || sData.status_code === 'EXPIRED') {
+                  containerError = sData.status || `Instagram media container ${sData.status_code.toLowerCase()}`;
+                  break;
+                }
+              } catch (_) {}
+            }
+
+            if (containerError) {
+              igResult = { success: false, error: containerError };
+            } else {
+              let pRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media_publish?creation_id=${cData.id}&access_token=${igToken}`, { method: 'POST' });
+              let pData = await pRes.json();
+              if (!pData.id && /not available|not ready/i.test(pData.error?.message || '')) {
+                await new Promise((r) => setTimeout(r, 2000));
+                pRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media_publish?creation_id=${cData.id}&access_token=${igToken}`, { method: 'POST' });
+                pData = await pRes.json();
+              }
+              if (pData.id) {
+                igResult = { success: true, postId: pData.id, postUrl: `https://www.instagram.com/p/${pData.id}` };
+              } else {
+                igResult = { success: false, error: pData.error?.message || 'Instagram publish failed' };
+              }
+            }
+          } else {
+            igResult = { success: false, error: cData.error?.message || 'Instagram container creation failed' };
+          }
+        } catch (igErr) {
+          igResult = { success: false, error: igErr.message };
         }
-      } catch (igErr) {
-        igResult = { success: false, error: igErr.message };
       }
     }
 
-    // Step 3: Dispatch via 24/7 Cloud WhatsApp Master (Baileys singleton on Railway)
+    // Step 3: Dispatch via per-tenant Cloud WhatsApp (only Global Gate SARL uses its live Baileys session; other tenants get wa.me/ fallback)
     let waResult = null;
     if (sendWhatsApp || sendWhatsAppStatus) {
       try {
-        const cloudStatus = cloudWhatsAppService.getCloudWhatsAppStatus();
-        if (cloudStatus.isReady) {
-          console.log('[Marketing] Dispatching flyer via Railway Cloud WhatsApp Master (+243 827 722 222)...');
+        const cloudStatus = tenantInteg.isPrimaryGG ? cloudWhatsAppService.getCloudWhatsAppStatus() : { isReady: false };
+        if (tenantInteg.isPrimaryGG && cloudStatus.isReady) {
+          console.log(`[Marketing] [${tenantId}] Dispatching flyer via Railway Cloud WhatsApp Master...`);
           waResult = await cloudWhatsAppService.dispatchMarketingFlyerCloud({
             imageBuffer: photoBuffer,
             caption,
             recipients: whatsappNumber,
             postToStatus: sendWhatsAppStatus
           });
+        } else if (!tenantInteg.isPrimaryGG) {
+          const recList = Array.isArray(whatsappNumber) ? whatsappNumber : (whatsappNumber ? [whatsappNumber] : []);
+          const waMeLinks = recList
+            .map((p) => String(p || '').replace(/[^0-9]/g, ''))
+            .filter((p) => p.length >= 8)
+            .map((p) => ({ phone: p, url: `https://wa.me/${p}?text=${encodeURIComponent(caption || '')}` }));
+          waResult = {
+            success: false,
+            fallbackMode: 'wa_me',
+            waMeLinks,
+            error: 'No automated Cloud WhatsApp session is connected for this workspace. Use the wa.me/ links or configure WhatsApp in Connect Accounts.'
+          };
         } else {
           waResult = {
             success: false,

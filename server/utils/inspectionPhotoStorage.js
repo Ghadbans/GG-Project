@@ -3,9 +3,16 @@ const path = require('path');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
 const InspectionReportPhoto = require('../model/inspectionReportPhotoSchema');
+const { DEFAULT_TENANT_ID, getTenantId } = require('./tenantContext');
+const {
+  ensureTenantUploadDir,
+  buildTenantUploadUrl,
+  sanitizeTenantId,
+} = require('./tenantStorageUtils');
 
 const UPLOAD_DIR = path.join(__dirname, '../public/uploads/inspection-reports');
 const PUBLIC_URL_PREFIX = '/uploads/inspection-reports/';
+const TENANT_URL_REGEX = /\/uploads\/tenants\/([a-z0-9][a-z0-9_-]{0,62})\/inspection-reports\/([a-zA-Z0-9._-]+)/i;
 
 // Strict raster image allowlist (explicitly excludes SVG/HTML/XML)
 const MIME_TO_EXT = {
@@ -41,6 +48,13 @@ function ensureUploadDir() {
 function normalizeExistingUploadUrl(value) {
   if (typeof value !== 'string') return value;
   const trimmed = value.trim();
+  const tenantMatch = TENANT_URL_REGEX.exec(trimmed);
+  if (tenantMatch && /^https?:\/\//i.test(trimmed)) {
+    const [, tid, filename] = tenantMatch;
+    if (SAFE_FILENAME_REGEX.test(filename)) {
+      return `/uploads/tenants/${tid.toLowerCase()}/inspection-reports/${filename}`;
+    }
+  }
   const idx = trimmed.indexOf(PUBLIC_URL_PREFIX);
   if (idx !== -1 && /^https?:\/\//i.test(trimmed)) {
     const rel = trimmed.slice(idx);
@@ -53,10 +67,11 @@ function normalizeExistingUploadUrl(value) {
 }
 
 /**
- * Decode a single Base64 data:image/... string into a binary file on disk
- * and persist a durable copy in InspectionReportPhoto, returning its static URL.
+ * Decode a single Base64 data:image/... string into a tenant-prefixed binary file on disk
+ * (`tenants/<tenantId>/inspection-reports/<filename>`) and persist a durable copy in
+ * InspectionReportPhoto, returning its static URL.
  */
-async function offloadSingleBase64Image(dataUrl, reportId = '') {
+async function offloadSingleBase64Image(dataUrl, reportId = '', tenantId = null) {
   if (typeof dataUrl !== 'string') return dataUrl;
   const trimmed = dataUrl.trim();
   if (!trimmed.startsWith('data:')) {
@@ -81,12 +96,13 @@ async function offloadSingleBase64Image(dataUrl, reportId = '') {
     throw new Error('Single inspection photo exceeds maximum allowed size (12MB).');
   }
 
+  const tid = sanitizeTenantId(tenantId || getTenantId() || DEFAULT_TENANT_ID);
   const filename = `ir-${Date.now()}-${crypto.randomUUID()}.${ext}`;
-  const fullPath = path.join(UPLOAD_DIR, filename);
 
-  // 1. Save to local disk cache
+  // 1. Save to tenant-prefixed local disk cache (`tenants/<tenantId>/inspection-reports/<filename>`)
   try {
-    ensureUploadDir();
+    const tenantDir = ensureTenantUploadDir(tid, 'inspection-reports', { publicRoot: true });
+    const fullPath = path.join(tenantDir, filename);
     await fs.promises.writeFile(fullPath, buffer);
   } catch (diskErr) {
     console.warn('[InspectionPhotoStorage] Disk write warning:', diskErr.message);
@@ -103,7 +119,7 @@ async function offloadSingleBase64Image(dataUrl, reportId = '') {
     });
   }
 
-  return `${PUBLIC_URL_PREFIX}${filename}`;
+  return buildTenantUploadUrl(tid, 'inspection-reports', filename);
 }
 
 /**
@@ -163,7 +179,9 @@ async function offloadInspectionReportPhotos(payload, reportId = '') {
 }
 
 /**
- * Express GET handler for `/uploads/inspection-reports/:filename`.
+ * Express GET handler for BOTH:
+ *  - Legacy `/uploads/inspection-reports/:filename` (preserves historical Global Gate SARL photos)
+ *  - Tenant-prefixed `/uploads/tenants/:tenantId/inspection-reports/:filename` (Rule 229)
  * Serves from local disk first; if missing (e.g. after a Railway container redeploy),
  * automatically re-hydrates from MongoDB InspectionReportPhoto and caches back to disk.
  */
@@ -180,8 +198,19 @@ async function serveInspectionPhoto(req, res) {
       return res.status(400).send('Unsupported file extension');
     }
 
-    const resolvedDir = path.resolve(UPLOAD_DIR);
-    const fullPath = path.resolve(UPLOAD_DIR, rawName);
+    const rawParamTenant = req.params.tenantId ? sanitizeTenantId(req.params.tenantId) : null;
+    const activeTenant = sanitizeTenantId(req.tenantId || req.user?.tenantId || DEFAULT_TENANT_ID);
+
+    // Cross-tenant isolation check for tenant-prefixed paths
+    if (rawParamTenant && !req.user?.isSuperAdmin && rawParamTenant !== activeTenant) {
+      return res.status(403).send('Forbidden');
+    }
+
+    const targetDir = rawParamTenant
+      ? path.join(__dirname, '../public/uploads/tenants', rawParamTenant, 'inspection-reports')
+      : UPLOAD_DIR;
+    const resolvedDir = path.resolve(targetDir);
+    const fullPath = path.resolve(targetDir, rawName);
     if (!fullPath.startsWith(resolvedDir + path.sep)) {
       return res.status(400).send('Invalid file path');
     }
@@ -196,6 +225,15 @@ async function serveInspectionPhoto(req, res) {
       return res.sendFile(fullPath);
     }
 
+    // 1b. Legacy fallback for default tenant if file was stored in legacy UPLOAD_DIR
+    if (rawParamTenant === DEFAULT_TENANT_ID) {
+      const legacyPath = path.resolve(UPLOAD_DIR, rawName);
+      if (legacyPath.startsWith(path.resolve(UPLOAD_DIR) + path.sep) && fs.existsSync(legacyPath)) {
+        res.setHeader('Content-Type', fallbackMime);
+        return res.sendFile(legacyPath);
+      }
+    }
+
     // 2. Durable fallback: re-hydrate from MongoDB (survives Railway redeploys)
     if (mongoose.connection.readyState === 1) {
       const photoDoc = await InspectionReportPhoto.findOne({ filename: rawName }).lean();
@@ -207,7 +245,11 @@ async function serveInspectionPhoto(req, res) {
 
         // Re-populate local disk cache asynchronously for subsequent requests
         try {
-          ensureUploadDir();
+          if (rawParamTenant) {
+            ensureTenantUploadDir(rawParamTenant, 'inspection-reports', { publicRoot: true });
+          } else {
+            ensureUploadDir();
+          }
           fs.promises.writeFile(fullPath, buffer).catch(() => {});
         } catch (_) {}
 
@@ -224,7 +266,8 @@ async function serveInspectionPhoto(req, res) {
 }
 
 /**
- * Extract all safe `/uploads/inspection-reports/<filename>` filenames referenced
+ * Extract all safe `/uploads/inspection-reports/<filename>` AND
+ * `/uploads/tenants/<tenantId>/inspection-reports/<filename>` filenames referenced
  * anywhere in an InspectionReport document or payload.
  */
 function extractUploadFilenames(doc) {
@@ -234,6 +277,14 @@ function extractUploadFilenames(doc) {
   const inspectString = (val) => {
     if (typeof val !== 'string') return;
     const trimmed = val.trim();
+    const tenantMatch = TENANT_URL_REGEX.exec(trimmed);
+    if (tenantMatch) {
+      const candidate = String(tenantMatch[2] || '').split(/[?#]/)[0];
+      if (candidate && SAFE_FILENAME_REGEX.test(candidate) && !candidate.includes('..')) {
+        filenames.add(candidate);
+      }
+      return;
+    }
     const idx = trimmed.indexOf(PUBLIC_URL_PREFIX);
     if (idx === -1) return;
     const candidate = trimmed.slice(idx + PUBLIC_URL_PREFIX.length).split(/[?#]/)[0];
@@ -317,15 +368,21 @@ async function deletePhotosByFilenames(filenames = [], reportIds = null) {
     console.warn('[InspectionPhotoStorage] MongoDB cascade delete warning:', dbErr.message);
   }
 
-  const resolvedDir = path.resolve(UPLOAD_DIR);
+  const activeTid = sanitizeTenantId(getTenantId() || DEFAULT_TENANT_ID);
+  const dirsToClean = [
+    path.resolve(UPLOAD_DIR),
+    path.resolve(path.join(__dirname, '../public/uploads/tenants', activeTid, 'inspection-reports')),
+  ];
   for (const filename of filenameSet) {
-    try {
-      const fullPath = path.resolve(UPLOAD_DIR, filename);
-      if (!fullPath.startsWith(resolvedDir + path.sep)) continue;
-      await fs.promises.unlink(fullPath);
-    } catch (fsErr) {
-      if (fsErr && fsErr.code !== 'ENOENT') {
-        console.warn(`[InspectionPhotoStorage] Disk unlink warning (${filename}):`, fsErr.message);
+    for (const dir of dirsToClean) {
+      try {
+        const fullPath = path.resolve(dir, filename);
+        if (!fullPath.startsWith(dir + path.sep)) continue;
+        await fs.promises.unlink(fullPath);
+      } catch (fsErr) {
+        if (fsErr && fsErr.code !== 'ENOENT') {
+          console.warn(`[InspectionPhotoStorage] Disk unlink warning (${filename}):`, fsErr.message);
+        }
       }
     }
   }

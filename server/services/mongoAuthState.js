@@ -1,36 +1,51 @@
 const { BufferJSON, initAuthCreds, proto } = require('@whiskeysockets/baileys');
 const WhatsAppCloudSession = require('../model/whatsappCloudSessionSchema');
+const { DEFAULT_TENANT_ID, runWithTenant } = require('../utils/tenantContext');
 
-const useMongoAuthState = async () => {
+/**
+ * Rule 229 (SaaS Phase 2A): Tenant-scoped Baileys auth state backed by MongoDB.
+ * Defaults to `DEFAULT_TENANT_ID` (`global-gate-sarl`) so existing production
+ * Global Gate SARL Cloud WhatsApp session remains 100% untouched.
+ */
+const useMongoAuthState = async (tenantId = DEFAULT_TENANT_ID) => {
+  const scopedTenantId = String(tenantId || DEFAULT_TENANT_ID).trim().toLowerCase() || DEFAULT_TENANT_ID;
+  const withScope = (fn) => runWithTenant({ tenantId: scopedTenantId, isSuperAdmin: false, bypassTenant: false }, fn);
+
   const writeData = async (data, key) => {
     try {
       const serialized = JSON.stringify(data, BufferJSON.replacer);
-      await WhatsAppCloudSession.findOneAndUpdate(
-        { key },
-        { $set: { value: serialized, updatedAt: new Date() } },
-        { upsert: true, new: true }
+      await withScope(() =>
+        WhatsAppCloudSession.findOneAndUpdate(
+          { tenantId: scopedTenantId, key },
+          { $set: { tenantId: scopedTenantId, value: serialized, updatedAt: new Date() } },
+          { upsert: true, new: true }
+        )
       );
     } catch (err) {
-      console.warn(`[MongoAuthState] Error writing ${key}:`, err.message);
+      console.warn(`[MongoAuthState:${scopedTenantId}] Error writing ${key}:`, err.message);
     }
   };
 
   const readData = async (key) => {
     try {
-      const doc = await WhatsAppCloudSession.findOne({ key }).lean();
+      const doc = await withScope(() =>
+        WhatsAppCloudSession.findOne({ tenantId: scopedTenantId, key }).lean()
+      );
       if (!doc || !doc.value) return null;
       return JSON.parse(doc.value, BufferJSON.reviver);
     } catch (err) {
-      console.warn(`[MongoAuthState] Error reading ${key}:`, err.message);
+      console.warn(`[MongoAuthState:${scopedTenantId}] Error reading ${key}:`, err.message);
       return null;
     }
   };
 
   const removeData = async (key) => {
     try {
-      await WhatsAppCloudSession.deleteOne({ key });
+      await withScope(() =>
+        WhatsAppCloudSession.deleteOne({ tenantId: scopedTenantId, key })
+      );
     } catch (err) {
-      console.warn(`[MongoAuthState] Error removing ${key}:`, err.message);
+      console.warn(`[MongoAuthState:${scopedTenantId}] Error removing ${key}:`, err.message);
     }
   };
 
@@ -69,9 +84,11 @@ const useMongoAuthState = async () => {
     saveCreds: () => writeData(creds, 'creds'),
     clearSession: async () => {
       try {
-        await WhatsAppCloudSession.deleteMany({});
+        await withScope(() =>
+          WhatsAppCloudSession.deleteMany({ tenantId: scopedTenantId })
+        );
       } catch (err) {
-        console.warn('[MongoAuthState] Error clearing session:', err.message);
+        console.warn(`[MongoAuthState:${scopedTenantId}] Error clearing session:`, err.message);
       }
     }
   };

@@ -92,10 +92,15 @@ function extractTdrPhotoFilenames(report) {
   for (const entry of entries) {
     const photos = Array.isArray(entry?.photos) ? entry.photos : [];
     for (const url of photos) {
-      if (typeof url === 'string' && url.includes(UPLOAD_URL_PREFIX)) {
-        const idx = url.indexOf(UPLOAD_URL_PREFIX);
-        const raw = url.slice(idx + UPLOAD_URL_PREFIX.length).split('?')[0].trim();
-        if (raw) names.add(raw);
+      if (typeof url === 'string') {
+        const tenantMatch = /\/uploads\/tenants\/[^/]+\/inspection-reports\/([^?#\s]+)/i.exec(url);
+        if (tenantMatch && tenantMatch[1]) {
+          names.add(tenantMatch[1].trim());
+        } else if (url.includes(UPLOAD_URL_PREFIX)) {
+          const idx = url.indexOf(UPLOAD_URL_PREFIX);
+          const raw = url.slice(idx + UPLOAD_URL_PREFIX.length).split('?')[0].trim();
+          if (raw) names.add(raw);
+        }
       }
     }
   }

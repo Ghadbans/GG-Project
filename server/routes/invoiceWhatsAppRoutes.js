@@ -9,6 +9,64 @@ const InvoiceWhatsAppHistory = require('../model/invoiceWhatsAppHistorySchema');
 const GrantAccess = require('../model/grantAccessSchema');
 const cloudWhatsAppService = require('../services/cloudWhatsAppService');
 const { isValidObjectId } = require('../utils/objectIdUtils');
+const { DEFAULT_TENANT_ID } = require('../utils/tenantContext');
+const { resolveTenantIntegrations } = require('../model/socialIntegrationSchema');
+const CompanyProfile = require('../model/companyProfileSchema');
+
+function isDefaultTenantReq(req) {
+  return String(req?.tenantId || DEFAULT_TENANT_ID).trim().toLowerCase() === DEFAULT_TENANT_ID;
+}
+
+function buildWaMeFallbackLinks(items = [], docType = 'invoice', templateMessage = '', phoneOverrides = {}) {
+  return (Array.isArray(items) ? items : []).map((doc) => {
+    const id = String(doc?._id || doc?.id || '').trim();
+    const rawPhone =
+      (id && phoneOverrides && phoneOverrides[id]) ||
+      doc?.customerPhone ||
+      doc?.customerName?.customerPhone ||
+      doc?.customerName?.customerCompanyPhone ||
+      '';
+    const digits = String(rawPhone || '').replace(/[^\d]/g, '');
+    const clientName =
+      doc?.customerName?.Customer ||
+      doc?.customerName?.customerName ||
+      doc?.customerName?.companyName ||
+      (typeof doc?.customerName === 'string' ? doc.customerName : '') ||
+      'Valued Client';
+    const docNum =
+      docType === 'quotation'
+        ? `Q-${String(doc?.estimateNumber || '').padStart(6, '0')}`
+        : docType === 'payment'
+        ? `PAY-${String(doc?.paymentNumber || '').padStart(6, '0')}`
+        : `INV-${String(doc?.invoiceNumber || '').padStart(6, '0')}`;
+    const text = `${templateMessage}\n\nRef: ${docNum} — ${clientName}`.trim();
+    return {
+      id,
+      docNumber: docNum,
+      clientName,
+      phone: rawPhone,
+      status: digits ? 'wa_me_ready' : 'missing_phone',
+      waMeUrl: digits ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : '',
+    };
+  });
+}
+
+async function resolveDefaultTemplateForTenant(req, docType, ggDefault) {
+  if (isDefaultTenantReq(req)) return ggDefault;
+  try {
+    const prof = await CompanyProfile.findOne({}).select('companyName').lean();
+    const name = String(prof?.companyName || 'Our Company').trim();
+    if (docType === 'payment') {
+      return `Dear Valued Client,\nThank you for your payment! Please find attached your official Payment Receipt from ${name}.\nWe truly appreciate your business.`;
+    }
+    if (docType === 'quotation') {
+      return `Dear Valued Client,\nPlease find attached your official Quotation from ${name}.\nFeel free to reply to this message if you have any questions.`;
+    }
+    return `Dear Valued Client,\nPlease find attached your official Invoice from ${name}.\nThank you for your business.`;
+  } catch (_) {
+    return ggDefault.replace(/Global Gate General Services SARL/gi, 'Our Company');
+  }
+}
 
 /**
  * Rule 206: Hydrates authoritative document fields, full Customer billing address/city/type,
@@ -202,17 +260,22 @@ const AGENT_DAEMON_URL = 'http://127.0.0.1:5055';
 // 1. Get WhatsApp Invoice Message Template
 router.get('/template', async (req, res) => {
   try {
+    const defaultMsg = await resolveDefaultTemplateForTenant(
+      req,
+      'invoice',
+      InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE
+    );
     let doc = await InvoiceWhatsAppTemplate.findOne({ key: 'invoice_whatsapp_message' }).lean();
     if (!doc) {
       doc = await InvoiceWhatsAppTemplate.create({
         key: 'invoice_whatsapp_message',
-        templateMessage: InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE,
+        templateMessage: defaultMsg,
         updatedBy: 'System'
       });
     }
     return res.json({
       success: true,
-      templateMessage: doc.templateMessage || InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE
+      templateMessage: doc.templateMessage || defaultMsg
     });
   } catch (err) {
     console.error('[InvoiceWhatsApp] Error getting template:', err);
@@ -296,9 +359,21 @@ router.delete('/history/:id', verifyWhatsAppAccess, async (req, res) => {
   }
 });
 
-// 2.8 Get Cloud WhatsApp Connection Status
-router.get('/cloud-status', (req, res) => {
+// 2.8 Get Cloud WhatsApp Connection Status (Rule 229: Strict per-tenant isolation)
+router.get('/cloud-status', async (req, res) => {
   try {
+    if (!isDefaultTenantReq(req)) {
+      const resolved = await resolveTenantIntegrations(req.tenantId);
+      return res.json({
+        success: true,
+        status: 'WA_ME_FALLBACK',
+        isReady: false,
+        phone: resolved?.whatsapp?.senderPhone || '',
+        name: '',
+        qrCode: null,
+        waMeFallback: true,
+      });
+    }
     const status = cloudWhatsAppService.getCloudWhatsAppStatus();
     return res.json({ success: true, ...status });
   } catch (err) {
@@ -309,6 +384,12 @@ router.get('/cloud-status', (req, res) => {
 // 2.9 Disconnect Cloud WhatsApp Session
 router.post('/cloud-disconnect', verifyWhatsAppAccess, async (req, res) => {
   try {
+    if (!isDefaultTenantReq(req)) {
+      return res.status(403).json({
+        success: false,
+        error: 'Automated Cloud WhatsApp Master session is not active for this tenant. Manage your WhatsApp sender line in Marketing -> Connect Accounts.',
+      });
+    }
     const result = await cloudWhatsAppService.disconnectCloudWhatsApp();
     return res.json(result);
   } catch (err) {
@@ -319,6 +400,12 @@ router.post('/cloud-disconnect', verifyWhatsAppAccess, async (req, res) => {
 // 2.10 Reconnect / Reinitialize Cloud WhatsApp
 router.post('/cloud-reconnect', verifyWhatsAppAccess, async (req, res) => {
   try {
+    if (!isDefaultTenantReq(req)) {
+      return res.status(403).json({
+        success: false,
+        error: 'Automated Cloud WhatsApp Master session is not active for this tenant. Use wa.me/ links or configure your WhatsApp sender line in Connect Accounts.',
+      });
+    }
     await cloudWhatsAppService.initCloudWhatsApp();
     const status = cloudWhatsAppService.getCloudWhatsAppStatus();
     return res.json({ success: true, ...status });
@@ -351,11 +438,34 @@ router.post('/send', verifyWhatsAppAccess, async (req, res) => {
     // Rule 194 & Rule 206: Hydrate full Invoice, Customer billing address/city, catalog Item units & Cover Letter from DB
     await hydrateDocumentsForWhatsApp(validInvoices, 'invoice');
 
+    const defaultMsg = await resolveDefaultTemplateForTenant(
+      req,
+      'invoice',
+      InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE
+    );
     const payload = {
       invoices: validInvoices,
-      templateMessage: (templateMessage || InvoiceWhatsAppTemplate.DEFAULT_INVOICE_WHATSAPP_MESSAGE).trim(),
+      templateMessage: (templateMessage || defaultMsg).trim(),
       phoneOverrides
     };
+
+    // Rule 229 (SaaS Phase 2A): Non-default tenants NEVER dispatch through Global Gate SARL's Baileys/local number.
+    if (!isDefaultTenantReq(req)) {
+      const resolved = await resolveTenantIntegrations(req.tenantId);
+      const waMeLinks = buildWaMeFallbackLinks(validInvoices, 'invoice', payload.templateMessage, phoneOverrides);
+      return res.json({
+        success: true,
+        waMeFallback: true,
+        senderPhone: resolved?.whatsapp?.senderPhone || '',
+        total: validInvoices.length,
+        sent: 0,
+        failed: 0,
+        waMeLinks,
+        details: waMeLinks,
+        report: { total: validInvoices.length, sent: 0, failed: 0, details: waMeLinks },
+        message: 'No automated WhatsApp session connected for this organization. Use the generated wa.me/ links to send directly from your WhatsApp.',
+      });
+    }
 
     // Strategy 1: Railway 24/7 Cloud WhatsApp Master (Baileys singleton)
     const cloudStatus = cloudWhatsAppService.getCloudWhatsAppStatus();
@@ -580,14 +690,15 @@ const DEFAULT_PAYMENT_WHATSAPP_MESSAGE =
 const DEFAULT_QUOTATION_WHATSAPP_MESSAGE =
   'Dear Valued Client,\nPlease find attached your official Quotation from Global Gate General Services SARL.\nFeel free to reply to this message if you have any questions or would like to confirm.';
 
-function registerTemplateRoutes(slug, key, defaultMsg) {
+function registerTemplateRoutes(slug, key, defaultMsg, docType = 'invoice') {
   router.get(`/${slug}`, async (req, res) => {
     try {
+      const tenantDefault = await resolveDefaultTemplateForTenant(req, docType, defaultMsg);
       let doc = await InvoiceWhatsAppTemplate.findOne({ key }).lean();
       if (!doc) {
-        doc = await InvoiceWhatsAppTemplate.create({ key, templateMessage: defaultMsg, updatedBy: 'System' });
+        doc = await InvoiceWhatsAppTemplate.create({ key, templateMessage: tenantDefault, updatedBy: 'System' });
       }
-      return res.json({ success: true, templateMessage: doc.templateMessage || defaultMsg });
+      return res.json({ success: true, templateMessage: doc.templateMessage || tenantDefault });
     } catch (err) {
       return res.status(500).json({ success: false, error: err.message, templateMessage: defaultMsg });
     }
@@ -611,8 +722,8 @@ function registerTemplateRoutes(slug, key, defaultMsg) {
   });
 }
 
-registerTemplateRoutes('payment-template', 'payment_whatsapp_message', DEFAULT_PAYMENT_WHATSAPP_MESSAGE);
-registerTemplateRoutes('quotation-template', 'quotation_whatsapp_message', DEFAULT_QUOTATION_WHATSAPP_MESSAGE);
+registerTemplateRoutes('payment-template', 'payment_whatsapp_message', DEFAULT_PAYMENT_WHATSAPP_MESSAGE, 'payment');
+registerTemplateRoutes('quotation-template', 'quotation_whatsapp_message', DEFAULT_QUOTATION_WHATSAPP_MESSAGE, 'quotation');
 
 router.post('/download-invoice-pdf', async (req, res) => {
   try {
@@ -678,6 +789,28 @@ async function handleDocumentDispatch(req, res, docType, defaultMsg) {
     if (items.length === 0) {
       return res.status(400).json({ success: false, error: `No ${docType} records provided.` });
     }
+    // Rule 206: Hydrate full Quotation/Payment, Customer billing address/city, and catalog Item units from DB
+    await hydrateDocumentsForWhatsApp(items, docType);
+
+    // Rule 229 (SaaS Phase 2A): Non-default tenants use wa.me/ fallback — never Global Gate SARL's Cloud Master
+    if (!isDefaultTenantReq(req)) {
+      const tenantDefault = await resolveDefaultTemplateForTenant(req, docType, defaultMsg);
+      const resolved = await resolveTenantIntegrations(req.tenantId);
+      const waMeLinks = buildWaMeFallbackLinks(items, docType, (templateMessage || tenantDefault).trim(), phoneOverrides);
+      return res.json({
+        success: true,
+        waMeFallback: true,
+        senderPhone: resolved?.whatsapp?.senderPhone || '',
+        total: items.length,
+        sent: 0,
+        failed: 0,
+        waMeLinks,
+        details: waMeLinks,
+        report: { total: items.length, sent: 0, failed: 0, details: waMeLinks },
+        message: 'No automated WhatsApp session connected for this organization. Use the generated wa.me/ links to send directly from your WhatsApp.',
+      });
+    }
+
     const cloudStatus = cloudWhatsAppService.getCloudWhatsAppStatus();
     if (!cloudStatus.isReady) {
       return res.status(503).json({
@@ -687,8 +820,6 @@ async function handleDocumentDispatch(req, res, docType, defaultMsg) {
         error: 'WhatsApp Cloud Master is not linked yet. Please scan the QR code to link official business number (+243 827 722 222).'
       });
     }
-    // Rule 206: Hydrate full Quotation/Payment, Customer billing address/city, and catalog Item units from DB
-    await hydrateDocumentsForWhatsApp(items, docType);
     const result = await cloudWhatsAppService.dispatchDocumentsCloud({
       docType,
       items,

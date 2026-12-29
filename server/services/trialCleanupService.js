@@ -13,6 +13,7 @@ const mongoose = require('mongoose');
 const Tenant = require('../model/tenantSchema');
 const { DEFAULT_TENANT_ID } = require('../utils/tenantContext');
 const { invalidateTenantCache } = require('../Middleware/tenantGuard');
+const { purgeTenantStorageFiles } = require('../utils/tenantStorageUtils');
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 const PLATFORM_COLLECTIONS = new Set(['tenants', 'subscriptionPayments', 'subscriptionpayments']);
@@ -95,12 +96,14 @@ async function purgeDueUnpaidTrials({ now = new Date(), dryRun = true } = {}) {
         deletedDocs += res.deletedCount || 0;
       } catch (_) {}
     }
+    const storageCleanup = await purgeTenantStorageFiles(t.tenantId);
     await Tenant.deleteOne({ _id: t._id });
     invalidateTenantCache(t.tenantId);
     summary.purgedTenants.push({
       tenantId: t.tenantId,
       companyName: t.companyName,
       deletedDocs,
+      removedStorageDirs: Array.isArray(storageCleanup?.removedDirs) ? storageCleanup.removedDirs.length : 0,
     });
   }
 

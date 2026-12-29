@@ -26,6 +26,9 @@ import {
   DialogContent,
   DialogActions,
   Tooltip,
+  Tabs,
+  Tab,
+  Switch,
   styled
 } from '@mui/material';
 import MuiAppBar from '@mui/material/AppBar';
@@ -50,6 +53,8 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import CloseIcon from '@mui/icons-material/Close';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
 import QrCode2Icon from '@mui/icons-material/QrCode2';
+import SettingsIcon from '@mui/icons-material/Settings';
+import LinkIcon from '@mui/icons-material/Link';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
@@ -139,8 +144,40 @@ function MarketingViewAdmin() {
   const [result, setResult] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
+  // Rule 229 (SaaS Phase 2A): Per-tenant social, WhatsApp & SMTP integrations (never falls back to GG credentials for other tenants)
+  const [integrations, setIntegrations] = useState({
+    tenantId: '',
+    isDefaultTenant: false,
+    facebook: { connected: false, pageId: '', pageName: '', source: 'none' },
+    instagram: { connected: false, igUserId: '', username: '', source: 'none' },
+    whatsapp: { connected: false, senderPhone: '', sessionKey: '', source: 'none' },
+    smtp: { enabled: false, host: '', port: 587, secure: false, user: '', fromName: '', fromEmail: '', replyToEmail: '', hasPassword: false },
+    oauthConfigured: false,
+  });
+  const [connectModalOpen, setConnectModalOpen] = useState(false);
+  const [connectTab, setConnectTab] = useState('oauth'); // 'oauth' | 'manual'
+  const [savingIntegration, setSavingIntegration] = useState(false);
+  const [startingOAuth, setStartingOAuth] = useState(false);
+  const [manualForm, setManualForm] = useState({
+    facebookPageId: '',
+    facebookPageName: '',
+    instagramUserId: '',
+    instagramUsername: '',
+    pageAccessToken: '',
+    whatsappSenderPhone: '',
+    smtpEnabled: false,
+    smtpHost: '',
+    smtpPort: '587',
+    smtpSecure: false,
+    smtpUser: '',
+    smtpPass: '',
+    smtpFromName: '',
+    smtpFromEmail: '',
+    smtpReplyToEmail: '',
+  });
+
   // WhatsApp recipients (saved customer selection list)
-  const SELF_NUMBER = '+243827722222';
+  const selfWhatsappNumber = integrations?.whatsapp?.senderPhone || '';
   const [customers, setCustomers] = useState([]);
   const [savedRecipientIds, setSavedRecipientIds] = useState([]);
   const [includeSavedList, setIncludeSavedList] = useState(true);
@@ -153,14 +190,143 @@ function MarketingViewAdmin() {
 
   // 24/7 Cloud WhatsApp Master status (Shared with Invoice module)
   const [cloudWaStatus, setCloudWaStatus] = useState({
-    status: 'CONNECTING',
-    phone: '+243 827 722 222',
-    name: 'Global Gate S.A.R.L',
+    status: 'DISCONNECTED',
+    phone: '',
+    name: '',
     qrCode: null,
     isReady: false
   });
   const [openCloudQrDialog, setOpenCloudQrDialog] = useState(false);
   const [reconnectingCloudWa, setReconnectingCloudWa] = useState(false);
+
+  const fetchIntegrations = async () => {
+    try {
+      const res = await axios.get(`${API_BASE_URL}/api/marketing/integrations`);
+      const data = res?.data?.integrations;
+      if (data) {
+        setIntegrations(data);
+        setManualForm((prev) => ({
+          ...prev,
+          facebookPageId: data.facebook?.pageId || '',
+          facebookPageName: data.facebook?.pageName || '',
+          instagramUserId: data.instagram?.igUserId || '',
+          instagramUsername: data.instagram?.username || '',
+          pageAccessToken: '',
+          whatsappSenderPhone: data.whatsapp?.senderPhone || '',
+          smtpEnabled: Boolean(data.smtp?.enabled),
+          smtpHost: data.smtp?.host || '',
+          smtpPort: String(data.smtp?.port || 587),
+          smtpSecure: Boolean(data.smtp?.secure),
+          smtpUser: data.smtp?.user || '',
+          smtpPass: '',
+          smtpFromName: data.smtp?.fromName || '',
+          smtpFromEmail: data.smtp?.fromEmail || '',
+          smtpReplyToEmail: data.smtp?.replyToEmail || '',
+        }));
+        // Uncheck unconnected social platforms for non-default tenants
+        if (!data.isDefaultTenant) {
+          setTargetPlatforms((prev) => ({
+            ...prev,
+            facebook: Boolean(data.facebook?.connected),
+            instagram: Boolean(data.instagram?.connected),
+          }));
+        }
+      }
+    } catch (err) {
+      console.warn('[Marketing] Integrations fetch warning:', err?.message || err);
+    }
+  };
+
+  useEffect(() => {
+    fetchIntegrations();
+    const onOAuthMessage = (event) => {
+      if (event?.data?.type === 'META_OAUTH_CONNECTED') {
+        toast.success('Facebook & Instagram accounts connected!');
+        fetchIntegrations();
+        setConnectModalOpen(false);
+      }
+    };
+    window.addEventListener('message', onOAuthMessage);
+    return () => window.removeEventListener('message', onOAuthMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleStartMetaOAuth = async () => {
+    setStartingOAuth(true);
+    try {
+      const res = await axios.get(`${API_BASE_URL}/api/marketing/oauth/meta/start`);
+      if (res?.data?.success && res?.data?.authUrl) {
+        window.open(res.data.authUrl, 'MetaOAuthPopup', 'width=640,height=720');
+      } else {
+        toast.info(res?.data?.error || 'Meta OAuth is not configured on this server. Use Manual Entry tab instead.');
+        setConnectTab('manual');
+      }
+    } catch (err) {
+      toast.info(err.response?.data?.error || 'Meta OAuth is not configured on this server. Use Manual Entry tab instead.');
+      setConnectTab('manual');
+    } finally {
+      setStartingOAuth(false);
+    }
+  };
+
+  const handleSaveManualIntegrations = async () => {
+    setSavingIntegration(true);
+    try {
+      const payload = {
+        facebook: {
+          pageId: manualForm.facebookPageId.trim(),
+          pageName: manualForm.facebookPageName.trim(),
+          accessToken: manualForm.pageAccessToken.trim() || undefined,
+        },
+        instagram: {
+          igUserId: manualForm.instagramUserId.trim(),
+          username: manualForm.instagramUsername.trim().replace(/^@/, ''),
+          accessToken: manualForm.pageAccessToken.trim() || undefined,
+        },
+        whatsapp: {
+          senderPhone: manualForm.whatsappSenderPhone.trim(),
+        },
+        smtpConfig: {
+          enabled: Boolean(manualForm.smtpEnabled),
+          host: manualForm.smtpHost.trim(),
+          port: Number(manualForm.smtpPort) || 587,
+          secure: Boolean(manualForm.smtpSecure),
+          user: manualForm.smtpUser.trim(),
+          pass: manualForm.smtpPass || undefined,
+          fromName: manualForm.smtpFromName.trim(),
+          fromEmail: manualForm.smtpFromEmail.trim(),
+          replyToEmail: manualForm.smtpReplyToEmail.trim(),
+        },
+      };
+      const res = await axios.put(`${API_BASE_URL}/api/marketing/integrations/manual`, payload);
+      if (res?.data?.success && res?.data?.integrations) {
+        setIntegrations(res.data.integrations);
+        setManualForm((prev) => ({ ...prev, pageAccessToken: '', smtpPass: '' }));
+        toast.success('Connected accounts & integration settings saved securely.');
+        setConnectModalOpen(false);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Failed to save integration settings.');
+    } finally {
+      setSavingIntegration(false);
+    }
+  };
+
+  const handleDisconnectChannel = async (channel) => {
+    setSavingIntegration(true);
+    try {
+      const res = await axios.put(`${API_BASE_URL}/api/marketing/integrations/manual`, { disconnect: channel });
+      const updated = res?.data?.integrations || res?.data?.data;
+      if (res?.data?.success && updated) {
+        setIntegrations(updated);
+        toast.info(`${channel.charAt(0).toUpperCase() + channel.slice(1)} account disconnected.`);
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.error || `Failed to disconnect ${channel}.`);
+    } finally {
+      setSavingIntegration(false);
+    }
+  };
 
   const fetchCloudWaStatus = async () => {
     try {
@@ -350,10 +516,11 @@ function MarketingViewAdmin() {
     }
   };
 
-  // Builds the comma separated WhatsApp recipients: Global Gate number ALWAYS first.
+  // Builds the comma separated WhatsApp recipients: company sender number first if configured.
   const buildWhatsappNumbers = () => {
     if (!targetPlatforms.whatsapp) return '';
-    const list = [SELF_NUMBER];
+    const list = [];
+    if (selfWhatsappNumber) list.push(selfWhatsappNumber.replace(/\s+/g, ''));
     if (whatsappNumber.trim()) list.push(whatsappNumber.trim());
     if (includeSavedList) savedRecipients.forEach((c) => list.push(getCustomerPhone(c)));
     return list.join(',');
@@ -959,7 +1126,9 @@ function MarketingViewAdmin() {
                       WhatsApp Recipients (Direct Message)
                     </Typography>
                     <Typography variant="caption" sx={{ color: '#64748b', display: 'block', mb: 1 }}>
-                      The flyer is ALWAYS sent to Global Gate (+243 827 722 222 - "Message yourself"). Optionally add one more number below and/or include your saved customers list. Messages go out one by one with a random 8-20 second pause (safety limit: {50} external messages per day).
+                      {selfWhatsappNumber
+                        ? `The flyer is sent via your connected WhatsApp line (${selfWhatsappNumber}). Optionally add one more number below and/or include your saved customers list. Messages go out one by one with a random 8-20 second pause (safety limit: ${50} external messages per day).`
+                        : 'No automated WhatsApp line is connected yet. Connect your WhatsApp sender number in "Connect Accounts" or enter recipient numbers below to generate direct wa.me/ links.'}
                     </Typography>
                     <TextField
                       fullWidth
@@ -1167,7 +1336,7 @@ function MarketingViewAdmin() {
                       </DialogTitle>
                       <DialogContent sx={{ pt: 1 }}>
                         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                          Official Company WhatsApp Line: <strong>+243 827 722 222</strong>
+                          Official Company WhatsApp Line: <strong>{cloudWaStatus.phone || selfWhatsappNumber || 'Not Connected'}</strong>
                         </Typography>
                         {cloudWaStatus.isReady ? (
                           <Box sx={{ p: 2, bgcolor: '#f0fdf4', borderRadius: 2, border: '1px solid #86efac', mb: 2 }}>
@@ -1175,7 +1344,7 @@ function MarketingViewAdmin() {
                               ✅ Cloud Master is Online & Connected!
                             </Typography>
                             <Typography variant="caption" sx={{ color: '#15803d' }}>
-                              Linked Device: {cloudWaStatus.name || 'Global Gate SARL'} ({cloudWaStatus.phone})
+                              Linked Device: {cloudWaStatus.name || 'Company WhatsApp'} ({cloudWaStatus.phone || selfWhatsappNumber})
                             </Typography>
                           </Box>
                         ) : cloudWaStatus.qrCode ? (
@@ -1186,7 +1355,7 @@ function MarketingViewAdmin() {
                               style={{ width: 240, height: 240, borderRadius: 8, border: '1px solid #cbd5e1' }}
                             />
                             <Typography variant="caption" sx={{ mt: 1.5, color: '#475569', fontWeight: 600 }}>
-                              1. Open WhatsApp on +243 827 722 222<br />
+                              1. Open WhatsApp on {cloudWaStatus.phone || selfWhatsappNumber || 'your company phone'}<br />
                               2. Tap Menu / Settings &gt; Linked Devices<br />
                               3. Scan this QR Code to pair Cloud WhatsApp
                             </Typography>
@@ -1220,23 +1389,236 @@ function MarketingViewAdmin() {
                       </DialogActions>
                     </Dialog>
 
-                    <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569', mb: 1 }}>
-                      Target Dispatch Platforms:
-                    </Typography>
+                    {/* Connect Accounts Settings Modal (Option A: Meta OAuth | Option B: Manual Entry + SMTP) */}
+                    <Dialog
+                      disableEnforceFocus
+                      disableRestoreFocus
+                      open={connectModalOpen}
+                      onClose={() => setConnectModalOpen(false)}
+                      maxWidth="sm"
+                      fullWidth
+                      PaperProps={{ sx: { borderRadius: 2 } }}
+                    >
+                      <DialogTitle sx={{ fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1 }}>
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                          <SettingsIcon sx={{ color: '#30368a' }} />
+                          <Typography variant="h6" sx={{ fontWeight: 800 }}>Connect Marketing, WhatsApp & Email Accounts</Typography>
+                        </Box>
+                        <IconButton size="small" onClick={() => setConnectModalOpen(false)}>
+                          <CloseIcon fontSize="small" />
+                        </IconButton>
+                      </DialogTitle>
+                      <Tabs
+                        value={connectTab}
+                        onChange={(_, val) => setConnectTab(val)}
+                        variant="fullWidth"
+                        sx={{ borderBottom: '1px solid #e2e8f0', px: 2 }}
+                      >
+                        <Tab value="oauth" label="Option A: Meta OAuth" />
+                        <Tab value="manual" label="Option B: Manual Entry & SMTP" />
+                      </Tabs>
+                      <DialogContent sx={{ pt: 2.5 }}>
+                        {connectTab === 'oauth' ? (
+                          <Box sx={{ textAlign: 'center', py: 2 }}>
+                            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                              Connect your company&apos;s Facebook Page and linked Instagram Business account in one click via Meta OAuth. Access tokens are encrypted with AES-256-GCM at rest.
+                            </Typography>
+                            {!integrations.oauthConfigured && (
+                              <Alert severity="info" sx={{ mb: 2, textAlign: 'left' }}>
+                                Meta OAuth App credentials are not configured on this server yet. Switch to <strong>Option B: Manual Entry &amp; SMTP</strong> to paste your Facebook Page ID, Instagram Business ID, and Long-Lived Page Access Token directly.
+                              </Alert>
+                            )}
+                            <Button
+                              variant="contained"
+                              startIcon={startingOAuth ? <CircularProgress size={16} color="inherit" /> : <FacebookIcon />}
+                              onClick={handleStartMetaOAuth}
+                              disabled={startingOAuth}
+                              sx={{ backgroundColor: '#1877f2', textTransform: 'none', fontWeight: 700, px: 3, py: 1.2, '&:hover': { backgroundColor: '#155ec2' } }}
+                            >
+                              {startingOAuth ? 'Launching Meta OAuth...' : 'Connect Facebook Page & Instagram via Meta'}
+                            </Button>
+                          </Box>
+                        ) : (
+                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                            <Alert severity="info" sx={{ py: 0.5 }}>
+                              All access tokens and SMTP passwords are encrypted at rest (AES-256-GCM) and never returned to the browser. Leave token/password blank to keep existing saved secrets.
+                            </Alert>
+
+                            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1877f2', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <span>Facebook Page & Instagram Business</span>
+                              <Box sx={{ display: 'flex', gap: 1 }}>
+                                {integrations.facebook?.connected && !integrations.isDefaultTenant && (
+                                  <Button size="small" color="error" onClick={() => handleDisconnectChannel('facebook')} disabled={savingIntegration}>Disconnect FB</Button>
+                                )}
+                                {integrations.instagram?.connected && !integrations.isDefaultTenant && (
+                                  <Button size="small" color="error" onClick={() => handleDisconnectChannel('instagram')} disabled={savingIntegration}>Disconnect IG</Button>
+                                )}
+                              </Box>
+                            </Typography>
+                            <Grid container spacing={1.5}>
+                              <Grid item xs={12} sm={6}>
+                                <TextField
+                                  fullWidth
+                                  size="small"
+                                  label="Facebook Page ID"
+                                  value={manualForm.facebookPageId}
+                                  onChange={(e) => setManualForm({ ...manualForm, facebookPageId: e.target.value })}
+                                />
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <TextField
+                                  fullWidth
+                                  size="small"
+                                  label="Facebook Page Name"
+                                  placeholder="e.g. Acme Solar SARL"
+                                  value={manualForm.facebookPageName}
+                                  onChange={(e) => setManualForm({ ...manualForm, facebookPageName: e.target.value })}
+                                />
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <TextField
+                                  fullWidth
+                                  size="small"
+                                  label="Instagram Business ID"
+                                  value={manualForm.instagramUserId}
+                                  onChange={(e) => setManualForm({ ...manualForm, instagramUserId: e.target.value })}
+                                />
+                              </Grid>
+                              <Grid item xs={12} sm={6}>
+                                <TextField
+                                  fullWidth
+                                  size="small"
+                                  label="Instagram @username"
+                                  placeholder="e.g. acme.solar"
+                                  value={manualForm.instagramUsername}
+                                  onChange={(e) => setManualForm({ ...manualForm, instagramUsername: e.target.value })}
+                                />
+                              </Grid>
+                              <Grid item xs={12}>
+                                <TextField
+                                  fullWidth
+                                  size="small"
+                                  type="password"
+                                  label="Long-Lived Page Access Token"
+                                  placeholder={integrations.facebook?.connected ? '•••••••• (saved securely — enter new token to replace)' : 'Paste Meta Long-Lived Page Access Token'}
+                                  value={manualForm.pageAccessToken}
+                                  onChange={(e) => setManualForm({ ...manualForm, pageAccessToken: e.target.value })}
+                                />
+                              </Grid>
+                            </Grid>
+
+                            <Divider />
+                            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#128c7e' }}>
+                              WhatsApp Sender Line
+                            </Typography>
+                            <TextField
+                              fullWidth
+                              size="small"
+                              label="Company WhatsApp Sender Phone"
+                              placeholder="e.g. +243 999 000 111"
+                              value={manualForm.whatsappSenderPhone}
+                              onChange={(e) => setManualForm({ ...manualForm, whatsappSenderPhone: e.target.value })}
+                            />
+
+                            <Divider />
+                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                              <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#334155' }}>
+                                Custom Domain Email (SMTP) for Invoices & Quotations
+                              </Typography>
+                              <FormControlLabel
+                                control={
+                                  <Switch
+                                    size="small"
+                                    checked={manualForm.smtpEnabled}
+                                    onChange={(e) => setManualForm({ ...manualForm, smtpEnabled: e.target.checked })}
+                                  />
+                                }
+                                label="Enable"
+                              />
+                            </Box>
+                            {manualForm.smtpEnabled && (
+                              <Grid container spacing={1.5}>
+                                <Grid item xs={12} sm={8}>
+                                  <TextField fullWidth size="small" label="SMTP Host" placeholder="smtp.yourdomain.com" value={manualForm.smtpHost} onChange={(e) => setManualForm({ ...manualForm, smtpHost: e.target.value })} />
+                                </Grid>
+                                <Grid item xs={12} sm={4}>
+                                  <TextField fullWidth size="small" label="Port" value={manualForm.smtpPort} onChange={(e) => setManualForm({ ...manualForm, smtpPort: e.target.value })} />
+                                </Grid>
+                                <Grid item xs={12} sm={6}>
+                                  <TextField fullWidth size="small" label="SMTP Username" value={manualForm.smtpUser} onChange={(e) => setManualForm({ ...manualForm, smtpUser: e.target.value })} />
+                                </Grid>
+                                <Grid item xs={12} sm={6}>
+                                  <TextField fullWidth size="small" type="password" label="SMTP Password" placeholder={integrations.smtp?.hasPassword ? '•••••••• (saved)' : 'App password'} value={manualForm.smtpPass} onChange={(e) => setManualForm({ ...manualForm, smtpPass: e.target.value })} />
+                                </Grid>
+                                <Grid item xs={12} sm={6}>
+                                  <TextField fullWidth size="small" label="From Name" value={manualForm.smtpFromName} onChange={(e) => setManualForm({ ...manualForm, smtpFromName: e.target.value })} />
+                                </Grid>
+                                <Grid item xs={12} sm={6}>
+                                  <TextField fullWidth size="small" label="From Email" value={manualForm.smtpFromEmail} onChange={(e) => setManualForm({ ...manualForm, smtpFromEmail: e.target.value })} />
+                                </Grid>
+                              </Grid>
+                            )}
+                          </Box>
+                        )}
+                      </DialogContent>
+                      <DialogActions sx={{ px: 3, pb: 2 }}>
+                        <Button onClick={() => setConnectModalOpen(false)} disabled={savingIntegration}>Close</Button>
+                        {connectTab === 'manual' && (
+                          <Button
+                            variant="contained"
+                            onClick={handleSaveManualIntegrations}
+                            disabled={savingIntegration}
+                            sx={{ backgroundColor: '#30368a', '&:hover': { backgroundColor: '#202a5a' } }}
+                          >
+                            {savingIntegration ? 'Saving...' : 'Save Connected Accounts'}
+                          </Button>
+                        )}
+                      </DialogActions>
+                    </Dialog>
+
+                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1, flexWrap: 'wrap', gap: 1 }}>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569' }}>
+                        Target Dispatch Platforms:
+                      </Typography>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<LinkIcon fontSize="small" />}
+                        onClick={() => setConnectModalOpen(true)}
+                        sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                      >
+                        Connect Accounts
+                      </Button>
+                    </Box>
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, mb: 3 }}>
                       <FormControlLabel
                         control={
                           <Checkbox
                             checked={targetPlatforms.facebook}
                             onChange={(e) => setTargetPlatforms({ ...targetPlatforms, facebook: e.target.checked })}
-                            disabled={loadingPreview || loadingPublish}
+                            disabled={loadingPreview || loadingPublish || !integrations.facebook?.connected}
                             sx={{ color: '#1877f2', '&.Mui-checked': { color: '#1877f2' } }}
                           />
                         }
                         label={
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                             <FacebookIcon sx={{ color: '#1877f2' }} />
-                            <Typography sx={{ fontWeight: 500 }}>Facebook Page (GG SARL)</Typography>
+                            <Typography sx={{ fontWeight: 500 }}>
+                              {integrations.facebook?.connected
+                                ? `Facebook Page (${integrations.facebook.pageName || integrations.facebook.pageId})`
+                                : 'Facebook Page'}
+                            </Typography>
+                            {integrations.facebook?.connected ? (
+                              <Chip label="Connected" size="small" sx={{ height: 18, fontSize: '0.65rem', backgroundColor: '#ecfdf5', color: '#047857', fontWeight: 600 }} />
+                            ) : (
+                              <Chip
+                                clickable
+                                onClick={(e) => { e.preventDefault(); setConnectModalOpen(true); }}
+                                label="Connect Account"
+                                size="small"
+                                sx={{ height: 20, fontSize: '0.68rem', backgroundColor: '#eff6ff', color: '#1d4ed8', fontWeight: 700, border: '1px solid #bfdbfe' }}
+                              />
+                            )}
                           </Box>
                         }
                       />
@@ -1252,29 +1634,49 @@ function MarketingViewAdmin() {
                         label={
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, flexWrap: 'wrap' }}>
                             <WhatsAppIcon sx={{ color: '#25d366' }} />
-                            <Typography sx={{ fontWeight: 500 }}>WhatsApp Direct Message</Typography>
-                            <Chip
-                              clickable
-                              onClick={() => setOpenCloudQrDialog(true)}
-                              label={
-                                cloudWaStatus.isReady
-                                  ? `● Cloud Master: Connected`
-                                  : cloudWaStatus.status === 'QR_READY'
-                                  ? `● Cloud Master: Scan QR to Link`
-                                  : cloudWaStatus.status === 'CONNECTING'
-                                  ? `● Cloud Master: Connecting...`
-                                  : `● Cloud Master: Offline (Click to Link)`
-                              }
-                              sx={{
-                                fontWeight: 700,
-                                fontSize: '0.68rem',
-                                cursor: 'pointer',
-                                bgcolor: cloudWaStatus.isReady ? '#dcfce7' : (cloudWaStatus.status === 'QR_READY' ? '#fef3c7' : '#fee2e2'),
-                                color: cloudWaStatus.isReady ? '#15803d' : (cloudWaStatus.status === 'QR_READY' ? '#b45309' : '#b91c1c'),
-                                border: '1px solid',
-                                borderColor: cloudWaStatus.isReady ? '#86efac' : (cloudWaStatus.status === 'QR_READY' ? '#fcd34d' : '#fca5a5')
-                              }}
-                            />
+                            <Typography sx={{ fontWeight: 500 }}>
+                              {selfWhatsappNumber ? `WhatsApp (${selfWhatsappNumber})` : 'WhatsApp Direct Message'}
+                            </Typography>
+                            {integrations.isDefaultTenant ? (
+                              <Chip
+                                clickable
+                                onClick={() => setOpenCloudQrDialog(true)}
+                                label={
+                                  cloudWaStatus.isReady
+                                    ? `● Cloud Master: Connected`
+                                    : cloudWaStatus.status === 'QR_READY'
+                                    ? `● Cloud Master: Scan QR to Link`
+                                    : cloudWaStatus.status === 'CONNECTING'
+                                    ? `● Cloud Master: Connecting...`
+                                    : `● Cloud Master: Offline (Click to Link)`
+                                }
+                                sx={{
+                                  fontWeight: 700,
+                                  fontSize: '0.68rem',
+                                  cursor: 'pointer',
+                                  bgcolor: cloudWaStatus.isReady ? '#dcfce7' : (cloudWaStatus.status === 'QR_READY' ? '#fef3c7' : '#fee2e2'),
+                                  color: cloudWaStatus.isReady ? '#15803d' : (cloudWaStatus.status === 'QR_READY' ? '#b45309' : '#b91c1c'),
+                                  border: '1px solid',
+                                  borderColor: cloudWaStatus.isReady ? '#86efac' : (cloudWaStatus.status === 'QR_READY' ? '#fcd34d' : '#fca5a5')
+                                }}
+                              />
+                            ) : (
+                              <Chip
+                                clickable
+                                onClick={(e) => { e.preventDefault(); setConnectModalOpen(true); }}
+                                label={selfWhatsappNumber ? 'wa.me Ready' : 'Connect Account'}
+                                size="small"
+                                sx={{
+                                  height: 20,
+                                  fontSize: '0.68rem',
+                                  fontWeight: 700,
+                                  bgcolor: selfWhatsappNumber ? '#ecfdf5' : '#fef3c7',
+                                  color: selfWhatsappNumber ? '#047857' : '#92400e',
+                                  border: '1px solid',
+                                  borderColor: selfWhatsappNumber ? '#a7f3d0' : '#fde68a'
+                                }}
+                              />
+                            )}
                           </Box>
                         }
                       />
@@ -1283,15 +1685,29 @@ function MarketingViewAdmin() {
                           <Checkbox
                             checked={targetPlatforms.instagram}
                             onChange={(e) => setTargetPlatforms({ ...targetPlatforms, instagram: e.target.checked })}
-                            disabled={loadingPreview || loadingPublish}
+                            disabled={loadingPreview || loadingPublish || !integrations.instagram?.connected}
                             sx={{ color: '#e1306c', '&.Mui-checked': { color: '#e1306c' } }}
                           />
                         }
                         label={
                           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
                             <InstagramIcon sx={{ color: '#e1306c' }} />
-                            <Typography sx={{ fontWeight: 500 }}>Instagram Feed (@globalgate.sarl)</Typography>
-                            <Chip label="Ready" size="small" sx={{ height: 18, fontSize: '0.65rem', backgroundColor: '#ecfdf5', color: '#047857', fontWeight: 600 }} />
+                            <Typography sx={{ fontWeight: 500 }}>
+                              {integrations.instagram?.connected
+                                ? `Instagram Feed (@${String(integrations.instagram.username || integrations.instagram.igUserId).replace(/^@/, '')})`
+                                : 'Instagram Feed'}
+                            </Typography>
+                            {integrations.instagram?.connected ? (
+                              <Chip label="Connected" size="small" sx={{ height: 18, fontSize: '0.65rem', backgroundColor: '#ecfdf5', color: '#047857', fontWeight: 600 }} />
+                            ) : (
+                              <Chip
+                                clickable
+                                onClick={(e) => { e.preventDefault(); setConnectModalOpen(true); }}
+                                label="Connect Account"
+                                size="small"
+                                sx={{ height: 20, fontSize: '0.68rem', backgroundColor: '#fdf2f8', color: '#be185d', fontWeight: 700, border: '1px solid #fbcfe8' }}
+                              />
+                            )}
                           </Box>
                         }
                       />

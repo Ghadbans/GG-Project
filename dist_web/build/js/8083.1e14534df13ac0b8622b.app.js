@@ -127,6 +127,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 3289
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5"
+}), 'Link');
+
+/***/ },
+
 /***/ 3445
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -164,6 +184,26 @@ var _jsxRuntime = __webpack_require__(74848);
 var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
   d: "M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 5.89L2 10.69l4.05-4.05c.47-.47 1.15-.68 1.81-.55zM11.17 17s3.74-1.55 5.89-3.7c5.4-5.4 4.5-9.62 4.21-10.57-.95-.3-5.17-1.19-10.57 4.21C8.55 9.09 7 12.83 7 12.83zm6.48-2.19c-2.29 2.04-5.58 3.44-5.89 3.57L13.31 22l4.05-4.05c.47-.47.68-1.15.55-1.81zM9 18c0 .83-.34 1.58-.88 2.12C6.94 21.3 2 22 2 22s.7-4.94 1.88-6.12C4.42 15.34 5.17 15 6 15c1.66 0 3 1.34 3 3m4-9c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2"
 }), 'RocketLaunch');
+
+/***/ },
+
+/***/ 20448
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"
+}), 'Settings');
 
 /***/ },
 
@@ -6020,6 +6060,12 @@ var Tooltip = __webpack_require__(56655);
 var DialogContent = __webpack_require__(22477);
 // EXTERNAL MODULE: ./node_modules/@mui/material/DialogActions/DialogActions.js + 1 modules
 var DialogActions = __webpack_require__(58763);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tabs/Tabs.js + 6 modules
+var Tabs = __webpack_require__(17532);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tab/Tab.js + 1 modules
+var Tab = __webpack_require__(10423);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Switch/Switch.js
+var Switch = __webpack_require__(72205);
 // EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
 var AppBar = __webpack_require__(89828);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
@@ -6062,6 +6108,10 @@ var Close = __webpack_require__(39781);
 var RocketLaunch = __webpack_require__(80242);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/QrCode2.js
 var QrCode2 = __webpack_require__(3445);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Settings.js
+var Settings = __webpack_require__(20448);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Link.js
+var Link = __webpack_require__(3289);
 // EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
 var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./node_modules/react-toastify/dist/react-toastify.esm.mjs
@@ -6101,6 +6151,8 @@ function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
+
+
 
 
 
@@ -6191,7 +6243,7 @@ var MarketingViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.A
   };
 });
 function MarketingViewAdmin() {
-  var _user$data5, _user$data0, _user$data1, _result$copy, _result$copy2, _result$copy3, _result$copy4, _result$copy5, _result$copy6, _result$copy10, _result$copy11, _result$copy12, _result$copy13, _result$copy14, _result$copy15, _result$copy16, _result$copy17;
+  var _integrations$whatsap, _user$data5, _user$data0, _user$data1, _integrations$faceboo, _integrations$instagr, _integrations$faceboo2, _integrations$smtp, _integrations$faceboo3, _integrations$faceboo4, _integrations$faceboo5, _integrations$instagr2, _integrations$instagr3, _integrations$instagr4, _result$copy, _result$copy2, _result$copy3, _result$copy4, _result$copy5, _result$copy6, _result$copy10, _result$copy11, _result$copy12, _result$copy13, _result$copy14, _result$copy15, _result$copy16, _result$copy17;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -6268,70 +6320,307 @@ function MarketingViewAdmin() {
     errorMessage = _useState30[0],
     setErrorMessage = _useState30[1];
 
-  // WhatsApp recipients (saved customer selection list)
-  var SELF_NUMBER = '+243827722222';
-  var _useState31 = (0,react.useState)([]),
+  // Rule 229 (SaaS Phase 2A): Per-tenant social, WhatsApp & SMTP integrations (never falls back to GG credentials for other tenants)
+  var _useState31 = (0,react.useState)({
+      tenantId: '',
+      isDefaultTenant: false,
+      facebook: {
+        connected: false,
+        pageId: '',
+        pageName: '',
+        source: 'none'
+      },
+      instagram: {
+        connected: false,
+        igUserId: '',
+        username: '',
+        source: 'none'
+      },
+      whatsapp: {
+        connected: false,
+        senderPhone: '',
+        sessionKey: '',
+        source: 'none'
+      },
+      smtp: {
+        enabled: false,
+        host: '',
+        port: 587,
+        secure: false,
+        user: '',
+        fromName: '',
+        fromEmail: '',
+        replyToEmail: '',
+        hasPassword: false
+      },
+      oauthConfigured: false
+    }),
     _useState32 = _slicedToArray(_useState31, 2),
-    customers = _useState32[0],
-    setCustomers = _useState32[1];
-  var _useState33 = (0,react.useState)([]),
+    integrations = _useState32[0],
+    setIntegrations = _useState32[1];
+  var _useState33 = (0,react.useState)(false),
     _useState34 = _slicedToArray(_useState33, 2),
-    savedRecipientIds = _useState34[0],
-    setSavedRecipientIds = _useState34[1];
-  var _useState35 = (0,react.useState)(true),
+    connectModalOpen = _useState34[0],
+    setConnectModalOpen = _useState34[1];
+  var _useState35 = (0,react.useState)('oauth'),
     _useState36 = _slicedToArray(_useState35, 2),
-    includeSavedList = _useState36[0],
-    setIncludeSavedList = _useState36[1];
+    connectTab = _useState36[0],
+    setConnectTab = _useState36[1]; // 'oauth' | 'manual'
   var _useState37 = (0,react.useState)(false),
     _useState38 = _slicedToArray(_useState37, 2),
-    pickerOpen = _useState38[0],
-    setPickerOpen = _useState38[1];
-  var _useState39 = (0,react.useState)([]),
+    savingIntegration = _useState38[0],
+    setSavingIntegration = _useState38[1];
+  var _useState39 = (0,react.useState)(false),
     _useState40 = _slicedToArray(_useState39, 2),
-    pickerSelection = _useState40[0],
-    setPickerSelection = _useState40[1];
-  var _useState41 = (0,react.useState)(''),
+    startingOAuth = _useState40[0],
+    setStartingOAuth = _useState40[1];
+  var _useState41 = (0,react.useState)({
+      facebookPageId: '',
+      facebookPageName: '',
+      instagramUserId: '',
+      instagramUsername: '',
+      pageAccessToken: '',
+      whatsappSenderPhone: '',
+      smtpEnabled: false,
+      smtpHost: '',
+      smtpPort: '587',
+      smtpSecure: false,
+      smtpUser: '',
+      smtpPass: '',
+      smtpFromName: '',
+      smtpFromEmail: '',
+      smtpReplyToEmail: ''
+    }),
     _useState42 = _slicedToArray(_useState41, 2),
-    pickerSearch = _useState42[0],
-    setPickerSearch = _useState42[1];
-  var _useState43 = (0,react.useState)('withPhone'),
+    manualForm = _useState42[0],
+    setManualForm = _useState42[1];
+
+  // WhatsApp recipients (saved customer selection list)
+  var selfWhatsappNumber = (integrations === null || integrations === void 0 || (_integrations$whatsap = integrations.whatsapp) === null || _integrations$whatsap === void 0 ? void 0 : _integrations$whatsap.senderPhone) || '';
+  var _useState43 = (0,react.useState)([]),
     _useState44 = _slicedToArray(_useState43, 2),
-    pickerTab = _useState44[0],
-    setPickerTab = _useState44[1]; // 'withPhone' | 'all' | 'selected'
-  var _useState45 = (0,react.useState)(false),
+    customers = _useState44[0],
+    setCustomers = _useState44[1];
+  var _useState45 = (0,react.useState)([]),
     _useState46 = _slicedToArray(_useState45, 2),
-    savingList = _useState46[0],
-    setSavingList = _useState46[1];
-  var _useState47 = (0,react.useState)(false),
+    savedRecipientIds = _useState46[0],
+    setSavedRecipientIds = _useState46[1];
+  var _useState47 = (0,react.useState)(true),
     _useState48 = _slicedToArray(_useState47, 2),
-    refreshingCustomers = _useState48[0],
-    setRefreshingCustomers = _useState48[1];
+    includeSavedList = _useState48[0],
+    setIncludeSavedList = _useState48[1];
+  var _useState49 = (0,react.useState)(false),
+    _useState50 = _slicedToArray(_useState49, 2),
+    pickerOpen = _useState50[0],
+    setPickerOpen = _useState50[1];
+  var _useState51 = (0,react.useState)([]),
+    _useState52 = _slicedToArray(_useState51, 2),
+    pickerSelection = _useState52[0],
+    setPickerSelection = _useState52[1];
+  var _useState53 = (0,react.useState)(''),
+    _useState54 = _slicedToArray(_useState53, 2),
+    pickerSearch = _useState54[0],
+    setPickerSearch = _useState54[1];
+  var _useState55 = (0,react.useState)('withPhone'),
+    _useState56 = _slicedToArray(_useState55, 2),
+    pickerTab = _useState56[0],
+    setPickerTab = _useState56[1]; // 'withPhone' | 'all' | 'selected'
+  var _useState57 = (0,react.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    savingList = _useState58[0],
+    setSavingList = _useState58[1];
+  var _useState59 = (0,react.useState)(false),
+    _useState60 = _slicedToArray(_useState59, 2),
+    refreshingCustomers = _useState60[0],
+    setRefreshingCustomers = _useState60[1];
 
   // 24/7 Cloud WhatsApp Master status (Shared with Invoice module)
-  var _useState49 = (0,react.useState)({
-      status: 'CONNECTING',
-      phone: '+243 827 722 222',
-      name: 'Global Gate S.A.R.L',
+  var _useState61 = (0,react.useState)({
+      status: 'DISCONNECTED',
+      phone: '',
+      name: '',
       qrCode: null,
       isReady: false
     }),
-    _useState50 = _slicedToArray(_useState49, 2),
-    cloudWaStatus = _useState50[0],
-    setCloudWaStatus = _useState50[1];
-  var _useState51 = (0,react.useState)(false),
-    _useState52 = _slicedToArray(_useState51, 2),
-    openCloudQrDialog = _useState52[0],
-    setOpenCloudQrDialog = _useState52[1];
-  var _useState53 = (0,react.useState)(false),
-    _useState54 = _slicedToArray(_useState53, 2),
-    reconnectingCloudWa = _useState54[0],
-    setReconnectingCloudWa = _useState54[1];
-  var fetchCloudWaStatus = /*#__PURE__*/function () {
+    _useState62 = _slicedToArray(_useState61, 2),
+    cloudWaStatus = _useState62[0],
+    setCloudWaStatus = _useState62[1];
+  var _useState63 = (0,react.useState)(false),
+    _useState64 = _slicedToArray(_useState63, 2),
+    openCloudQrDialog = _useState64[0],
+    setOpenCloudQrDialog = _useState64[1];
+  var _useState65 = (0,react.useState)(false),
+    _useState66 = _slicedToArray(_useState65, 2),
+    reconnectingCloudWa = _useState66[0],
+    setReconnectingCloudWa = _useState66[1];
+  var fetchIntegrations = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       try {
         var _res$data;
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/marketing/integrations"));
+        var data = res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.integrations;
+        if (data) {
+          setIntegrations(data);
+          setManualForm(prev => {
+            var _data$facebook, _data$facebook2, _data$instagram, _data$instagram2, _data$whatsapp, _data$smtp, _data$smtp2, _data$smtp3, _data$smtp4, _data$smtp5, _data$smtp6, _data$smtp7, _data$smtp8;
+            return _objectSpread(_objectSpread({}, prev), {}, {
+              facebookPageId: ((_data$facebook = data.facebook) === null || _data$facebook === void 0 ? void 0 : _data$facebook.pageId) || '',
+              facebookPageName: ((_data$facebook2 = data.facebook) === null || _data$facebook2 === void 0 ? void 0 : _data$facebook2.pageName) || '',
+              instagramUserId: ((_data$instagram = data.instagram) === null || _data$instagram === void 0 ? void 0 : _data$instagram.igUserId) || '',
+              instagramUsername: ((_data$instagram2 = data.instagram) === null || _data$instagram2 === void 0 ? void 0 : _data$instagram2.username) || '',
+              pageAccessToken: '',
+              whatsappSenderPhone: ((_data$whatsapp = data.whatsapp) === null || _data$whatsapp === void 0 ? void 0 : _data$whatsapp.senderPhone) || '',
+              smtpEnabled: Boolean((_data$smtp = data.smtp) === null || _data$smtp === void 0 ? void 0 : _data$smtp.enabled),
+              smtpHost: ((_data$smtp2 = data.smtp) === null || _data$smtp2 === void 0 ? void 0 : _data$smtp2.host) || '',
+              smtpPort: String(((_data$smtp3 = data.smtp) === null || _data$smtp3 === void 0 ? void 0 : _data$smtp3.port) || 587),
+              smtpSecure: Boolean((_data$smtp4 = data.smtp) === null || _data$smtp4 === void 0 ? void 0 : _data$smtp4.secure),
+              smtpUser: ((_data$smtp5 = data.smtp) === null || _data$smtp5 === void 0 ? void 0 : _data$smtp5.user) || '',
+              smtpPass: '',
+              smtpFromName: ((_data$smtp6 = data.smtp) === null || _data$smtp6 === void 0 ? void 0 : _data$smtp6.fromName) || '',
+              smtpFromEmail: ((_data$smtp7 = data.smtp) === null || _data$smtp7 === void 0 ? void 0 : _data$smtp7.fromEmail) || '',
+              smtpReplyToEmail: ((_data$smtp8 = data.smtp) === null || _data$smtp8 === void 0 ? void 0 : _data$smtp8.replyToEmail) || ''
+            });
+          });
+          // Uncheck unconnected social platforms for non-default tenants
+          if (!data.isDefaultTenant) {
+            setTargetPlatforms(prev => {
+              var _data$facebook3, _data$instagram3;
+              return _objectSpread(_objectSpread({}, prev), {}, {
+                facebook: Boolean((_data$facebook3 = data.facebook) === null || _data$facebook3 === void 0 ? void 0 : _data$facebook3.connected),
+                instagram: Boolean((_data$instagram3 = data.instagram) === null || _data$instagram3 === void 0 ? void 0 : _data$instagram3.connected)
+              });
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('[Marketing] Integrations fetch warning:', (err === null || err === void 0 ? void 0 : err.message) || err);
+      }
+    });
+    return function fetchIntegrations() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  (0,react.useEffect)(() => {
+    fetchIntegrations();
+    var onOAuthMessage = event => {
+      var _event$data;
+      if ((event === null || event === void 0 || (_event$data = event.data) === null || _event$data === void 0 ? void 0 : _event$data.type) === 'META_OAUTH_CONNECTED') {
+        react_toastify_esm/* toast */.oR.success('Facebook & Instagram accounts connected!');
+        fetchIntegrations();
+        setConnectModalOpen(false);
+      }
+    };
+    window.addEventListener('message', onOAuthMessage);
+    return () => window.removeEventListener('message', onOAuthMessage);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  var handleStartMetaOAuth = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* () {
+      setStartingOAuth(true);
+      try {
+        var _res$data2, _res$data3;
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/marketing/oauth/meta/start"));
+        if (res !== null && res !== void 0 && (_res$data2 = res.data) !== null && _res$data2 !== void 0 && _res$data2.success && res !== null && res !== void 0 && (_res$data3 = res.data) !== null && _res$data3 !== void 0 && _res$data3.authUrl) {
+          window.open(res.data.authUrl, 'MetaOAuthPopup', 'width=640,height=720');
+        } else {
+          var _res$data4;
+          react_toastify_esm/* toast */.oR.info((res === null || res === void 0 || (_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.error) || 'Meta OAuth is not configured on this server. Use Manual Entry tab instead.');
+          setConnectTab('manual');
+        }
+      } catch (err) {
+        var _err$response;
+        react_toastify_esm/* toast */.oR.info(((_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || 'Meta OAuth is not configured on this server. Use Manual Entry tab instead.');
+        setConnectTab('manual');
+      } finally {
+        setStartingOAuth(false);
+      }
+    });
+    return function handleStartMetaOAuth() {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var handleSaveManualIntegrations = /*#__PURE__*/function () {
+    var _ref5 = _asyncToGenerator(function* () {
+      setSavingIntegration(true);
+      try {
+        var _res$data5, _res$data6;
+        var payload = {
+          facebook: {
+            pageId: manualForm.facebookPageId.trim(),
+            pageName: manualForm.facebookPageName.trim(),
+            accessToken: manualForm.pageAccessToken.trim() || undefined
+          },
+          instagram: {
+            igUserId: manualForm.instagramUserId.trim(),
+            username: manualForm.instagramUsername.trim().replace(/^@/, ''),
+            accessToken: manualForm.pageAccessToken.trim() || undefined
+          },
+          whatsapp: {
+            senderPhone: manualForm.whatsappSenderPhone.trim()
+          },
+          smtpConfig: {
+            enabled: Boolean(manualForm.smtpEnabled),
+            host: manualForm.smtpHost.trim(),
+            port: Number(manualForm.smtpPort) || 587,
+            secure: Boolean(manualForm.smtpSecure),
+            user: manualForm.smtpUser.trim(),
+            pass: manualForm.smtpPass || undefined,
+            fromName: manualForm.smtpFromName.trim(),
+            fromEmail: manualForm.smtpFromEmail.trim(),
+            replyToEmail: manualForm.smtpReplyToEmail.trim()
+          }
+        };
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/marketing/integrations/manual"), payload);
+        if (res !== null && res !== void 0 && (_res$data5 = res.data) !== null && _res$data5 !== void 0 && _res$data5.success && res !== null && res !== void 0 && (_res$data6 = res.data) !== null && _res$data6 !== void 0 && _res$data6.integrations) {
+          setIntegrations(res.data.integrations);
+          setManualForm(prev => _objectSpread(_objectSpread({}, prev), {}, {
+            pageAccessToken: '',
+            smtpPass: ''
+          }));
+          react_toastify_esm/* toast */.oR.success('Connected accounts & integration settings saved securely.');
+          setConnectModalOpen(false);
+        }
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error(((_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.error) || 'Failed to save integration settings.');
+      } finally {
+        setSavingIntegration(false);
+      }
+    });
+    return function handleSaveManualIntegrations() {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  var handleDisconnectChannel = /*#__PURE__*/function () {
+    var _ref6 = _asyncToGenerator(function* (channel) {
+      setSavingIntegration(true);
+      try {
+        var _res$data7, _res$data8, _res$data9;
+        var res = yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/marketing/integrations/manual"), {
+          disconnect: channel
+        });
+        var updated = (res === null || res === void 0 || (_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.integrations) || (res === null || res === void 0 || (_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.data);
+        if (res !== null && res !== void 0 && (_res$data9 = res.data) !== null && _res$data9 !== void 0 && _res$data9.success && updated) {
+          setIntegrations(updated);
+          react_toastify_esm/* toast */.oR.info("".concat(channel.charAt(0).toUpperCase() + channel.slice(1), " account disconnected."));
+        }
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error(((_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.error) || "Failed to disconnect ".concat(channel, "."));
+      } finally {
+        setSavingIntegration(false);
+      }
+    });
+    return function handleDisconnectChannel(_x) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+  var fetchCloudWaStatus = /*#__PURE__*/function () {
+    var _ref7 = _asyncToGenerator(function* () {
+      try {
+        var _res$data0;
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/cloud-status")).catch(() => axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/invoice-whatsapp/cloud-status")));
-        if (res !== null && res !== void 0 && (_res$data = res.data) !== null && _res$data !== void 0 && _res$data.success) {
+        if (res !== null && res !== void 0 && (_res$data0 = res.data) !== null && _res$data0 !== void 0 && _res$data0.success) {
           setCloudWaStatus(res.data);
         }
       } catch (err) {
@@ -6339,7 +6628,7 @@ function MarketingViewAdmin() {
       }
     });
     return function fetchCloudWaStatus() {
-      return _ref3.apply(this, arguments);
+      return _ref7.apply(this, arguments);
     };
   }();
   (0,react.useEffect)(() => {
@@ -6348,12 +6637,12 @@ function MarketingViewAdmin() {
     return () => clearInterval(interval);
   }, [openCloudQrDialog]);
   var handleCloudWaReconnect = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* () {
+    var _ref8 = _asyncToGenerator(function* () {
       setReconnectingCloudWa(true);
       try {
-        var _res$data2;
+        var _res$data1;
         var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/cloud-reconnect")).catch(() => axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/invoice-whatsapp/cloud-reconnect")));
-        if (res !== null && res !== void 0 && (_res$data2 = res.data) !== null && _res$data2 !== void 0 && _res$data2.success) {
+        if (res !== null && res !== void 0 && (_res$data1 = res.data) !== null && _res$data1 !== void 0 && _res$data1.success) {
           setCloudWaStatus(res.data);
           react_toastify_esm/* toast */.oR.info('Cloud WhatsApp reconnect requested. If QR code appears, scan it with your phone.');
         }
@@ -6364,13 +6653,13 @@ function MarketingViewAdmin() {
       }
     });
     return function handleCloudWaReconnect() {
-      return _ref4.apply(this, arguments);
+      return _ref8.apply(this, arguments);
     };
   }();
 
   // Convert SVG flyer preview to PNG data URL for WhatsApp & Facebook raster compatibility
   var convertSvgToPngDataUrl = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* (dataUrl) {
+    var _ref9 = _asyncToGenerator(function* (dataUrl) {
       if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/svg+xml')) return dataUrl;
       return new Promise(resolve => {
         var img = new Image();
@@ -6393,8 +6682,8 @@ function MarketingViewAdmin() {
         img.src = dataUrl;
       });
     });
-    return function convertSvgToPngDataUrl(_x) {
-      return _ref5.apply(this, arguments);
+    return function convertSvgToPngDataUrl(_x2) {
+      return _ref9.apply(this, arguments);
     };
   }();
   var getCustomerPhone = c => {
@@ -6417,12 +6706,12 @@ function MarketingViewAdmin() {
   var customersWithPhone = (0,react.useMemo)(() => (customers || []).filter(c => Boolean(getCustomerPhone(c))), [customers]);
   var savedRecipients = (0,react.useMemo)(() => customersWithPhone.filter(c => savedRecipientIds.includes(String(c._id))), [customersWithPhone, savedRecipientIds]);
   var reloadCustomers = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(function* () {
+    var _ref0 = _asyncToGenerator(function* () {
       setRefreshingCustomers(true);
       try {
-        var _res$data3;
+        var _res$data10;
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/customer?_t=").concat(Date.now()));
-        var list = ((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) || [];
+        var list = ((_res$data10 = res.data) === null || _res$data10 === void 0 ? void 0 : _res$data10.data) || [];
         setCustomers(list);
         react_toastify_esm/* toast */.oR.success("Refreshed ".concat(list.length, " customers from database."));
       } catch (err) {
@@ -6433,7 +6722,7 @@ function MarketingViewAdmin() {
       }
     });
     return function reloadCustomers() {
-      return _ref6.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
   var pickerFiltered = (0,react.useMemo)(() => {
@@ -6486,7 +6775,7 @@ function MarketingViewAdmin() {
     setPickerSelection(prev => prev.includes(sid) ? prev.filter(x => x !== sid) : [...prev, sid]);
   };
   var saveRecipientList = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(function* () {
+    var _ref1 = _asyncToGenerator(function* () {
       setSavingList(true);
       try {
         var _user$data3;
@@ -6502,22 +6791,23 @@ function MarketingViewAdmin() {
         setPickerOpen(false);
         react_toastify_esm/* toast */.oR.success("WhatsApp recipients list saved (".concat(ids.length, " customers)."));
       } catch (err) {
-        var _err$response;
+        var _err$response4;
         console.error('Save recipients failed:', err);
-        react_toastify_esm/* toast */.oR.error(((_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || 'Failed to save recipients list.');
+        react_toastify_esm/* toast */.oR.error(((_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.error) || 'Failed to save recipients list.');
       } finally {
         setSavingList(false);
       }
     });
     return function saveRecipientList() {
-      return _ref7.apply(this, arguments);
+      return _ref1.apply(this, arguments);
     };
   }();
 
-  // Builds the comma separated WhatsApp recipients: Global Gate number ALWAYS first.
+  // Builds the comma separated WhatsApp recipients: company sender number first if configured.
   var buildWhatsappNumbers = () => {
     if (!targetPlatforms.whatsapp) return '';
-    var list = [SELF_NUMBER];
+    var list = [];
+    if (selfWhatsappNumber) list.push(selfWhatsappNumber.replace(/\s+/g, ''));
     if (whatsappNumber.trim()) list.push(whatsappNumber.trim());
     if (includeSavedList) savedRecipients.forEach(c => list.push(getCustomerPhone(c)));
     return list.join(',');
@@ -6551,18 +6841,18 @@ function MarketingViewAdmin() {
   };
 
   // Access Permission Verification
-  var _useState55 = (0,react.useState)(true),
-    _useState56 = _slicedToArray(_useState55, 2),
-    hasAccess = _useState56[0],
-    setHasAccess = _useState56[1];
-  var _useState57 = (0,react.useState)(true),
-    _useState58 = _slicedToArray(_useState57, 2),
-    loadingPermission = _useState58[0],
-    setLoadingPermission = _useState58[1];
+  var _useState67 = (0,react.useState)(true),
+    _useState68 = _slicedToArray(_useState67, 2),
+    hasAccess = _useState68[0],
+    setHasAccess = _useState68[1];
+  var _useState69 = (0,react.useState)(true),
+    _useState70 = _slicedToArray(_useState69, 2),
+    loadingPermission = _useState70[0],
+    setLoadingPermission = _useState70[1];
   (0,react.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUserAndAccess = /*#__PURE__*/function () {
-      var _ref8 = _asyncToGenerator(function* () {
+      var _ref10 = _asyncToGenerator(function* () {
         if (!storesUserId) {
           navigate('/');
           return;
@@ -6602,7 +6892,7 @@ function MarketingViewAdmin() {
         }
       });
       return function fetchUserAndAccess() {
-        return _ref8.apply(this, arguments);
+        return _ref10.apply(this, arguments);
       };
     }();
     fetchUserAndAccess();
@@ -6646,7 +6936,7 @@ function MarketingViewAdmin() {
     navigate('/');
   };
   var handleGeneratePreview = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(function* (e) {
+    var _ref12 = _asyncToGenerator(function* (e) {
       var _user$data6, _user$data7;
       if (e && e.preventDefault) e.preventDefault();
       if (!brief.trim()) {
@@ -6725,21 +7015,21 @@ function MarketingViewAdmin() {
           if (resData) setResult(resData);
         }
       } catch (err) {
-        var _err$response2;
+        var _err$response5;
         console.error('Marketing preview failed:', err);
-        var serverErr = ((_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.error) || err.message || 'Failed to generate flyer preview.';
+        var serverErr = ((_err$response5 = err.response) === null || _err$response5 === void 0 || (_err$response5 = _err$response5.data) === null || _err$response5 === void 0 ? void 0 : _err$response5.error) || err.message || 'Failed to generate flyer preview.';
         setErrorMessage(serverErr);
         react_toastify_esm/* toast */.oR.error(serverErr);
       } finally {
         setLoadingPreview(false);
       }
     });
-    return function handleGeneratePreview(_x2) {
-      return _ref0.apply(this, arguments);
+    return function handleGeneratePreview(_x3) {
+      return _ref12.apply(this, arguments);
     };
   }();
   var handleApproveAndPublish = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* () {
+    var _ref13 = _asyncToGenerator(function* () {
       var _user$data8, _user$data9;
       if (!targetPlatforms.facebook && !targetPlatforms.whatsapp && !targetPlatforms.instagram) {
         react_toastify_esm/* toast */.oR.warning('Please select at least one target dispatch platform.');
@@ -6851,9 +7141,9 @@ function MarketingViewAdmin() {
           if (resData) setResult(resData);
         }
       } catch (err) {
-        var _err$response3;
+        var _err$response6;
         console.error('Marketing publish failed:', err);
-        var serverErr = ((_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.error) || err.message || 'Failed to connect to marketing agent.';
+        var serverErr = ((_err$response6 = err.response) === null || _err$response6 === void 0 || (_err$response6 = _err$response6.data) === null || _err$response6 === void 0 ? void 0 : _err$response6.error) || err.message || 'Failed to connect to marketing agent.';
         setErrorMessage(serverErr);
         react_toastify_esm/* toast */.oR.error(serverErr);
       } finally {
@@ -6861,7 +7151,7 @@ function MarketingViewAdmin() {
       }
     });
     return function handleApproveAndPublish() {
-      return _ref1.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   if (loadingPermission) {
@@ -7299,7 +7589,7 @@ function MarketingViewAdmin() {
       display: 'block',
       mb: 1
     }
-  }, "The flyer is ALWAYS sent to Global Gate (+243 827 722 222 - \"Message yourself\"). Optionally add one more number below and/or include your saved customers list. Messages go out one by one with a random 8-20 second pause (safety limit: ", 50, " external messages per day)."), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+  }, selfWhatsappNumber ? "The flyer is sent via your connected WhatsApp line (".concat(selfWhatsappNumber, "). Optionally add one more number below and/or include your saved customers list. Messages go out one by one with a random 8-20 second pause (safety limit: ", 50, " external messages per day).") : 'No automated WhatsApp line is connected yet. Connect your WhatsApp sender number in "Connect Accounts" or enter recipient numbers below to generate direct wa.me/ links.'), /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     placeholder: "Additional number (optional) e.g. +243 999 123 456",
     value: whatsappNumber,
@@ -7632,7 +7922,7 @@ function MarketingViewAdmin() {
     sx: {
       mb: 2
     }
-  }, "Official Company WhatsApp Line: ", /*#__PURE__*/react.createElement("strong", null, "+243 827 722 222")), cloudWaStatus.isReady ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Official Company WhatsApp Line: ", /*#__PURE__*/react.createElement("strong", null, cloudWaStatus.phone || selfWhatsappNumber || 'Not Connected')), cloudWaStatus.isReady ? /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       p: 2,
       bgcolor: '#f0fdf4',
@@ -7651,7 +7941,7 @@ function MarketingViewAdmin() {
     sx: {
       color: '#15803d'
     }
-  }, "Linked Device: ", cloudWaStatus.name || 'Global Gate SARL', " (", cloudWaStatus.phone, ")")) : cloudWaStatus.qrCode ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Linked Device: ", cloudWaStatus.name || 'Company WhatsApp', " (", cloudWaStatus.phone || selfWhatsappNumber, ")")) : cloudWaStatus.qrCode ? /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       flexDirection: 'column',
@@ -7674,7 +7964,7 @@ function MarketingViewAdmin() {
       color: '#475569',
       fontWeight: 600
     }
-  }, "1. Open WhatsApp on +243 827 722 222", /*#__PURE__*/react.createElement("br", null), "2. Tap Menu / Settings > Linked Devices", /*#__PURE__*/react.createElement("br", null), "3. Scan this QR Code to pair Cloud WhatsApp")) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "1. Open WhatsApp on ", cloudWaStatus.phone || selfWhatsappNumber || 'your company phone', /*#__PURE__*/react.createElement("br", null), "2. Tap Menu / Settings > Linked Devices", /*#__PURE__*/react.createElement("br", null), "3. Scan this QR Code to pair Cloud WhatsApp")) : /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       p: 3,
       bgcolor: '#f8fafc',
@@ -7707,14 +7997,361 @@ function MarketingViewAdmin() {
         backgroundColor: '#1ebe5d'
       }
     }
-  }, cloudWaStatus.isReady ? 'Done' : 'Close'))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, cloudWaStatus.isReady ? 'Done' : 'Close'))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
+    open: connectModalOpen,
+    onClose: () => setConnectModalOpen(false),
+    maxWidth: "sm",
+    fullWidth: true,
+    PaperProps: {
+      sx: {
+        borderRadius: 2
+      }
+    }
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      pb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Settings/* default */.A, {
+    sx: {
+      color: '#30368a'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800
+    }
+  }, "Connect Marketing, WhatsApp & Email Accounts")), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => setConnectModalOpen(false)
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    fontSize: "small"
+  }))), /*#__PURE__*/react.createElement(Tabs/* default */.A, {
+    value: connectTab,
+    onChange: (_, val) => setConnectTab(val),
+    variant: "fullWidth",
+    sx: {
+      borderBottom: '1px solid #e2e8f0',
+      px: 2
+    }
+  }, /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    value: "oauth",
+    label: "Option A: Meta OAuth"
+  }), /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    value: "manual",
+    label: "Option B: Manual Entry & SMTP"
+  })), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    sx: {
+      pt: 2.5
+    }
+  }, connectTab === 'oauth' ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      textAlign: 'center',
+      py: 2
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 2
+    }
+  }, "Connect your company's Facebook Page and linked Instagram Business account in one click via Meta OAuth. Access tokens are encrypted with AES-256-GCM at rest."), !integrations.oauthConfigured && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "info",
+    sx: {
+      mb: 2,
+      textAlign: 'left'
+    }
+  }, "Meta OAuth App credentials are not configured on this server yet. Switch to ", /*#__PURE__*/react.createElement("strong", null, "Option B: Manual Entry & SMTP"), " to paste your Facebook Page ID, Instagram Business ID, and Long-Lived Page Access Token directly."), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    startIcon: startingOAuth ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+      size: 16,
+      color: "inherit"
+    }) : /*#__PURE__*/react.createElement(Facebook/* default */.A, null),
+    onClick: handleStartMetaOAuth,
+    disabled: startingOAuth,
+    sx: {
+      backgroundColor: '#1877f2',
+      textTransform: 'none',
+      fontWeight: 700,
+      px: 3,
+      py: 1.2,
+      '&:hover': {
+        backgroundColor: '#155ec2'
+      }
+    }
+  }, startingOAuth ? 'Launching Meta OAuth...' : 'Connect Facebook Page & Instagram via Meta')) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2
+    }
+  }, /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "info",
+    sx: {
+      py: 0.5
+    }
+  }, "All access tokens and SMTP passwords are encrypted at rest (AES-256-GCM) and never returned to the browser. Leave token/password blank to keep existing saved secrets."), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 700,
+      color: '#1877f2',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/react.createElement("span", null, "Facebook Page & Instagram Business"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1
+    }
+  }, ((_integrations$faceboo = integrations.facebook) === null || _integrations$faceboo === void 0 ? void 0 : _integrations$faceboo.connected) && !integrations.isDefaultTenant && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    color: "error",
+    onClick: () => handleDisconnectChannel('facebook'),
+    disabled: savingIntegration
+  }, "Disconnect FB"), ((_integrations$instagr = integrations.instagram) === null || _integrations$instagr === void 0 ? void 0 : _integrations$instagr.connected) && !integrations.isDefaultTenant && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    color: "error",
+    onClick: () => handleDisconnectChannel('instagram'),
+    disabled: savingIntegration
+  }, "Disconnect IG"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Facebook Page ID",
+    value: manualForm.facebookPageId,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      facebookPageId: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Facebook Page Name",
+    placeholder: "e.g. Acme Solar SARL",
+    value: manualForm.facebookPageName,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      facebookPageName: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Instagram Business ID",
+    value: manualForm.instagramUserId,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      instagramUserId: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Instagram @username",
+    placeholder: "e.g. acme.solar",
+    value: manualForm.instagramUsername,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      instagramUsername: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "password",
+    label: "Long-Lived Page Access Token",
+    placeholder: (_integrations$faceboo2 = integrations.facebook) !== null && _integrations$faceboo2 !== void 0 && _integrations$faceboo2.connected ? '•••••••• (saved securely — enter new token to replace)' : 'Paste Meta Long-Lived Page Access Token',
+    value: manualForm.pageAccessToken,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      pageAccessToken: e.target.value
+    }))
+  }))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 700,
+      color: '#128c7e'
+    }
+  }, "WhatsApp Sender Line"), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Company WhatsApp Sender Phone",
+    placeholder: "e.g. +243 999 000 111",
+    value: manualForm.whatsappSenderPhone,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      whatsappSenderPhone: e.target.value
+    }))
+  }), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle2",
+    sx: {
+      fontWeight: 700,
+      color: '#334155'
+    }
+  }, "Custom Domain Email (SMTP) for Invoices & Quotations"), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+    control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
+      size: "small",
+      checked: manualForm.smtpEnabled,
+      onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+        smtpEnabled: e.target.checked
+      }))
+    }),
+    label: "Enable"
+  })), manualForm.smtpEnabled && /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 8
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "SMTP Host",
+    placeholder: "smtp.yourdomain.com",
+    value: manualForm.smtpHost,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpHost: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 4
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Port",
+    value: manualForm.smtpPort,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpPort: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "SMTP Username",
+    value: manualForm.smtpUser,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpUser: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    type: "password",
+    label: "SMTP Password",
+    placeholder: (_integrations$smtp = integrations.smtp) !== null && _integrations$smtp !== void 0 && _integrations$smtp.hasPassword ? '•••••••• (saved)' : 'App password',
+    value: manualForm.smtpPass,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpPass: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "From Name",
+    value: manualForm.smtpFromName,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpFromName: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "From Email",
+    value: manualForm.smtpFromEmail,
+    onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
+      smtpFromEmail: e.target.value
+    }))
+  }))))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+    sx: {
+      px: 3,
+      pb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => setConnectModalOpen(false),
+    disabled: savingIntegration
+  }, "Close"), connectTab === 'manual' && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    onClick: handleSaveManualIntegrations,
+    disabled: savingIntegration,
+    sx: {
+      backgroundColor: '#30368a',
+      '&:hover': {
+        backgroundColor: '#202a5a'
+      }
+    }
+  }, savingIntegration ? 'Saving...' : 'Save Connected Accounts'))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      mb: 1,
+      flexWrap: 'wrap',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle2",
     sx: {
       fontWeight: 600,
-      color: '#475569',
-      mb: 1
+      color: '#475569'
     }
-  }, "Target Dispatch Platforms:"), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Target Dispatch Platforms:"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react.createElement(Link/* default */.A, {
+      fontSize: "small"
+    }),
+    onClick: () => setConnectModalOpen(true),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, "Connect Accounts")), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       flexWrap: 'wrap',
@@ -7727,7 +8364,7 @@ function MarketingViewAdmin() {
       onChange: e => setTargetPlatforms(_objectSpread(_objectSpread({}, targetPlatforms), {}, {
         facebook: e.target.checked
       })),
-      disabled: loadingPreview || loadingPublish,
+      disabled: loadingPreview || loadingPublish || !((_integrations$faceboo3 = integrations.facebook) !== null && _integrations$faceboo3 !== void 0 && _integrations$faceboo3.connected),
       sx: {
         color: '#1877f2',
         '&.Mui-checked': {
@@ -7749,7 +8386,33 @@ function MarketingViewAdmin() {
       sx: {
         fontWeight: 500
       }
-    }, "Facebook Page (GG SARL)"))
+    }, (_integrations$faceboo4 = integrations.facebook) !== null && _integrations$faceboo4 !== void 0 && _integrations$faceboo4.connected ? "Facebook Page (".concat(integrations.facebook.pageName || integrations.facebook.pageId, ")") : 'Facebook Page'), (_integrations$faceboo5 = integrations.facebook) !== null && _integrations$faceboo5 !== void 0 && _integrations$faceboo5.connected ? /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: "Connected",
+      size: "small",
+      sx: {
+        height: 18,
+        fontSize: '0.65rem',
+        backgroundColor: '#ecfdf5',
+        color: '#047857',
+        fontWeight: 600
+      }
+    }) : /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      clickable: true,
+      onClick: e => {
+        e.preventDefault();
+        setConnectModalOpen(true);
+      },
+      label: "Connect Account",
+      size: "small",
+      sx: {
+        height: 20,
+        fontSize: '0.68rem',
+        backgroundColor: '#eff6ff',
+        color: '#1d4ed8',
+        fontWeight: 700,
+        border: '1px solid #bfdbfe'
+      }
+    }))
   }), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
     control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
       checked: targetPlatforms.whatsapp,
@@ -7779,7 +8442,7 @@ function MarketingViewAdmin() {
       sx: {
         fontWeight: 500
       }
-    }, "WhatsApp Direct Message"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    }, selfWhatsappNumber ? "WhatsApp (".concat(selfWhatsappNumber, ")") : 'WhatsApp Direct Message'), integrations.isDefaultTenant ? /*#__PURE__*/react.createElement(Chip/* default */.A, {
       clickable: true,
       onClick: () => setOpenCloudQrDialog(true),
       label: cloudWaStatus.isReady ? "\u25CF Cloud Master: Connected" : cloudWaStatus.status === 'QR_READY' ? "\u25CF Cloud Master: Scan QR to Link" : cloudWaStatus.status === 'CONNECTING' ? "\u25CF Cloud Master: Connecting..." : "\u25CF Cloud Master: Offline (Click to Link)",
@@ -7792,6 +8455,23 @@ function MarketingViewAdmin() {
         border: '1px solid',
         borderColor: cloudWaStatus.isReady ? '#86efac' : cloudWaStatus.status === 'QR_READY' ? '#fcd34d' : '#fca5a5'
       }
+    }) : /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      clickable: true,
+      onClick: e => {
+        e.preventDefault();
+        setConnectModalOpen(true);
+      },
+      label: selfWhatsappNumber ? 'wa.me Ready' : 'Connect Account',
+      size: "small",
+      sx: {
+        height: 20,
+        fontSize: '0.68rem',
+        fontWeight: 700,
+        bgcolor: selfWhatsappNumber ? '#ecfdf5' : '#fef3c7',
+        color: selfWhatsappNumber ? '#047857' : '#92400e',
+        border: '1px solid',
+        borderColor: selfWhatsappNumber ? '#a7f3d0' : '#fde68a'
+      }
     }))
   }), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
     control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
@@ -7799,7 +8479,7 @@ function MarketingViewAdmin() {
       onChange: e => setTargetPlatforms(_objectSpread(_objectSpread({}, targetPlatforms), {}, {
         instagram: e.target.checked
       })),
-      disabled: loadingPreview || loadingPublish,
+      disabled: loadingPreview || loadingPublish || !((_integrations$instagr2 = integrations.instagram) !== null && _integrations$instagr2 !== void 0 && _integrations$instagr2.connected),
       sx: {
         color: '#e1306c',
         '&.Mui-checked': {
@@ -7821,8 +8501,8 @@ function MarketingViewAdmin() {
       sx: {
         fontWeight: 500
       }
-    }, "Instagram Feed (@globalgate.sarl)"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
-      label: "Ready",
+    }, (_integrations$instagr3 = integrations.instagram) !== null && _integrations$instagr3 !== void 0 && _integrations$instagr3.connected ? "Instagram Feed (@".concat(String(integrations.instagram.username || integrations.instagram.igUserId).replace(/^@/, ''), ")") : 'Instagram Feed'), (_integrations$instagr4 = integrations.instagram) !== null && _integrations$instagr4 !== void 0 && _integrations$instagr4.connected ? /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      label: "Connected",
       size: "small",
       sx: {
         height: 18,
@@ -7830,6 +8510,22 @@ function MarketingViewAdmin() {
         backgroundColor: '#ecfdf5',
         color: '#047857',
         fontWeight: 600
+      }
+    }) : /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      clickable: true,
+      onClick: e => {
+        e.preventDefault();
+        setConnectModalOpen(true);
+      },
+      label: "Connect Account",
+      size: "small",
+      sx: {
+        height: 20,
+        fontSize: '0.68rem',
+        backgroundColor: '#fdf2f8',
+        color: '#be185d',
+        fontWeight: 700,
+        border: '1px solid #fbcfe8'
       }
     }))
   })), !previewGenerated ? /*#__PURE__*/react.createElement(Button/* default */.A, {
