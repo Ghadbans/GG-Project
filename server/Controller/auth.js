@@ -37,6 +37,21 @@ const register = async (req, res, next) => {
     const activeTenantId = normalizeTenantId(req.tenantId || req.user?.tenantId || DEFAULT_TENANT_ID);
     const tenantScope = buildTenantFilter(activeTenantId);
 
+    // Rule 226 (SaaS Phase 1D): Enforce per-tenant maxActiveUsers seat limit
+    const activeTenant = await getTenantCached(activeTenantId);
+    const maxSeats = Number(activeTenant?.maxActiveUsers || 0);
+    if (maxSeats > 0 && !req.user?.isSuperAdmin) {
+      const currentUsers = await User.countDocuments(tenantScope).setOptions({ bypassTenant: true });
+      if (currentUsers >= maxSeats) {
+        return res.status(403).json({
+          code: 'USER_LIMIT_REACHED',
+          maxActiveUsers: maxSeats,
+          currentUsers,
+          message: `User limit reached (${currentUsers}/${maxSeats}). Upgrade your subscription plan to add more active users.`,
+        });
+      }
+    }
+
     // Rule 203: Block user account creation for inactive (RESIGN / FIRED / SUSPENDED) employees
     const safeEmpPattern = String(employeeName).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const matchedEmployee = await Employee.findOne(

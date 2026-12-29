@@ -24,11 +24,40 @@ export function normalizeModuleName(name = '') {
   return name.trim();
 }
 
+let _activeTenantLicense = null;
+
+export function setActiveTenantLicense(tenant) {
+  _activeTenantLicense = tenant || null;
+}
+
+export function getActiveTenantLicense() {
+  return _activeTenantLicense;
+}
+
+/**
+ * Checks whether a module is included in the tenant's active SaaS plan.
+ * Layered ABOVE client Grant Access so locked modules cannot be enabled by a client admin.
+ */
+export function isModuleLicensed(tenant, moduleName = '') {
+  if (!moduleName) return true;
+  const effectiveTenant = tenant || _activeTenantLicense;
+  if (!effectiveTenant) return true;
+  if (!Array.isArray(effectiveTenant.enabledModules) || effectiveTenant.enabledModules.length === 0) {
+    return true;
+  }
+  const target = normalizeModuleName(moduleName).toLowerCase();
+  return effectiveTenant.enabledModules.some(
+    (m) => normalizeModuleName(m).toLowerCase() === target
+  );
+}
+
 /**
  * Check if the user has permission to perform an action on a module.
  * 
  * STRICT ACCESS CONTROL RULE:
- * - Superuser: ONLY userName === 'GG' bypasses permissions.
+ * - Layered tenant ceiling: if the module is NOT enabled in the tenant's SaaS plan,
+ *   access is denied for non-SuperAdmin users regardless of Grant Access.
+ * - Superuser: Platform SuperAdmin or primary-tenant 'GG' bypasses Grant Access.
  * - ALL other users (including Admin, CEO, Manager, Technician, Staff) MUST
  *   have explicit permission granted in the Grant Access module.
  * 
@@ -36,12 +65,23 @@ export function normalizeModuleName(name = '') {
  * @param {Array} grantAccessModules - Array of module access objects for the user
  * @param {String} moduleName - Target module (e.g. 'Customer', 'Invoice', 'Item')
  * @param {String} action - 'read' | 'view' | 'create' | 'edit' | 'delete'
+ * @param {Object} [tenant] - Optional tenant license object
  * @returns {Boolean}
  */
-export function canAccessModule(user, grantAccessModules = [], moduleName = '', action = 'read') {
+export function canAccessModule(user, grantAccessModules = [], moduleName = '', action = 'read', tenant = null) {
   if (!user) return false;
+  const isSuperAdmin = Boolean(user.isSuperAdmin || user.data?.isSuperAdmin);
   const userName = user.userName || user.data?.userName || '';
-  if (userName === 'GG') return true;
+  const userTenantId = String(user.tenantId || user.data?.tenantId || 'global-gate-sarl').trim().toLowerCase();
+
+  if (isSuperAdmin || (userName === 'GG' && userTenantId === 'global-gate-sarl')) {
+    return true;
+  }
+
+  // Layer 1: Tenant SaaS plan ceiling
+  if (moduleName && !isModuleLicensed(tenant, moduleName)) {
+    return false;
+  }
 
   if (!moduleName) return true;
   if (!Array.isArray(grantAccessModules) || grantAccessModules.length === 0) return false;

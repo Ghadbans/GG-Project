@@ -8194,3 +8194,20 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Wired dynamic currency formatting & immutable `currencyCode` snapshot resolution into `AdminHome.js` and `server/services/invoicePdfGenerator.js` (Invoice, Quotation & Payment PDFs).
 4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.124`, `versionCode 30824`)**:
    - Added `[Group 2bv: Rule 225]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.124` (`versionCode 30824`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.124.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.124.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 226 (v3.7.125 - SaaS Phase 1D: Modular Licensing Ceiling, User Seat Limits, Grace/Read-Only Banners & Optional Expandable Company Code Login):
+1. **Backend Modular Licensing Ceiling & User Seat Enforcement (`server/Middleware/moduleLicenseGuard.js`, `server/Controller/auth.js`, `server/routes/Routes.js`, `server/index.js`)**:
+   - Created `moduleLicenseGuard.js` mounted directly after `tenantGuard` on `['/endpoint', '/api']` to reject requests to modules not included in `tenant.enabledModules` with HTTP `403 MODULE_NOT_LICENSED` (Platform Super Admin bypasses for support).
+   - Enforced `maxActiveUsers` seat limit in `POST /auth/register` (HTTP `403 USER_LIMIT_REACHED`).
+   - Enforced Grant Access module ceiling (`filterModulesByTenantLicense`) on `POST /create-grantAccess` and `PUT /update-grantAccess/:id` so client admins can never enable plan-locked modules.
+   - Added `GET /endpoint/tenant/me` returning live tenant licensing, subscription status, grace end date, and Super Admin flags.
+2. **Frontend Layered Licensing, Subscription Banner & Axios 402/403 Interceptors (`authSlice.js`, `RequireAuth.js`, `permissionUtils.js`, `SubscriptionBanner.js`, `Layout.js`, `src/js/index.js`)**:
+   - Extended Redux `authSlice` with `tenant` state hydrated in `RequireAuth.js` via `GET /endpoint/tenant/me`; layered `isModuleLicensed(tenant, moduleName)` into `canAccessModule()`.
+   - Added global `SubscriptionBanner.js` mounted in `Layout.js` (invisible for active/perpetual tenants like Global Gate SARL; amber countdown during grace period; red read-only banner for expired unpaid trials/subscriptions).
+   - Added Axios `402` (`SUBSCRIPTION_READ_ONLY` / `TRIAL_EXPIRED_READ_ONLY`) and `403` (`TENANT_SUSPENDED` immediate logout, `MODULE_NOT_LICENSED`, `USER_LIMIT_REACHED`) interceptors in `src/js/index.js`.
+3. **Optional Expandable Company Code Login (`Loginadmin.js`, `Loginemployee.js`)**:
+   - Preserved the clean 2-field Option 3 frosted-glass login card (`Username` + `Password`) by default (blank `companyCode` defaults seamlessly to `global-gate-sarl` with zero change for Global Gate SARL staff), with an optional expandable `Company Code?` toggle for multi-tenant SaaS workspaces.
+4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.125`, `versionCode 30825`)**:
+   - Added `[Group 2bw: Rule 226]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.125` (`versionCode 30825`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.125.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.125.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

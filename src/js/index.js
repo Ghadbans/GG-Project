@@ -29,7 +29,7 @@ axios.interceptors.request.use((config) => {
   }
   
   if (selectedBranch && selectedBranch !== 'ALL') {
-    const bypassEndpoints = ['/create-notification', '/login', '/grantAccess', '/companyProfile', '/employeeuser', '/rename-branch', '/transfer-item', '/expensesCategory', '/itemTransferHistory', '/download/version', '127.0.0.1', ':5055', '/status'];
+    const bypassEndpoints = ['/create-notification', '/login', '/grantAccess', '/companyProfile', '/tenant/me', '/employeeuser', '/rename-branch', '/transfer-item', '/expensesCategory', '/itemTransferHistory', '/download/version', '127.0.0.1', ':5055', '/status'];
     const shouldBypass = bypassEndpoints.some(endpoint => url.includes(endpoint));
 
     if (!shouldBypass) {
@@ -146,6 +146,30 @@ axios.interceptors.response.use((response) => {
   }
   return response;
 }, (error) => {
+  // --- Global SaaS 402 Read-Only & 403 Suspension / Licensing Interceptors (Rule 226) ---
+  const respStatus = error?.response?.status;
+  const respCode = error?.response?.data?.code;
+  const respMsg = error?.response?.data?.message;
+  if (respStatus === 402 && (respCode === 'SUBSCRIPTION_READ_ONLY' || respCode === 'TRIAL_EXPIRED_READ_ONLY')) {
+    try {
+      toast.error(respMsg || 'Your workspace is in read-only mode. Please renew to continue editing.', { toastId: 'tenant-read-only-402' });
+    } catch (_) {}
+  } else if (respStatus === 403 && respCode === 'TENANT_SUSPENDED') {
+    try {
+      clearAuthSession();
+      clearAllCache();
+      store.dispatch(logOut());
+      toast.error(respMsg || 'This company account has been suspended. Please contact support.', { toastId: 'tenant-suspended-403' });
+      if (typeof window !== 'undefined' && window.location) {
+        window.location.hash = '#/Loginadmin';
+      }
+    } catch (_) {}
+  } else if (respStatus === 403 && (respCode === 'MODULE_NOT_LICENSED' || respCode === 'USER_LIMIT_REACHED')) {
+    try {
+      toast.warning(respMsg || 'This action is restricted by your subscription plan.', { toastId: `tenant-limit-${respCode}` });
+    } catch (_) {}
+  }
+
   // --- Global 401 Token-Expiry / Invalid Session Interceptor (v3.7.0) ---
   if (error?.response?.status === 401) {
     const reqUrl = String(error?.config?.url || '').toLowerCase();

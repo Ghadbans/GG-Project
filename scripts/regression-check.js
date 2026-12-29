@@ -5051,7 +5051,7 @@ async function runTests() {
     const backfillExists = fs.existsSync(path.join(__dirname, '../server/scripts/migrate_multitenant_backfill.js'));
     assert(
       pluginPos > 0 && firstRoutePos > pluginPos &&
-        srvIdx223.includes('tenantGuard(req, res, next)') &&
+        srvIdx223.includes('tenantGuard(req, res,') &&
         srvIdx223.includes('getTenantRoomName(tid)') &&
         badUniqueModels.length === 0 &&
         backfillExists,
@@ -5210,6 +5210,68 @@ async function runTests() {
         rateViewSrc225.includes('rateLabels.dailyRateLabel') &&
         adminHomeSrc225.includes('rateLabels.dailyRateLabel'),
       'Frontend CurrencyConfigManager, useCurrencyConfig hook, RateViewAdmin & AdminHome wire dynamic dual currency'
+    );
+  }
+
+  // Group 2bw: Rule 226 — Sub-Phase 1D Modular Licensing Ceiling, Seat Limits, Banners & Expandable Company Code Login
+  console.log('\n[Group 2bw: Rule 226 — Modular Licensing Ceiling, Seat Limits, Banners & Company Code Login]');
+  {
+    const modGuard226 = require('../server/Middleware/moduleLicenseGuard');
+
+    // 1. Backend module license ceiling & Grant Access filtering
+    const starterTenant = {
+      tenantId: 'starter-co',
+      enabledModules: ['Dashboard', 'Customer', 'Invoice', 'Payment'],
+    };
+    assert(
+      modGuard226.isModuleLicensedForTenant(starterTenant, 'Invoice') === true &&
+        modGuard226.isModuleLicensedForTenant(starterTenant, 'Fleet Management') === false &&
+        modGuard226.isModuleLicensedForTenant(starterTenant, 'Block-Factory') === false &&
+        modGuard226.resolveRouteModule('/endpoint/fleet/vehicles') === 'Fleet Management' &&
+        modGuard226.resolveRouteModule('/endpoint/block-production') === 'Block-Factory',
+      'moduleLicenseGuard accurately maps protected API prefixes and blocks unlicensed modules'
+    );
+
+    const filteredGA = modGuard226.filterModulesByTenantLicense(starterTenant, [
+      { moduleName: 'Invoice', access: { readM: true, createM: true, viewM: true, editM: true, deleteM: false } },
+      { moduleName: 'Fleet Management', access: { readM: true, createM: true, viewM: true, editM: true, deleteM: true } },
+    ]);
+    assert(
+      filteredGA[0].access.readM === true &&
+        filteredGA[1].access.readM === false &&
+        filteredGA[1].access.createM === false &&
+        filteredGA[1].access.deleteM === false,
+      'filterModulesByTenantLicense strips permissions for modules disabled on tenant plan (client admin cannot bypass)'
+    );
+
+    // 2. Backend seat limit, /tenant/me, and middleware wiring
+    const authCtrlSrc226 = fs.readFileSync(path.join(__dirname, '../server/Controller/auth.js'), 'utf8');
+    const routesSrc226 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const srvIdxSrc226 = fs.readFileSync(path.join(__dirname, '../server/index.js'), 'utf8');
+    assert(
+      authCtrlSrc226.includes("code: 'USER_LIMIT_REACHED'") &&
+        routesSrc226.includes('Route.route("/tenant/me")') &&
+        routesSrc226.includes('filterModulesByTenantLicense') &&
+        srvIdxSrc226.includes('moduleLicenseGuard(req, res, next)'),
+      'Backend enforces maxActiveUsers seat limit, exposes /endpoint/tenant/me, filters Grant Access, and mounts moduleLicenseGuard'
+    );
+
+    // 3. Frontend licensing layer, SubscriptionBanner, Axios 402/403 & optional expandable Company Code login
+    const permSrc226 = fs.readFileSync(path.join(__dirname, '../src/js/utils/permissionUtils.js'), 'utf8');
+    const idxSrc226 = fs.readFileSync(path.join(__dirname, '../src/js/index.js'), 'utf8');
+    const loginAdmSrc226 = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const loginEmpSrc226 = fs.readFileSync(path.join(__dirname, '../src/js/Loginemployee.js'), 'utf8');
+    const layoutSrc226 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/Layout.js'), 'utf8');
+    assert(
+      fs.existsSync(path.join(__dirname, '../src/js/component/SubscriptionBanner.js')) &&
+        layoutSrc226.includes('<SubscriptionBanner />') &&
+        permSrc226.includes('isModuleLicensed') &&
+        idxSrc226.includes("respCode === 'SUBSCRIPTION_READ_ONLY'") &&
+        idxSrc226.includes("respCode === 'TENANT_SUSPENDED'") &&
+        loginAdmSrc226.includes('showCompanyCode') &&
+        loginAdmSrc226.includes('Company Code?') &&
+        loginEmpSrc226.includes('showCompanyCode'),
+      'Frontend integrates SubscriptionBanner, layered isModuleLicensed, 402/403 Axios interceptors, and optional expandable Company Code on Loginadmin & Loginemployee'
     );
   }
 

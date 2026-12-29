@@ -5,7 +5,7 @@ import './css/Side.css'
 import { NavLink, useNavigate } from 'react-router-dom'
 import LockIcon from '@mui/icons-material/Lock';
 import Image from './img/Images4.png'
-import { Person, VisibilityOff } from '@mui/icons-material';
+import { Person, VisibilityOff, Business } from '@mui/icons-material';
 import LoadingView from './component/LoadingView';
 import { jwtDecode } from 'jwt-decode';
 import { useLoginMutation } from './app/api/apiSlice';
@@ -35,6 +35,8 @@ function Loginadmin() {
 	);
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
+	const [companyCode, setCompanyCode] = useState(() => (localStorage.getItem('Check') === 'true' ? (localStorage.getItem('CompanyCodeInfo') || '') : ''));
+	const [showCompanyCode, setShowCompanyCode] = useState(() => Boolean(localStorage.getItem('Check') === 'true' && localStorage.getItem('CompanyCodeInfo')));
 
 	const handleClickShowPassword = () => {
 		setShowPassword(!showPassword)
@@ -89,7 +91,12 @@ function Loginadmin() {
 
 		try {
 			setIsLoading(true);
-			const userData = await login({ employeeName, password }).unwrap()
+			const trimmedCode = String(companyCode || '').trim();
+			const userData = await login({
+				employeeName,
+				password,
+				...(trimmedCode ? { companyCode: trimmedCode } : {}),
+			}).unwrap()
 			if (userData && userData.token) {
 				sessionStorage.setItem('token', userData.token);
 			}
@@ -171,8 +178,14 @@ function Loginadmin() {
 			sessionStorage.setItem('token', userData.token);
 			if (checkUser) {
 				localStorage.setItem('UserNameInfo', employeeName || user?.employeeName || '');
+				if (companyCode && companyCode.trim()) {
+					localStorage.setItem('CompanyCodeInfo', companyCode.trim());
+				} else {
+					localStorage.removeItem('CompanyCodeInfo');
+				}
 			} else {
 				localStorage.removeItem('UserNameInfo');
+				localStorage.removeItem('CompanyCodeInfo');
 			}
 			localStorage.removeItem('UserPassInfo');
 			localStorage.setItem('activeSidebarMenu', '1');
@@ -235,19 +248,45 @@ function Loginadmin() {
 									</button>
 								</span>
 							</div>
-							<label className="login-remember-row" style={{ cursor: 'pointer' }}>
-								<Checkbox
-									checked={checkUser}
-									onChange={handleCheck}
-									size="small"
-									sx={{
-										color: 'rgba(226, 232, 240, 0.72)',
-										p: '4px 8px 4px 0',
-										'&.Mui-checked': { color: '#60a5fa' }
+							{showCompanyCode && (
+								<div className="wrap-input100">
+									<input className="input100 no-uppercase" type="text" name="companyCode" placeholder="Company Code (optional)" value={companyCode} onChange={(e) => setCompanyCode(e.target.value)} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+									<span className="focus-input100"></span>
+									<span className="symbol-input100">
+										<Business />
+									</span>
+								</div>
+							)}
+							<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+								<label className="login-remember-row" style={{ cursor: 'pointer', width: 'auto' }}>
+									<Checkbox
+										checked={checkUser}
+										onChange={handleCheck}
+										size="small"
+										sx={{
+											color: 'rgba(226, 232, 240, 0.72)',
+											p: '4px 8px 4px 0',
+											'&.Mui-checked': { color: '#60a5fa' }
+										}}
+									/>
+									<span>Remember Me</span>
+								</label>
+								<button
+									type="button"
+									onClick={() => setShowCompanyCode((prev) => !prev)}
+									style={{
+										background: 'none',
+										border: 'none',
+										color: '#93c5fd',
+										fontSize: '0.76rem',
+										fontWeight: 600,
+										cursor: 'pointer',
+										padding: '4px 0',
 									}}
-								/>
-								<span>Remember Me</span>
-							</label>
+								>
+									{showCompanyCode ? 'Hide Company Code' : 'Company Code?'}
+								</button>
+							</div>
 							<div className="container-login100-form-btn">
 								<button type='submit' className="login100-form-btn">LOGIN</button>
 							</div>

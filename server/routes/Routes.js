@@ -9,6 +9,8 @@ const { upsertOrDedupeFrontendNotification, logPaymentAuditSnapshot } = require(
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const { sanitizeCompanyProfilePayload, sanitizeCompanyProfileDoc } = require("../utils/logoSanitizer");
 const { invalidateCurrencyConfigCache } = require("../utils/currencySnapshotPlugin");
+const { filterModulesByTenantLicense } = require("../Middleware/moduleLicenseGuard");
+const { resolveEffectiveTenantState } = require("../Middleware/tenantGuard");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -2380,6 +2382,34 @@ Route.route("/get-last-saved-grantAccess").get(requireCEOOrAdmin, async(req,res,
     next(error);
   }
 })
+// Live tenant licensing & subscription status for authenticated client hydration (Rule 226 / SaaS Phase 1D)
+Route.route("/tenant/me").get(async (req, res) => {
+  const tenant = req.tenant || null;
+  const state = resolveEffectiveTenantState(tenant, new Date());
+  return res.json({
+    data: {
+      tenantId: req.tenantId || tenant?.tenantId || 'global-gate-sarl',
+      companyName: tenant?.companyName || '',
+      planName: tenant?.planName || 'Enterprise',
+      status: tenant?.status || 'active',
+      effectiveStatus: state.effectiveStatus,
+      isTrial: Boolean(tenant?.isTrial),
+      maxActiveUsers: tenant?.maxActiveUsers ?? 999,
+      enabledModules: Array.isArray(tenant?.enabledModules) ? tenant.enabledModules : [],
+      enabledSubModules: Array.isArray(tenant?.enabledSubModules) ? tenant.enabledSubModules : [],
+      subscriptionExpiresAt: tenant?.subscriptionExpiresAt || null,
+      gracePeriodDays: tenant?.gracePeriodDays ?? 7,
+      graceEndsAt: state.graceEndsAt ? state.graceEndsAt.toISOString() : null,
+      scheduledDeleteAt: tenant?.scheduledDeleteAt || null,
+      readOnlyMessage: state.readOnlyMessage || null,
+      isSuperAdmin: Boolean(req.user?.isSuperAdmin),
+      superAdminRole: req.user?.superAdminRole || 'none',
+      superAdminPermissions: req.user?.superAdminPermissions || {},
+    },
+    status: 200,
+  });
+});
+
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
   const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, searchByImage, branchId } = req.body;
@@ -2396,8 +2426,9 @@ Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next
   const resolvedInspectionFlag = irMod && irMod.access
     ? Boolean(irMod.access.readM || irMod.access.createM || irMod.access.viewM || irMod.access.editM || irMod.access.deleteM)
     : Boolean(inspectionReport);
+  const licensedModules = req.user?.isSuperAdmin ? modules : filterModulesByTenantLicense(req.tenant, modules);
   await grantAccessSchema
-    .create({ employeeName, userID, modules, branches: cleanBranches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: resolvedInspectionFlag, posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), searchByImage: Boolean(searchByImage), branchId })
+    .create({ employeeName, userID, modules: licensedModules, branches: cleanBranches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: resolvedInspectionFlag, posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), searchByImage: Boolean(searchByImage), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -2450,10 +2481,13 @@ Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, n
   const resolvedInspectionFlag = irMod && irMod.access
     ? Boolean(irMod.access.readM || irMod.access.createM || irMod.access.viewM || irMod.access.editM || irMod.access.deleteM)
     : (inspectionReport !== undefined ? Boolean(inspectionReport) : undefined);
+  const licensedUpdateModules = modules !== undefined
+    ? (req.user?.isSuperAdmin ? modules : filterModulesByTenantLicense(req.tenant, modules))
+    : undefined;
   const setFields = {
     ...(employeeName !== undefined && { employeeName }),
     ...(userID !== undefined && { userID }),
-    ...(modules !== undefined && { modules }),
+    ...(licensedUpdateModules !== undefined && { modules: licensedUpdateModules }),
     ...(cleanBranchesVal !== undefined && { branches: cleanBranchesVal }),
     ...(costVisibility !== undefined && { costVisibility: Boolean(costVisibility) }),
     ...(notificationVisibility !== undefined && { notificationVisibility: Boolean(notificationVisibility) }),

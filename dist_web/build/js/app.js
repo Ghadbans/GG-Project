@@ -96137,26 +96137,37 @@ function SidebarDash(_ref) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   HW: () => (/* binding */ setTenant),
+/* harmony export */   eV: () => (/* binding */ selectCurrentTenant),
 /* harmony export */   gV: () => (/* binding */ setUser),
 /* harmony export */   je: () => (/* binding */ logOut),
 /* harmony export */   xu: () => (/* binding */ selectCurrentUser)
 /* harmony export */ });
 /* unused harmony export setBranch */
 /* harmony import */ var _reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(30038);
-
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+;
 var userSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__/* .createSlice */ .Z0)({
   name: 'user',
   initialState: {
     data: {
       userName: '',
       role: '',
-      selectedBranch: null
+      selectedBranch: null,
+      tenantId: '',
+      isSuperAdmin: false,
+      superAdminRole: 'none'
     },
+    tenant: null,
     loading: true
   },
   reducers: {
     setUser: (state, action) => {
-      state.data = action.payload;
+      state.data = _objectSpread(_objectSpread({}, state.data), action.payload || {});
       state.loading = false;
       if (action.payload && action.payload.userName) {
         try {
@@ -96164,17 +96175,24 @@ var userSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__/* .createSlice 
         } catch (e) {}
       }
     },
+    setTenant: (state, action) => {
+      state.tenant = action.payload || null;
+    },
     setBranch: (state, action) => {
       if (state.data) {
         state.data.selectedBranch = action.payload;
       }
     },
-    logOut: (state, action) => {
+    logOut: state => {
       state.data = {
         userName: '',
         role: '',
-        selectedBranch: null
+        selectedBranch: null,
+        tenantId: '',
+        isSuperAdmin: false,
+        superAdminRole: 'none'
       };
+      state.tenant = null;
       state.loading = true;
       try {
         localStorage.removeItem('user');
@@ -96186,10 +96204,15 @@ var userSlice = (0,_reduxjs_toolkit__WEBPACK_IMPORTED_MODULE_0__/* .createSlice 
 });
 var _userSlice$actions = userSlice.actions,
   setUser = _userSlice$actions.setUser,
+  setTenant = _userSlice$actions.setTenant,
   setBranch = _userSlice$actions.setBranch,
   logOut = _userSlice$actions.logOut;
 
 var selectCurrentUser = state => state.user;
+var selectCurrentTenant = state => {
+  var _state$user;
+  return ((_state$user = state.user) === null || _state$user === void 0 ? void 0 : _state$user.tenant) || null;
+};
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (userSlice.reducer);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "Ay", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
@@ -98162,6 +98185,7 @@ function confirmAction(input) {
 
 "use strict";
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Uz: () => (/* binding */ setActiveTenantLicense),
 /* harmony export */   XN: () => (/* binding */ getInspectionReportPermissions),
 /* harmony export */   jI: () => (/* binding */ canAccessModule),
 /* harmony export */   ru: () => (/* binding */ getRoutePermission),
@@ -98169,7 +98193,7 @@ function confirmAction(input) {
 /* harmony export */   wn: () => (/* binding */ canUseItemImageSearch),
 /* harmony export */   yC: () => (/* binding */ getTechnicianDailyReportPermissions)
 /* harmony export */ });
-/* unused harmony exports normalizeModuleName, canAccessMarketing */
+/* unused harmony exports normalizeModuleName, getActiveTenantLicense, isModuleLicensed, canAccessMarketing */
 /* harmony import */ var _apiCache__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(46986);
 /* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(71510);
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
@@ -98200,12 +98224,37 @@ function normalizeModuleName() {
   if (n === 'techniciandailyreport' || n === 'techniciandailyreports' || n === 'tdr') return 'technician-daily-report';
   return name.trim();
 }
+var _activeTenantLicense = null;
+function setActiveTenantLicense(tenant) {
+  _activeTenantLicense = tenant || null;
+}
+function getActiveTenantLicense() {
+  return _activeTenantLicense;
+}
+
+/**
+ * Checks whether a module is included in the tenant's active SaaS plan.
+ * Layered ABOVE client Grant Access so locked modules cannot be enabled by a client admin.
+ */
+function isModuleLicensed(tenant) {
+  var moduleName = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  if (!moduleName) return true;
+  var effectiveTenant = tenant || _activeTenantLicense;
+  if (!effectiveTenant) return true;
+  if (!Array.isArray(effectiveTenant.enabledModules) || effectiveTenant.enabledModules.length === 0) {
+    return true;
+  }
+  var target = normalizeModuleName(moduleName).toLowerCase();
+  return effectiveTenant.enabledModules.some(m => normalizeModuleName(m).toLowerCase() === target);
+}
 
 /**
  * Check if the user has permission to perform an action on a module.
  * 
  * STRICT ACCESS CONTROL RULE:
- * - Superuser: ONLY userName === 'GG' bypasses permissions.
+ * - Layered tenant ceiling: if the module is NOT enabled in the tenant's SaaS plan,
+ *   access is denied for non-SuperAdmin users regardless of Grant Access.
+ * - Superuser: Platform SuperAdmin or primary-tenant 'GG' bypasses Grant Access.
  * - ALL other users (including Admin, CEO, Manager, Technician, Staff) MUST
  *   have explicit permission granted in the Grant Access module.
  * 
@@ -98213,16 +98262,27 @@ function normalizeModuleName() {
  * @param {Array} grantAccessModules - Array of module access objects for the user
  * @param {String} moduleName - Target module (e.g. 'Customer', 'Invoice', 'Item')
  * @param {String} action - 'read' | 'view' | 'create' | 'edit' | 'delete'
+ * @param {Object} [tenant] - Optional tenant license object
  * @returns {Boolean}
  */
 function canAccessModule(user) {
-  var _user$data;
+  var _user$data, _user$data2, _user$data3;
   var grantAccessModules = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   var moduleName = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
   var action = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'read';
+  var tenant = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : null;
   if (!user) return false;
-  var userName = user.userName || ((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) || '';
-  if (userName === 'GG') return true;
+  var isSuperAdmin = Boolean(user.isSuperAdmin || ((_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.isSuperAdmin));
+  var userName = user.userName || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '';
+  var userTenantId = String(user.tenantId || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.tenantId) || 'global-gate-sarl').trim().toLowerCase();
+  if (isSuperAdmin || userName === 'GG' && userTenantId === 'global-gate-sarl') {
+    return true;
+  }
+
+  // Layer 1: Tenant SaaS plan ceiling
+  if (moduleName && !isModuleLicensed(tenant, moduleName)) {
+    return false;
+  }
   if (!moduleName) return true;
   if (!Array.isArray(grantAccessModules) || grantAccessModules.length === 0) return false;
   var targetNormalized = normalizeModuleName(moduleName).toLowerCase();
@@ -98802,10 +98862,10 @@ function _fetchUserGrantAccess() {
   return _fetchUserGrantAccess.apply(this, arguments);
 }
 function canAccessMarketing(user) {
-  var _user$data2;
+  var _user$data4;
   var grantAccess = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   if (!user) return false;
-  var userName = user.userName || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '';
+  var userName = user.userName || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || '';
   if (userName === 'GG') return true;
   if ((grantAccess === null || grantAccess === void 0 ? void 0 : grantAccess.marketing) === true) return true;
   if (Array.isArray(grantAccess === null || grantAccess === void 0 ? void 0 : grantAccess.modules)) {
@@ -98825,7 +98885,7 @@ function canAccessMarketing(user) {
  *   falls back to legacy `grantAccessDoc.inspectionReport === true` or full-access roles (CEO / ADMIN).
  */
 function getInspectionReportPermissions(user) {
-  var _user$data3, _user$data4;
+  var _user$data5, _user$data6;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) {
     return {
@@ -98836,7 +98896,7 @@ function getInspectionReportPermissions(user) {
       canDelete: false
     };
   }
-  var userName = user.userName || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) || '';
+  var userName = user.userName || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '';
   if (userName === 'GG') {
     return {
       canRead: true,
@@ -98859,7 +98919,7 @@ function getInspectionReportPermissions(user) {
   }
 
   // Backward-compatible fallback only when Inspection-Report module row is not saved yet
-  var roleUpper = String(user.role || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '').trim().toUpperCase();
+  var roleUpper = String(user.role || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || '').trim().toUpperCase();
   var legacyGranted = Boolean(grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.inspectionReport === true);
   var fallbackAllow = legacyGranted || roleUpper === 'CEO' || roleUpper === 'ADMIN';
   return {
@@ -98877,7 +98937,7 @@ function getInspectionReportPermissions(user) {
  * - All other users are strictly governed by the `Technician-Daily-Report` row in Grant Access.
  */
 function getTechnicianDailyReportPermissions(user) {
-  var _user$data5;
+  var _user$data7;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) {
     return {
@@ -98888,7 +98948,7 @@ function getTechnicianDailyReportPermissions(user) {
       canDelete: false
     };
   }
-  var userName = user.userName || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '';
+  var userName = user.userName || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || '';
   if (userName === 'GG') {
     return {
       canRead: true,
@@ -98924,15 +98984,15 @@ function getTechnicianDailyReportPermissions(user) {
  * - All other users require `searchByImage === true` in Grant Access.
  */
 function canUseItemImageSearch(user) {
-  var _user$data6, _user$data7;
+  var _user$data8, _user$data9;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) return false;
-  var userName = user.userName || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || '';
+  var userName = user.userName || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) || '';
   if (userName === 'GG') return true;
   if (grantAccessDoc && !Array.isArray(grantAccessDoc) && typeof grantAccessDoc.searchByImage === 'boolean') {
     return grantAccessDoc.searchByImage;
   }
-  var roleUpper = String(user.role || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) || '').trim().toUpperCase();
+  var roleUpper = String(user.role || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.role) || '').trim().toUpperCase();
   return roleUpper === 'ADMIN';
 }
 
@@ -128041,7 +128101,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.124"};
+module.exports = {"rE":"3.7.125"};
 
 /***/ }
 
@@ -128913,6 +128973,14 @@ var createSvgIcon = __webpack_require__(20561);
 /* harmony default export */ const VisibilityOff = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7M2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2m4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3z"
 }), 'VisibilityOff'));
+;// ./node_modules/@mui/icons-material/esm/Business.js
+"use client";
+
+
+
+/* harmony default export */ const Business = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M12 7V3H2v18h20V7zM6 19H4v-2h2zm0-4H4v-2h2zm0-4H4V9h2zm0-4H4V5h2zm4 12H8v-2h2zm0-4H8v-2h2zm0-4H8V9h2zm0-4H8V5h2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8zm-2-8h-2v2h2zm0 4h-2v2h2z"
+}), 'Business'));
 // EXTERNAL MODULE: ./src/js/component/Loader.js + 1 modules
 var Loader = __webpack_require__(65821);
 // EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/js/css/loadingView.css
@@ -131707,6 +131775,11 @@ var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./src/js/utils/apiCache.js
 var apiCache = __webpack_require__(46986);
 ;// ./src/js/Loginadmin.js
+function Loginadmin_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function Loginadmin_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? Loginadmin_ownKeys(Object(t), !0).forEach(function (r) { Loginadmin_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : Loginadmin_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function Loginadmin_defineProperty(e, r, t) { return (r = Loginadmin_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function Loginadmin_toPropertyKey(t) { var i = Loginadmin_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function Loginadmin_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -131762,6 +131835,14 @@ function Loginadmin() {
     _useState8 = _slicedToArray(_useState7, 2),
     showPassword = _useState8[0],
     setShowPassword = _useState8[1];
+  var _useState9 = (0,react.useState)(() => localStorage.getItem('Check') === 'true' ? localStorage.getItem('CompanyCodeInfo') || '' : ''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    companyCode = _useState0[0],
+    setCompanyCode = _useState0[1];
+  var _useState1 = (0,react.useState)(() => Boolean(localStorage.getItem('Check') === 'true' && localStorage.getItem('CompanyCodeInfo'))),
+    _useState10 = _slicedToArray(_useState1, 2),
+    showCompanyCode = _useState10[0],
+    setShowCompanyCode = _useState10[1];
   var handleClickShowPassword = () => {
     setShowPassword(!showPassword);
   };
@@ -131776,37 +131857,37 @@ function Loginadmin() {
     _useLoginMutation2 = _slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
     data = _useLoginMutation2[1].data;
-  var _useState9 = (0,react.useState)(false),
-    _useState0 = _slicedToArray(_useState9, 2),
-    isLoading = _useState0[0],
-    setIsLoading = _useState0[1];
-  var _useState1 = (0,react.useState)(false),
-    _useState10 = _slicedToArray(_useState1, 2),
-    isErrorLoading = _useState10[0],
-    setIsErrorLoading = _useState10[1];
-  var _useState11 = (0,react.useState)(null),
+  var _useState11 = (0,react.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    errorMsg = _useState12[0],
-    setErrorMsg = _useState12[1];
+    isLoading = _useState12[0],
+    setIsLoading = _useState12[1];
   var _useState13 = (0,react.useState)(false),
     _useState14 = _slicedToArray(_useState13, 2),
-    showBranchModal = _useState14[0],
-    setShowBranchModal = _useState14[1];
-  var _useState15 = (0,react.useState)([{
+    isErrorLoading = _useState14[0],
+    setIsErrorLoading = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    errorMsg = _useState16[0],
+    setErrorMsg = _useState16[1];
+  var _useState17 = (0,react.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    showBranchModal = _useState18[0],
+    setShowBranchModal = _useState18[1];
+  var _useState19 = (0,react.useState)([{
       branchId: 'HQ',
       branchName: 'HeadQuarters'
     }]),
-    _useState16 = _slicedToArray(_useState15, 2),
-    availableBranches = _useState16[0],
-    setAvailableBranches = _useState16[1];
-  var _useState17 = (0,react.useState)('HQ'),
-    _useState18 = _slicedToArray(_useState17, 2),
-    selectedBranch = _useState18[0],
-    setSelectedBranch = _useState18[1];
-  var _useState19 = (0,react.useState)(null),
     _useState20 = _slicedToArray(_useState19, 2),
-    tempUserData = _useState20[0],
-    setTempUserData = _useState20[1];
+    availableBranches = _useState20[0],
+    setAvailableBranches = _useState20[1];
+  var _useState21 = (0,react.useState)('HQ'),
+    _useState22 = _slicedToArray(_useState21, 2),
+    selectedBranch = _useState22[0],
+    setSelectedBranch = _useState22[1];
+  var _useState23 = (0,react.useState)(null),
+    _useState24 = _slicedToArray(_useState23, 2),
+    tempUserData = _useState24[0],
+    setTempUserData = _useState24[1];
   (0,react.useEffect)(() => {
     localStorage.setItem('Check', checkUser ? 'true' : 'false');
   }, [checkUser]);
@@ -131837,10 +131918,13 @@ function Loginadmin() {
       if (isLoading) return;
       try {
         setIsLoading(true);
-        var userData = yield login({
+        var trimmedCode = String(companyCode || '').trim();
+        var userData = yield login(Loginadmin_objectSpread({
           employeeName,
           password
-        }).unwrap();
+        }, trimmedCode ? {
+          companyCode: trimmedCode
+        } : {})).unwrap();
         if (userData && userData.token) {
           sessionStorage.setItem('token', userData.token);
         }
@@ -131932,8 +132016,14 @@ function Loginadmin() {
       sessionStorage.setItem('token', userData.token);
       if (checkUser) {
         localStorage.setItem('UserNameInfo', employeeName || (user === null || user === void 0 ? void 0 : user.employeeName) || '');
+        if (companyCode && companyCode.trim()) {
+          localStorage.setItem('CompanyCodeInfo', companyCode.trim());
+        } else {
+          localStorage.removeItem('CompanyCodeInfo');
+        }
       } else {
         localStorage.removeItem('UserNameInfo');
+        localStorage.removeItem('CompanyCodeInfo');
       }
       localStorage.removeItem('UserPassInfo');
       localStorage.setItem('activeSidebarMenu', '1');
@@ -132031,10 +132121,38 @@ function Loginadmin() {
     type: "button",
     onClick: handleClickShowPassword,
     "aria-label": showPassword ? 'Hide password' : 'Show password'
-  }, showPassword ? /*#__PURE__*/react.createElement(Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), /*#__PURE__*/react.createElement("label", {
+  }, showPassword ? /*#__PURE__*/react.createElement(Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), showCompanyCode && /*#__PURE__*/react.createElement("div", {
+    className: "wrap-input100"
+  }, /*#__PURE__*/react.createElement("input", {
+    className: "input100 no-uppercase",
+    type: "text",
+    name: "companyCode",
+    placeholder: "Company Code (optional)",
+    value: companyCode,
+    onChange: e => setCompanyCode(e.target.value),
+    onKeyDown: handleKeyDown,
+    autoCapitalize: "none",
+    autoCorrect: "off",
+    spellCheck: "false",
+    style: {
+      textTransform: 'none'
+    }
+  }), /*#__PURE__*/react.createElement("span", {
+    className: "focus-input100"
+  }), /*#__PURE__*/react.createElement("span", {
+    className: "symbol-input100"
+  }, /*#__PURE__*/react.createElement(Business, null))), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      width: '100%'
+    }
+  }, /*#__PURE__*/react.createElement("label", {
     className: "login-remember-row",
     style: {
-      cursor: 'pointer'
+      cursor: 'pointer',
+      width: 'auto'
     }
   }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
     checked: checkUser,
@@ -132047,7 +132165,19 @@ function Loginadmin() {
         color: '#60a5fa'
       }
     }
-  }), /*#__PURE__*/react.createElement("span", null, "Remember Me")), /*#__PURE__*/react.createElement("div", {
+  }), /*#__PURE__*/react.createElement("span", null, "Remember Me")), /*#__PURE__*/react.createElement("button", {
+    type: "button",
+    onClick: () => setShowCompanyCode(prev => !prev),
+    style: {
+      background: 'none',
+      border: 'none',
+      color: '#93c5fd',
+      fontSize: '0.76rem',
+      fontWeight: 600,
+      cursor: 'pointer',
+      padding: '4px 0'
+    }
+  }, showCompanyCode ? 'Hide Company Code' : 'Company Code?')), /*#__PURE__*/react.createElement("div", {
     className: "container-login100-form-btn"
   }, /*#__PURE__*/react.createElement("button", {
     type: "submit",
@@ -132110,6 +132240,11 @@ function Loginadmin() {
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Visibility.js
 var esm_Visibility = __webpack_require__(52653);
 ;// ./src/js/Loginemployee.js
+function Loginemployee_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function Loginemployee_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? Loginemployee_ownKeys(Object(t), !0).forEach(function (r) { Loginemployee_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : Loginemployee_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function Loginemployee_defineProperty(e, r, t) { return (r = Loginemployee_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function Loginemployee_toPropertyKey(t) { var i = Loginemployee_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function Loginemployee_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function Loginemployee_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function Loginemployee_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { Loginemployee_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { Loginemployee_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function Loginemployee_slicedToArray(r, e) { return Loginemployee_arrayWithHoles(r) || Loginemployee_iterableToArrayLimit(r, e) || Loginemployee_unsupportedIterableToArray(r, e) || Loginemployee_nonIterableRest(); }
@@ -132148,6 +132283,14 @@ function Loginemployee() {
     _useState6 = Loginemployee_slicedToArray(_useState5, 2),
     showPassword = _useState6[0],
     setShowPassword = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = Loginemployee_slicedToArray(_useState7, 2),
+    companyCode = _useState8[0],
+    setCompanyCode = _useState8[1];
+  var _useState9 = (0,react.useState)(false),
+    _useState0 = Loginemployee_slicedToArray(_useState9, 2),
+    showCompanyCode = _useState0[0],
+    setShowCompanyCode = _useState0[1];
   var navigate = (0,dist/* useNavigate */.Zp)();
   (0,react.useEffect)(() => {
     // Rule 220: Never auto-login from stored tokens on fresh launch.
@@ -132159,47 +132302,50 @@ function Loginemployee() {
     _useLoginMutation2 = Loginemployee_slicedToArray(_useLoginMutation, 2),
     login = _useLoginMutation2[0],
     data = _useLoginMutation2[1].data;
-  var _useState7 = (0,react.useState)(false),
-    _useState8 = Loginemployee_slicedToArray(_useState7, 2),
-    isLoading = _useState8[0],
-    setIsLoading = _useState8[1];
-  var _useState9 = (0,react.useState)(false),
-    _useState0 = Loginemployee_slicedToArray(_useState9, 2),
-    isErrorLoading = _useState0[0],
-    setIsErrorLoading = _useState0[1];
-  var _useState1 = (0,react.useState)(null),
+  var _useState1 = (0,react.useState)(false),
     _useState10 = Loginemployee_slicedToArray(_useState1, 2),
-    errorMsg = _useState10[0],
-    setErrorMsg = _useState10[1];
+    isLoading = _useState10[0],
+    setIsLoading = _useState10[1];
   var _useState11 = (0,react.useState)(false),
     _useState12 = Loginemployee_slicedToArray(_useState11, 2),
-    showBranchModal = _useState12[0],
-    setShowBranchModal = _useState12[1];
-  var _useState13 = (0,react.useState)([{
+    isErrorLoading = _useState12[0],
+    setIsErrorLoading = _useState12[1];
+  var _useState13 = (0,react.useState)(null),
+    _useState14 = Loginemployee_slicedToArray(_useState13, 2),
+    errorMsg = _useState14[0],
+    setErrorMsg = _useState14[1];
+  var _useState15 = (0,react.useState)(false),
+    _useState16 = Loginemployee_slicedToArray(_useState15, 2),
+    showBranchModal = _useState16[0],
+    setShowBranchModal = _useState16[1];
+  var _useState17 = (0,react.useState)([{
       branchId: 'HQ',
       branchName: 'HeadQuarters'
     }]),
-    _useState14 = Loginemployee_slicedToArray(_useState13, 2),
-    availableBranches = _useState14[0],
-    setAvailableBranches = _useState14[1];
-  var _useState15 = (0,react.useState)('HQ'),
-    _useState16 = Loginemployee_slicedToArray(_useState15, 2),
-    selectedBranch = _useState16[0],
-    setSelectedBranch = _useState16[1];
-  var _useState17 = (0,react.useState)(null),
     _useState18 = Loginemployee_slicedToArray(_useState17, 2),
-    tempUserData = _useState18[0],
-    setTempUserData = _useState18[1];
+    availableBranches = _useState18[0],
+    setAvailableBranches = _useState18[1];
+  var _useState19 = (0,react.useState)('HQ'),
+    _useState20 = Loginemployee_slicedToArray(_useState19, 2),
+    selectedBranch = _useState20[0],
+    setSelectedBranch = _useState20[1];
+  var _useState21 = (0,react.useState)(null),
+    _useState22 = Loginemployee_slicedToArray(_useState21, 2),
+    tempUserData = _useState22[0],
+    setTempUserData = _useState22[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref = Loginemployee_asyncToGenerator(function* (e) {
       e.preventDefault();
       if (isLoading) return;
       try {
         setIsLoading(true);
-        var userData = yield login({
+        var trimmedCode = String(companyCode || '').trim();
+        var userData = yield login(Loginemployee_objectSpread({
           employeeName,
           password
-        }).unwrap();
+        }, trimmedCode ? {
+          companyCode: trimmedCode
+        } : {})).unwrap();
         if (userData && userData.token) {
           sessionStorage.setItem('token', userData.token);
         }
@@ -132370,7 +132516,45 @@ function Loginemployee() {
     type: "button",
     onClick: () => setShowPassword(!showPassword),
     "aria-label": showPassword ? 'Hide password' : 'Show password'
-  }, showPassword ? /*#__PURE__*/react.createElement(esm_Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), /*#__PURE__*/react.createElement("div", {
+  }, showPassword ? /*#__PURE__*/react.createElement(esm_Visibility/* default */.A, null) : /*#__PURE__*/react.createElement(VisibilityOff, null)))), showCompanyCode && /*#__PURE__*/react.createElement("div", {
+    className: "wrap-input100"
+  }, /*#__PURE__*/react.createElement("input", {
+    className: "input100 no-uppercase",
+    type: "text",
+    name: "companyCode",
+    placeholder: "Company Code (optional)",
+    value: companyCode,
+    onChange: e => setCompanyCode(e.target.value),
+    autoCapitalize: "none",
+    autoCorrect: "off",
+    spellCheck: "false",
+    style: {
+      textTransform: 'none'
+    }
+  }), /*#__PURE__*/react.createElement("span", {
+    className: "focus-input100"
+  }), /*#__PURE__*/react.createElement("span", {
+    className: "symbol-input100"
+  }, /*#__PURE__*/react.createElement(Business, null))), /*#__PURE__*/react.createElement("div", {
+    style: {
+      display: 'flex',
+      justifyContent: 'flex-end',
+      width: '100%',
+      marginBottom: '6px'
+    }
+  }, /*#__PURE__*/react.createElement("button", {
+    type: "button",
+    onClick: () => setShowCompanyCode(prev => !prev),
+    style: {
+      background: 'none',
+      border: 'none',
+      color: '#93c5fd',
+      fontSize: '0.76rem',
+      fontWeight: 600,
+      cursor: 'pointer',
+      padding: '2px 0'
+    }
+  }, showCompanyCode ? 'Hide Company Code' : 'Company Code?')), /*#__PURE__*/react.createElement("div", {
     className: "container-login100-form-btn"
   }, /*#__PURE__*/react.createElement("button", {
     type: "submit",
@@ -144217,6 +144401,7 @@ function isStoredTokenValid() {
 var RequireAuth = () => {
   var _user$data, _user$data2, _user$data3, _user$data4;
   var user = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
+  var tenant = (0,react_redux_es/* useSelector */.d4)(authSlice/* selectCurrentTenant */.eV);
   var dispatch = (0,react_redux_es/* useDispatch */.wA)();
   var location = (0,dist/* useLocation */.zy)();
   var _useState = (0,react.useState)(null),
@@ -144294,8 +144479,21 @@ var RequireAuth = () => {
           return;
         }
 
-        // 2. Superuser 'GG' bypasses all route permission checks
-        if (currentName === "GG") {
+        // 1b. Hydrate tenant licensing & subscription status (cached per session in Redux)
+        if (!tenant) {
+          try {
+            var _tRes$data;
+            var tRes = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/tenant/me"));
+            var tData = (tRes === null || tRes === void 0 || (_tRes$data = tRes.data) === null || _tRes$data === void 0 ? void 0 : _tRes$data.data) || null;
+            if (tData && isMounted) {
+              (0,permissionUtils/* setActiveTenantLicense */.Uz)(tData);
+              dispatch((0,authSlice/* setTenant */.HW)(tData));
+            }
+          } catch (_) {}
+        }
+
+        // 2. Superuser 'GG' (primary tenant) or Platform SuperAdmin bypasses all route permission checks
+        if (currentName === "GG" || tenant !== null && tenant !== void 0 && tenant.isSuperAdmin) {
           if (isMounted) {
             setGrantAccess([]);
             setChecking(false);
@@ -144379,8 +144577,8 @@ var RequireAuth = () => {
     });
   }
 
-  // Standard Module Permission Check via Grant Access
-  var hasAccess = (0,permissionUtils/* canAccessModule */.jI)(effectiveUser, grantAccess || [], routePerm.module, routePerm.action);
+  // Standard Module Permission Check via Tenant Plan Ceiling + Grant Access
+  var hasAccess = (0,permissionUtils/* canAccessModule */.jI)(effectiveUser, grantAccess || [], routePerm.module, routePerm.action, tenant);
   if (!hasAccess) {
     react_toastify_esm/* toast */.oR.error("Access Denied: You do not have permission for the ".concat(routePerm.module, " module."));
     return /*#__PURE__*/react.createElement(dist/* Navigate */.C5, {
@@ -144685,7 +144883,7 @@ var icons_material_ShoppingCart = __webpack_require__(68311);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Engineering.js
 var Engineering = __webpack_require__(72350);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Business.js
-var Business = __webpack_require__(78883);
+var icons_material_Business = __webpack_require__(78883);
 // EXTERNAL MODULE: ./package.json
 var package_0 = __webpack_require__(8330);
 ;// ./src/js/component/MobileDrawer.js
@@ -145317,7 +145515,7 @@ function MobileDrawer(_ref) {
       minWidth: 38,
       color: '#64748b'
     }
-  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+  }, /*#__PURE__*/react.createElement(icons_material_Business/* default */.A, {
     fontSize: "small"
   })), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Suppliers",
@@ -147914,7 +148112,7 @@ axios/* default */.A.interceptors.request.use(config => {
     }
   }
   if (selectedBranch && selectedBranch !== 'ALL') {
-    var bypassEndpoints = ['/create-notification', '/login', '/grantAccess', '/companyProfile', '/employeeuser', '/rename-branch', '/transfer-item', '/expensesCategory', '/itemTransferHistory', '/download/version', '127.0.0.1', ':5055', '/status'];
+    var bypassEndpoints = ['/create-notification', '/login', '/grantAccess', '/companyProfile', '/tenant/me', '/employeeuser', '/rename-branch', '/transfer-item', '/expensesCategory', '/itemTransferHistory', '/download/version', '127.0.0.1', ':5055', '/status'];
     var shouldBypass = bypassEndpoints.some(endpoint => url.includes(endpoint));
     if (!shouldBypass) {
       var method = String(config.method || 'get').toLowerCase();
@@ -148030,9 +148228,39 @@ axios/* default */.A.interceptors.response.use(response => {
   }
   return response;
 }, error => {
-  var _error$response;
+  var _error$response, _error$response2, _error$response3, _error$response4;
+  // --- Global SaaS 402 Read-Only & 403 Suspension / Licensing Interceptors (Rule 226) ---
+  var respStatus = error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status;
+  var respCode = error === null || error === void 0 || (_error$response2 = error.response) === null || _error$response2 === void 0 || (_error$response2 = _error$response2.data) === null || _error$response2 === void 0 ? void 0 : _error$response2.code;
+  var respMsg = error === null || error === void 0 || (_error$response3 = error.response) === null || _error$response3 === void 0 || (_error$response3 = _error$response3.data) === null || _error$response3 === void 0 ? void 0 : _error$response3.message;
+  if (respStatus === 402 && (respCode === 'SUBSCRIPTION_READ_ONLY' || respCode === 'TRIAL_EXPIRED_READ_ONLY')) {
+    try {
+      react_toastify_esm/* toast */.oR.error(respMsg || 'Your workspace is in read-only mode. Please renew to continue editing.', {
+        toastId: 'tenant-read-only-402'
+      });
+    } catch (_) {}
+  } else if (respStatus === 403 && respCode === 'TENANT_SUSPENDED') {
+    try {
+      clearAuthSession();
+      (0,apiCache/* clearAllCache */.pc)();
+      store.dispatch((0,authSlice/* logOut */.je)());
+      react_toastify_esm/* toast */.oR.error(respMsg || 'This company account has been suspended. Please contact support.', {
+        toastId: 'tenant-suspended-403'
+      });
+      if (typeof window !== 'undefined' && window.location) {
+        window.location.hash = '#/Loginadmin';
+      }
+    } catch (_) {}
+  } else if (respStatus === 403 && (respCode === 'MODULE_NOT_LICENSED' || respCode === 'USER_LIMIT_REACHED')) {
+    try {
+      react_toastify_esm/* toast */.oR.warning(respMsg || 'This action is restricted by your subscription plan.', {
+        toastId: "tenant-limit-".concat(respCode)
+      });
+    } catch (_) {}
+  }
+
   // --- Global 401 Token-Expiry / Invalid Session Interceptor (v3.7.0) ---
-  if ((error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 401) {
+  if ((error === null || error === void 0 || (_error$response4 = error.response) === null || _error$response4 === void 0 ? void 0 : _error$response4.status) === 401) {
     var _error$config;
     var reqUrl = String((error === null || error === void 0 || (_error$config = error.config) === null || _error$config === void 0 ? void 0 : _error$config.url) || '').toLowerCase();
     var isAuthAttempt = reqUrl.includes('/auth/login') || reqUrl.includes('/auth/passwordreset') || reqUrl.includes('/auth/requestpasswordreset') || reqUrl.includes('/auth/logout');

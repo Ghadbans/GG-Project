@@ -6,7 +6,7 @@ import './css/Side.css'
 import { NavLink, useNavigate } from 'react-router-dom'
 import LockIcon from '@mui/icons-material/Lock';
 import Image from './img/Images4.png'
-import { Person, Visibility, VisibilityOff } from '@mui/icons-material';
+import { Person, Visibility, VisibilityOff, Business } from '@mui/icons-material';
 import LoadingView from './component/LoadingView';
 import { jwtDecode } from 'jwt-decode';
 import { useLoginMutation } from './app/api/apiSlice';
@@ -22,6 +22,8 @@ function Loginemployee() {
 	const [employeeName, setEmployeeName] = useState('');
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
+	const [companyCode, setCompanyCode] = useState('');
+	const [showCompanyCode, setShowCompanyCode] = useState(false);
 	const navigate = useNavigate();
 	useEffect(() => {
 		// Rule 220: Never auto-login from stored tokens on fresh launch.
@@ -45,7 +47,12 @@ function Loginemployee() {
 		if (isLoading) return;
 		try {
 			setIsLoading(true);
-			const userData = await login({ employeeName, password }).unwrap()
+			const trimmedCode = String(companyCode || '').trim();
+			const userData = await login({
+				employeeName,
+				password,
+				...(trimmedCode ? { companyCode: trimmedCode } : {}),
+			}).unwrap()
 			if (userData && userData.token) {
 				sessionStorage.setItem('token', userData.token);
 			}
@@ -172,6 +179,32 @@ function Loginemployee() {
 										{showPassword ? <Visibility /> : <VisibilityOff />}
 									</button>
 								</span>
+							</div>
+							{showCompanyCode && (
+								<div className="wrap-input100">
+									<input className="input100 no-uppercase" type="text" name="companyCode" placeholder="Company Code (optional)" value={companyCode} onChange={(e) => setCompanyCode(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+									<span className="focus-input100"></span>
+									<span className="symbol-input100">
+										<Business />
+									</span>
+								</div>
+							)}
+							<div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%', marginBottom: '6px' }}>
+								<button
+									type="button"
+									onClick={() => setShowCompanyCode((prev) => !prev)}
+									style={{
+										background: 'none',
+										border: 'none',
+										color: '#93c5fd',
+										fontSize: '0.76rem',
+										fontWeight: 600,
+										cursor: 'pointer',
+										padding: '2px 0',
+									}}
+								>
+									{showCompanyCode ? 'Hide Company Code' : 'Company Code?'}
+								</button>
 							</div>
 							<div className="container-login100-form-btn">
 								<button type='submit' className="login100-form-btn">LOGIN</button>

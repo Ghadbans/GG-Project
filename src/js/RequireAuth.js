@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, Navigate, Outlet } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { selectCurrentUser, setUser, logOut } from "./features/auth/authSlice";
-import { getRoutePermission, canAccessModule, fetchUserGrantAccess } from "./utils/permissionUtils";
+import { selectCurrentUser, selectCurrentTenant, setUser, setTenant, logOut } from "./features/auth/authSlice";
+import { getRoutePermission, canAccessModule, fetchUserGrantAccess, setActiveTenantLicense } from "./utils/permissionUtils";
 import { jwtDecode } from "jwt-decode";
 import axios from "axios";
 import { ENDPOINT_URL } from "./apiConfig";
@@ -25,6 +25,7 @@ function isStoredTokenValid() {
 
 const RequireAuth = () => {
   const user = useSelector(selectCurrentUser);
+  const tenant = useSelector(selectCurrentTenant);
   const dispatch = useDispatch();
   const location = useLocation();
 
@@ -97,8 +98,20 @@ const RequireAuth = () => {
         return;
       }
 
-      // 2. Superuser 'GG' bypasses all route permission checks
-      if (currentName === "GG") {
+      // 1b. Hydrate tenant licensing & subscription status (cached per session in Redux)
+      if (!tenant) {
+        try {
+          const tRes = await axios.get(`${ENDPOINT_URL}/tenant/me`);
+          const tData = tRes?.data?.data || null;
+          if (tData && isMounted) {
+            setActiveTenantLicense(tData);
+            dispatch(setTenant(tData));
+          }
+        } catch (_) {}
+      }
+
+      // 2. Superuser 'GG' (primary tenant) or Platform SuperAdmin bypasses all route permission checks
+      if (currentName === "GG" || tenant?.isSuperAdmin) {
         if (isMounted) {
           setGrantAccess([]);
           setChecking(false);
@@ -169,8 +182,8 @@ const RequireAuth = () => {
     return <Navigate to="/AdminHome" replace />;
   }
 
-  // Standard Module Permission Check via Grant Access
-  const hasAccess = canAccessModule(effectiveUser, grantAccess || [], routePerm.module, routePerm.action);
+  // Standard Module Permission Check via Tenant Plan Ceiling + Grant Access
+  const hasAccess = canAccessModule(effectiveUser, grantAccess || [], routePerm.module, routePerm.action, tenant);
 
   if (!hasAccess) {
     toast.error(`Access Denied: You do not have permission for the ${routePerm.module} module.`);

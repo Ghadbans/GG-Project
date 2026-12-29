@@ -158,6 +158,7 @@ const security = require("./Middleware/security");
 const limiters = require("./Middleware/rateLimiter");
 const { authenticate, getJwtSecret } = require("./Middleware/auth");
 const { tenantGuard } = require("./Middleware/tenantGuard");
+const { moduleLicenseGuard } = require("./Middleware/moduleLicenseGuard");
 
 const app = express();
 // Railway reverse proxy = 1 hop. Real client IP behind Cloudflare is resolved (spoof-proof) in
@@ -255,7 +256,10 @@ app.use(['/endpoint', '/api'], (req, res, next) => {
   }
   return authenticate(req, res, (authErr) => {
     if (authErr) return next(authErr);
-    return tenantGuard(req, res, next);
+    return tenantGuard(req, res, (tErr) => {
+      if (tErr) return next(tErr);
+      return moduleLicenseGuard(req, res, next);
+    });
   });
 });
 
@@ -344,14 +348,14 @@ app.use('/endpoint/items', itemImageSearchRoutes);
 const zaynBridgeRoutes = require('./routes/zaynBridgeRoutes');
 app.use('/api/zayn-bridge', zaynBridgeRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.124', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.125', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
 });
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.124]'));
-app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.124', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
+app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.125]'));
+app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.125', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
 
 // SECURITY GUARD FOR INTERNAL INIT & DEBUG ROUTES
 // Key comes ONLY from env (ADMIN_SETUP_KEY, else SECRET_KEY). No hardcoded fallback; timing-safe compare.
