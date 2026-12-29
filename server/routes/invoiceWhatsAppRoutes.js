@@ -24,16 +24,34 @@ async function hydrateDocumentsForWhatsApp(docs, docType = 'invoice') {
       .map((d) => String(d?._id || d?.id || '').trim())
       .filter((id) => isValidObjectId(id));
 
-    // 1. Hydrate full parent document (Invoice or Quotation) when client sent summary payload
-    if (ids.length > 0 && (docType === 'invoice' || docType === 'quotation')) {
+    // 1. Hydrate full parent document (Invoice, Quotation, or Payment) when client sent summary payload
+    if (ids.length > 0 && (docType === 'invoice' || docType === 'quotation' || docType === 'payment')) {
       const ParentModel = docType === 'quotation'
         ? require('../model/estimationSchema')
-        : require('../model/invoiceSchema');
+        : (docType === 'payment' ? require('../model/paymentSchema') : require('../model/invoiceSchema'));
       const dbDocs = await ParentModel.find({ _id: { $in: ids } }).lean();
       const dbMap = new Map(dbDocs.map((d) => [String(d._id), d]));
       for (const doc of docs) {
         const dbDoc = dbMap.get(String(doc?._id || doc?.id || '').trim());
         if (!dbDoc) continue;
+        if (docType === 'payment') {
+          if (!Array.isArray(doc.TotalAmount) || doc.TotalAmount.length === 0) doc.TotalAmount = dbDoc.TotalAmount || [];
+          if (!doc.description && dbDoc.description) doc.description = dbDoc.description;
+          if (!doc.modes && dbDoc.modes) doc.modes = dbDoc.modes;
+          if (!doc.reason && dbDoc.reason) doc.reason = dbDoc.reason;
+          if (!doc.status && dbDoc.status) doc.status = dbDoc.status;
+          if (doc.AmountPaidFC === undefined && dbDoc.AmountPaidFC !== undefined) doc.AmountPaidFC = dbDoc.AmountPaidFC;
+          if (doc.PaymentReceived === undefined && dbDoc.PaymentReceived !== undefined) doc.PaymentReceived = dbDoc.PaymentReceived;
+          if (doc.remaining === undefined && dbDoc.remaining !== undefined) doc.remaining = dbDoc.remaining;
+          if (!doc.branchId && dbDoc.branchId) doc.branchId = dbDoc.branchId;
+          if (dbDoc.customerName && typeof dbDoc.customerName === 'object') {
+            doc.customerName = {
+              ...dbDoc.customerName,
+              ...(typeof doc.customerName === 'object' ? doc.customerName : {}),
+            };
+          }
+          continue;
+        }
         if (!Array.isArray(doc.items) || doc.items.length === 0) doc.items = dbDoc.items || [];
         if (docType === 'invoice') {
           if (!doc.invoiceDefect && dbDoc.invoiceDefect) doc.invoiceDefect = dbDoc.invoiceDefect;
@@ -44,6 +62,7 @@ async function hydrateDocumentsForWhatsApp(docs, docType = 'invoice') {
           if (!doc.estimateSubject && dbDoc.estimateSubject) doc.estimateSubject = dbDoc.estimateSubject;
           if (!doc.estimateNote && dbDoc.estimateNote) doc.estimateNote = dbDoc.estimateNote;
         }
+        if (!doc.branchId && dbDoc.branchId) doc.branchId = dbDoc.branchId;
         if (!doc.noteInfo && dbDoc.noteInfo) doc.noteInfo = dbDoc.noteInfo;
         if (!doc.terms && dbDoc.terms) doc.terms = dbDoc.terms;
         if (!doc.note && dbDoc.note) doc.note = dbDoc.note;
@@ -114,6 +133,40 @@ async function hydrateDocumentsForWhatsApp(docs, docType = 'invoice') {
           if (foundUnit) line.unit = foundUnit;
         }
       }
+    }
+
+    // 4. Hydrate live Company Profile (for clean RCCM / ID NAT / Logo / Bank Details)
+    try {
+      const companyProfileSchema = require('../model/companyProfileSchema');
+      const companyProfile = await companyProfileSchema.findOne({}).lean();
+      if (companyProfile) {
+        for (const doc of docs) {
+          if (!doc._companyProfile) doc._companyProfile = companyProfile;
+        }
+      }
+    } catch (_) {}
+
+    // 5. Hydrate uploaded document attachments (receipt images & attached PDFs) so Download & WhatsApp PDFs include them
+    if (ids.length > 0) {
+      try {
+        const attachmentSchema = require('../model/attachmentSchema');
+        const allAtts = await attachmentSchema
+          .find({ documentId: { $in: ids } })
+          .sort({ createdAt: 1 })
+          .lean();
+        const attMap = new Map();
+        for (const a of allAtts) {
+          const key = String(a.documentId || '').trim();
+          if (!attMap.has(key)) attMap.set(key, []);
+          attMap.get(key).push(a);
+        }
+        for (const doc of docs) {
+          const key = String(doc?._id || doc?.id || '').trim();
+          if (attMap.has(key)) {
+            doc._attachments = attMap.get(key);
+          }
+        }
+      } catch (_) {}
     }
   } catch (hydrateErr) {
     console.warn(`[WhatsAppHydration:${docType}] Warning:`, hydrateErr.message);
@@ -519,7 +572,7 @@ router.post('/send', verifyWhatsAppAccess, async (req, res) => {
   }
 });
 
-const { generatePaymentPdfBuffer, generateQuotationPdfBuffer } = require('../services/invoicePdfGenerator');
+const { generateInvoicePdfBuffer, generatePaymentPdfBuffer, generateQuotationPdfBuffer } = require('../services/invoicePdfGenerator');
 
 const DEFAULT_PAYMENT_WHATSAPP_MESSAGE =
   'Dear Valued Client,\nThank you for your payment! Please find attached your official Payment Receipt from Global Gate General Services SARL.\nWe truly appreciate your business and continued trust.';
@@ -561,12 +614,32 @@ function registerTemplateRoutes(slug, key, defaultMsg) {
 registerTemplateRoutes('payment-template', 'payment_whatsapp_message', DEFAULT_PAYMENT_WHATSAPP_MESSAGE);
 registerTemplateRoutes('quotation-template', 'quotation_whatsapp_message', DEFAULT_QUOTATION_WHATSAPP_MESSAGE);
 
+router.post('/download-invoice-pdf', async (req, res) => {
+  try {
+    const invoice = req.body?.invoice || req.body;
+    if (!invoice || typeof invoice !== 'object') {
+      return res.status(400).json({ success: false, error: 'Invoice payload is required' });
+    }
+    await hydrateDocumentsForWhatsApp([invoice], 'invoice');
+    const pdfBuffer = await generateInvoicePdfBuffer(invoice);
+    const invNum = typeof invoice.invoiceNumber === 'number'
+      ? `INV-${String(invoice.invoiceNumber).padStart(6, '0')}`
+      : String(invoice.invoiceNumber || 'INV-000000');
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${invNum}.pdf"`);
+    return res.send(pdfBuffer);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 router.post('/download-payment-pdf', async (req, res) => {
   try {
     const payment = req.body?.payment || req.body;
     if (!payment || typeof payment !== 'object') {
       return res.status(400).json({ success: false, error: 'Payment payload is required' });
     }
+    await hydrateDocumentsForWhatsApp([payment], 'payment');
     const pdfBuffer = await generatePaymentPdfBuffer(payment);
     const payNum = typeof payment.paymentNumber === 'number'
       ? `PAY-${String(payment.paymentNumber).padStart(6, '0')}`

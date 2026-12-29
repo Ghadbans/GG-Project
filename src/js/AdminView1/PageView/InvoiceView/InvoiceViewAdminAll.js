@@ -15,6 +15,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import LocalPrintshopIcon from '@mui/icons-material/LocalPrintshop';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import SendIcon from '@mui/icons-material/Send';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
@@ -562,6 +563,27 @@ function InvoiceViewAdminAll() {
   const [pendingPrintLang, setPendingPrintLang] = useState('en');
   const [wantSignStamp, setWantSignStamp] = useState(false);
   const [printSignedStamped, setPrintSignedStamped] = useState(false);
+
+  const handleDownloadUnifiedPdf = async (row) => {
+    handleCloseMenu();
+    try {
+      const payload = { ...row, includeLetter: Boolean(printCoverLetter && row.attachedLetter) };
+      const res = await axios.post(`${ENDPOINT_URL}/invoice-whatsapp/download-invoice-pdf`, { invoice: payload }, { responseType: 'blob' });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const invNum = typeof row.invoiceNumber === 'number' ? `INV-${String(row.invoiceNumber).padStart(6, '0')}` : String(row.invoiceNumber || 'INV-000000');
+      a.download = `${invNum}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Failed to download Invoice PDF:', err);
+      toast.error(err?.response?.data?.error || 'Failed to generate Invoice PDF');
+    }
+  };
 
   const handleOpenPrint = async (lang = 'en') => {
     setAnchorEl(null);
@@ -1402,6 +1424,10 @@ function InvoiceViewAdminAll() {
                                         </NavLink>
                                       </MenuItem>
                                       <Divider />
+                                      <MenuItem onClick={() => handleDownloadUnifiedPdf(row)} sx={{ display: 'flex', gap: '20px', color: '#093170', fontWeight: 600 }}>
+                                        <PictureAsPdfIcon sx={{ color: '#093170' }} />
+                                        <span>Download PDF</span>
+                                      </MenuItem>
                                       <MenuItem onClick={() => handleOpenPrint('en')} sx={{ display: 'flex', gap: '20px', color: 'gray' }}>
                                         <LocalPrintshopIcon />
                                         <span>Print (English)</span>
@@ -1985,12 +2011,8 @@ function InvoiceViewAdminAll() {
                                         <tfoot>
                                           <tr>
                                             <td>
-                                              <div style={{ position: 'relative', marginTop: '20px' }}>
-                                                <p hidden>...</p>
-                                                <p hidden>...</p>
-                                                <br />
+                                              <div style={{ position: 'relative', marginTop: '6px' }}>
                                                 <PrintFooter branchId={typeof row !== "undefined" ? row?.branchId : typeof data !== "undefined" ? data?.branchId : ""} />
-
                                               </div>
                                             </td>
                                           </tr>
@@ -1998,7 +2020,7 @@ function InvoiceViewAdminAll() {
 
                                       </table>
                                     </Box>
-                                    <div className='invoicedetails'>
+                                    <div className='invoicedetails screen-only-preview'>
                                       <PrintHeader branchId={typeof row !== "undefined" ? row?.branchId : typeof data !== "undefined" ? data?.branchId : ""} />
                                       <hr /><p className='invoicehr'>INVOICE</p>
                                       <article>

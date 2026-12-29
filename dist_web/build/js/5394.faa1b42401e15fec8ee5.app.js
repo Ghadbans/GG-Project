@@ -718,53 +718,54 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(28597);
 /* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(8659);
 /* harmony import */ var _mui_icons_material_AttachFile__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(40530);
-/* harmony import */ var _EstimateInformation__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(7171);
-/* harmony import */ var _component_DocumentAttachmentsModal__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(44124);
-/* harmony import */ var _mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(61451);
-/* harmony import */ var _component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(46344);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(47767);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(86701);
-/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(46986);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(71510);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(41845);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(67415);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_36___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_36__);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(56655);
-/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(58331);
-/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(89828);
-/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(8532);
-/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(14519);
-/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(88248);
-/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(49799);
-/* harmony import */ var _mui_material_Badge__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(11154);
-/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(97834);
-/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(62274);
-/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(8451);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_48___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_48__);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_49___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_49__);
-/* harmony import */ var _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(33753);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(40301);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(82299);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(39781);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(9483);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(95236);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(67626);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_63___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_63__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_64___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_64__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(85781);
+/* harmony import */ var _mui_icons_material_PictureAsPdf__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(8845);
+/* harmony import */ var _EstimateInformation__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(7171);
+/* harmony import */ var _component_DocumentAttachmentsModal__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(44124);
+/* harmony import */ var _mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(61451);
+/* harmony import */ var _component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(46344);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(47767);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(86701);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(46986);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(71510);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(41845);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(67415);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_37___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_37__);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(58331);
+/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(89828);
+/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(8532);
+/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(14519);
+/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(88248);
+/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(49799);
+/* harmony import */ var _mui_material_Badge__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(11154);
+/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(97834);
+/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(62274);
+/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(8451);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_49___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_49__);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_50___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_50__);
+/* harmony import */ var _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(33753);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(40301);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(82299);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(39781);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(9483);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(95236);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_63__ = __webpack_require__(67626);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_64__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_64___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_64__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_65__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_65___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_65__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_66__ = __webpack_require__(85781);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -844,10 +845,11 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
+
 var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -855,7 +857,7 @@ var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] *
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'gray',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -866,7 +868,7 @@ var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] *
 var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_ref3 => {
   var className = _ref3.className,
     props = _objectWithoutProperties(_ref3, _excluded2);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -874,7 +876,7 @@ var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] 
 })(_ref4 => {
   var theme = _ref4.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'white',
       color: 'black',
       boxShadow: theme.shadows[1],
@@ -885,7 +887,7 @@ var PrintTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] 
 var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_ref5 => {
   var className = _ref5.className,
     props = _objectWithoutProperties(_ref5, _excluded3);
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -893,7 +895,7 @@ var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] *
 })(_ref6 => {
   var theme = _ref6.theme;
   return {
-    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -914,7 +916,7 @@ var style = {
   pb: 3
 };
 var drawerWidth = 240;
-var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
+var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref7 => {
   var theme = _ref7.theme,
@@ -934,7 +936,7 @@ var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay
     })
   });
 });
-var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .Ay, {
+var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .Ay, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref8 => {
   var theme = _ref8.theme,
@@ -967,21 +969,21 @@ function EstimateViewAdminAll() {
   var _useLayoutConfig = (0,_hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay)(),
     config = _useLayoutConfig.config,
     buildPrintPageStyle = _useLayoutConfig.buildPrintPageStyle;
-  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .useParams */ .g)(),
+  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_30__/* .useParams */ .g)(),
     id = _useParams.id;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_51__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_51__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .selectCurrentUser */ .xu);
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_30__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_52__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_52__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .setUser */ .gV)({
               userName: Name,
               role: Role
             }));
@@ -1011,7 +1013,7 @@ function EstimateViewAdminAll() {
       var _ref0 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => row.userID === user.data.id);
           if (userAccess) {
             setGrantAccess(userAccess.modules || []);
@@ -1043,13 +1045,13 @@ function EstimateViewAdminAll() {
     SetItems = _useState0[1];
   // Store all invoices so the third useEffect reuses them without a second API call
   var allInvoicesRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
-  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/estimation");
+  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/estimation");
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref1 = _asyncToGenerator(function* () {
         try {
           // Run both fetches IN PARALLEL instead of sequentially
-          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)(apiUrl), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/item"))]),
+          var _yield$Promise$all = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)(apiUrl), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/item"))]),
             _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
             res = _yield$Promise$all2[0],
             resItem = _yield$Promise$all2[1];
@@ -1081,7 +1083,7 @@ function EstimateViewAdminAll() {
     setAttachmentCount = _useState14[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (id) {
-      axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/attachments/").concat(id)).then(res => {
+      axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/attachments/").concat(id)).then(res => {
         var _res$data2, _res$data3;
         setAttachmentCount(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.count) || (((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.data) || []).length || 0);
       }).catch(() => {});
@@ -1117,7 +1119,7 @@ function EstimateViewAdminAll() {
         try {
           var _invoiceResponse$data, _purchaseResponse$dat, _maintenanceResponse$;
           // All 3 requests now run IN PARALLEL (invoice, purchase, and this specific estimation)
-          var _yield$Promise$all3 = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/invoice?summary=true")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/purchase")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_31__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/maintenance")), axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/get-estimation/").concat(id)) // always fresh — no cache for specific record
+          var _yield$Promise$all3 = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/invoice?summary=true")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/purchase")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_32__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/maintenance")), axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/get-estimation/").concat(id)) // always fresh — no cache for specific record
             ]),
             _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 4),
             invoiceResponse = _yield$Promise$all4[0],
@@ -1177,14 +1179,14 @@ function EstimateViewAdminAll() {
     _useState32 = _slicedToArray(_useState31, 2),
     frTranslations = _useState32[0],
     setFrTranslations = _useState32[1];
-  var L = _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .PRINT_LABELS */ .w8[printLang] || _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .PRINT_LABELS */ .w8.en;
+  var L = _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .PRINT_LABELS */ .w8[printLang] || _utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .PRINT_LABELS */ .w8.en;
   var tFr = txt => {
     if (!txt || printLang !== 'fr') return txt || '';
     var key = String(txt).trim();
-    return frTranslations[key] || (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateItemTextToFrench */ .CW)(key);
+    return frTranslations[key] || (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .translateItemTextToFrench */ .CW)(key);
   };
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_49__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_50__.useReactToPrint)({
     content: () => componentRef.current,
     documentTitle: (printLang === 'fr' ? 'DEVIS-' : 'Q-') + String(estimateNumber).padStart(6, '0') + ' For ' + customerName1,
     onAfterPrint: () => {
@@ -1193,14 +1195,45 @@ function EstimateViewAdminAll() {
     },
     pageStyle: buildPrintPageStyle()
   });
+  var handleDownloadUnifiedPdf = /*#__PURE__*/function () {
+    var _ref11 = _asyncToGenerator(function* (row) {
+      handleCloseMenu();
+      try {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/download-quotation-pdf"), {
+          quotation: row
+        }, {
+          responseType: 'blob'
+        });
+        var blob = new Blob([res.data], {
+          type: 'application/pdf'
+        });
+        var url = window.URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        var estNum = typeof row.estimateNumber === 'number' ? "Q-".concat(String(row.estimateNumber).padStart(6, '0')) : String(row.estimateNumber || 'Q-000000');
+        a.download = "".concat(estNum, ".pdf");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        var _err$response;
+        console.error('Failed to download Quotation PDF:', err);
+        toast.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || 'Failed to generate Quotation PDF');
+      }
+    });
+    return function handleDownloadUnifiedPdf(_x) {
+      return _ref11.apply(this, arguments);
+    };
+  }();
   var handleOpenPrint = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(function* () {
+    var _ref12 = _asyncToGenerator(function* () {
       var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
       setAnchorEl(null);
       if (lang === 'fr') {
         var _estimate$find;
         var activeItems = ((_estimate$find = estimate.find(r => r._id === id)) === null || _estimate$find === void 0 ? void 0 : _estimate$find.items) || [];
-        var map = yield (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .prepareFrenchPrintMap */ .$c)(activeItems, axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A, _apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m);
+        var map = yield (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .prepareFrenchPrintMap */ .$c)(activeItems, axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, _apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m);
         setFrTranslations(map);
       } else {
         setFrTranslations({});
@@ -1209,7 +1242,7 @@ function EstimateViewAdminAll() {
       setTimeout(() => handlePrint(), 80);
     });
     return function handleOpenPrint() {
-      return _ref11.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
   var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
@@ -1234,12 +1267,12 @@ function EstimateViewAdminAll() {
     setNotification = _useState40[1];
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
-      var _ref12 = _asyncToGenerator(function* () {
+      var _ref13 = _asyncToGenerator(function* () {
         try {
           var _resComment$data, _resNotification$data;
           var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
           // Fetch comment and notification IN PARALLEL instead of sequentially
-          var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/comment")), safeId ? axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : Promise.resolve({
+          var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/comment")), safeId ? axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : Promise.resolve({
               data: {
                 data: []
               }
@@ -1254,7 +1287,7 @@ function EstimateViewAdminAll() {
         }
       });
       return function fetchComment() {
-        return _ref12.apply(this, arguments);
+        return _ref13.apply(this, arguments);
       };
     }();
     fetchComment();
@@ -1298,16 +1331,16 @@ function EstimateViewAdminAll() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_48___default()(Date.now());
+  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_49___default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(function* (e) {
+    var _ref14 = _asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         CommentInfo,
         dateComment
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_30__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_32__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_33__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
         if (res) {
           setReason("");
           handleOpen();
@@ -1320,13 +1353,13 @@ function EstimateViewAdminAll() {
         }
       }
     });
-    return function handleSubmitEdit(_x) {
-      return _ref13.apply(this, arguments);
+    return function handleSubmitEdit(_x2) {
+      return _ref14.apply(this, arguments);
     };
   }();
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_52__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_53__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
@@ -1346,7 +1379,7 @@ function EstimateViewAdminAll() {
   };
   var data0 = estimate.filter(row => row._id === id).map(row => ({
     number: 'Q-' + String(row.estimateNumber).padStart(6, '0'),
-    invoiceDate: dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.estimateDate).format('DD/MM/YYYY'),
+    invoiceDate: dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.estimateDate).format('DD/MM/YYYY'),
     customerName: row.customerName.customerName,
     Address: row.customerName.billingAddress.toUpperCase() + row.customerName.billingCity.toUpperCase(),
     status: row.status
@@ -1416,8 +1449,8 @@ function EstimateViewAdminAll() {
     };
   });
   var exportToExcel = /*#__PURE__*/function () {
-    var _ref14 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_63___default().Workbook)();
+    var _ref15 = _asyncToGenerator(function* () {
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_64___default().Workbook)();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
         header: "#",
@@ -1522,10 +1555,10 @@ function EstimateViewAdminAll() {
       var bold = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_64__.saveAs)(bold, "".concat('Q-' + String(estimateNumber).padStart(6, '0') + ' for ' + customerName1, ".xlsx"));
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_65__.saveAs)(bold, "".concat('Q-' + String(estimateNumber).padStart(6, '0') + ' for ' + customerName1, ".xlsx"));
     });
     return function exportToExcel() {
-      return _ref14.apply(this, arguments);
+      return _ref15.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -1534,13 +1567,13 @@ function EstimateViewAdminAll() {
     sx: {
       display: 'flex'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
     position: "absolute",
     open: sideBar,
     sx: {
       backgroundColor: '#30368a'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
     sx: {
       pr: '24px' // keep right padding when drawer closed
     }
@@ -1554,7 +1587,7 @@ function EstimateViewAdminAll() {
     }, sideBar && {
       display: 'none'
     })
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     component: "h1",
     variant: "h6",
     color: "inherit",
@@ -1564,11 +1597,11 @@ function EstimateViewAdminAll() {
     }
   }, "Quotation Information"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     onClick: () => navigate('/EstimateViewAdmin')
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
@@ -1579,14 +1612,14 @@ function EstimateViewAdminAll() {
   }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
   })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(Drawer, {
     variant: "permanent",
     open: sideBar
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
@@ -1595,7 +1628,7 @@ function EstimateViewAdminAll() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     onClick: toggleDrawer
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
     sx: {
       height: '700px'
     }
@@ -1608,7 +1641,7 @@ function EstimateViewAdminAll() {
       height: '100vh',
       overflow: 'auto'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
     maxWidth: "none",
     sx: {
       mt: 2
@@ -1618,13 +1651,13 @@ function EstimateViewAdminAll() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2
   }, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_EstimateInformation__WEBPACK_IMPORTED_MODULE_24__["default"], {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_EstimateInformation__WEBPACK_IMPORTED_MODULE_25__["default"], {
     onId: id
   })) : '', /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
@@ -1637,7 +1670,7 @@ function EstimateViewAdminAll() {
       width: '100%'
     }
   }, estimate === null || estimate === void 0 || (_estimate$filter = estimate.filter(row => row._id === id)) === null || _estimate$filter === void 0 ? void 0 : _estimate$filter.map(row => {
-    var _row$customerName, _ref15, _data, _row$items, _data2, _data3, _data4, _row$items2, _data5;
+    var _row$customerName, _ref16, _data, _row$items, _data2, _data3, _data4, _row$items2, _data5;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       key: row._id
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("header", {
@@ -1656,7 +1689,7 @@ function EstimateViewAdminAll() {
         fontWeight: 'bold',
         fontSize: '20px'
       }
-    }, ((_row$customerName = row.customerName) === null || _row$customerName === void 0 || (_row$customerName = _row$customerName.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.toUpperCase()) || '', " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref15 = row.estimateName || row.invoiceName) === null || _ref15 === void 0 ? void 0 : _ref15.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'), " ")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+    }, ((_row$customerName = row.customerName) === null || _row$customerName === void 0 || (_row$customerName = _row$customerName.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.toUpperCase()) || '', " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref16 = row.estimateName || row.invoiceName) === null || _ref16 === void 0 ? void 0 : _ref16.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'), " ")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
       color: row.status === "Draft" ? "gray" : row.status === "Sent" ? "blue" : row.status === "Decline" ? "red" : row.status === "Approved" ? "#339ba5" : row.status === "Invoiced" ? "#6a1b9a" : "black"
     }, row.status)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
@@ -1664,7 +1697,7 @@ function EstimateViewAdminAll() {
         alignItems: 'center',
         gap: '8px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_38__/* ["default"] */ .A, {
       title: "Attachments"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
       onClick: () => setOpenAttachments(true),
@@ -1678,7 +1711,7 @@ function EstimateViewAdminAll() {
           bgcolor: '#e2e8f0'
         }
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Badge__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Badge__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
       badgeContent: attachmentCount,
       color: "primary",
       max: 99
@@ -1693,7 +1726,7 @@ function EstimateViewAdminAll() {
       variant: "contained",
       disableElevation: true,
       onClick: handleClick,
-      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null),
+      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null),
       sx: {
         bgcolor: 'gray',
         '&:hover': {
@@ -1713,7 +1746,7 @@ function EstimateViewAdminAll() {
       TransitionComponent: _mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       disabled: row.status !== 'Draft' && estimationInfoU.length === 0
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/EstimateInvoiceFormUpdate/".concat(row._id),
       className: "LinkName",
       style: {
@@ -1722,7 +1755,7 @@ function EstimateViewAdminAll() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/EstimateFormClone/".concat(row._id),
       className: "LinkName",
       style: {
@@ -1731,7 +1764,19 @@ function EstimateViewAdminAll() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Clone"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_63__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Clone"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+      onClick: () => handleDownloadUnifiedPdf(row),
+      sx: {
+        display: 'flex',
+        gap: '20px',
+        color: '#093170',
+        fontWeight: 600
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_PictureAsPdf__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
+      sx: {
+        color: '#093170'
+      }
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Download PDF")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       onClick: () => handleOpenPrint('en'),
       sx: {
         display: 'flex',
@@ -1752,7 +1797,7 @@ function EstimateViewAdminAll() {
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_65__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_66__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       disabled: !canSendWhatsApp,
       onClick: () => {
         handleCloseMenu();
@@ -1764,7 +1809,7 @@ function EstimateViewAdminAll() {
         color: '#15803d',
         fontWeight: 600
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
       sx: {
         color: '#25D366'
       }
@@ -1802,7 +1847,7 @@ function EstimateViewAdminAll() {
       }
     }, "No Related Reference")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       disabled: row.status === 'Converted'
-    }, row.status !== 'Converted' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, row.status !== 'Converted' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/EstimateViewConvertToInvoice/".concat(row._id),
       className: "LinkName",
       style: {
@@ -1812,13 +1857,13 @@ function EstimateViewAdminAll() {
       style: {
         color: '#94a3b8'
       }
-    }, "Converted (Locked)")), row.status !== 'Converted' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, "Converted (Locked)")), row.status !== 'Converted' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/MakePurchaseConvertToProject/".concat(row._id),
       className: "LinkName",
       style: {
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Convert to Project"))), row.status !== 'Converted' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "Convert to Project"))), row.status !== 'Converted' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/EstimateConvertToMaintenance/".concat(row._id),
       className: "LinkName",
       style: {
@@ -1864,7 +1909,7 @@ function EstimateViewAdminAll() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         border: '1px solid #DDD'
@@ -1889,7 +1934,7 @@ function EstimateViewAdminAll() {
         textAlign: 'center',
         border: '1px solid #DDD'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/InvoiceViewAdminAll/".concat(row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
@@ -1903,7 +1948,7 @@ function EstimateViewAdminAll() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         border: '1px solid #DDD'
@@ -1928,7 +1973,7 @@ function EstimateViewAdminAll() {
         textAlign: 'center',
         border: '1px solid #DDD'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/InvoiceViewAdminAll/".concat(row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
@@ -1942,7 +1987,7 @@ function EstimateViewAdminAll() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.purchaseDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.purchaseDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         border: '1px solid #DDD'
@@ -1957,7 +2002,7 @@ function EstimateViewAdminAll() {
         textAlign: 'center',
         border: '1px solid #DDD'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/PurchasesViewAdminAll/".concat(row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
@@ -1971,7 +2016,7 @@ function EstimateViewAdminAll() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.serviceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.serviceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'left',
         border: '1px solid #DDD'
@@ -1986,7 +2031,7 @@ function EstimateViewAdminAll() {
         textAlign: 'center',
         border: '1px solid #DDD'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_29__/* .NavLink */ .k2, {
       to: "/MaintenanceViewInformation/".concat(row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
@@ -2002,7 +2047,7 @@ function EstimateViewAdminAll() {
         position: 'relative',
         float: 'right'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -2102,7 +2147,7 @@ function EstimateViewAdminAll() {
       style: {
         textAlign: 'left'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.estimateDate).format('DD/MM/YYYY')), row.estimateSubject !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.estimateDate).format('DD/MM/YYYY')), row.estimateSubject !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         fontWeight: 'bold',
         textAlign: 'left'
@@ -2282,7 +2327,7 @@ function EstimateViewAdminAll() {
         width: '200px'
       },
       colSpan: 3
-    }, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateNoteToFrench */ .Cm)(row.note) : row.note), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+    }, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .translateNoteToFrench */ .Cm)(row.note) : row.note), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
       style: {
         textAlign: 'right',
         borderBottom: '1px solid #DDD'
@@ -2442,7 +2487,7 @@ function EstimateViewAdminAll() {
         width: '150px'
       },
       colSpan: 2
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .numberToFrenchWords */ .Am)(row.totalInvoice) : row.totalW))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("address", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .numberToFrenchWords */ .Am)(row.totalInvoice) : row.totalW))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("address", {
       style: {
         float: 'left',
         fontSize: '70%',
@@ -2457,7 +2502,7 @@ function EstimateViewAdminAll() {
       style: {
         fontWeight: 'bold'
       }
-    }, L.termsTitle, " "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_50__/* .translateTermsToFrench */ .Fq)(row.terms) : row.terms.toUpperCase()))))))))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", {
+    }, L.termsTitle, " "), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, printLang === 'fr' ? (0,_utils_frenchPrintHelper__WEBPACK_IMPORTED_MODULE_51__/* .translateTermsToFrench */ .Fq)(row.terms) : row.terms.toUpperCase()))))))))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", {
       style: {
         pageBreakBefore: 'always'
       }
@@ -2489,7 +2534,7 @@ function EstimateViewAdminAll() {
         fontSize: '110%',
         margin: 0
       }
-    }, "Kolwezi, le ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.estimateDate).format('DD MMMM YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, "Kolwezi, le ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.estimateDate).format('DD MMMM YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         marginBottom: '5px'
       }
@@ -2549,16 +2594,12 @@ function EstimateViewAdminAll() {
     }, "GLOBAL GATE SARL")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tfoot", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         position: 'relative',
-        marginTop: '20px'
+        marginTop: '6px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-      hidden: true
-    }, "..."), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
-      hidden: true
-    }, "..."), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
       branchId: typeof row !== "undefined" ? row === null || row === void 0 ? void 0 : row.branchId : typeof data !== "undefined" ? (_data3 = data) === null || _data3 === void 0 ? void 0 : _data3.branchId : ""
     }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
-      className: "invoicedetails"
+      className: "invoicedetails screen-only-preview"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("header", {
       className: "invoiceTest"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_PrintHeader__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
@@ -2623,7 +2664,7 @@ function EstimateViewAdminAll() {
       style: {
         textAlign: 'left'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.estimateDate).format('DD/MM/YYYY')), row.estimateSubject !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.estimateDate).format('DD/MM/YYYY')), row.estimateSubject !== '' && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         fontWeight: 'bold',
         textAlign: 'left'
@@ -3054,19 +3095,19 @@ function EstimateViewAdminAll() {
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "contact@globalgate.sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "contact@globalgate.sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "+243 827722222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "+243 827722222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "www.GlobalGate.sarl"))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "www.GlobalGate.sarl"))), row.includeLetter && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         marginTop: '50px',
         borderTop: '1px dashed #ccc',
@@ -3096,7 +3137,7 @@ function EstimateViewAdminAll() {
         textAlign: 'right',
         marginBottom: '30px'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, "Kolwezi, le ", dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.estimateDate).format('DD MMMM YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, "Kolwezi, le ", dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.estimateDate).format('DD MMMM YYYY'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         marginBottom: '30px'
       }
@@ -3161,7 +3202,7 @@ function EstimateViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3239,7 +3280,7 @@ function EstimateViewAdminAll() {
       width: '100%',
       borderBottom: '1px solid black'
     }
-  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_48___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
+  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_49___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -3264,7 +3305,7 @@ function EstimateViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -3281,7 +3322,7 @@ function EstimateViewAdminAll() {
     }
   }, notification.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     key: row._id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_48___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : "")), " "))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_49___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : "")), " "))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: loadingOpenModal,
@@ -3297,12 +3338,12 @@ function EstimateViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -3334,12 +3375,12 @@ function EstimateViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -3348,14 +3389,14 @@ function EstimateViewAdminAll() {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Failed to Saved"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseError
-  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_DocumentAttachmentsModal__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_DocumentAttachmentsModal__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
     open: openAttachments,
     onClose: () => setOpenAttachments(false),
     documentId: id,
     documentType: "Estimation",
     documentNumber: estimateNumber !== undefined ? 'Q-' + String(estimateNumber).padStart(6, '0') : '',
     onAttachmentCountChange: count => setAttachmentCount(count)
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, {
     open: Boolean(whatsAppDoc),
     onClose: () => setWhatsAppDoc(null),
     docType: "quotation",

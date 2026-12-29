@@ -642,6 +642,7 @@
     color: #30368a;
 }
 @media print {
+      .screen-only-preview { display: none !important; }
       body.printing-document-history * { visibility: hidden; }
       body.printing-document-history #printable-document-history, 
       body.printing-document-history #printable-document-history * { visibility: visible; }

@@ -68,6 +68,7 @@ export function buildPrintPageStyle(cfg, options = {}) {
   return `@page { size: ${paper} ${orientation}; margin: ${top} ${right} ${bottom} ${left}; }
 @media print {
   body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .screen-only-preview { display: none !important; }
   ${extraCss}
 }`;
 }

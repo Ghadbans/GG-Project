@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.120';
+const APP_VERSION = '3.7.121';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Release (v3.7.121): Unified single-source-of-truth PDF generator for ERP Download & WhatsApp across Invoice, Quotation & Payment (deduplicated RCCM/ID NAT headers, full-width merged section header rows, multi-line SUBJECT/DEFECT, atomic 1-page totals, tight Cover Letter/Report spacing, automatic image & PDF attachment merging, and eliminated duplicate print pages).',
   'Release (v3.7.120): Full employee rename cascade across all linked collections, Android squished white top bar eliminated (NoActionBar before EdgeToEdge), Electron SHIFT+Click in-memory session handoff preserving target route without re-login, and unified 7-group collapsible sidebar menu.',
-  'Polish (v3.7.119): Session-only auth storage (sessionStorage), username-only Remember Me, and direct Option 3 frosted-glass login card.',
-  'Rebrand (v3.7.118): Rebranded app display name from Global Gate to GG ERP across Android launcher (strings.xml), Capacitor config, HTML title, landing/footer headers, exit dialog, and updater modal while preserving com.globalgate.app applicationId, keystore, and Global Gate sarl legal notices.'
+  'Polish (v3.7.119): Session-only auth storage (sessionStorage), username-only Remember Me, and direct Option 3 frosted-glass login card.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

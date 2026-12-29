@@ -124,7 +124,7 @@ export function CoverLetterPrintBlock({
               backgroundColor: 'white'
             }
           : {
-              padding: '5px 40px',
+              padding: '2px 24px',
               display: 'flex',
               flexDirection: 'column',
               backgroundColor: 'white'
@@ -146,8 +146,8 @@ export function CoverLetterPrintBlock({
         <div
           style={{
             borderBottom: '2px solid #30368a',
-            paddingBottom: '12px',
-            marginBottom: '16px',
+            paddingBottom: '6px',
+            marginBottom: '8px',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center'
@@ -156,25 +156,25 @@ export function CoverLetterPrintBlock({
           <PrintHeader branchId={branchId || ''} />
         </div>
 
-        <div style={{ textAlign: 'right', marginBottom: '12px' }}>
-          <p style={{ fontSize: '110%', margin: 0 }}>Kolwezi, le {formattedDate}</p>
+        <div style={{ textAlign: 'right', marginBottom: '6px' }}>
+          <p style={{ fontSize: '98%', margin: 0 }}>Kolwezi, le {formattedDate}</p>
         </div>
 
-        <div style={{ marginBottom: '12px' }}>
+        <div style={{ marginBottom: '6px' }}>
           {clientName && (
-            <p style={{ fontSize: '110%', fontWeight: 'bold', margin: '0 0 2px' }}>
+            <p style={{ fontSize: '100%', fontWeight: 'bold', margin: '0 0 1px' }}>
               To: {clientName}
             </p>
           )}
-          {billingAddress && <p style={{ fontSize: '110%', margin: 0 }}>{billingAddress}</p>}
-          {billingCity && <p style={{ fontSize: '110%', margin: 0 }}>{billingCity}</p>}
+          {billingAddress && <p style={{ fontSize: '95%', margin: 0 }}>{billingAddress}</p>}
+          {billingCity && <p style={{ fontSize: '95%', margin: 0 }}>{billingCity}</p>}
         </div>
 
         {subjectLine && (
-          <div style={{ marginBottom: '12px' }}>
+          <div style={{ marginBottom: '8px' }}>
             <p
               style={{
-                fontSize: '115%',
+                fontSize: '102%',
                 fontWeight: 'bold',
                 textDecoration: 'underline',
                 color: '#30368a',
@@ -189,9 +189,9 @@ export function CoverLetterPrintBlock({
         <div
           style={{
             whiteSpace: 'pre-wrap',
-            lineHeight: '1.5',
-            fontSize: '110%',
-            color: '#333',
+            lineHeight: '1.35',
+            fontSize: '96%',
+            color: '#222',
             textAlign: 'justify',
             fontFamily: 'serif'
           }}
@@ -199,9 +199,9 @@ export function CoverLetterPrintBlock({
           {letterText}
         </div>
 
-        <div style={{ marginTop: '24px', paddingTop: '8px', textAlign: 'right' }}>
-          <p style={{ fontWeight: 'bold', fontSize: '110%', margin: '0 0 2px' }}>The Management</p>
-          <p style={{ color: '#30368a', fontWeight: 'bold', margin: 0 }}>GLOBAL GATE SARL</p>
+        <div style={{ marginTop: '12px', paddingTop: '4px', textAlign: 'right', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
+          <p style={{ fontWeight: 'bold', fontSize: '100%', margin: '0 0 1px' }}>The Management</p>
+          <p style={{ color: '#30368a', fontWeight: 'bold', fontSize: '100%', margin: 0 }}>GLOBAL GATE SARL</p>
         </div>
       </div>
     </div>

@@ -14,6 +14,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import IosShareIcon from '@mui/icons-material/IosShare';
 import LocalPrintshopIcon from '@mui/icons-material/LocalPrintshop';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import SendIcon from '@mui/icons-material/Send';
 import EstimateInformation from './EstimateInformation';
 import DocumentAttachmentsModal from '../../../component/DocumentAttachmentsModal';
@@ -303,6 +304,26 @@ function EstimateViewAdminAll() {
     onAfterPrint: () => { setPrintLang('en'); setFrTranslations({}); },
     pageStyle: buildPrintPageStyle(),
   });
+  const handleDownloadUnifiedPdf = async (row) => {
+    handleCloseMenu();
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/invoice-whatsapp/download-quotation-pdf`, { quotation: row }, { responseType: 'blob' });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const estNum = typeof row.estimateNumber === 'number' ? `Q-${String(row.estimateNumber).padStart(6, '0')}` : String(row.estimateNumber || 'Q-000000');
+      a.download = `${estNum}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Failed to download Quotation PDF:', err);
+      toast.error(err?.response?.data?.error || 'Failed to generate Quotation PDF');
+    }
+  };
+
   const handleOpenPrint = async (lang = 'en') => {
     setAnchorEl(null);
     if (lang === 'fr') {
@@ -724,6 +745,10 @@ function EstimateViewAdminAll() {
                                         </NavLink>
                                       </MenuItem>
                                       <Divider />
+                                      <MenuItem onClick={() => handleDownloadUnifiedPdf(row)} sx={{ display: 'flex', gap: '20px', color: '#093170', fontWeight: 600 }}>
+                                        <PictureAsPdfIcon sx={{ color: '#093170' }} />
+                                        <span>Download PDF</span>
+                                      </MenuItem>
                                       <MenuItem onClick={() => handleOpenPrint('en')} sx={{ display: 'flex', gap: '20px', color: 'gray' }}>
                                         <LocalPrintshopIcon />
                                         <span>Print (English)</span>
@@ -1226,19 +1251,15 @@ function EstimateViewAdminAll() {
                                     <tfoot>
                                       <tr>
                                         <td>
-                                          <div style={{ position: 'relative', marginTop: '20px' }}>
-                                            <p hidden>...</p>
-                                            <p hidden>...</p>
-                                            <br />
+                                          <div style={{ position: 'relative', marginTop: '6px' }}>
                                             <PrintFooter branchId={typeof row !== "undefined" ? row?.branchId : typeof data !== "undefined" ? data?.branchId : ""} />
-
                                           </div>
                                         </td>
                                       </tr>
                                     </tfoot>
                                   </table>
                                 </Box>
-                                <div className='invoicedetails'>
+                                <div className='invoicedetails screen-only-preview'>
                                   <header className='invoiceTest'>
                                     <PrintHeader branchId={typeof row !== "undefined" ? row?.branchId : typeof data !== "undefined" ? data?.branchId : ""} />
                                   </header>

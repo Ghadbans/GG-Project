@@ -43,6 +43,7 @@ import Image from '../../../img/images.png'
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import DocumentWhatsAppModal from '../../../component/DocumentWhatsAppModal';
 
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
@@ -297,6 +298,26 @@ function PaymentInformationView() {
     pageStyle: buildPrintPageStyle(),
   });
 
+  const handleDownloadUnifiedPdf = async (row) => {
+    handleCloseMenu();
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/invoice-whatsapp/download-payment-pdf`, { payment: row }, { responseType: 'blob' });
+      const blob = new Blob([res.data], { type: 'application/pdf' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const payNum = typeof row.paymentNumber === 'number' ? `PAY-${String(row.paymentNumber).padStart(6, '0')}` : String(row.paymentNumber || 'PAY-000000');
+      a.download = `${payNum}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Failed to download Payment PDF:', err);
+      toast.error(err?.response?.data?.error || 'Failed to generate Payment PDF');
+    }
+  };
+
   const handleOpenPrint = () => {
     handlePrint()
     setAnchorEl(null);
@@ -449,6 +470,10 @@ function PaymentInformationView() {
                                             <Edit />
                                             <Typography>Edit</Typography>
                                           </NavLink>
+                                        </MenuItem>
+                                        <MenuItem onClick={() => handleDownloadUnifiedPdf(row)} sx={{ display: 'flex', gap: '20px', color: '#093170', fontWeight: 600 }}>
+                                          <PictureAsPdfIcon sx={{ color: '#093170' }} />
+                                          <span>Download PDF</span>
                                         </MenuItem>
                                         <MenuItem onClick={handleOpenPrint} sx={{ display: 'flex', gap: '20px', color: 'gray' }}>
                                           <LocalPrintshop />
@@ -695,7 +720,7 @@ function PaymentInformationView() {
                                       </tfoot>
                                     </table>
                                   </div>
-                                  <div className='invoicedetails'>
+                                  <div className='invoicedetails screen-only-preview'>
                                       <PrintHeader branchId={typeof row !== "undefined" ? row?.branchId : ""} />
                                     <hr /><p className='invoicehr'>PAYMENT</p>
                                     <article>

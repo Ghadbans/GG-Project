@@ -21,6 +21,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 8845
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5zm4-3H19v1h1.5V11H19v2h-1.5V7h3zM9 9.5h1v-1H9zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm10 5.5h1v-3h-1z"
+}), 'PictureAsPdf');
+
+/***/ },
+
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -368,9 +388,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(83818);
 /* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(95236);
 /* harmony import */ var _mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(61451);
-/* harmony import */ var _component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(46344);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(8659);
-/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(28597);
+/* harmony import */ var _mui_icons_material_PictureAsPdf__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(8845);
+/* harmony import */ var _component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(46344);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(8659);
+/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(28597);
 var _excluded = ["className"],
   _excluded2 = ["className"];
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -390,6 +411,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -777,6 +799,37 @@ function PaymentInformationView() {
     content: () => componentRef.current,
     pageStyle: buildPrintPageStyle()
   });
+  var handleDownloadUnifiedPdf = /*#__PURE__*/function () {
+    var _ref10 = _asyncToGenerator(function* (row) {
+      handleCloseMenu();
+      try {
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_31__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/download-payment-pdf"), {
+          payment: row
+        }, {
+          responseType: 'blob'
+        });
+        var blob = new Blob([res.data], {
+          type: 'application/pdf'
+        });
+        var url = window.URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        var payNum = typeof row.paymentNumber === 'number' ? "PAY-".concat(String(row.paymentNumber).padStart(6, '0')) : String(row.paymentNumber || 'PAY-000000');
+        a.download = "".concat(payNum, ".pdf");
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        var _err$response;
+        console.error('Failed to download Payment PDF:', err);
+        toast.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || 'Failed to generate Payment PDF');
+      }
+    });
+    return function handleDownloadUnifiedPdf(_x2) {
+      return _ref10.apply(this, arguments);
+    };
+  }();
   var handleOpenPrint = () => {
     handlePrint();
     setAnchorEl(null);
@@ -970,14 +1023,26 @@ function PaymentInformationView() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+      onClick: () => handleDownloadUnifiedPdf(row),
+      sx: {
+        display: 'flex',
+        gap: '20px',
+        color: '#093170',
+        fontWeight: 600
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_PictureAsPdf__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+      sx: {
+        color: '#093170'
+      }
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Download PDF")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
       onClick: handleOpenPrint,
       sx: {
         display: 'flex',
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Print")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Print")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
       disabled: !canSendWhatsApp,
       onClick: () => {
         handleCloseMenu();
@@ -1507,7 +1572,7 @@ function PaymentInformationView() {
     }, "..."), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_PrintFooter__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
       branchId: typeof row !== "undefined" ? row === null || row === void 0 ? void 0 : row.branchId : typeof data !== "undefined" ? (_data = data) === null || _data === void 0 ? void 0 : _data.branchId : ""
     }))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
-      className: "invoicedetails"
+      className: "invoicedetails screen-only-preview"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_PrintHeader__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
       branchId: typeof row !== "undefined" ? row === null || row === void 0 ? void 0 : row.branchId : ""
     }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("hr", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
@@ -2246,7 +2311,7 @@ function PaymentInformationView() {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("h2", null, " Data Failed to Saved"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseError
-  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+  }, "Try Again")))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_DocumentWhatsAppModal__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, {
     open: Boolean(whatsAppDoc),
     onClose: () => setWhatsAppDoc(null),
     docType: "payment",

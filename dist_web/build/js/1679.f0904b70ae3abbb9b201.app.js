@@ -7493,7 +7493,7 @@ function CoverLetterPrintBlock(_ref2) {
       paddingTop: '24px',
       backgroundColor: 'white'
     } : {
-      padding: '5px 40px',
+      padding: '2px 24px',
       display: 'flex',
       flexDirection: 'column',
       backgroundColor: 'white'
@@ -7508,8 +7508,8 @@ function CoverLetterPrintBlock(_ref2) {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       borderBottom: '2px solid #30368a',
-      paddingBottom: '12px',
-      marginBottom: '16px',
+      paddingBottom: '6px',
+      marginBottom: '8px',
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center'
@@ -7519,40 +7519,40 @@ function CoverLetterPrintBlock(_ref2) {
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       textAlign: 'right',
-      marginBottom: '12px'
+      marginBottom: '6px'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
-      fontSize: '110%',
+      fontSize: '98%',
       margin: 0
     }
   }, "Kolwezi, le ", formattedDate)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      marginBottom: '12px'
+      marginBottom: '6px'
     }
   }, clientName && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
-      fontSize: '110%',
+      fontSize: '100%',
       fontWeight: 'bold',
-      margin: '0 0 2px'
+      margin: '0 0 1px'
     }
   }, "To: ", clientName), billingAddress && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
-      fontSize: '110%',
+      fontSize: '95%',
       margin: 0
     }
   }, billingAddress), billingCity && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
-      fontSize: '110%',
+      fontSize: '95%',
       margin: 0
     }
   }, billingCity)), subjectLine && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      marginBottom: '12px'
+      marginBottom: '8px'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
-      fontSize: '115%',
+      fontSize: '102%',
       fontWeight: 'bold',
       textDecoration: 'underline',
       color: '#30368a',
@@ -7561,28 +7561,31 @@ function CoverLetterPrintBlock(_ref2) {
   }, "Subject: ", subjectLine)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       whiteSpace: 'pre-wrap',
-      lineHeight: '1.5',
-      fontSize: '110%',
-      color: '#333',
+      lineHeight: '1.35',
+      fontSize: '96%',
+      color: '#222',
       textAlign: 'justify',
       fontFamily: 'serif'
     }
   }, letterText), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      marginTop: '24px',
-      paddingTop: '8px',
-      textAlign: 'right'
+      marginTop: '12px',
+      paddingTop: '4px',
+      textAlign: 'right',
+      pageBreakInside: 'avoid',
+      breakInside: 'avoid'
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
       fontWeight: 'bold',
-      fontSize: '110%',
-      margin: '0 0 2px'
+      fontSize: '100%',
+      margin: '0 0 1px'
     }
   }, "The Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
     style: {
       color: '#30368a',
       fontWeight: 'bold',
+      fontSize: '100%',
       margin: 0
     }
   }, "GLOBAL GATE SARL"))));

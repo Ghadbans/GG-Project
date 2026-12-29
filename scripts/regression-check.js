@@ -4874,6 +4874,69 @@ async function runTests() {
     );
   }
 
+  // Group 2bs: Rule 222 — Unified Single-Source-of-Truth PDF (Invoice, Quotation & Payment) + Attachments & Print Dedup
+  console.log('\n[Group 2bs: Rule 222 — Unified PDF Engine (Invoice/Quotation/Payment), Merged Section Rows & Print Dedup]');
+  {
+    const {
+      buildDocumentPdfModel: buildModel222,
+      formatRccmLine: fmtRccm222,
+      formatNatIdLine: fmtNat222,
+      generateInvoicePdfBuffer: genInv222,
+      generateQuotationPdfBuffer: genQuote222,
+      generatePaymentPdfBuffer: genPay222,
+    } = require('../server/services/invoicePdfGenerator');
+    const waRouteSrc222 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceWhatsAppRoutes.js'), 'utf8');
+    const invAllSrc222 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+    const estAllSrc222 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EstimateView/EstimateViewAdminAll.js'), 'utf8');
+    const payAllSrc222 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/Payment/PaymentInformationView.js'), 'utf8');
+
+    assert(
+      fmtRccm222('RCCM RCM CD/KWZ/RCCM/22-B-00317') === 'RCCM CD/KWZ/RCCM/22-B-00317' &&
+        fmtNat222('ID NAT ID NAT 14-H5300N11179P') === 'ID NAT 14-H5300N11179P',
+      'PDF header formatter deduplicates doubled RCCM RCM and ID NAT ID NAT prefixes'
+    );
+
+    const m222 = buildModel222({
+      invoiceNumber: 2843,
+      invoiceSubject: 'GENERATOR MAINTENANCE & ELECTRICAL REPAIR SERVICE',
+      invoiceDefect: 'BREAKDOWN',
+      items: [
+        { itemName: { _id: '1', itemName: 'OIL FILTER' }, itemDescription: 'GENSET', itemQty: 2, unit: 'PCS', itemRate: 50, itemAmount: 100 },
+        { itemName: { itemName: 'empty' }, newDescription: 'SERVICE SCOPE OF WORK', itemQty: 0, itemRate: 0, itemDiscount: 0, itemAmount: 0 },
+      ],
+      subTotal: 100,
+      totalInvoice: 100,
+      balanceDue: 100,
+    }, 'invoice');
+    assert(
+      m222.items[1].isSectionHeader === true && m222.items[1].qtyLabel === '' && m222.items[1].discountLabel === '',
+      'Section header rows (e.g. SERVICE SCOPE OF WORK) render as full-width merged headers without 0 / $0.00 / %0'
+    );
+
+    const invBuf222 = await genInv222({ invoiceNumber: 2843, customerName: { Customer: 'AVANT GUARD SECURITY' }, items: m222.items, subTotal: 100, totalInvoice: 100, balanceDue: 100 });
+    const qBuf222 = await genQuote222({ estimateNumber: 1800, customerName: { Customer: 'AVANT GUARD SECURITY' }, items: m222.items, subTotal: 100, totalInvoice: 100 });
+    const pBuf222 = await genPay222({ paymentNumber: 500, customerName: { Customer: 'AVANT GUARD SECURITY' }, amount: 100, PaymentReceived: 100 });
+    assert(
+      Buffer.isBuffer(invBuf222) && invBuf222.length > 500 &&
+        Buffer.isBuffer(qBuf222) && qBuf222.length > 500 &&
+        Buffer.isBuffer(pBuf222) && pBuf222.length > 500,
+      'Unified PDF generator produces valid PDF buffers for Invoice, Quotation, and Payment'
+    );
+
+    assert(
+      waRouteSrc222.includes("router.post('/download-invoice-pdf'") &&
+        waRouteSrc222.includes("hydrateDocumentsForWhatsApp([payment], 'payment')") &&
+        waRouteSrc222.includes('attachmentSchema') &&
+        invAllSrc222.includes('/invoice-whatsapp/download-invoice-pdf') &&
+        invAllSrc222.includes('screen-only-preview') &&
+        estAllSrc222.includes('/invoice-whatsapp/download-quotation-pdf') &&
+        estAllSrc222.includes('screen-only-preview') &&
+        payAllSrc222.includes('/invoice-whatsapp/download-payment-pdf') &&
+        payAllSrc222.includes('screen-only-preview'),
+      'ERP Download PDF & WhatsApp dispatch share the same backend generator with attachments across Invoice, Quotation & Payment, and screen previews are excluded from print'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
