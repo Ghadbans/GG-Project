@@ -1,5 +1,6 @@
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
+import PrintBankDetails from '../../../component/PrintBankDetails';
 import React, { useEffect, useState, useRef } from 'react'
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css'
@@ -1237,12 +1238,7 @@ function PurchasesViewAdminAll() {
                                                   </tbody>
                                                 </table>
                                                 <address style={{ float: 'left', fontSize: '70%', textAlign: 'left' }}>
-                                                  <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                                                    Bank: SOFIBANQUE SA <br />
-                                                    Entitled: GLOBAL GATE SARL<br />
-                                                    Bank Account: 00023233330214247020073<br />
-                                                    Code Swift: SFBXCDKIXXX
-                                                  </p>
+                                                  <PrintBankDetails branchId={row.branchId} compact style={{ marginBottom: '6px' }} />
                                                   <p style={{ fontWeight: 'bold' }}>Terms & Conditions </p>
                                                   <p>     ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.</p>
                                                 </address>

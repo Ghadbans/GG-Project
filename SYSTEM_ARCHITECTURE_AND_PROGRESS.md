@@ -8166,3 +8166,17 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added standalone idempotent CLI script `server/scripts/migrate_multitenant_backfill.js` (`--dry-run` / `--apply`, run via `railway ssh`, strictly obeying Rule 92 with zero boot mutations in `server/index.js`).
 4. **Verification, Version Sync & Deployment (`v3.7.122`, `versionCode 30822`)**:
    - Added `[Group 2bt: Rule 223]` in `scripts/regression-check.js`; synchronized `3.7.122` (`versionCode 30822`) across all 5 version files; verified `node scripts/pre-build-check.js`, `node scripts/security-check.js --auto-start`, and `node scripts/regression-check.js --auto-start` (all 0 failures); pushed pure backend release to `origin main` for Railway deployment.
+
+
+
+### Rule 224 (v3.7.123 - SaaS Phase 1B: International Legal, Tax & Branding in Company Profile, Print Templates & Unified PDF Engine):
+1. **Per-Tenant Localization, Tax & Payout Schema & API (`server/model/companyProfileSchema.js`, `server/utils/logoSanitizer.js`, `server/routes/Routes.js`)**:
+   - Extended `companyProfileSchema` (and `branches[]` overrides) with `registrationFields` (up to 4 custom `{ label, value }` pairs), `taxConfig` (`enabled`, `label`, `defaultRate`, `defaultMode: 'excluded' | 'included'`), `mobileMoneyDetails` (`provider`, `accountName`, `accountNumber`), and `phones[]`.
+   - Added `PUT /endpoint/companyProfile/localization-tax` and sanitizer guards (`sanitizeRegistrationFields`, `sanitizeTaxConfig`, `sanitizeMobileMoneyDetails`).
+2. **Company Profile — Tab 4 `LOCALIZATION & TAX` (`src/js/AdminView1/PageView/SettingsView/LocalizationTaxSettings.js`, `CompanyProfile.js`)**:
+   - Added 1-click regional presets (**DR Congo**, **Lebanon**, **France**, **UAE**, **Generic**), dynamic 4-field legal registration editor, Tax Label / Rate / Mode configuration, Bank + Mobile Money payout editor, and additional phone numbers.
+3. **Zero Hardcoded Global Gate / SOFIBANQUE / RCCM / ID NAT Across All Print & PDF Templates (`useCompanyProfile.js`, `PrintHeader.js`, `PrintFooter.js`, `PrintBankDetails.js`, `CoverLetterSection.js`, `MobileDocumentPrintModal.js`, `InvoiceViewAdminAll.js`, `EstimateViewAdminAll.js`, `PaymentInformationView.js`, `PurchasesViewAdminAll.js`, `PurchaseOrderViewAdmin.js`, `ProjectViewInformation.js`, `SellShopInvoiceView.js`, `LayoutTemplateManager.js`, `InvoiceForm.js`, `EstimateInvoiceForm.js`, `server/services/invoicePdfGenerator.js`)**:
+   - Removed all hardcoded Global Gate SARL, `SOFIBANQUE SA`, `00023233330214247020073`, `SFBXCDKIXXX`, `CD/KWZ/RCCM/22-B-00317`, and `14-H5300N11179P` fallbacks across all 14 frontend/backend print & PDF templates (preserving 100% parity for Global Gate SARL via its verified MongoDB `companyProfile` record).
+   - Wired dynamic `taxConfig.label` & `taxConfig.defaultRate` into `InvoiceForm.js`, `EstimateInvoiceForm.js`, and `invoicePdfGenerator.js`.
+4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.123`, `versionCode 30823`)**:
+   - Added `[Group 2bu: Rule 224]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.123` (`versionCode 30823`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.123.exe`, `.blockmap`, `latest.yml`), and signed Android releases (`GlobalGate-v3.7.123.apk` + `app-playStore-release.aab`), and pushed to `origin main`.

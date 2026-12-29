@@ -1288,7 +1288,7 @@ Route.route("/companyProfile/layout-config").put(async (req, res, next) => {
     const existing = await companyProfileSchema.findOne({});
     if (!existing) {
       const created = await companyProfileSchema.create({
-        companyName: 'GLOBAL GATE SARL',
+        companyName: req.tenant?.companyName || 'Company Profile',
         layoutConfig: incoming,
         branchId: 'HQ',
       });
@@ -1309,6 +1309,59 @@ Route.route("/companyProfile/layout-config").put(async (req, res, next) => {
       data: sanitizeCompanyProfileDoc(updated),
       layoutConfig: updated?.layoutConfig || {},
       msg: "Layout & Print settings saved.",
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Update Localization, Legal Registration Fields, Tax & Payout Channels (Rule 224 / SaaS Phase 1B)
+Route.route("/companyProfile/localization-tax").put(requireCEOOrAdmin, async (req, res, next) => {
+  try {
+    const safePayload = sanitizeCompanyProfilePayload(req.body || {});
+    const allowedFields = [
+      'registrationFields',
+      'taxConfig',
+      'mobileMoneyDetails',
+      'phones',
+      'rccm',
+      'natId',
+      'bankName',
+      'entitled',
+      'bankAccount',
+      'codeSwift',
+      'termsCondition',
+    ];
+    const updates = {};
+    for (const k of allowedFields) {
+      if (Object.prototype.hasOwnProperty.call(safePayload, k)) {
+        updates[k] = safePayload[k];
+      }
+    }
+
+    const existing = await companyProfileSchema.findOne({});
+    if (!existing) {
+      const created = await companyProfileSchema.create({
+        companyName: req.tenant?.companyName || 'Company Profile',
+        branchId: 'HQ',
+        ...updates,
+      });
+      return res.json({
+        data: sanitizeCompanyProfileDoc(created),
+        msg: "Localization & Tax settings saved.",
+        status: 200,
+      });
+    }
+
+    const updated = await companyProfileSchema.findByIdAndUpdate(
+      existing._id,
+      { $set: updates },
+      { new: true }
+    );
+    return res.json({
+      data: sanitizeCompanyProfileDoc(updated),
+      msg: "Localization & Tax settings saved.",
       status: 200,
     });
   } catch (err) {

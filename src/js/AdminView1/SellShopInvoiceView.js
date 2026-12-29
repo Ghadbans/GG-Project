@@ -46,7 +46,7 @@ import { isNativeMobile } from '../utils/isMobile';
 import { useReactToPrint } from 'react-to-print';
 import { notifyWarning } from '../utils/nonBlockingDialog';
 import useLayoutConfig from '../hooks/useLayoutConfig';
-import useCompanyProfile from '../hooks/useCompanyProfile';
+import useCompanyProfile, { resolveRegistrationLines } from '../hooks/useCompanyProfile';
 import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import defaultLogo from '../img/images.png';
 
@@ -1235,8 +1235,7 @@ function SellShopInvoiceView() {
               posInvoice && (() => {
                 const posBranchInfo = getBranchDetails(posInvoice?.branchId || localStorage.getItem('selectedBranch') || 'HQ');
                 const safePosLogo = normalizeImageSrc(posBranchInfo.logo) || defaultLogo;
-                const posRccm = String(posBranchInfo.rccm || 'RCM CD/KWZ/RCCM/22-B-00317').trim();
-                const posNatId = String(posBranchInfo.natId || 'ID NAT 14-H5300N11179P').trim();
+                const posRegLines = resolveRegistrationLines(posBranchInfo);
                 const footerText = (posConfig.posFooterText && String(posConfig.posFooterText).trim()) || posInvoice?.note || 'THANK YOU FOR YOUR VISIT. GOODS SOLD ARE NEITHER RETURNED OR EXCHANGED.';
                 return (
                 <table className="pos-receipt-table" style={{ width: '100%', maxWidth: posConfig.paperWidth === '58mm' ? '260px' : '100%', fontSize: posConfig.posFontSize || '12px', color: 'black', margin: '0 auto' }} ref={componentRef}>
@@ -1249,17 +1248,18 @@ function SellShopInvoiceView() {
                       </tr>
                     )}
                     <tr>
-                      <th colSpan={5} className="pos-header-title" style={{ fontWeight: 'bold', textAlign: 'center' }}>{posBranchInfo.companyName || 'GLOBAL GATE SARL'}</th>
+                      <th colSpan={5} className="pos-header-title" style={{ fontWeight: 'bold', textAlign: 'center' }}>{posBranchInfo.companyName}</th>
                     </tr>
                     <tr>
                       <th colSpan={5} className="pos-header-sub" style={{ fontWeight: 'normal', textAlign: 'center' }}>
                         {posConfig.showAddress !== false && (
                           <>
-                            {/^r(c)?cm\b/i.test(posRccm) ? posRccm : `RCCM ${posRccm}`} <br />
-                            {/^id\s*nat\b/i.test(posNatId) ? posNatId : `ID NAT ${posNatId}`} <br />
-                            {posBranchInfo.address || 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA'} <br />
-                            {posBranchInfo.province || 'KOLWEZI LUALABA'} <br />
-                            {posBranchInfo.country || 'DR CONGO'} <br />
+                            {posRegLines.map((line, i) => (
+                              <React.Fragment key={i}>{line} <br /></React.Fragment>
+                            ))}
+                            {posBranchInfo.address && (<>{posBranchInfo.address} <br /></>)}
+                            {posBranchInfo.province && (<>{posBranchInfo.province} <br /></>)}
+                            {posBranchInfo.country && (<>{posBranchInfo.country} <br /></>)}
                           </>
                         )}
                         {posConfig.showPhone && posBranchInfo.phone && (

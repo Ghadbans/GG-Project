@@ -40,6 +40,42 @@ function sanitizeLogoValue(val) {
   return '';
 }
 
+function sanitizeRegistrationFields(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .slice(0, 4)
+    .map((item) => ({
+      label: String(item?.label || '').trim().slice(0, 40),
+      value: String(item?.value || '').trim().slice(0, 120),
+    }))
+    .filter((item) => item.label || item.value);
+}
+
+function sanitizeTaxConfig(raw) {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const rateNum = Number(raw.defaultRate);
+  const clampedRate = Number.isFinite(rateNum) ? Math.min(100, Math.max(0, rateNum)) : 16;
+  const mode = String(raw.defaultMode || 'excluded').trim().toLowerCase() === 'included' ? 'included' : 'excluded';
+  return {
+    enabled: raw.enabled !== false,
+    label: String(raw.label || 'TVA').trim().slice(0, 24) || 'TVA',
+    defaultRate: clampedRate,
+    defaultMode: mode,
+  };
+}
+
+function sanitizeMobileMoneyDetails(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .slice(0, 6)
+    .map((item) => ({
+      provider: String(item?.provider || '').trim().slice(0, 60),
+      accountName: String(item?.accountName || '').trim().slice(0, 100),
+      accountNumber: String(item?.accountNumber || '').trim().slice(0, 80),
+    }))
+    .filter((item) => item.provider || item.accountNumber);
+}
+
 function sanitizeCompanyProfilePayload(body = {}) {
   if (!body || typeof body !== 'object') return {};
   const cleaned = { ...body };
@@ -48,13 +84,37 @@ function sanitizeCompanyProfilePayload(body = {}) {
     cleaned.logo = sanitizeLogoValue(cleaned.logo);
   }
 
+  if (Object.prototype.hasOwnProperty.call(cleaned, 'registrationFields')) {
+    cleaned.registrationFields = sanitizeRegistrationFields(cleaned.registrationFields);
+  }
+
+  if (Object.prototype.hasOwnProperty.call(cleaned, 'taxConfig')) {
+    const safeTax = sanitizeTaxConfig(cleaned.taxConfig);
+    if (safeTax) cleaned.taxConfig = safeTax;
+  }
+
+  if (Object.prototype.hasOwnProperty.call(cleaned, 'mobileMoneyDetails')) {
+    cleaned.mobileMoneyDetails = sanitizeMobileMoneyDetails(cleaned.mobileMoneyDetails);
+  }
+
+  if (Object.prototype.hasOwnProperty.call(cleaned, 'phones') && Array.isArray(cleaned.phones)) {
+    cleaned.phones = cleaned.phones
+      .map((p) => String(p || '').trim())
+      .filter(Boolean)
+      .slice(0, 6);
+  }
+
   if (Array.isArray(cleaned.branches)) {
     cleaned.branches = cleaned.branches.map((branch) => {
       if (!branch || typeof branch !== 'object') return branch;
-      if (Object.prototype.hasOwnProperty.call(branch, 'logo')) {
-        return { ...branch, logo: sanitizeLogoValue(branch.logo) };
+      const nextBranch = { ...branch };
+      if (Object.prototype.hasOwnProperty.call(nextBranch, 'logo')) {
+        nextBranch.logo = sanitizeLogoValue(nextBranch.logo);
       }
-      return branch;
+      if (Object.prototype.hasOwnProperty.call(nextBranch, 'registrationFields')) {
+        nextBranch.registrationFields = sanitizeRegistrationFields(nextBranch.registrationFields);
+      }
+      return nextBranch;
     });
   }
 
@@ -81,6 +141,9 @@ function sanitizeCompanyProfileDoc(doc) {
 module.exports = {
   isInvalidFakePath,
   sanitizeLogoValue,
+  sanitizeRegistrationFields,
+  sanitizeTaxConfig,
+  sanitizeMobileMoneyDetails,
   sanitizeCompanyProfilePayload,
   sanitizeCompanyProfileDoc,
 };

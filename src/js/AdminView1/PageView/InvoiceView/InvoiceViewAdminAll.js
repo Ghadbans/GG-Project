@@ -3,6 +3,7 @@ import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import PrintHeader from '../../../component/PrintHeader';
 import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
 import PrintFooter from '../../../component/PrintFooter';
+import PrintBankDetails from '../../../component/PrintBankDetails';
 import React, { useEffect, useState, useRef, useMemo } from 'react'
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css'
@@ -1978,12 +1979,12 @@ function InvoiceViewAdminAll() {
                                                     )}
                                                     <address style={{ float: 'left', fontSize: '70%', textAlign: 'left' }}>
                                                       {config.showBankDetails !== false && (
-                                                        <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                                                          {L.bank}: SOFIBANQUE SA <br />
-                                                          {L.entitled}: GLOBAL GATE SARL<br />
-                                                          {L.bankAccount}: 00023233330214247020073<br />
-                                                          {L.codeSwift}: SFBXCDKIXXX
-                                                        </p>
+                                                        <PrintBankDetails
+                                                          branchId={row.branchId}
+                                                          labels={{ bank: L.bank, entitled: L.entitled, bankAccount: L.bankAccount, codeSwift: L.codeSwift }}
+                                                          compact
+                                                          style={{ marginBottom: '6px' }}
+                                                        />
                                                       )}
                                                       {config.showTermsAndConditions !== false && (
                                                         <>
@@ -2226,42 +2227,9 @@ function InvoiceViewAdminAll() {
                                               </tr>
                                             </tbody>
                                           </table>
-                                          <table style={{ position: 'relative', marginTop: '0px', fontSize: '80%' }} >
-                                            <tbody>
-                                              <tr>
-                                                <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  Bank
-                                                </th>
-                                                <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  SOFIBANQUE SA
-                                                </td>
-                                              </tr>
-                                              <tr>
-                                                <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  Entitled
-                                                </th>
-                                                <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  GLOBAL GATE SARL
-                                                </td>
-                                              </tr>
-                                              <tr>
-                                                <th style={{ backgroundColor: 'white', width: '100px', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  Bank Account
-                                                </th>
-                                                <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  00023233330214247020073
-                                                </td>
-                                              </tr>
-                                              <tr>
-                                                <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  Code Swift
-                                                </th>
-                                                <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                  SFBXCDKIXXX
-                                                </td>
-                                              </tr>
-                                            </tbody>
-                                          </table>
+                                          <div style={{ position: 'relative', marginTop: '6px', fontSize: '80%' }}>
+                                            <PrintBankDetails branchId={row.branchId} />
+                                          </div>
                                           <table style={{ fontSize: '80%' }}>
                                             <tbody>
                                               <tr>

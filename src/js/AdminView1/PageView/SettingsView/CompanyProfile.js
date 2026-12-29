@@ -41,6 +41,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import PrintIcon from '@mui/icons-material/Print';
 import StorefrontIcon from '@mui/icons-material/Storefront';
+import PublicIcon from '@mui/icons-material/Public';
 import CloseIcon from '@mui/icons-material/Close';
 
 import { ENDPOINT_URL } from '../../../apiConfig';
@@ -56,6 +57,7 @@ import MessageAdminView from '../../MessageAdminView';
 import Logout from '../../../component/NetworkLogoutIcon';
 import BranchManagement from './BranchManagement';
 import LayoutTemplateManager from './LayoutTemplateManager';
+import LocalizationTaxSettings from './LocalizationTaxSettings';
 
 const drawerWidth = 240;
 
@@ -144,6 +146,7 @@ function CompanyProfile() {
     const t = (searchParams.get('tab') || '').toLowerCase();
     if (t === 'branches') return 1;
     if (t === 'layout' || t === 'print') return 2;
+    if (t === 'localization' || t === 'tax') return 3;
     return 0;
   })();
 
@@ -224,7 +227,7 @@ function CompanyProfile() {
 
   const handleTabChange = (event, newValue) => {
     setTabIndex(newValue);
-    const tabKey = newValue === 1 ? 'branches' : newValue === 2 ? 'layout' : 'info';
+    const tabKey = newValue === 1 ? 'branches' : newValue === 2 ? 'layout' : newValue === 3 ? 'localization' : 'info';
     setSearchParams({ tab: tabKey }, { replace: true });
   };
 
@@ -401,6 +404,7 @@ function CompanyProfile() {
                 {hasLayoutAccess && (
                   <Tab icon={<PrintIcon sx={{ fontSize: 18 }} />} iconPosition="start" label="LAYOUT & PRINT" />
                 )}
+                <Tab icon={<PublicIcon sx={{ fontSize: 18 }} />} iconPosition="start" label="LOCALIZATION & TAX" />
               </Tabs>
 
               {tabIndex === 0 && (
@@ -629,6 +633,11 @@ function CompanyProfile() {
               <Paper elevation={0} sx={{ p: 2.5, borderRadius: 3, border: '1px solid #e2e8f0' }}>
                 <LayoutTemplateManager />
               </Paper>
+            )}
+
+            {/* TAB 4: LOCALIZATION & TAX */}
+            {tabIndex === (hasLayoutAccess ? 3 : 2) && (
+              <LocalizationTaxSettings profile={activeProfile} onSaved={() => fetchProfile()} />
             )}
           </Container>
         </Box>

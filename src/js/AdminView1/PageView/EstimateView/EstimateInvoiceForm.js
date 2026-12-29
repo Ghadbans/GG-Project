@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { useIsMobile, isNativeMobile } from '../../../utils/isMobile';
+import useCompanyProfile from '../../../hooks/useCompanyProfile';
 import LanguageFixerButton from '../../../component/LanguageFixerButton';
 import SmartTextInput from '../../../component/SmartTextInput';
 import SidebarDash1 from '../../../component/SidebarDash1';
@@ -193,6 +194,9 @@ function EstimateInvoiceForm() {
   const [adjustmentNumber, setAdjustmentNumber] = useState(0)
   const [totalInvoice, setTotalInvoice] = useState(0);
   const [balanceDue, setBalanceDue] = useState(0);
+  const { taxConfig } = useCompanyProfile();
+  const taxLabel = taxConfig?.label || 'TVA';
+  const taxRatePct = Number.isFinite(Number(taxConfig?.defaultRate)) ? Number(taxConfig.defaultRate) : 16;
   const [CheckTvA, setCheckTvA] = useState(false);
   const [tax, setTax] = useState(0);
   const [totalW, setTotalW] = useState("");
@@ -676,7 +680,7 @@ The GLOBAL GATE Team`;
   useEffect(() => {
     const result1 = items.reduce((sum, row) => sum + row.itemAmount, 0)
     setSubTotal(result1.toFixed(2))
-    const computedTax = CheckTvA ? Math.round((result1 * 0.16) * 100) / 100 : 0
+    const computedTax = CheckTvA ? Math.round((result1 * (taxRatePct / 100)) * 100) / 100 : 0
     setTax(computedTax)
     let newTotal = Math.round((Number(result1) + Number(shipping) + Number(adjustmentNumber) + computedTax) * 100) / 100
     setTotalInvoice(newTotal)
@@ -1159,7 +1163,7 @@ The GLOBAL GATE Team`;
                     onChange={(e) => setCheckTvA(e.target.checked)}
                   />
                 }
-                label={<Typography variant="body2" sx={{ color: '#64748B' }}>TVA @ 16%:</Typography>}
+                label={<Typography variant="body2" sx={{ color: '#64748B' }}>{taxLabel} @ {taxRatePct}%:</Typography>}
               />
               <Typography variant="body2" sx={{ fontWeight: 700, color: '#1E293B' }}>{formatMoney(tax)}</Typography>
             </Box>
@@ -1869,7 +1873,7 @@ The GLOBAL GATE Team`;
                                     onChange={(e) => setCheckTvA(e.target.checked)}
                                   />
                                 }
-                                label="TVA @ 16%"
+                                label={`${taxLabel} @ ${taxRatePct}%`}
                               />
                             </th>
                             <td align="center">

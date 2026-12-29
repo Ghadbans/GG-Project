@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.122';
+const APP_VERSION = '3.7.123';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Release (v3.7.123 / SaaS Phase 1B): International Legal, Tax & Branding — per-tenant Localization & Tax tab in Company Profile (up to 4 custom registration fields with DRC/Lebanon/France/UAE presets, configurable TVA/VAT/GST label/rate/mode, bank & mobile money channels), and zero hardcoded Global Gate SARL / SOFIBANQUE / RCCM / ID NAT fallbacks across all print templates and unified PDF engine.',
   'Backend Core (v3.7.122 / SaaS Phase 1A): Multi-tenant data isolation foundation (global Mongoose tenantId plugin, AsyncLocalStorage tenantContext, live tenantGuard with suspension/OTP/trial/grace/read-only enforcement, Socket.IO per-tenant rooms, Super Admin Owner vs Staff middleware, 46 unique indexes upgraded to tenantId-prefixed compounds, and one-time CLI backfill script).',
-  'Release (v3.7.121): Unified single-source-of-truth PDF generator for ERP Download & WhatsApp across Invoice, Quotation & Payment (deduplicated RCCM/ID NAT headers, full-width merged section header rows, multi-line SUBJECT/DEFECT, atomic 1-page totals, tight Cover Letter/Report spacing, automatic image & PDF attachment merging, and eliminated duplicate print pages).',
-  'Release (v3.7.120): Full employee rename cascade across all linked collections, Android squished white top bar eliminated (NoActionBar before EdgeToEdge), Electron SHIFT+Click in-memory session handoff preserving target route without re-login, and unified 7-group collapsible sidebar menu.'
+  'Release (v3.7.121): Unified single-source-of-truth PDF generator for ERP Download & WhatsApp across Invoice, Quotation & Payment.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

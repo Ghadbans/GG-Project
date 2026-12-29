@@ -2,18 +2,24 @@ import React from 'react';
 import { Grid, Divider, FormControlLabel, Checkbox, Typography, TextField } from '@mui/material';
 import dayjs from 'dayjs';
 import PrintHeader from './PrintHeader';
+import useCompanyProfile from '../hooks/useCompanyProfile';
 
-export const DEFAULT_COVER_LETTER = `Dear Valued Customer,
+export function buildDefaultCoverLetter(companyName = '') {
+  const brand = String(companyName || '').trim() || 'our company';
+  return `Dear Valued Customer,
 
 Thank you for giving us the opportunity to provide you with this document for your project.
 
-At GLOBAL GATE SARL, we pride ourselves on delivering high-quality services and materials tailored to meet your specific needs. Our team has carefully reviewed your requirements, and we are confident that the proposed solution offers the best value and technical excellence.
+At ${brand}, we pride ourselves on delivering high-quality services and materials tailored to meet your specific needs. Our team has carefully reviewed your requirements, and we are confident that the proposed solution offers the best value and technical excellence.
 
 We remain at your disposal for any further information or clarification you may require. We look forward to continuing our collaboration.
 
 Best regards,
 
-The GLOBAL GATE Team`;
+${companyName ? `The ${companyName} Team` : 'The Management Team'}`;
+}
+
+export const DEFAULT_COVER_LETTER = buildDefaultCoverLetter('');
 
 /**
  * Reusable Cover Letter Editor (Rule 191)
@@ -28,13 +34,14 @@ export function CoverLetterEditor({
   documentLabel = 'Document',
   checkboxLabel
 }) {
+  const { profileData } = useCompanyProfile();
   const resolvedLabel =
     checkboxLabel || `Attach / Print Optional Cover Letter for this ${documentLabel}`;
 
   const handleToggle = (checked) => {
     setIncludeLetter(checked);
     if (checked && (!attachedLetter || !String(attachedLetter).trim())) {
-      setAttachedLetter(DEFAULT_COVER_LETTER);
+      setAttachedLetter(buildDefaultCoverLetter(profileData?.companyName || ''));
     }
   };
 
@@ -105,6 +112,8 @@ export function CoverLetterPrintBlock({
   asTableBody = false,
   previewMode = false
 }) {
+  const { getBranchDetails } = useCompanyProfile();
+  const branchInfo = (getBranchDetails ? getBranchDetails(branchId) : null) || {};
   const letterText = typeof attachedLetter === 'string' ? attachedLetter.trim() : '';
   if (!letterText) return null;
 
@@ -157,7 +166,9 @@ export function CoverLetterPrintBlock({
         </div>
 
         <div style={{ textAlign: 'right', marginBottom: '6px' }}>
-          <p style={{ fontSize: '98%', margin: 0 }}>Kolwezi, le {formattedDate}</p>
+          <p style={{ fontSize: '98%', margin: 0 }}>
+            {branchInfo.province ? `${branchInfo.province}, ` : ''}{formattedDate}
+          </p>
         </div>
 
         <div style={{ marginBottom: '6px' }}>
@@ -201,7 +212,9 @@ export function CoverLetterPrintBlock({
 
         <div style={{ marginTop: '12px', paddingTop: '4px', textAlign: 'right', pageBreakInside: 'avoid', breakInside: 'avoid' }}>
           <p style={{ fontWeight: 'bold', fontSize: '100%', margin: '0 0 1px' }}>The Management</p>
-          <p style={{ color: '#30368a', fontWeight: 'bold', fontSize: '100%', margin: 0 }}>GLOBAL GATE SARL</p>
+          {branchInfo.companyName && (
+            <p style={{ color: '#30368a', fontWeight: 'bold', fontSize: '100%', margin: 0 }}>{branchInfo.companyName}</p>
+          )}
         </div>
       </div>
     </div>

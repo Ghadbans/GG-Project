@@ -1,6 +1,7 @@
 import PrintHeader from '../../../component/PrintHeader';
 import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
 import PrintFooter from '../../../component/PrintFooter';
+import PrintBankDetails from '../../../component/PrintBankDetails';
 import React, { useEffect, useState, useRef, useMemo } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
@@ -2118,33 +2119,8 @@ const isItemMatch = (item1, item2) => {
                                           </tr>
                                         </tbody>
                                       </table>
-                                      <section style={{ float: 'left', marginTop: '50px' }}>
-                                        <table style={{ fontSize: '80%' }}>
-                                          <tbody>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}><span >Bank</span></th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold' }}><span >SOFIBANQUE SA</span></td>
-                                            </tr>
-                                          </tbody>
-                                          <tbody>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}><span >Entitled</span></th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold' }}><span >GLOBAL GATE SARL</span></td>
-                                            </tr>
-                                          </tbody>
-                                          <tbody>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}><span > Bank Account</span></th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold' }}><span >00023233330214247020073</span></td>
-                                            </tr>
-                                          </tbody>
-                                          <tbody>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}><span >Code Swift</span></th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold' }}><span>SFBXCDKIXXX</span></td>
-                                            </tr>
-                                          </tbody>
-                                        </table>
+                                      <section style={{ float: 'left', marginTop: '20px', fontSize: '80%' }}>
+                                        <PrintBankDetails branchId={localStorage.getItem('selectedBranch') || 'HQ'} />
                                       </section>
                                       <span style={{ textAlign: 'left' }}>
                                         <address style={{ lineHeight: 1.30 }}>
@@ -2731,12 +2707,7 @@ const isItemMatch = (item1, item2) => {
                           </tbody>
                         </table>
                         <address style={{ float: 'left', fontSize: '70%', textAlign: 'left' }}>
-                          <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                            Bank: SOFIBANQUE SA <br />
-                            Entitled: GLOBAL GATE SARL<br />
-                            Bank Account: 00023233330214247020073<br />
-                            Code Swift: SFBXCDKIXXX
-                          </p>
+                          <PrintBankDetails branchId={localStorage.getItem('selectedBranch') || 'HQ'} compact style={{ marginBottom: '6px' }} />
                           <p style={{ fontWeight: 'bold' }}>Terms & Conditions </p>
                           <p>     ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.</p>
                         </address>

@@ -5,24 +5,27 @@ import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
 import WebIcon from '@mui/icons-material/Web';
 
-const DEFAULT_FOOTER = {
-  email: 'contact@globalgate.sarl',
-  phone: '+243 827 722 222',
-  website: 'www.GlobalGate.sarl'
-};
-
 const PrintFooter = ({ branchId, configOverride }) => {
   const { getBranchDetails } = useCompanyProfile();
   const { config: liveConfig } = useLayoutConfig();
   const cfg = configOverride ? { ...liveConfig, ...configOverride } : liveConfig;
 
-  const fetched = getBranchDetails ? getBranchDetails(branchId) : null;
-  const branchInfo = fetched || DEFAULT_FOOTER;
+  const branchInfo = (getBranchDetails ? getBranchDetails(branchId) : null) || {};
 
-  const email = branchInfo.email || DEFAULT_FOOTER.email;
-  const phone = branchInfo.phone || DEFAULT_FOOTER.phone;
-  const website = branchInfo.website || DEFAULT_FOOTER.website;
+  const email = branchInfo.email || '';
+  const allPhones = [
+    branchInfo.phone,
+    ...(Array.isArray(branchInfo.phones) ? branchInfo.phones : []),
+  ]
+    .map((p) => String(p || '').trim())
+    .filter(Boolean);
+  const phoneDisplay = [...new Set(allPhones)].join(' / ');
+  const website = branchInfo.website || '';
   const accentColor = cfg['--print-accent-color'] || '#d1d5db';
+
+  if (!email && !phoneDisplay && !website) {
+    return null;
+  }
 
   return (
     <section
@@ -48,10 +51,10 @@ const PrintFooter = ({ branchId, configOverride }) => {
           <span>{email}</span>
         </p>
       )}
-      {phone && (
+      {phoneDisplay && (
         <p style={{ display: 'flex', gap: '4px', alignItems: 'center', margin: 0 }}>
           <span><PhoneIcon sx={{ fontSize: '13px', color: accentColor }} /></span>
-          <span>{phone}</span>
+          <span>{phoneDisplay}</span>
         </p>
       )}
       {website && (

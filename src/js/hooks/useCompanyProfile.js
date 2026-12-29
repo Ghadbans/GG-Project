@@ -5,22 +5,83 @@ import { normalizeImageSrc } from '../utils/imageSrcUtils';
 
 const COMPANY_PROFILE_EVENT = 'gg-company-profile-updated';
 
-const DEFAULT_HQ_DETAILS = {
-  companyName: 'GLOBAL GATE SARL',
-  rccm: 'RCM CD/KWZ/RCCM/22-B-00317',
-  natId: 'ID NAT 14-H5300N11179P',
-  address: 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA',
-  province: 'KOLWEZI LUALABA',
-  country: 'DRC',
-  phone: '+243 827 722 222',
-  email: 'contact@globalgate.sarl',
-  website: 'www.GlobalGate.sarl',
-  bankName: 'SOFIBANQUE SA',
-  entitled: 'GLOBAL GATE SARL',
-  bankAccount: '00023233330214247020073',
-  codeSwift: 'SFBXCDKIXXX',
-  termsCondition: 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.'
+const DEFAULT_TAX_CONFIG = {
+  enabled: true,
+  label: 'TVA',
+  defaultRate: 16,
+  defaultMode: 'excluded',
 };
+
+const NEUTRAL_EMPTY_PROFILE = {
+  companyName: '',
+  logo: '',
+  rccm: '',
+  natId: '',
+  registrationFields: [],
+  taxConfig: { ...DEFAULT_TAX_CONFIG },
+  address: '',
+  province: '',
+  country: '',
+  phone: '',
+  phones: [],
+  email: '',
+  website: '',
+  bankName: '',
+  entitled: '',
+  bankAccount: '',
+  codeSwift: '',
+  mobileMoneyDetails: [],
+  termsCondition: '',
+  layoutConfig: {},
+};
+
+/**
+ * Formats custom registrationFields (up to 4) into clean printable header lines,
+ * with automatic backward-compatible fallback to legacy `rccm` / `natId` fields
+ * and prefix deduplication (e.g. "RCCM RCM ..." -> "RCCM ...").
+ */
+export function resolveRegistrationLines(branchInfo) {
+  if (!branchInfo) return [];
+  const custom = Array.isArray(branchInfo.registrationFields) ? branchInfo.registrationFields : [];
+  if (custom.length > 0) {
+    return custom
+      .slice(0, 4)
+      .map((f) => {
+        const label = String(f?.label || '').trim();
+        let value = String(f?.value || '').trim();
+        if (!label && !value) return '';
+        if (label && value) {
+          const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const prefixRe = new RegExp(`^${escaped}\\s+`, 'i');
+          if (prefixRe.test(value)) return value;
+          if (/^rccm$/i.test(label)) {
+            value = value.replace(/^(?:r(?:c)?cm\s+)+/i, '').trim();
+            return value ? `RCCM ${value}` : '';
+          }
+          if (/^id\s*nat$/i.test(label)) {
+            value = value.replace(/^(?:id\s*nat\s+)+/i, '').trim();
+            return value ? `ID NAT ${value}` : '';
+          }
+          return `${label}: ${value}`;
+        }
+        return value || label;
+      })
+      .filter(Boolean);
+  }
+
+  const lines = [];
+  const rccmVal = String(branchInfo.rccm || '').trim();
+  if (rccmVal) {
+    const clean = rccmVal.replace(/^(?:r(?:c)?cm\s+)+/i, '').trim();
+    if (clean) lines.push(`RCCM ${clean}`);
+  }
+  const natVal = String(branchInfo.natId || '').trim();
+  if (natVal) {
+    const clean = natVal.replace(/^(?:id\s*nat\s+)+/i, '').trim();
+    if (clean) lines.push(`ID NAT ${clean}`);
+  }
+  return lines;
+}
 
 export function broadcastCompanyProfileUpdated(profile) {
   invalidateCache('/companyProfile');
@@ -28,7 +89,7 @@ export function broadcastCompanyProfileUpdated(profile) {
 }
 
 const useCompanyProfile = () => {
-  const [profileData, setProfileData] = useState(DEFAULT_HQ_DETAILS);
+  const [profileData, setProfileData] = useState(NEUTRAL_EMPTY_PROFILE);
   const [loading, setLoading] = useState(false);
 
   const fetchProfile = useCallback(async (force = false) => {
@@ -62,25 +123,38 @@ const useCompanyProfile = () => {
   }, [fetchProfile]);
 
   const getBranchDetails = (branchId) => {
-    const base = profileData || DEFAULT_HQ_DETAILS;
+    const base = profileData || NEUTRAL_EMPTY_PROFILE;
 
     const cleanHqLogo = normalizeImageSrc(base.logo);
+    const taxCfg = {
+      enabled: base.taxConfig?.enabled !== false,
+      label: String(base.taxConfig?.label || DEFAULT_TAX_CONFIG.label).trim() || DEFAULT_TAX_CONFIG.label,
+      defaultRate: Number.isFinite(Number(base.taxConfig?.defaultRate))
+        ? Number(base.taxConfig.defaultRate)
+        : DEFAULT_TAX_CONFIG.defaultRate,
+      defaultMode: base.taxConfig?.defaultMode === 'included' ? 'included' : 'excluded',
+    };
+
     const hqDetails = {
-      companyName: base.companyName || DEFAULT_HQ_DETAILS.companyName,
+      companyName: base.companyName || '',
       logo: cleanHqLogo,
-      rccm: base.rccm || DEFAULT_HQ_DETAILS.rccm,
-      natId: base.natId || DEFAULT_HQ_DETAILS.natId,
-      address: base.address || DEFAULT_HQ_DETAILS.address,
-      province: base.province || DEFAULT_HQ_DETAILS.province,
-      country: base.country || DEFAULT_HQ_DETAILS.country,
-      phone: base.phone || DEFAULT_HQ_DETAILS.phone,
-      email: base.email || DEFAULT_HQ_DETAILS.email,
-      website: base.website || DEFAULT_HQ_DETAILS.website,
-      bankName: base.bankName || DEFAULT_HQ_DETAILS.bankName,
-      entitled: base.entitled || DEFAULT_HQ_DETAILS.entitled,
-      bankAccount: base.bankAccount || DEFAULT_HQ_DETAILS.bankAccount,
-      codeSwift: base.codeSwift || DEFAULT_HQ_DETAILS.codeSwift,
-      termsCondition: base.termsCondition || DEFAULT_HQ_DETAILS.termsCondition,
+      rccm: base.rccm || '',
+      natId: base.natId || '',
+      registrationFields: Array.isArray(base.registrationFields) ? base.registrationFields : [],
+      taxConfig: taxCfg,
+      address: base.address || '',
+      province: base.province || '',
+      country: base.country || '',
+      phone: base.phone || '',
+      phones: Array.isArray(base.phones) ? base.phones : [],
+      email: base.email || '',
+      website: base.website || '',
+      bankName: base.bankName || '',
+      entitled: base.entitled || base.companyName || '',
+      bankAccount: base.bankAccount || '',
+      codeSwift: base.codeSwift || '',
+      mobileMoneyDetails: Array.isArray(base.mobileMoneyDetails) ? base.mobileMoneyDetails : [],
+      termsCondition: base.termsCondition || '',
       layoutConfig: base.layoutConfig || {},
     };
 
@@ -89,22 +163,21 @@ const useCompanyProfile = () => {
       if (branch) {
         const cleanBranchLogo = normalizeImageSrc(branch.logo);
         return {
+          ...hqDetails,
           companyName: branch.companyName || hqDetails.companyName,
           logo: cleanBranchLogo || hqDetails.logo,
           rccm: branch.rccm || hqDetails.rccm,
           natId: branch.natId || hqDetails.natId,
+          registrationFields:
+            Array.isArray(branch.registrationFields) && branch.registrationFields.length > 0
+              ? branch.registrationFields
+              : hqDetails.registrationFields,
           address: branch.address || hqDetails.address,
           province: branch.province || hqDetails.province,
           country: branch.country || hqDetails.country,
           phone: branch.phone || hqDetails.phone,
           email: branch.email || hqDetails.email,
           website: branch.website || hqDetails.website,
-          bankName: hqDetails.bankName,
-          entitled: hqDetails.entitled,
-          bankAccount: hqDetails.bankAccount,
-          codeSwift: hqDetails.codeSwift,
-          termsCondition: hqDetails.termsCondition,
-          layoutConfig: hqDetails.layoutConfig,
         };
       }
     }
@@ -112,7 +185,16 @@ const useCompanyProfile = () => {
     return hqDetails;
   };
 
-  return { profileData, loading, getBranchDetails, refetch: fetchProfile };
+  const taxConfig = {
+    enabled: profileData?.taxConfig?.enabled !== false,
+    label: String(profileData?.taxConfig?.label || DEFAULT_TAX_CONFIG.label).trim() || DEFAULT_TAX_CONFIG.label,
+    defaultRate: Number.isFinite(Number(profileData?.taxConfig?.defaultRate))
+      ? Number(profileData.taxConfig.defaultRate)
+      : DEFAULT_TAX_CONFIG.defaultRate,
+    defaultMode: profileData?.taxConfig?.defaultMode === 'included' ? 'included' : 'excluded',
+  };
+
+  return { profileData, loading, getBranchDetails, taxConfig, refetch: fetchProfile };
 };
 
 export default useCompanyProfile;

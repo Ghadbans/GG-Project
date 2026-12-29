@@ -1,6 +1,7 @@
 import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
+import PrintBankDetails from '../../../component/PrintBankDetails';
 import React, { useEffect, useRef, useState } from 'react'
 import '../Chartview.css'
 import SidebarDash from '../../../component/SidebarDash';
@@ -692,12 +693,7 @@ function PaymentInformationView() {
                                                     </tbody>
                                                   </table>
                                                   <address style={{ float: 'left', fontSize: '70%', textAlign: 'left', width: '700px' }}>
-                                                    <p style={{ lineHeight: '14px', fontWeight: 'bold' }}>
-                                                      Bank: SOFIBANQUE SA <br />
-                                                      Entitled: GLOBAL GATE SARL<br />
-                                                      Bank Account: 00023233330214247020073<br />
-                                                      Code Swift: SFBXCDKIXXX
-                                                    </p>
+                                                    <PrintBankDetails branchId={row.branchId} compact />
                                                   </address>
                                                 </section>
                                               </div>
@@ -893,42 +889,9 @@ function PaymentInformationView() {
                                             )}
                                           </tbody>
                                         </table>
-                                        <table style={{ position: 'relative', marginTop: '-40px', fontSize: '80%' }} >
-                                          <tbody>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                Bank
-                                              </th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                SOFIBANQUE SA
-                                              </td>
-                                            </tr>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                Entitled
-                                              </th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                GLOBAL GATE SARL
-                                              </td>
-                                            </tr>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', width: '100px', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                Bank Account
-                                              </th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                00023233330214247020073
-                                              </td>
-                                            </tr>
-                                            <tr>
-                                              <th style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                Code Swift
-                                              </th>
-                                              <td style={{ backgroundColor: 'white', border: 'none', fontWeight: 'bold', textAlign: 'left' }}>
-                                                SFBXCDKIXXX
-                                              </td>
-                                            </tr>
-                                          </tbody>
-                                        </table>
+                                        <div style={{ position: 'relative', marginTop: '6px', fontSize: '80%' }}>
+                                          <PrintBankDetails branchId={row.branchId} />
+                                        </div>
                                       </section>
                                     </article>
                                     <span className='footerinvoice'>

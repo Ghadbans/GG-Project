@@ -78,6 +78,28 @@ const companyProfileSchema = new Schema({
       trim: true,
       default: ''
     },
+    phones: [{
+      type: String,
+      trim: true
+    }],
+    // Rule 224 (SaaS Phase 1B): International Legal Registration Fields (up to 4 label/value pairs)
+    registrationFields: [{
+      label: { type: String, trim: true, default: '' },
+      value: { type: String, trim: true, default: '' }
+    }],
+    // Rule 224 (SaaS Phase 1B): Configurable International Tax Settings
+    taxConfig: {
+      enabled: { type: Boolean, default: true },
+      label: { type: String, trim: true, default: 'TVA' },
+      defaultRate: { type: Number, min: 0, max: 100, default: 16 },
+      defaultMode: { type: String, enum: ['excluded', 'included'], default: 'excluded' }
+    },
+    // Rule 224 (SaaS Phase 1B): Mobile Money / Additional Payout Channels
+    mobileMoneyDetails: [{
+      provider: { type: String, trim: true, default: '' },
+      accountName: { type: String, trim: true, default: '' },
+      accountNumber: { type: String, trim: true, default: '' }
+    }],
     layoutConfig: {
       type: Schema.Types.Mixed,
       default: {}
@@ -102,6 +124,10 @@ const companyProfileSchema = new Schema({
       website: String,
       rccm: String,
       natId: String,
+      registrationFields: [{
+        label: { type: String, trim: true, default: '' },
+        value: { type: String, trim: true, default: '' }
+      }],
       geoLat: { type: Number, default: null },
       geoLng: { type: Number, default: null },
       geoRadiusMeters: { type: Number, default: 35 },

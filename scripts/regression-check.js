@@ -5059,6 +5059,88 @@ async function runTests() {
     );
   }
 
+  // Group 2bu: Rule 224 — Sub-Phase 1B International Legal, Tax & Branding (Company Profile, Print Templates & PDF)
+  console.log('\n[Group 2bu: Rule 224 — International Legal, Tax & Branding (Company Profile, Print Templates & PDF)]');
+  {
+    const logoSan224 = require('../server/utils/logoSanitizer');
+    const pdfGen224 = require('../server/services/invoicePdfGenerator');
+
+    // 1. Sanitizer validates registrationFields (capped at 4), taxConfig, and mobileMoneyDetails
+    const cleanPayload224 = logoSan224.sanitizeCompanyProfilePayload({
+      registrationFields: [
+        { label: 'CR', value: '12345' },
+        { label: 'MOF', value: '67890' },
+        { label: 'REG3', value: 'A' },
+        { label: 'REG4', value: 'B' },
+        { label: 'REG5_DROPPED', value: 'C' },
+      ],
+      taxConfig: { enabled: true, label: 'VAT', defaultRate: 11, defaultMode: 'excluded' },
+      mobileMoneyDetails: [{ provider: 'Whish Money', accountName: 'Cedar Trading', accountNumber: '+96170123456' }],
+    });
+    assert(
+      cleanPayload224.registrationFields.length === 4 &&
+        cleanPayload224.taxConfig.label === 'VAT' &&
+        cleanPayload224.taxConfig.defaultRate === 11 &&
+        cleanPayload224.mobileMoneyDetails.length === 1,
+      'logoSanitizer normalizes registrationFields (max 4), taxConfig, and mobileMoneyDetails cleanly'
+    );
+
+    // 2. Server PDF engine resolves international tenant branding dynamically (Lebanon VAT 11% + CR/MOF, France SIRET + TVA 20%)
+    const lbHeader = pdfGen224.resolveCompanyHeaderInfo({
+      _companyProfile: {
+        companyName: 'CEDAR TRADING SAL',
+        registrationFields: [{ label: 'CR', value: 'LB-9988' }, { label: 'MOF', value: '445566' }],
+        taxConfig: { enabled: true, label: 'VAT', defaultRate: 11, defaultMode: 'excluded' },
+        bankName: 'BANK AUDI',
+        entitled: 'CEDAR TRADING SAL',
+        bankAccount: 'LB120000123456',
+        codeSwift: 'AUDBLBBX',
+        mobileMoneyDetails: [{ provider: 'WHISH', accountName: 'CEDAR', accountNumber: '+96170123456' }],
+      },
+    });
+    assert(
+      lbHeader.companyName === 'CEDAR TRADING SAL' &&
+        lbHeader.registrationLines.includes('CR: LB-9988') &&
+        lbHeader.registrationLines.includes('MOF: 445566') &&
+        lbHeader.taxConfig.label === 'VAT' &&
+        lbHeader.taxConfig.defaultRate === 11 &&
+        lbHeader.bankName === 'BANK AUDI' &&
+        lbHeader.bankAccount === 'LB120000123456',
+      'invoicePdfGenerator resolves international companyName, custom registrationFields, taxConfig, and bank/mobile-money dynamically'
+    );
+
+    // 3. Zero hardcoded SOFIBANQUE / Global Gate RCCM / ID NAT / Bank Account across print templates & PDF engine
+    const filesToAudit224 = [
+      '../src/js/hooks/useCompanyProfile.js',
+      '../src/js/component/PrintHeader.js',
+      '../src/js/component/PrintFooter.js',
+      '../src/js/component/CoverLetterSection.js',
+      '../src/js/component/MobileDocumentPrintModal.js',
+      '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js',
+      '../src/js/AdminView1/PageView/EstimateView/EstimateViewAdminAll.js',
+      '../src/js/AdminView1/PageView/Payment/PaymentInformationView.js',
+      '../src/js/AdminView1/PageView/PurchasesView/PurchasesViewAdminAll.js',
+      '../src/js/AdminView1/PurchaseOrderViewAdmin.js',
+      '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js',
+      '../src/js/AdminView1/SellShopInvoiceView.js',
+      '../src/js/AdminView1/PageView/SettingsView/LayoutTemplateManager.js',
+      '../server/services/invoicePdfGenerator.js',
+    ];
+    const hardcodedLeaks224 = [];
+    for (const rel of filesToAudit224) {
+      const txt = fs.readFileSync(path.join(__dirname, rel), 'utf8');
+      if (/SOFIBANQUE|00023233330214247020073|SFBXCDKIXXX|22-B-00317|14-H5300N11179P/.test(txt)) {
+        hardcodedLeaks224.push(path.basename(rel));
+      }
+    }
+    const locTabExists = fs.existsSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/LocalizationTaxSettings.js'));
+    const bankCompExists = fs.existsSync(path.join(__dirname, '../src/js/component/PrintBankDetails.js'));
+    assert(
+      hardcodedLeaks224.length === 0 && locTabExists && bankCompExists,
+      `Zero hardcoded SOFIBANQUE/RCCM/ID NAT/SWIFT leaks remain across all 14 print/PDF templates (found ${hardcodedLeaks224.length}), and LocalizationTaxSettings + PrintBankDetails exist`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

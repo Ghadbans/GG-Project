@@ -16,7 +16,8 @@ import EmailIcon from '@mui/icons-material/Email';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import PhoneIcon from '@mui/icons-material/Phone';
 import LanguageIcon from '@mui/icons-material/Language';
-import useCompanyProfile from '../hooks/useCompanyProfile';
+import useCompanyProfile, { resolveRegistrationLines } from '../hooks/useCompanyProfile';
+import PrintBankDetails from './PrintBankDetails';
 import defaultLogo from '../img/images.png';
 
 function safeText(val, fallback = '') {
@@ -47,22 +48,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
   if (!open || !record) return null;
 
   const branchId = record?.branchId || localStorage.getItem('selectedBranch') || 'HQ';
-  const company = getBranchDetails(branchId) || {
-    companyName: 'GLOBAL GATE SARL',
-    rccm: 'CD/KWZ/RCCM/22-B-00317',
-    natId: '14-H5300N11179P',
-    address: 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA',
-    province: 'KOLWEZI LUALABA',
-    country: 'DRC',
-    phone: '+243 827 722 222',
-    email: 'contact@globalgate.sarl',
-    website: 'www.GlobalGate.sarl',
-    bankName: 'SOFIBANQUE SA',
-    entitled: 'GLOBAL GATE SARL',
-    bankAccount: '00023233330214247020073',
-    codeSwift: 'SFBXCDKIXXX',
-    termsCondition: 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED WE WILL NOT BE RESPONSIBLE FOR LOSS OR DAMAGE CAUSED BY FIRE, THEFT, TESTING, DEFECTED PARE PARTS, OR ANY OTHER CAUSE BEYOND OUR CONTROL.'
-  };
+  const company = getBranchDetails(branchId) || {};
 
   const isInvoice = type === 'invoices';
   const isEstimate = type === 'quotations' || type === 'estimates';
@@ -571,20 +557,7 @@ export default function MobileDocumentPrintModal({ open, onClose, record, type =
 
             {/* ── 6. BANK DETAILS & TERMS ── */}
             <Box sx={{ borderTop: '1px solid #e2e8f0', pt: 2, mb: 2 }}>
-              <Typography variant="caption" sx={{ fontWeight: 800, color: '#0f172a', display: 'block', fontSize: '11px' }}>
-                Bank: {company.bankName || 'SOFIBANQUE SA'}
-              </Typography>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155', display: 'block', fontSize: '11px' }}>
-                Entitled: {company.entitled || company.companyName}
-              </Typography>
-              <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155', display: 'block', fontSize: '11px' }}>
-                Bank Account: {company.bankAccount || '00023233330214247020073'}
-              </Typography>
-              {company.codeSwift && (
-                <Typography variant="caption" sx={{ fontWeight: 700, color: '#334155', display: 'block', fontSize: '11px' }}>
-                  Code Swift: {company.codeSwift}
-                </Typography>
-              )}
+              <PrintBankDetails branchId={branchId} compact style={{ fontSize: '11px', color: '#334155' }} />
 
               <Box sx={{ mt: 1.5 }}>
                 <Typography variant="caption" sx={{ fontWeight: 800, color: '#0f172a', display: 'block', fontSize: '10px', textTransform: 'uppercase' }}>

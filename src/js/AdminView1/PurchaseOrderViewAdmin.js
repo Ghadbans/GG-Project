@@ -685,19 +685,7 @@ function PurchaseOrderViewAdmin() {
                     <tbody>
                       <tr>
                         <th style={{ borderBottom: '1px solid black' }}>
-                          <div className='invoiceTest'>
-                            <span>
-                              <img  src={Image2} />
-                            </span>
-                            <address style={{ textAlign: 'right', fontSize: '70%', marginTop: '10px' }}>
-                              <p style={{ fontWeight: 'bold' }}>GLOBAL GATE SARL </p>
-                              <p style={{ fontWeight: 'normal' }}>RCM CD/KWZ/RCCM/22-B-00317 <br />
-                                ID NAT 14-H5300N11179P <br />
-                                AVENUE SALONGO Q/INDUSTRIEL C/MANIKA <br />
-                                KOLWEZI LUALABA <br />
-                                DR CONGO </p>
-                            </address>
-                          </div>
+                          <PrintHeader branchId={localStorage.getItem('selectedBranch') || 'HQ'} />
                         </th>
                       </tr>
                     </tbody>

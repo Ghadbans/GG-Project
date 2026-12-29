@@ -20,7 +20,8 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import { toast } from 'react-toastify';
 import useLayoutConfig, { DEFAULT_POS_CONFIG, mergeLayoutConfig } from '../../../hooks/useLayoutConfig';
-import useCompanyProfile from '../../../hooks/useCompanyProfile';
+import useCompanyProfile, { resolveRegistrationLines } from '../../../hooks/useCompanyProfile';
+import PrintBankDetails from '../../../component/PrintBankDetails';
 import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import defaultLogo from '../../../img/images.png';
 import PrintHeader from '../../../component/PrintHeader';
@@ -221,23 +222,18 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
   const renderBankAndTerms = () => (
     <div style={{ marginTop: '10px', fontSize: `${Math.max(globalFontSize - 2.5, 8.5)}px`, textAlign: 'left', color: '#1e293b' }}>
       {showBank && (
-        <div style={{ lineHeight: 1.45, fontWeight: 700, marginBottom: '6px' }}>
-          BANK: {branchInfo.bankName || 'SOFIBANQUE SA'}<br />
-          ENTITLED: {branchInfo.entitled || branchInfo.companyName || 'GLOBAL GATE SARL'}<br />
-          BANK ACCOUNT: {branchInfo.bankAccount || '00023233330214247020073'}<br />
-          CODE SWIFT: {branchInfo.codeSwift || 'SFBXCDKIXXX'}
-        </div>
+        <PrintBankDetails compact style={{ marginBottom: '6px' }} />
       )}
       {showTerms && (
         <div style={{ lineHeight: 1.35, color: '#334155' }}>
           <div style={{ fontWeight: 700, marginBottom: '2px' }}>TERMS &amp; CONDITIONS</div>
-          <div>{(branchInfo.termsCondition || 'ESTIMATES ARE FOR LABOR AND ADDITIONAL MATERIAL ONLY, MATERIALS SOLD ARE NEITHER TAKEN BACK OR EXCHANGED.').toUpperCase()}</div>
+          <div>{(branchInfo.termsCondition || '').toUpperCase()}</div>
         </div>
       )}
     </div>
   );
 
-  const renderStampSignOff = (leftTitle = 'Prepared By (Global Gate)', rightTitle = 'Authorized / Client Signature') => {
+  const renderStampSignOff = (leftTitle = `Prepared By (${branchInfo.companyName || 'Company'})`, rightTitle = 'Authorized / Client Signature') => {
     if (!showStamp) return null;
     return (
       <div
@@ -512,8 +508,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
     const receiptFont = parseNum(posCfg.posFontSize, 9.5);
     const receiptMaxWidth = posCfg.paperWidth === '58mm' ? '245px' : '320px';
     const safePosLogo = normalizeImageSrc(branchInfo.logo) || defaultLogo;
-    const posRccm = String(branchInfo.rccm || 'RCM CD/KWZ/RCCM/22-B-00317').trim();
-    const posNat = String(branchInfo.natId || 'ID NAT 14-H5300N11179P').trim();
+    const posRegLines = resolveRegistrationLines(branchInfo);
 
     return (
       <Box
@@ -542,22 +537,23 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
             )}
             <tr>
               <th colSpan={5} style={{ textAlign: 'center', fontWeight: 800, fontSize: `${receiptFont + 1.5}px`, paddingBottom: '2px' }}>
-                {branchInfo.companyName || 'GLOBAL GATE SARL'}
+                {branchInfo.companyName || 'COMPANY NAME'}
               </th>
             </tr>
             <tr>
               <th colSpan={5} style={{ textAlign: 'center', fontWeight: 400, fontSize: `${Math.max(receiptFont - 1, 7.5)}px`, lineHeight: 1.25 }}>
                 {posCfg.showAddress !== false && (
                   <>
-                    {/^r(c)?cm\b/i.test(posRccm) ? posRccm : `RCCM ${posRccm}`}<br />
-                    {/^id\s*nat\b/i.test(posNat) ? posNat : `ID NAT ${posNat}`}<br />
-                    {branchInfo.address || 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA'}<br />
-                    {branchInfo.province || 'KOLWEZI LUALABA'}<br />
-                    {branchInfo.country || 'DR CONGO'}<br />
+                    {posRegLines.map((line, i) => (
+                      <React.Fragment key={i}>{line}<br /></React.Fragment>
+                    ))}
+                    {branchInfo.address && (<>{branchInfo.address}<br /></>)}
+                    {branchInfo.province && (<>{branchInfo.province}<br /></>)}
+                    {branchInfo.country && (<>{branchInfo.country}<br /></>)}
                   </>
                 )}
-                {posCfg.showPhone && (branchInfo.phone || '+243 827 722 222') && (
-                  <>TEL: {branchInfo.phone || '+243 827 722 222'}<br /></>
+                {posCfg.showPhone && branchInfo.phone && (
+                  <>TEL: {branchInfo.phone}<br /></>
                 )}
                 <span style={{ fontWeight: 800, fontSize: `${receiptFont + 0.5}px` }}>INVOICE</span>
               </th>

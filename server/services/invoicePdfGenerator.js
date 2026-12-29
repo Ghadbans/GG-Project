@@ -9,19 +9,23 @@ try {
 }
 
 const DEFAULT_COMPANY_INFO = {
-  companyName: 'GLOBAL GATE SARL',
-  rccm: 'CD/KWZ/RCCM/22-B-00317',
-  natId: '14-H5300N11179P',
-  address: 'AVENUE SALONGO Q/INDUSTRIEL C/MANIKA',
-  province: 'KOLWEZI LUALABA',
-  country: 'DRC',
-  email: 'CONTACT@GLOBALGATE.SARL',
-  phone: '+243 827 722 222',
-  website: 'WWW.GLOBALGATE.SARL',
-  bankName: 'SOFIBANQUE SA',
-  bankEntitled: 'GLOBAL GATE SARL',
-  bankAccount: '00023233330214247020073',
-  bankSwift: 'SFBXCDKIXXX',
+  companyName: '',
+  rccm: '',
+  natId: '',
+  registrationFields: [],
+  taxConfig: { enabled: true, label: 'TVA', defaultRate: 16, defaultMode: 'excluded' },
+  address: '',
+  province: '',
+  country: '',
+  email: '',
+  phone: '',
+  phones: [],
+  website: '',
+  bankName: '',
+  bankEntitled: '',
+  bankAccount: '',
+  bankSwift: '',
+  mobileMoneyDetails: [],
   logoBuffer: null,
 };
 
@@ -57,7 +61,7 @@ function formatDate(raw) {
  * Deduplicates RCCM / ID NAT prefixes so headers never render "RCCM RCM ..." or "ID NAT ID NAT ..." (Rule 222).
  */
 function formatRccmLine(rawVal) {
-  let clean = String(rawVal || DEFAULT_COMPANY_INFO.rccm).trim();
+  let clean = String(rawVal || '').trim();
   if (!clean) return '';
   // Strip any accidental doubled prefix like "RCCM RCM ..." or "RCCM RCCM ..."
   clean = clean.replace(/^(?:r(?:c)?cm\s+)+/i, '').trim();
@@ -65,14 +69,37 @@ function formatRccmLine(rawVal) {
 }
 
 function formatNatIdLine(rawVal) {
-  let clean = String(rawVal || DEFAULT_COMPANY_INFO.natId).trim();
+  let clean = String(rawVal || '').trim();
   if (!clean) return '';
   clean = clean.replace(/^(?:id\s*nat\s+)+/i, '').trim();
   return clean ? `ID NAT ${clean}`.toUpperCase() : '';
 }
 
+function resolveRegistrationLinesForPdf(source) {
+  const custom = Array.isArray(source?.registrationFields) ? source.registrationFields : [];
+  if (custom.length > 0) {
+    return custom
+      .slice(0, 4)
+      .map((f) => {
+        const label = String(f?.label || '').trim();
+        let value = String(f?.value || '').trim();
+        if (!label && !value) return '';
+        if (label && value) {
+          if (/^rccm$/i.test(label)) return formatRccmLine(value);
+          if (/^id\s*nat$/i.test(label)) return formatNatIdLine(value);
+          const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (new RegExp(`^${escaped}\\s+`, 'i').test(value)) return value.toUpperCase();
+          return `${label}: ${value}`.toUpperCase();
+        }
+        return (value || label).toUpperCase();
+      })
+      .filter(Boolean);
+  }
+  return [formatRccmLine(source?.rccm), formatNatIdLine(source?.natId)].filter(Boolean);
+}
+
 /**
- * Resolves live company/branch branding from hydrated companyProfileSchema (with clean defaults).
+ * Resolves live company/branch branding from hydrated companyProfileSchema (with clean neutral defaults).
  */
 function resolveCompanyHeaderInfo(record) {
   const profile = record?._companyProfile;
@@ -98,20 +125,36 @@ function resolveCompanyHeaderInfo(record) {
     }
   }
 
+  const allPhones = [
+    safeString(source?.phone, ''),
+    ...(Array.isArray(source?.phones) ? source.phones.map((p) => safeString(p, '')) : []),
+  ].filter(Boolean);
+  const phoneJoined = [...new Set(allPhones)].join(' / ').toUpperCase();
+
+  const taxCfg = {
+    enabled: source?.taxConfig?.enabled !== false,
+    label: safeString(source?.taxConfig?.label, 'TVA').toUpperCase(),
+    defaultRate: Number.isFinite(Number(source?.taxConfig?.defaultRate)) ? Number(source.taxConfig.defaultRate) : 16,
+    defaultMode: source?.taxConfig?.defaultMode === 'included' ? 'included' : 'excluded',
+  };
+
   return {
-    companyName: safeString(source?.companyName, DEFAULT_COMPANY_INFO.companyName).toUpperCase(),
-    rccmLine: formatRccmLine(source?.rccm || DEFAULT_COMPANY_INFO.rccm),
-    natIdLine: formatNatIdLine(source?.natId || DEFAULT_COMPANY_INFO.natId),
-    address: safeString(source?.address, DEFAULT_COMPANY_INFO.address).toUpperCase(),
-    province: safeString(source?.province, DEFAULT_COMPANY_INFO.province).toUpperCase(),
-    country: safeString(source?.country, DEFAULT_COMPANY_INFO.country).toUpperCase(),
-    email: safeString(source?.email, DEFAULT_COMPANY_INFO.email).toUpperCase(),
-    phone: safeString(source?.phone, DEFAULT_COMPANY_INFO.phone).toUpperCase(),
-    website: safeString(source?.website, DEFAULT_COMPANY_INFO.website).toUpperCase(),
-    bankName: safeString(source?.bankName, DEFAULT_COMPANY_INFO.bankName).toUpperCase(),
-    bankEntitled: safeString(source?.bankAccountName || source?.companyName, DEFAULT_COMPANY_INFO.bankEntitled).toUpperCase(),
-    bankAccount: safeString(source?.bankAccountNumber, DEFAULT_COMPANY_INFO.bankAccount).toUpperCase(),
-    bankSwift: safeString(source?.swiftCode, DEFAULT_COMPANY_INFO.bankSwift).toUpperCase(),
+    companyName: safeString(source?.companyName, '').toUpperCase(),
+    rccmLine: formatRccmLine(source?.rccm),
+    natIdLine: formatNatIdLine(source?.natId),
+    registrationLines: resolveRegistrationLinesForPdf(source),
+    taxConfig: taxCfg,
+    address: safeString(source?.address, '').toUpperCase(),
+    province: safeString(source?.province, '').toUpperCase(),
+    country: safeString(source?.country, '').toUpperCase(),
+    email: safeString(source?.email, '').toUpperCase(),
+    phone: phoneJoined,
+    website: safeString(source?.website, '').toUpperCase(),
+    bankName: safeString(source?.bankName, '').toUpperCase(),
+    bankEntitled: safeString(source?.entitled || source?.bankAccountName || source?.companyName, '').toUpperCase(),
+    bankAccount: safeString(source?.bankAccount || source?.bankAccountNumber, '').toUpperCase(),
+    bankSwift: safeString(source?.codeSwift || source?.swiftCode, '').toUpperCase(),
+    mobileMoneyDetails: Array.isArray(source?.mobileMoneyDetails) ? source.mobileMoneyDetails : [],
     logoBuffer,
   };
 }
@@ -362,23 +405,26 @@ function drawCompanyHeader(doc, title, companyInfo = DEFAULT_COMPANY_INFO) {
       logoDrawn = true;
     } catch (_) {}
   }
-  if (!logoDrawn && fs.existsSync(logoPath)) {
+  if (!logoDrawn && (!info.companyName || info.companyName.includes('GLOBAL GATE')) && fs.existsSync(logoPath)) {
     try {
       doc.image(logoPath, 32, 24, { fit: [135, 54] });
       logoDrawn = true;
     } catch (_) {}
   }
-  if (!logoDrawn) {
-    doc.fillColor('#093170').fontSize(15).font('Helvetica-Bold').text(info.companyName, 32, 30);
-    doc.fillColor('#64748b').fontSize(8).font('Helvetica').text('GENERAL SERVICES', 32, 48);
+  if (!logoDrawn && info.companyName) {
+    doc.fillColor('#093170').fontSize(14).font('Helvetica-Bold').text(info.companyName, 32, 30, { width: 260 });
   }
 
-  doc.fillColor('#093170').fontSize(9.5).font('Helvetica-Bold').text(info.companyName, 330, 24, { width: 235, align: 'right' });
+  if (info.companyName) {
+    doc.fillColor('#093170').fontSize(9.5).font('Helvetica-Bold').text(info.companyName, 330, 24, { width: 235, align: 'right' });
+  }
   doc.fillColor('#475569').fontSize(7.2).font('Helvetica');
   let hy = 35;
+  const regLines = Array.isArray(info.registrationLines) && info.registrationLines.length > 0
+    ? info.registrationLines
+    : [info.rccmLine || formatRccmLine(info.rccm), info.natIdLine || formatNatIdLine(info.natId)].filter(Boolean);
   const headerLines = [
-    info.rccmLine || formatRccmLine(info.rccm),
-    info.natIdLine || formatNatIdLine(info.natId),
+    ...regLines,
     info.address,
     info.province,
     info.country,
@@ -399,17 +445,48 @@ function drawCompanyHeader(doc, title, companyInfo = DEFAULT_COMPANY_INFO) {
 
 function drawBankDetailsBlock(doc, startY, companyInfo = DEFAULT_COMPANY_INFO) {
   const info = companyInfo || DEFAULT_COMPANY_INFO;
-  const y = startY;
-  doc.fillColor('#093170').fontSize(7.2).font('Helvetica-Bold').text(`BANK: ${info.bankName}`, 32, y);
-  doc.fillColor('#334155').fontSize(7.2).font('Helvetica')
-    .text(`ENTITLED: ${info.bankEntitled}`, 32, y + 9.5)
-    .text(`BANK ACCOUNT: ${info.bankAccount}`, 32, y + 19)
-    .text(`CODE SWIFT: ${info.bankSwift}`, 32, y + 28.5);
-  return y + 40;
+  let y = startY;
+  const hasBank = Boolean(info.bankName || info.bankAccount || info.bankSwift);
+  if (hasBank) {
+    if (info.bankName) {
+      doc.fillColor('#093170').fontSize(7.2).font('Helvetica-Bold').text(`BANK: ${info.bankName}`, 32, y);
+      y += 9.5;
+    }
+    doc.fillColor('#334155').fontSize(7.2).font('Helvetica');
+    if (info.bankEntitled) {
+      doc.text(`ENTITLED: ${info.bankEntitled}`, 32, y);
+      y += 9.5;
+    }
+    if (info.bankAccount) {
+      doc.text(`BANK ACCOUNT: ${info.bankAccount}`, 32, y);
+      y += 9.5;
+    }
+    if (info.bankSwift) {
+      doc.text(`CODE SWIFT: ${info.bankSwift}`, 32, y);
+      y += 9.5;
+    }
+  }
+  const mmList = Array.isArray(info.mobileMoneyDetails) ? info.mobileMoneyDetails.filter((m) => m && (m.provider || m.accountNumber)) : [];
+  if (mmList.length > 0) {
+    doc.fillColor('#334155').fontSize(7.0).font('Helvetica');
+    for (const mm of mmList.slice(0, 3)) {
+      const line = [mm.provider, mm.accountName, mm.accountNumber].filter(Boolean).join(' — ').toUpperCase();
+      if (line) {
+        doc.text(line, 32, y);
+        y += 9;
+      }
+    }
+  }
+  return y > startY ? y + 4 : startY;
 }
 
 function drawCompanyFooter(doc, companyInfo = DEFAULT_COMPANY_INFO) {
   const info = companyInfo || DEFAULT_COMPANY_INFO;
+  const emailText = info.email || '';
+  const phoneText = info.phone || '';
+  const webText = info.website || '';
+  if (!emailText && !phoneText && !webText) return;
+
   doc.rect(32, 792, 533, 0.8).fill('#093170');
   const emailIconPath = 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z';
   const phoneIconPath = 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z';
@@ -423,32 +500,25 @@ function drawCompanyFooter(doc, companyInfo = DEFAULT_COMPANY_INFO) {
   };
 
   doc.fontSize(7.2).font('Helvetica-Bold');
-  const emailText = info.email || DEFAULT_COMPANY_INFO.email;
-  const phoneText = info.phone || DEFAULT_COMPANY_INFO.phone;
-  const webText = info.website || DEFAULT_COMPANY_INFO.website;
-  const emailW = doc.widthOfString(emailText);
-  const phoneW = doc.widthOfString(phoneText);
-  const webW = doc.widthOfString(webText);
   const iconSize = 8.2;
   const iconGap = 4;
   const secGap = 18;
-  const totalFooterW = (iconSize + iconGap + emailW) + secGap + (iconSize + iconGap + phoneW) + secGap + (iconSize + iconGap + webW);
-  let curFootX = 32 + (533 - totalFooterW) / 2;
+  const items = [
+    emailText ? { icon: emailIconPath, text: emailText, w: doc.widthOfString(emailText) } : null,
+    phoneText ? { icon: phoneIconPath, text: phoneText, w: doc.widthOfString(phoneText) } : null,
+    webText ? { icon: webIconPath, text: webText, w: doc.widthOfString(webText) } : null,
+  ].filter(Boolean);
+
+  const totalFooterW = items.reduce((sum, it, idx) => sum + iconSize + iconGap + it.w + (idx > 0 ? secGap : 0), 0);
+  let curFootX = 32 + Math.max(0, (533 - totalFooterW) / 2);
   const footY = 800;
 
-  drawIcon(emailIconPath, curFootX, footY - 0.5, iconSize, '#093170');
-  curFootX += iconSize + iconGap;
-  doc.fillColor('#093170').text(emailText, curFootX, footY, { lineBreak: false });
-  curFootX += emailW + secGap;
-
-  drawIcon(phoneIconPath, curFootX, footY - 0.5, iconSize, '#093170');
-  curFootX += iconSize + iconGap;
-  doc.fillColor('#093170').text(phoneText, curFootX, footY, { lineBreak: false });
-  curFootX += phoneW + secGap;
-
-  drawIcon(webIconPath, curFootX, footY - 0.5, iconSize, '#093170');
-  curFootX += iconSize + iconGap;
-  doc.fillColor('#093170').text(webText, curFootX, footY, { lineBreak: false });
+  for (const it of items) {
+    drawIcon(it.icon, curFootX, footY - 0.5, iconSize, '#093170');
+    curFootX += iconSize + iconGap;
+    doc.fillColor('#093170').text(it.text, curFootX, footY, { lineBreak: false });
+    curFootX += it.w + secGap;
+  }
 }
 
 /**
@@ -506,8 +576,10 @@ function drawCoverLetterPage(doc, { record, companyInfo, docType, docNum, docDat
   }
   doc.fillColor('#0f172a').fontSize(9.5).font('Helvetica-Bold')
     .text('The Management', 36, sigY, { width: 525, align: 'right' });
-  doc.fillColor('#30368a').fontSize(9.5).font('Helvetica-Bold')
-    .text(companyInfo.companyName || 'GLOBAL GATE SARL', 36, sigY + 13, { width: 525, align: 'right' });
+  if (companyInfo.companyName) {
+    doc.fillColor('#30368a').fontSize(9.5).font('Helvetica-Bold')
+      .text(companyInfo.companyName, 36, sigY + 13, { width: 525, align: 'right' });
+  }
 
   drawCompanyFooter(doc, companyInfo);
 }
@@ -804,8 +876,11 @@ async function generateInvoiceOrQuotationPdfBuffer(record, docType = 'invoice') 
         sY += 13;
       };
 
-      drawSummaryRow('SUB TOTAL (TAX EXCLUDED)', formatCurrency(subTotal, currency));
-      if (hasTva && tax > 0) drawSummaryRow('TVA (16%)', formatCurrency(tax, currency));
+      const taxLabel = companyInfo?.taxConfig?.label || 'TVA';
+      const taxRate = Number.isFinite(Number(companyInfo?.taxConfig?.defaultRate)) ? Number(companyInfo.taxConfig.defaultRate) : 16;
+      const taxModeLabel = companyInfo?.taxConfig?.defaultMode === 'included' ? 'TAX INCLUDED' : 'TAX EXCLUDED';
+      drawSummaryRow(`SUB TOTAL (${taxModeLabel})`, formatCurrency(subTotal, currency));
+      if (hasTva && tax > 0) drawSummaryRow(`${taxLabel} (${taxRate}%)`, formatCurrency(tax, currency));
       if (shipping > 0) drawSummaryRow('SHIPPING', formatCurrency(shipping, currency));
       if (adjustmentNumber !== 0) drawSummaryRow(adjustmentLabel, formatCurrency(adjustmentNumber, currency));
       drawSummaryRow('TOTAL', formatCurrency(totalInvoice, currency), true, '#0f172a');
@@ -1030,6 +1105,8 @@ module.exports = {
   generateQuotationPdfBuffer,
   resolveCustomerDisplay,
   buildDocumentPdfModel,
+  resolveCompanyHeaderInfo,
+  resolveRegistrationLinesForPdf,
   formatRccmLine,
   formatNatIdLine,
 };
