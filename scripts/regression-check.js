@@ -5872,6 +5872,36 @@ async function runTests() {
     );
   }
 
+  // Group 2cj: Rule 239 — Public #/erp Resend OTP with 60-Second Cooldown
+  console.log('\n[Group 2cj: Rule 239 — Public Resend OTP & 60s Cooldown]');
+  {
+    const pubSaasMod239 = require('../server/routes/publicSaasRoutes');
+    const pubSaasSrc239 = fs.readFileSync(path.join(__dirname, '../server/routes/publicSaasRoutes.js'), 'utf8');
+    const erpLandingSrc239 = fs.readFileSync(path.join(__dirname, '../src/js/Public/ErpLandingFlow.js'), 'utf8');
+
+    const remNow = pubSaasMod239.getRemainingCooldownSeconds('cooldown-test-tenant', new Date());
+    const remOld = pubSaasMod239.getRemainingCooldownSeconds('cooldown-test-tenant-old', new Date(Date.now() - 90 * 1000));
+    assert(
+      pubSaasMod239.OTP_RESEND_COOLDOWN_SECONDS === 60 &&
+        remNow > 0 &&
+        remNow <= 60 &&
+        remOld === 0 &&
+        pubSaasSrc239.includes("'/saas/resend-otp'") &&
+        pubSaasSrc239.includes("'/public/resend-otp'") &&
+        pubSaasSrc239.includes('OTP_RESEND_COOLDOWN') &&
+        pubSaasSrc239.includes('retryAfterSeconds'),
+      'Public resend-otp endpoint enforces 60-second per-tenant cooldown (HTTP 429 + retryAfterSeconds) and replaces OTP'
+    );
+
+    assert(
+      erpLandingSrc239.includes('Resend code in ${resendCooldown}s') &&
+        erpLandingSrc239.includes('Resend Verification Code') &&
+        erpLandingSrc239.includes('handleResendOtp') &&
+        erpLandingSrc239.includes('A new 6-digit code was sent to'),
+      'ErpLandingFlow renders 60s countdown Resend Verification Code button with inline confirmation & error feedback'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

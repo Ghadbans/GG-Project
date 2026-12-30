@@ -266,7 +266,7 @@ app.use(['/endpoint', '/api'], (req, res, next) => {
     // Authenticated via X-GG-Webhook-Secret inside zaynBridgeRoutes; bind to primary tenant context
     return runWithTenant({ tenantId: DEFAULT_TENANT_ID, isSuperAdmin: false, bypassTenant: false }, () => next());
   }
-  if (req.baseUrl === '/api' && (req.path.startsWith('/webhooks/') || req.path.startsWith('/saas/'))) {
+  if (req.baseUrl === '/api' && (req.path.startsWith('/webhooks/') || req.path.startsWith('/saas/') || req.path === '/public/resend-otp')) {
     return next(); // Verified via provider HMAC signatures or public SaaS onboarding/OTP
   }
   if (req.method === 'GET' && PUBLIC_API_GETS.has(req.baseUrl + req.path.replace(/\/$/, ''))) {
@@ -376,14 +376,14 @@ app.use('/api', billingWebhookRoutes);
 const publicSaasRoutes = require('./routes/publicSaasRoutes');
 app.use('/api', publicSaasRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.137', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.138', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
 });
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.137]'));
-app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.137', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
+app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.138]'));
+app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.138', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
 
 // SECURITY GUARD FOR INTERNAL INIT & DEBUG ROUTES
 // Key comes ONLY from env (ADMIN_SETUP_KEY, else SECRET_KEY). No hardcoded fallback; timing-safe compare.

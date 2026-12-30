@@ -21,6 +21,19 @@ const {
 const { sendPlatformSystemEmail } = require('../services/emailService');
 const { computeScheduledDeleteAt } = require('../services/trialCleanupService');
 
+const OTP_RESEND_COOLDOWN_SECONDS = 60;
+const otpResendCooldownMap = new Map(); // tenantId -> lastSentMs
+
+function getRemainingCooldownSeconds(tenantId, lastSentAtFromDb) {
+  const nowMs = Date.now();
+  const memMs = otpResendCooldownMap.get(tenantId) || 0;
+  const dbMs = lastSentAtFromDb ? new Date(lastSentAtFromDb).getTime() : 0;
+  const lastMs = Math.max(memMs, Number.isFinite(dbMs) ? dbMs : 0);
+  if (!lastMs) return 0;
+  const elapsedSec = Math.floor((nowMs - lastMs) / 1000);
+  return Math.max(0, OTP_RESEND_COOLDOWN_SECONDS - elapsedSec);
+}
+
 const TRIAL_BUNDLES = [
   {
     id: 'sales_billing',
@@ -262,6 +275,7 @@ router.post('/saas/trial-signup', async (req, res, next) => {
       emailDispatch = { sent: false, error: mailErr.message };
     }
 
+    otpResendCooldownMap.set(cleanSlug, now.getTime());
     invalidateTenantCache(cleanSlug);
     return res.status(201).json({
       success: true,
@@ -270,6 +284,7 @@ router.post('/saas/trial-signup', async (req, res, next) => {
       email: cleanEmail,
       bundleName: bundle.name,
       emailSent: Boolean(emailDispatch?.sent),
+      cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
       message: emailDispatch?.sent
         ? `Verification code sent to ${cleanEmail}. Enter the 6-digit OTP to activate your 7-day trial.`
         : `Workspace registered! Please check your email or contact support to verify ${cleanEmail}.`,
@@ -279,5 +294,129 @@ router.post('/saas/trial-signup', async (req, res, next) => {
   }
 });
 
+// 5. Public Resend Email Verification OTP (Rule 239 — 60-second cooldown per tenant)
+router.post(['/saas/resend-otp', '/public/resend-otp'], async (req, res, next) => {
+  try {
+    const cleanEmail = String(req.body?.email || '').trim().toLowerCase();
+    const cleanUsername = String(req.body?.loginUsername || '').trim().toLowerCase();
+    const cleanCompanyCode = slugifyTenantId(req.body?.companyCode || '');
+
+    if (!cleanEmail && !cleanUsername && !cleanCompanyCode) {
+      return res.status(400).json({
+        success: false,
+        message: 'Email address or loginUsername is required to resend verification code.',
+      });
+    }
+
+    let tenant = null;
+    if (cleanCompanyCode) {
+      tenant = await Tenant.findOne({ $or: [{ tenantId: cleanCompanyCode }, { slug: cleanCompanyCode }] });
+    }
+    if (!tenant && cleanUsername) {
+      const userDoc = await User.findOne({ loginUsername: cleanUsername })
+        .setOptions({ bypassTenant: true })
+        .lean();
+      if (userDoc?.tenantId) {
+        tenant = await Tenant.findOne({ tenantId: userDoc.tenantId });
+      }
+    }
+    if (!tenant && cleanEmail) {
+      tenant = await Tenant.findOne({
+        contactEmail: cleanEmail,
+        status: 'pending_verification',
+      }).sort({ createdAt: -1 });
+      if (!tenant) {
+        const userDoc = await User.findOne({ employeeEmail: cleanEmail })
+          .setOptions({ bypassTenant: true })
+          .sort({ createdAt: -1 })
+          .lean();
+        if (userDoc?.tenantId) {
+          tenant = await Tenant.findOne({ tenantId: userDoc.tenantId });
+        }
+      }
+    }
+
+    if (!tenant) {
+      return res.status(404).json({
+        success: false,
+        message: 'No pending workspace found for this email or username.',
+      });
+    }
+
+    if (tenant.emailVerified === true && tenant.status !== 'pending_verification') {
+      return res.status(409).json({
+        success: false,
+        code: 'ALREADY_VERIFIED',
+        message: 'This workspace is already verified. You can sign in directly.',
+      });
+    }
+
+    // Enforce 60-second cooldown per tenant
+    const retryAfterSeconds = getRemainingCooldownSeconds(tenant.tenantId, tenant.emailOtpLastSentAt);
+    if (retryAfterSeconds > 0) {
+      return res.status(429).json({
+        success: false,
+        code: 'OTP_RESEND_COOLDOWN',
+        retryAfterSeconds,
+        message: `Please wait ${retryAfterSeconds}s before requesting a new verification code.`,
+      });
+    }
+
+    const targetEmail = String(tenant.contactEmail || cleanEmail || '').trim().toLowerCase();
+    if (!targetEmail || !targetEmail.includes('@')) {
+      return res.status(400).json({
+        success: false,
+        message: 'No valid email address is registered on this workspace.',
+      });
+    }
+
+    const now = new Date();
+    const otpPlain = String(crypto.randomInt(100000, 999999));
+    const emailOtpHash = crypto.createHash('sha256').update(otpPlain).digest('hex');
+    const emailOtpExpiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+
+    tenant.emailOtpHash = emailOtpHash;
+    tenant.emailOtpExpiresAt = emailOtpExpiresAt;
+    tenant.set('emailOtpLastSentAt', now, { strict: false });
+    await tenant.save();
+
+    otpResendCooldownMap.set(tenant.tenantId, now.getTime());
+    invalidateTenantCache(tenant.tenantId);
+
+    const emailDispatch = await sendPlatformSystemEmail({
+      to: targetEmail,
+      subject: `GG ERP — New Email Verification Code (${tenant.companyName})`,
+      text: `Your new 6-digit GG ERP verification code for ${tenant.companyName} is: ${otpPlain} (valid 24 hours).`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto;color:#0f172a;">
+        <h2 style="color:#093170;">GG ERP — New Email Verification Code</h2>
+        <p>Here is your fresh 6-digit verification code for <strong>${tenant.companyName}</strong>:</p>
+        <div style="font-size:28px;font-weight:800;letter-spacing:5px;color:#093170;padding:12px 20px;background:#eff6ff;border-radius:8px;display:inline-block;margin:8px 0 16px;">${otpPlain}</div>
+        <p style="font-size:12px;color:#64748b;">This code replaces any previous verification code and is valid for 24 hours.</p>
+      </div>`,
+    });
+
+    if (!emailDispatch?.sent) {
+      return res.status(500).json({
+        success: false,
+        message: emailDispatch?.reason || 'Unable to send verification email right now. Please try again shortly.',
+      });
+    }
+
+    return res.json({
+      success: true,
+      cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+      email: targetEmail,
+      message: `A new 6-digit code was sent to ${targetEmail}`,
+    });
+  } catch (err) {
+    return res.status(500).json({
+      success: false,
+      message: err?.message || 'Unable to resend verification code right now.',
+    });
+  }
+});
+
 router.TRIAL_BUNDLES = TRIAL_BUNDLES;
+router.OTP_RESEND_COOLDOWN_SECONDS = OTP_RESEND_COOLDOWN_SECONDS;
+router.getRemainingCooldownSeconds = getRemainingCooldownSeconds;
 module.exports = router;

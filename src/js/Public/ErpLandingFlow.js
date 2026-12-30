@@ -95,6 +95,10 @@ export default function ErpLandingFlow() {
   const [otpCode, setOtpCode] = useState('');
   const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [otpError, setOtpError] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [resendingOtp, setResendingOtp] = useState(false);
+  const [resendMessage, setResendMessage] = useState('');
+  const [resendError, setResendError] = useState('');
 
   useEffect(() => {
     axios
@@ -200,6 +204,50 @@ export default function ErpLandingFlow() {
       setSubmitError(err?.response?.data?.message || 'Unable to start trial right now. Please try again.');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  // Rule 239: 60-second countdown timer for Resend Verification Code on Step 4
+  useEffect(() => {
+    if (step === 4) {
+      setResendCooldown(60);
+      setResendMessage('');
+      setResendError('');
+    }
+  }, [step]);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return undefined;
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+
+  const handleResendOtp = async () => {
+    if (resendCooldown > 0 || resendingOtp) return;
+    setResendingOtp(true);
+    setResendMessage('');
+    setResendError('');
+    setOtpError('');
+    const targetEmail = signupResult?.email || email.trim().toLowerCase();
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/saas/resend-otp`, {
+        companyCode: signupResult?.companyCode,
+        email: targetEmail,
+        loginUsername: signupResult?.loginUsername || loginUsername.trim().toLowerCase(),
+      });
+      const nextCooldown = Number(res?.data?.cooldownSeconds) || 60;
+      setResendCooldown(nextCooldown);
+      setResendMessage(res?.data?.message || `A new 6-digit code was sent to ${targetEmail}`);
+    } catch (err) {
+      const retrySec = Number(err?.response?.data?.retryAfterSeconds);
+      if (err?.response?.status === 429 && Number.isFinite(retrySec) && retrySec > 0) {
+        setResendCooldown(retrySec);
+      }
+      setResendError(err?.response?.data?.message || 'Unable to resend verification code right now.');
+    } finally {
+      setResendingOtp(false);
     }
   };
 
@@ -615,6 +663,23 @@ export default function ErpLandingFlow() {
               >
                 {verifyingOtp ? 'Verifying...' : 'Verify & Activate Workspace'}
               </Button>
+              <Button
+                type="button"
+                variant="text"
+                size="small"
+                disabled={resendCooldown > 0 || resendingOtp}
+                onClick={handleResendOtp}
+                data-testid="resend-otp-button"
+                sx={{ textTransform: 'none', fontWeight: 700, color: '#30368a' }}
+              >
+                {resendingOtp
+                  ? 'Sending new code...'
+                  : resendCooldown > 0
+                    ? `Resend code in ${resendCooldown}s`
+                    : 'Resend Verification Code'}
+              </Button>
+              {resendMessage && <Alert severity="success">{resendMessage}</Alert>}
+              {resendError && <Alert severity="error">{resendError}</Alert>}
             </Box>
           </Paper>
         )}

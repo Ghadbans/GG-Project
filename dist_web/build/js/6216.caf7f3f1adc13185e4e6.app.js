@@ -3268,6 +3268,22 @@ function ErpLandingFlow() {
     _useState38 = _slicedToArray(_useState37, 2),
     otpError = _useState38[0],
     setOtpError = _useState38[1];
+  var _useState39 = (0,react.useState)(0),
+    _useState40 = _slicedToArray(_useState39, 2),
+    resendCooldown = _useState40[0],
+    setResendCooldown = _useState40[1];
+  var _useState41 = (0,react.useState)(false),
+    _useState42 = _slicedToArray(_useState41, 2),
+    resendingOtp = _useState42[0],
+    setResendingOtp = _useState42[1];
+  var _useState43 = (0,react.useState)(''),
+    _useState44 = _slicedToArray(_useState43, 2),
+    resendMessage = _useState44[0],
+    setResendMessage = _useState44[1];
+  var _useState45 = (0,react.useState)(''),
+    _useState46 = _slicedToArray(_useState45, 2),
+    resendError = _useState46[0],
+    setResendError = _useState46[1];
   (0,react.useEffect)(() => {
     axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/pricing-config")).then(res => {
       var _res$data, _res$data2;
@@ -3393,8 +3409,57 @@ function ErpLandingFlow() {
       return _ref3.apply(this, arguments);
     };
   }();
+
+  // Rule 239: 60-second countdown timer for Resend Verification Code on Step 4
+  (0,react.useEffect)(() => {
+    if (step === 4) {
+      setResendCooldown(60);
+      setResendMessage('');
+      setResendError('');
+    }
+  }, [step]);
+  (0,react.useEffect)(() => {
+    if (resendCooldown <= 0) return undefined;
+    var timer = setInterval(() => {
+      setResendCooldown(prev => prev > 1 ? prev - 1 : 0);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendCooldown]);
+  var handleResendOtp = /*#__PURE__*/function () {
+    var _ref4 = _asyncToGenerator(function* () {
+      if (resendCooldown > 0 || resendingOtp) return;
+      setResendingOtp(true);
+      setResendMessage('');
+      setResendError('');
+      setOtpError('');
+      var targetEmail = (signupResult === null || signupResult === void 0 ? void 0 : signupResult.email) || email.trim().toLowerCase();
+      try {
+        var _res$data7, _res$data8;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/resend-otp"), {
+          companyCode: signupResult === null || signupResult === void 0 ? void 0 : signupResult.companyCode,
+          email: targetEmail,
+          loginUsername: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername.trim().toLowerCase()
+        });
+        var nextCooldown = Number(res === null || res === void 0 || (_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.cooldownSeconds) || 60;
+        setResendCooldown(nextCooldown);
+        setResendMessage((res === null || res === void 0 || (_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || "A new 6-digit code was sent to ".concat(targetEmail));
+      } catch (err) {
+        var _err$response2, _err$response3, _err$response4;
+        var retrySec = Number(err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.retryAfterSeconds);
+        if ((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 ? void 0 : _err$response3.status) === 429 && Number.isFinite(retrySec) && retrySec > 0) {
+          setResendCooldown(retrySec);
+        }
+        setResendError((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Unable to resend verification code right now.');
+      } finally {
+        setResendingOtp(false);
+      }
+    });
+    return function handleResendOtp() {
+      return _ref4.apply(this, arguments);
+    };
+  }();
   var handleVerifyOtp = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (e) {
+    var _ref5 = _asyncToGenerator(function* (e) {
       e.preventDefault();
       if (!otpCode.trim()) return;
       setVerifyingOtp(true);
@@ -3407,14 +3472,14 @@ function ErpLandingFlow() {
         });
         setStep(5);
       } catch (err) {
-        var _err$response2;
-        setOtpError((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Invalid or expired verification code.');
+        var _err$response5;
+        setOtpError((err === null || err === void 0 || (_err$response5 = err.response) === null || _err$response5 === void 0 || (_err$response5 = _err$response5.data) === null || _err$response5 === void 0 ? void 0 : _err$response5.message) || 'Invalid or expired verification code.');
       } finally {
         setVerifyingOtp(false);
       }
     });
     return function handleVerifyOtp(_x) {
-      return _ref4.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -4153,7 +4218,23 @@ function ErpLandingFlow() {
       textTransform: 'none',
       fontWeight: 800
     }
-  }, verifyingOtp ? 'Verifying...' : 'Verify & Activate Workspace'))), step === 5 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
+  }, verifyingOtp ? 'Verifying...' : 'Verify & Activate Workspace'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
+    variant: "text",
+    size: "small",
+    disabled: resendCooldown > 0 || resendingOtp,
+    onClick: handleResendOtp,
+    "data-testid": "resend-otp-button",
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      color: '#30368a'
+    }
+  }, resendingOtp ? 'Sending new code...' : resendCooldown > 0 ? "Resend code in ".concat(resendCooldown, "s") : 'Resend Verification Code'), resendMessage && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "success"
+  }, resendMessage), resendError && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "error"
+  }, resendError))), step === 5 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 6,
     sx: {
       p: {
