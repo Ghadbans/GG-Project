@@ -188,4 +188,5 @@ maintenanceSchema.index({ serviceDate: -1 });
 maintenanceSchema.index({ serviceNumber: -1 });
 maintenanceSchema.index({ fleetId: 1 });
 maintenanceSchema.index({ fleetPlateNumber: 1 });
+maintenanceSchema.index({ tenantId: 1, ReferenceName: 1 });
 module.exports = mongoose.model("maintenanceSchema", maintenanceSchema);

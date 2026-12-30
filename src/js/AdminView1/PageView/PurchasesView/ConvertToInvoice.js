@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import SidebarDash1 from '../../../component/SidebarDash1';
 import '../../view.css'
 import '../Chartview.css'
@@ -993,8 +993,11 @@ function ConvertToInvoice() {
     }
   }
   const [saving, setSaving] = useState('')
+  const inFlightRef = useRef(false);
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (inFlightRef.current) return;
+    inFlightRef.current = true;
     setSaving('true')
     let status = ''
     if (total > 0 && total < totalInvoice) {
@@ -1040,6 +1043,7 @@ function ConvertToInvoice() {
         handleOpen();
       }
     } catch (error) {
+      inFlightRef.current = false;
       if (error) {
         setSaving('')
         handleError();

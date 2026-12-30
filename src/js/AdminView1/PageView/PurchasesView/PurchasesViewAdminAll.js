@@ -419,26 +419,17 @@ function PurchasesViewAdminAll() {
   useEffect(() => {
     const fetchDataRelated = async () => {
       try {
-        const [resEstimate, resInvoice, resOut, resReturn, resPrec, res] = await Promise.all([
-          axios.get(`${ENDPOINT_URL}/estimation?summary=true`),
-          axios.get(`${ENDPOINT_URL}/invoice?summary=true`),
-          axios.get(`${ENDPOINT_URL}/itemOut`),
-          axios.get(`${ENDPOINT_URL}/itemReturn`),
-          axios.get(`${ENDPOINT_URL}/itemPurchase`),
-          axios.get(`${ENDPOINT_URL}/get-purchase/${id}`)
+        // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection invoice/quotation downloads & bare-number cross-linking)
+        const [refRes, resOut, resReturn, resPrec] = await Promise.all([
+          axios.get(`${ENDPOINT_URL}/references/purchase/${id}`),
+          cachedGet(`${ENDPOINT_URL}/itemOut`),
+          cachedGet(`${ENDPOINT_URL}/itemReturn`),
+          cachedGet(`${ENDPOINT_URL}/itemPurchase`)
         ]);
-        const currentPurchase = res.data?.data || {};
-        const filteredEstimate = resEstimate.data?.data?.filter(
-          (row) => row.ReferenceName === id || (currentPurchase.ReferenceName && String(row._id) === String(currentPurchase.ReferenceName))
-        );
-        setEstimate(filteredEstimate);
-        const filteredInvoice = resInvoice.data?.data?.filter(
-          (row) =>
-            row.ReferenceName2 === id ||
-            (currentPurchase.ReferenceName2 && String(row._id) === String(currentPurchase.ReferenceName2)) ||
-            (currentPurchase.ReferenceName && row.ReferenceName && String(row.ReferenceName) === String(currentPurchase.ReferenceName))
-        );
-        setInvoice(filteredInvoice);
+        const refData = refRes.data?.data || {};
+        const currentPurchase = refData.entity || {};
+        setEstimate(Array.isArray(refData.estimates) ? refData.estimates : []);
+        setInvoice(Array.isArray(refData.invoices) ? refData.invoices : []);
         
         setItems(currentPurchase.items || []);
 

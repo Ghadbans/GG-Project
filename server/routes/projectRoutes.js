@@ -6,7 +6,7 @@ function branchFilter(req) {
   return branchId && branchId !== 'ALL' ? { branchId } : {};
 }
 const { authenticate } = require("../Middleware/auth");
-const { isValidObjectId } = require("../utils/objectIdUtils");
+const { isValidObjectId, toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { allocateNextProjectNumber } = require("../utils/projectNumberUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
@@ -167,8 +167,8 @@ Route.route("/create-projects").post(async (req, res, next) => {
       Create, branchId
     };
     if (budget !== undefined && budget !== null && budget !== '') createPayload.budget = Number(budget) || 0;
-    if (ReferenceName !== undefined) createPayload.ReferenceName = ReferenceName;
-    if (ReferenceName2 !== undefined) createPayload.ReferenceName2 = ReferenceName2;
+    if (ReferenceName !== undefined) createPayload.ReferenceName = cleanParamString(ReferenceName);
+    if (ReferenceName2 !== undefined) createPayload.ReferenceName2 = cleanParamString(ReferenceName2);
     if (req.body.includeLetter !== undefined) createPayload.includeLetter = Boolean(req.body.includeLetter);
     if (req.body.attachedLetter !== undefined) createPayload.attachedLetter = typeof req.body.attachedLetter === 'string' ? req.body.attachedLetter.trim() : '';
     if (req.body.assignedTechnicians !== undefined) {
@@ -288,9 +288,23 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
     if (status !== undefined) purchaseUpdateSet['statusInfo'] = status;
     if (description !== undefined) purchaseUpdateSet['description'] = description;
 
+    // Rule 246: Match linked Purchase Requests by canonical `projectId` OR legacy `projectName._id`,
+    // and auto-complete non-Invoiced Purchase Requests when a Project transitions to Completed.
+    const safeProjObjId = toSafeObjectId(id);
+    const purProjectMatch = safeProjObjId
+      ? { $or: [{ projectId: safeProjObjId }, { 'projectName._id': id }] }
+      : { 'projectName._id': id };
+    const isCompletingProject = typeof status === 'string' && /^completed$/i.test(status.trim());
+
     await Promise.all([
       projectName ? itemPurchaseSchema.updateMany({'projectName._id': id},{$set:{'projectName.name':projectName}}) : Promise.resolve(),
-      Object.keys(purchaseUpdateSet).length > 0 ? purchaseSchema.updateMany({'projectName._id': id},{$set:purchaseUpdateSet}) : Promise.resolve(),
+      Object.keys(purchaseUpdateSet).length > 0 ? purchaseSchema.updateMany(purProjectMatch, {$set: purchaseUpdateSet}) : Promise.resolve(),
+      isCompletingProject
+        ? purchaseSchema.updateMany(
+            { ...purProjectMatch, status: { $nin: ['Invoiced', 'Completed'] } },
+            { $set: { status: 'Completed', statusInfo: status } }
+          )
+        : Promise.resolve(),
       projectName ? itemOutSchema.updateMany({'reference._id': id},{$set:{'reference.referenceName':projectName}}) : Promise.resolve(),
       projectName ? itemReturnSchema.updateMany({'reference._id': id},{$set:{'reference.referenceName':projectName}}) : Promise.resolve(),
       projectName ? expenseSchema.updateMany({'accountNameInfo._id': id},{$set:{'accountNameInfo.name':projectName}}) : Promise.resolve(),

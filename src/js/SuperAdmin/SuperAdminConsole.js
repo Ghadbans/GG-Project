@@ -80,6 +80,8 @@ export default function SuperAdminConsole() {
   const [dupProjectResult, setDupProjectResult] = useState(null);
   const [dupPurchaseBusy, setDupPurchaseBusy] = useState(false);
   const [dupPurchaseResult, setDupPurchaseResult] = useState(null);
+  const [draftCleanupBusy, setDraftCleanupBusy] = useState(false);
+  const [draftCleanupResult, setDraftCleanupResult] = useState(null);
   const [linkBackfillBusy, setLinkBackfillBusy] = useState(false);
   const [linkBackfillResult, setLinkBackfillResult] = useState(null);
 
@@ -221,6 +223,22 @@ export default function SuperAdminConsole() {
       toast.error(msg);
     } finally {
       setDupPurchaseBusy(false);
+    }
+  };
+
+  const handleEmptyDraftCleanup = async (dryRun = true) => {
+    setDraftCleanupBusy(true);
+    setDraftCleanupResult(null);
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/cleanup-empty-drafts`, { dryRun });
+      setDraftCleanupResult({ ok: true, ...res.data });
+      toast.success(res.data?.message || (dryRun ? 'Dry-run complete.' : 'Empty drafts cleaned up!'));
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Empty draft cleanup failed.';
+      setDraftCleanupResult({ ok: false, message: msg });
+      toast.error(msg);
+    } finally {
+      setDraftCleanupBusy(false);
     }
   };
 
@@ -591,6 +609,59 @@ export default function SuperAdminConsole() {
                       <Typography variant="caption" display="block" sx={{ mt: 0.75 }}>
                         Synced counters: {dupPurchaseResult.countersSynced.map((c) => `${c.counterId} = ${c.seq}`).join(', ')}
                       </Typography>
+                    )}
+                  </Alert>
+                )}
+              </Paper>
+
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.75 }}>
+                  Empty $0.00 Draft Cleanup — Approved Duplicates (Owner-Only)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                  Safely deletes only the 3 verified $0.00 Draft/Estimated duplicate Purchase Requests (CFAO ELETRICAL AREA RENOVATION, CFAO TOILET RENOVATION, Kream $0.00 Draft) and the 2 empty Pending CFAO Projects, verifying zero linked invoices/POs and keeping Q-001676, Q-001686, Kream $7,622.54 PUR-00157, and CFAO PUR-00159 untouched.
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    disabled={draftCleanupBusy}
+                    onClick={() => handleEmptyDraftCleanup(true)}
+                    sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                  >
+                    {draftCleanupBusy ? 'Verifying...' : 'Dry-Run Preview'}
+                  </Button>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    color="error"
+                    disabled={draftCleanupBusy}
+                    onClick={() => handleEmptyDraftCleanup(false)}
+                    sx={{ textTransform: 'none', fontWeight: 700 }}
+                  >
+                    {draftCleanupBusy ? 'Deleting...' : 'Delete Verified $0.00 Drafts'}
+                  </Button>
+                </Box>
+                {draftCleanupResult && (
+                  <Alert severity={draftCleanupResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
+                    <Typography variant="body2" fontWeight={700}>{draftCleanupResult.message}</Typography>
+                    {Array.isArray(draftCleanupResult.purchaseResults) && draftCleanupResult.purchaseResults.length > 0 && (
+                      <Box sx={{ mt: 1, fontSize: 12 }}>
+                        {draftCleanupResult.purchaseResults.map((r, idx) => (
+                          <div key={`p-${idx}`}>
+                            Purchase <code>{r._id}</code> ({r.projectName || 'Draft'} — ${r.amount ?? 0}, {r.status || 'N/A'}): <strong>{r.action}</strong>{r.reason ? ` (${r.reason})` : ''}
+                          </div>
+                        ))}
+                      </Box>
+                    )}
+                    {Array.isArray(draftCleanupResult.projectResults) && draftCleanupResult.projectResults.length > 0 && (
+                      <Box sx={{ mt: 0.75, fontSize: 12 }}>
+                        {draftCleanupResult.projectResults.map((r, idx) => (
+                          <div key={`pr-${idx}`}>
+                            Project <code>{r._id}</code> ({r.projectName || 'Pending'} — {r.status || 'N/A'}): <strong>{r.action}</strong>{r.reason ? ` (${r.reason})` : ''}
+                          </div>
+                        ))}
+                      </Box>
                     )}
                   </Alert>
                 )}

@@ -1119,25 +1119,18 @@ function EstimateViewAdminAll() {
     var fetchData = /*#__PURE__*/function () {
       var _ref10 = _asyncToGenerator(function* () {
         try {
-          var _invoiceResponse$data, _purchaseResponse$dat, _maintenanceResponse$;
-          // All 3 requests now run IN PARALLEL (invoice, purchase, and this specific estimation)
-          var _yield$Promise$all3 = yield Promise.all([(0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/invoice?summary=true")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/purchase")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_33__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/maintenance")), axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/get-estimation/").concat(id)) // always fresh — no cache for specific record
-            ]),
-            _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 4),
-            invoiceResponse = _yield$Promise$all4[0],
-            purchaseResponse = _yield$Promise$all4[1],
-            maintenanceResponse = _yield$Promise$all4[2],
-            resEst = _yield$Promise$all4[3];
-          // Store all invoices in ref so the next useEffect can reuse them without fetching again
-          allInvoicesRef.current = ((_invoiceResponse$data = invoiceResponse.data) === null || _invoiceResponse$data === void 0 ? void 0 : _invoiceResponse$data.data) || [];
-          setCustomerName1(resEst.data.data.customerName.customerName.replace(/\s+/g, '_').replace(/\./g, ''));
-          setEstimateNumber1(resEst.data.data.estimateNumber);
-          setItems(resEst.data.data.items);
-          var estRef = resEst.data.data.ReferenceName;
-          var validEstRef = estRef && typeof estRef === 'string' && estRef.trim() !== '';
-          setInvoice(allInvoicesRef.current.filter(row => row.ReferenceName === id || validEstRef && row.ReferenceName === estRef));
-          setPurchase((_purchaseResponse$dat = purchaseResponse.data) === null || _purchaseResponse$dat === void 0 || (_purchaseResponse$dat = _purchaseResponse$dat.data) === null || _purchaseResponse$dat === void 0 ? void 0 : _purchaseResponse$dat.filter(row => row.ReferenceName === id || validEstRef && row.ReferenceName === estRef));
-          setMaintenance((_maintenanceResponse$ = maintenanceResponse.data) === null || _maintenanceResponse$ === void 0 || (_maintenanceResponse$ = _maintenanceResponse$.data) === null || _maintenanceResponse$ === void 0 ? void 0 : _maintenanceResponse$.filter(row => row.ReferenceName === id || validEstRef && row._id === estRef));
+          var _refRes$data, _estDoc$customerName;
+          // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection invoice/purchase/maintenance downloads)
+          var refRes = yield axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/references/estimation/").concat(id));
+          var refData = ((_refRes$data = refRes.data) === null || _refRes$data === void 0 ? void 0 : _refRes$data.data) || {};
+          var estDoc = refData.entity || {};
+          setCustomerName1(String((estDoc === null || estDoc === void 0 || (_estDoc$customerName = estDoc.customerName) === null || _estDoc$customerName === void 0 ? void 0 : _estDoc$customerName.customerName) || '').replace(/\s+/g, '_').replace(/\./g, ''));
+          setEstimateNumber1((estDoc === null || estDoc === void 0 ? void 0 : estDoc.estimateNumber) || 0);
+          setItems(Array.isArray(estDoc === null || estDoc === void 0 ? void 0 : estDoc.items) ? estDoc.items : []);
+          setInvoice(Array.isArray(refData.invoices) ? refData.invoices : []);
+          setInvoice2(Array.isArray(refData.invoices2) ? refData.invoices2 : []);
+          setPurchase(Array.isArray(refData.purchases) ? refData.purchases : []);
+          setMaintenance(Array.isArray(refData.maintenances) ? refData.maintenances : []);
         } catch (error) {
           console.log(error);
         }
@@ -1151,13 +1144,6 @@ function EstimateViewAdminAll() {
   var showDiscount = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     return items.some(item => item.itemDiscount > 0);
   }, [items]);
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    // Reuse already-fetched invoice data from allInvoicesRef — NO second API call needed
-    if (purchase.length > 0 && allInvoicesRef.current.length > 0) {
-      var filteredInvoice = allInvoicesRef.current.filter(row => purchase.find(Item => row._id === Item.ReferenceName2));
-      setInvoice2(filteredInvoice);
-    }
-  }, [purchase]);
   var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState(null),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     anchorEl = _React$useState2[0],
@@ -1274,14 +1260,14 @@ function EstimateViewAdminAll() {
           var _resComment$data, _resNotification$data;
           var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
           // Fetch comment and notification IN PARALLEL instead of sequentially
-          var _yield$Promise$all5 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/comment")), safeId ? axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : Promise.resolve({
+          var _yield$Promise$all3 = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/comment")), safeId ? axios__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_34__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : Promise.resolve({
               data: {
                 data: []
               }
             })]),
-            _yield$Promise$all6 = _slicedToArray(_yield$Promise$all5, 2),
-            resComment = _yield$Promise$all6[0],
-            resNotification = _yield$Promise$all6[1];
+            _yield$Promise$all4 = _slicedToArray(_yield$Promise$all3, 2),
+            resComment = _yield$Promise$all4[0],
+            resNotification = _yield$Promise$all4[1];
           setComments((_resComment$data = resComment.data) === null || _resComment$data === void 0 || (_resComment$data = _resComment$data.data) === null || _resComment$data === void 0 ? void 0 : _resComment$data.filter(row => row.CommentInfo.idInfo === id).reverse());
           setNotification(Array.isArray((_resNotification$data = resNotification.data) === null || _resNotification$data === void 0 ? void 0 : _resNotification$data.data) ? resNotification.data.data : []);
         } catch (error) {

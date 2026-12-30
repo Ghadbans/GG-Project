@@ -2343,12 +2343,20 @@ function SuperAdminConsole() {
     setDupPurchaseResult = _useState34[1];
   var _useState35 = (0,react.useState)(false),
     _useState36 = SuperAdminConsole_slicedToArray(_useState35, 2),
-    linkBackfillBusy = _useState36[0],
-    setLinkBackfillBusy = _useState36[1];
+    draftCleanupBusy = _useState36[0],
+    setDraftCleanupBusy = _useState36[1];
   var _useState37 = (0,react.useState)(null),
     _useState38 = SuperAdminConsole_slicedToArray(_useState37, 2),
-    linkBackfillResult = _useState38[0],
-    setLinkBackfillResult = _useState38[1];
+    draftCleanupResult = _useState38[0],
+    setDraftCleanupResult = _useState38[1];
+  var _useState39 = (0,react.useState)(false),
+    _useState40 = SuperAdminConsole_slicedToArray(_useState39, 2),
+    linkBackfillBusy = _useState40[0],
+    setLinkBackfillBusy = _useState40[1];
+  var _useState41 = (0,react.useState)(null),
+    _useState42 = SuperAdminConsole_slicedToArray(_useState41, 2),
+    linkBackfillResult = _useState42[0],
+    setLinkBackfillResult = _useState42[1];
   var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
   var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
   var canOnboard = isOwner || Boolean(perms.onboardTenants);
@@ -2564,23 +2572,53 @@ function SuperAdminConsole() {
       return _ref9.apply(this, arguments);
     };
   }();
-  var handleProjectLinkBackfill = /*#__PURE__*/function () {
+  var handleEmptyDraftCleanup = /*#__PURE__*/function () {
     var _ref0 = SuperAdminConsole_asyncToGenerator(function* () {
+      var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      setDraftCleanupBusy(true);
+      setDraftCleanupResult(null);
+      try {
+        var _res$data8;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/cleanup-empty-drafts"), {
+          dryRun
+        });
+        setDraftCleanupResult(SuperAdminConsole_objectSpread({
+          ok: true
+        }, res.data));
+        react_toastify_esm/* toast */.oR.success(((_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || (dryRun ? 'Dry-run complete.' : 'Empty drafts cleaned up!'));
+      } catch (err) {
+        var _err$response0;
+        var msg = (err === null || err === void 0 || (_err$response0 = err.response) === null || _err$response0 === void 0 || (_err$response0 = _err$response0.data) === null || _err$response0 === void 0 ? void 0 : _err$response0.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Empty draft cleanup failed.';
+        setDraftCleanupResult({
+          ok: false,
+          message: msg
+        });
+        react_toastify_esm/* toast */.oR.error(msg);
+      } finally {
+        setDraftCleanupBusy(false);
+      }
+    });
+    return function handleEmptyDraftCleanup() {
+      return _ref0.apply(this, arguments);
+    };
+  }();
+  var handleProjectLinkBackfill = /*#__PURE__*/function () {
+    var _ref1 = SuperAdminConsole_asyncToGenerator(function* () {
       var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
       setLinkBackfillBusy(true);
       setLinkBackfillResult(null);
       try {
-        var _res$data8;
+        var _res$data9;
         var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/backfill-project-links"), {
           dryRun
         });
         setLinkBackfillResult(SuperAdminConsole_objectSpread({
           ok: true
         }, res.data));
-        react_toastify_esm/* toast */.oR.success(((_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
+        react_toastify_esm/* toast */.oR.success(((_res$data9 = res.data) === null || _res$data9 === void 0 ? void 0 : _res$data9.message) || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
       } catch (err) {
-        var _err$response0;
-        var msg = (err === null || err === void 0 || (_err$response0 = err.response) === null || _err$response0 === void 0 || (_err$response0 = _err$response0.data) === null || _err$response0 === void 0 ? void 0 : _err$response0.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Project link backfill failed.';
+        var _err$response1;
+        var msg = (err === null || err === void 0 || (_err$response1 = err.response) === null || _err$response1 === void 0 || (_err$response1 = _err$response1.data) === null || _err$response1 === void 0 ? void 0 : _err$response1.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Project link backfill failed.';
         setLinkBackfillResult({
           ok: false,
           message: msg
@@ -2591,7 +2629,7 @@ function SuperAdminConsole() {
       }
     });
     return function handleProjectLinkBackfill() {
-      return _ref0.apply(this, arguments);
+      return _ref1.apply(this, arguments);
     };
   }();
   var filteredTenants = tenants.filter(t => {
@@ -2707,10 +2745,10 @@ function SuperAdminConsole() {
   }, {
     key: 'revenue',
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref1 => {
-      var _ref10 = SuperAdminConsole_slicedToArray(_ref1, 2),
-        c = _ref10[0],
-        v = _ref10[1];
+    val: revEntries.length ? revEntries.map(_ref10 => {
+      var _ref11 = SuperAdminConsole_slicedToArray(_ref10, 2),
+        c = _ref11[0],
+        v = _ref11[1];
       return "".concat(Number(v).toFixed(2), " ").concat(c);
     }).join(' | ') : '$0.00',
     color: '#30368a',
@@ -3155,6 +3193,77 @@ function SuperAdminConsole() {
       mt: 0.75
     }
   }, "Synced counters: ", dupPurchaseResult.countersSynced.map(c => "".concat(c.counterId, " = ").concat(c.seq)).join(', ')))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 0.75
+    }
+  }, "Empty $0.00 Draft Cleanup \u2014 Approved Duplicates (Owner-Only)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 1.5
+    }
+  }, "Safely deletes only the 3 verified $0.00 Draft/Estimated duplicate Purchase Requests (CFAO ELETRICAL AREA RENOVATION, CFAO TOILET RENOVATION, Kream $0.00 Draft) and the 2 empty Pending CFAO Projects, verifying zero linked invoices/POs and keeping Q-001676, Q-001686, Kream $7,622.54 PUR-00157, and CFAO PUR-00159 untouched."), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.25,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    disabled: draftCleanupBusy,
+    onClick: () => handleEmptyDraftCleanup(true),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, draftCleanupBusy ? 'Verifying...' : 'Dry-Run Preview'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    color: "error",
+    disabled: draftCleanupBusy,
+    onClick: () => handleEmptyDraftCleanup(false),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, draftCleanupBusy ? 'Deleting...' : 'Delete Verified $0.00 Drafts')), draftCleanupResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: draftCleanupResult.ok ? 'success' : 'error',
+    sx: {
+      mt: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 700
+  }, draftCleanupResult.message), Array.isArray(draftCleanupResult.purchaseResults) && draftCleanupResult.purchaseResults.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 1,
+      fontSize: 12
+    }
+  }, draftCleanupResult.purchaseResults.map((r, idx) => {
+    var _r$amount;
+    return /*#__PURE__*/react.createElement("div", {
+      key: "p-".concat(idx)
+    }, "Purchase ", /*#__PURE__*/react.createElement("code", null, r._id), " (", r.projectName || 'Draft', " \u2014 $", (_r$amount = r.amount) !== null && _r$amount !== void 0 ? _r$amount : 0, ", ", r.status || 'N/A', "): ", /*#__PURE__*/react.createElement("strong", null, r.action), r.reason ? " (".concat(r.reason, ")") : '');
+  })), Array.isArray(draftCleanupResult.projectResults) && draftCleanupResult.projectResults.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 0.75,
+      fontSize: 12
+    }
+  }, draftCleanupResult.projectResults.map((r, idx) => /*#__PURE__*/react.createElement("div", {
+    key: "pr-".concat(idx)
+  }, "Project ", /*#__PURE__*/react.createElement("code", null, r._id), " (", r.projectName || 'Pending', " \u2014 ", r.status || 'N/A', "): ", /*#__PURE__*/react.createElement("strong", null, r.action), r.reason ? " (".concat(r.reason, ")") : ''))))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       p: 2.5,

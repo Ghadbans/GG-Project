@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect,useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import SidebarDash from '../../../component/SidebarDash';
 import '../../view.css';
 import '../Chartview.css';
@@ -548,8 +548,11 @@ const handleCreateItem = (newItem)=> {
       }; 
       axios.put(`${ENDPOINT_URL}/update-purchase/${id}`,data)
    }
+       const inFlightRef = useRef(false);
        const handleSubmit = async (e) => {
         e.preventDefault();
+        if (inFlightRef.current) return;
+        inFlightRef.current = true;
 
         try{
           const res = await axios.post(apiUrl,{
@@ -578,9 +581,11 @@ const handleCreateItem = (newItem)=> {
             //Reset form
   
           }else{
+            inFlightRef.current = false;
             notifyError('An Error as Occur');
           }
         }catch(error){
+          inFlightRef.current = false;
           if (error) {
             handleError();
           }

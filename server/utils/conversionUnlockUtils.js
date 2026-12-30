@@ -102,6 +102,24 @@ async function unlockQuotationIfOrphaned(quotationIds, deletedChildId) {
       continue;
     }
 
+    // Rule 246: Forward-pointer check — if Quotation.ReferenceName / convertedRef points to another
+    // existing converted Maintenance / Invoice / Purchase / Project (not the deleted child), keep Converted!
+    const forwardRefIds = collectValidIds([est.ReferenceName, est.convertedRef]).filter(
+      (fid) => !childVariants.some((v) => String(v) === fid)
+    );
+    if (forwardRefIds.length > 0) {
+      const forwardObjIds = forwardRefIds.map((fid) => toSafeObjectId(fid)).filter(Boolean);
+      const [fwdMaint, fwdInv, fwdPur, fwdProj] = await Promise.all([
+        maintenanceSchema.findOne({ _id: { $in: forwardObjIds } }).select("_id").lean(),
+        invoiceSchema.findOne({ _id: { $in: forwardObjIds }, status: { $nin: ["Void", "Voided"] } }).select("_id").lean(),
+        purchaseSchema.findOne({ _id: { $in: forwardObjIds } }).select("_id").lean(),
+        projectSchema.findOne({ _id: { $in: forwardObjIds } }).select("_id").lean()
+      ]);
+      if (fwdMaint || fwdInv || fwdPur || fwdProj) {
+        continue;
+      }
+    }
+
     const revertedStatus = resolveRevertedStatus(
       est.previousStatus,
       "Sent",

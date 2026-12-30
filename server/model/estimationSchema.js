@@ -139,4 +139,5 @@ const estimationSchema = new Schema(
 
 estimationSchema.index({ tenantId: 1, branchId: 1, estimateNumber: 1 }, { unique: true });
 estimationSchema.index({ tenantId: 1, branchId: 1, estimateName: 1 }, { unique: true });
+estimationSchema.index({ tenantId: 1, ReferenceName: 1 });
 module.exports = mongoose.model("estimationSchema",  estimationSchema);

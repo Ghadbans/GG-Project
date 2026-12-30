@@ -220,4 +220,7 @@ invoiceSchema.index({ invoiceNumber: -1 });
 invoiceSchema.index({ tenantId: 1, branchId: 1, invoiceDate: -1 });
 invoiceSchema.index({ tenantId: 1, branchId: 1, status: 1 });
 invoiceSchema.index({ tenantId: 1, branchId: 1, _id: -1 });
+invoiceSchema.index({ tenantId: 1, ReferenceName2: 1 });
+invoiceSchema.index({ tenantId: 1, ReferenceName: 1 });
+invoiceSchema.index({ tenantId: 1, projectId: 1 });
 module.exports = mongoose.model("invoiceSchema", invoiceSchema);

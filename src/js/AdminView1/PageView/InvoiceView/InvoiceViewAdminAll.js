@@ -471,60 +471,32 @@ function InvoiceViewAdminAll() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [estimateResponse, purchaseResponse, maintenanceResponse] = await Promise.all([
-          cachedGet(`${ENDPOINT_URL}/estimation?summary=true`),
-          cachedGet(`${ENDPOINT_URL}/purchase`),
-          cachedGet(`${ENDPOINT_URL}/maintenance`)
-        ])
-        const filteredEstimate1 = estimateResponse.data?.data?.filter((row) => row.ReferenceName === id)
-        setEstimate(filteredEstimate1);
-        const filteredEstimate = purchaseResponse.data?.data?.filter((row) => row.ReferenceName2 === id)
-        setPurchase(filteredEstimate.map((row) => ({
-          ...row,
-          items: (row.items || []).map((Item) => ({
-            ...Item,
-            totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0),
-          })),
-          infoCost: (row.items || []).reduce((sum, ITem) => sum + ((ITem.itemOut || 0) * (ITem.itemCost || 0)), 0),
-        })));
-        const filteredMaintenance = maintenanceResponse.data?.data?.filter((row) => row.ReferenceName === referenceName)
-        const filteredMaintenance2 = maintenanceResponse.data?.data?.filter((row) => row.ReferenceName === id)
-        setService2(filteredMaintenance2.map((row) => ({
-          ...row,
-          items: (row.items || []).map((Item) => ({
-            ...Item,
-            totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0),
-          })),
-          infoCost: (row.items || []).reduce((sum, ITem) => sum + ((ITem.itemOut || 0) * (ITem.itemCost || 0)), 0),
-        })))
-        setService(filteredMaintenance.map((row) => ({
-          ...row,
-          items: (row.items || []).map((Item) => ({
-            ...Item,
-            totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0),
-          })),
-          infoCost: (row.items || []).reduce((sum, ITem) => sum + ((ITem.itemOut || 0) * (ITem.itemCost || 0)), 0),
-        })));
+        // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection estimation/purchase/maintenance downloads)
+        const refRes = await axios.get(`${ENDPOINT_URL}/references/invoice/${id}`);
+        const refData = refRes.data?.data || {};
+        setEstimate(Array.isArray(refData.estimates) ? refData.estimates : []);
+        setEstimate2(Array.isArray(refData.estimates2) ? refData.estimates2 : []);
+        const mapCost = (list) =>
+          (Array.isArray(list) ? list : []).map((row) => ({
+            ...row,
+            items: (row.items || []).map((Item) => ({
+              ...Item,
+              totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0),
+            })),
+            infoCost: (row.items || []).reduce((sum, ITem) => sum + ((ITem.itemOut || 0) * (ITem.itemCost || 0)), 0),
+          }));
+        setPurchase(mapCost(refData.purchases));
+        const allMaint = Array.isArray(refData.maintenances) ? refData.maintenances : [];
+        const filteredMaintenance = allMaint.filter((row) => referenceName && row.ReferenceName === referenceName);
+        const filteredMaintenance2 = allMaint.filter((row) => row.ReferenceName === id);
+        setService2(mapCost(filteredMaintenance2));
+        setService(mapCost(filteredMaintenance));
       } catch (error) {
         console.error('Error fetching data:', error);
       }
     }
     fetchData()
   }, [id, referenceName])
-  useEffect(() => {
-    const fetchInvoice2 = async () => {
-      if (purchase.length > 0) {
-        try {
-          const res = await cachedGet(`${ENDPOINT_URL}/estimation?summary=true`)
-          const filteredInvoice = res.data?.data?.filter((row) => purchase ? purchase.find((Item) => row._id === Item.ReferenceName) : '')
-          setEstimate2(filteredInvoice);
-        } catch (error) {
-          console.error('Error fetching data:', error);
-        }
-      }
-    }
-    fetchInvoice2()
-  }, [purchase])
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {

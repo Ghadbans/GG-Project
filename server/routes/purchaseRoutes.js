@@ -315,6 +315,8 @@ Route.route("/create-purchase").post(async (req, res, next) => {
       }
     }
 
+    const cleanRefName = cleanParamString(ReferenceName);
+    const cleanRefName2 = cleanParamString(ReferenceName2);
     // Rule 245: Atomic per-(tenantId, branchId) purchaseNumber allocation with E11000 retry loop
     const requestedNum = Number(purchaseNumber) || 0;
     let createdPur = null;
@@ -333,7 +335,7 @@ Route.route("/create-purchase").post(async (req, res, next) => {
           projectId: resolvedProjectId || null,
           projectName: normalizedProjectName, description, noteInfo, estimateDefect, estimateSubject,
           purchaseDate, status, statusInfo, items: finalItems, purchaseAmount1, Position,
-          purchaseAmount2, Create, ReferenceName, ReferenceName2,
+          purchaseAmount2, Create, ReferenceName: cleanRefName, ReferenceName2: cleanRefName2,
           includeLetter: Boolean(includeLetter),
           attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : '',
           branchId

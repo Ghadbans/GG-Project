@@ -118,4 +118,7 @@ purchaseSchema.index({ tenantId: 1, branchId: 1, purchaseNumber: 1 }, { unique: 
 purchaseSchema.index({ tenantId: 1, branchId: 1, purchaseName: 1 }, { unique: true });
 purchaseSchema.index({ purchaseDate: -1 });
 purchaseSchema.index({ purchaseNumber: -1 });
+purchaseSchema.index({ tenantId: 1, ReferenceName: 1 });
+purchaseSchema.index({ tenantId: 1, ReferenceName2: 1 });
+purchaseSchema.index({ tenantId: 1, projectId: 1 });
 module.exports = mongoose.model("purchaseSchema", purchaseSchema);

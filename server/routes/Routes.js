@@ -3782,6 +3782,133 @@ Route.get('/backup-export', async (req, res) => {
 });
 
 
+// Rule 246: Fast _id-scoped Reference lookup for Purchase, Quotation (estimation), and Invoice views
+// Eliminates full-collection client downloads and prevents bare-number / "null" string cross-linking.
+Route.route("/references/:entityType/:id").get(async (req, res, next) => {
+  try {
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
+    const entityType = String(req.params.entityType || '').trim().toLowerCase();
+    const id = String(req.params.id || '').trim();
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid record ID.' });
+    }
+    const cleanRefId = (val) => {
+      const s = String(val || '').trim();
+      return isValidObjectId(s) ? s : '';
+    };
+    const idVariants = [id, toSafeObjectId(id)].filter(Boolean);
+
+    if (entityType === 'purchase') {
+      const currentPurchase = await purchaseSchema.findById(id).lean();
+      if (!currentPurchase) {
+        return res.status(404).json({ error: 'Purchase Request not found.' });
+      }
+      const refEstId = cleanRefId(currentPurchase.ReferenceName);
+      const refInvId = cleanRefId(currentPurchase.ReferenceName2);
+
+      const estOr = [{ ReferenceName: { $in: idVariants } }];
+      if (refEstId) estOr.push({ _id: toSafeObjectId(refEstId) });
+
+      const invOr = [{ ReferenceName2: { $in: idVariants } }];
+      if (refInvId) invOr.push({ _id: toSafeObjectId(refInvId) });
+
+      const [estimates, directInvoices] = await Promise.all([
+        estimationSchema.find({ $or: estOr }).select('estimateNumber estimateName estimateDate estimateSubject status customerName total subTotal ReferenceName').lean(),
+        invoiceSchema.find({ $or: invOr }).select('invoiceNumber invoiceName invoiceDate invoiceSubject status customerName total totalInvoice subTotal ReferenceName ReferenceName2 projectId').lean(),
+      ]);
+
+      let invoices = directInvoices;
+      // Safe legacy fallback: only if no direct ReferenceName2 link exists AND refEstId is a valid ObjectId,
+      // match invoices linked to that exact Quotation within the same customer
+      if (invoices.length === 0 && refEstId) {
+        const purCustId = cleanRefId(currentPurchase.customerName?._id);
+        const fallbackQuery = { ReferenceName: { $in: [refEstId, toSafeObjectId(refEstId)].filter(Boolean) } };
+        if (purCustId) fallbackQuery['customerName._id'] = { $in: [purCustId, toSafeObjectId(purCustId)].filter(Boolean) };
+        invoices = await invoiceSchema
+          .find(fallbackQuery)
+          .select('invoiceNumber invoiceName invoiceDate invoiceSubject status customerName total totalInvoice subTotal ReferenceName ReferenceName2 projectId')
+          .lean();
+      }
+
+      return res.json({ data: { entity: currentPurchase, estimates, invoices }, status: 200 });
+    }
+
+    if (entityType === 'estimation' || entityType === 'estimate' || entityType === 'quotation') {
+      const currentEst = await estimationSchema.findById(id).lean();
+      if (!currentEst) {
+        return res.status(404).json({ error: 'Quotation not found.' });
+      }
+      const validEstRef = cleanRefId(currentEst.ReferenceName);
+      const refVariants = validEstRef ? [validEstRef, toSafeObjectId(validEstRef)].filter(Boolean) : [];
+
+      const invOr = [{ ReferenceName: { $in: idVariants } }];
+      const purOr = [{ ReferenceName: { $in: idVariants } }];
+      const maintOr = [{ ReferenceName: { $in: idVariants } }];
+      if (validEstRef) {
+        invOr.push({ _id: toSafeObjectId(validEstRef) }, { ReferenceName: { $in: refVariants } });
+        purOr.push({ _id: toSafeObjectId(validEstRef) }, { ReferenceName: { $in: refVariants } });
+        maintOr.push({ _id: toSafeObjectId(validEstRef) });
+      }
+
+      const [invoices, purchases, maintenances] = await Promise.all([
+        invoiceSchema.find({ $or: invOr }).select('invoiceNumber invoiceName invoiceDate invoiceSubject status customerName total totalInvoice subTotal ReferenceName ReferenceName2').lean(),
+        purchaseSchema.find({ $or: purOr }).select('purchaseNumber purchaseName purchaseDate status customerName projectName ReferenceName ReferenceName2 purchaseAmount2').lean(),
+        maintenanceSchema.find({ $or: maintOr }).select('serviceNumber serviceName serviceDate status customerName ReferenceName').lean(),
+      ]);
+
+      const purInvIds = [...new Set(purchases.map((p) => cleanRefId(p.ReferenceName2)).filter(Boolean))];
+      const invoices2 = purInvIds.length > 0
+        ? await invoiceSchema
+            .find({ _id: { $in: purInvIds.map((x) => toSafeObjectId(x)).filter(Boolean) } })
+            .select('invoiceNumber invoiceName invoiceDate invoiceSubject status customerName total totalInvoice subTotal ReferenceName ReferenceName2')
+            .lean()
+        : [];
+
+      return res.json({ data: { entity: currentEst, invoices, invoices2, purchases, maintenances }, status: 200 });
+    }
+
+    if (entityType === 'invoice') {
+      const currentInv = await invoiceSchema.findById(id).lean();
+      if (!currentInv) {
+        return res.status(404).json({ error: 'Invoice not found.' });
+      }
+      const validInvRef = cleanRefId(currentInv.ReferenceName);
+      const validInvRef2 = cleanRefId(currentInv.ReferenceName2);
+
+      const estOr = [{ ReferenceName: { $in: idVariants } }];
+      if (validInvRef) estOr.push({ _id: toSafeObjectId(validInvRef) });
+
+      const purOr = [{ ReferenceName2: { $in: idVariants } }];
+      if (validInvRef2) purOr.push({ _id: toSafeObjectId(validInvRef2) });
+
+      const maintOr = [{ ReferenceName: { $in: idVariants } }];
+      if (currentInv.invoiceName && String(currentInv.invoiceName).trim()) {
+        maintOr.push({ ReferenceName: String(currentInv.invoiceName).trim() });
+      }
+
+      const [estimates, purchases, maintenances] = await Promise.all([
+        estimationSchema.find({ $or: estOr }).select('estimateNumber estimateName estimateDate estimateSubject status customerName total subTotal ReferenceName').lean(),
+        purchaseSchema.find({ $or: purOr }).lean(),
+        maintenanceSchema.find({ $or: maintOr }).lean(),
+      ]);
+
+      const purEstIds = [...new Set(purchases.map((p) => cleanRefId(p.ReferenceName)).filter(Boolean))];
+      const estimates2 = purEstIds.length > 0
+        ? await estimationSchema
+            .find({ _id: { $in: purEstIds.map((x) => toSafeObjectId(x)).filter(Boolean) } })
+            .select('estimateNumber estimateName estimateDate estimateSubject status customerName total subTotal ReferenceName')
+            .lean()
+        : [];
+
+      return res.json({ data: { entity: currentInv, estimates, estimates2, purchases, maintenances }, status: 200 });
+    }
+
+    return res.status(400).json({ error: 'Unsupported entityType. Use purchase, estimation, or invoice.' });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 module.exports = Route;
 
 

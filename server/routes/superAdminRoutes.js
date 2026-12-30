@@ -1166,6 +1166,132 @@ router.post('/maintenance/fix-duplicate-purchase-numbers', requireSuperAdminOwne
   }
 });
 
+// 14c. OWNER-ONLY: Safe Cleanup of Approved Empty $0.00 Draft Duplicates (Rule 246 — Dry-Run & Apply)
+router.post('/maintenance/cleanup-empty-drafts', requireSuperAdminOwner, async (req, res) => {
+  try {
+    const dryRun = req.body?.dryRun !== false;
+    const db = mongoose.connection.db;
+    if (!db) {
+      return res.status(503).json({ success: false, message: 'Database not connected.' });
+    }
+    const { toSafeObjectId } = require('../utils/objectIdUtils');
+    const { unlockQuotationIfOrphaned } = require('../utils/conversionUnlockUtils');
+    const purchasesColl = db.collection('purchase');
+    const projectsColl = db.collection('projects');
+    const invoicesColl = db.collection('invoice');
+    const itemPurchasesColl = db.collection('itemPurchase');
+    const poColl = db.collection('PurchaseOrder');
+
+    // Strictly whitelisted IDs approved after backup & cascade audit (NEVER touches Kream $7,622.54 PUR-00157 `6a4fcce5adf4aa8c0bd0c4f9` or CFAO PUR-00159)
+    const APPROVED_EMPTY_PURCHASE_IDS = [
+      '6a4def261049e044778abe3f', // CFAO ELETRICAL AREA RENOVATION ($0.00 Estimated)
+      '6a4df1f41049e044778abffa', // CFAO TOILET RENOVATION ($0.00 Estimated)
+      '6a4e6c666bea2fde3214c83c', // Kream $0.00 Draft duplicate
+    ];
+    const APPROVED_EMPTY_PROJECT_IDS = [
+      '6a4def191049e044778abe3c', // CFAO ELETRICAL AREA RENOVATION (Pending)
+      '6a4df1e81049e044778abff7', // CFAO TOILET RENOVATION (Pending)
+    ];
+
+    const purchaseResults = [];
+    for (const pid of APPROVED_EMPTY_PURCHASE_IDS) {
+      const objId = toSafeObjectId(pid);
+      const doc = await purchasesColl.findOne({ _id: objId });
+      if (!doc) {
+        purchaseResults.push({ _id: pid, action: 'already_deleted' });
+        continue;
+      }
+      const amt = Number(doc.purchaseAmount2 ?? doc.purchaseAmount1 ?? 0) || 0;
+      const st = String(doc.status || '').trim();
+      const idVariants = [pid, objId];
+      const [invLink, ipLink, poLink] = await Promise.all([
+        invoicesColl.findOne({ ReferenceName2: { $in: idVariants }, status: { $nin: ['Void', 'Voided'] } }),
+        itemPurchasesColl.findOne({ ReferenceName: { $in: idVariants } }),
+        poColl.findOne({ 'reference._id': { $in: idVariants } }),
+      ]);
+      if (amt !== 0 || !/^(draft|pending|estimated)$/i.test(st) || invLink || ipLink || poLink) {
+        purchaseResults.push({
+          _id: pid,
+          purchaseNumber: doc.purchaseNumber,
+          status: st,
+          amount: amt,
+          action: 'skipped_safety_guard',
+          reason: amt !== 0 ? 'non-zero amount' : (invLink || ipLink || poLink ? 'has linked child doc' : `status=${st}`),
+        });
+        continue;
+      }
+      if (!dryRun) {
+        await purchasesColl.deleteOne({ _id: objId });
+        await unlockQuotationIfOrphaned([doc.ReferenceName], pid);
+      }
+      purchaseResults.push({
+        _id: pid,
+        purchaseNumber: doc.purchaseNumber,
+        projectName: doc.projectName?.projectName || '',
+        status: st,
+        amount: amt,
+        action: dryRun ? 'would_delete' : 'deleted',
+      });
+    }
+
+    const projectResults = [];
+    for (const projId of APPROVED_EMPTY_PROJECT_IDS) {
+      const objId = toSafeObjectId(projId);
+      const doc = await projectsColl.findOne({ _id: objId });
+      if (!doc) {
+        projectResults.push({ _id: projId, action: 'already_deleted' });
+        continue;
+      }
+      const st = String(doc.status || '').trim();
+      const idVariants = [projId, objId];
+      const remainingPurchases = await purchasesColl.countDocuments({
+        $or: [{ projectId: objId }, { 'projectName._id': { $in: idVariants } }],
+        ...(dryRun ? { _id: { $nin: APPROVED_EMPTY_PURCHASE_IDS.map((x) => toSafeObjectId(x)).filter(Boolean) } } : {}),
+      });
+      const remainingInvoices = await invoicesColl.countDocuments({
+        $or: [{ projectId: objId }, { 'Ref._id': { $in: idVariants } }],
+        status: { $nin: ['Void', 'Voided'] },
+      });
+      if (!/^pending$/i.test(st) || remainingPurchases > 0 || remainingInvoices > 0) {
+        projectResults.push({
+          _id: projId,
+          projectNumber: doc.projectNumber,
+          projectName: doc.projectName,
+          status: st,
+          action: 'skipped_safety_guard',
+          reason: remainingPurchases > 0 ? 'has remaining purchases' : (remainingInvoices > 0 ? 'has linked invoices' : `status=${st}`),
+        });
+        continue;
+      }
+      if (!dryRun) {
+        await projectsColl.deleteOne({ _id: objId });
+        await unlockQuotationIfOrphaned([doc.ReferenceName, doc.ReferenceName2], projId);
+      }
+      projectResults.push({
+        _id: projId,
+        projectNumber: doc.projectNumber,
+        projectName: doc.projectName,
+        status: st,
+        action: dryRun ? 'would_delete' : 'deleted',
+      });
+    }
+
+    const deletedPurCount = purchaseResults.filter((r) => r.action === 'deleted' || r.action === 'would_delete').length;
+    const deletedProjCount = projectResults.filter((r) => r.action === 'deleted' || r.action === 'would_delete').length;
+    return res.json({
+      success: true,
+      dryRun,
+      purchaseResults,
+      projectResults,
+      message: dryRun
+        ? `Dry-run verified ${deletedPurCount} empty $0.00 Purchase Request(s) and ${deletedProjCount} empty Pending Project(s) safe to delete.`
+        : `Safely deleted ${deletedPurCount} empty $0.00 Purchase Request(s) and ${deletedProjCount} empty Pending Project(s) (Q-001676, Q-001686, Kream & PUR-00159 untouched).`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 // 15. OWNER-ONLY: Safe Legacy Project <-> Purchase Request / Invoice Link Backfill (Rule 240)
 router.post('/maintenance/backfill-project-links', requireSuperAdminOwner, async (req, res) => {
   try {

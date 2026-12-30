@@ -1565,35 +1565,24 @@ function InvoiceViewAdminAll() {
     var fetchData = /*#__PURE__*/function () {
       var _ref18 = InvoiceViewAdminAll_asyncToGenerator(function* () {
         try {
-          var _estimateResponse$dat, _purchaseResponse$dat, _maintenanceResponse$, _maintenanceResponse$2;
-          var _yield$Promise$all3 = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/estimation?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchase")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/maintenance"))]),
-            _yield$Promise$all4 = InvoiceViewAdminAll_slicedToArray(_yield$Promise$all3, 3),
-            estimateResponse = _yield$Promise$all4[0],
-            purchaseResponse = _yield$Promise$all4[1],
-            maintenanceResponse = _yield$Promise$all4[2];
-          var filteredEstimate1 = (_estimateResponse$dat = estimateResponse.data) === null || _estimateResponse$dat === void 0 || (_estimateResponse$dat = _estimateResponse$dat.data) === null || _estimateResponse$dat === void 0 ? void 0 : _estimateResponse$dat.filter(row => row.ReferenceName === id);
-          setEstimate(filteredEstimate1);
-          var filteredEstimate = (_purchaseResponse$dat = purchaseResponse.data) === null || _purchaseResponse$dat === void 0 || (_purchaseResponse$dat = _purchaseResponse$dat.data) === null || _purchaseResponse$dat === void 0 ? void 0 : _purchaseResponse$dat.filter(row => row.ReferenceName2 === id);
-          setPurchase(filteredEstimate.map(row => _objectSpread(_objectSpread({}, row), {}, {
+          var _refRes$data;
+          // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection estimation/purchase/maintenance downloads)
+          var refRes = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/references/invoice/").concat(id));
+          var refData = ((_refRes$data = refRes.data) === null || _refRes$data === void 0 ? void 0 : _refRes$data.data) || {};
+          setEstimate(Array.isArray(refData.estimates) ? refData.estimates : []);
+          setEstimate2(Array.isArray(refData.estimates2) ? refData.estimates2 : []);
+          var mapCost = list => (Array.isArray(list) ? list : []).map(row => _objectSpread(_objectSpread({}, row), {}, {
             items: (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
               totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0)
             })),
             infoCost: (row.items || []).reduce((sum, ITem) => sum + (ITem.itemOut || 0) * (ITem.itemCost || 0), 0)
-          })));
-          var filteredMaintenance = (_maintenanceResponse$ = maintenanceResponse.data) === null || _maintenanceResponse$ === void 0 || (_maintenanceResponse$ = _maintenanceResponse$.data) === null || _maintenanceResponse$ === void 0 ? void 0 : _maintenanceResponse$.filter(row => row.ReferenceName === referenceName);
-          var filteredMaintenance2 = (_maintenanceResponse$2 = maintenanceResponse.data) === null || _maintenanceResponse$2 === void 0 || (_maintenanceResponse$2 = _maintenanceResponse$2.data) === null || _maintenanceResponse$2 === void 0 ? void 0 : _maintenanceResponse$2.filter(row => row.ReferenceName === id);
-          setService2(filteredMaintenance2.map(row => _objectSpread(_objectSpread({}, row), {}, {
-            items: (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
-              totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0)
-            })),
-            infoCost: (row.items || []).reduce((sum, ITem) => sum + (ITem.itemOut || 0) * (ITem.itemCost || 0), 0)
-          })));
-          setService(filteredMaintenance.map(row => _objectSpread(_objectSpread({}, row), {}, {
-            items: (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
-              totalCostInfo: (Item.itemOut || 0) * (Item.itemCost || 0)
-            })),
-            infoCost: (row.items || []).reduce((sum, ITem) => sum + (ITem.itemOut || 0) * (ITem.itemCost || 0), 0)
-          })));
+          }));
+          setPurchase(mapCost(refData.purchases));
+          var allMaint = Array.isArray(refData.maintenances) ? refData.maintenances : [];
+          var filteredMaintenance = allMaint.filter(row => referenceName && row.ReferenceName === referenceName);
+          var filteredMaintenance2 = allMaint.filter(row => row.ReferenceName === id);
+          setService2(mapCost(filteredMaintenance2));
+          setService(mapCost(filteredMaintenance));
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -1604,26 +1593,6 @@ function InvoiceViewAdminAll() {
     }();
     fetchData();
   }, [id, referenceName]);
-  (0,react.useEffect)(() => {
-    var fetchInvoice2 = /*#__PURE__*/function () {
-      var _ref19 = InvoiceViewAdminAll_asyncToGenerator(function* () {
-        if (purchase.length > 0) {
-          try {
-            var _res$data11;
-            var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/estimation?summary=true"));
-            var filteredInvoice = (_res$data11 = res.data) === null || _res$data11 === void 0 || (_res$data11 = _res$data11.data) === null || _res$data11 === void 0 ? void 0 : _res$data11.filter(row => purchase ? purchase.find(Item => row._id === Item.ReferenceName) : '');
-            setEstimate2(filteredInvoice);
-          } catch (error) {
-            console.error('Error fetching data:', error);
-          }
-        }
-      });
-      return function fetchInvoice2() {
-        return _ref19.apply(this, arguments);
-      };
-    }();
-    fetchInvoice2();
-  }, [purchase]);
   var _React$useState = react.useState(null),
     _React$useState2 = InvoiceViewAdminAll_slicedToArray(_React$useState, 2),
     anchorEl = _React$useState2[0],
@@ -1688,7 +1657,7 @@ function InvoiceViewAdminAll() {
     printSignedStamped = _useState66[0],
     setPrintSignedStamped = _useState66[1];
   var handleDownloadUnifiedPdf = /*#__PURE__*/function () {
-    var _ref20 = InvoiceViewAdminAll_asyncToGenerator(function* (row) {
+    var _ref19 = InvoiceViewAdminAll_asyncToGenerator(function* (row) {
       handleCloseMenu();
       try {
         var payload = _objectSpread(_objectSpread({}, row), {}, {
@@ -1718,11 +1687,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleDownloadUnifiedPdf(_x2) {
-      return _ref20.apply(this, arguments);
+      return _ref19.apply(this, arguments);
     };
   }();
   var handleOpenPrint = /*#__PURE__*/function () {
-    var _ref21 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref20 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var lang = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'en';
       setAnchorEl(null);
       if (canSignStampInvoice) {
@@ -1744,11 +1713,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleOpenPrint() {
-      return _ref21.apply(this, arguments);
+      return _ref20.apply(this, arguments);
     };
   }();
   var handleConfirmPrint = /*#__PURE__*/function () {
-    var _ref22 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref21 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       setPrintDialogOpen(false);
       if (pendingPrintLang === 'fr') {
         var _invoice$find2;
@@ -1763,7 +1732,7 @@ function InvoiceViewAdminAll() {
       setTimeout(() => handlePrint(), 80);
     });
     return function handleConfirmPrint() {
-      return _ref22.apply(this, arguments);
+      return _ref21.apply(this, arguments);
     };
   }();
   var _useState67 = (0,react.useState)(1),
@@ -1796,11 +1765,11 @@ function InvoiceViewAdminAll() {
     setTotalAmountPaidInvoice = _useState78[1];
   (0,react.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
-      var _ref23 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      var _ref22 = InvoiceViewAdminAll_asyncToGenerator(function* () {
         try {
-          var _res$data12, _resPur$data, _resPayment$data, _resNotification$data;
+          var _res$data11, _resPur$data, _resPayment$data, _resNotification$data;
           var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/comment"));
-          var resp = (_res$data12 = res.data) === null || _res$data12 === void 0 || (_res$data12 = _res$data12.data) === null || _res$data12 === void 0 ? void 0 : _res$data12.filter(row => row.CommentInfo.idInfo === id);
+          var resp = (_res$data11 = res.data) === null || _res$data11 === void 0 || (_res$data11 = _res$data11.data) === null || _res$data11 === void 0 ? void 0 : _res$data11.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp.reverse());
           var resPayment = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment"));
           var resPur = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/purchase"));
@@ -1872,7 +1841,7 @@ function InvoiceViewAdminAll() {
         }
       });
       return function fetchComment() {
-        return _ref23.apply(this, arguments);
+        return _ref22.apply(this, arguments);
       };
     }();
     fetchComment();
@@ -1883,7 +1852,7 @@ function InvoiceViewAdminAll() {
     balanceDue: row.totalInvoice - TotalAPaidInfo
   }));
   var handleSubmitUpdateInvoice = /*#__PURE__*/function () {
-    var _ref24 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref23 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       for (var InvoiceToUpdates of InvoiceToUpdate) {
         try {
@@ -1909,7 +1878,7 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitUpdateInvoice(_x3) {
-      return _ref24.apply(this, arguments);
+      return _ref23.apply(this, arguments);
     };
   }();
   var CommentInfo = {
@@ -1931,17 +1900,17 @@ function InvoiceViewAdminAll() {
     setPaymentNumber = _useState82[1];
   (0,react.useEffect)(() => {
     var fetchlastNumber = /*#__PURE__*/function () {
-      var _ref25 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+      var _ref24 = InvoiceViewAdminAll_asyncToGenerator(function* () {
         try {
-          var _res$data13, _res$data14;
+          var _res$data12, _res$data13;
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-last-saved-payment"));
-          setPaymentNumber(parseInt(((_res$data13 = res.data) === null || _res$data13 === void 0 || (_res$data13 = _res$data13.data) === null || _res$data13 === void 0 ? void 0 : _res$data13.paymentNumber) || ((_res$data14 = res.data) === null || _res$data14 === void 0 ? void 0 : _res$data14.paymentNumber) || 0) + 1);
+          setPaymentNumber(parseInt(((_res$data12 = res.data) === null || _res$data12 === void 0 || (_res$data12 = _res$data12.data) === null || _res$data12 === void 0 ? void 0 : _res$data12.paymentNumber) || ((_res$data13 = res.data) === null || _res$data13 === void 0 ? void 0 : _res$data13.paymentNumber) || 0) + 1);
         } catch (error) {
           console.error('Error fetching data:', error);
         }
       });
       return function fetchlastNumber() {
-        return _ref25.apply(this, arguments);
+        return _ref24.apply(this, arguments);
       };
     }();
     fetchlastNumber();
@@ -2058,7 +2027,7 @@ function InvoiceViewAdminAll() {
   {/** Loading End */}
   {/** Payment Submit start */}
   var handleUpdateCredit = /*#__PURE__*/function () {
-    var _ref26 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref25 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var data = {
         credit: remaining
       };
@@ -2069,11 +2038,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleUpdateCredit() {
-      return _ref26.apply(this, arguments);
+      return _ref25.apply(this, arguments);
     };
   }();
   var handleUpdateInvoice = /*#__PURE__*/function () {
-    var _ref27 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref26 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var invoiceUpdate = invoiceInfo.length > 0 ? invoiceInfo.map(row => {
         var correspondingId = oldInvoice.find(row2 => row2._id === row.id);
         var difference = Math.round((correspondingId ? correspondingId.balanceDue - row.total : row.balanceDue) * 100) / 100;
@@ -2095,9 +2064,9 @@ function InvoiceViewAdminAll() {
           }
         };
       }) : null;
-      var updateRequest = invoiceUpdate !== null ? invoiceUpdate.filter(row => row.data.total !== 0).map(_ref28 => {
-        var id = _ref28.id,
-          data = _ref28.data;
+      var updateRequest = invoiceUpdate !== null ? invoiceUpdate.filter(row => row.data.total !== 0).map(_ref27 => {
+        var id = _ref27.id,
+          data = _ref27.data;
         return axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-invoice/").concat(id), data);
       }) : null;
       if (updateRequest !== null) {
@@ -2110,7 +2079,7 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleUpdateInvoice() {
-      return _ref27.apply(this, arguments);
+      return _ref26.apply(this, arguments);
     };
   }();
   var _useState97 = (0,react.useState)(''),
@@ -2118,7 +2087,7 @@ function InvoiceViewAdminAll() {
     update = _useState98[0],
     setUpdate = _useState98[1];
   var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref29 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref28 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         status: 'Sent'
@@ -2134,11 +2103,11 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitUpdateStatus(_x4) {
-      return _ref29.apply(this, arguments);
+      return _ref28.apply(this, arguments);
     };
   }();
   var handleSubmit = /*#__PURE__*/function () {
-    var _ref30 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref29 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       if (PaymentInfo > oldCredit) {
         (0,nonBlockingDialog/* notifyWarning */.KQ)("Cannot apply $".concat(PaymentInfo.toFixed(2), ". Customer only has $").concat(oldCredit.toFixed(2), " in available credit."));
@@ -2180,13 +2149,13 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmit(_x5) {
-      return _ref30.apply(this, arguments);
+      return _ref29.apply(this, arguments);
     };
   }();
   {/** Payment Submit end */}
   var dateComment = dayjs_min_default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
-    var _ref31 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
+    var _ref30 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
       var data = {
         CommentInfo,
@@ -2207,7 +2176,7 @@ function InvoiceViewAdminAll() {
       }
     });
     return function handleSubmitEdit(_x6) {
-      return _ref31.apply(this, arguments);
+      return _ref30.apply(this, arguments);
     };
   }();
   var _useState99 = (0,react.useState)(1),
@@ -2248,14 +2217,14 @@ function InvoiceViewAdminAll() {
     "value": Gain
   }];
   var RADIAN = Math.PI / 180;
-  var renderCustomizedLabel = _ref32 => {
-    var cx = _ref32.cx,
-      cy = _ref32.cy,
-      midAngle = _ref32.midAngle,
-      innerRadius = _ref32.innerRadius,
-      outerRadius = _ref32.outerRadius,
-      percent = _ref32.percent,
-      index = _ref32.index;
+  var renderCustomizedLabel = _ref31 => {
+    var cx = _ref31.cx,
+      cy = _ref31.cy,
+      midAngle = _ref31.midAngle,
+      innerRadius = _ref31.innerRadius,
+      outerRadius = _ref31.outerRadius,
+      percent = _ref31.percent,
+      index = _ref31.index;
     var radius = innerRadius + (outerRadius - innerRadius) * 0.5;
     var x = cx + radius * Math.cos(-midAngle * RADIAN);
     var y = cy + radius * Math.sin(-midAngle * RADIAN);
@@ -2384,7 +2353,7 @@ function InvoiceViewAdminAll() {
     };
   });
   var exportToExcel = /*#__PURE__*/function () {
-    var _ref33 = InvoiceViewAdminAll_asyncToGenerator(function* () {
+    var _ref32 = InvoiceViewAdminAll_asyncToGenerator(function* () {
       var workbook = new (exceljs_min_default()).Workbook();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
@@ -2507,7 +2476,7 @@ function InvoiceViewAdminAll() {
       (0,FileSaver_min.saveAs)(bold, "".concat('INV-' + String(invoiceNumber).padStart(6, '0') + ' for ' + customerName1, ".xlsx"));
     });
     return function exportToExcel() {
-      return _ref33.apply(this, arguments);
+      return _ref32.apply(this, arguments);
     };
   }();
   return /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Box/* default */.A, {
@@ -2863,15 +2832,15 @@ function InvoiceViewAdminAll() {
     }, "Reference "), purchase ? purchase.map(row => /*#__PURE__*/react.createElement("span", {
       key: row._id
     }, " ", row.purchaseName, ", ", typeof row.projectName === 'object' && row.projectName !== null ? row.projectName.projectName || row.projectName.name || '' : String(row.projectName || ''))) : null, estimate2 ? estimate2.map(row => {
+      var _ref33;
+      return /*#__PURE__*/react.createElement("span", {
+        key: row._id
+      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref33 = row.estimateName || row.invoiceName) === null || _ref33 === void 0 ? void 0 : _ref33.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
+    }) : null, estimate ? estimate.map(row => {
       var _ref34;
       return /*#__PURE__*/react.createElement("span", {
         key: row._id
       }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref34 = row.estimateName || row.invoiceName) === null || _ref34 === void 0 ? void 0 : _ref34.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
-    }) : null, estimate ? estimate.map(row => {
-      var _ref35;
-      return /*#__PURE__*/react.createElement("span", {
-        key: row._id
-      }, " | ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref35 = row.estimateName || row.invoiceName) === null || _ref35 === void 0 ? void 0 : _ref35.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-'));
     }) : null, service2 ? service2.map(row => /*#__PURE__*/react.createElement("span", {
       key: row._id
     }, row.serviceName)) : null, service ? service.map(row => /*#__PURE__*/react.createElement("span", {
@@ -2970,7 +2939,7 @@ function InvoiceViewAdminAll() {
         marginBottom: '5px'
       }
     }, /*#__PURE__*/react.createElement("tbody", null, estimate ? estimate.map(row => {
-      var _ref36;
+      var _ref35;
       return /*#__PURE__*/react.createElement("tr", {
         key: row._id
       }, /*#__PURE__*/react.createElement("td", {
@@ -2983,7 +2952,7 @@ function InvoiceViewAdminAll() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref36 = row.estimateName || row.invoiceName) === null || _ref36 === void 0 ? void 0 : _ref36.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
+      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref35 = row.estimateName || row.invoiceName) === null || _ref35 === void 0 ? void 0 : _ref35.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -3004,7 +2973,7 @@ function InvoiceViewAdminAll() {
         }
       }, "View")))))));
     }) : null), /*#__PURE__*/react.createElement("tbody", null, estimate2 ? estimate2.map(row => {
-      var _ref37;
+      var _ref36;
       return /*#__PURE__*/react.createElement("tr", {
         key: row._id
       }, /*#__PURE__*/react.createElement("td", {
@@ -3017,7 +2986,7 @@ function InvoiceViewAdminAll() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref37 = row.estimateName || row.invoiceName) === null || _ref37 === void 0 ? void 0 : _ref37.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
+      }, " Quotation # ", row.estimateNumber !== undefined && row.estimateNumber !== null ? 'Q-' + String(row.estimateNumber).padStart(6, '0') : (_ref36 = row.estimateName || row.invoiceName) === null || _ref36 === void 0 ? void 0 : _ref36.replace(/^(EST|QUO|QT|Q)\s*-?/i, 'Q-')), /*#__PURE__*/react.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'

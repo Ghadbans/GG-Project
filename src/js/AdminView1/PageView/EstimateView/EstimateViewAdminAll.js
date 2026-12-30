@@ -243,24 +243,17 @@ function EstimateViewAdminAll() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // All 3 requests now run IN PARALLEL (invoice, purchase, and this specific estimation)
-        const [invoiceResponse, purchaseResponse, maintenanceResponse, resEst] = await Promise.all([
-          cachedGet(`${ENDPOINT_URL}/invoice?summary=true`),
-          cachedGet(`${ENDPOINT_URL}/purchase`),
-          cachedGet(`${ENDPOINT_URL}/maintenance`),
-          axios.get(`${ENDPOINT_URL}/get-estimation/${id}`) // always fresh — no cache for specific record
-        ]);
-        // Store all invoices in ref so the next useEffect can reuse them without fetching again
-        allInvoicesRef.current = invoiceResponse.data?.data || [];
-        setCustomerName1(resEst.data.data.customerName.customerName.replace(/\s+/g, '_').replace(/\./g, ''));
-        setEstimateNumber1(resEst.data.data.estimateNumber);
-        setItems(resEst.data.data.items);
-        const estRef = resEst.data.data.ReferenceName;
-        const validEstRef = estRef && typeof estRef === 'string' && estRef.trim() !== '';
-
-        setInvoice(allInvoicesRef.current.filter((row) => row.ReferenceName === id || (validEstRef && row.ReferenceName === estRef)));
-        setPurchase(purchaseResponse.data?.data?.filter((row) => row.ReferenceName === id || (validEstRef && row.ReferenceName === estRef)));
-        setMaintenance(maintenanceResponse.data?.data?.filter((row) => row.ReferenceName === id || (validEstRef && row._id === estRef)));
+        // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection invoice/purchase/maintenance downloads)
+        const refRes = await axios.get(`${ENDPOINT_URL}/references/estimation/${id}`);
+        const refData = refRes.data?.data || {};
+        const estDoc = refData.entity || {};
+        setCustomerName1(String(estDoc?.customerName?.customerName || '').replace(/\s+/g, '_').replace(/\./g, ''));
+        setEstimateNumber1(estDoc?.estimateNumber || 0);
+        setItems(Array.isArray(estDoc?.items) ? estDoc.items : []);
+        setInvoice(Array.isArray(refData.invoices) ? refData.invoices : []);
+        setInvoice2(Array.isArray(refData.invoices2) ? refData.invoices2 : []);
+        setPurchase(Array.isArray(refData.purchases) ? refData.purchases : []);
+        setMaintenance(Array.isArray(refData.maintenances) ? refData.maintenances : []);
       } catch (error) {
         console.log(error)
       }
@@ -270,15 +263,6 @@ function EstimateViewAdminAll() {
   const showDiscount = useMemo(() => {
     return items.some(item => item.itemDiscount > 0)
   }, [items])
-  useEffect(() => {
-    // Reuse already-fetched invoice data from allInvoicesRef — NO second API call needed
-    if (purchase.length > 0 && allInvoicesRef.current.length > 0) {
-      const filteredInvoice = allInvoicesRef.current.filter((row) =>
-        purchase.find((Item) => row._id === Item.ReferenceName2)
-      );
-      setInvoice2(filteredInvoice);
-    }
-  }, [purchase])
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);

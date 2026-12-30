@@ -6098,6 +6098,43 @@ async function runTests() {
     );
   }
 
+  // Group 2cq: Rule 246 — Fast _id-Scoped Reference Endpoint, Compound Indexes, Forward Lifecycle Guardrails & Approved Empty Draft Cleanup
+  console.log('\n[Group 2cq: Rule 246 — Fast Reference Lookups, Lifecycle Guardrails & Empty Draft Cleanup]');
+  {
+    const routesSrc246 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const projRoutesSrc246 = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+    const unlockSrc246 = fs.readFileSync(path.join(__dirname, '../server/utils/conversionUnlockUtils.js'), 'utf8');
+    const saRoutesSrc246 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const purViewSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PurchasesView/PurchasesViewAdminAll.js'), 'utf8');
+    const estViewSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EstimateView/EstimateViewAdminAll.js'), 'utf8');
+    const invViewSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+    const convEstSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PurchasesView/ConvertToEstimate.js'), 'utf8');
+    const convInvSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PurchasesView/ConvertToInvoice.js'), 'utf8');
+    const saUiSrc246 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+
+    assert(
+      routesSrc246.includes('Route.route("/references/:entityType/:id").get') &&
+        purViewSrc246.includes('/references/purchase/${id}') &&
+        estViewSrc246.includes('/references/estimation/${id}') &&
+        invViewSrc246.includes('/references/invoice/${id}'),
+      'Fast _id-scoped GET /endpoint/references/:entityType/:id is wired across Purchase, Quotation, and Invoice views'
+    );
+    assert(
+      projRoutesSrc246.includes('isCompletingProject') &&
+        projRoutesSrc246.includes('{ projectId: safeProjObjId }') &&
+        unlockSrc246.includes('forwardRefIds') &&
+        convEstSrc246.includes('inFlightRef.current') &&
+        convInvSrc246.includes('inFlightRef.current'),
+      'Forward lifecycle guardrails (projectId auto-complete sync, forward-pointer unlock protection & conversion double-click locks) are wired'
+    );
+    assert(
+      saRoutesSrc246.includes("'/maintenance/cleanup-empty-drafts'") &&
+        saRoutesSrc246.includes('6a4e6c666bea2fde3214c83c') &&
+        saUiSrc246.includes('/api/super-admin/maintenance/cleanup-empty-drafts'),
+      'Owner-only approved Empty $0.00 Draft Cleanup endpoint and Super Admin UI (Dry-Run & Apply) are wired'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
