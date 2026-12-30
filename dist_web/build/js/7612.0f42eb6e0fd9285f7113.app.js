@@ -2245,11 +2245,55 @@ function ProjectViewInformation() {
           }
           return true;
         });
-        var allProjectItems = relatedPurchases.flatMap(row => (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
+
+        // Rule 238 + Rule 240: Recover any linked Purchase Requests referenced by linked invoices via normalized PUR-XXXXX tokens (e.g. PUR-00159 == PUR-000159)
+        var finalRelatedPurchases = relatedPurchases.slice();
+        var existingPurNums = new Set(finalRelatedPurchases.map(p => Number(p === null || p === void 0 ? void 0 : p.purchaseNumber)).filter(n => Number.isFinite(n) && n > 0));
+        var invRefPurNums = new Set();
+        var purTokenRegex = /(?:^|[^A-Za-z0-9])PUR-0*([1-9][0-9]*)(?![0-9])/gi;
+        for (var inv of relatedInvoices) {
+          var haystacks = [inv === null || inv === void 0 ? void 0 : inv.ReferenceName, inv === null || inv === void 0 ? void 0 : inv.ReferenceName2, inv === null || inv === void 0 ? void 0 : inv.invoicePurchase, inv === null || inv === void 0 ? void 0 : inv.invoiceSubject];
+          for (var h of haystacks) {
+            var str = typeof h === 'string' ? h : '';
+            if (!str) continue;
+            purTokenRegex.lastIndex = 0;
+            var m = void 0;
+            while ((m = purTokenRegex.exec(str)) !== null) {
+              var num = parseInt(m[1], 10);
+              if (Number.isFinite(num) && num > 0 && !existingPurNums.has(num)) {
+                invRefPurNums.add(num);
+              }
+            }
+          }
+        }
+        if (invRefPurNums.size > 0) {
+          try {
+            var _extraRes$data;
+            var extraRes = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/purchase?summary=true").concat(pIdQuery, "&purchaseNumbers=").concat(encodeURIComponent([...invRefPurNums].join(','))));
+            var extraList = (((_extraRes$data = extraRes.data) === null || _extraRes$data === void 0 ? void 0 : _extraRes$data.data) || []).filter(po => {
+              if (!po || !po._id) return false;
+              if (finalRelatedPurchases.some(existing => String(existing._id) === String(po._id))) return false;
+              var explicitPoProjId = String(po.projectId || (typeof po.projectName === 'object' && po.projectName !== null ? po.projectName._id : '') || '').trim();
+              if (explicitPoProjId && /^[a-f0-9]{24}$/i.test(explicitPoProjId) && safeTargetId && explicitPoProjId !== safeTargetId) {
+                return false;
+              }
+              if (normTargetCust) {
+                var _po$customerName, _po$customerName2, _po$customerName3, _po$customerName4;
+                var poCust = String(typeof po.customerName === 'string' ? po.customerName : ((_po$customerName = po.customerName) === null || _po$customerName === void 0 ? void 0 : _po$customerName.Customer) || ((_po$customerName2 = po.customerName) === null || _po$customerName2 === void 0 ? void 0 : _po$customerName2.customerName) || ((_po$customerName3 = po.customerName) === null || _po$customerName3 === void 0 ? void 0 : _po$customerName3.companyName) || ((_po$customerName4 = po.customerName) === null || _po$customerName4 === void 0 ? void 0 : _po$customerName4.name) || '').trim().toLowerCase();
+                if (poCust && poCust !== normTargetCust) return false;
+              }
+              return true;
+            });
+            if (extraList.length > 0) {
+              finalRelatedPurchases = [...finalRelatedPurchases, ...extraList];
+            }
+          } catch (_) {}
+        }
+        var allProjectItems = finalRelatedPurchases.flatMap(row => (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
           totalCostOut: getRowCostOut(Item, Number(Item.itemOut) || 0, Number(Item.totalGenerale) || 0, Number(Item.itemCost) || 0)
         })));
         setItem(allProjectItems);
-        setPurchase(relatedPurchases);
+        setPurchase(finalRelatedPurchases);
         setInvoice(relatedInvoices.map(row => _objectSpread(_objectSpread({}, row), {}, {
           id: row._id
         })));

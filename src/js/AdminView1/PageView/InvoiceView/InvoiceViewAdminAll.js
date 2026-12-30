@@ -1715,7 +1715,7 @@ function InvoiceViewAdminAll() {
                                                         <tr key={row._id}>
                                                           <td style={{ textAlign: 'left', border: '1px solid #DDD' }}> Date {dayjs(row.purchaseDate).format('DD/MM/YYYY')}</td>
                                                           <td style={{ textAlign: 'left', border: '1px solid #DDD' }}> Purchase # {row.purchaseName}</td>
-                                                          <td style={{ textAlign: 'left', border: '1px solid #DDD' }}> Purchase Cost  <span data-prefix>$ </span> {row.infoCost}</td>
+                                                          <td style={{ textAlign: 'left', border: '1px solid #DDD' }}> Purchase Cost  <span data-prefix>$ </span> {(Number(row.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
                                                           <td style={{ textAlign: 'center', border: '1px solid #DDD' }}>
                                                             <BlackTooltip>
                                                               <span>

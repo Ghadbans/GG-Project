@@ -12,6 +12,12 @@ const purchaseSchema = new Schema(
       type: String,
       required: true,
       trim: true },
+    projectId: {
+      type: Schema.Types.ObjectId,
+      ref: 'projectSchema',
+      index: true,
+      default: null
+    },
       projectName: {
       _id:{
         type: String,

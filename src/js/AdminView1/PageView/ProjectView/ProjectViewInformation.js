@@ -369,13 +369,67 @@ function ProjectViewInformation() {
         return true;
       });
 
-      const allProjectItems = relatedPurchases.flatMap((row) => (row.items || []).map((Item) => ({
+      // Rule 238 + Rule 240: Recover any linked Purchase Requests referenced by linked invoices via normalized PUR-XXXXX tokens (e.g. PUR-00159 == PUR-000159)
+      let finalRelatedPurchases = relatedPurchases.slice();
+      const existingPurNums = new Set(
+        finalRelatedPurchases.map((p) => Number(p?.purchaseNumber)).filter((n) => Number.isFinite(n) && n > 0)
+      );
+      const invRefPurNums = new Set();
+      const purTokenRegex = /(?:^|[^A-Za-z0-9])PUR-0*([1-9][0-9]*)(?![0-9])/gi;
+      for (const inv of relatedInvoices) {
+        const haystacks = [inv?.ReferenceName, inv?.ReferenceName2, inv?.invoicePurchase, inv?.invoiceSubject];
+        for (const h of haystacks) {
+          const str = typeof h === 'string' ? h : '';
+          if (!str) continue;
+          purTokenRegex.lastIndex = 0;
+          let m;
+          while ((m = purTokenRegex.exec(str)) !== null) {
+            const num = parseInt(m[1], 10);
+            if (Number.isFinite(num) && num > 0 && !existingPurNums.has(num)) {
+              invRefPurNums.add(num);
+            }
+          }
+        }
+      }
+      if (invRefPurNums.size > 0) {
+        try {
+          const extraRes = await axios.get(
+            `${ENDPOINT_URL}/purchase?summary=true${pIdQuery}&purchaseNumbers=${encodeURIComponent([...invRefPurNums].join(','))}`
+          );
+          const extraList = (extraRes.data?.data || []).filter((po) => {
+            if (!po || !po._id) return false;
+            if (finalRelatedPurchases.some((existing) => String(existing._id) === String(po._id))) return false;
+            const explicitPoProjId = String(
+              po.projectId ||
+              (typeof po.projectName === 'object' && po.projectName !== null ? po.projectName._id : '') ||
+              ''
+            ).trim();
+            if (explicitPoProjId && /^[a-f0-9]{24}$/i.test(explicitPoProjId) && safeTargetId && explicitPoProjId !== safeTargetId) {
+              return false;
+            }
+            if (normTargetCust) {
+              const poCust = String(
+                typeof po.customerName === 'string'
+                  ? po.customerName
+                  : (po.customerName?.Customer || po.customerName?.customerName || po.customerName?.companyName || po.customerName?.name || '')
+              ).trim().toLowerCase();
+              if (poCust && poCust !== normTargetCust) return false;
+            }
+            return true;
+          });
+          if (extraList.length > 0) {
+            finalRelatedPurchases = [...finalRelatedPurchases, ...extraList];
+          }
+        } catch (_) {}
+      }
+
+      const allProjectItems = finalRelatedPurchases.flatMap((row) => (row.items || []).map((Item) => ({
         ...Item,
         totalCostOut: getRowCostOut(Item, Number(Item.itemOut) || 0, Number(Item.totalGenerale) || 0, Number(Item.itemCost) || 0)
       })));
 
       setItem(allProjectItems);
-      setPurchase(relatedPurchases);
+      setPurchase(finalRelatedPurchases);
       setInvoice(relatedInvoices.map(row => ({ ...row, id: row._id })));
     } catch (error) {
       console.error('Error fetching Invoices/Purchases:', error);

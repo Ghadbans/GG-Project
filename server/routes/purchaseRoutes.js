@@ -195,6 +195,7 @@ Route.route("/purchase", cors(corsOptionsDelegate)).get(
         status: 1,
         statusInfo: 1,
         customerName: 1,
+        projectId: 1,
         projectName: 1,
         description: 1,
         noteInfo: 1,
@@ -219,11 +220,12 @@ Route.route("/purchase", cors(corsOptionsDelegate)).get(
           filter.branchId = req.query.branchId;
         }
       }
-      // Rule 180: Strict 1-to-1 project isolation (never cross-match by bare numeric suffix, customerName, or conflicting projectId)
+      // Rule 180 + Rule 240: Strict 1-to-1 project isolation with normalized PUR-XXXXX fallback
       const strictProjFilter = buildStrictPurchaseProjectFilter({
         projectId: req.query.projectId,
         projectName: req.query.projectName,
-        projectNumber: req.query.projectNumber
+        projectNumber: req.query.projectNumber,
+        purchaseNumbers: req.query.purchaseNumbers
       });
       if (strictProjFilter) {
         andConditions.push(strictProjFilter);
@@ -287,8 +289,19 @@ Route.route("/create-purchase").post(async (req, res, next) => {
   purchaseAmount2,Create,ReferenceName,ReferenceName2,includeLetter,attachedLetter} = req.body;
   const finalItems = uppercaseItemsList(items);
   try {
-    const { isValidObjectId } = require('../utils/objectIdUtils');
+    const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
     const branchId = req.body.branchId || req.query.branchId || 'HQ';
+
+    // Rule 240: Resolve & lock canonical projectId (ObjectId) on Purchase Request creation
+    let resolvedProjectId = toSafeObjectId(req.body.projectId) || toSafeObjectId(projectName && typeof projectName === 'object' ? projectName._id : null);
+    if (!resolvedProjectId && isValidObjectId(ReferenceName2)) {
+      const refProj = await projectSchema.findById(ReferenceName2).select('_id').lean().catch(() => null);
+      if (refProj?._id) resolvedProjectId = refProj._id;
+    }
+    const normalizedProjectName =
+      projectName && typeof projectName === 'object'
+        ? { ...projectName, _id: projectName._id || (resolvedProjectId ? String(resolvedProjectId) : '') }
+        : projectName;
 
     // Rule 160: Prevent duplicate Quotation -> Project/Purchase Request conversion
     if (isValidObjectId(ReferenceName)) {
@@ -319,7 +332,8 @@ Route.route("/create-purchase").post(async (req, res, next) => {
           customerName,
           purchaseNumber: finalNumber,
           purchaseName: finalPurName,
-          projectName, description, noteInfo, estimateDefect, estimateSubject,
+          projectId: resolvedProjectId || null,
+          projectName: normalizedProjectName, description, noteInfo, estimateDefect, estimateSubject,
           purchaseDate, status, statusInfo, items: finalItems, purchaseAmount1, Position,
           purchaseAmount2, Create, ReferenceName, ReferenceName2,
           includeLetter: Boolean(includeLetter),
@@ -360,7 +374,18 @@ Route.route("/get-purchase/:id").get(async (req, res, next) => {
 
 Route.route("/update-purchase/:id").put(async (req, res, next) => {
   try {
+    const { toSafeObjectId } = require('../utils/objectIdUtils');
     const updatePayload = { ...req.body };
+    // Rule 240: Keep canonical projectId synced whenever projectName._id or projectId is supplied
+    const resolvedUpdProjId =
+      toSafeObjectId(updatePayload.projectId) ||
+      toSafeObjectId(updatePayload.projectName && typeof updatePayload.projectName === 'object' ? updatePayload.projectName._id : null);
+    if (resolvedUpdProjId) {
+      updatePayload.projectId = resolvedUpdProjId;
+      if (updatePayload.projectName && typeof updatePayload.projectName === 'object' && !updatePayload.projectName._id) {
+        updatePayload.projectName = { ...updatePayload.projectName, _id: String(resolvedUpdProjId) };
+      }
+    }
     if (updatePayload.items) {
       updatePayload.items = uppercaseItemsList(updatePayload.items);
     }

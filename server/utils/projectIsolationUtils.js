@@ -38,9 +38,26 @@ function buildExactProjectCodeRegex(projectNumber) {
 }
 
 /**
+ * Rule 240: Extracts all normalized integer purchase numbers from any text containing
+ * `PUR-00159`, `PUR-000159`, `PUR-159`, etc. (strips leading zeros).
+ */
+function extractNormalizedPurNumbers(text) {
+  const str = String(text || '');
+  if (!str) return [];
+  const nums = new Set();
+  const re = /(?:^|[^A-Za-z0-9])PUR-0*([1-9][0-9]*)(?![0-9])/gi;
+  let m;
+  while ((m = re.exec(str)) !== null) {
+    const n = parseInt(m[1], 10);
+    if (Number.isFinite(n) && n > 0) nums.add(n);
+  }
+  return [...nums];
+}
+
+/**
  * Strict filter for GET /endpoint/purchase when scoped to a project.
  */
-function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumber }) {
+function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumber, purchaseNumbers }) {
   const cleanProjectId = cleanParamString(projectId);
   const cleanProjectName = cleanParamString(projectName);
   const cleanProjectNumber = cleanParamString(projectNumber);
@@ -50,14 +67,29 @@ function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumbe
     const objectId = toSafeObjectId(cleanProjectId);
     const pIds = objectId ? [cleanProjectId, objectId] : [cleanProjectId];
     orConditions.push(
+      { 'projectId': { $in: pIds } },
       { 'projectName._id': { $in: pIds } },
       { 'ReferenceName2': { $in: pIds } },
       { 'projectName': { $in: pIds } }
     );
   }
 
-  // Legacy fallback: ONLY for documents with no explicit `projectName._id`
-  const legacyNoIdGuard = cleanProjectId ? buildMissingFieldCondition('projectName._id') : null;
+  // Legacy fallback: ONLY for documents with no explicit conflicting `projectId` / `projectName._id`
+  const legacyNoIdGuard = cleanProjectId
+    ? { $and: [buildMissingFieldCondition('projectId'), buildMissingFieldCondition('projectName._id')] }
+    : null;
+
+  // Rule 240: Normalized PUR-XXXXX purchaseNumber lookup (strips leading zeros: PUR-00159 == PUR-000159)
+  const purNums = Array.isArray(purchaseNumbers)
+    ? purchaseNumbers.map((v) => parseInt(v, 10)).filter((n) => Number.isFinite(n) && n > 0)
+    : String(purchaseNumbers || '')
+        .split(',')
+        .map((v) => parseInt(String(v).replace(/^PUR-0*/i, ''), 10))
+        .filter((n) => Number.isFinite(n) && n > 0);
+  if (purNums.length > 0) {
+    const purNumCond = { purchaseNumber: { $in: [...new Set(purNums)] } };
+    orConditions.push(legacyNoIdGuard ? { $and: [legacyNoIdGuard, purNumCond] } : purNumCond);
+  }
 
   if (cleanProjectNumber) {
     const pNum = Number(cleanProjectNumber);
@@ -74,12 +106,17 @@ function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumbe
 
   if (cleanProjectName) {
     const exactNameRe = new RegExp('^' + escapeRegex(cleanProjectName) + '$', 'i');
+    const containsNameRe = new RegExp(`(^|[\\s,|;:-])${escapeRegex(cleanProjectName)}($|[\\s,|;:-])`, 'i');
     const nameCond = {
       $or: [
         { 'projectName.projectName': exactNameRe },
         { 'projectName.name': exactNameRe },
         { 'projectName': exactNameRe },
-        { 'ReferenceName': exactNameRe }
+        { 'ReferenceName': exactNameRe },
+        { 'ReferenceName': containsNameRe },
+        { 'estimateSubject': exactNameRe },
+        { 'estimateSubject': containsNameRe },
+        { 'description': exactNameRe }
       ]
     };
     orConditions.push(legacyNoIdGuard ? { $and: [legacyNoIdGuard, nameCond] } : nameCond);
@@ -196,6 +233,7 @@ function expenseBelongsToProject(exp, { projectId, projectName }) {
 module.exports = {
   buildExactProjectCodeRegex,
   buildMissingFieldCondition,
+  extractNormalizedPurNumbers,
   buildStrictPurchaseProjectFilter,
   buildStrictExpenseProjectFilter,
   purchaseBelongsToProject,

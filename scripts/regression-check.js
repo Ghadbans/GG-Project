@@ -5902,6 +5902,35 @@ async function runTests() {
     );
   }
 
+  // Group 2ck: Rule 240 — Normalized PUR- Project Linking, 2-Decimal Purchase Cost, Canonical projectId & Legacy Backfill
+  console.log('\n[Group 2ck: Rule 240 — Normalized PUR- Linking, 2-Decimal Cost & Legacy Project Link Backfill]');
+  {
+    const isoUtils240 = require('../server/utils/projectIsolationUtils');
+    const purSchema240 = fs.readFileSync(path.join(__dirname, '../server/model/purchaseSchema.js'), 'utf8');
+    const purRoutes240 = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+    const invView240 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+    const projView240 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+    const saRoutes240 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const saUi240 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+
+    const extracted = isoUtils240.extractNormalizedPurNumbers('PUR-00159, ELECTRIC ROOM CONSTRUCTION | Q-001676 | PUR-000159');
+    assert(
+      Array.isArray(extracted) && extracted.length === 1 && extracted[0] === 159 &&
+        purSchema240.includes('projectId:') &&
+        purRoutes240.includes('resolvedProjectId') &&
+        projView240.includes('purchaseNumbers='),
+      'extractNormalizedPurNumbers normalizes PUR-00159/PUR-000159 to 159, purchaseSchema/Routes persist projectId, and ProjectViewInformation recovers invoice-referenced POs'
+    );
+
+    assert(
+      invView240.includes('(Number(row.infoCost) || 0).toFixed(2)') &&
+        saRoutes240.includes("'/maintenance/backfill-project-links'") &&
+        saUi240.includes('handleProjectLinkBackfill') &&
+        saUi240.includes('Apply Project Link Backfill'),
+      'InvoiceViewAdminAll rounds Purchase Cost to 2 decimals and Owner-only Super Admin Legacy Project Link Backfill (Dry-Run & Apply) is wired'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

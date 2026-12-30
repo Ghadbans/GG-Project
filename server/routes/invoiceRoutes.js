@@ -188,15 +188,30 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
               { 'ReferenceName': { $in: pNames } },
               { 'ReferenceName2': { $in: pNames } }
             );
-            // Rule 238: Also match composite ReferenceName strings like "PUR-00159, ELECTRIC ROOM CONSTRUCTION | Q-001676"
+            // Rule 238 + Rule 240: Match composite ReferenceName strings & strip leading zeros (PUR-00159 == PUR-000159)
+            const seenPurNums = new Set();
             for (const pName of pNames) {
-              const escapedPName = String(pName || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-              if (!escapedPName) continue;
-              const purTokenRe = new RegExp(`(^|[\\s,|;:])${escapedPName}(?![0-9])`, 'i');
-              orConditions.push(
-                { 'ReferenceName': purTokenRe },
-                { 'invoicePurchase': purTokenRe }
-              );
+              const rawToken = String(pName || '').trim();
+              if (!rawToken) continue;
+              const purMatch = /^PUR-0*([1-9][0-9]*)$/i.exec(rawToken);
+              if (purMatch) {
+                const n = purMatch[1];
+                if (!seenPurNums.has(n)) {
+                  seenPurNums.add(n);
+                  const flexiblePurRe = new RegExp(`(^|[\\s,|;:])PUR-0*${n}(?![0-9])`, 'i');
+                  orConditions.push(
+                    { 'ReferenceName': flexiblePurRe },
+                    { 'invoicePurchase': flexiblePurRe }
+                  );
+                }
+              } else {
+                const escapedPName = rawToken.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const purTokenRe = new RegExp(`(^|[\\s,|;:])${escapedPName}(?![0-9])`, 'i');
+                orConditions.push(
+                  { 'ReferenceName': purTokenRe },
+                  { 'invoicePurchase': purTokenRe }
+                );
+              }
             }
           }
         }
@@ -727,6 +742,19 @@ Route.route("/create-invoice").post(async (req, res, next) => {
       req.body.invoiceNumber = finalNumber;
       req.body.invoiceName = finalInvName;
 
+      // Rule 240: Resolve canonical projectId on Invoice creation (from req.body.projectId, Ref._id, or linked Purchase Request)
+      let resolvedInvProjectId = req.body.projectId || (req.body.Ref && isValidObjectId(req.body.Ref._id) ? String(req.body.Ref._id) : null);
+      if (!resolvedInvProjectId && isValidObjectId(ReferenceName2)) {
+        try {
+          const srcPurForProj = await purchaseSchema.findById(ReferenceName2).select('projectId projectName').lean();
+          if (srcPurForProj?.projectId) {
+            resolvedInvProjectId = String(srcPurForProj.projectId);
+          } else if (srcPurForProj?.projectName && isValidObjectId(srcPurForProj.projectName._id)) {
+            resolvedInvProjectId = String(srcPurForProj.projectName._id);
+          }
+        } catch (_) {}
+      }
+
       try {
         createdInv = await invoiceSchema.create({
           customerName,
@@ -740,7 +768,7 @@ Route.route("/create-invoice").post(async (req, res, next) => {
           items, Position,
           subTotal,
           ReferenceName, ReferenceName2,
-          projectId: req.body.projectId || (req.body.Ref && req.body.Ref._id ? req.body.Ref._id : null),
+          projectId: resolvedInvProjectId || null,
           total: 0,
           noteInfo,
           balanceDue: safeTotalInvoice,

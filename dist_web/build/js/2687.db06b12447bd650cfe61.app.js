@@ -2333,6 +2333,14 @@ function SuperAdminConsole() {
     _useState30 = SuperAdminConsole_slicedToArray(_useState29, 2),
     dupProjectResult = _useState30[0],
     setDupProjectResult = _useState30[1];
+  var _useState31 = (0,react.useState)(false),
+    _useState32 = SuperAdminConsole_slicedToArray(_useState31, 2),
+    linkBackfillBusy = _useState32[0],
+    setLinkBackfillBusy = _useState32[1];
+  var _useState33 = (0,react.useState)(null),
+    _useState34 = SuperAdminConsole_slicedToArray(_useState33, 2),
+    linkBackfillResult = _useState34[0],
+    setLinkBackfillResult = _useState34[1];
   var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
   var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
   var canOnboard = isOwner || Boolean(perms.onboardTenants);
@@ -2518,6 +2526,36 @@ function SuperAdminConsole() {
       return _ref8.apply(this, arguments);
     };
   }();
+  var handleProjectLinkBackfill = /*#__PURE__*/function () {
+    var _ref9 = SuperAdminConsole_asyncToGenerator(function* () {
+      var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      setLinkBackfillBusy(true);
+      setLinkBackfillResult(null);
+      try {
+        var _res$data7;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/backfill-project-links"), {
+          dryRun
+        });
+        setLinkBackfillResult(SuperAdminConsole_objectSpread({
+          ok: true
+        }, res.data));
+        react_toastify_esm/* toast */.oR.success(((_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.message) || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
+      } catch (err) {
+        var _err$response9;
+        var msg = (err === null || err === void 0 || (_err$response9 = err.response) === null || _err$response9 === void 0 || (_err$response9 = _err$response9.data) === null || _err$response9 === void 0 ? void 0 : _err$response9.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Project link backfill failed.';
+        setLinkBackfillResult({
+          ok: false,
+          message: msg
+        });
+        react_toastify_esm/* toast */.oR.error(msg);
+      } finally {
+        setLinkBackfillBusy(false);
+      }
+    });
+    return function handleProjectLinkBackfill() {
+      return _ref9.apply(this, arguments);
+    };
+  }();
   var filteredTenants = tenants.filter(t => {
     var effStatus = String(t.effectiveStatus || t.status || '').toLowerCase();
     if (kpiFilter === 'active' && effStatus !== 'active') return false;
@@ -2631,10 +2669,10 @@ function SuperAdminConsole() {
   }, {
     key: 'revenue',
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref9 => {
-      var _ref0 = SuperAdminConsole_slicedToArray(_ref9, 2),
-        c = _ref0[0],
-        v = _ref0[1];
+    val: revEntries.length ? revEntries.map(_ref0 => {
+      var _ref1 = SuperAdminConsole_slicedToArray(_ref0, 2),
+        c = _ref1[0],
+        v = _ref1[1];
       return "".concat(Number(v).toFixed(2), " ").concat(c);
     }).join(' | ') : '$0.00',
     color: '#30368a',
@@ -3006,6 +3044,77 @@ function SuperAdminConsole() {
       mt: 0.75
     }
   }, "Synced counters: ", dupProjectResult.countersSynced.map(c => "".concat(c.counterId, " = ").concat(c.seq)).join(', ')))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 0.75
+    }
+  }, "Link Legacy Projects & Purchase Requests Repair (Owner-Only)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 1.5
+    }
+  }, "Safely scans all legacy Purchase Requests and Invoices missing a canonical MongoDB ", /*#__PURE__*/react.createElement("code", null, "projectId"), ", matches them to their Project within the same tenant, branch, and customer, and permanently locks the link."), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.25,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    disabled: linkBackfillBusy,
+    onClick: () => handleProjectLinkBackfill(true),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, linkBackfillBusy ? 'Scanning...' : 'Dry-Run Preview'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    disabled: linkBackfillBusy,
+    onClick: () => handleProjectLinkBackfill(false),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      }
+    }
+  }, linkBackfillBusy ? 'Applying...' : 'Apply Project Link Backfill')), linkBackfillResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: linkBackfillResult.ok ? 'success' : 'error',
+    sx: {
+      mt: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 700
+  }, linkBackfillResult.message), Array.isArray(linkBackfillResult.samplePurchases) && linkBackfillResult.samplePurchases.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 1,
+      fontSize: 12
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Purchase Requests (", linkBackfillResult.matchedPurchasesCount, "):"), linkBackfillResult.samplePurchases.slice(0, 8).map((p, idx) => /*#__PURE__*/react.createElement("div", {
+    key: idx
+  }, "\u2022 ", p.purchaseName, " \u2192 ", /*#__PURE__*/react.createElement("strong", null, p.projectNumber), " (", p.projectName, ") [", p.reason, "]"))), Array.isArray(linkBackfillResult.sampleInvoices) && linkBackfillResult.sampleInvoices.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 1,
+      fontSize: 12
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Invoices (", linkBackfillResult.matchedInvoicesCount, "):"), linkBackfillResult.sampleInvoices.slice(0, 8).map((inv, idx) => /*#__PURE__*/react.createElement("div", {
+    key: idx
+  }, "\u2022 ", inv.invoiceName, " \u2192 ", /*#__PURE__*/react.createElement("strong", null, inv.projectNumber), " (", inv.projectName, ") [", inv.reason, "]"))))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       p: 2.5,

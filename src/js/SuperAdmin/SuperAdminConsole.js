@@ -78,6 +78,8 @@ export default function SuperAdminConsole() {
   const [testEmailResult, setTestEmailResult] = useState(null);
   const [dupProjectBusy, setDupProjectBusy] = useState(false);
   const [dupProjectResult, setDupProjectResult] = useState(null);
+  const [linkBackfillBusy, setLinkBackfillBusy] = useState(false);
+  const [linkBackfillResult, setLinkBackfillResult] = useState(null);
 
   const isOwner = currentTenant?.superAdminRole === 'owner';
   const perms = currentTenant?.superAdminPermissions || {};
@@ -201,6 +203,22 @@ export default function SuperAdminConsole() {
       toast.error(msg);
     } finally {
       setDupProjectBusy(false);
+    }
+  };
+
+  const handleProjectLinkBackfill = async (dryRun = true) => {
+    setLinkBackfillBusy(true);
+    setLinkBackfillResult(null);
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/backfill-project-links`, { dryRun });
+      setLinkBackfillResult({ ok: true, ...res.data });
+      toast.success(res.data?.message || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Project link backfill failed.';
+      setLinkBackfillResult({ ok: false, message: msg });
+      toast.error(msg);
+    } finally {
+      setLinkBackfillBusy(false);
     }
   };
 
@@ -507,6 +525,56 @@ export default function SuperAdminConsole() {
                       <Typography variant="caption" display="block" sx={{ mt: 0.75 }}>
                         Synced counters: {dupProjectResult.countersSynced.map((c) => `${c.counterId} = ${c.seq}`).join(', ')}
                       </Typography>
+                    )}
+                  </Alert>
+                )}
+              </Paper>
+
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.75 }}>
+                  Link Legacy Projects &amp; Purchase Requests Repair (Owner-Only)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                  Safely scans all legacy Purchase Requests and Invoices missing a canonical MongoDB <code>projectId</code>, matches them to their Project within the same tenant, branch, and customer, and permanently locks the link.
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    disabled={linkBackfillBusy}
+                    onClick={() => handleProjectLinkBackfill(true)}
+                    sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                  >
+                    {linkBackfillBusy ? 'Scanning...' : 'Dry-Run Preview'}
+                  </Button>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    disabled={linkBackfillBusy}
+                    onClick={() => handleProjectLinkBackfill(false)}
+                    sx={{ textTransform: 'none', fontWeight: 700, bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' } }}
+                  >
+                    {linkBackfillBusy ? 'Applying...' : 'Apply Project Link Backfill'}
+                  </Button>
+                </Box>
+                {linkBackfillResult && (
+                  <Alert severity={linkBackfillResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
+                    <Typography variant="body2" fontWeight={700}>{linkBackfillResult.message}</Typography>
+                    {Array.isArray(linkBackfillResult.samplePurchases) && linkBackfillResult.samplePurchases.length > 0 && (
+                      <Box sx={{ mt: 1, fontSize: 12 }}>
+                        <strong>Purchase Requests ({linkBackfillResult.matchedPurchasesCount}):</strong>
+                        {linkBackfillResult.samplePurchases.slice(0, 8).map((p, idx) => (
+                          <div key={idx}>• {p.purchaseName} → <strong>{p.projectNumber}</strong> ({p.projectName}) [{p.reason}]</div>
+                        ))}
+                      </Box>
+                    )}
+                    {Array.isArray(linkBackfillResult.sampleInvoices) && linkBackfillResult.sampleInvoices.length > 0 && (
+                      <Box sx={{ mt: 1, fontSize: 12 }}>
+                        <strong>Invoices ({linkBackfillResult.matchedInvoicesCount}):</strong>
+                        {linkBackfillResult.sampleInvoices.slice(0, 8).map((inv, idx) => (
+                          <div key={idx}>• {inv.invoiceName} → <strong>{inv.projectNumber}</strong> ({inv.projectName}) [{inv.reason}]</div>
+                        ))}
+                      </Box>
                     )}
                   </Alert>
                 )}

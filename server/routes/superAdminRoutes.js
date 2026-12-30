@@ -1020,4 +1020,256 @@ router.post('/maintenance/fix-duplicate-project-numbers', requireSuperAdminOwner
   }
 });
 
+// 15. OWNER-ONLY: Safe Legacy Project <-> Purchase Request / Invoice Link Backfill (Rule 240)
+router.post('/maintenance/backfill-project-links', requireSuperAdminOwner, async (req, res) => {
+  try {
+    const dryRun = req.body?.dryRun !== false;
+    const db = mongoose.connection.db;
+    if (!db) {
+      return res.status(503).json({ success: false, message: 'Database not connected.' });
+    }
+    const { extractNormalizedPurNumbers } = require('../utils/projectIsolationUtils');
+    const projectsColl = db.collection('projects');
+    const purchasesColl = db.collection('purchase');
+    const invoicesColl = db.collection('invoice');
+
+    const normTenant = (d) => String(d?.tenantId || 'global-gate-sarl').trim().toLowerCase();
+    const normBranch = (d) => String(d?.branchId || 'HQ').trim() || 'HQ';
+    const normCust = (c) => {
+      if (!c) return '';
+      if (typeof c === 'string') return c.trim().toLowerCase();
+      return String(c.Customer || c.customerName || c.companyName || c.name || '').trim().toLowerCase();
+    };
+    const isHexId = (v) => /^[a-f0-9]{24}$/i.test(String(v || '').trim());
+
+    const [allProjects, allPurchases, allInvoices] = await Promise.all([
+      projectsColl.find({}).toArray(),
+      purchasesColl.find({}).toArray(),
+      invoicesColl.find({}).toArray(),
+    ]);
+
+    const projectsById = new Map();
+    const projectsByScopeAndName = new Map(); // `${tid}::${bid}::${pNameLower}` -> [proj, ...]
+    for (const p of allProjects) {
+      projectsById.set(String(p._id), p);
+      const pName = String(p.projectName || '').trim().toLowerCase();
+      if (pName) {
+        const key = `${normTenant(p)}::${normBranch(p)}::${pName}`;
+        if (!projectsByScopeAndName.has(key)) projectsByScopeAndName.set(key, []);
+        projectsByScopeAndName.get(key).push(p);
+      }
+    }
+
+    // Build reverse map from invoices referencing PUR-XXXXX + projectName (same tenant + branch + customer)
+    const purNumToProjectFromInvoices = new Map(); // `${tid}::${bid}::${purNum}` -> proj
+    for (const inv of allInvoices) {
+      const tid = normTenant(inv);
+      const bid = normBranch(inv);
+      const invCust = normCust(inv.customerName);
+      const purNums = extractNormalizedPurNumbers(
+        [inv.ReferenceName, inv.ReferenceName2, inv.invoicePurchase, inv.invoiceSubject].filter(Boolean).join(' ')
+      );
+      if (purNums.length === 0) continue;
+
+      let invProj = null;
+      if (inv.projectId && projectsById.has(String(inv.projectId))) {
+        invProj = projectsById.get(String(inv.projectId));
+      } else {
+        const hay = [inv.ReferenceName, inv.invoiceSubject, inv.Ref?.projectName].filter(Boolean).join(' ').toLowerCase();
+        for (const p of allProjects) {
+          if (normTenant(p) !== tid || normBranch(p) !== bid) continue;
+          const pName = String(p.projectName || '').trim().toLowerCase();
+          if (!pName || pName.length < 4) continue;
+          if (invCust && normCust(p.customerName) && normCust(p.customerName) !== invCust) continue;
+          if (hay.includes(pName)) {
+            invProj = p;
+            break;
+          }
+        }
+      }
+      if (invProj) {
+        for (const pn of purNums) {
+          const mapKey = `${tid}::${bid}::${pn}`;
+          if (!purNumToProjectFromInvoices.has(mapKey)) {
+            purNumToProjectFromInvoices.set(mapKey, invProj);
+          }
+        }
+      }
+    }
+
+    // Step 1: Backfill Purchase Requests missing canonical `projectId`
+    const matchedPurchases = [];
+    const purchaseIdToProjectId = new Map();
+    const purchaseNumToProjectId = new Map(); // `${tid}::${bid}::${purNum}` -> proj._id
+
+    for (const po of allPurchases) {
+      const tid = normTenant(po);
+      const bid = normBranch(po);
+      const poCust = normCust(po.customerName);
+      const existingProjId = isHexId(po.projectId) ? String(po.projectId) : null;
+      const existingNestedId = isHexId(po.projectName?._id) ? String(po.projectName._id) : null;
+
+      let targetProj = null;
+      let matchReason = '';
+
+      if (existingProjId && projectsById.has(existingProjId)) {
+        targetProj = projectsById.get(existingProjId);
+      } else if (existingNestedId && projectsById.has(existingNestedId)) {
+        targetProj = projectsById.get(existingNestedId);
+        matchReason = 'projectName._id';
+      } else {
+        // Safe fallback: exact projectName within same tenant + branch + customer
+        const candidates = [
+          po.projectName?.projectName,
+          po.projectName?.name,
+          typeof po.projectName === 'string' ? po.projectName : '',
+          po.estimateSubject,
+          po.description,
+          po.ReferenceName,
+        ]
+          .map((s) => String(s || '').trim().toLowerCase())
+          .filter(Boolean);
+
+        for (const cand of candidates) {
+          const list = projectsByScopeAndName.get(`${tid}::${bid}::${cand}`) || [];
+          const custFiltered = poCust ? list.filter((p) => !normCust(p.customerName) || normCust(p.customerName) === poCust) : list;
+          if (custFiltered.length === 1) {
+            targetProj = custFiltered[0];
+            matchReason = 'projectName+customer';
+            break;
+          }
+        }
+
+        // Fallback via linked invoice PUR-XXXXX token
+        if (!targetProj && Number.isFinite(Number(po.purchaseNumber))) {
+          const invMatchedProj = purNumToProjectFromInvoices.get(`${tid}::${bid}::${Number(po.purchaseNumber)}`);
+          if (invMatchedProj && (!poCust || !normCust(invMatchedProj.customerName) || normCust(invMatchedProj.customerName) === poCust)) {
+            targetProj = invMatchedProj;
+            matchReason = 'invoice-PUR-token+customer';
+          }
+        }
+      }
+
+      if (targetProj) {
+        purchaseIdToProjectId.set(String(po._id), targetProj._id);
+        if (Number.isFinite(Number(po.purchaseNumber))) {
+          purchaseNumToProjectId.set(`${tid}::${bid}::${Number(po.purchaseNumber)}`, targetProj._id);
+        }
+
+        const needsUpdate = !existingProjId || !existingNestedId;
+        if (needsUpdate && matchReason) {
+          if (!dryRun) {
+            const setFields = { projectId: targetProj._id };
+            if (!existingNestedId) {
+              setFields['projectName._id'] = String(targetProj._id);
+              if (!po.projectName?.projectName) {
+                setFields['projectName.projectName'] = targetProj.projectName;
+              }
+            }
+            await purchasesColl.updateOne({ _id: po._id }, { $set: setFields });
+          }
+          matchedPurchases.push({
+            purchaseId: String(po._id),
+            purchaseName: po.purchaseName || `PUR-${String(po.purchaseNumber || '').padStart(6, '0')}`,
+            projectId: String(targetProj._id),
+            projectNumber: `P-${String(targetProj.projectNumber || '').padStart(6, '0')}`,
+            projectName: targetProj.projectName,
+            reason: matchReason,
+          });
+        }
+      }
+    }
+
+    // Step 2: Backfill Invoices missing canonical `projectId`
+    const matchedInvoices = [];
+    for (const inv of allInvoices) {
+      if (isHexId(inv.projectId) && projectsById.has(String(inv.projectId))) continue;
+      const tid = normTenant(inv);
+      const bid = normBranch(inv);
+      const invCust = normCust(inv.customerName);
+
+      let targetProj = null;
+      let matchReason = '';
+
+      // 1. Direct linked Purchase Request _id
+      const ref2Id = String(inv.ReferenceName2 || '').trim();
+      const ref1Id = String(inv.ReferenceName || '').trim();
+      if (purchaseIdToProjectId.has(ref2Id)) {
+        targetProj = projectsById.get(String(purchaseIdToProjectId.get(ref2Id)));
+        matchReason = 'purchaseId(ReferenceName2)';
+      } else if (purchaseIdToProjectId.has(ref1Id)) {
+        targetProj = projectsById.get(String(purchaseIdToProjectId.get(ref1Id)));
+        matchReason = 'purchaseId(ReferenceName)';
+      } else if (isHexId(inv.Ref?._id) && projectsById.has(String(inv.Ref._id))) {
+        targetProj = projectsById.get(String(inv.Ref._id));
+        matchReason = 'Ref._id';
+      }
+
+      // 2. Normalized PUR-XXXXX token in ReferenceName / invoicePurchase
+      if (!targetProj) {
+        const purNums = extractNormalizedPurNumbers(
+          [inv.ReferenceName, inv.ReferenceName2, inv.invoicePurchase].filter(Boolean).join(' ')
+        );
+        for (const pn of purNums) {
+          const pId = purchaseNumToProjectId.get(`${tid}::${bid}::${pn}`);
+          if (pId && projectsById.has(String(pId))) {
+            const candProj = projectsById.get(String(pId));
+            if (!invCust || !normCust(candProj.customerName) || normCust(candProj.customerName) === invCust) {
+              targetProj = candProj;
+              matchReason = `PUR-${pn}+customer`;
+              break;
+            }
+          }
+        }
+      }
+
+      // 3. Exact projectName match within same tenant + branch + customer
+      if (!targetProj) {
+        const nameCandidates = [inv.Ref?.projectName, inv.invoiceSubject]
+          .map((s) => String(s || '').trim().toLowerCase())
+          .filter(Boolean);
+        for (const cand of nameCandidates) {
+          const list = projectsByScopeAndName.get(`${tid}::${bid}::${cand}`) || [];
+          const custFiltered = invCust ? list.filter((p) => !normCust(p.customerName) || normCust(p.customerName) === invCust) : list;
+          if (custFiltered.length === 1) {
+            targetProj = custFiltered[0];
+            matchReason = 'projectName+customer';
+            break;
+          }
+        }
+      }
+
+      if (targetProj) {
+        if (!dryRun) {
+          await invoicesColl.updateOne({ _id: inv._id }, { $set: { projectId: String(targetProj._id) } });
+        }
+        matchedInvoices.push({
+          invoiceId: String(inv._id),
+          invoiceName: inv.invoiceName || `INV-${String(inv.invoiceNumber || '').padStart(6, '0')}`,
+          projectId: String(targetProj._id),
+          projectNumber: `P-${String(targetProj.projectNumber || '').padStart(6, '0')}`,
+          projectName: targetProj.projectName,
+          reason: matchReason,
+        });
+      }
+    }
+
+    return res.json({
+      success: true,
+      dryRun,
+      scannedPurchases: allPurchases.length,
+      scannedInvoices: allInvoices.length,
+      matchedPurchasesCount: matchedPurchases.length,
+      matchedInvoicesCount: matchedInvoices.length,
+      samplePurchases: matchedPurchases.slice(0, 25),
+      sampleInvoices: matchedInvoices.slice(0, 25),
+      message: dryRun
+        ? `Dry-run matched ${matchedPurchases.length} Purchase Request(s) and ${matchedInvoices.length} Invoice(s) to their Projects.`
+        : `Backfilled projectId on ${matchedPurchases.length} Purchase Request(s) and ${matchedInvoices.length} Invoice(s).`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;

@@ -3118,7 +3118,7 @@ function InvoiceViewAdminAll() {
       }
     }, " Purchase Cost  ", /*#__PURE__*/react.createElement("span", {
       "data-prefix": true
-    }, "$ "), " ", row.infoCost), /*#__PURE__*/react.createElement("td", {
+    }, "$ "), " ", (Number(row.infoCost) || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react.createElement("td", {
       style: {
         textAlign: 'center',
         border: '1px solid #DDD'
