@@ -11,7 +11,9 @@ import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { Collapse, MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, FormControlLabel, LinearProgress, Stepper, Step, StepLabel, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Tabs, Tab, Menu, Divider } from '@mui/material'
+import { Collapse, MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, FormControlLabel, LinearProgress, Stepper, Step, StepLabel, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Tabs, Tab, Menu, Divider, Chip } from '@mui/material'
+import EngineeringIcon from '@mui/icons-material/Engineering';
+import AssignProjectTechniciansDialog from './AssignProjectTechniciansDialog';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { useNavigate, NavLink, useParams, Link, useOutletContext } from 'react-router-dom';
@@ -187,6 +189,7 @@ function ProjectViewInformation() {
   const [item, SetItems] = useState([])
   const [openAttachments, setOpenAttachments] = useState(false);
   const [attachmentCount, setAttachmentCount] = useState(0);
+  const [assignTechDialogProject, setAssignTechDialogProject] = useState(null);
 
   useEffect(() => {
     if (id) {
@@ -1887,6 +1890,36 @@ const isItemMatch = (item1, item2) => {
                                               {row.status}
                                             </Typography></td>
                                           </tr>
+                                          <tr>
+                                            <th align='left' style={{ verticalAlign: 'top', paddingTop: '8px' }}>Assigned Technicians</th>
+                                            <td style={{ paddingTop: '8px' }}>
+                                              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
+                                                {Array.isArray(row.assignedTechnicians) && row.assignedTechnicians.length > 0 ? (
+                                                  row.assignedTechnicians.map((t, idx) => (
+                                                    <Chip
+                                                      key={t.employeeId || t.employeeName || idx}
+                                                      label={t.employeeName}
+                                                      size="small"
+                                                      sx={{ bgcolor: '#e0e7ff', color: '#1e3a8a', fontWeight: 600 }}
+                                                    />
+                                                  ))
+                                                ) : (
+                                                  <Typography variant="body2" color="text.secondary">
+                                                    Unassigned
+                                                  </Typography>
+                                                )}
+                                                <Button
+                                                  size="small"
+                                                  variant="outlined"
+                                                  startIcon={<EngineeringIcon fontSize="small" />}
+                                                  onClick={() => setAssignTechDialogProject(row)}
+                                                  sx={{ ml: 0.5, textTransform: 'none', borderColor: '#30368a', color: '#30368a' }}
+                                                >
+                                                  Assign
+                                                </Button>
+                                              </Box>
+                                            </td>
+                                          </tr>
                                         </tbody>
                                       </table>
                                       <Card sx={{ width: '450px', minHeight: '190px' }}>
@@ -2759,6 +2792,21 @@ const isItemMatch = (item1, item2) => {
           return activeProj?.projectNumber ? ('P-' + String(activeProj.projectNumber).padStart(6, '0')) : '';
         })()}
         onAttachmentCountChange={(count) => setAttachmentCount(count)}
+      />
+
+      <AssignProjectTechniciansDialog
+        open={Boolean(assignTechDialogProject)}
+        project={assignTechDialogProject}
+        onClose={() => setAssignTechDialogProject(null)}
+        onSaved={(updatedProj) => {
+          setProject((prev) =>
+            prev.map((p) =>
+              p._id === updatedProj._id
+                ? { ...p, assignedTechnicians: updatedProj.assignedTechnicians || [] }
+                : p
+            )
+          );
+        }}
       />
 
     </Grid >

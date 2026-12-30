@@ -229,14 +229,28 @@ function TechnicianDailyReportView() {
       params.set('limit', '100');
 
       const res = await axios.get(`${ENDPOINT_URL}/technician-daily-reports?${params.toString()}`);
-      setReports(Array.isArray(res?.data?.data) ? res.data.data : []);
+      const rawList = Array.isArray(res?.data?.data) ? res.data.data : [];
+      if (tdrPerms.canViewAll) {
+        setReports(rawList);
+      } else {
+        const myId = String(user?.data?.id || localStorage.getItem('user') || '').trim();
+        const myNameLower = String(user?.data?.userName || '').trim().toLowerCase();
+        setReports(rawList.filter((r) => {
+          if (!r) return false;
+          if (myId && r.createdByUserId && String(r.createdByUserId).trim() === myId) return true;
+          if (myId && r.technicianId && String(r.technicianId).trim() === myId) return true;
+          if (myNameLower && String(r.createdBy || '').trim().toLowerCase() === myNameLower) return true;
+          if (myNameLower && String(r.technicianName || '').trim().toLowerCase() === myNameLower) return true;
+          return false;
+        }));
+      }
     } catch (err) {
       console.error('Error fetching Technician Daily Reports:', err);
       setReports([]);
     } finally {
       setLoading(false);
     }
-  }, [dateFilter, technicianFilter, activeBranch, categoryFilter, searchTerm]);
+  }, [dateFilter, technicianFilter, activeBranch, categoryFilter, searchTerm, tdrPerms.canViewAll, user?.data?.id, user?.data?.userName]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -299,7 +313,14 @@ function TechnicianDailyReportView() {
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', alignItems: 'center' }}>
+          {!tdrPerms.canViewAll && (
+            <Chip
+              label="My Reports Only"
+              size="small"
+              sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 700 }}
+            />
+          )}
           {tdrPerms.canView && reports.length > 0 && (
             <Button variant="outlined" size="small" startIcon={<PrintIcon />} onClick={handlePrintAllFiltered}>
               Print Filtered ({reports.length})
@@ -333,16 +354,18 @@ function TechnicianDailyReportView() {
               InputLabelProps={{ shrink: true }}
             />
           </Grid>
-          <Grid item xs={12} sm={6} md={2.5}>
-            <TextField
-              label="Technician"
-              size="small"
-              fullWidth
-              placeholder="Name..."
-              value={technicianFilter}
-              onChange={(e) => setTechnicianFilter(e.target.value)}
-            />
-          </Grid>
+          {tdrPerms.canViewAll && (
+            <Grid item xs={12} sm={6} md={2.5}>
+              <TextField
+                label="Technician"
+                size="small"
+                fullWidth
+                placeholder="Name..."
+                value={technicianFilter}
+                onChange={(e) => setTechnicianFilter(e.target.value)}
+              />
+            </Grid>
+          )}
           <Grid item xs={12} sm={6} md={2.5}>
             <TextField
               select

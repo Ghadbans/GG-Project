@@ -190,6 +190,7 @@ function EmployeeViewAdminAll() {
   const [payRoll, setPayRoll] = useState([]);
   const [expenses, setExpenses] = useState([]);
   const [planing, setPlaning] = useState([])
+  const [assignedProjects, setAssignedProjects] = useState([])
   const [factorySummary, setFactorySummary] = useState({ earned: 0, damageDeduction: 0, runs: [], damages: [] });
   const [rate, setRate] = useState(0);
   const [loadingData, setLoadingData] = useState(true);
@@ -235,7 +236,7 @@ function EmployeeViewAdminAll() {
         const isDual = isDualCurrencyEmployee(empDoc);
         const empNameStr = empDoc?.employeeName || null;
         setEmployeeName(empNameStr)
-        const [resPayRoll, resPlaning, resDE, resItemOut, resRuns, resDamages, resMixer, resConfig] = await Promise.all([
+        const [resPayRoll, resPlaning, resDE, resItemOut, resRuns, resDamages, resMixer, resConfig, resProjects] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/payRoll`),
           cachedGet(`${ENDPOINT_URL}/planing`),
           cachedGet(`${ENDPOINT_URL}/expense?summary=true`),
@@ -244,7 +245,27 @@ function EmployeeViewAdminAll() {
           cachedGet(`${ENDPOINT_URL}/block-damage`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/block-mixer`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/block-config`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/projects`).catch(() => ({ data: { data: [] } })),
         ]);
+        const allProjects = Array.isArray(resProjects.data?.data) ? resProjects.data.data : [];
+        const empIdStr = String(id || '').trim();
+        const empCodeStr = String(empDoc?.employeeId || '').trim();
+        const empNameLower = String(empNameStr || '').trim().toLowerCase();
+        setAssignedProjects(
+          allProjects.filter((proj) => {
+            const techs = Array.isArray(proj?.assignedTechnicians) ? proj.assignedTechnicians : [];
+            return techs.some((t) => {
+              if (!t) return false;
+              const tId = String(t.employeeId || t._id || '').trim();
+              const tName = String(t.employeeName || '').trim().toLowerCase();
+              return (
+                (empIdStr && tId === empIdStr) ||
+                (empCodeStr && tId === empCodeStr) ||
+                (empNameLower && tName === empNameLower)
+              );
+            });
+          })
+        );
         const payRollData = Array.isArray(resPayRoll.data?.data) ? resPayRoll.data.data : [];
         setPayRoll(payRollData.filter((row) => row.employeeName?.id === id))
         const planningData = Array.isArray(resPlaning.data?.data) ? resPlaning.data.data : [];
@@ -298,8 +319,8 @@ function EmployeeViewAdminAll() {
       if (!acc[projId]) {
         acc[projId] = { id: projId, name, dayPay, workD: 0, total: 0 }
       }
-      acc[projId].total += parseFloat(item.totalWorkDay || 0)
-      acc[projId].workD += parseFloat(item.workNumber || 0)
+      acc[projId].total = Number((acc[projId].total + parseFloat(item.totalWorkDay || 0)).toFixed(2))
+      acc[projId].workD = Number((acc[projId].workD + parseFloat(item.workNumber || 0)).toFixed(2))
     }
     return acc
   }, {}) : {};
@@ -833,7 +854,7 @@ function EmployeeViewAdminAll() {
           </TableCell>
           <TableCell component="th" scope="row">{index + 1}</TableCell>
           <TableCell align="center">{row.name}</TableCell>
-          <TableCell align="center">{row.workD}</TableCell>
+          <TableCell align="center">{Number(Number(row.workD || 0).toFixed(2))}</TableCell>
           <TableCell align="center">${row.dayPay}</TableCell>
           <TableCell align="right">${parseFloat(row.total || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</TableCell>
         </TableRow>
@@ -1474,6 +1495,81 @@ function EmployeeViewAdminAll() {
                                   </Card>
                                 </TabPanel>
                                 <TabPanel value="5" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
+                                  {/* Rule 231: Assigned Projects (P-*) linked via project.assignedTechnicians */}
+                                  <Box sx={{ mb: 2.5 }}>
+                                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#202a5a', mb: 1 }}>
+                                      Assigned Projects ({assignedProjects.length})
+                                    </Typography>
+                                    <TableContainer component={Paper}>
+                                      <Table size="small" aria-label="assigned projects table">
+                                        <TableHead>
+                                          <TableRow sx={{ backgroundColor: '#f8fafc' }}>
+                                            <TableCell sx={{ fontWeight: 700 }}>Project #</TableCell>
+                                            <TableCell sx={{ fontWeight: 700 }}>Project Name</TableCell>
+                                            <TableCell sx={{ fontWeight: 700 }}>Customer</TableCell>
+                                            <TableCell sx={{ fontWeight: 700 }} align="center">Status</TableCell>
+                                            <TableCell sx={{ fontWeight: 700 }} align="center">Visit Date</TableCell>
+                                            <TableCell sx={{ fontWeight: 700 }} align="center">Start Date</TableCell>
+                                          </TableRow>
+                                        </TableHead>
+                                        <TableBody>
+                                          {assignedProjects.length === 0 ? (
+                                            <TableRow>
+                                              <TableCell colSpan={6} align="center" sx={{ color: '#64748b', py: 2 }}>
+                                                No projects currently assigned to this technician.
+                                              </TableCell>
+                                            </TableRow>
+                                          ) : (
+                                            assignedProjects.map((proj) => {
+                                              const projCode = proj.projectNumber != null
+                                                ? `P-${String(proj.projectNumber).padStart(6, '0')}`
+                                                : 'P-';
+                                              const custLabel = typeof proj.customerName === 'string'
+                                                ? proj.customerName
+                                                : (proj.customerName?.customerName || proj.customerName?.Customer || proj.customerName?.name || '-');
+                                              const stUpper = String(proj.status || '').trim().toUpperCase();
+                                              const stColor = stUpper === 'COMPLETED'
+                                                ? '#15803d'
+                                                : (stUpper === 'ON-GOING' || stUpper === 'ONGOING')
+                                                  ? '#1d4ed8'
+                                                  : stUpper === 'STOPPED'
+                                                    ? '#b91c1c'
+                                                    : '#b45309';
+                                              return (
+                                                <TableRow key={proj._id} hover>
+                                                  <TableCell>
+                                                    <NavLink
+                                                      to={`/ProjectInfo/${proj._id}`}
+                                                      style={{ color: '#30368a', fontWeight: 700, textDecoration: 'none' }}
+                                                    >
+                                                      {projCode}
+                                                    </NavLink>
+                                                  </TableCell>
+                                                  <TableCell>{proj.projectName || '-'}</TableCell>
+                                                  <TableCell>{custLabel}</TableCell>
+                                                  <TableCell align="center">
+                                                    <span style={{ fontWeight: 700, color: stColor }}>
+                                                      {proj.status || 'Pending'}
+                                                    </span>
+                                                  </TableCell>
+                                                  <TableCell align="center">
+                                                    {proj.visitDate ? dayjs(proj.visitDate).format('DD/MM/YYYY') : '-'}
+                                                  </TableCell>
+                                                  <TableCell align="center">
+                                                    {proj.startDate ? dayjs(proj.startDate).format('DD/MM/YYYY') : '-'}
+                                                  </TableCell>
+                                                </TableRow>
+                                              );
+                                            })
+                                          )}
+                                        </TableBody>
+                                      </Table>
+                                    </TableContainer>
+                                  </Box>
+
+                                  <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#202a5a', mb: 1 }}>
+                                    Planning &amp; Work Days
+                                  </Typography>
                                   <TableContainer>
                                     <TableContainer component={Paper}>
                                       <Table aria-label="collapsible table">

@@ -2412,7 +2412,7 @@ Route.route("/tenant/me").get(async (req, res) => {
 
 // Create grantAccess
 Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, searchByImage, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, searchByImage, viewAllTechReports, branchId } = req.body;
   const cleanBranches = Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [];
   if (cleanBranches.length === 0) {
     return res.status(400).json({
@@ -2428,7 +2428,7 @@ Route.route("/create-grantAccess").post(requireCEOOrAdmin, async (req, res, next
     : Boolean(inspectionReport);
   const licensedModules = req.user?.isSuperAdmin ? modules : filterModulesByTenantLicense(req.tenant, modules);
   await grantAccessSchema
-    .create({ employeeName, userID, modules: licensedModules, branches: cleanBranches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: resolvedInspectionFlag, posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), searchByImage: Boolean(searchByImage), branchId })
+    .create({ employeeName, userID, modules: licensedModules, branches: cleanBranches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp: Boolean(invoiceSignStamp), inspectionReport: resolvedInspectionFlag, posViewAllTerminals: Boolean(posViewAllTerminals), manageBankAccounts: Boolean(manageBankAccounts), searchByImage: Boolean(searchByImage), viewAllTechReports: Boolean(viewAllTechReports), branchId })
     .then((result) => {
       res.json({
         data: result,
@@ -2462,7 +2462,7 @@ Route.route("/get-grantAccess/:id").get(requireCEOOrAdmin, async (req, res, next
 // Update single grantAccess
 
 Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, next) => {
-  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, searchByImage, branchId } = req.body;
+  const { employeeName, userID, modules, branches, costVisibility, notificationVisibility, messageVisibility, backupVisibility, marketing, whatsappInvoice, invoiceSignStamp, inspectionReport, posViewAllTerminals, manageBankAccounts, searchByImage, viewAllTechReports, branchId } = req.body;
   if (branches !== undefined) {
     const cleanBranches = Array.isArray(branches) ? branches.map((b) => String(b || '').trim()).filter(Boolean) : [];
     if (cleanBranches.length === 0) {
@@ -2500,6 +2500,7 @@ Route.route("/update-grantAccess/:id").put(requireCEOOrAdmin, async (req, res, n
     ...(posViewAllTerminals !== undefined && { posViewAllTerminals: Boolean(posViewAllTerminals) }),
     ...(manageBankAccounts !== undefined && { manageBankAccounts: Boolean(manageBankAccounts) }),
     ...(searchByImage !== undefined && { searchByImage: Boolean(searchByImage) }),
+    ...(viewAllTechReports !== undefined && { viewAllTechReports: Boolean(viewAllTechReports) }),
     ...(branchId !== undefined && { branchId }),
   };
   await grantAccessSchema

@@ -97,6 +97,15 @@ const technicianDailyReportSchema = new mongoose.Schema(
       type: String,
       default: 'GG',
       trim: true
+    },
+    createdByUserId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null
+    },
+    createdByEmployeeId: {
+      type: String,
+      default: '',
+      trim: true
     }
   },
   {

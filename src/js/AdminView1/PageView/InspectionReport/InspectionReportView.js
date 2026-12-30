@@ -177,7 +177,20 @@ function InspectionReportView() {
       if (statusFilter !== 'All') params.status = statusFilter;
       const res = await axios.get(`${ENDPOINT_URL}/inspection-reports`, { params });
       if (res.data && res.data.success) {
-        setReports(res.data.data || []);
+        const rawList = Array.isArray(res.data.data) ? res.data.data : [];
+        if (irPerms.canViewAll) {
+          setReports(rawList);
+        } else {
+          const myId = String(user?.data?.id || localStorage.getItem('user') || '').trim();
+          const myNameLower = String(user?.data?.userName || '').trim().toLowerCase();
+          setReports(rawList.filter((r) => {
+            if (!r) return false;
+            if (myId && r.createdByUserId && String(r.createdByUserId).trim() === myId) return true;
+            if (myNameLower && String(r.createdBy || '').trim().toLowerCase() === myNameLower) return true;
+            if (myNameLower && String(r.preparedBy || '').trim().toLowerCase() === myNameLower) return true;
+            return false;
+          }));
+        }
       }
     } catch (err) {
       console.error('Error fetching inspection reports:', err);
@@ -187,8 +200,9 @@ function InspectionReportView() {
   };
 
   useEffect(() => {
+    if (!accessLoaded) return;
     fetchReports();
-  }, [statusFilter]);
+  }, [statusFilter, accessLoaded, irPerms.canViewAll]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -498,24 +512,33 @@ function InspectionReportView() {
                 Engineering surveys, diagnostic root causes, and remediation action plans
               </Typography>
             </Box>
-            {irPerms.canCreate && (
-              <Button
-                variant="contained"
-                component={NavLink}
-                to="/InspectionReportForm"
-                startIcon={<AddIcon />}
-                sx={{
-                  backgroundColor: '#30368a',
-                  '&:hover': { backgroundColor: '#1e2468' },
-                  textTransform: 'none',
-                  fontWeight: 600,
-                  px: 3,
-                  py: 1
-                }}
-              >
-                New Inspection Report
-              </Button>
-            )}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+              {accessLoaded && !irPerms.canViewAll && (
+                <Chip
+                  label="My Reports Only"
+                  size="small"
+                  sx={{ bgcolor: '#fef3c7', color: '#92400e', fontWeight: 700 }}
+                />
+              )}
+              {irPerms.canCreate && (
+                <Button
+                  variant="contained"
+                  component={NavLink}
+                  to="/InspectionReportForm"
+                  startIcon={<AddIcon />}
+                  sx={{
+                    backgroundColor: '#30368a',
+                    '&:hover': { backgroundColor: '#1e2468' },
+                    textTransform: 'none',
+                    fontWeight: 600,
+                    px: 3,
+                    py: 1
+                  }}
+                >
+                  New Inspection Report
+                </Button>
+              )}
+            </Box>
           </Box>
 
           {/* Search & Filter Bar */}

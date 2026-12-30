@@ -7,6 +7,11 @@ const axios = require('axios');
 const { isValidObjectId, toSafeObjectId } = require('../utils/objectIdUtils');
 const { getAuthorizedBranchFilter } = require('../Middleware/auth');
 const {
+  canViewAllTechReports,
+  buildInspectionOwnershipFilter,
+  isInspectionReportOwner
+} = require('../utils/techReportOwnershipUtils');
+const {
   offloadInspectionReportPhotos,
   extractUploadFilenames,
   deletePhotosByFilenames
@@ -52,7 +57,10 @@ function requireInspectionPermission(action) {
     try {
       const u = req.user || {};
       const userName = String(u.employeeName || u.userName || '').trim();
-      if (userName === 'GG') return next();
+      if (userName === 'GG' || u.isSuperAdmin === true) {
+        req.canViewAllTechReports = true;
+        return next();
+      }
 
       const uid = String(u.userId || u._id || u.id || '').trim();
       const orClauses = [];
@@ -62,6 +70,9 @@ function requireInspectionPermission(action) {
       const grantDoc = orClauses.length > 0
         ? await grantAccessSchema.findOne({ $or: orClauses }).lean()
         : null;
+
+      req.grantAccessDoc = grantDoc;
+      req.canViewAllTechReports = canViewAllTechReports(u, grantDoc);
 
       const modules = Array.isArray(grantDoc?.modules) ? grantDoc.modules : [];
       const irMod = modules.find(
@@ -116,7 +127,10 @@ router.get('/', requireInspectionPermission('read'), async (req, res) => {
       ];
     }
 
-    const query = mergeBranchFilter(baseQuery, branchFilter);
+    let query = mergeBranchFilter(baseQuery, branchFilter);
+    if (!req.canViewAllTechReports) {
+      query = mergeBranchFilter(query, buildInspectionOwnershipFilter(req.user));
+    }
 
     const skip = (Number(page) - 1) * Number(limit);
     const total = await InspectionReport.countDocuments(query);
@@ -153,6 +167,13 @@ router.get('/:id', requireInspectionPermission('view'), async (req, res) => {
     const report = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter)).lean();
     if (!report) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    if (!req.canViewAllTechReports && !isInspectionReportOwner(report, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only view your own inspection reports.'
+      });
     }
     return res.json({ success: true, data: report });
   } catch (err) {
@@ -257,7 +278,11 @@ router.post('/', requireInspectionPermission('create'), async (req, res) => {
           linkedModule: finalLinkedModule,
           linkedRecordId: safeLinkedRecordId,
           linkedRecordNumber: safeLinkedRecordNumber,
-          createdBy: createdBy || req.user?.userName || 'GG'
+          createdBy: req.canViewAllTechReports
+            ? (createdBy || req.user?.employeeName || req.user?.userName || 'GG')
+            : (req.user?.employeeName || req.user?.userName || createdBy || 'GG'),
+          createdByUserId: toSafeObjectId(req.user?._id || req.user?.userId || req.user?.id),
+          createdByEmployeeId: String(req.user?.employeeRecordId || req.user?.employeeId || '').trim()
         });
         break;
       } catch (createErr) {
@@ -288,10 +313,17 @@ router.put('/:id', requireInspectionPermission('edit'), async (req, res) => {
 
     const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
     const existingReport = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter))
-      .select('photosSection1 photosSection2')
+      .select('photosSection1 photosSection2 createdBy createdByUserId createdByEmployeeId preparedBy')
       .lean();
     if (!existingReport) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    if (!req.canViewAllTechReports && !isInspectionReportOwner(existingReport, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only edit your own inspection reports.'
+      });
     }
     const previousFilenames = extractUploadFilenames(existingReport);
 
@@ -299,6 +331,11 @@ router.put('/:id', requireInspectionPermission('edit'), async (req, res) => {
     delete updates.reportNumber; // Prevent changing reportNumber
     delete updates.reportCode;   // Prevent changing reportCode
     delete updates._id;          // Prevent mutating immutable _id
+    if (!req.canViewAllTechReports) {
+      delete updates.createdBy;
+      delete updates.createdByUserId;
+      delete updates.createdByEmployeeId;
+    }
 
     if (updates.date) {
       updates.date = new Date(updates.date);
@@ -366,6 +403,13 @@ router.delete('/:id', requireInspectionPermission('delete'), async (req, res) =>
     if (!existing) {
       return res.status(404).json({ success: false, error: 'Inspection report not found' });
     }
+    if (!req.canViewAllTechReports && !isInspectionReportOwner(existing, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only delete your own inspection reports.'
+      });
+    }
     if (existing.linkedQuotationId || existing.status === 'CONVERTED TO QUOTE') {
       return res.status(409).json({
         success: false,
@@ -406,6 +450,17 @@ router.post('/:id/convert-quote', requireInspectionPermission('edit'), async (re
     if (quotationNumber) update.linkedQuotationNumber = String(quotationNumber).trim();
 
     const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const existingForQuote = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter)).lean();
+    if (!existingForQuote) {
+      return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    if (!req.canViewAllTechReports && !isInspectionReportOwner(existingForQuote, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only modify your own inspection reports.'
+      });
+    }
     const report = await InspectionReport.findOneAndUpdate(
       mergeBranchFilter({ _id: id }, branchFilter),
       { $set: update },
@@ -447,6 +502,17 @@ router.patch('/:id/status', requireInspectionPermission('edit'), async (req, res
     }
 
     const branchFilter = buildAuthorizedReportBranchFilter(req, req.query.branchId);
+    const existingForStatus = await InspectionReport.findOne(mergeBranchFilter({ _id: id }, branchFilter)).lean();
+    if (!existingForStatus) {
+      return res.status(404).json({ success: false, error: 'Inspection report not found' });
+    }
+    if (!req.canViewAllTechReports && !isInspectionReportOwner(existingForStatus, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only update the status of your own inspection reports.'
+      });
+    }
     const report = await InspectionReport.findOneAndUpdate(
       mergeBranchFilter({ _id: id }, branchFilter),
       { $set: update },

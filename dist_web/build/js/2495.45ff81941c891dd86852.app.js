@@ -1,7 +1,7 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1500],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2495],{
 
-/***/ 61500
+/***/ 92495
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 __webpack_require__.r(__webpack_exports__);
@@ -14,10 +14,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(71543);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(8239);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(60538);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(844);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(68864);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(27558);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(86531);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(86531);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(844);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(68864);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(27558);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(47419);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(35406);
 /* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(11848);
@@ -45,6 +45,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(95236);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(46986);
 /* harmony import */ var _utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(46542);
+/* harmony import */ var _GrantAccessModulesTable__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(5811);
 var _excluded = ["className"],
   _excluded2 = ["className"];
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
@@ -64,6 +65,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -199,9 +201,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay
     })
   };
 });
-function GrantAccessUpdateView() {
-  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_16__/* .useParams */ .g)(),
-    id = _useParams.id;
+function GrantAccessFormView() {
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_16__/* .useNavigate */ .Zp)();
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_34__/* .useDispatch */ .wA)();
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_34__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_35__/* .selectCurrentUser */ .xu);
@@ -244,66 +244,379 @@ function GrantAccessUpdateView() {
   var toggleDrawer = () => {
     setSideBar(!sideBar);
   };
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
-    userName = _useState2[0],
-    setUserName = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    account = _useState2[0],
+    setAccount = _useState2[1];
+  var accountOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => Array.isArray(account) ? account : [], [account]);
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState4 = _slicedToArray(_useState3, 2),
-    modules = _useState4[0],
-    setModules = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    userName = _useState4[0],
+    setUserName = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState6 = _slicedToArray(_useState5, 2),
-    branches = _useState6[0],
-    setBranches = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    userID = _useState6[0],
+    setUserId = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([{
+      id: 1,
+      moduleName: 'Customer',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 2,
+      moduleName: 'Item',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 3,
+      moduleName: 'Item-Out',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 4,
+      moduleName: 'Item-Return',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 5,
+      moduleName: 'Item-Purchase',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 6,
+      moduleName: 'Estimate',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 7,
+      moduleName: 'Invoice',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 8,
+      moduleName: 'Payment',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 9,
+      moduleName: 'Project',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 10,
+      moduleName: 'Purchase',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 11,
+      moduleName: 'Maintenance',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 12,
+      moduleName: 'Expenses',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 13,
+      moduleName: 'Rate',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 14,
+      moduleName: 'Employee',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 15,
+      moduleName: 'Pay-Roll',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 16,
+      moduleName: 'Grant-Access',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 17,
+      moduleName: 'Purchase-Order',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 18,
+      moduleName: 'Point-Of-Sell',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 19,
+      moduleName: 'Reports',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 20,
+      moduleName: 'Block-Factory',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 21,
+      moduleName: 'Block-Mixer',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 22,
+      moduleName: 'Backup',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 23,
+      moduleName: 'Fleet Management',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 24,
+      moduleName: 'Layout-Print',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 25,
+      moduleName: 'Supplier',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 26,
+      moduleName: 'Maintenance-Order',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 27,
+      moduleName: 'Marketing',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 28,
+      moduleName: 'Delivery-Note',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 29,
+      moduleName: 'Inspection-Report',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }, {
+      id: 30,
+      moduleName: 'Technician-Daily-Report',
+      access: {
+        readM: false,
+        createM: false,
+        viewM: false,
+        editM: false,
+        deleteM: false
+      }
+    }]),
     _useState8 = _slicedToArray(_useState7, 2),
-    branchesError = _useState8[0],
-    setBranchesError = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    modules = _useState8[0],
+    setModules = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState0 = _slicedToArray(_useState9, 2),
-    costVisibility = _useState0[0],
-    setCostVisibility = _useState0[1];
+    branches = _useState0[0],
+    setBranches = _useState0[1];
   var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    notificationVisibility = _useState10[0],
-    setNotificationVisibility = _useState10[1];
+    branchesError = _useState10[0],
+    setBranchesError = _useState10[1];
   var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    messageVisibility = _useState12[0],
-    setMessageVisibility = _useState12[1];
+    costVisibility = _useState12[0],
+    setCostVisibility = _useState12[1];
   var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState14 = _slicedToArray(_useState13, 2),
-    backupVisibility = _useState14[0],
-    setBackupVisibility = _useState14[1];
+    notificationVisibility = _useState14[0],
+    setNotificationVisibility = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState16 = _slicedToArray(_useState15, 2),
-    marketing = _useState16[0],
-    setMarketing = _useState16[1];
+    messageVisibility = _useState16[0],
+    setMessageVisibility = _useState16[1];
   var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState18 = _slicedToArray(_useState17, 2),
-    whatsappInvoice = _useState18[0],
-    setWhatsappInvoice = _useState18[1];
+    backupVisibility = _useState18[0],
+    setBackupVisibility = _useState18[1];
   var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    invoiceSignStamp = _useState20[0],
-    setInvoiceSignStamp = _useState20[1];
+    marketing = _useState20[0],
+    setMarketing = _useState20[1];
   var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState22 = _slicedToArray(_useState21, 2),
-    posViewAllTerminals = _useState22[0],
-    setPosViewAllTerminals = _useState22[1];
+    whatsappInvoice = _useState22[0],
+    setWhatsappInvoice = _useState22[1];
   var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState24 = _slicedToArray(_useState23, 2),
-    manageBankAccounts = _useState24[0],
-    setManageBankAccounts = _useState24[1];
+    invoiceSignStamp = _useState24[0],
+    setInvoiceSignStamp = _useState24[1];
   var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    searchByImage = _useState26[0],
-    setSearchByImage = _useState26[1];
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    posViewAllTerminals = _useState26[0],
+    setPosViewAllTerminals = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState28 = _slicedToArray(_useState27, 2),
-    branchOptions = _useState28[0],
-    setBranchOptions = _useState28[1];
+    manageBankAccounts = _useState28[0],
+    setManageBankAccounts = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState30 = _slicedToArray(_useState29, 2),
+    searchByImage = _useState30[0],
+    setSearchByImage = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState32 = _slicedToArray(_useState31, 2),
+    viewAllTechReports = _useState32[0],
+    setViewAllTechReports = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState34 = _slicedToArray(_useState33, 2),
+    branchOptions = _useState34[0],
+    setBranchOptions = _useState34[1];
   var memoBranchOptions = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => Array.isArray(branchOptions) ? branchOptions : [], [branchOptions]);
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchBranches = /*#__PURE__*/function () {
@@ -330,231 +643,8 @@ function GrantAccessUpdateView() {
     var fetchData = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
         try {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/get-grantAccess/").concat(id));
-          setUserName(res.data.data.employeeName);
-          setBranches(res.data.data.branches || []);
-          setCostVisibility(res.data.data.costVisibility || false);
-          setNotificationVisibility(res.data.data.notificationVisibility || false);
-          setMessageVisibility(res.data.data.messageVisibility || false);
-          setBackupVisibility(res.data.data.backupVisibility || false);
-          setMarketing(res.data.data.marketing || false);
-          setWhatsappInvoice(res.data.data.whatsappInvoice || false);
-          setInvoiceSignStamp(res.data.data.invoiceSignStamp || false);
-          var legacyInspectionReportFlag = Boolean(res.data.data.inspectionReport);
-          setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
-          setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
-          setSearchByImage(Boolean(res.data.data.searchByImage));
-          var fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
-          if (!fetchedModules.find(m => m.moduleName === 'Purchase-Order')) {
-            fetchedModules.push({
-              id: 17,
-              moduleName: 'Purchase-Order',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          if (!fetchedModules.find(m => m.moduleName === 'Supplier')) {
-            fetchedModules.push({
-              id: 25,
-              moduleName: 'Supplier',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          if (!fetchedModules.find(m => m.moduleName === 'Point-Of-Sell')) {
-            fetchedModules.push({
-              id: 18,
-              moduleName: 'Point-Of-Sell',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          if (!fetchedModules.find(m => m.moduleName === 'Delivery-Note')) {
-            fetchedModules.push({
-              id: 28,
-              moduleName: 'Delivery-Note',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-
-          // Rule 192: Ensure Inspection-Report standard CRUD row appears right below Delivery-Note
-          var existingIrIdx = fetchedModules.findIndex(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
-          var irEntry = null;
-          if (existingIrIdx !== -1) {
-            irEntry = _objectSpread(_objectSpread({}, fetchedModules[existingIrIdx]), {}, {
-              moduleName: 'Inspection-Report'
-            });
-            fetchedModules.splice(existingIrIdx, 1);
-          } else {
-            irEntry = {
-              id: 29,
-              moduleName: 'Inspection-Report',
-              access: {
-                readM: legacyInspectionReportFlag,
-                createM: legacyInspectionReportFlag,
-                viewM: legacyInspectionReportFlag,
-                editM: legacyInspectionReportFlag,
-                deleteM: legacyInspectionReportFlag
-              }
-            };
-          }
-          var delIdx = fetchedModules.findIndex(m => m.moduleName === 'Delivery-Note');
-          if (delIdx !== -1) {
-            fetchedModules.splice(delIdx + 1, 0, irEntry);
-          } else {
-            fetchedModules.push(irEntry);
-          }
-
-          // Rule 198: Ensure Technician-Daily-Report standard CRUD row appears right below Inspection-Report
-          var existingTdrIdx = fetchedModules.findIndex(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'techniciandailyreport');
-          var tdrEntry = null;
-          if (existingTdrIdx !== -1) {
-            tdrEntry = _objectSpread(_objectSpread({}, fetchedModules[existingTdrIdx]), {}, {
-              moduleName: 'Technician-Daily-Report'
-            });
-            fetchedModules.splice(existingTdrIdx, 1);
-          } else {
-            tdrEntry = {
-              id: 30,
-              moduleName: 'Technician-Daily-Report',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            };
-          }
-          var irIdx = fetchedModules.findIndex(m => m.moduleName === 'Inspection-Report');
-          if (irIdx !== -1) {
-            fetchedModules.splice(irIdx + 1, 0, tdrEntry);
-          } else {
-            fetchedModules.push(tdrEntry);
-          }
-
-          // Ensure Reports module is present even for old records
-          if (!fetchedModules.find(m => m.moduleName === 'Reports')) {
-            fetchedModules.push({
-              id: 19,
-              moduleName: 'Reports',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          if (!fetchedModules.find(m => m.moduleName === 'Block-Factory')) {
-            fetchedModules.push({
-              id: 20,
-              moduleName: 'Block-Factory',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          // Ensure Block-Mixer module is present even for old records
-          if (!fetchedModules.find(m => m.moduleName === 'Block-Mixer')) {
-            fetchedModules.push({
-              id: 21,
-              moduleName: 'Block-Mixer',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          // Ensure Backup module is present even for old records
-          if (!fetchedModules.find(m => m.moduleName === 'Backup')) {
-            fetchedModules.push({
-              id: 22,
-              moduleName: 'Backup',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          // Ensure Layout-Print module is present even for old records
-          if (!fetchedModules.find(m => m.moduleName === 'Layout-Print')) {
-            fetchedModules.push({
-              id: 23,
-              moduleName: 'Layout-Print',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          // Ensure Fleet Management module is present even for old records
-          if (!fetchedModules.find(m => m.moduleName === 'Fleet Management')) {
-            fetchedModules.push({
-              id: 24,
-              moduleName: 'Fleet Management',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-
-          // Apply sequential IDs so unnumbered older records get an ID for rendering
-          if (!fetchedModules.find(m => m.moduleName === 'Maintenance-Order')) {
-            fetchedModules.push({
-              moduleName: 'Maintenance-Order',
-              access: {
-                readM: false,
-                createM: false,
-                viewM: false,
-                editM: false,
-                deleteM: false
-              }
-            });
-          }
-          fetchedModules = fetchedModules.map((m, index) => _objectSpread(_objectSpread({}, m), {}, {
-            id: index + 1
-          }));
-          setModules(fetchedModules);
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/employeeuser"));
+          setAccount(res.data.data.reverse());
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -565,23 +655,48 @@ function GrantAccessUpdateView() {
     }();
     fetchData();
   }, []);
+  var handleChange = newValue => {
+    var selectedOptions = account.find(option => option === newValue);
+    setUserName(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName);
+    setUserId(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions._id);
+    var roleUpper = String((selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.role) || '').trim().toUpperCase();
+    setPosViewAllTerminals(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setManageBankAccounts(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setSearchByImage(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+    setViewAllTechReports(roleUpper === 'ADMIN' || roleUpper === 'CEO');
+  };
   var handleCheckBox = (i, type) => {
-    var updateModule = [...modules];
-    updateModule[i].access[type] = !updateModule[i].access[type];
+    var updateModule = modules.map((m, idx) => idx === i ? _objectSpread(_objectSpread({}, m), {}, {
+      access: _objectSpread(_objectSpread({}, m.access), {}, {
+        [type]: !m.access[type]
+      })
+    }) : m);
     setModules(updateModule);
   };
-  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState30 = _slicedToArray(_useState29, 2),
-    loading = _useState30[0],
-    setLoading = _useState30[1];
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState32 = _slicedToArray(_useState31, 2),
-    loadingOpenModal = _useState32[0],
-    setLoadingOpenModal = _useState32[1];
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState34 = _slicedToArray(_useState33, 2),
-    ErrorOpenModal = _useState34[0],
-    setErrorOpenModal = _useState34[1];
+  var handleToggleSectionAll = (indices, checked) => {
+    var indexSet = new Set(indices);
+    setModules(prev => prev.map((m, idx) => indexSet.has(idx) ? _objectSpread(_objectSpread({}, m), {}, {
+      access: {
+        readM: checked,
+        createM: checked,
+        viewM: checked,
+        editM: checked,
+        deleteM: checked
+      }
+    }) : m));
+  };
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState36 = _slicedToArray(_useState35, 2),
+    loading = _useState36[0],
+    setLoading = _useState36[1];
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState38 = _slicedToArray(_useState37, 2),
+    loadingOpenModal = _useState38[0],
+    setLoadingOpenModal = _useState38[1];
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState40 = _slicedToArray(_useState39, 2),
+    ErrorOpenModal = _useState40[0],
+    setErrorOpenModal = _useState40[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -611,30 +726,33 @@ function GrantAccessUpdateView() {
       handleClose();
     }
   };
-  var handleCreateComment = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(function* () {
+  var handleCreateNotification = /*#__PURE__*/function () {
+    var _ref0 = _asyncToGenerator(function* (ReferenceInfo) {
       var data = {
-        idInfo: id,
-        person: user.data.userName + ' Modify',
-        reason: 'Access For' + userName,
+        idInfo: ReferenceInfo,
+        person: user.data.userName + ' Created Access For',
+        reason: userName,
         dateNotification: new Date()
       };
       try {
-        yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/create-notification/"), data);
+        yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
       } catch (error) {
         console.log(error);
       }
     });
-    return function handleCreateComment() {
+    return function handleCreateNotification(_x) {
       return _ref0.apply(this, arguments);
     };
   }();
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState42 = _slicedToArray(_useState41, 2),
+    saving = _useState42[0],
+    setSaving = _useState42[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (e) {
-      var _irMod$access, _irMod$access2, _irMod$access3, _irMod$access4, _irMod$access5;
       e.preventDefault();
       if (user.data.userName !== 'GG') {
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can modify access.');
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can grant access.');
         return;
       }
       if (!Array.isArray(branches) || branches.length === 0) {
@@ -643,9 +761,9 @@ function GrantAccessUpdateView() {
         return;
       }
       setBranchesError(false);
-      var irMod = (modules || []).find(m => String((m === null || m === void 0 ? void 0 : m.moduleName) || '').trim().toLowerCase().replace(/[\s_-]+/g, '') === 'inspectionreport');
-      var derivedInspectionFlag = Boolean((irMod === null || irMod === void 0 || (_irMod$access = irMod.access) === null || _irMod$access === void 0 ? void 0 : _irMod$access.readM) || (irMod === null || irMod === void 0 || (_irMod$access2 = irMod.access) === null || _irMod$access2 === void 0 ? void 0 : _irMod$access2.createM) || (irMod === null || irMod === void 0 || (_irMod$access3 = irMod.access) === null || _irMod$access3 === void 0 ? void 0 : _irMod$access3.viewM) || (irMod === null || irMod === void 0 || (_irMod$access4 = irMod.access) === null || _irMod$access4 === void 0 ? void 0 : _irMod$access4.editM) || (irMod === null || irMod === void 0 || (_irMod$access5 = irMod.access) === null || _irMod$access5 === void 0 ? void 0 : _irMod$access5.deleteM));
       var data = {
+        employeeName: userName,
+        userID,
         modules,
         branches,
         costVisibility,
@@ -655,26 +773,29 @@ function GrantAccessUpdateView() {
         marketing,
         whatsappInvoice,
         invoiceSignStamp,
-        inspectionReport: derivedInspectionFlag,
         posViewAllTerminals,
         manageBankAccounts,
-        searchByImage
+        searchByImage,
+        viewAllTechReports
       };
+      setSaving('true');
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/update-grantAccess/").concat(id), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_28__/* .ENDPOINT_URL */ .m, "/create-grantAccess"), data);
         if (res) {
           (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_38__/* .invalidateCache */ .gm)('/grantAccess');
           // Open Loading View
-          handleCreateComment();
+          var ReferenceInfo = res.data.data._id;
+          handleCreateNotification(ReferenceInfo);
           handleOpen();
         }
       } catch (error) {
         if (error) {
+          setSaving('');
           handleError();
         }
       }
     });
-    return function handleSubmit(_x) {
+    return function handleSubmit(_x2) {
       return _ref1.apply(this, arguments);
     };
   }();
@@ -779,75 +900,35 @@ function GrantAccessUpdateView() {
     item: true,
     xs: 6
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    name: "userName",
-    label: "User Name",
-    value: userName
+    disableClearable: true,
+    openOnFocus: true,
+    autoHighlight: true,
+    options: accountOptions,
+    getOptionLabel: option => (option === null || option === void 0 ? void 0 : option.employeeName) || '',
+    renderOption: (props, option) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, _extends({
+      component: "li"
+    }, props, {
+      key: option._id || option.employeeName
+    }), (option === null || option === void 0 ? void 0 : option.employeeName) || ''),
+    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({
+      required: true
+    }, params, {
+      label: "User Name"
+    })),
+    onChange: (e, newValue) => handleChange(newValue ? newValue : ''),
+    size: "small",
+    sx: {
+      width: '100%',
+      backgroundColor: 'white'
+    }
   })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
-    className: "tableInfo10"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, modules.map((row, i) => {
-    var hiddenModules = ['Admin', 'User', 'Role', 'Item-Category', 'Stock', 'Asset', 'Account'];
-    if (hiddenModules.includes(row.moduleName)) return null;
-    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
-      key: row.id
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", null, row.id), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        width: '300px'
-      }
-    }, row.moduleName === 'Estimate' ? 'Quotation' : row.moduleName === 'Rate' ? 'Finance' : row.moduleName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-        checked: row.access.readM,
-        onChange: () => handleCheckBox(i, 'readM')
-      }),
-      label: "read"
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-        checked: row.access.createM,
-        onChange: () => handleCheckBox(i, 'createM')
-      }),
-      label: "Create"
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-        checked: row.access.viewM,
-        onChange: () => handleCheckBox(i, 'viewM')
-      }),
-      label: "View"
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-        checked: row.access.editM,
-        onChange: () => handleCheckBox(i, 'editM')
-      }),
-      label: "Edit"
-    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
-      style: {
-        textAlign: 'center'
-      }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-        checked: row.access.deleteM,
-        onChange: () => handleCheckBox(i, 'deleteM')
-      }),
-      label: "Delete"
-    })));
-  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_GrantAccessModulesTable__WEBPACK_IMPORTED_MODULE_40__/* ["default"] */ .A, {
+    modules: modules,
+    onToggleAccess: handleCheckBox,
+    onToggleSectionAll: handleToggleSectionAll
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
@@ -863,7 +944,7 @@ function GrantAccessUpdateView() {
       mb: 2,
       color: branchesError ? '#d32f2f' : 'inherit'
     }
-  }, "Assigned Branches: *"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+  }, "Assigned Branches: *"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
     multiple: true,
     options: memoBranchOptions,
     value: branches,
@@ -873,7 +954,7 @@ function GrantAccessUpdateView() {
         setBranchesError(false);
       }
     },
-    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, _extends({}, params, {
+    renderInput: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, params, {
       variant: "outlined",
       label: "Select Branches",
       error: branchesError,
@@ -899,8 +980,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: costVisibility,
       onChange: e => setCostVisibility(e.target.checked)
     }),
@@ -910,8 +991,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: posViewAllTerminals,
       onChange: e => setPosViewAllTerminals(e.target.checked)
     }),
@@ -921,8 +1002,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: manageBankAccounts,
       onChange: e => setManageBankAccounts(e.target.checked)
     }),
@@ -932,8 +1013,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: searchByImage,
       onChange: e => setSearchByImage(e.target.checked)
     }),
@@ -943,8 +1024,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: notificationVisibility,
       onChange: e => setNotificationVisibility(e.target.checked)
     }),
@@ -954,8 +1035,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: messageVisibility,
       onChange: e => setMessageVisibility(e.target.checked)
     }),
@@ -965,8 +1046,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: backupVisibility,
       onChange: e => setBackupVisibility(e.target.checked)
     }),
@@ -976,8 +1057,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: marketing,
       onChange: e => setMarketing(e.target.checked)
     }),
@@ -987,8 +1068,8 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: whatsappInvoice,
       onChange: e => setWhatsappInvoice(e.target.checked)
     }),
@@ -998,22 +1079,39 @@ function GrantAccessUpdateView() {
     xs: 12,
     sm: 6,
     md: 3
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
       checked: invoiceSignStamp,
       onChange: e => setInvoiceSignStamp(e.target.checked)
     }),
     label: "Sign & Stamp Invoice: ".concat(invoiceSignStamp ? 'Granted' : 'Denied')
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12,
+    sm: 6,
+    md: 3
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+      checked: viewAllTechReports,
+      onChange: e => setViewAllTechReports(e.target.checked)
+    }),
+    label: "View All Tech Reports (Inspection & Daily Reports): ".concat(viewAllTechReports ? 'Granted' : 'Denied')
   }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+  }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer6",
     style: {
       width: '100%'
     }
-  }, "Save"))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
+  }, "Save") : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", {
+    className: "btnCustomer6",
+    style: {
+      width: '100%',
+      textAlign: 'center'
+    }
+  }, "Saving..."))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: loadingOpenModal,
@@ -1095,9 +1193,345 @@ function GrantAccessUpdateView() {
     onClick: handleCloseError
   }, "Try Again")))));
 }
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GrantAccessUpdateView);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GrantAccessFormView);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 5811
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* unused harmony export GRANT_ACCESS_SECTIONS */
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(60538);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(82022);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(68864);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(27558);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(52848);
+/* harmony import */ var _mui_icons_material_ExpandMore__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(72048);
+/* harmony import */ var _mui_icons_material_ExpandLess__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(31656);
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+var HIDDEN_MODULES = new Set(['Admin', 'User', 'Role', 'Item-Category', 'Stock', 'Asset', 'Account']);
+var ACCESS_KEYS = ['readM', 'createM', 'viewM', 'editM', 'deleteM'];
+var GRANT_ACCESS_SECTIONS = [{
+  key: 'sales',
+  title: 'SALES & CLIENTS',
+  accent: '#1d4ed8',
+  bg: '#eff6ff',
+  modules: ['Customer', 'Estimate', 'Invoice', 'Payment', 'Delivery-Note', 'Point-Of-Sell', 'Marketing']
+}, {
+  key: 'inventory',
+  title: 'INVENTORY & PRODUCTION',
+  accent: '#047857',
+  bg: '#ecfdf5',
+  modules: ['Item', 'Item-Out', 'Item-Return', 'Item-Purchase', 'Supplier', 'Block-Factory', 'Block-Mixer']
+}, {
+  key: 'operations',
+  title: 'OPERATIONS & FIELD',
+  accent: '#b45309',
+  bg: '#fffbeb',
+  modules: ['Project', 'Purchase-Order', 'Purchase', 'Maintenance', 'Maintenance-Order', 'Inspection-Report', 'Technician-Daily-Report', 'Fleet Management']
+}, {
+  key: 'finance',
+  title: 'FINANCE & ACCOUNTING',
+  accent: '#7e22ce',
+  bg: '#faf5ff',
+  modules: ['Expenses', 'Rate', 'Reports']
+}, {
+  key: 'hr',
+  title: 'HR & WORKFORCE',
+  accent: '#0f766e',
+  bg: '#f0fdfa',
+  modules: ['Employee', 'Pay-Roll']
+}, {
+  key: 'admin',
+  title: 'ADMIN & SETTINGS',
+  accent: '#30368a',
+  bg: '#eef2ff',
+  modules: ['Grant-Access', 'Backup', 'Layout-Print']
+}];
+function normalizeKey(name) {
+  return String(name || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+}
+function getDisplayLabel(moduleName) {
+  if (moduleName === 'Estimate') return 'Quotation';
+  if (moduleName === 'Rate') return 'Finance';
+  return moduleName;
+}
+
+/**
+ * Rule 231: Grouped & collapsible Grant Access module matrix matching the main ERP sidebar,
+ * with a per-section "Select All" toggle. Preserves all underlying `moduleName` keys and `access` flags.
+ */
+function GrantAccessModulesTable(_ref) {
+  var _ref$modules = _ref.modules,
+    modules = _ref$modules === void 0 ? [] : _ref$modules,
+    onToggleAccess = _ref.onToggleAccess,
+    onToggleSectionAll = _ref.onToggleSectionAll;
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState2 = _slicedToArray(_useState, 2),
+    collapsed = _useState2[0],
+    setCollapsed = _useState2[1];
+  var toggleCollapse = sectionKey => {
+    setCollapsed(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      [sectionKey]: !prev[sectionKey]
+    }));
+  };
+
+  // Build index lookup from normalized moduleName -> original index in `modules`
+  var indexByNorm = new Map();
+  modules.forEach((m, idx) => {
+    if (!m || HIDDEN_MODULES.has(m.moduleName)) return;
+    var norm = normalizeKey(m.moduleName);
+    if (!indexByNorm.has(norm)) {
+      indexByNorm.set(norm, idx);
+    }
+  });
+  var assignedIndices = new Set();
+  var renderedSections = GRANT_ACCESS_SECTIONS.map(section => {
+    var rows = [];
+    section.modules.forEach(modName => {
+      var idx = indexByNorm.get(normalizeKey(modName));
+      if (idx !== undefined) {
+        assignedIndices.add(idx);
+        rows.push({
+          row: modules[idx],
+          originalIndex: idx
+        });
+      }
+    });
+    return _objectSpread(_objectSpread({}, section), {}, {
+      rows
+    });
+  });
+
+  // Preserve any unexpected legacy module rows in an "OTHER MODULES" section so nothing is ever lost
+  var leftoverRows = [];
+  modules.forEach((m, idx) => {
+    if (!m || HIDDEN_MODULES.has(m.moduleName)) return;
+    if (!assignedIndices.has(idx)) {
+      leftoverRows.push({
+        row: m,
+        originalIndex: idx
+      });
+    }
+  });
+  if (leftoverRows.length > 0) {
+    renderedSections.push({
+      key: 'other',
+      title: 'OTHER MODULES',
+      accent: '#475569',
+      bg: '#f8fafc',
+      rows: leftoverRows
+    });
+  }
+  var runningRowNumber = 0;
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 2
+    }
+  }, renderedSections.map(section => {
+    if (section.rows.length === 0) return null;
+    var sectionIndices = section.rows.map(r => r.originalIndex);
+    var checkedCount = 0;
+    var totalBoxes = section.rows.length * ACCESS_KEYS.length;
+    section.rows.forEach(_ref2 => {
+      var row = _ref2.row;
+      ACCESS_KEYS.forEach(k => {
+        var _row$access;
+        if (row !== null && row !== void 0 && (_row$access = row.access) !== null && _row$access !== void 0 && _row$access[k]) checkedCount += 1;
+      });
+    });
+    var allSelected = totalBoxes > 0 && checkedCount === totalBoxes;
+    var someSelected = checkedCount > 0 && checkedCount < totalBoxes;
+    var isCollapsed = Boolean(collapsed[section.key]);
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
+      key: section.key,
+      variant: "outlined",
+      sx: {
+        overflow: 'hidden',
+        borderRadius: 1.5,
+        borderColor: '#cbd5e1'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        px: 2,
+        py: 1,
+        backgroundColor: section.bg,
+        borderBottom: isCollapsed ? 'none' : '1px solid #cbd5e1',
+        borderLeft: "4px solid ".concat(section.accent),
+        flexWrap: 'wrap',
+        gap: 1
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A, {
+      onClick: () => toggleCollapse(section.key),
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        cursor: 'pointer',
+        userSelect: 'none'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
+      size: "small",
+      sx: {
+        color: section.accent,
+        p: 0.25
+      }
+    }, isCollapsed ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ExpandMore__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+      fontSize: "small"
+    }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ExpandLess__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
+      fontSize: "small"
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+      variant: "subtitle2",
+      sx: {
+        fontWeight: 800,
+        letterSpacing: '0.5px',
+        color: section.accent
+      }
+    }, section.title), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+      label: "".concat(section.rows.length, " modules"),
+      size: "small",
+      sx: {
+        height: 20,
+        fontSize: '0.7rem',
+        fontWeight: 600,
+        bgcolor: 'rgba(255,255,255,0.8)',
+        color: '#334155'
+      }
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+      sx: {
+        m: 0
+      },
+      control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+        size: "small",
+        checked: allSelected,
+        indeterminate: someSelected,
+        onChange: e => onToggleSectionAll(sectionIndices, e.target.checked),
+        sx: {
+          color: section.accent,
+          '&.Mui-checked, &.MuiCheckbox-indeterminate': {
+            color: section.accent
+          }
+        }
+      }),
+      label: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+        variant: "caption",
+        sx: {
+          fontWeight: 700,
+          color: '#1e293b'
+        }
+      }, "Select All")
+    })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      in: !isCollapsed,
+      timeout: "auto",
+      unmountOnExit: false
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("table", {
+      className: "tableInfo10",
+      style: {
+        width: '100%',
+        margin: 0
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tbody", null, section.rows.map(_ref3 => {
+      var _row$access2, _row$access3, _row$access4, _row$access5, _row$access6;
+      var row = _ref3.row,
+        originalIndex = _ref3.originalIndex;
+      runningRowNumber += 1;
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("tr", {
+        key: row.moduleName || row.id || originalIndex
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          width: '44px',
+          textAlign: 'center',
+          color: '#64748b'
+        }
+      }, runningRowNumber), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          width: '280px',
+          fontWeight: 600
+        }
+      }, getDisplayLabel(row.moduleName)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'center'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+          checked: Boolean((_row$access2 = row.access) === null || _row$access2 === void 0 ? void 0 : _row$access2.readM),
+          onChange: () => onToggleAccess(originalIndex, 'readM')
+        }),
+        label: "read"
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'center'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+          checked: Boolean((_row$access3 = row.access) === null || _row$access3 === void 0 ? void 0 : _row$access3.createM),
+          onChange: () => onToggleAccess(originalIndex, 'createM')
+        }),
+        label: "Create"
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'center'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+          checked: Boolean((_row$access4 = row.access) === null || _row$access4 === void 0 ? void 0 : _row$access4.viewM),
+          onChange: () => onToggleAccess(originalIndex, 'viewM')
+        }),
+        label: "View"
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'center'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+          checked: Boolean((_row$access5 = row.access) === null || _row$access5 === void 0 ? void 0 : _row$access5.editM),
+          onChange: () => onToggleAccess(originalIndex, 'editM')
+        }),
+        label: "Edit"
+      })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("td", {
+        style: {
+          textAlign: 'center'
+        }
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+        control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+          checked: Boolean((_row$access6 = row.access) === null || _row$access6 === void 0 ? void 0 : _row$access6.deleteM),
+          onChange: () => onToggleAccess(originalIndex, 'deleteM')
+        }),
+        label: "Delete"
+      })));
+    })))));
+  }));
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GrantAccessModulesTable);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
 

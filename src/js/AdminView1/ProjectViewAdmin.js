@@ -8,7 +8,9 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import {  NavLink, useNavigate } from 'react-router-dom';
-import {  Table, Modal, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Box, Autocomplete, TextField, Backdrop, Grid  } from '@mui/material';
+import {  Table, Modal, IconButton, styled, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Box, Autocomplete, TextField, Backdrop, Grid, Chip  } from '@mui/material';
+import EngineeringIcon from '@mui/icons-material/Engineering';
+import AssignProjectTechniciansDialog from './PageView/ProjectView/AssignProjectTechniciansDialog';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
 import Toolbar from '@mui/material/Toolbar';
@@ -303,6 +305,7 @@ function ProjectViewAdmin() {
   }, [])
   const [open, setOpen] = useState(false);
   const [DeleteId, setDeleteId] = useState(null);
+  const [assignProjectTarget, setAssignProjectTarget] = useState(null);
   const [modalOpenLoading, setModalOpenLoading] = useState(false);
   const [selectedRows, setSelectedRows] = useState([]);
   const [openDeleteMultiple, setOpenDeleteMultiple] = useState(false);
@@ -514,6 +517,67 @@ function ProjectViewAdmin() {
       field: 'status', headerName: 'Status', minWidth: 100, flex: 1, renderCell: (params) => (
         renderStatusBadge(params.row.status)
       )
+    },
+    {
+      field: 'assignedTechnicians',
+      headerName: 'Technicians',
+      minWidth: 160,
+      flex: 1.2,
+      sortable: false,
+      valueGetter: (params) =>
+        Array.isArray(params.row.assignedTechnicians)
+          ? params.row.assignedTechnicians.map((t) => t?.employeeName).filter(Boolean).join(', ')
+          : '',
+      renderCell: (params) => {
+        const techs = Array.isArray(params.row.assignedTechnicians) ? params.row.assignedTechnicians : [];
+        if (techs.length === 0) {
+          return <span style={{ color: '#94a3b8', fontSize: '12px' }}>Unassigned</span>;
+        }
+        return (
+          <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', alignItems: 'center' }}>
+            {techs.slice(0, 2).map((t, idx) => (
+              <Chip
+                key={t.employeeId || t.employeeName || idx}
+                label={t.employeeName}
+                size="small"
+                sx={{ height: 20, fontSize: '11px', bgcolor: '#e0e7ff', color: '#1e3a8a', fontWeight: 600 }}
+              />
+            ))}
+            {techs.length > 2 && (
+              <Chip
+                label={`+${techs.length - 2}`}
+                size="small"
+                sx={{ height: 20, fontSize: '11px', bgcolor: '#f1f5f9', color: '#334155', fontWeight: 700 }}
+              />
+            )}
+          </Box>
+        );
+      }
+    },
+    {
+      field: 'assignTech',
+      headerName: 'Assign',
+      sortable: false,
+      width: 65,
+      minWidth: 65,
+      renderCell: (params) => {
+        const techCount = Array.isArray(params.row.assignedTechnicians) ? params.row.assignedTechnicians.length : 0;
+        return (
+          <ViewTooltip title={techCount > 0 ? `Assign Technicians (${techCount})` : 'Assign Technicians'}>
+            <span>
+              <IconButton
+                size="small"
+                disabled={ProjectInfoU.length === 0 && user.data.role !== 'CEO' && user.data.userName !== 'GG'}
+                onClick={() => setAssignProjectTarget(params.row)}
+              >
+                <Badge badgeContent={techCount > 0 ? techCount : null} color="primary">
+                  <EngineeringIcon style={{ color: techCount > 0 ? '#1d4ed8' : '#64748b' }} />
+                </Badge>
+              </IconButton>
+            </span>
+          </ViewTooltip>
+        );
+      }
     },
     {
       field: 'view', headerName: 'View', width: 60, minWidth: 60, renderCell: (params) => (
@@ -1072,6 +1136,20 @@ function ProjectViewAdmin() {
 
         </Box>
       </Modal>
+      <AssignProjectTechniciansDialog
+        open={Boolean(assignProjectTarget)}
+        project={assignProjectTarget}
+        onClose={() => setAssignProjectTarget(null)}
+        onSaved={(updatedProj) => {
+          setProject((prev) =>
+            prev.map((p) =>
+              p._id === updatedProj._id
+                ? { ...p, assignedTechnicians: updatedProj.assignedTechnicians || [] }
+                : p
+            )
+          );
+        }}
+      />
     </div>
   )
 }

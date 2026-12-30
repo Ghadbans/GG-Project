@@ -3176,23 +3176,27 @@ function EmployeeViewAdminAll() {
     _useState8 = _slicedToArray(_useState7, 2),
     planing = _useState8[0],
     setPlaning = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)({
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+    _useState0 = _slicedToArray(_useState9, 2),
+    assignedProjects = _useState0[0],
+    setAssignedProjects = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)({
       earned: 0,
       damageDeduction: 0,
       runs: [],
       damages: []
     }),
-    _useState0 = _slicedToArray(_useState9, 2),
-    factorySummary = _useState0[0],
-    setFactorySummary = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
     _useState10 = _slicedToArray(_useState1, 2),
-    rate = _useState10[0],
-    setRate = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(true),
+    factorySummary = _useState10[0],
+    setFactorySummary = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
     _useState12 = _slicedToArray(_useState11, 2),
-    loadingData = _useState12[0],
-    setLoadingData = _useState12[1];
+    rate = _useState12[0],
+    setRate = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(true),
+    _useState14 = _slicedToArray(_useState13, 2),
+    loadingData = _useState14[0],
+    setLoadingData = _useState14[1];
   var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/employee");
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var fetchE = /*#__PURE__*/function () {
@@ -3218,22 +3222,22 @@ function EmployeeViewAdminAll() {
     }();
     fetchE();
   }, []);
-  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
-    _useState14 = _slicedToArray(_useState13, 2),
-    employeeName = _useState14[0],
-    setEmployeeName = _useState14[1];
   var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
     _useState16 = _slicedToArray(_useState15, 2),
-    currentEmployeeDoc = _useState16[0],
-    setCurrentEmployeeDoc = _useState16[1];
+    employeeName = _useState16[0],
+    setEmployeeName = _useState16[1];
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
+    _useState18 = _slicedToArray(_useState17, 2),
+    currentEmployeeDoc = _useState18[0],
+    setCurrentEmployeeDoc = _useState18[1];
   var _React$useState = react__WEBPACK_IMPORTED_MODULE_3__.useState(null),
     _React$useState2 = _slicedToArray(_React$useState, 2),
     anchorEl = _React$useState2[0],
     setAnchorEl = _React$useState2[1];
-  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
-    _useState18 = _slicedToArray(_useState17, 2),
-    itemOut = _useState18[0],
-    setItemOut = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+    _useState20 = _slicedToArray(_useState19, 2),
+    itemOut = _useState20[0],
+    setItemOut = _useState20[1];
   var open = Boolean(anchorEl);
   var handleClick = event => {
     setAnchorEl(event.currentTarget);
@@ -3246,7 +3250,7 @@ function EmployeeViewAdminAll() {
       var _ref11 = _asyncToGenerator(function* () {
         if (!id) return;
         try {
-          var _res$data2, _resPayRoll$data, _resPlaning$data, _resDE$data, _resItemOut$data, _resConfig$data;
+          var _res$data2, _resProjects$data, _resPayRoll$data, _resPlaning$data, _resDE$data, _resItemOut$data, _resConfig$data;
           var res = yield axios__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/get-employee/").concat(id));
           var empDoc = ((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || null;
           setCurrentEmployeeDoc(empDoc);
@@ -3269,8 +3273,12 @@ function EmployeeViewAdminAll() {
               data: {
                 data: []
               }
+            })), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_50__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/projects")).catch(() => ({
+              data: {
+                data: []
+              }
             }))]),
-            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 8),
+            _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 9),
             resPayRoll = _yield$Promise$all2[0],
             resPlaning = _yield$Promise$all2[1],
             resDE = _yield$Promise$all2[2],
@@ -3278,7 +3286,21 @@ function EmployeeViewAdminAll() {
             resRuns = _yield$Promise$all2[4],
             resDamages = _yield$Promise$all2[5],
             resMixer = _yield$Promise$all2[6],
-            resConfig = _yield$Promise$all2[7];
+            resConfig = _yield$Promise$all2[7],
+            resProjects = _yield$Promise$all2[8];
+          var allProjects = Array.isArray((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) ? resProjects.data.data : [];
+          var empIdStr = String(id || '').trim();
+          var empCodeStr = String((empDoc === null || empDoc === void 0 ? void 0 : empDoc.employeeId) || '').trim();
+          var empNameLower = String(empNameStr || '').trim().toLowerCase();
+          setAssignedProjects(allProjects.filter(proj => {
+            var techs = Array.isArray(proj === null || proj === void 0 ? void 0 : proj.assignedTechnicians) ? proj.assignedTechnicians : [];
+            return techs.some(t => {
+              if (!t) return false;
+              var tId = String(t.employeeId || t._id || '').trim();
+              var tName = String(t.employeeName || '').trim().toLowerCase();
+              return empIdStr && tId === empIdStr || empCodeStr && tId === empCodeStr || empNameLower && tName === empNameLower;
+            });
+          }));
           var payRollData = Array.isArray((_resPayRoll$data = resPayRoll.data) === null || _resPayRoll$data === void 0 ? void 0 : _resPayRoll$data.data) ? resPayRoll.data.data : [];
           setPayRoll(payRollData.filter(row => {
             var _row$employeeName;
@@ -3351,20 +3373,20 @@ function EmployeeViewAdminAll() {
           total: 0
         };
       }
-      acc[projId].total += parseFloat(item.totalWorkDay || 0);
-      acc[projId].workD += parseFloat(item.workNumber || 0);
+      acc[projId].total = Number((acc[projId].total + parseFloat(item.totalWorkDay || 0)).toFixed(2));
+      acc[projId].workD = Number((acc[projId].workD + parseFloat(item.workNumber || 0)).toFixed(2));
     }
     return acc;
   }, {}) : {};
   var planingArray = planingObject ? Object.keys(planingObject).map(row => planingObject[row]) : [];
-  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
-    _useState20 = _slicedToArray(_useState19, 2),
-    images = _useState20[0],
-    setImages = _useState20[1];
-  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(null),
     _useState22 = _slicedToArray(_useState21, 2),
-    imagesURL = _useState22[0],
-    setImagesURL = _useState22[1];
+    images = _useState22[0],
+    setImages = _useState22[1];
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+    _useState24 = _slicedToArray(_useState23, 2),
+    imagesURL = _useState24[0],
+    setImagesURL = _useState24[1];
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var fetchImages = /*#__PURE__*/function () {
       var _ref12 = _asyncToGenerator(function* () {
@@ -3398,10 +3420,10 @@ function EmployeeViewAdminAll() {
     }();
     fetchImages();
   }, [employeeName]);
-  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
-    _useState24 = _slicedToArray(_useState23, 2),
-    show = _useState24[0],
-    setShow = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
+    _useState26 = _slicedToArray(_useState25, 2),
+    show = _useState26[0],
+    setShow = _useState26[1];
   var handleShow = e => {
     setShow(e);
   };
@@ -3413,22 +3435,22 @@ function EmployeeViewAdminAll() {
     setExpanded(isExpanded ? panel : false);
   };
   {/** Filter VIew Start */}
-  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
-    _useState26 = _slicedToArray(_useState25, 2),
-    show2 = _useState26[0],
-    setShow2 = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
+    _useState28 = _slicedToArray(_useState27, 2),
+    show2 = _useState28[0],
+    setShow2 = _useState28[1];
   var handleShow2 = e => {
     setShow2(e);
   };
   {/** search && Tab */}
-  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
-    _useState28 = _slicedToArray(_useState27, 2),
-    value = _useState28[0],
-    setValue = _useState28[1];
   var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
     _useState30 = _slicedToArray(_useState29, 2),
-    value2 = _useState30[0],
-    setValue2 = _useState30[1];
+    value = _useState30[0],
+    setValue = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(0),
+    _useState32 = _slicedToArray(_useState31, 2),
+    value2 = _useState32[0],
+    setValue2 = _useState32[1];
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var selectedIndex = employee.findIndex(row => row._id === id);
     if (selectedIndex !== -1) {
@@ -3441,10 +3463,10 @@ function EmployeeViewAdminAll() {
   var handleChange2 = (e, newValue) => {
     setValue2(newValue);
   };
-  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
-    _useState32 = _slicedToArray(_useState31, 2),
-    search = _useState32[0],
-    setSearch = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+    _useState34 = _slicedToArray(_useState33, 2),
+    search = _useState34[0],
+    setSearch = _useState34[1];
   var handleSearch = e => {
     var value = e.target.value;
     setSearch(value);
@@ -3468,26 +3490,26 @@ function EmployeeViewAdminAll() {
   {/** search && Tab End */}
   {/** Filter VIew End */}
   {/** Comments starts */}
-  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
-    _useState34 = _slicedToArray(_useState33, 2),
-    show1 = _useState34[0],
-    setShow1 = _useState34[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(1),
+    _useState36 = _slicedToArray(_useState35, 2),
+    show1 = _useState36[0],
+    setShow1 = _useState36[1];
   var handleShow1 = e => {
     setShow1(e);
     setAnchorEl(null);
   };
-  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
-    _useState36 = _slicedToArray(_useState35, 2),
-    reason = _useState36[0],
-    setReason = _useState36[1];
-  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(""),
     _useState38 = _slicedToArray(_useState37, 2),
-    Comments1 = _useState38[0],
-    setComments = _useState38[1];
+    reason = _useState38[0],
+    setReason = _useState38[1];
   var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
     _useState40 = _slicedToArray(_useState39, 2),
-    notification = _useState40[0],
-    setNotification = _useState40[1];
+    Comments1 = _useState40[0],
+    setComments = _useState40[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
+    _useState42 = _slicedToArray(_useState41, 2),
+    notification = _useState42[0],
+    setNotification = _useState42[1];
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref13 = _asyncToGenerator(function* () {
@@ -3519,26 +3541,26 @@ function EmployeeViewAdminAll() {
     reason
   };
   {/** Loading Start */}
-  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
-    _useState42 = _slicedToArray(_useState41, 2),
-    loading = _useState42[0],
-    setLoading = _useState42[1];
   var _useState43 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
     _useState44 = _slicedToArray(_useState43, 2),
-    loadingOpenModal = _useState44[0],
-    setLoadingOpenModal = _useState44[1];
+    loading = _useState44[0],
+    setLoading = _useState44[1];
   var _useState45 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
     _useState46 = _slicedToArray(_useState45, 2),
-    loadingOpenModalPicture = _useState46[0],
-    setLoadingOpenModalPicture = _useState46[1];
+    loadingOpenModal = _useState46[0],
+    setLoadingOpenModal = _useState46[1];
   var _useState47 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
     _useState48 = _slicedToArray(_useState47, 2),
-    loadingOpenModalDelete = _useState48[0],
-    setLoadingOpenModalDelete = _useState48[1];
+    loadingOpenModalPicture = _useState48[0],
+    setLoadingOpenModalPicture = _useState48[1];
   var _useState49 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
     _useState50 = _slicedToArray(_useState49, 2),
-    ErrorOpenModal = _useState50[0],
-    setErrorOpenModal = _useState50[1];
+    loadingOpenModalDelete = _useState50[0],
+    setLoadingOpenModalDelete = _useState50[1];
+  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    ErrorOpenModal = _useState52[0],
+    setErrorOpenModal = _useState52[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -3577,14 +3599,14 @@ function EmployeeViewAdminAll() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var _useState51 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
-    _useState52 = _slicedToArray(_useState51, 2),
-    uploadedImage = _useState52[0],
-    setUploadedImage = _useState52[1];
   var _useState53 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
     _useState54 = _slicedToArray(_useState53, 2),
-    uploadedImageURL = _useState54[0],
-    setUploadedImageURL = _useState54[1];
+    uploadedImage = _useState54[0],
+    setUploadedImage = _useState54[1];
+  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+    _useState56 = _slicedToArray(_useState55, 2),
+    uploadedImageURL = _useState56[0],
+    setUploadedImageURL = _useState56[1];
   function handleBase64(e) {
     var reader = new FileReader();
     reader.readAsDataURL(e.target.files[0]);
@@ -3694,17 +3716,17 @@ function EmployeeViewAdminAll() {
       amountUSD: row.amountUSD || 0
     });
   });
-  var _useState55 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
-    _useState56 = _slicedToArray(_useState55, 2),
-    selectOptions = _useState56[0],
-    setSelectOptions = _useState56[1];
-  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(() => {
+  var _useState57 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+    _useState58 = _slicedToArray(_useState57, 2),
+    selectOptions = _useState58[0],
+    setSelectOptions = _useState58[1];
+  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState58 = _slicedToArray(_useState57, 2),
-    startDate = _useState58[0],
-    setStartDate = _useState58[1];
+    _useState60 = _slicedToArray(_useState59, 2),
+    startDate = _useState60[0],
+    setStartDate = _useState60[1];
   var totalFC = 0;
   var totalUSD = 0;
   var filterTransanction = allTransaction === null || allTransaction === void 0 ? void 0 : allTransaction.filter(row => dayjs__WEBPACK_IMPORTED_MODULE_55___default()(row.month).format('MMMM/YYYY') === dayjs__WEBPACK_IMPORTED_MODULE_55___default()(startDate).format('MMMM/YYYY'));
@@ -3798,10 +3820,10 @@ function EmployeeViewAdminAll() {
       }
     }, "FC ".concat(parseFloat(totalFC || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + " ($".concat(parseFloat(totalUSD || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','), ")")));
   });
-  var _useState59 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
-    _useState60 = _slicedToArray(_useState59, 2),
-    search3 = _useState60[0],
-    setSearch3 = _useState60[1];
+  var _useState61 = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)(''),
+    _useState62 = _slicedToArray(_useState61, 2),
+    search3 = _useState62[0],
+    setSearch3 = _useState62[1];
   var handleSearch3 = e => {
     var value = e.target.value;
     setSearch3(value);
@@ -4205,7 +4227,7 @@ function EmployeeViewAdminAll() {
       align: "center"
     }, row.name), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
       align: "center"
-    }, row.workD), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+    }, Number(Number(row.workD || 0).toFixed(2))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
       align: "center"
     }, "$", row.dayPay), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
       align: "right"
@@ -4832,7 +4854,96 @@ function EmployeeViewAdminAll() {
         overflow: 'hidden',
         overflowY: 'auto'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+      sx: {
+        mb: 2.5
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      sx: {
+        fontWeight: 700,
+        color: '#202a5a',
+        mb: 1
+      }
+    }, "Assigned Projects (", assignedProjects.length, ")"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+      component: _mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
+      size: "small",
+      "aria-label": "assigned projects table"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_28__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+      sx: {
+        backgroundColor: '#f8fafc'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      }
+    }, "Project #"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      }
+    }, "Project Name"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      }
+    }, "Customer"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      },
+      align: "center"
+    }, "Status"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      },
+      align: "center"
+    }, "Visit Date"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      sx: {
+        fontWeight: 700
+      },
+      align: "center"
+    }, "Start Date"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A, null, assignedProjects.length === 0 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+      colSpan: 6,
+      align: "center",
+      sx: {
+        color: '#64748b',
+        py: 2
+      }
+    }, "No projects currently assigned to this technician.")) : assignedProjects.map(proj => {
+      var _proj$customerName, _proj$customerName2, _proj$customerName3;
+      var projCode = proj.projectNumber != null ? "P-".concat(String(proj.projectNumber).padStart(6, '0')) : 'P-';
+      var custLabel = typeof proj.customerName === 'string' ? proj.customerName : ((_proj$customerName = proj.customerName) === null || _proj$customerName === void 0 ? void 0 : _proj$customerName.customerName) || ((_proj$customerName2 = proj.customerName) === null || _proj$customerName2 === void 0 ? void 0 : _proj$customerName2.Customer) || ((_proj$customerName3 = proj.customerName) === null || _proj$customerName3 === void 0 ? void 0 : _proj$customerName3.name) || '-';
+      var stUpper = String(proj.status || '').trim().toUpperCase();
+      var stColor = stUpper === 'COMPLETED' ? '#15803d' : stUpper === 'ON-GOING' || stUpper === 'ONGOING' ? '#1d4ed8' : stUpper === 'STOPPED' ? '#b91c1c' : '#b45309';
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+        key: proj._id,
+        hover: true
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_54__/* .NavLink */ .k2, {
+        to: "/ProjectInfo/".concat(proj._id),
+        style: {
+          color: '#30368a',
+          fontWeight: 700,
+          textDecoration: 'none'
+        }
+      }, projCode)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, proj.projectName || '-'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, null, custLabel), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+        align: "center"
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", {
+        style: {
+          fontWeight: 700,
+          color: stColor
+        }
+      }, proj.status || 'Pending')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+        align: "center"
+      }, proj.visitDate ? dayjs__WEBPACK_IMPORTED_MODULE_55___default()(proj.visitDate).format('DD/MM/YYYY') : '-'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+        align: "center"
+      }, proj.startDate ? dayjs__WEBPACK_IMPORTED_MODULE_55___default()(proj.startDate).format('DD/MM/YYYY') : '-'));
+    }))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
+      variant: "subtitle1",
+      sx: {
+        fontWeight: 700,
+        color: '#202a5a',
+        mb: 1
+      }
+    }, "Planning & Work Days"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
       component: _mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
       "aria-label": "collapsible table"

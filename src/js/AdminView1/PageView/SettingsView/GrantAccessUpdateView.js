@@ -35,6 +35,7 @@ import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import { invalidateCache } from '../../../utils/apiCache';
 import { notifyWarning } from '../../../utils/nonBlockingDialog';
+import GrantAccessModulesTable from './GrantAccessModulesTable';
 
 const LightTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -161,6 +162,7 @@ function GrantAccessUpdateView() {
   const [posViewAllTerminals, setPosViewAllTerminals] = useState(false);
   const [manageBankAccounts, setManageBankAccounts] = useState(false);
   const [searchByImage, setSearchByImage] = useState(false);
+  const [viewAllTechReports, setViewAllTechReports] = useState(false);
   const [branchOptions, setBranchOptions] = useState([]);
   const memoBranchOptions = useMemo(() => (Array.isArray(branchOptions) ? branchOptions : []), [branchOptions]);
 
@@ -197,6 +199,7 @@ function GrantAccessUpdateView() {
         setPosViewAllTerminals(Boolean(res.data.data.posViewAllTerminals));
         setManageBankAccounts(Boolean(res.data.data.manageBankAccounts));
         setSearchByImage(Boolean(res.data.data.searchByImage));
+        setViewAllTechReports(Boolean(res.data.data.viewAllTechReports));
         let fetchedModules = Array.isArray(res.data.data.modules) ? [...res.data.data.modules] : [];
 
         
@@ -328,13 +331,19 @@ function GrantAccessUpdateView() {
         }
 
         // Apply sequential IDs so unnumbered older records get an ID for rendering
-                if (!fetchedModules.find(m => m.moduleName === 'Maintenance-Order')) {
+        if (!fetchedModules.find(m => m.moduleName === 'Maintenance-Order')) {
           fetchedModules.push({
             moduleName: 'Maintenance-Order',
             access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false }
           });
         }
-fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
+        if (!fetchedModules.find(m => m.moduleName === 'Marketing')) {
+          fetchedModules.push({
+            moduleName: 'Marketing',
+            access: { readM: false, createM: false, viewM: false, editM: false, deleteM: false }
+          });
+        }
+        fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
 
         setModules(fetchedModules);
       } catch (error) {
@@ -344,10 +353,30 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
     fetchData()
   }, [])
   const handleCheckBox = (i, type) => {
-    const updateModule = [...modules]
-    updateModule[i].access[type] = !updateModule[i].access[type]
-    setModules(updateModule)
+    const updateModule = modules.map((m, idx) =>
+      idx === i ? { ...m, access: { ...m.access, [type]: !m.access[type] } } : m
+    );
+    setModules(updateModule);
   }
+  const handleToggleSectionAll = (indices, checked) => {
+    const indexSet = new Set(indices);
+    setModules((prev) =>
+      prev.map((m, idx) =>
+        indexSet.has(idx)
+          ? {
+              ...m,
+              access: {
+                readM: checked,
+                createM: checked,
+                viewM: checked,
+                editM: checked,
+                deleteM: checked
+              }
+            }
+          : m
+      )
+    );
+  };
   const [loading, setLoading] = useState(false);
   const [loadingOpenModal, setLoadingOpenModal] = useState(false);
   const [ErrorOpenModal, setErrorOpenModal] = useState(false);
@@ -430,7 +459,8 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
       inspectionReport: derivedInspectionFlag,
       posViewAllTerminals,
       manageBankAccounts,
-      searchByImage
+      searchByImage,
+      viewAllTechReports
     };
     try {
       const res = await axios.put(`${ENDPOINT_URL}/update-grantAccess/${id}`, data)
@@ -532,80 +562,11 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                   />
                 </Grid>
                 <Grid item xs={12}>
-                  <table className='tableInfo10'>
-                    <tbody>
-                      {
-                        modules.map((row, i) => {
-                          const hiddenModules = ['Admin', 'User', 'Role', 'Item-Category', 'Stock', 'Asset', 'Account'];
-                          if (hiddenModules.includes(row.moduleName)) return null;
-                          return (
-                            <tr key={row.id}>
-                              <td>{row.id}</td>
-                              <td style={{ width: '300px' }}>
-                                {row.moduleName === 'Estimate' ? 'Quotation' : row.moduleName === 'Rate' ? 'Finance' : row.moduleName}
-                              </td>
-                              <td style={{ textAlign: 'center' }}>
-                                <FormControlLabel
-                                  control={
-                                    <Checkbox
-                                      checked={row.access.readM}
-                                      onChange={() => handleCheckBox(i, 'readM')}
-                                    />
-                                  }
-                                  label='read'
-                                />
-
-                              </td>
-                              <td style={{ textAlign: 'center' }}>
-                                <FormControlLabel
-                                  control={
-                                    <Checkbox
-                                      checked={row.access.createM}
-                                      onChange={() => handleCheckBox(i, 'createM')}
-                                    />
-                                  }
-                                  label='Create'
-                                />
-                              </td>
-                              <td style={{ textAlign: 'center' }}>
-                                <FormControlLabel
-                                  control={
-                                    <Checkbox
-                                      checked={row.access.viewM}
-                                      onChange={() => handleCheckBox(i, 'viewM')}
-                                    />
-                                  }
-                                  label='View'
-                                />
-                              </td>
-                              <td style={{ textAlign: 'center' }}>
-                                <FormControlLabel
-                                  control={
-                                    <Checkbox
-                                      checked={row.access.editM}
-                                      onChange={() => handleCheckBox(i, 'editM')}
-                                    />
-                                  }
-                                  label='Edit'
-                                />
-                              </td>
-                              <td style={{ textAlign: 'center' }}>
-                                <FormControlLabel
-                                  control={
-                                    <Checkbox
-                                      checked={row.access.deleteM}
-                                      onChange={() => handleCheckBox(i, 'deleteM')}
-                                    />
-                                  }
-                                  label='Delete'
-                                />
-                              </td>
-                            </tr>
-                          );
-                        })
-                      }
-                    </tbody>
-                  </table>
+                  <GrantAccessModulesTable
+                    modules={modules}
+                    onToggleAccess={handleCheckBox}
+                    onToggleSectionAll={handleToggleSectionAll}
+                  />
                 </Grid>
                 <Grid item xs={12}>
                   <Box sx={{ border: branchesError ? '1px solid #d32f2f' : '1px solid #ccc', padding: 2, borderRadius: 1, mt: 2 }}>
@@ -742,6 +703,17 @@ fetchedModules = fetchedModules.map((m, index) => ({ ...m, id: index + 1 }));
                             />
                           }
                           label={`Sign & Stamp Invoice: ${invoiceSignStamp ? 'Granted' : 'Denied'}`}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6} md={3}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={viewAllTechReports}
+                              onChange={(e) => setViewAllTechReports(e.target.checked)}
+                            />
+                          }
+                          label={`View All Tech Reports (Inspection & Daily Reports): ${viewAllTechReports ? 'Granted' : 'Denied'}`}
                         />
                       </Grid>
                     </Grid>

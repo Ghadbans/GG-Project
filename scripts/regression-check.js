@@ -1433,9 +1433,11 @@ async function runTests() {
       appSrc.includes("path='rate'"),
       'MobileDrawer & MobileLayout display Finance and App.js preserves /RateViewAdmin + /rate routes'
     );
+    const gaTableSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessModulesTable.js'), 'utf8');
     assert(
-      gaFormSrc.includes("row.moduleName === 'Rate' ? 'Finance'") &&
-      gaUpdSrc.includes("row.moduleName === 'Rate' ? 'Finance'"),
+      gaFormSrc.includes('GrantAccessModulesTable') &&
+      gaUpdSrc.includes('GrantAccessModulesTable') &&
+      gaTableSrc.includes("if (moduleName === 'Rate') return 'Finance';"),
       'GrantAccessFormView & GrantAccessUpdateView display Finance while preserving DB moduleName Rate'
     );
 
@@ -5570,6 +5572,68 @@ async function runTests() {
         mobDrawerSrc230.includes('primary="Parts Catalog"') &&
         !mobDrawerSrc230.includes('Parts Catalog (Read-Only)'),
       'SideMaintenanceMenu.js & MobileDrawer.js render unclipped "Parts Catalog" label'
+    );
+  }
+
+  // Group 2cb: Rule 231 — Per-Technician Report Isolation, Grouped Grant Access UI & Multi-Technician Projects
+  console.log('\n[Group 2cb: Rule 231 — Tech Report Isolation, Grouped Grant Access & Multi-Technician Projects]');
+  {
+    const ownershipUtils = require('../server/utils/techReportOwnershipUtils');
+    const grantSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/grantAccessSchema.js'), 'utf8');
+    const irRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/inspectionReportRoutes.js'), 'utf8');
+    const tdrRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/technicianDailyReportRoutes.js'), 'utf8');
+    const grantTableSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessModulesTable.js'), 'utf8');
+    const projSchemaSrc = fs.readFileSync(path.join(__dirname, '../server/model/projectSchema.js'), 'utf8');
+    const projRouteSrc = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+    const zaynSrc231 = fs.readFileSync(path.join(__dirname, '../server/routes/zaynBridgeRoutes.js'), 'utf8');
+    const empAllSrc231 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/EmployeeView/EmployeeViewAdminAll.js'), 'utf8');
+
+    // 1. Tech Report ownership helper & viewAllTechReports override
+    const techUserA = { _id: '65f000000000000000000001', employeeName: 'Tech A', role: 'User' };
+    const techUserB = { _id: '65f000000000000000000002', employeeName: 'Tech B', role: 'User' };
+    const adminUser = { _id: '65f000000000000000000003', employeeName: 'Manager', role: 'Admin' };
+    const sampleIR = { createdBy: 'Tech A', createdByUserId: '65f000000000000000000001' };
+    const sampleTDR = { technicianName: 'Tech A', technicianId: '65f000000000000000000001' };
+
+    assert(
+      !ownershipUtils.canViewAllTechReports(techUserA, { viewAllTechReports: false }) &&
+        ownershipUtils.canViewAllTechReports(techUserA, { viewAllTechReports: true }) &&
+        ownershipUtils.canViewAllTechReports(adminUser, null) &&
+        ownershipUtils.isInspectionReportOwner(sampleIR, techUserA) &&
+        !ownershipUtils.isInspectionReportOwner(sampleIR, techUserB) &&
+        ownershipUtils.isTdrReportOwner(sampleTDR, techUserA) &&
+        !ownershipUtils.isTdrReportOwner(sampleTDR, techUserB),
+      'techReportOwnershipUtils enforces strict per-technician ownership and honors viewAllTechReports & Admin/CEO override'
+    );
+
+    assert(
+      grantSchemaSrc.includes('viewAllTechReports') &&
+        irRouteSrc.includes('TECH_REPORT_OWNERSHIP_FORBIDDEN') &&
+        tdrRouteSrc.includes('TECH_REPORT_OWNERSHIP_FORBIDDEN'),
+      'GrantAccess schema + Inspection & Daily Report routes enforce HTTP 403 TECH_REPORT_OWNERSHIP_FORBIDDEN'
+    );
+
+    // 2. Grant Access grouped into 6 sidebar sections with Select All
+    assert(
+      grantTableSrc.includes('SALES & CLIENTS') &&
+        grantTableSrc.includes('INVENTORY & PRODUCTION') &&
+        grantTableSrc.includes('OPERATIONS & FIELD') &&
+        grantTableSrc.includes('FINANCE & ACCOUNTING') &&
+        grantTableSrc.includes('HR & WORKFORCE') &&
+        grantTableSrc.includes('ADMIN & SETTINGS') &&
+        grantTableSrc.includes('Select All'),
+      'GrantAccessModulesTable renders all 6 sidebar-aligned sections with per-section Select All toggles'
+    );
+
+    // 3. Multi-technician assignment on Projects, Zayn Bridge & Employee PLANING tab + DAY WORK rounding
+    assert(
+      projSchemaSrc.includes('assignedTechnicians') &&
+        projRouteSrc.includes('/projects/:id/assign-technicians') &&
+        zaynSrc231.includes('assignedProjects') &&
+        zaynSrc231.includes("router.get('/projects'") &&
+        empAllSrc231.includes('Assigned Projects') &&
+        empAllSrc231.includes('Number(Number(row.workD || 0).toFixed(2))'),
+      'Projects support multi-technician assignment linked to Zayn Bridge (global-gate-sarl) and Employee PLANING tab with clean DAY WORK rounding'
     );
   }
 

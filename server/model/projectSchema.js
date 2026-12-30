@@ -86,6 +86,15 @@ const projectSchema = new Schema(
       type: Boolean,
       default: false
     },
+    assignedTechnicians: {
+      type: [
+        {
+          employeeId: { type: String, trim: true, default: '' },
+          employeeName: { type: String, trim: true, default: '' }
+        }
+      ],
+      default: []
+    },
     branchId: { type: String, default: 'HQ' }
   },
   {
@@ -97,4 +106,5 @@ const projectSchema = new Schema(
 projectSchema.index({ tenantId: 1, branchId: 1, projectNumber: 1 }, { unique: true });
 projectSchema.index({ tenantId: 1, branchId: 1, projectName: 1 }, { unique: true });
 projectSchema.index({ projectNumber: -1 });
+projectSchema.index({ tenantId: 1, 'assignedTechnicians.employeeId': 1 });
 module.exports = mongoose.model("projectSchema", projectSchema);

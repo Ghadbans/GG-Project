@@ -24,6 +24,7 @@ const grantAccessSchema = new Schema(
     posViewAllTerminals: { type: Boolean, default: false },
     manageBankAccounts: { type: Boolean, default: false },
     searchByImage: { type: Boolean, default: false },
+    viewAllTechReports: { type: Boolean, default: false },
     branchId: { type: String, default: 'HQ' },
   },
   {

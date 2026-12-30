@@ -173,7 +173,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .Ay
   };
 });
 function InspectionReportView() {
-  var _user$data3, _user$data4, _user$data5, _user$data6;
+  var _user$data3, _user$data4, _user$data7, _user$data8;
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_2__/* .useNavigate */ .Zp)();
   var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_52__/* .useIsMobile */ .al)();
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_47__/* .useDispatch */ .wA)();
@@ -287,7 +287,21 @@ function InspectionReportView() {
           params
         });
         if (res.data && res.data.success) {
-          setReports(res.data.data || []);
+          var rawList = Array.isArray(res.data.data) ? res.data.data : [];
+          if (irPerms.canViewAll) {
+            setReports(rawList);
+          } else {
+            var _user$data5, _user$data6;
+            var myId = String((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.id) || localStorage.getItem('user') || '').trim();
+            var myNameLower = String((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || '').trim().toLowerCase();
+            setReports(rawList.filter(r => {
+              if (!r) return false;
+              if (myId && r.createdByUserId && String(r.createdByUserId).trim() === myId) return true;
+              if (myNameLower && String(r.createdBy || '').trim().toLowerCase() === myNameLower) return true;
+              if (myNameLower && String(r.preparedBy || '').trim().toLowerCase() === myNameLower) return true;
+              return false;
+            }));
+          }
         }
       } catch (err) {
         console.error('Error fetching inspection reports:', err);
@@ -300,8 +314,9 @@ function InspectionReportView() {
     };
   }();
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!accessLoaded) return;
     fetchReports();
-  }, [statusFilter]);
+  }, [statusFilter, accessLoaded, irPerms.canViewAll]);
   var handleSearchSubmit = e => {
     e.preventDefault();
     fetchReports();
@@ -696,8 +711,8 @@ function InspectionReportView() {
       fontWeight: 600
     }
   }, "Technical Inspection Reports"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, {
-    name: (user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '',
-    role: (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.role) || ''
+    name: (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || '',
+    role: (user === null || user === void 0 || (_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.role) || ''
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
@@ -760,7 +775,21 @@ function InspectionReportView() {
     sx: {
       color: '#64748b'
     }
-  }, "Engineering surveys, diagnostic root causes, and remediation action plans")), irPerms.canCreate && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
+  }, "Engineering surveys, diagnostic root causes, and remediation action plans")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5
+    }
+  }, accessLoaded && !irPerms.canViewAll && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
+    label: "My Reports Only",
+    size: "small",
+    sx: {
+      bgcolor: '#fef3c7',
+      color: '#92400e',
+      fontWeight: 700
+    }
+  }), irPerms.canCreate && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
     variant: "contained",
     component: react_router_dom__WEBPACK_IMPORTED_MODULE_1__/* .NavLink */ .k2,
     to: "/InspectionReportForm",
@@ -775,7 +804,7 @@ function InspectionReportView() {
       px: 3,
       py: 1
     }
-  }, "New Inspection Report")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+  }, "New Inspection Report"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       p: 2,
       mb: 3,

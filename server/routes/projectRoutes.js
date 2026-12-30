@@ -128,6 +128,29 @@ function isValidCustomer(customerName) {
   return false;
 }
 
+function sanitizeAssignedTechnicians(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const result = [];
+  for (const item of rawList) {
+    if (!item) continue;
+    let employeeId = '';
+    let employeeName = '';
+    if (typeof item === 'string') {
+      employeeName = item.trim();
+    } else if (typeof item === 'object') {
+      employeeId = String(item.employeeId || item._id || item.id || '').trim();
+      employeeName = String(item.employeeName || item.name || '').trim();
+    }
+    if (!employeeId && !employeeName) continue;
+    const dedupeKey = employeeId ? `id:${employeeId}` : `name:${employeeName.toLowerCase()}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    result.push({ employeeId, employeeName });
+  }
+  return result;
+}
+
 // Create projects
 Route.route("/create-projects").post(async (req, res, next) => {
    const { customerName, projectName, status, phase, description, startDate, visitDate, projectNumber, Create, budget, ReferenceName, ReferenceName2 } = req.body;
@@ -155,6 +178,9 @@ Route.route("/create-projects").post(async (req, res, next) => {
     if (ReferenceName2 !== undefined) createPayload.ReferenceName2 = ReferenceName2;
     if (req.body.includeLetter !== undefined) createPayload.includeLetter = Boolean(req.body.includeLetter);
     if (req.body.attachedLetter !== undefined) createPayload.attachedLetter = typeof req.body.attachedLetter === 'string' ? req.body.attachedLetter.trim() : '';
+    if (req.body.assignedTechnicians !== undefined) {
+      createPayload.assignedTechnicians = sanitizeAssignedTechnicians(req.body.assignedTechnicians);
+    }
 
     const result = await projectSchema.create(createPayload);
     res.json({ data: result, message: "Data successfully added.", status: 200 });
@@ -186,6 +212,9 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
   if ('customerName' in updatePayload && !isValidCustomer(updatePayload.customerName)) {
     delete updatePayload.customerName;
   }
+  if ('assignedTechnicians' in updatePayload) {
+    updatePayload.assignedTechnicians = sanitizeAssignedTechnicians(updatePayload.assignedTechnicians);
+  }
   const { projectName, status, description } = updatePayload;
   try {
     const result = await projectSchema.findByIdAndUpdate(req.params.id, {
@@ -211,6 +240,31 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
     });
   } catch (error) {
     return next(error);
+  }
+});
+
+Route.route("/projects/:id/assign-technicians").patch(async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ success: false, error: "Invalid Project ID." });
+    }
+    const cleanTechnicians = sanitizeAssignedTechnicians(req.body?.assignedTechnicians);
+    const updated = await projectSchema.findByIdAndUpdate(
+      id,
+      { $set: { assignedTechnicians: cleanTechnicians } },
+      { new: true }
+    ).lean();
+    if (!updated) {
+      return res.status(404).json({ success: false, error: "Project not found." });
+    }
+    return res.json({
+      success: true,
+      data: updated,
+      msg: "Assigned technicians updated successfully."
+    });
+  } catch (err) {
+    return next(err);
   }
 });
 
@@ -298,7 +352,8 @@ Route.route("/project-Information").get(async (req, res) => {
           { notes: regex },
           { 'phase.phaseName': regex },
           { 'phase.name': regex },
-          { 'phase.description': regex }
+          { 'phase.description': regex },
+          { 'assignedTechnicians.employeeName': regex }
         ];
 
         const numClean = search.trim().replace(/^[Pp](?:[Rr][Jj])?[-_\s]*/, '');

@@ -334,13 +334,33 @@ export function canAccessMarketing(user, grantAccess = {}) {
  * - Backward-compatible fallback ONLY when the `Inspection-Report` module row has not yet been saved:
  *   falls back to legacy `grantAccessDoc.inspectionReport === true` or full-access roles (CEO / ADMIN).
  */
+/**
+ * Rule 231: Resolve whether the current user can view ALL technicians' reports
+ * (Inspection Reports & Technician Daily Reports).
+ * - SuperAdmin, master account 'GG', ADMIN, and CEO always have full visibility.
+ * - Any other user requires `grantAccessDoc.viewAllTechReports === true`.
+ */
+export function canViewAllTechReports(user, grantAccessDoc = null) {
+  if (!user) return false;
+  if (Boolean(user.isSuperAdmin || user.data?.isSuperAdmin)) return true;
+  const userName = String(user.userName || user.employeeName || user.data?.userName || '').trim();
+  if (userName === 'GG') return true;
+  const roleUpper = String(user.role || user.data?.role || '').trim().toUpperCase();
+  if (roleUpper === 'ADMIN' || roleUpper === 'CEO') return true;
+  if (grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.viewAllTechReports === true) {
+    return true;
+  }
+  return false;
+}
+
 export function getInspectionReportPermissions(user, grantAccessDoc = null) {
   if (!user) {
-    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false, canViewAll: false };
   }
+  const canViewAll = canViewAllTechReports(user, grantAccessDoc);
   const userName = user.userName || user.data?.userName || '';
   if (userName === 'GG') {
-    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true };
+    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true, canViewAll: true };
   }
 
   const modulesList = Array.isArray(grantAccessDoc)
@@ -357,7 +377,8 @@ export function getInspectionReportPermissions(user, grantAccessDoc = null) {
       canCreate: Boolean(irMod.access.createM),
       canView: Boolean(irMod.access.viewM),
       canEdit: Boolean(irMod.access.editM),
-      canDelete: Boolean(irMod.access.deleteM)
+      canDelete: Boolean(irMod.access.deleteM),
+      canViewAll
     };
   }
 
@@ -370,7 +391,8 @@ export function getInspectionReportPermissions(user, grantAccessDoc = null) {
     canCreate: fallbackAllow,
     canView: fallbackAllow,
     canEdit: fallbackAllow,
-    canDelete: fallbackAllow
+    canDelete: fallbackAllow,
+    canViewAll
   };
 }
 
@@ -381,11 +403,12 @@ export function getInspectionReportPermissions(user, grantAccessDoc = null) {
  */
 export function getTechnicianDailyReportPermissions(user, grantAccessDoc = null) {
   if (!user) {
-    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+    return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false, canViewAll: false };
   }
+  const canViewAll = canViewAllTechReports(user, grantAccessDoc);
   const userName = user.userName || user.data?.userName || '';
   if (userName === 'GG') {
-    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true };
+    return { canRead: true, canCreate: true, canView: true, canEdit: true, canDelete: true, canViewAll: true };
   }
 
   const modulesList = Array.isArray(grantAccessDoc)
@@ -402,11 +425,12 @@ export function getTechnicianDailyReportPermissions(user, grantAccessDoc = null)
       canCreate: Boolean(tdrMod.access.createM),
       canView: Boolean(tdrMod.access.viewM),
       canEdit: Boolean(tdrMod.access.editM),
-      canDelete: Boolean(tdrMod.access.deleteM)
+      canDelete: Boolean(tdrMod.access.deleteM),
+      canViewAll
     };
   }
 
-  return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false };
+  return { canRead: false, canCreate: false, canView: false, canEdit: false, canDelete: false, canViewAll };
 }
 
 /**

@@ -9,6 +9,11 @@ const invoiceSchema = require('../model/invoiceSchema');
 const { isValidObjectId, toSafeObjectId, cleanParamString } = require('../utils/objectIdUtils');
 const { getAuthorizedBranchFilter } = require('../Middleware/auth');
 const {
+  canViewAllTechReports,
+  buildTdrOwnershipFilter,
+  isTdrReportOwner
+} = require('../utils/techReportOwnershipUtils');
+const {
   offloadSingleBase64Image,
   deletePhotosByFilenames
 } = require('../utils/inspectionPhotoStorage');
@@ -80,6 +85,7 @@ function mergeFilters(...filters) {
 }
 
 function isElevatedAdmin(user = {}) {
+  if (user.isSuperAdmin === true) return true;
   const userName = String(user.employeeName || user.userName || '').trim();
   if (userName === 'GG') return true;
   const roleUpper = String(user.role || '').trim().toUpperCase();
@@ -228,7 +234,10 @@ function requireTdrPermission(action) {
     try {
       const u = req.user || {};
       const userName = String(u.employeeName || u.userName || '').trim();
-      if (userName === 'GG') return next();
+      if (userName === 'GG' || u.isSuperAdmin === true) {
+        req.canViewAllTechReports = true;
+        return next();
+      }
 
       const uid = String(u.userId || u._id || u.id || '').trim();
       const orClauses = [];
@@ -242,6 +251,9 @@ function requireTdrPermission(action) {
       const grantDoc = orClauses.length > 0
         ? await grantAccessSchema.findOne({ $or: orClauses }).lean()
         : null;
+
+      req.grantAccessDoc = grantDoc;
+      req.canViewAllTechReports = canViewAllTechReports(u, grantDoc);
 
       const modules = Array.isArray(grantDoc?.modules) ? grantDoc.modules : [];
       const tdrMod = modules.find(
@@ -325,11 +337,11 @@ router.get('/active-jobs', requireTdrPermission('active-jobs'), async (req, res,
   try {
     const rawBranch = cleanParamString(req.query.branch || req.query.branchId);
     const branchFilter = buildParentBranchFilter(req, rawBranch);
-    const elevated = isElevatedAdmin(req.user);
+    const canViewAll = Boolean(req.canViewAllTechReports || isElevatedAdmin(req.user));
     const loggedInTechName = String(req.user?.employeeName || req.user?.userName || '').trim();
     const requestedTechName = cleanParamString(req.query.technicianName);
-    const targetTechName = elevated ? requestedTechName : loggedInTechName;
-    const restrictMaintenanceToTech = !elevated || Boolean(requestedTechName);
+    const targetTechName = canViewAll ? requestedTechName : loggedInTechName;
+    const restrictMaintenanceToTech = !canViewAll || Boolean(requestedTechName);
 
     const maintQuery = mergeFilters(branchFilter, {
       Converted: { $nin: [true, 'true'] },
@@ -429,12 +441,14 @@ router.get('/', requireTdrPermission('read'), async (req, res, next) => {
       if (Object.keys(range).length > 0) baseQuery.reportDate = range;
     }
 
-    const safeTechId = toSafeObjectId(technicianId);
-    if (safeTechId) {
-      baseQuery.technicianId = safeTechId;
-    } else if (cleanParamString(technicianName)) {
-      const escaped = cleanParamString(technicianName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      baseQuery.technicianName = { $regex: escaped, $options: 'i' };
+    if (req.canViewAllTechReports) {
+      const safeTechId = toSafeObjectId(technicianId);
+      if (safeTechId) {
+        baseQuery.technicianId = safeTechId;
+      } else if (cleanParamString(technicianName)) {
+        const escaped = cleanParamString(technicianName).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        baseQuery.technicianName = { $regex: escaped, $options: 'i' };
+      }
     }
 
     const cleanLinkedModule = cleanParamString(linkedModule).toLowerCase();
@@ -469,7 +483,8 @@ router.get('/', requireTdrPermission('read'), async (req, res, next) => {
       ];
     }
 
-    const query = mergeFilters(baseQuery, branchFilter);
+    const ownershipFilter = req.canViewAllTechReports ? {} : buildTdrOwnershipFilter(req.user);
+    const query = mergeFilters(baseQuery, branchFilter, ownershipFilter);
     const pageNum = Math.max(1, Number(page) || 1);
     const limitNum = Math.min(200, Math.max(1, Number(limit) || 50));
     const skip = (pageNum - 1) * limitNum;
@@ -510,6 +525,13 @@ router.get('/:id', requireTdrPermission('view'), async (req, res, next) => {
     const report = await TechnicianDailyReport.findOne(mergeFilters({ _id: id }, branchFilter)).lean();
     if (!report) {
       return res.status(404).json({ success: false, error: 'Technician daily report not found' });
+    }
+    if (!req.canViewAllTechReports && !isTdrReportOwner(report, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only view your own daily reports.'
+      });
     }
     return res.json({ success: true, data: report });
   } catch (err) {
@@ -569,7 +591,9 @@ router.post('/', requireTdrPermission('create'), async (req, res, next) => {
           technicianId: finalTechId,
           technicianName: finalTechName,
           entries: sanitized.entries,
-          createdBy: loggedInName || 'GG'
+          createdBy: loggedInName || 'GG',
+          createdByUserId: loggedInId,
+          createdByEmployeeId: String(req.user?.employeeRecordId || req.user?.employeeId || '').trim()
         });
         break;
       } catch (createErr) {
@@ -602,6 +626,13 @@ router.put('/:id', requireTdrPermission('edit'), async (req, res, next) => {
     const existing = await TechnicianDailyReport.findOne(mergeFilters({ _id: id }, branchFilter)).lean();
     if (!existing) {
       return res.status(404).json({ success: false, error: 'Technician daily report not found' });
+    }
+    if (!req.canViewAllTechReports && !isTdrReportOwner(existing, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only edit your own daily reports.'
+      });
     }
 
     const previousPhotos = extractTdrPhotoFilenames(existing);
@@ -679,6 +710,13 @@ router.delete('/:id', requireTdrPermission('delete'), async (req, res, next) => 
     const existing = await TechnicianDailyReport.findOne(mergeFilters({ _id: id }, branchFilter)).lean();
     if (!existing) {
       return res.status(404).json({ success: false, error: 'Technician daily report not found' });
+    }
+    if (!req.canViewAllTechReports && !isTdrReportOwner(existing, req.user)) {
+      return res.status(403).json({
+        success: false,
+        code: 'TECH_REPORT_OWNERSHIP_FORBIDDEN',
+        error: 'Access denied: you can only delete your own daily reports.'
+      });
     }
 
     await TechnicianDailyReport.findByIdAndDelete(id);

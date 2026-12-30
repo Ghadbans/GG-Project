@@ -6,6 +6,7 @@ const router = express.Router();
 const Customer = require('../model/Model');
 const Employee = require('../model/employeeSchema');
 const Maintenance = require('../model/maintenanceSchema');
+const Project = require('../model/projectSchema');
 const Quotation = require('../model/quotationSchema');
 const Invoice = require('../model/invoiceSchema');
 const DeliveryNote = require('../model/deliveryNoteSchema');
@@ -165,6 +166,36 @@ function sanitizeMaintenanceForTechnician(m) {
   };
 }
 
+function sanitizeProjectForZayn(p) {
+  const rawCust = p.customerName;
+  const customerName = typeof rawCust === 'string'
+    ? rawCust
+    : (rawCust?.Customer || rawCust?.customerName || rawCust?.companyName || '');
+
+  const assignedTechnicians = Array.isArray(p.assignedTechnicians)
+    ? p.assignedTechnicians
+        .filter((t) => t && (t.employeeId || t.employeeName))
+        .map((t) => ({
+          employeeId: String(t.employeeId || '').trim(),
+          employeeName: String(t.employeeName || '').trim()
+        }))
+    : [];
+
+  return {
+    projectId: String(p._id || ''),
+    projectNumber: p.projectNumber,
+    projectCode: p.projectNumber != null ? `P-${String(p.projectNumber).padStart(6, '0')}` : '',
+    projectName: p.projectName || '',
+    status: p.status || '',
+    customerName,
+    visitDate: p.visitDate || null,
+    startDate: p.startDate || null,
+    description: p.description || '',
+    branchId: p.branchId || 'HQ',
+    assignedTechnicians
+  };
+}
+
 // 1. Send approved reply or official PDF out via +243 827 722 222
 router.post('/send-message', verifyZaynSecret, async (req, res) => {
   try {
@@ -211,13 +242,22 @@ router.get('/verify-sender', verifyZaynSecret, async (req, res) => {
       const isTechnician = /tech|maint/i.test(roleText);
 
       let maintenanceOrders = [];
+      let assignedProjects = [];
       if (isTechnician) {
         const techMatchers = [];
+        const projTechMatchers = [];
         if (matchedEmployee.employeeName) {
-          techMatchers.push({ technicianAssign: new RegExp(`^${escapeRegex(matchedEmployee.employeeName.trim())}$`, 'i') });
+          const exactNameRegex = new RegExp(`^${escapeRegex(matchedEmployee.employeeName.trim())}$`, 'i');
+          techMatchers.push({ technicianAssign: exactNameRegex });
+          projTechMatchers.push({ 'assignedTechnicians.employeeName': exactNameRegex });
         }
         if (matchedEmployee.employeeId) {
-          techMatchers.push({ technicianAssign: new RegExp(`^${escapeRegex(matchedEmployee.employeeId.trim())}$`, 'i') });
+          const exactEmpIdRegex = new RegExp(`^${escapeRegex(matchedEmployee.employeeId.trim())}$`, 'i');
+          techMatchers.push({ technicianAssign: exactEmpIdRegex });
+          projTechMatchers.push({ 'assignedTechnicians.employeeId': String(matchedEmployee.employeeId).trim() });
+        }
+        if (matchedEmployee._id) {
+          projTechMatchers.push({ 'assignedTechnicians.employeeId': String(matchedEmployee._id) });
         }
         if (techMatchers.length > 0) {
           const orders = await Maintenance.find({
@@ -226,6 +266,17 @@ router.get('/verify-sender', verifyZaynSecret, async (req, res) => {
           }).sort({ serviceDate: -1 }).lean();
 
           maintenanceOrders = orders.map(sanitizeMaintenanceForTechnician);
+        }
+        if (projTechMatchers.length > 0) {
+          const projs = await Project.find({
+            $or: projTechMatchers,
+            status: { $regex: /^(on-going|ongoing|pending)$/i }
+          })
+            .select('_id projectNumber projectName status customerName visitDate startDate description branchId assignedTechnicians')
+            .sort({ projectNumber: -1 })
+            .lean();
+
+          assignedProjects = projs.map(sanitizeProjectForZayn);
         }
       }
 
@@ -239,7 +290,8 @@ router.get('/verify-sender', verifyZaynSecret, async (req, res) => {
         department: matchedEmployee.department,
         status: matchedEmployee.status,
         isTechnician,
-        maintenanceOrders
+        maintenanceOrders,
+        assignedProjects
       });
     }
 
@@ -472,6 +524,46 @@ router.post('/maintenance-update', verifyZaynSecret, async (req, res) => {
     });
   } catch (err) {
     console.error('[ZaynBridge] maintenance-update error:', err.message);
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// 4. List Projects with Assigned Technicians (Global Gate SARL only via enforceZaynPrimaryTenant)
+router.get('/projects', verifyZaynSecret, async (req, res) => {
+  try {
+    const { employeeId, employeeName, status } = req.query || {};
+    const filter = {};
+
+    if (status && String(status).trim().toUpperCase() !== 'ALL') {
+      filter.status = new RegExp(`^${escapeRegex(String(status).trim())}$`, 'i');
+    } else {
+      filter.status = { $regex: /^(on-going|ongoing|pending)$/i };
+    }
+
+    const techOr = [];
+    if (employeeId && String(employeeId).trim()) {
+      techOr.push({ 'assignedTechnicians.employeeId': String(employeeId).trim() });
+    }
+    if (employeeName && String(employeeName).trim()) {
+      techOr.push({ 'assignedTechnicians.employeeName': new RegExp(`^${escapeRegex(String(employeeName).trim())}$`, 'i') });
+    }
+    if (techOr.length > 0) {
+      filter.$or = techOr;
+    }
+
+    const projects = await Project.find(filter)
+      .select('_id projectNumber projectName status customerName visitDate startDate description branchId assignedTechnicians')
+      .sort({ projectNumber: -1 })
+      .limit(200)
+      .lean();
+
+    return res.json({
+      success: true,
+      count: projects.length,
+      projects: projects.map(sanitizeProjectForZayn)
+    });
+  } catch (err) {
+    console.error('[ZaynBridge] projects error:', err.message);
     return res.status(500).json({ success: false, error: err.message });
   }
 });
