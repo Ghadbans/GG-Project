@@ -12,6 +12,50 @@ const DeliveryNote = require('../model/deliveryNoteSchema');
 const Notification = require('../model/notificationSchema');
 const { toSafeObjectId } = require('../utils/objectIdUtils');
 const { sendZaynMessage, normalizePhoneNumber } = require('../services/cloudWhatsAppService');
+const {
+  DEFAULT_TENANT_ID,
+  normalizeTenantId,
+  getCurrentTenantId,
+  runWithTenant,
+} = require('../utils/tenantContext');
+
+/**
+ * Rule 228: Zayn AI Bridge is locked exclusively to the primary Global Gate SARL tenant (`global-gate-sarl`).
+ * Any request carrying or resolving to a different tenantId is immediately rejected with HTTP 403.
+ */
+function enforceZaynPrimaryTenant(req, res, next) {
+  const candidates = [
+    req.headers?.['x-tenant-id'],
+    req.query?.tenantId,
+    req.body?.tenantId,
+    req.tenantId,
+    req.user?.tenantId,
+  ].filter((v) => v !== undefined && v !== null && String(v).trim() !== '');
+
+  for (const raw of candidates) {
+    if (normalizeTenantId(raw) !== DEFAULT_TENANT_ID) {
+      return res.status(403).json({
+        success: false,
+        code: 'ZAYN_PRIMARY_TENANT_ONLY',
+        error: `Forbidden: Zayn AI integration is restricted exclusively to ${DEFAULT_TENANT_ID}.`,
+      });
+    }
+  }
+
+  const activeCtxTenant = getCurrentTenantId();
+  if (activeCtxTenant && normalizeTenantId(activeCtxTenant) !== DEFAULT_TENANT_ID) {
+    return res.status(403).json({
+      success: false,
+      code: 'ZAYN_PRIMARY_TENANT_ONLY',
+      error: `Forbidden: Zayn AI integration is restricted exclusively to ${DEFAULT_TENANT_ID}.`,
+    });
+  }
+
+  req.tenantId = DEFAULT_TENANT_ID;
+  return runWithTenant({ tenantId: DEFAULT_TENANT_ID, isSuperAdmin: false, bypassTenant: false }, () => next());
+}
+
+router.use(enforceZaynPrimaryTenant);
 
 function safeEqual(a, b) {
   const ba = Buffer.from(String(a || ''));
@@ -432,4 +476,5 @@ router.post('/maintenance-update', verifyZaynSecret, async (req, res) => {
   }
 });
 
+router.enforceZaynPrimaryTenant = enforceZaynPrimaryTenant;
 module.exports = router;

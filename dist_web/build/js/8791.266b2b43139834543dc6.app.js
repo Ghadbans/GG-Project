@@ -2541,14 +2541,6 @@ function CurrencyConfigManager() {
       })
     }));
   };
-  var applyPreset = preset => {
-    setForm(CurrencyConfigManager_objectSpread(CurrencyConfigManager_objectSpread({}, preset.config), {}, {
-      primary: CurrencyConfigManager_objectSpread({}, preset.config.primary),
-      secondary: CurrencyConfigManager_objectSpread({}, preset.config.secondary),
-      rateLabels: CurrencyConfigManager_objectSpread({}, preset.config.rateLabels)
-    }));
-    react_toastify_esm/* toast */.oR.info("Applied ".concat(preset.label, " preset. Click Save Currency Settings to apply."));
-  };
   var handleSave = /*#__PURE__*/function () {
     var _ref = CurrencyConfigManager_asyncToGenerator(function* () {
       setSaving(true);
@@ -2617,29 +2609,7 @@ function CurrencyConfigManager() {
       variant: "body2",
       fontWeight: 600
     }, "Enable Dual Currency")
-  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 0.75,
-      mb: 2
-    }
-  }, currencyUtils/* CURRENCY_PRESETS */.l6.map(preset => /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    key: preset.id,
-    size: "small",
-    label: preset.label,
-    variant: "outlined",
-    onClick: () => applyPreset(preset),
-    sx: {
-      fontWeight: 600,
-      borderColor: '#cbd5e1',
-      '&:hover': {
-        bgcolor: '#eef2ff',
-        borderColor: '#30368a',
-        color: '#30368a'
-      }
-    }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 2
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {

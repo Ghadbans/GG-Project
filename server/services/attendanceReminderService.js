@@ -11,6 +11,7 @@ const {
   getCloudWhatsAppStatus,
   normalizePhoneNumber,
 } = require('./cloudWhatsAppService');
+const { DEFAULT_TENANT_ID, runWithTenant } = require('../utils/tenantContext');
 
 const CHECKOUT_REMINDER_MESSAGE =
   "Reminder from Global Gate: You checked in today but haven't scanned Check-Out yet. Please scan the branch QR code before leaving, or your day may be marked absent / pending HR review.";
@@ -49,6 +50,7 @@ async function runCheckOutReminderSweep({
   sendFn = sendZaynMessage,
   isWhatsAppReadyFn = () => getCloudWhatsAppStatus().isReady,
 } = {}) {
+  return runWithTenant({ tenantId: DEFAULT_TENANT_ID, isSuperAdmin: false, bypassTenant: false }, async () => {
   const { dateKey, startUtc, endUtc } = getLubumbashiDayBounds(now);
   const summary = {
     dateKey,
@@ -130,6 +132,7 @@ async function runCheckOutReminderSweep({
   }
 
   return summary;
+  });
 }
 
 /**

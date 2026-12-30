@@ -8257,3 +8257,16 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Wired `purgeTenantStorageFiles(t.tenantId)` (strictly refusing `global-gate-sarl`) into `trialCleanupService.js#purgeDueUnpaidTrials`.
 5. **Verification, Version Sync & Multi-Platform Releases (`v3.7.128`, `versionCode 30828`)**:
    - Added `[Group 2bz: Rule 229]` in `scripts/regression-check.js`; passed `pre-build-check.js`, `security-check.js --auto-start`, and `regression-check.js --auto-start` (0 failures); synchronized `3.7.128` (`versionCode 30828`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.128.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.128.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+
+### Rule 230 (v3.7.129 - SaaS Pre-Launch Polish: Neutral International Localization/Currency UI, Strict Zayn AI Lock to `global-gate-sarl` & Unclipped `Parts Catalog` Sidebar Label):
+1. **Neutral International Setup (`LocalizationTaxSettings.js`, `CurrencyConfigManager.js`)**:
+   - Removed all country-specific preset buttons (`DRC`, `Lebanon`, `France`, `UAE`, etc.) from `LocalizationTaxSettings.js` and `CurrencyConfigManager.js`, keeping a clean international manual configuration where any tenant enters their own Legal Registration Fields, Tax Label/Rate/Mode, and Primary/Secondary Currencies (leaving Global Gate SARL's saved DB values untouched).
+2. **Strict Zayn AI Tenant Lock (`server/routes/zaynBridgeRoutes.js`, `server/services/attendanceReminderService.js`)**:
+   - Added `enforceZaynPrimaryTenant` middleware on `zaynBridgeRoutes.js` strictly rejecting any request whose header (`x-tenant-id`), query, body, `req.tenantId`, `req.user.tenantId`, or `tenantContext` resolves to anything other than `global-gate-sarl` with HTTP `403 ZAYN_PRIMARY_TENANT_ONLY`.
+   - Scoped `runCheckOutReminderSweep` in `attendanceReminderService.js` inside `runWithTenant({ tenantId: DEFAULT_TENANT_ID })` so Zayn's automated WhatsApp check-out reminders only ever query and message `global-gate-sarl` employees.
+3. **Unclipped Maintenance Sidebar Label (`SideMaintenanceMenu.js`, `MobileDrawer.js`)**:
+   - Shortened `"Parts Catalog (Read-Only)"` to **`"Parts Catalog"`** across both desktop/web (`SideMaintenanceMenu.js`) and mobile (`MobileDrawer.js`) so the label never clips, while keeping read-only Technician Store Display behavior unchanged.
+4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.129`, `versionCode 30829`)**:
+   - Added `[Group 2ca: Rule 230]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.129` (`versionCode 30829`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.129.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.129.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

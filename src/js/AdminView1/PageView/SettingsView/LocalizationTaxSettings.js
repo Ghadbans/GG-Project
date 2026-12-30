@@ -10,7 +10,6 @@ import {
   Button,
   IconButton,
   Divider,
-  Chip,
   Switch,
   FormControlLabel,
   MenuItem,
@@ -19,44 +18,10 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import SaveIcon from '@mui/icons-material/Save';
-import PublicIcon from '@mui/icons-material/Public';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { broadcastCompanyProfileUpdated } from '../../../hooks/useCompanyProfile';
-
-const COUNTRY_PRESETS = [
-  {
-    id: 'drc',
-    label: 'DR Congo (DRC)',
-    taxConfig: { enabled: true, label: 'TVA', defaultRate: 16, defaultMode: 'excluded' },
-    registrationLabels: ['RCCM', 'ID NAT', 'ARSP'],
-  },
-  {
-    id: 'lebanon',
-    label: 'Lebanon',
-    taxConfig: { enabled: true, label: 'VAT', defaultRate: 11, defaultMode: 'excluded' },
-    registrationLabels: ['CR', 'MOF'],
-  },
-  {
-    id: 'france',
-    label: 'France',
-    taxConfig: { enabled: true, label: 'TVA', defaultRate: 20, defaultMode: 'excluded' },
-    registrationLabels: ['SIRET', 'TVA Intra'],
-  },
-  {
-    id: 'uae',
-    label: 'UAE',
-    taxConfig: { enabled: true, label: 'VAT', defaultRate: 5, defaultMode: 'excluded' },
-    registrationLabels: ['TRN', 'Trade License'],
-  },
-  {
-    id: 'generic',
-    label: 'International / Generic',
-    taxConfig: { enabled: true, label: 'GST', defaultRate: 0, defaultMode: 'excluded' },
-    registrationLabels: ['Company Reg #', 'Tax ID'],
-  },
-];
 
 function deriveInitialRegFields(profile) {
   if (Array.isArray(profile?.registrationFields) && profile.registrationFields.length > 0) {
@@ -106,17 +71,6 @@ export default function LocalizationTaxSettings({ profile, onSaved }) {
     setMobileMoneyDetails(Array.isArray(profile?.mobileMoneyDetails) ? profile.mobileMoneyDetails : []);
     setExtraPhones(Array.isArray(profile?.phones) ? profile.phones.join(', ') : '');
   }, [profile]);
-
-  const applyPreset = (preset) => {
-    setTaxConfig({ ...preset.taxConfig });
-    setRegistrationFields((prev) =>
-      preset.registrationLabels.map((lbl, idx) => ({
-        label: lbl,
-        value: prev[idx]?.value || '',
-      }))
-    );
-    toast.info(`Applied ${preset.label} preset. Fill your registration values and click Save.`);
-  };
 
   const handleRegChange = (idx, key, val) => {
     setRegistrationFields((prev) => prev.map((row, i) => (i === idx ? { ...row, [key]: val } : row)));
@@ -194,34 +148,6 @@ export default function LocalizationTaxSettings({ profile, onSaved }) {
 
   return (
     <Box>
-      {/* Quick Country Presets */}
-      <Paper elevation={0} sx={{ p: 2, mb: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-          <PublicIcon sx={{ color: '#30368a', fontSize: 20 }} />
-          <Typography variant="subtitle1" fontWeight={700} color="#0f172a">
-            Quick Country Localization Presets
-          </Typography>
-        </Box>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
-          Apply regional registration labels and tax defaults with one click, or customize manually below.
-        </Typography>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-          {COUNTRY_PRESETS.map((preset) => (
-            <Chip
-              key={preset.id}
-              label={`${preset.label} (${preset.taxConfig.label} ${preset.taxConfig.defaultRate}%)`}
-              onClick={() => applyPreset(preset)}
-              variant="outlined"
-              sx={{
-                fontWeight: 600,
-                borderColor: '#cbd5e1',
-                '&:hover': { bgcolor: '#eef2ff', borderColor: '#30368a', color: '#30368a' },
-              }}
-            />
-          ))}
-        </Box>
-      </Paper>
-
       <Grid container spacing={2.5}>
         {/* Legal Registration Fields (up to 4) */}
         <Grid item xs={12} md={6}>
@@ -241,7 +167,7 @@ export default function LocalizationTaxSettings({ profile, onSaved }) {
               </Button>
             </Box>
             <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2 }}>
-              Displayed automatically in the header of Invoices, Quotations, Payments, Reports, and PDFs (e.g. RCCM / ID NAT / ARSP for DRC, CR / MOF for Lebanon, SIRET for France).
+              Displayed automatically in the header of Invoices, Quotations, Payments, Reports, and PDFs (up to 4 custom legal registration label/value pairs).
             </Typography>
             {registrationFields.map((row, idx) => (
               <Box key={idx} sx={{ display: 'flex', gap: 1, mb: 1.5, alignItems: 'center' }}>

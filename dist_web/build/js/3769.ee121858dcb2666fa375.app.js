@@ -4376,58 +4376,6 @@ function LocalizationTaxSettings_arrayWithHoles(r) { if (Array.isArray(r)) retur
 
 
 
-
-var COUNTRY_PRESETS = [{
-  id: 'drc',
-  label: 'DR Congo (DRC)',
-  taxConfig: {
-    enabled: true,
-    label: 'TVA',
-    defaultRate: 16,
-    defaultMode: 'excluded'
-  },
-  registrationLabels: ['RCCM', 'ID NAT', 'ARSP']
-}, {
-  id: 'lebanon',
-  label: 'Lebanon',
-  taxConfig: {
-    enabled: true,
-    label: 'VAT',
-    defaultRate: 11,
-    defaultMode: 'excluded'
-  },
-  registrationLabels: ['CR', 'MOF']
-}, {
-  id: 'france',
-  label: 'France',
-  taxConfig: {
-    enabled: true,
-    label: 'TVA',
-    defaultRate: 20,
-    defaultMode: 'excluded'
-  },
-  registrationLabels: ['SIRET', 'TVA Intra']
-}, {
-  id: 'uae',
-  label: 'UAE',
-  taxConfig: {
-    enabled: true,
-    label: 'VAT',
-    defaultRate: 5,
-    defaultMode: 'excluded'
-  },
-  registrationLabels: ['TRN', 'Trade License']
-}, {
-  id: 'generic',
-  label: 'International / Generic',
-  taxConfig: {
-    enabled: true,
-    label: 'GST',
-    defaultRate: 0,
-    defaultMode: 'excluded'
-  },
-  registrationLabels: ['Company Reg #', 'Tax ID']
-}];
 function deriveInitialRegFields(profile) {
   if (Array.isArray(profile === null || profile === void 0 ? void 0 : profile.registrationFields) && profile.registrationFields.length > 0) {
     return profile.registrationFields.slice(0, 4).map(f => ({
@@ -4510,17 +4458,6 @@ function LocalizationTaxSettings(_ref) {
     setMobileMoneyDetails(Array.isArray(profile === null || profile === void 0 ? void 0 : profile.mobileMoneyDetails) ? profile.mobileMoneyDetails : []);
     setExtraPhones(Array.isArray(profile === null || profile === void 0 ? void 0 : profile.phones) ? profile.phones.join(', ') : '');
   }, [profile]);
-  var applyPreset = preset => {
-    setTaxConfig(LocalizationTaxSettings_objectSpread({}, preset.taxConfig));
-    setRegistrationFields(prev => preset.registrationLabels.map((lbl, idx) => {
-      var _prev$idx;
-      return {
-        label: lbl,
-        value: ((_prev$idx = prev[idx]) === null || _prev$idx === void 0 ? void 0 : _prev$idx.value) || ''
-      };
-    }));
-    react_toastify_esm/* toast */.oR.info("Applied ".concat(preset.label, " preset. Fill your registration values and click Save."));
-  };
   var handleRegChange = (idx, key, val) => {
     setRegistrationFields(prev => prev.map((row, i) => i === idx ? LocalizationTaxSettings_objectSpread(LocalizationTaxSettings_objectSpread({}, row), {}, {
       [key]: val
@@ -4597,57 +4534,7 @@ function LocalizationTaxSettings(_ref) {
       return _ref2.apply(this, arguments);
     };
   }();
-  return /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Paper/* default */.A, {
-    elevation: 0,
-    sx: {
-      p: 2,
-      mb: 2.5,
-      borderRadius: 2.5,
-      border: '1px solid #e2e8f0'
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1,
-      mb: 1
-    }
-  }, /*#__PURE__*/react.createElement(Public/* default */.A, {
-    sx: {
-      color: '#30368a',
-      fontSize: 20
-    }
-  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle1",
-    fontWeight: 700,
-    color: "#0f172a"
-  }, "Quick Country Localization Presets")), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "body2",
-    color: "text.secondary",
-    sx: {
-      mb: 1.5
-    }
-  }, "Apply regional registration labels and tax defaults with one click, or customize manually below."), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 1
-    }
-  }, COUNTRY_PRESETS.map(preset => /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    key: preset.id,
-    label: "".concat(preset.label, " (").concat(preset.taxConfig.label, " ").concat(preset.taxConfig.defaultRate, "%)"),
-    onClick: () => applyPreset(preset),
-    variant: "outlined",
-    sx: {
-      fontWeight: 600,
-      borderColor: '#cbd5e1',
-      '&:hover': {
-        bgcolor: '#eef2ff',
-        borderColor: '#30368a',
-        color: '#30368a'
-      }
-    }
-  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  return /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 2.5
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -4690,7 +4577,7 @@ function LocalizationTaxSettings(_ref) {
     sx: {
       mb: 2
     }
-  }, "Displayed automatically in the header of Invoices, Quotations, Payments, Reports, and PDFs (e.g. RCCM / ID NAT / ARSP for DRC, CR / MOF for Lebanon, SIRET for France)."), registrationFields.map((row, idx) => /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Displayed automatically in the header of Invoices, Quotations, Payments, Reports, and PDFs (up to 4 custom legal registration label/value pairs)."), registrationFields.map((row, idx) => /*#__PURE__*/react.createElement(Box/* default */.A, {
     key: idx,
     sx: {
       display: 'flex',

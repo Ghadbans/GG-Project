@@ -724,7 +724,7 @@ async function runTests() {
   const techCatSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceOrder/TechnicianStoreCatalog.js'), 'utf8');
   const techDispSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/TechnicianStoreDisplay.js'), 'utf8');
   assert(
-    sideMaintSrc162.includes('Parts Catalog (Read-Only)') &&
+    sideMaintSrc162.includes('Parts Catalog') &&
     techCatSrc162.includes('Parts Catalog (Read-Only)') &&
     techCatSrc162.includes("(selectedItem.itemBrand || '').toUpperCase()") &&
     techDispSrc162.includes("!== 'TECHNICIAN'"),
@@ -5519,6 +5519,57 @@ async function runTests() {
         serverIdx229.includes('/uploads/tenants/:tenantId/inspection-reports/:filename') &&
         trialSvc229.includes('purgeTenantStorageFiles'),
       'marketingRoutes, invoiceWhatsAppRoutes, inspectionPhotoStorage, server/index.js & trialCleanupService wire full Phase 2A isolation'
+    );
+  }
+
+  // Group 2ca: Rule 230 — Neutral International Setup, Zayn Primary Tenant Lock & Unclipped Parts Catalog Label
+  console.log('\n[Group 2ca: Rule 230 — Neutral International Setup, Zayn Primary Tenant Lock & Parts Catalog Label]');
+  {
+    const locTaxSrc230 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/LocalizationTaxSettings.js'), 'utf8');
+    const currMgrSrc230 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/CurrencyConfigManager.js'), 'utf8');
+    const sideMaintSrc230 = fs.readFileSync(path.join(__dirname, '../src/js/component/SideMaintenanceMenu.js'), 'utf8');
+    const mobDrawerSrc230 = fs.readFileSync(path.join(__dirname, '../src/js/component/MobileDrawer.js'), 'utf8');
+
+    // 1. Zero country-specific preset buttons in LocalizationTaxSettings & CurrencyConfigManager
+    assert(
+      !locTaxSrc230.includes('COUNTRY_PRESETS') &&
+        !locTaxSrc230.includes('DR Congo') &&
+        !locTaxSrc230.includes('Lebanon') &&
+        !currMgrSrc230.includes('CURRENCY_PRESETS'),
+      'LocalizationTaxSettings.js & CurrencyConfigManager.js contain zero country-specific preset buttons'
+    );
+
+    // 2. Zayn AI Bridge strictly rejects non-global-gate-sarl tenants with HTTP 403
+    const zaynRouter230 = require('../server/routes/zaynBridgeRoutes');
+    let zayn403Status = null;
+    let zayn403Body = null;
+    let zaynNextCalledOther = false;
+    zaynRouter230.enforceZaynPrimaryTenant(
+      { headers: { 'x-tenant-id': 'other-saas-tenant' }, query: {}, body: {} },
+      { status: (c) => { zayn403Status = c; return { json: (b) => { zayn403Body = b; } }; } },
+      () => { zaynNextCalledOther = true; }
+    );
+    let zaynNextCalledGG = false;
+    zaynRouter230.enforceZaynPrimaryTenant(
+      { headers: { 'x-tenant-id': 'global-gate-sarl' }, query: {}, body: {} },
+      { status: () => ({ json: () => {} }) },
+      () => { zaynNextCalledGG = true; }
+    );
+    assert(
+      zayn403Status === 403 &&
+        zayn403Body?.code === 'ZAYN_PRIMARY_TENANT_ONLY' &&
+        !zaynNextCalledOther &&
+        zaynNextCalledGG,
+      'zaynBridgeRoutes.enforceZaynPrimaryTenant rejects non-global-gate-sarl tenants with 403 and allows global-gate-sarl'
+    );
+
+    // 3. Parts Catalog sidebar label shortened cleanly without clipping
+    assert(
+      sideMaintSrc230.includes('primary="Parts Catalog"') &&
+        !sideMaintSrc230.includes('Parts Catalog (Read-Only)') &&
+        mobDrawerSrc230.includes('primary="Parts Catalog"') &&
+        !mobDrawerSrc230.includes('Parts Catalog (Read-Only)'),
+      'SideMaintenanceMenu.js & MobileDrawer.js render unclipped "Parts Catalog" label'
     );
   }
 

@@ -20,7 +20,7 @@ import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import useCurrencyConfig from '../../../hooks/useCurrencyConfig';
 import { broadcastCompanyProfileUpdated } from '../../../hooks/useCompanyProfile';
-import { CURRENCY_PRESETS, formatPrimaryAmount, formatSecondaryAmount } from '../../../utils/currencyUtils';
+import { formatPrimaryAmount, formatSecondaryAmount } from '../../../utils/currencyUtils';
 
 export default function CurrencyConfigManager() {
   const { currencyConfig, refetch } = useCurrencyConfig();
@@ -41,16 +41,6 @@ export default function CurrencyConfigManager() {
 
   const updateRateLabel = (key, val) => {
     setForm((prev) => ({ ...prev, rateLabels: { ...prev.rateLabels, [key]: val } }));
-  };
-
-  const applyPreset = (preset) => {
-    setForm({
-      ...preset.config,
-      primary: { ...preset.config.primary },
-      secondary: { ...preset.config.secondary },
-      rateLabels: { ...preset.config.rateLabels },
-    });
-    toast.info(`Applied ${preset.label} preset. Click Save Currency Settings to apply.`);
   };
 
   const handleSave = async () => {
@@ -89,24 +79,6 @@ export default function CurrencyConfigManager() {
           }
           label={<Typography variant="body2" fontWeight={600}>Enable Dual Currency</Typography>}
         />
-      </Box>
-
-      {/* Presets */}
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 2 }}>
-        {CURRENCY_PRESETS.map((preset) => (
-          <Chip
-            key={preset.id}
-            size="small"
-            label={preset.label}
-            variant="outlined"
-            onClick={() => applyPreset(preset)}
-            sx={{
-              fontWeight: 600,
-              borderColor: '#cbd5e1',
-              '&:hover': { bgcolor: '#eef2ff', borderColor: '#30368a', color: '#30368a' },
-            }}
-          />
-        ))}
       </Box>
 
       <Grid container spacing={2}>
