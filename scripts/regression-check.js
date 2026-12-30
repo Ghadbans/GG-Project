@@ -5863,11 +5863,10 @@ async function runTests() {
     );
 
     assert(
-      saRoutes238.includes("'/maintenance/fix-duplicate-project-numbers'") &&
-        saRoutes238.includes('requireSuperAdminOwner') &&
-        saUi238.includes('handleDuplicateProjectRepair') &&
-        saUi238.includes('Apply Safe Re-Numbering'),
-      'Owner-only Super Admin Duplicate Project Numbers Repair endpoint and UI (Dry-Run & Apply) are wired'
+      saRoutes238.includes('requireSuperAdminOwner') &&
+        !saRoutes238.includes("'/maintenance/fix-duplicate-project-numbers'") &&
+        !saUi238.includes('handleDuplicateProjectRepair'),
+      'One-time Duplicate Project Numbers Repair tool was cleanly retired after completion (Rule 247)'
     );
   }
 
@@ -5923,10 +5922,9 @@ async function runTests() {
 
     assert(
       invView240.includes('(Number(row.infoCost) || 0).toFixed(2)') &&
-        saRoutes240.includes("'/maintenance/backfill-project-links'") &&
-        saUi240.includes('handleProjectLinkBackfill') &&
-        saUi240.includes('Apply Project Link Backfill'),
-      'InvoiceViewAdminAll rounds Purchase Cost to 2 decimals and Owner-only Super Admin Legacy Project Link Backfill (Dry-Run & Apply) is wired'
+        !saRoutes240.includes("'/maintenance/backfill-project-links'") &&
+        !saUi240.includes('handleProjectLinkBackfill'),
+      'InvoiceViewAdminAll rounds Purchase Cost to 2 decimals and one-time Legacy Project Link Backfill was retired after completion (Rule 247)'
     );
   }
 
@@ -6089,12 +6087,9 @@ async function runTests() {
       'Atomic purchaseNumber allocator (purchaseNumberUtils.js) is wired into POST /create-purchase with E11000 retry'
     );
     assert(
-      saRoutesSrc245.includes("'/maintenance/fix-duplicate-purchase-numbers'") &&
-        saRoutesSrc245.includes('requireSuperAdminOwner') &&
-        saRoutesSrc245.includes('previousDuplicatePurchaseNumber') &&
-        saUiSrc245.includes('Duplicate Purchase Numbers Repair (Owner-Only)') &&
-        saUiSrc245.includes('/api/super-admin/maintenance/fix-duplicate-purchase-numbers'),
-      'Owner-only Super Admin Duplicate Purchase Numbers Repair endpoint and UI (Dry-Run & Apply) are wired'
+      !saRoutesSrc245.includes("'/maintenance/fix-duplicate-purchase-numbers'") &&
+        !saUiSrc245.includes('Duplicate Purchase Numbers Repair (Owner-Only)'),
+      'One-time Duplicate Purchase Numbers Repair tool was cleanly retired after completion (Rule 247)'
     );
   }
 
@@ -6128,10 +6123,34 @@ async function runTests() {
       'Forward lifecycle guardrails (projectId auto-complete sync, forward-pointer unlock protection & conversion double-click locks) are wired'
     );
     assert(
-      saRoutesSrc246.includes("'/maintenance/cleanup-empty-drafts'") &&
-        saRoutesSrc246.includes('6a4e6c666bea2fde3214c83c') &&
-        saUiSrc246.includes('/api/super-admin/maintenance/cleanup-empty-drafts'),
-      'Owner-only approved Empty $0.00 Draft Cleanup endpoint and Super Admin UI (Dry-Run & Apply) are wired'
+      !saRoutesSrc246.includes("'/maintenance/cleanup-empty-drafts'") &&
+        !saUiSrc246.includes('/api/super-admin/maintenance/cleanup-empty-drafts'),
+      'One-time Empty $0.00 Draft Cleanup tool was cleanly retired after completion (Rule 247)'
+    );
+  }
+
+  // Group 2cr: Rule 247 — Retire Completed One-Time Repair Cards & Endpoints (Preserve Permanent Infrastructure)
+  console.log('\n[Group 2cr: Rule 247 — Retire One-Time Repair Tools & Preserve Permanent Guardrails]');
+  {
+    const saRoutes247 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const saUi247 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+    const projNumUtil247 = fs.existsSync(path.join(__dirname, '../server/utils/projectNumberUtils.js'));
+    const purNumUtil247 = fs.existsSync(path.join(__dirname, '../server/utils/purchaseNumberUtils.js'));
+    const routes247 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+
+    assert(
+      !saRoutes247.includes('fix-duplicate-project-numbers') &&
+        !saRoutes247.includes('fix-duplicate-purchase-numbers') &&
+        !saRoutes247.includes('cleanup-empty-drafts') &&
+        !saRoutes247.includes('backfill-project-links') &&
+        !saUi247.includes('Duplicate Project Numbers Repair') &&
+        !saUi247.includes('Duplicate Purchase Numbers Repair') &&
+        !saUi247.includes('Empty $0.00 Draft Cleanup') &&
+        !saUi247.includes('Link Legacy Projects &amp; Purchase Requests Repair') &&
+        projNumUtil247 &&
+        purNumUtil247 &&
+        routes247.includes('Route.route("/references/:entityType/:id").get'),
+      'All 4 one-time repair cards & endpoints are removed while atomic counters, indexes, and fast /references API remain intact'
     );
   }
 
