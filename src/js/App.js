@@ -356,6 +356,7 @@ const BlockDamageView = React.lazy(() => import('./AdminView1/PageView/BlockFact
 const BlockMixerView = React.lazy(() => import('./AdminView1/PageView/BlockFactory/BlockMixerView'))
 const BlockFactoryLayout = React.lazy(() => import('./BlockFactoryLayout'))
 const SuperAdminConsole = React.lazy(() => import('./SuperAdmin/SuperAdminConsole'))
+const ErpLandingFlow = React.lazy(() => import('./Public/ErpLandingFlow'))
 
 function App() {
   useLayoutConfig();
@@ -388,6 +389,8 @@ function App() {
             <Routes>
           <Route path='Loginadmin' element={<Loginadmin />}></Route>
           <Route path='Loginemployee' element={<Loginemployee />}></Route>
+          <Route path='erp' element={<ErpLandingFlow />}></Route>
+          <Route path='welcome' element={<ErpLandingFlow />}></Route>
           <Route path='/' element={<Loginadmin />}></Route>
 
           <Route element={<RequireAuth />}>

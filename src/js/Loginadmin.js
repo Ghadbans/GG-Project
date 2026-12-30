@@ -331,6 +331,11 @@ function Loginadmin() {
 							<span className="txt1">Forgot Password?</span>
 							<span className="txt2">Contact The Admin</span>
 						</div>
+						<div style={{ textAlign: 'center', marginTop: '8px' }}>
+							<NavLink to="/erp" style={{ color: '#93c5fd', fontSize: '0.78rem', fontWeight: 700, textDecoration: 'none' }}>
+								New to GG ERP? Start 7-Day Free Trial
+							</NavLink>
+						</div>
 						{!isInstalledApp && (
 							<a
 								href="https://api.globalgate.sarl/download"

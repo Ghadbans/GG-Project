@@ -40,12 +40,14 @@ import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
 import ForwardToInboxIcon from '@mui/icons-material/ForwardToInbox';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
+import SendIcon from '@mui/icons-material/Send';
 
 import { API_BASE_URL } from '../apiConfig';
 import { selectCurrentTenant } from '../features/auth/authSlice';
 import TenantFormDialog from './TenantFormDialog';
 import ManualPaymentDialog from './ManualPaymentDialog';
 import SuperAdminStaffManager from './SuperAdminStaffManager';
+import PaymentsRevenueTab from './PaymentsRevenueTab';
 
 const STATUS_COLOR = {
   active: 'success',
@@ -66,15 +68,20 @@ export default function SuperAdminConsole() {
   const [tenants, setTenants] = useState([]);
   const [gateways, setGateways] = useState(null);
   const [search, setSearch] = useState('');
+  const [kpiFilter, setKpiFilter] = useState('all');
   const [tenantModalOpen, setTenantModalOpen] = useState(false);
   const [editingTenant, setEditingTenant] = useState(null);
   const [billingTenant, setBillingTenant] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [testEmailTo, setTestEmailTo] = useState('');
+  const [sendingTestEmail, setSendingTestEmail] = useState(false);
+  const [testEmailResult, setTestEmailResult] = useState(null);
 
   const isOwner = currentTenant?.superAdminRole === 'owner';
   const perms = currentTenant?.superAdminPermissions || {};
   const canOnboard = isOwner || Boolean(perms.onboardTenants);
   const canRecordPay = isOwner || Boolean(perms.recordManualPayments);
+  const canViewRevenue = isOwner || Boolean(perms.viewRevenue);
   const canSuspend = isOwner || Boolean(perms.suspendReactivateTenants);
 
   const loadAll = useCallback(async () => {
@@ -158,7 +165,34 @@ export default function SuperAdminConsole() {
     }
   };
 
+  const handleSendTestEmail = async (e) => {
+    e.preventDefault();
+    if (!testEmailTo.trim() || !testEmailTo.includes('@')) {
+      toast.error('Please enter a valid recipient email address.');
+      return;
+    }
+    setSendingTestEmail(true);
+    setTestEmailResult(null);
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/test-email`, { to: testEmailTo.trim() });
+      setTestEmailResult({ ok: true, message: res?.data?.message || 'Test email sent.' });
+      toast.success('Platform test email delivered!');
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'SMTP delivery failed.';
+      setTestEmailResult({ ok: false, message: msg });
+      toast.error(msg);
+    } finally {
+      setSendingTestEmail(false);
+    }
+  };
+
   const filteredTenants = tenants.filter((t) => {
+    const effStatus = String(t.effectiveStatus || t.status || '').toLowerCase();
+    if (kpiFilter === 'active' && effStatus !== 'active') return false;
+    if (kpiFilter === 'trial' && !t.isTrial) return false;
+    if (kpiFilter === 'grace_readonly' && effStatus !== 'grace' && effStatus !== 'read_only') return false;
+    if (kpiFilter === 'suspended' && effStatus !== 'suspended') return false;
+
     const q = search.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -208,31 +242,63 @@ export default function SuperAdminConsole() {
       </AppBar>
 
       <Container maxWidth="xl" sx={{ py: 3 }}>
-        {/* KPI Strip */}
+        {/* Interactive KPI Strip (Rule 234) */}
         <Grid container spacing={2} sx={{ mb: 2.5 }}>
           {[
-            { label: 'Total Tenants', val: counts.total ?? 0, color: '#0f172a' },
-            { label: 'Active', val: counts.active ?? 0, color: '#16a34a' },
-            { label: '7-Day Trials', val: counts.trial ?? 0, color: '#2563eb' },
-            { label: 'Grace / Read-Only', val: (counts.grace ?? 0) + (counts.read_only ?? 0), color: '#d97706' },
-            { label: 'Suspended', val: counts.suspended ?? 0, color: '#dc2626' },
-            { label: 'Revenue Recorded', val: revEntries.length ? revEntries.map(([c, v]) => `${v} ${c}`).join(' | ') : '$0.00', color: '#30368a' },
-          ].map((kpi) => (
-            <Grid item xs={6} sm={4} md={2} key={kpi.label}>
-              <Paper elevation={0} sx={{ p: 1.75, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
-                <Typography variant="caption" color="text.secondary" fontWeight={700}>{kpi.label}</Typography>
-                <Typography variant="h6" fontWeight={800} sx={{ color: kpi.color }}>{kpi.val}</Typography>
-              </Paper>
-            </Grid>
-          ))}
+            { key: 'all', label: 'Total Tenants', val: counts.total ?? 0, color: '#0f172a', type: 'filter' },
+            { key: 'active', label: 'Active', val: counts.active ?? 0, color: '#16a34a', type: 'filter' },
+            { key: 'trial', label: '7-Day Trials', val: counts.trial ?? 0, color: '#2563eb', type: 'filter' },
+            { key: 'grace_readonly', label: 'Grace / Read-Only', val: (counts.grace ?? 0) + (counts.read_only ?? 0), color: '#d97706', type: 'filter' },
+            { key: 'suspended', label: 'Suspended', val: counts.suspended ?? 0, color: '#dc2626', type: 'filter' },
+            { key: 'revenue', label: 'Revenue Recorded', val: revEntries.length ? revEntries.map(([c, v]) => `${Number(v).toFixed(2)} ${c}`).join(' | ') : '$0.00', color: '#30368a', type: 'revenue' },
+          ].map((kpi) => {
+            const isSelected = kpi.type === 'revenue'
+              ? tab === 1
+              : (tab === 0 && kpiFilter === kpi.key);
+            return (
+              <Grid item xs={6} sm={4} md={2} key={kpi.key}>
+                <Paper
+                  elevation={0}
+                  onClick={() => {
+                    if (kpi.type === 'revenue') {
+                      if (canViewRevenue) setTab(1);
+                    } else {
+                      setTab(0);
+                      setKpiFilter((prev) => (prev === kpi.key && kpi.key !== 'all' ? 'all' : kpi.key));
+                    }
+                  }}
+                  sx={{
+                    p: 1.75,
+                    borderRadius: 2.5,
+                    cursor: 'pointer',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    border: isSelected ? `2px solid ${kpi.color}` : '1px solid #e2e8f0',
+                    boxShadow: isSelected ? `0 4px 12px -2px ${kpi.color}33` : 'none',
+                    transition: 'all 0.15s ease',
+                    '&:hover': { borderColor: kpi.color, transform: 'translateY(-1px)' },
+                  }}
+                >
+                  {isSelected && (
+                    <Box sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, bgcolor: kpi.color }} />
+                  )}
+                  <Typography variant="caption" color={isSelected ? kpi.color : 'text.secondary'} fontWeight={700}>
+                    {kpi.label}
+                  </Typography>
+                  <Typography variant="h6" fontWeight={800} sx={{ color: kpi.color }}>{kpi.val}</Typography>
+                </Paper>
+              </Grid>
+            );
+          })}
         </Grid>
 
         {/* Tabs */}
         <Paper elevation={0} sx={{ mb: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', px: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <Tabs value={tab} onChange={(_, v) => setTab(v)}>
-            <Tab label="CLIENT TENANTS" sx={{ fontWeight: 700 }} />
-            {isOwner && <Tab label="SUPER ADMIN STAFF" sx={{ fontWeight: 700 }} />}
-            {isOwner && <Tab label="GATEWAYS & MAINTENANCE" sx={{ fontWeight: 700 }} />}
+            <Tab label="CLIENT TENANTS" value={0} sx={{ fontWeight: 700 }} />
+            {canViewRevenue && <Tab label="PAYMENTS & REVENUE" value={1} sx={{ fontWeight: 700 }} />}
+            {isOwner && <Tab label="SUPER ADMIN STAFF" value={2} sx={{ fontWeight: 700 }} />}
+            {isOwner && <Tab label="GATEWAYS & MAINTENANCE" value={3} sx={{ fontWeight: 700 }} />}
           </Tabs>
           {tab === 0 && canOnboard && (
             <Button
@@ -331,11 +397,55 @@ export default function SuperAdminConsole() {
           </Paper>
         )}
 
-        {tab === 1 && isOwner && <SuperAdminStaffManager />}
+        {tab === 1 && canViewRevenue && (
+          <PaymentsRevenueTab
+            isOwner={isOwner}
+            canRecordPayments={canRecordPay}
+            onChanged={loadAll}
+          />
+        )}
 
-        {tab === 2 && isOwner && (
+        {tab === 2 && isOwner && <SuperAdminStaffManager />}
+
+        {tab === 3 && isOwner && (
           <Grid container spacing={2.5}>
             <Grid item xs={12} md={6}>
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0', mb: 2.5 }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1 }}>
+                  Platform Email Verification (SMTP Test)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  Send a live test email via Railway platform SMTP (<code>sendPlatformSystemEmail</code>) to verify welcome &amp; OTP email delivery.
+                </Typography>
+                <Box component="form" onSubmit={handleSendTestEmail} sx={{ display: 'flex', gap: 1.25, alignItems: 'center', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
+                  <TextField
+                    size="small"
+                    type="email"
+                    required
+                    fullWidth
+                    label="Recipient Email"
+                    placeholder="you@domain.com"
+                    value={testEmailTo}
+                    onChange={(e) => setTestEmailTo(e.target.value)}
+                    sx={{ flex: 1, minWidth: 0 }}
+                  />
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    disabled={sendingTestEmail}
+                    startIcon={<SendIcon fontSize="small" />}
+                    sx={{ flexShrink: 0, whiteSpace: 'nowrap', bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' }, textTransform: 'none', fontWeight: 700 }}
+                  >
+                    {sendingTestEmail ? 'Sending...' : 'Send Test Email'}
+                  </Button>
+                </Box>
+                {testEmailResult && (
+                  <Alert severity={testEmailResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
+                    {testEmailResult.message}
+                  </Alert>
+                )}
+              </Paper>
+
               <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
                 <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 1.5 }}>
                   Online Payment Gateway Webhooks (Owner-Only)

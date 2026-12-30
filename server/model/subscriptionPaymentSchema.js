@@ -74,6 +74,26 @@ const subscriptionPaymentSchema = new Schema(
       trim: true,
       default: '',
     },
+    status: {
+      type: String,
+      enum: ['active', 'voided'],
+      default: 'active',
+      index: true,
+    },
+    voidedAt: {
+      type: Date,
+      default: null,
+    },
+    voidedBy: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    voidReason: {
+      type: String,
+      trim: true,
+      default: '',
+    },
   },
   {
     collection: 'subscriptionPayments',

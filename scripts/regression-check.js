@@ -5715,6 +5715,46 @@ async function runTests() {
     );
   }
 
+  // Group 2ce: Rule 234 — Interactive Super Admin KPIs, Payments & Revenue Tab, SMTP Test & Public GG ERP Landing Flow
+  console.log('\n[Group 2ce: Rule 234 — Interactive KPIs, Payments & Revenue Ledger, SMTP Test & Public ERP Landing]');
+  {
+    const paySchemaSrc234 = fs.readFileSync(path.join(__dirname, '../server/model/subscriptionPaymentSchema.js'), 'utf8');
+    const saRouteSrc234 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const saUiSrc234 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+    const payTabSrc234 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/PaymentsRevenueTab.js'), 'utf8');
+    const pubSaasRoute234 = require('../server/routes/publicSaasRoutes');
+    const pubLandingSrc234 = fs.readFileSync(path.join(__dirname, '../src/js/Public/ErpLandingFlow.js'), 'utf8');
+    const appSrc234 = fs.readFileSync(path.join(__dirname, '../src/js/App.js'), 'utf8');
+
+    assert(
+      paySchemaSrc234.includes("enum: ['active', 'voided']") &&
+        saRouteSrc234.includes("router.get('/payments'") &&
+        saRouteSrc234.includes("router.put('/payments/:paymentId'") &&
+        saRouteSrc234.includes("router.patch('/payments/:paymentId/void'") &&
+        saRouteSrc234.includes("router.delete('/payments/:paymentId'") &&
+        payTabSrc234.includes('Deleted Tenant') &&
+        saUiSrc234.includes('PAYMENTS & REVENUE') &&
+        saUiSrc234.includes('setKpiFilter'),
+      'Super Admin supports clickable KPI filters, PAYMENTS & REVENUE ledger with Edit/Void/Delete & Deleted Tenant flagging'
+    );
+
+    assert(
+      saRouteSrc234.includes("router.post('/maintenance/test-email'") &&
+        saUiSrc234.includes('Send Test Email'),
+      'Super Admin Gateways & Maintenance exposes Platform SMTP Send Test Email diagnostics'
+    );
+
+    assert(
+      Array.isArray(pubSaasRoute234.TRIAL_BUNDLES) &&
+        pubSaasRoute234.TRIAL_BUNDLES.length === 4 &&
+        pubLandingSrc234.includes('Start 7-Day Free Trial') &&
+        pubLandingSrc234.includes('Transparent Pricing Calculator') &&
+        pubLandingSrc234.includes('/api/saas/trial-signup') &&
+        appSrc234.includes("path='erp'"),
+      'Public GG ERP landing & 4-step 7-day trial / pricing calculator flow is wired at /erp'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

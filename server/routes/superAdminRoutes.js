@@ -76,7 +76,7 @@ router.get('/dashboard', requireSuperAdminPermission('viewTenants'), async (req,
     let recentPayments = [];
     const canViewRev = req.user.superAdminRole === 'owner' || Boolean(req.user.superAdminPermissions?.viewRevenue);
     if (canViewRev) {
-      const payments = await SubscriptionPayment.find({}).sort({ createdAt: -1 }).limit(100).lean();
+      const payments = await SubscriptionPayment.find({ status: { $ne: 'voided' } }).sort({ createdAt: -1 }).limit(500).lean();
       recentPayments = payments.slice(0, 10);
       for (const p of payments) {
         const cur = p.currency || 'USD';
@@ -578,6 +578,104 @@ router.get('/tenants/:tenantId/payments', requireSuperAdminPermission('viewTenan
   }
 });
 
+// 8b. Global Payments & Revenue Ledger (All Receipts Including Orphaned / Deleted Tenants) (Rule 234)
+router.get('/payments', requireSuperAdminPermission('viewRevenue'), async (req, res, next) => {
+  try {
+    const [payments, tenants] = await Promise.all([
+      SubscriptionPayment.find({}).sort({ createdAt: -1 }).limit(500).lean(),
+      Tenant.find({}).select('tenantId companyName status').lean(),
+    ]);
+    const tenantMap = new Map(tenants.map((t) => [normalizeTenantId(t.tenantId), t]));
+    const revenueByCurrency = {};
+
+    const enriched = payments.map((p) => {
+      const tid = normalizeTenantId(p.tenantId);
+      const tDoc = tenantMap.get(tid);
+      const isVoided = p.status === 'voided';
+      if (!isVoided) {
+        const cur = p.currency || 'USD';
+        revenueByCurrency[cur] = Math.round(((revenueByCurrency[cur] || 0) + (Number(p.amount) || 0)) * 100) / 100;
+      }
+      return {
+        ...p,
+        status: isVoided ? 'voided' : 'active',
+        tenantDeleted: !tDoc,
+        liveCompanyName: tDoc?.companyName || p.companyName || tid,
+      };
+    });
+
+    return res.json({ data: enriched, revenueByCurrency, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 8c. Edit Subscription Payment Receipt (Rule 234)
+router.put('/payments/:paymentId', requireSuperAdminPermission('recordManualPayments'), async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.paymentId);
+    if (!safeId) return res.status(400).json({ message: 'Invalid paymentId' });
+    const payment = await SubscriptionPayment.findById(safeId);
+    if (!payment) return res.status(404).json({ message: 'Payment receipt not found.' });
+
+    const { amount, currency, paymentMethod, reference, notes } = req.body || {};
+    if (amount !== undefined) payment.amount = Math.max(0, Number(amount) || 0);
+    if (currency !== undefined && String(currency).trim()) payment.currency = String(currency).trim().toUpperCase();
+    if (paymentMethod !== undefined && String(paymentMethod).trim()) payment.paymentMethod = String(paymentMethod).trim();
+    if (reference !== undefined) payment.reference = String(reference).trim();
+    if (notes !== undefined) payment.notes = String(notes).trim();
+
+    await payment.save();
+    return res.json({ data: payment.toObject(), message: 'Payment receipt updated.', status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 8d. Void / Restore Subscription Payment Receipt (Rule 234)
+router.patch('/payments/:paymentId/void', requireSuperAdminPermission('recordManualPayments'), async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.paymentId);
+    if (!safeId) return res.status(400).json({ message: 'Invalid paymentId' });
+    const payment = await SubscriptionPayment.findById(safeId);
+    if (!payment) return res.status(404).json({ message: 'Payment receipt not found.' });
+
+    const nextVoid = req.body?.voided !== false;
+    payment.status = nextVoid ? 'voided' : 'active';
+    payment.voidedAt = nextVoid ? new Date() : null;
+    payment.voidedBy = nextVoid ? (req.user?.employeeName || 'Owner') : '';
+    payment.voidReason = nextVoid ? String(req.body?.reason || 'Voided by Super Admin').trim() : '';
+    await payment.save();
+
+    return res.json({
+      data: payment.toObject(),
+      message: nextVoid ? `Receipt ${payment.receiptNumber} voided.` : `Receipt ${payment.receiptNumber} restored.`,
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 8e. OWNER-ONLY: Permanently Delete Test Subscription Payment Receipt (Rule 234)
+router.delete('/payments/:paymentId', requireSuperAdminOwner, async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.paymentId);
+    if (!safeId) return res.status(400).json({ message: 'Invalid paymentId' });
+    const deleted = await SubscriptionPayment.findByIdAndDelete(safeId).lean();
+    if (!deleted) return res.status(404).json({ message: 'Payment receipt not found.' });
+    return res.json({
+      success: true,
+      deletedId: String(safeId),
+      receiptNumber: deleted.receiptNumber,
+      message: `Receipt ${deleted.receiptNumber} permanently deleted.`,
+      status: 200,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
 // 9. Download Renewal Receipt PDF
 router.get('/tenants/:tenantId/payments/:paymentId/receipt', requireSuperAdminPermission('viewTenants'), async (req, res, next) => {
   try {
@@ -699,6 +797,60 @@ router.post('/maintenance/trial-cleanup', requireSuperAdminOwner, async (req, re
     return res.json({ data: { ...transitionRes, ...purgeRes }, status: 200 });
   } catch (err) {
     return next(err);
+  }
+});
+
+// 13. OWNER-ONLY: Platform SMTP Test Email (Rule 234)
+router.post('/maintenance/test-email', requireSuperAdminOwner, async (req, res) => {
+  const to = String(req.body?.to || '').trim();
+  if (!to || !to.includes('@')) {
+    return res.status(400).json({ success: false, message: 'Please enter a valid recipient email address.' });
+  }
+  const hasUser = Boolean(process.env.SMTP_USER || process.env.EMAIL_USER);
+  const hasPass = Boolean(process.env.SMTP_PASS || process.env.EMAIL_PASS);
+  const smtpHost = process.env.SMTP_HOST || process.env.SMTP_SERVICE || 'gmail (default)';
+  const smtpFrom = process.env.SMTP_FROM || process.env.EMAIL_USER || 'no-reply@globalgate.sarl';
+
+  try {
+    const result = await sendPlatformSystemEmail({
+      to,
+      subject: 'GG ERP — Platform SMTP Verification Test',
+      text: `This is a test email from GG ERP Super Admin Console confirming that platform SMTP delivery is working.\nTimestamp: ${new Date().toISOString()}`,
+      html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#0f172a;">
+        <h3 style="color:#093170;">GG ERP — Platform SMTP Test Successful</h3>
+        <p>Your Railway backend SMTP configuration is delivering platform welcome &amp; OTP verification emails properly.</p>
+        <p style="font-size:12px;color:#64748b;">Sent via <strong>${smtpHost}</strong> from <code>${smtpFrom}</code> at ${new Date().toISOString()}</p>
+      </div>`,
+    });
+
+    if (result?.sent) {
+      return res.json({
+        success: true,
+        sent: true,
+        messageId: result.messageId || '',
+        message: `Test email delivered to ${to} (Message ID: ${result.messageId || 'OK'}).`,
+      });
+    }
+
+    const missingVars = [];
+    if (!hasUser) missingVars.push('SMTP_USER / EMAIL_USER');
+    if (!hasPass) missingVars.push('SMTP_PASS / EMAIL_PASS');
+    return res.status(400).json({
+      success: false,
+      sent: false,
+      skipped: true,
+      message: missingVars.length > 0
+        ? `Platform SMTP not configured — missing Railway env var(s): ${missingVars.join(', ')}.`
+        : (result?.reason || 'Platform SMTP skipped sending email.'),
+    });
+  } catch (err) {
+    return res.status(502).json({
+      success: false,
+      sent: false,
+      error: err?.message || 'Unknown SMTP transport error',
+      code: err?.code || '',
+      message: `SMTP delivery failed (${smtpHost}): ${err?.message || 'Unknown error'}`,
+    });
   }
 });
 

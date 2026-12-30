@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1976],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[2687],{
 
 /***/ 69088
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -20,6 +20,26 @@ var _default = exports.A = (0, _createSvgIcon.default)([/*#__PURE__*/(0, _jsxRun
 }, "0"), /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
   d: "M20 18v-3h-2v3h-3v2h3v3h2v-3h3v-2z"
 }, "1")], 'AddBusiness');
+
+/***/ },
+
+/***/ 4736
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12m8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8"
+}), 'Block');
 
 /***/ },
 
@@ -143,6 +163,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 50227
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+}), 'Restore');
+
+/***/ },
+
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -160,6 +200,26 @@ var _jsxRuntime = __webpack_require__(74848);
 var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
   d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
 }), 'Save');
+
+/***/ },
+
+/***/ 40443
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"
+}), 'Send');
 
 /***/ },
 
@@ -223,7 +283,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 51976
+/***/ 92687
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -314,6 +374,8 @@ var CleaningServices = __webpack_require__(3718);
 var ForwardToInbox = __webpack_require__(58929);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/VerifiedUser.js
 var VerifiedUser = __webpack_require__(53546);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Send.js
+var Send = __webpack_require__(40443);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
@@ -1632,6 +1694,531 @@ function SuperAdminStaffManager() {
     }, "Save")));
   }))));
 }
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Block.js
+var Block = __webpack_require__(4736);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Restore.js
+var Restore = __webpack_require__(50227);
+;// ./src/js/SuperAdmin/PaymentsRevenueTab.js
+function PaymentsRevenueTab_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function PaymentsRevenueTab_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? PaymentsRevenueTab_ownKeys(Object(t), !0).forEach(function (r) { PaymentsRevenueTab_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : PaymentsRevenueTab_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function PaymentsRevenueTab_defineProperty(e, r, t) { return (r = PaymentsRevenueTab_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function PaymentsRevenueTab_toPropertyKey(t) { var i = PaymentsRevenueTab_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function PaymentsRevenueTab_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function PaymentsRevenueTab_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function PaymentsRevenueTab_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { PaymentsRevenueTab_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { PaymentsRevenueTab_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function PaymentsRevenueTab_slicedToArray(r, e) { return PaymentsRevenueTab_arrayWithHoles(r) || PaymentsRevenueTab_iterableToArrayLimit(r, e) || PaymentsRevenueTab_unsupportedIterableToArray(r, e) || PaymentsRevenueTab_nonIterableRest(); }
+function PaymentsRevenueTab_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function PaymentsRevenueTab_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return PaymentsRevenueTab_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? PaymentsRevenueTab_arrayLikeToArray(r, a) : void 0; } }
+function PaymentsRevenueTab_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function PaymentsRevenueTab_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function PaymentsRevenueTab_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+
+
+
+
+var PAYMENT_METHODS = [{
+  value: 'cash',
+  label: 'Cash'
+}, {
+  value: 'bank_transfer',
+  label: 'Bank Transfer'
+}, {
+  value: 'whish_link',
+  label: 'Whish Payment Link'
+}, {
+  value: 'mobile_money',
+  label: 'Mobile Money'
+}, {
+  value: 'stripe',
+  label: 'Stripe'
+}, {
+  value: 'flutterwave',
+  label: 'Flutterwave'
+}, {
+  value: 'whish_api',
+  label: 'Whish Pay API'
+}];
+function PaymentsRevenueTab(_ref) {
+  var isOwner = _ref.isOwner,
+    canRecordPayments = _ref.canRecordPayments,
+    onChanged = _ref.onChanged;
+  var _useState = (0,react.useState)(true),
+    _useState2 = PaymentsRevenueTab_slicedToArray(_useState, 2),
+    loading = _useState2[0],
+    setLoading = _useState2[1];
+  var _useState3 = (0,react.useState)([]),
+    _useState4 = PaymentsRevenueTab_slicedToArray(_useState3, 2),
+    payments = _useState4[0],
+    setPayments = _useState4[1];
+  var _useState5 = (0,react.useState)({}),
+    _useState6 = PaymentsRevenueTab_slicedToArray(_useState5, 2),
+    revenueByCurrency = _useState6[0],
+    setRevenueByCurrency = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = PaymentsRevenueTab_slicedToArray(_useState7, 2),
+    search = _useState8[0],
+    setSearch = _useState8[1];
+  var _useState9 = (0,react.useState)('all'),
+    _useState0 = PaymentsRevenueTab_slicedToArray(_useState9, 2),
+    statusFilter = _useState0[0],
+    setStatusFilter = _useState0[1];
+  var _useState1 = (0,react.useState)(null),
+    _useState10 = PaymentsRevenueTab_slicedToArray(_useState1, 2),
+    editTarget = _useState10[0],
+    setEditTarget = _useState10[1];
+  var _useState11 = (0,react.useState)({
+      amount: '',
+      currency: 'USD',
+      paymentMethod: 'cash',
+      reference: '',
+      notes: ''
+    }),
+    _useState12 = PaymentsRevenueTab_slicedToArray(_useState11, 2),
+    editForm = _useState12[0],
+    setEditForm = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
+    _useState14 = PaymentsRevenueTab_slicedToArray(_useState13, 2),
+    savingEdit = _useState14[0],
+    setSavingEdit = _useState14[1];
+  var _useState15 = (0,react.useState)(null),
+    _useState16 = PaymentsRevenueTab_slicedToArray(_useState15, 2),
+    deleteTarget = _useState16[0],
+    setDeleteTarget = _useState16[1];
+  var loadPayments = (0,react.useCallback)(/*#__PURE__*/PaymentsRevenueTab_asyncToGenerator(function* () {
+    setLoading(true);
+    try {
+      var _res$data, _res$data2;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/payments"));
+      setPayments(Array.isArray(res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) ? res.data.data : []);
+      setRevenueByCurrency((res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.revenueByCurrency) || {});
+    } catch (err) {
+      var _err$response;
+      react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to load payment receipts.');
+    } finally {
+      setLoading(false);
+    }
+  }), []);
+  (0,react.useEffect)(() => {
+    loadPayments();
+  }, [loadPayments]);
+  var handleOpenEdit = p => {
+    var _p$amount;
+    setEditTarget(p);
+    setEditForm({
+      amount: String((_p$amount = p.amount) !== null && _p$amount !== void 0 ? _p$amount : 0),
+      currency: p.currency || 'USD',
+      paymentMethod: p.paymentMethod || 'cash',
+      reference: p.reference || '',
+      notes: p.notes || ''
+    });
+  };
+  var handleSaveEdit = /*#__PURE__*/function () {
+    var _ref3 = PaymentsRevenueTab_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (!(editTarget !== null && editTarget !== void 0 && editTarget._id)) return;
+      setSavingEdit(true);
+      try {
+        yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/payments/").concat(editTarget._id), {
+          amount: Number(editForm.amount) || 0,
+          currency: editForm.currency,
+          paymentMethod: editForm.paymentMethod,
+          reference: editForm.reference,
+          notes: editForm.notes
+        });
+        react_toastify_esm/* toast */.oR.success("Receipt ".concat(editTarget.receiptNumber, " updated."));
+        setEditTarget(null);
+        yield loadPayments();
+        if (typeof onChanged === 'function') onChanged();
+      } catch (err) {
+        var _err$response2;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.message) || 'Failed to update receipt.');
+      } finally {
+        setSavingEdit(false);
+      }
+    });
+    return function handleSaveEdit(_x) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleToggleVoid = /*#__PURE__*/function () {
+    var _ref4 = PaymentsRevenueTab_asyncToGenerator(function* (p) {
+      var nextVoid = p.status !== 'voided';
+      try {
+        yield axios/* default */.A.patch("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/payments/").concat(p._id, "/void"), {
+          voided: nextVoid,
+          reason: nextVoid ? 'Voided from Payments & Revenue ledger' : ''
+        });
+        react_toastify_esm/* toast */.oR.success(nextVoid ? "Receipt ".concat(p.receiptNumber, " voided.") : "Receipt ".concat(p.receiptNumber, " restored."));
+        yield loadPayments();
+        if (typeof onChanged === 'function') onChanged();
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to update receipt status.');
+      }
+    });
+    return function handleToggleVoid(_x2) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
+  var handleConfirmDelete = /*#__PURE__*/function () {
+    var _ref5 = PaymentsRevenueTab_asyncToGenerator(function* () {
+      if (!(deleteTarget !== null && deleteTarget !== void 0 && deleteTarget._id)) return;
+      var target = deleteTarget;
+      setDeleteTarget(null);
+      try {
+        yield axios/* default */.A.delete("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/payments/").concat(target._id));
+        react_toastify_esm/* toast */.oR.success("Receipt ".concat(target.receiptNumber, " permanently deleted."));
+        yield loadPayments();
+        if (typeof onChanged === 'function') onChanged();
+      } catch (err) {
+        var _err$response4;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Failed to delete receipt.');
+      }
+    });
+    return function handleConfirmDelete() {
+      return _ref5.apply(this, arguments);
+    };
+  }();
+  var handleDownloadPdf = /*#__PURE__*/function () {
+    var _ref6 = PaymentsRevenueTab_asyncToGenerator(function* (p) {
+      try {
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(p.tenantId, "/payments/").concat(p._id, "/receipt"), {
+          responseType: 'blob'
+        });
+        var url = window.URL.createObjectURL(new Blob([res.data], {
+          type: 'application/pdf'
+        }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = "".concat(p.receiptNumber || 'receipt', ".pdf");
+        a.click();
+        window.URL.revokeObjectURL(url);
+      } catch (err) {
+        react_toastify_esm/* toast */.oR.error('Failed to download PDF receipt.');
+      }
+    });
+    return function handleDownloadPdf(_x3) {
+      return _ref6.apply(this, arguments);
+    };
+  }();
+  var filtered = payments.filter(p => {
+    if (statusFilter === 'active' && p.status === 'voided') return false;
+    if (statusFilter === 'voided' && p.status !== 'voided') return false;
+    var q = search.trim().toLowerCase();
+    if (!q) return true;
+    return String(p.receiptNumber || '').toLowerCase().includes(q) || String(p.liveCompanyName || p.companyName || '').toLowerCase().includes(q) || String(p.tenantId || '').toLowerCase().includes(q) || String(p.reference || '').toLowerCase().includes(q);
+  });
+  var revEntries = Object.entries(revenueByCurrency);
+  return /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1.5,
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.5,
+      alignItems: 'center',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    placeholder: "Search receipt #, tenant, or reference...",
+    value: search,
+    onChange: e => setSearch(e.target.value),
+    sx: {
+      width: 280
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    select: true,
+    size: "small",
+    label: "Receipt Status",
+    value: statusFilter,
+    onChange: e => setStatusFilter(e.target.value),
+    sx: {
+      width: 150
+    }
+  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "all"
+  }, "All Receipts"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "active"
+  }, "Active Only"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "voided"
+  }, "Voided Only"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1,
+      alignItems: 'center',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Active Revenue: ".concat(revEntries.length ? revEntries.map(_ref7 => {
+      var _ref8 = PaymentsRevenueTab_slicedToArray(_ref7, 2),
+        c = _ref8[0],
+        v = _ref8[1];
+      return "".concat(Number(v).toFixed(2), " ").concat(c);
+    }).join(' | ') : '$0.00'),
+    color: "primary",
+    sx: {
+      fontWeight: 700
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    onClick: loadPayments
+  }, "Refresh"))), loading ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'center',
+      py: 5
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, null)) : filtered.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      py: 5,
+      textAlign: 'center',
+      color: 'text.secondary'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2"
+  }, "No subscription payment receipts found.")) : /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small"
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Receipt #")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Tenant")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Date")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Method")), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, "Reference / Notes")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement("strong", null, "Amount")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center"
+  }, /*#__PURE__*/react.createElement("strong", null, "Status")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement("strong", null, "Actions")))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, filtered.map(p => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    key: p._id,
+    hover: true,
+    sx: {
+      opacity: p.status === 'voided' ? 0.6 : 1
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement("strong", null, p.receiptNumber)), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.75,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 700
+  }, p.liveCompanyName || p.companyName || p.tenantId), p.tenantDeleted && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Deleted Tenant",
+    color: "error",
+    variant: "outlined",
+    sx: {
+      height: 20,
+      fontSize: '0.68rem',
+      fontWeight: 700
+    }
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary"
+  }, /*#__PURE__*/react.createElement("code", null, p.tenantId))), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, p.createdAt ? String(p.createdAt).slice(0, 10) : '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      textTransform: 'uppercase',
+      fontSize: '0.75rem',
+      fontWeight: 600
+    }
+  }, String(p.paymentMethod || '').replace(/_/g, ' ')), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    display: "block"
+  }, p.reference || '—'), p.notes && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary"
+  }, p.notes)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 800,
+    sx: {
+      textDecoration: p.status === 'voided' ? 'line-through' : 'none',
+      color: p.status === 'voided' ? '#94a3b8' : '#0f172a'
+    }
+  }, Number(p.amount || 0).toFixed(2), " ", p.currency || 'USD')), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "center"
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: p.status === 'voided' ? 'VOIDED' : 'ACTIVE',
+    color: p.status === 'voided' ? 'default' : 'success',
+    sx: {
+      fontWeight: 700
+    }
+  })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right"
+  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    title: "Download PDF Receipt",
+    onClick: () => handleDownloadPdf(p)
+  }, /*#__PURE__*/react.createElement(PictureAsPdf/* default */.A, {
+    fontSize: "small",
+    color: "primary"
+  })), canRecordPayments && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    title: "Edit Receipt",
+    onClick: () => handleOpenEdit(p)
+  }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    fontSize: "small"
+  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    color: p.status === 'voided' ? 'success' : 'warning',
+    title: p.status === 'voided' ? 'Restore Receipt' : 'Void Receipt',
+    onClick: () => handleToggleVoid(p)
+  }, p.status === 'voided' ? /*#__PURE__*/react.createElement(Restore/* default */.A, {
+    fontSize: "small"
+  }) : /*#__PURE__*/react.createElement(Block/* default */.A, {
+    fontSize: "small"
+  }))), isOwner && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    color: "error",
+    title: "Owner Only: Permanently Delete Test Payment",
+    onClick: () => setDeleteTarget(p)
+  }, /*#__PURE__*/react.createElement(DeleteForever/* default */.A, {
+    fontSize: "small"
+  }))))))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: Boolean(editTarget),
+    onClose: () => !savingEdit && setEditTarget(null),
+    maxWidth: "xs",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      fontWeight: 700
+    }
+  }, "Edit Receipt \u2014 ", editTarget === null || editTarget === void 0 ? void 0 : editTarget.receiptNumber), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "form",
+    onSubmit: handleSaveEdit
+  }, /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    container: true,
+    spacing: 1.5
+  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 7
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    required: true,
+    type: "number",
+    inputProps: {
+      step: '0.01',
+      min: 0
+    },
+    label: "Amount",
+    value: editForm.amount,
+    onChange: e => setEditForm(p => PaymentsRevenueTab_objectSpread(PaymentsRevenueTab_objectSpread({}, p), {}, {
+      amount: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 5
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    required: true,
+    label: "Currency",
+    value: editForm.currency,
+    onChange: e => setEditForm(p => PaymentsRevenueTab_objectSpread(PaymentsRevenueTab_objectSpread({}, p), {}, {
+      currency: e.target.value.toUpperCase()
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    select: true,
+    size: "small",
+    label: "Payment Method",
+    value: editForm.paymentMethod,
+    onChange: e => setEditForm(p => PaymentsRevenueTab_objectSpread(PaymentsRevenueTab_objectSpread({}, p), {}, {
+      paymentMethod: e.target.value
+    }))
+  }, PAYMENT_METHODS.map(m => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    key: m.value,
+    value: m.value
+  }, m.label)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    label: "Reference",
+    value: editForm.reference,
+    onChange: e => setEditForm(p => PaymentsRevenueTab_objectSpread(PaymentsRevenueTab_objectSpread({}, p), {}, {
+      reference: e.target.value
+    }))
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    size: "small",
+    multiline: true,
+    rows: 2,
+    label: "Notes",
+    value: editForm.notes,
+    onChange: e => setEditForm(p => PaymentsRevenueTab_objectSpread(PaymentsRevenueTab_objectSpread({}, p), {}, {
+      notes: e.target.value
+    }))
+  })))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => setEditTarget(null),
+    disabled: savingEdit
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: savingEdit,
+    sx: {
+      bgcolor: '#30368a'
+    }
+  }, savingEdit ? 'Saving...' : 'Save Receipt')))), /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: Boolean(deleteTarget),
+    onClose: () => setDeleteTarget(null),
+    maxWidth: "xs",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true
+  }, /*#__PURE__*/react.createElement(DialogTitle/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      color: '#b91c1c'
+    }
+  }, "Delete Payment Receipt?"), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2"
+  }, "Permanently delete receipt ", /*#__PURE__*/react.createElement("strong", null, deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.receiptNumber), " (", Number((deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.amount) || 0).toFixed(2), " ", deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.currency, ") for ", /*#__PURE__*/react.createElement("code", null, deleteTarget === null || deleteTarget === void 0 ? void 0 : deleteTarget.tenantId), "? This will immediately recalculate Revenue Recorded.")), /*#__PURE__*/react.createElement(DialogActions/* default */.A, null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    onClick: () => setDeleteTarget(null)
+  }, "Cancel"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    color: "error",
+    onClick: handleConfirmDelete
+  }, "Delete Permanently"))));
+}
 ;// ./src/js/SuperAdmin/SuperAdminConsole.js
 function SuperAdminConsole_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function SuperAdminConsole_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -1642,6 +2229,8 @@ function SuperAdminConsole_arrayLikeToArray(r, a) { (null == a || a > r.length) 
 function SuperAdminConsole_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function SuperAdminConsole_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
+
 
 
 
@@ -1699,26 +2288,43 @@ function SuperAdminConsole() {
     _useState10 = SuperAdminConsole_slicedToArray(_useState1, 2),
     search = _useState10[0],
     setSearch = _useState10[1];
-  var _useState11 = (0,react.useState)(false),
+  var _useState11 = (0,react.useState)('all'),
     _useState12 = SuperAdminConsole_slicedToArray(_useState11, 2),
-    tenantModalOpen = _useState12[0],
-    setTenantModalOpen = _useState12[1];
-  var _useState13 = (0,react.useState)(null),
+    kpiFilter = _useState12[0],
+    setKpiFilter = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
     _useState14 = SuperAdminConsole_slicedToArray(_useState13, 2),
-    editingTenant = _useState14[0],
-    setEditingTenant = _useState14[1];
+    tenantModalOpen = _useState14[0],
+    setTenantModalOpen = _useState14[1];
   var _useState15 = (0,react.useState)(null),
     _useState16 = SuperAdminConsole_slicedToArray(_useState15, 2),
-    billingTenant = _useState16[0],
-    setBillingTenant = _useState16[1];
+    editingTenant = _useState16[0],
+    setEditingTenant = _useState16[1];
   var _useState17 = (0,react.useState)(null),
     _useState18 = SuperAdminConsole_slicedToArray(_useState17, 2),
-    deleteTarget = _useState18[0],
-    setDeleteTarget = _useState18[1];
+    billingTenant = _useState18[0],
+    setBillingTenant = _useState18[1];
+  var _useState19 = (0,react.useState)(null),
+    _useState20 = SuperAdminConsole_slicedToArray(_useState19, 2),
+    deleteTarget = _useState20[0],
+    setDeleteTarget = _useState20[1];
+  var _useState21 = (0,react.useState)(''),
+    _useState22 = SuperAdminConsole_slicedToArray(_useState21, 2),
+    testEmailTo = _useState22[0],
+    setTestEmailTo = _useState22[1];
+  var _useState23 = (0,react.useState)(false),
+    _useState24 = SuperAdminConsole_slicedToArray(_useState23, 2),
+    sendingTestEmail = _useState24[0],
+    setSendingTestEmail = _useState24[1];
+  var _useState25 = (0,react.useState)(null),
+    _useState26 = SuperAdminConsole_slicedToArray(_useState25, 2),
+    testEmailResult = _useState26[0],
+    setTestEmailResult = _useState26[1];
   var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
   var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
   var canOnboard = isOwner || Boolean(perms.onboardTenants);
   var canRecordPay = isOwner || Boolean(perms.recordManualPayments);
+  var canViewRevenue = isOwner || Boolean(perms.viewRevenue);
   var canSuspend = isOwner || Boolean(perms.suspendReactivateTenants);
   var loadAll = (0,react.useCallback)(/*#__PURE__*/SuperAdminConsole_asyncToGenerator(function* () {
     setLoading(true);
@@ -1834,7 +2440,47 @@ function SuperAdminConsole() {
       return _ref6.apply(this, arguments);
     };
   }();
+  var handleSendTestEmail = /*#__PURE__*/function () {
+    var _ref7 = SuperAdminConsole_asyncToGenerator(function* (e) {
+      e.preventDefault();
+      if (!testEmailTo.trim() || !testEmailTo.includes('@')) {
+        react_toastify_esm/* toast */.oR.error('Please enter a valid recipient email address.');
+        return;
+      }
+      setSendingTestEmail(true);
+      setTestEmailResult(null);
+      try {
+        var _res$data5;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/test-email"), {
+          to: testEmailTo.trim()
+        });
+        setTestEmailResult({
+          ok: true,
+          message: (res === null || res === void 0 || (_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.message) || 'Test email sent.'
+        });
+        react_toastify_esm/* toast */.oR.success('Platform test email delivered!');
+      } catch (err) {
+        var _err$response7;
+        var msg = (err === null || err === void 0 || (_err$response7 = err.response) === null || _err$response7 === void 0 || (_err$response7 = _err$response7.data) === null || _err$response7 === void 0 ? void 0 : _err$response7.message) || (err === null || err === void 0 ? void 0 : err.message) || 'SMTP delivery failed.';
+        setTestEmailResult({
+          ok: false,
+          message: msg
+        });
+        react_toastify_esm/* toast */.oR.error(msg);
+      } finally {
+        setSendingTestEmail(false);
+      }
+    });
+    return function handleSendTestEmail(_x4) {
+      return _ref7.apply(this, arguments);
+    };
+  }();
   var filteredTenants = tenants.filter(t => {
+    var effStatus = String(t.effectiveStatus || t.status || '').toLowerCase();
+    if (kpiFilter === 'active' && effStatus !== 'active') return false;
+    if (kpiFilter === 'trial' && !t.isTrial) return false;
+    if (kpiFilter === 'grace_readonly' && effStatus !== 'grace' && effStatus !== 'read_only') return false;
+    if (kpiFilter === 'suspended' && effStatus !== 'suspended') return false;
     var q = search.trim().toLowerCase();
     if (!q) return true;
     return String(t.companyName || '').toLowerCase().includes(q) || String(t.tenantId || '').toLowerCase().includes(q) || String(t.country || '').toLowerCase().includes(q);
@@ -1910,58 +2556,99 @@ function SuperAdminConsole() {
       mb: 2.5
     }
   }, [{
+    key: 'all',
     label: 'Total Tenants',
     val: (_counts$total = counts.total) !== null && _counts$total !== void 0 ? _counts$total : 0,
-    color: '#0f172a'
+    color: '#0f172a',
+    type: 'filter'
   }, {
+    key: 'active',
     label: 'Active',
     val: (_counts$active = counts.active) !== null && _counts$active !== void 0 ? _counts$active : 0,
-    color: '#16a34a'
+    color: '#16a34a',
+    type: 'filter'
   }, {
+    key: 'trial',
     label: '7-Day Trials',
     val: (_counts$trial = counts.trial) !== null && _counts$trial !== void 0 ? _counts$trial : 0,
-    color: '#2563eb'
+    color: '#2563eb',
+    type: 'filter'
   }, {
+    key: 'grace_readonly',
     label: 'Grace / Read-Only',
     val: ((_counts$grace = counts.grace) !== null && _counts$grace !== void 0 ? _counts$grace : 0) + ((_counts$read_only = counts.read_only) !== null && _counts$read_only !== void 0 ? _counts$read_only : 0),
-    color: '#d97706'
+    color: '#d97706',
+    type: 'filter'
   }, {
+    key: 'suspended',
     label: 'Suspended',
     val: (_counts$suspended = counts.suspended) !== null && _counts$suspended !== void 0 ? _counts$suspended : 0,
-    color: '#dc2626'
+    color: '#dc2626',
+    type: 'filter'
   }, {
+    key: 'revenue',
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref7 => {
-      var _ref8 = SuperAdminConsole_slicedToArray(_ref7, 2),
-        c = _ref8[0],
-        v = _ref8[1];
-      return "".concat(v, " ").concat(c);
+    val: revEntries.length ? revEntries.map(_ref8 => {
+      var _ref9 = SuperAdminConsole_slicedToArray(_ref8, 2),
+        c = _ref9[0],
+        v = _ref9[1];
+      return "".concat(Number(v).toFixed(2), " ").concat(c);
     }).join(' | ') : '$0.00',
-    color: '#30368a'
-  }].map(kpi => /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 6,
-    sm: 4,
-    md: 2,
-    key: kpi.label
-  }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
-    elevation: 0,
-    sx: {
-      p: 1.75,
-      borderRadius: 2.5,
-      border: '1px solid #e2e8f0'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    color: "text.secondary",
-    fontWeight: 700
-  }, kpi.label), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "h6",
-    fontWeight: 800,
-    sx: {
-      color: kpi.color
-    }
-  }, kpi.val))))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    color: '#30368a',
+    type: 'revenue'
+  }].map(kpi => {
+    var isSelected = kpi.type === 'revenue' ? tab === 1 : tab === 0 && kpiFilter === kpi.key;
+    return /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+      item: true,
+      xs: 6,
+      sm: 4,
+      md: 2,
+      key: kpi.key
+    }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      elevation: 0,
+      onClick: () => {
+        if (kpi.type === 'revenue') {
+          if (canViewRevenue) setTab(1);
+        } else {
+          setTab(0);
+          setKpiFilter(prev => prev === kpi.key && kpi.key !== 'all' ? 'all' : kpi.key);
+        }
+      },
+      sx: {
+        p: 1.75,
+        borderRadius: 2.5,
+        cursor: 'pointer',
+        position: 'relative',
+        overflow: 'hidden',
+        border: isSelected ? "2px solid ".concat(kpi.color) : '1px solid #e2e8f0',
+        boxShadow: isSelected ? "0 4px 12px -2px ".concat(kpi.color, "33") : 'none',
+        transition: 'all 0.15s ease',
+        '&:hover': {
+          borderColor: kpi.color,
+          transform: 'translateY(-1px)'
+        }
+      }
+    }, isSelected && /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: 3,
+        bgcolor: kpi.color
+      }
+    }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: isSelected ? kpi.color : 'text.secondary',
+      fontWeight: 700
+    }, kpi.label), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "h6",
+      fontWeight: 800,
+      sx: {
+        color: kpi.color
+      }
+    }, kpi.val)));
+  })), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       mb: 2.5,
@@ -1979,16 +2666,25 @@ function SuperAdminConsole() {
     onChange: (_, v) => setTab(v)
   }, /*#__PURE__*/react.createElement(Tab/* default */.A, {
     label: "CLIENT TENANTS",
+    value: 0,
+    sx: {
+      fontWeight: 700
+    }
+  }), canViewRevenue && /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    label: "PAYMENTS & REVENUE",
+    value: 1,
     sx: {
       fontWeight: 700
     }
   }), isOwner && /*#__PURE__*/react.createElement(Tab/* default */.A, {
     label: "SUPER ADMIN STAFF",
+    value: 2,
     sx: {
       fontWeight: 700
     }
   }), isOwner && /*#__PURE__*/react.createElement(Tab/* default */.A, {
     label: "GATEWAYS & MAINTENANCE",
+    value: 3,
     sx: {
       fontWeight: 700
     }
@@ -2115,7 +2811,11 @@ function SuperAdminConsole() {
     }, /*#__PURE__*/react.createElement(DeleteForever/* default */.A, {
       fontSize: "small"
     }))));
-  })))), tab === 1 && isOwner && /*#__PURE__*/react.createElement(SuperAdminStaffManager, null), tab === 2 && isOwner && /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  })))), tab === 1 && canViewRevenue && /*#__PURE__*/react.createElement(PaymentsRevenueTab, {
+    isOwner: isOwner,
+    canRecordPayments: canRecordPay,
+    onChanged: loadAll
+  }), tab === 2 && isOwner && /*#__PURE__*/react.createElement(SuperAdminStaffManager, null), tab === 3 && isOwner && /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     spacing: 2.5
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -2123,6 +2823,73 @@ function SuperAdminConsole() {
     xs: 12,
     md: 6
   }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0',
+      mb: 2.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 1
+    }
+  }, "Platform Email Verification (SMTP Test)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 2
+    }
+  }, "Send a live test email via Railway platform SMTP (", /*#__PURE__*/react.createElement("code", null, "sendPlatformSystemEmail"), ") to verify welcome & OTP email delivery."), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "form",
+    onSubmit: handleSendTestEmail,
+    sx: {
+      display: 'flex',
+      gap: 1.25,
+      alignItems: 'center',
+      flexWrap: {
+        xs: 'wrap',
+        sm: 'nowrap'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    type: "email",
+    required: true,
+    fullWidth: true,
+    label: "Recipient Email",
+    placeholder: "you@domain.com",
+    value: testEmailTo,
+    onChange: e => setTestEmailTo(e.target.value),
+    sx: {
+      flex: 1,
+      minWidth: 0
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
+    variant: "contained",
+    disabled: sendingTestEmail,
+    startIcon: /*#__PURE__*/react.createElement(Send/* default */.A, {
+      fontSize: "small"
+    }),
+    sx: {
+      flexShrink: 0,
+      whiteSpace: 'nowrap',
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      },
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, sendingTestEmail ? 'Sending...' : 'Send Test Email')), testEmailResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: testEmailResult.ok ? 'success' : 'error',
+    sx: {
+      mt: 1.5
+    }
+  }, testEmailResult.message)), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       p: 2.5,

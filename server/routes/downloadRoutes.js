@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.132';
+const APP_VERSION = '3.7.133';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Release (v3.7.133 / Rule 234 — Interactive Super Admin KPIs, Payments & Revenue Ledger, SMTP Test & Public GG ERP Landing/Trial Flow): Made all /super-admin summary KPI cards interactive (filtering Client Tenants or jumping to Payments & Revenue), added PAYMENTS & REVENUE tab with Edit/Void/Delete receipts (flagging orphaned Deleted Tenant receipts & dynamically recalculating Revenue Recorded), added Platform SMTP Send Test Email diagnostics in Gateways & Maintenance, and built the public 4-step GG ERP Landing, Registration, Trial Bundle & Pricing Calculator flow at #/erp.',
   'Polish (v3.7.132 / Rule 233): Removed visible "Company Code?" link from Loginadmin & Loginemployee (keeping optional ?company= URL fallback), fixed squashed/overlapping Licensed Modules collapsible accordions in TenantFormDialog (block stacking + flexShrink: 0), and fixed Initial Password + Auto-Generate button collision on its own full-width flex row.',
-  'Release (v3.7.131 / Rule 232 — SaaS Login & Onboarding Overhaul): Added globally unique loginUsername across all tenants (auto-resolving tenantId on login with no Company Code required), live availability check + Auto-Generate in Add/Edit User Account, forced 1st-login permanent password change (mustChangePassword + Auto-Generate Temp Password on tenant onboarding), 6 collapsible sidebar-aligned Licensed Modules sections + Plan dropdown + Admin Override trial option in Super Admin, and Resend Verification Email / Mark Verified Manually / auto-unblock on manual payment.',
-  'Release (v3.7.130 / Rule 231 — Tech Report Ownership Isolation, Grouped Grant Access UI & Multi-Technician Projects): Enforced per-technician isolation (with HTTP 403 cross-user guard and new viewAllTechReports Special Permission override) on Inspection Reports and Technician Daily Reports; reorganized Grant Access into 6 collapsible sidebar-aligned sections with per-section Select All toggles; added multi-technician assignment on Projects (table icon + Overview card) linked to Zayn AI (global-gate-sarl only) and Employee PLANING tab with clean DAY WORK rounding.'
+  'Release (v3.7.131 / Rule 232 — SaaS Login & Onboarding Overhaul): Added globally unique loginUsername across all tenants (auto-resolving tenantId on login with no Company Code required), live availability check + Auto-Generate in Add/Edit User Account, forced 1st-login permanent password change (mustChangePassword + Auto-Generate Temp Password on tenant onboarding), 6 collapsible sidebar-aligned Licensed Modules sections + Plan dropdown + Admin Override trial option in Super Admin, and Resend Verification Email / Mark Verified Manually / auto-unblock on manual payment.'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');
