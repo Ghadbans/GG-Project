@@ -2335,12 +2335,20 @@ function SuperAdminConsole() {
     setDupProjectResult = _useState30[1];
   var _useState31 = (0,react.useState)(false),
     _useState32 = SuperAdminConsole_slicedToArray(_useState31, 2),
-    linkBackfillBusy = _useState32[0],
-    setLinkBackfillBusy = _useState32[1];
+    dupPurchaseBusy = _useState32[0],
+    setDupPurchaseBusy = _useState32[1];
   var _useState33 = (0,react.useState)(null),
     _useState34 = SuperAdminConsole_slicedToArray(_useState33, 2),
-    linkBackfillResult = _useState34[0],
-    setLinkBackfillResult = _useState34[1];
+    dupPurchaseResult = _useState34[0],
+    setDupPurchaseResult = _useState34[1];
+  var _useState35 = (0,react.useState)(false),
+    _useState36 = SuperAdminConsole_slicedToArray(_useState35, 2),
+    linkBackfillBusy = _useState36[0],
+    setLinkBackfillBusy = _useState36[1];
+  var _useState37 = (0,react.useState)(null),
+    _useState38 = SuperAdminConsole_slicedToArray(_useState37, 2),
+    linkBackfillResult = _useState38[0],
+    setLinkBackfillResult = _useState38[1];
   var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
   var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
   var canOnboard = isOwner || Boolean(perms.onboardTenants);
@@ -2526,23 +2534,53 @@ function SuperAdminConsole() {
       return _ref8.apply(this, arguments);
     };
   }();
-  var handleProjectLinkBackfill = /*#__PURE__*/function () {
+  var handleDuplicatePurchaseRepair = /*#__PURE__*/function () {
     var _ref9 = SuperAdminConsole_asyncToGenerator(function* () {
+      var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      setDupPurchaseBusy(true);
+      setDupPurchaseResult(null);
+      try {
+        var _res$data7;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/fix-duplicate-purchase-numbers"), {
+          dryRun
+        });
+        setDupPurchaseResult(SuperAdminConsole_objectSpread({
+          ok: true
+        }, res.data));
+        react_toastify_esm/* toast */.oR.success(((_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.message) || (dryRun ? 'Dry-run complete.' : 'Duplicate purchase requests re-numbered!'));
+      } catch (err) {
+        var _err$response9;
+        var msg = (err === null || err === void 0 || (_err$response9 = err.response) === null || _err$response9 === void 0 || (_err$response9 = _err$response9.data) === null || _err$response9 === void 0 ? void 0 : _err$response9.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Duplicate purchase repair failed.';
+        setDupPurchaseResult({
+          ok: false,
+          message: msg
+        });
+        react_toastify_esm/* toast */.oR.error(msg);
+      } finally {
+        setDupPurchaseBusy(false);
+      }
+    });
+    return function handleDuplicatePurchaseRepair() {
+      return _ref9.apply(this, arguments);
+    };
+  }();
+  var handleProjectLinkBackfill = /*#__PURE__*/function () {
+    var _ref0 = SuperAdminConsole_asyncToGenerator(function* () {
       var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
       setLinkBackfillBusy(true);
       setLinkBackfillResult(null);
       try {
-        var _res$data7;
+        var _res$data8;
         var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/backfill-project-links"), {
           dryRun
         });
         setLinkBackfillResult(SuperAdminConsole_objectSpread({
           ok: true
         }, res.data));
-        react_toastify_esm/* toast */.oR.success(((_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.message) || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
+        react_toastify_esm/* toast */.oR.success(((_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || (dryRun ? 'Dry-run complete.' : 'Legacy project links backfilled!'));
       } catch (err) {
-        var _err$response9;
-        var msg = (err === null || err === void 0 || (_err$response9 = err.response) === null || _err$response9 === void 0 || (_err$response9 = _err$response9.data) === null || _err$response9 === void 0 ? void 0 : _err$response9.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Project link backfill failed.';
+        var _err$response0;
+        var msg = (err === null || err === void 0 || (_err$response0 = err.response) === null || _err$response0 === void 0 || (_err$response0 = _err$response0.data) === null || _err$response0 === void 0 ? void 0 : _err$response0.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Project link backfill failed.';
         setLinkBackfillResult({
           ok: false,
           message: msg
@@ -2553,7 +2591,7 @@ function SuperAdminConsole() {
       }
     });
     return function handleProjectLinkBackfill() {
-      return _ref9.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
   var filteredTenants = tenants.filter(t => {
@@ -2669,10 +2707,10 @@ function SuperAdminConsole() {
   }, {
     key: 'revenue',
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref0 => {
-      var _ref1 = SuperAdminConsole_slicedToArray(_ref0, 2),
-        c = _ref1[0],
-        v = _ref1[1];
+    val: revEntries.length ? revEntries.map(_ref1 => {
+      var _ref10 = SuperAdminConsole_slicedToArray(_ref1, 2),
+        c = _ref10[0],
+        v = _ref10[1];
       return "".concat(Number(v).toFixed(2), " ").concat(c);
     }).join(' | ') : '$0.00',
     color: '#30368a',
@@ -3044,6 +3082,79 @@ function SuperAdminConsole() {
       mt: 0.75
     }
   }, "Synced counters: ", dupProjectResult.countersSynced.map(c => "".concat(c.counterId, " = ").concat(c.seq)).join(', ')))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 0.75
+    }
+  }, "Duplicate Purchase Numbers Repair (Owner-Only)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 1.5
+    }
+  }, "Safely scans for duplicate Purchase Request numbers (e.g., PUR-000157 / PUR-000158 / PUR-000159) within each tenant & branch, keeps Completed / Invoiced records on their original number, and re-numbers Draft / Pending / Estimated duplicates to the next sequential atomic counter without deleting any data."), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.25,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    disabled: dupPurchaseBusy,
+    onClick: () => handleDuplicatePurchaseRepair(true),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, dupPurchaseBusy ? 'Scanning...' : 'Dry-Run Preview'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    disabled: dupPurchaseBusy,
+    onClick: () => handleDuplicatePurchaseRepair(false),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      }
+    }
+  }, dupPurchaseBusy ? 'Applying...' : 'Apply Safe Re-Numbering')), dupPurchaseResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: dupPurchaseResult.ok ? 'success' : 'error',
+    sx: {
+      mt: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 700
+  }, dupPurchaseResult.message), Array.isArray(dupPurchaseResult.actions) && dupPurchaseResult.actions.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 1,
+      fontSize: 12
+    }
+  }, dupPurchaseResult.actions.map((a, idx) => /*#__PURE__*/react.createElement("div", {
+    key: idx,
+    style: {
+      marginBottom: 4
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, a.duplicateNumber), ": KEEP ", a.keptPurchase.customer, " (", a.keptPurchase.projectName || 'No Project', " \u2014 ", a.keptPurchase.status, ", $", a.keptPurchase.amount, ") | RE-NUMBER ", a.renumberedPurchase.customer, " (", a.renumberedPurchase.projectName || 'No Project', " \u2014 ", a.renumberedPurchase.status, ", $", a.renumberedPurchase.amount, ") \u2192 ", /*#__PURE__*/react.createElement("strong", null, a.renumberedPurchase.newNumber)))), Array.isArray(dupPurchaseResult.countersSynced) && dupPurchaseResult.countersSynced.length > 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    display: "block",
+    sx: {
+      mt: 0.75
+    }
+  }, "Synced counters: ", dupPurchaseResult.countersSynced.map(c => "".concat(c.counterId, " = ").concat(c.seq)).join(', ')))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       p: 2.5,

@@ -1020,6 +1020,152 @@ router.post('/maintenance/fix-duplicate-project-numbers', requireSuperAdminOwner
   }
 });
 
+// 14b. OWNER-ONLY: Safe Duplicate Purchase Request Number Repair (Rule 245 — Dry-Run & Apply)
+router.post('/maintenance/fix-duplicate-purchase-numbers', requireSuperAdminOwner, async (req, res) => {
+  try {
+    const dryRun = req.body?.dryRun !== false;
+    const db = mongoose.connection.db;
+    if (!db) {
+      return res.status(503).json({ success: false, message: 'Database not connected.' });
+    }
+    const purchasesColl = db.collection('purchase');
+    const countersColl = db.collection('counters');
+
+    const statusPriority = (status) => {
+      const s = String(status || '').trim().toLowerCase();
+      if (s === 'completed' || s === 'invoiced') return 1;
+      if (s === 'approved' || s === 'on-going' || s === 'ongoing') return 2;
+      if (s === 'estimated') return 3;
+      if (s === 'pending') return 4;
+      if (s === 'draft') return 5;
+      return 6;
+    };
+    const getCust = (c) => {
+      if (!c) return 'Unknown';
+      if (typeof c === 'string') return c;
+      return c.Customer || c.customerName || c.name || c.companyName || 'Unknown';
+    };
+    const getProjLabel = (p) => {
+      if (!p) return '';
+      if (typeof p === 'string') return p;
+      return p.projectName || p.name || '';
+    };
+    const getPurAmount = (doc) => {
+      const a = Number(doc?.purchaseAmount2 ?? doc?.purchaseAmount1 ?? doc?.totalUSD ?? 0);
+      return Number.isFinite(a) ? a : 0;
+    };
+
+    const allPurchases = await purchasesColl.find({}).toArray();
+    const byScope = new Map();
+    for (const doc of allPurchases) {
+      const tid = String(doc.tenantId || 'global-gate-sarl').trim().toLowerCase();
+      const bid = String(doc.branchId || 'HQ').trim() || 'HQ';
+      const key = `${tid}::${bid}`;
+      if (!byScope.has(key)) byScope.set(key, []);
+      byScope.get(key).push(doc);
+    }
+
+    const actions = [];
+    const countersSynced = [];
+
+    for (const [scopeKey, docs] of byScope.entries()) {
+      const [tid, bid] = scopeKey.split('::');
+      let maxNum = docs.reduce((acc, d) => {
+        const n = Number(d.purchaseNumber);
+        return Number.isFinite(n) && n > acc ? n : acc;
+      }, 0);
+
+      const byNum = new Map();
+      for (const d of docs) {
+        const num = Number(d.purchaseNumber);
+        if (!Number.isFinite(num)) continue;
+        if (!byNum.has(num)) byNum.set(num, []);
+        byNum.get(num).push(d);
+      }
+
+      const dupEntries = [...byNum.entries()]
+        .filter(([, list]) => list.length > 1)
+        .sort((a, b) => a[0] - b[0]);
+
+      if (dupEntries.length === 0) continue;
+
+      for (const [dupNum, list] of dupEntries) {
+        const sorted = list.slice().sort((a, b) => {
+          const sp = statusPriority(a.status) - statusPriority(b.status);
+          if (sp !== 0) return sp;
+          const amtDiff = getPurAmount(b) - getPurAmount(a);
+          if (amtDiff !== 0) return amtDiff;
+          return String(a._id).localeCompare(String(b._id));
+        });
+        const keeper = sorted[0];
+        const toRenumber = sorted.slice(1);
+
+        for (const dupDoc of toRenumber) {
+          maxNum += 1;
+          const newNum = maxNum;
+          const newPurName = `PUR-${String(newNum).padStart(6, '0')}`;
+
+          if (!dryRun) {
+            await purchasesColl.updateOne(
+              { _id: dupDoc._id },
+              {
+                $set: {
+                  purchaseNumber: newNum,
+                  purchaseName: newPurName,
+                  previousDuplicatePurchaseNumber: dupNum,
+                },
+              }
+            );
+          }
+
+          actions.push({
+            tenantId: tid,
+            branchId: bid,
+            duplicateNumber: `PUR-${String(dupNum).padStart(6, '0')}`,
+            keptPurchase: {
+              _id: String(keeper._id),
+              customer: getCust(keeper.customerName),
+              projectName: getProjLabel(keeper.projectName),
+              status: keeper.status || 'Unknown',
+              amount: Number(getPurAmount(keeper).toFixed(2)),
+            },
+            renumberedPurchase: {
+              _id: String(dupDoc._id),
+              customer: getCust(dupDoc.customerName),
+              projectName: getProjLabel(dupDoc.projectName),
+              status: dupDoc.status || 'Unknown',
+              amount: Number(getPurAmount(dupDoc).toFixed(2)),
+              newNumber: newPurName,
+            },
+          });
+        }
+      }
+
+      if (!dryRun) {
+        const counterId = `purchaseNumber:${tid}:${bid}`;
+        await countersColl.updateOne({ _id: counterId }, { $max: { seq: maxNum } }, { upsert: true });
+        countersSynced.push({ counterId, seq: maxNum });
+      }
+    }
+
+    return res.json({
+      success: true,
+      dryRun,
+      scannedPurchases: allPurchases.length,
+      duplicatesFound: actions.length,
+      actions,
+      countersSynced,
+      message: actions.length === 0
+        ? 'No duplicate purchase numbers found.'
+        : dryRun
+          ? `Dry-run found ${actions.length} duplicate purchase request(s) ready for safe re-numbering.`
+          : `Safely re-numbered ${actions.length} duplicate purchase request(s) and synced atomic counter(s).`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 // 15. OWNER-ONLY: Safe Legacy Project <-> Purchase Request / Invoice Link Backfill (Rule 240)
 router.post('/maintenance/backfill-project-links', requireSuperAdminOwner, async (req, res) => {
   try {

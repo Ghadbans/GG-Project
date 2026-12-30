@@ -78,6 +78,8 @@ export default function SuperAdminConsole() {
   const [testEmailResult, setTestEmailResult] = useState(null);
   const [dupProjectBusy, setDupProjectBusy] = useState(false);
   const [dupProjectResult, setDupProjectResult] = useState(null);
+  const [dupPurchaseBusy, setDupPurchaseBusy] = useState(false);
+  const [dupPurchaseResult, setDupPurchaseResult] = useState(null);
   const [linkBackfillBusy, setLinkBackfillBusy] = useState(false);
   const [linkBackfillResult, setLinkBackfillResult] = useState(null);
 
@@ -203,6 +205,22 @@ export default function SuperAdminConsole() {
       toast.error(msg);
     } finally {
       setDupProjectBusy(false);
+    }
+  };
+
+  const handleDuplicatePurchaseRepair = async (dryRun = true) => {
+    setDupPurchaseBusy(true);
+    setDupPurchaseResult(null);
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/fix-duplicate-purchase-numbers`, { dryRun });
+      setDupPurchaseResult({ ok: true, ...res.data });
+      toast.success(res.data?.message || (dryRun ? 'Dry-run complete.' : 'Duplicate purchase requests re-numbered!'));
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Duplicate purchase repair failed.';
+      setDupPurchaseResult({ ok: false, message: msg });
+      toast.error(msg);
+    } finally {
+      setDupPurchaseBusy(false);
     }
   };
 
@@ -524,6 +542,54 @@ export default function SuperAdminConsole() {
                     {Array.isArray(dupProjectResult.countersSynced) && dupProjectResult.countersSynced.length > 0 && (
                       <Typography variant="caption" display="block" sx={{ mt: 0.75 }}>
                         Synced counters: {dupProjectResult.countersSynced.map((c) => `${c.counterId} = ${c.seq}`).join(', ')}
+                      </Typography>
+                    )}
+                  </Alert>
+                )}
+              </Paper>
+
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.75 }}>
+                  Duplicate Purchase Numbers Repair (Owner-Only)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                  Safely scans for duplicate Purchase Request numbers (e.g., PUR-000157 / PUR-000158 / PUR-000159) within each tenant &amp; branch, keeps Completed / Invoiced records on their original number, and re-numbers Draft / Pending / Estimated duplicates to the next sequential atomic counter without deleting any data.
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    disabled={dupPurchaseBusy}
+                    onClick={() => handleDuplicatePurchaseRepair(true)}
+                    sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                  >
+                    {dupPurchaseBusy ? 'Scanning...' : 'Dry-Run Preview'}
+                  </Button>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    disabled={dupPurchaseBusy}
+                    onClick={() => handleDuplicatePurchaseRepair(false)}
+                    sx={{ textTransform: 'none', fontWeight: 700, bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' } }}
+                  >
+                    {dupPurchaseBusy ? 'Applying...' : 'Apply Safe Re-Numbering'}
+                  </Button>
+                </Box>
+                {dupPurchaseResult && (
+                  <Alert severity={dupPurchaseResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
+                    <Typography variant="body2" fontWeight={700}>{dupPurchaseResult.message}</Typography>
+                    {Array.isArray(dupPurchaseResult.actions) && dupPurchaseResult.actions.length > 0 && (
+                      <Box sx={{ mt: 1, fontSize: 12 }}>
+                        {dupPurchaseResult.actions.map((a, idx) => (
+                          <div key={idx} style={{ marginBottom: 4 }}>
+                            <strong>{a.duplicateNumber}</strong>: KEEP {a.keptPurchase.customer} ({a.keptPurchase.projectName || 'No Project'} — {a.keptPurchase.status}, ${a.keptPurchase.amount}) | RE-NUMBER {a.renumberedPurchase.customer} ({a.renumberedPurchase.projectName || 'No Project'} — {a.renumberedPurchase.status}, ${a.renumberedPurchase.amount}) → <strong>{a.renumberedPurchase.newNumber}</strong>
+                          </div>
+                        ))}
+                      </Box>
+                    )}
+                    {Array.isArray(dupPurchaseResult.countersSynced) && dupPurchaseResult.countersSynced.length > 0 && (
+                      <Typography variant="caption" display="block" sx={{ mt: 0.75 }}>
+                        Synced counters: {dupPurchaseResult.countersSynced.map((c) => `${c.counterId} = ${c.seq}`).join(', ')}
                       </Typography>
                     )}
                   </Alert>

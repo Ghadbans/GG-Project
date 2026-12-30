@@ -8,6 +8,7 @@ function branchFilter(req) {
 const { authenticate } = require("../Middleware/auth");
 const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { buildStrictPurchaseProjectFilter } = require("../utils/projectIsolationUtils");
+const { allocateNextPurchaseNumber } = require("../utils/purchaseNumberUtils");
 const { unlockQuotationIfOrphaned, unlockInvoiceIfOrphaned } = require("../utils/conversionUnlockUtils");
 const cors = require("cors");
 const multer = require("multer");
@@ -314,18 +315,15 @@ Route.route("/create-purchase").post(async (req, res, next) => {
       }
     }
 
-    const matchStage = branchId === 'HQ'
-      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
-      : { branchId };
+    // Rule 245: Atomic per-(tenantId, branchId) purchaseNumber allocation with E11000 retry loop
     const requestedNum = Number(purchaseNumber) || 0;
     let createdPur = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const aggResult = await purchaseSchema.aggregate([
-        { $match: matchStage },
-        { $group: { _id: null, maxNum: { $max: '$purchaseNumber' } } }
-      ]);
-      const maxNum = aggResult.length > 0 ? (Number(aggResult[0].maxNum) || 0) : 0;
-      const finalNumber = (attempt === 0 && requestedNum > maxNum) ? requestedNum : maxNum + 1 + attempt;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const finalNumber = await allocateNextPurchaseNumber(purchaseSchema, {
+        tenantId: req.tenantId || req.user?.tenantId,
+        branchId,
+        requestedNumber: attempt === 0 ? requestedNum : undefined,
+      });
       const finalPurName = 'PUR-' + String(finalNumber).padStart(6, '0');
       try {
         createdPur = await purchaseSchema.create({
@@ -342,7 +340,7 @@ Route.route("/create-purchase").post(async (req, res, next) => {
         });
         break;
       } catch (createErr) {
-        if (createErr && createErr.code === 11000 && attempt < 2) continue;
+        if (createErr && createErr.code === 11000 && attempt < 4) continue;
         throw createErr;
       }
     }

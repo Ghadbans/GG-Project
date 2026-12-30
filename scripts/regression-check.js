@@ -6074,6 +6074,30 @@ async function runTests() {
     );
   }
 
+  // Group 2cp: Rule 245 — Atomic Purchase Number Allocator & Owner-Only Duplicate Purchase Numbers Repair
+  console.log('\n[Group 2cp: Rule 245 — Atomic Purchase Number Allocator & Duplicate Purchase Numbers Repair]');
+  {
+    const purNumUtilPath = path.join(__dirname, '../server/utils/purchaseNumberUtils.js');
+    const purRoutesSrc245 = fs.readFileSync(path.join(__dirname, '../server/routes/purchaseRoutes.js'), 'utf8');
+    const saRoutesSrc245 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const saUiSrc245 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+
+    assert(
+      fs.existsSync(purNumUtilPath) &&
+        purRoutesSrc245.includes('allocateNextPurchaseNumber') &&
+        purRoutesSrc245.includes('createErr.code === 11000'),
+      'Atomic purchaseNumber allocator (purchaseNumberUtils.js) is wired into POST /create-purchase with E11000 retry'
+    );
+    assert(
+      saRoutesSrc245.includes("'/maintenance/fix-duplicate-purchase-numbers'") &&
+        saRoutesSrc245.includes('requireSuperAdminOwner') &&
+        saRoutesSrc245.includes('previousDuplicatePurchaseNumber') &&
+        saUiSrc245.includes('Duplicate Purchase Numbers Repair (Owner-Only)') &&
+        saUiSrc245.includes('/api/super-admin/maintenance/fix-duplicate-purchase-numbers'),
+      'Owner-only Super Admin Duplicate Purchase Numbers Repair endpoint and UI (Dry-Run & Apply) are wired'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
