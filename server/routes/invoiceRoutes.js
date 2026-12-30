@@ -429,6 +429,27 @@ Route.route("/invoice-Information").get(async (req, res) => {
     if (filterField && filterValue) {
       query[`items.${filterField}`] = new RegExp(filterValue, 'i');
     }
+
+    // Rule 237: Lightweight sidebar projection mode for fast All Invoice sidebar loading
+    if (String(req.query.sidebar || '').toLowerCase() === 'true') {
+      const [itemI, totalItem] = await Promise.all([
+        invoiceSchema
+          .find(query)
+          .select('_id invoiceNumber invoiceName invoiceSubject customerName status invoiceDate totalInvoice')
+          .sort({ _id: -1 })
+          .allowDiskUse(true)
+          .skip(skip)
+          .limit(limitNum)
+          .lean(),
+        invoiceSchema.countDocuments(query),
+      ]);
+      return res.status(200).json({
+        itemI,
+        totalItem,
+        totalPages: Math.ceil(totalItem / limitNum),
+      });
+    }
+
     const [itemI, totalItem, statusAggregation] = await Promise.all([
       invoiceSchema.find(query).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)).lean(),
       invoiceSchema.countDocuments(query),

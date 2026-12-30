@@ -215,15 +215,30 @@ function ProjectViewInformation() {
         axios.get(`${ENDPOINT_URL}/hidden`)
       ]);
 
-      const formatDate = (resProjects.data?.data || []).map((p) => ({
-        ...p,
-        id: p._id,
-        visitField: dayjs(p.visitDate).format('DD/MM/YYYY'),
-        startField: dayjs(p.startDate).format('DD/MM/YYYY'),
-      }));
-      setProject(formatDate.reverse());
-      
       const pSpec = resProjectSpec.data?.data || {};
+      setProject2(pSpec);
+
+      const rawList = Array.isArray(resProjects.data?.data) ? resProjects.data.data.slice() : [];
+      // Rule 237: Always ensure the requested project `_id` from get-projects/:id is present
+      // (prevents white screen if branch filter or duplicate projectNumber omits it from /projects)
+      if (pSpec && pSpec._id && !rawList.some((p) => String(p._id) === String(pSpec._id))) {
+        rawList.unshift(pSpec);
+      }
+
+      const formatDate = rawList
+        .map((p) => ({
+          ...p,
+          id: p._id,
+          visitField: dayjs(p.visitDate).format('DD/MM/YYYY'),
+          startField: dayjs(p.startDate).format('DD/MM/YYYY'),
+        }))
+        .sort((a, b) => {
+          const numDiff = (Number(b?.projectNumber) || 0) - (Number(a?.projectNumber) || 0);
+          if (numDiff !== 0) return numDiff;
+          return String(b?._id || '').localeCompare(String(a?._id || ''));
+        });
+      setProject(formatDate);
+      
       const pNum = pSpec.projectNumber || 0;
       const pName = pSpec.projectName || '';
       const rawCust = pSpec.customerName;
@@ -317,7 +332,23 @@ function ProjectViewInformation() {
       const invIdsQuery = linkedInvoiceAndRefIds.length > 0 ? `&invoiceIds=${encodeURIComponent(linkedInvoiceAndRefIds.join(','))}` : '';
       const pNamesQuery = projectPurchaseNames.length > 0 ? `&purchaseNames=${encodeURIComponent(projectPurchaseNames.join(','))}` : '';
       const resInvoices = await axios.get(`${ENDPOINT_URL}/invoice?summary=true${pIdQuery}${pIdsQuery}${invIdsQuery}${pNamesQuery}${pNameQuery}${pNumQuery}`);
-      const relatedInvoices = resInvoices.data?.data || [];
+      // Rule 237: Strict 1-to-1 project _id isolation on invoices (never mix invoices from another project sharing a duplicate projectNumber)
+      const rawInvoices = resInvoices.data?.data || [];
+      const relatedInvoices = rawInvoices.filter((inv) => {
+        if (!inv) return false;
+        const invProjId = String(
+          inv.projectId ||
+          (typeof inv.projectName === 'object' && inv.projectName !== null ? inv.projectName._id : '') ||
+          (typeof inv.ReferenceName === 'object' && inv.ReferenceName !== null ? inv.ReferenceName._id : '') ||
+          ''
+        ).trim();
+        if (invProjId && /^[a-f0-9]{24}$/i.test(invProjId) && safeTargetId) {
+          if (invProjId !== safeTargetId && !projectPurchaseIds.includes(invProjId) && !linkedInvoiceAndRefIds.includes(String(inv._id))) {
+            return false;
+          }
+        }
+        return true;
+      });
 
       const allProjectItems = relatedPurchases.flatMap((row) => (row.items || []).map((Item) => ({
         ...Item,
@@ -1672,7 +1703,9 @@ const isItemMatch = (item1, item2) => {
               </div>
             ) : (
               <div>
-                {project.filter(i => i._id === id)
+                {(project.filter(i => String(i._id) === String(id)).length > 0
+                  ? project.filter(i => String(i._id) === String(id))
+                  : (project2 && String(project2._id) === String(id) ? [project2] : []))
                   .map((row) => (
                     <div key={row._id}>
 

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { TextField, IconButton, Tabs, Tab, Checkbox, Typography, Grid } from '@mui/material';
+import React, { useEffect, useState, useMemo } from 'react';
+import { TextField, IconButton, Tabs, Tab, Checkbox, Typography, Grid, CircularProgress, Box } from '@mui/material';
 import { Close } from '@mui/icons-material';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import { styled } from '@mui/material/styles';
 import axios from 'axios';
@@ -20,47 +20,67 @@ const ViewTooltip = styled(({ className, ...props }) => (
     },
 }));
 
+function sortProjectsNewestFirst(list = []) {
+    return list.slice().sort((a, b) => {
+        const numDiff = (Number(b?.projectNumber) || 0) - (Number(a?.projectNumber) || 0);
+        if (numDiff !== 0) return numDiff;
+        const tA = a?.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const tB = b?.createdAt ? new Date(b.createdAt).getTime() : 0;
+        if (tB !== tA) return tB - tA;
+        return String(b?._id || '').localeCompare(String(a?._id || ''));
+    });
+}
+
+function getCustomerLabel(row) {
+    if (!row?.customerName) return 'Unknown';
+    if (typeof row.customerName === 'string') return row.customerName;
+    return row.customerName.customerName || row.customerName.Customer || row.customerName.companyName || row.customerName.name || 'Unknown';
+}
+
+function getProjectLabel(row) {
+    const cust = getCustomerLabel(row);
+    const pNum = 'P-' + String(row?.projectNumber ?? '').padStart(6, '0');
+    const pName = typeof row?.projectName === 'object' && row?.projectName !== null
+        ? (row.projectName.projectName || row.projectName.name || '')
+        : String(row?.projectName || '');
+    return pName ? `${cust} | ${pNum} | ${pName}` : `${cust} | ${pNum}`;
+}
+
 function ProjectNameInfo({ onId }) {
     const user = useSelector(selectCurrentUser);
-    const location = useLocation();
     const [project, setProject] = useState([]);
-    const [filteredRows, setFilteredRows] = useState([]);
     const [hidden, setHidden] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
     const [show2, setShow2] = useState(1);
-    const [value, setValue] = useState(0);
-    const [value2, setValue2] = useState(0);
 
     useEffect(() => {
+        let active = true;
         const fetchData = async () => {
             try {
+                setLoading(true);
                 const [resProjects, resHidden] = await Promise.all([
                     axios.get(`${ENDPOINT_URL}/projects`),
                     axios.get(`${ENDPOINT_URL}/hidden`)
                 ]);
-                setProject(resProjects.data.data.reverse());
-                setHidden(resHidden.data.data);
+                if (!active) return;
+                // Rule 237: Sort strictly newest first (projectNumber / createdAt / _id descending)
+                setProject(sortProjectsNewestFirst(resProjects.data?.data || []));
+                setHidden(resHidden.data?.data || []);
             } catch (error) {
                 console.error('Error fetching projects:', error);
+            } finally {
+                if (active) setLoading(false);
             }
         };
         fetchData();
+        return () => { active = false; };
     }, []);
 
-    useEffect(() => {
-        setFilteredRows(project.filter(row => !hidden.some((row2) => row2.idRow === row._id)));
-    }, [project, hidden]);
-
-    useEffect(() => {
-        const selectedIndex = project.findIndex(row => row._id === onId);
-        if (selectedIndex !== -1) {
-            setValue(selectedIndex);
-        }
-        const selectedIndex2 = filteredRows.findIndex(row => row._id === onId);
-        if (selectedIndex2 !== -1) {
-            setValue2(selectedIndex2);
-        }
-    }, [project, filteredRows, onId]);
+    const filteredRows = useMemo(
+        () => project.filter((row) => !hidden.some((row2) => String(row2.idRow) === String(row._id))),
+        [project, hidden]
+    );
 
     const handleSearch = (e) => {
         setSearch(e.target.value);
@@ -71,13 +91,13 @@ function ProjectNameInfo({ onId }) {
         const lower = term.toLowerCase().trim();
         const pNum = row.projectNumber !== undefined && row.projectNumber !== null ? String(row.projectNumber) : '';
         const pFormatted = pNum ? ('p-' + pNum.padStart(6, '0')).toLowerCase() : '';
-        const cust = typeof row.customerName === 'string'
-            ? row.customerName
-            : (row.customerName?.customerName || row.customerName?.companyName || '');
+        const cust = getCustomerLabel(row);
         const custEmail = row.customerName?.customerEmail || '';
         const custPhone = row.customerName?.customerPhone || row.customerName?.phone || '';
         const desc = row.description || row.projectDescription || '';
-        const pName = row.projectName || '';
+        const pName = typeof row.projectName === 'object' && row.projectName !== null
+            ? (row.projectName.projectName || row.projectName.name || '')
+            : String(row.projectName || '');
         const status = row.status || '';
         const note = row.note || row.notes || '';
         const ref = row.ReferenceName || row.ReferenceName2 || '';
@@ -93,8 +113,17 @@ function ProjectNameInfo({ onId }) {
             pFormatted.includes(lower);
     };
 
-    const newArray = search !== '' ? project.filter(row => matchProjectSearch(row, search)) : project;
-    const newArray2 = search !== '' ? filteredRows.filter(row => matchProjectSearch(row, search)) : filteredRows;
+    const isCeo = user?.data?.role === 'CEO';
+    const baseList = isCeo ? project : filteredRows;
+    const searchedList = useMemo(
+        () => (search.trim() !== '' ? baseList.filter((row) => matchProjectSearch(row, search)) : baseList),
+        [baseList, search]
+    );
+
+    // Rule 237: Strict MongoDB _id matching for active tab (never index or projectNumber)
+    const activeId = String(onId || '');
+    const mainTabValue = baseList.some((row) => String(row._id) === activeId) ? activeId : false;
+    const searchTabValue = searchedList.some((row) => String(row._id) === activeId) ? activeId : false;
 
     return (
         <div className='itemInfoContainer'>
@@ -110,33 +139,41 @@ function ProjectNameInfo({ onId }) {
                         </div>
                     </div>
                     <div style={{ height: 'calc(100vh - 170px)', overflow: 'hidden', overflowY: 'scroll', width: '100%' }}>
-                        <Tabs
-                            value={value}
-                            onChange={(e, v) => setValue(v)}
-                            orientation="vertical"
-                            sx={{
-                                '& .MuiTabs-indicator': {
-                                    backgroundColor: 'white',
-                                    height: '0px'
-                                }
-                            }}
-                        >
-                            {(user.data.role === 'CEO' ? project : filteredRows).map((row, index) => (
-                                <Tab
-                                    key={index}
-                                    label={`${row.customerName?.customerName || 'Unknown'} | P-${String(row.projectNumber).padStart(6, '0')}`}
-                                    component={Link}
-                                    to={`/ProjectInfo/${row._id}`}
-                                    sx={{
-                                        '&.Mui-selected': {
-                                            color: 'white',
-                                            backgroundColor: '#30368a',
-                                            borderRadius: '10px'
-                                        }
-                                    }}
-                                />
-                            ))}
-                        </Tabs>
+                        {loading ? (
+                            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', py: 4 }}>
+                                <CircularProgress size={24} />
+                            </Box>
+                        ) : (
+                            <Tabs
+                                value={mainTabValue}
+                                orientation="vertical"
+                                sx={{
+                                    '& .MuiTabs-indicator': {
+                                        backgroundColor: 'white',
+                                        height: '0px'
+                                    }
+                                }}
+                            >
+                                {baseList.map((row) => (
+                                    <Tab
+                                        key={row._id}
+                                        value={String(row._id)}
+                                        label={getProjectLabel(row)}
+                                        component={Link}
+                                        to={`/ProjectInfo/${row._id}`}
+                                        sx={{
+                                            alignItems: 'flex-start',
+                                            textAlign: 'left',
+                                            '&.Mui-selected': {
+                                                color: 'white',
+                                                backgroundColor: '#30368a',
+                                                borderRadius: '10px'
+                                            }
+                                        }}
+                                    />
+                                ))}
+                            </Tabs>
+                        )}
                     </div>
                 </>
             ) : (
@@ -162,8 +199,7 @@ function ProjectNameInfo({ onId }) {
                     </Grid>
                     <div style={{ height: 'calc(100vh - 125px)', overflow: 'hidden', overflowY: 'scroll', width: '100%' }}>
                         <Tabs
-                            value={user.data.role === 'CEO' ? value : value2}
-                            onChange={(e, v) => user.data.role === 'CEO' ? setValue(v) : setValue2(v)}
+                            value={searchTabValue}
                             orientation="vertical"
                             sx={{
                                 '& .MuiTabs-indicator': {
@@ -171,13 +207,16 @@ function ProjectNameInfo({ onId }) {
                                 }
                             }}
                         >
-                            {(user.data.role === 'CEO' ? newArray : newArray2).map((row, index) => (
+                            {searchedList.map((row) => (
                                 <Tab
-                                    key={index}
-                                    label={`${row.customerName?.customerName || 'Unknown'} | P-${String(row.projectNumber).padStart(6, '0')}`}
+                                    key={row._id}
+                                    value={String(row._id)}
+                                    label={getProjectLabel(row)}
                                     component={Link}
                                     to={`/ProjectInfo/${row._id}`}
                                     sx={{
+                                        alignItems: 'flex-start',
+                                        textAlign: 'left',
                                         '&.Mui-selected': {
                                             color: '#30368a'
                                         }

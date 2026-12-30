@@ -7,6 +7,7 @@ function branchFilter(req) {
 }
 const { authenticate } = require("../Middleware/auth");
 const { isValidObjectId } = require("../utils/objectIdUtils");
+const { allocateNextProjectNumber } = require("../utils/projectNumberUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
 const cors = require("cors");
@@ -159,19 +160,11 @@ Route.route("/create-projects").post(async (req, res, next) => {
    }
    try {
     const branchId = req.body.branchId || req.query.branchId || 'HQ';
-    const matchStage = branchId === 'HQ'
-      ? { $or: [{ branchId: 'HQ' }, { branchId: '' }, { branchId: null }, { branchId: { $exists: false } }] }
-      : { branchId };
-    const aggResult = await projectSchema.aggregate([
-      { $match: matchStage },
-      { $group: { _id: null, maxNum: { $max: '$projectNumber' } } }
-    ]);
-    const maxNum = aggResult.length > 0 ? (aggResult[0].maxNum || 0) : 0;
-    const finalNumber = (projectNumber && projectNumber > maxNum) ? projectNumber : maxNum + 1;
+    const tenantId = req.tenantId || req.user?.tenantId;
 
     const createPayload = {
       customerName, projectName, status, phase, description, startDate, visitDate,
-      projectNumber: finalNumber, Create, branchId
+      Create, branchId
     };
     if (budget !== undefined && budget !== null && budget !== '') createPayload.budget = Number(budget) || 0;
     if (ReferenceName !== undefined) createPayload.ReferenceName = ReferenceName;
@@ -182,7 +175,38 @@ Route.route("/create-projects").post(async (req, res, next) => {
       createPayload.assignedTechnicians = sanitizeAssignedTechnicians(req.body.assignedTechnicians);
     }
 
-    const result = await projectSchema.create(createPayload);
+    // Rule 237: Atomic projectNumber allocation with E11000 retry loop so concurrent creations can never collide
+    let result = null;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const finalNumber = await allocateNextProjectNumber(projectSchema, {
+        tenantId,
+        branchId,
+        requestedNumber: attempt === 0 ? projectNumber : undefined,
+      });
+      try {
+        result = await projectSchema.create({ ...createPayload, projectNumber: finalNumber });
+        break;
+      } catch (createErr) {
+        if (createErr && createErr.code === 11000) {
+          const dupKeys = Object.keys(createErr.keyPattern || {});
+          const isProjectNumDup =
+            dupKeys.includes('projectNumber') || String(createErr.message || '').includes('projectNumber');
+          if (isProjectNumDup && attempt < 4) {
+            lastErr = createErr;
+            continue;
+          }
+          return res.status(409).json({
+            code: 'DUPLICATE_PROJECT_KEY',
+            message: dupKeys.includes('projectName')
+              ? `A project named "${projectName}" already exists in this branch.`
+              : 'Duplicate project number conflict. Please retry.',
+          });
+        }
+        throw createErr;
+      }
+    }
+    if (!result && lastErr) throw lastErr;
     res.json({ data: result, message: "Data successfully added.", status: 200 });
    } catch (err) {
      return next(err);

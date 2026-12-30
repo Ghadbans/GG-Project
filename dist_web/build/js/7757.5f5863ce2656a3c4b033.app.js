@@ -305,6 +305,8 @@ var apiCache = __webpack_require__(46986);
 var cogsUtils = __webpack_require__(79015);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Tabs/Tabs.js + 6 modules
 var Tabs = __webpack_require__(17532);
 // EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
@@ -343,7 +345,7 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-
+var PAGE_SIZE = 40;
 var ViewTooltip = (0,styled/* default */.Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
@@ -363,7 +365,28 @@ var ViewTooltip = (0,styled/* default */.Ay)(_ref => {
     }
   };
 });
+function formatInvoiceTabLabel(row) {
+  var _row$customerName, _row$customerName2, _row$customerName3, _row$customerName4;
+  var cust = typeof (row === null || row === void 0 ? void 0 : row.customerName) === 'string' ? row.customerName : (row === null || row === void 0 || (_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || (row === null || row === void 0 || (_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.Customer) || (row === null || row === void 0 || (_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.companyName) || (row === null || row === void 0 || (_row$customerName4 = row.customerName) === null || _row$customerName4 === void 0 ? void 0 : _row$customerName4.name) || 'Unknown';
+  var invName = (row === null || row === void 0 ? void 0 : row.invoiceName) || ((row === null || row === void 0 ? void 0 : row.invoiceNumber) !== undefined && (row === null || row === void 0 ? void 0 : row.invoiceNumber) !== null ? "INV-".concat(String(row.invoiceNumber).padStart(6, '0')) : '');
+  var subj = (row === null || row === void 0 ? void 0 : row.invoiceSubject) || '';
+  return [cust, invName, subj].filter(Boolean).join(' | ');
+}
+function mergeUniqueById(existing, incoming) {
+  var seen = new Set(existing.map(r => String(r._id)));
+  var merged = existing.slice();
+  for (var item of incoming) {
+    if (!item || !item._id) continue;
+    var key = String(item._id);
+    if (!seen.has(key)) {
+      seen.add(key);
+      merged.push(item);
+    }
+  }
+  return merged;
+}
 function InvoiceInformation(_ref3) {
+  var _user$data;
   var onId = _ref3.onId;
   var navigate = (0,dist/* useNavigate */.Zp)();
   var dispatch = (0,es/* useDispatch */.wA)();
@@ -393,122 +416,183 @@ function InvoiceInformation(_ref3) {
       };
     }();
     fetchUser();
-  }, [dispatch]);
+  }, [dispatch, navigate]);
+
+  // Rule 237: Paginated fast-loading sidebar (latest 40 invoices first, sorted newest first)
   var _useState = (0,react.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
-    invoice = _useState2[0],
-    setInvoice = _useState2[1];
-  var _useState3 = (0,react.useState)({}),
+    invoices = _useState2[0],
+    setInvoices = _useState2[1];
+  var _useState3 = (0,react.useState)(1),
     _useState4 = _slicedToArray(_useState3, 2),
-    invoice2 = _useState4[0],
-    SetInvoice2 = _useState4[1];
-  var _useState5 = (0,react.useState)([]),
+    page = _useState4[0],
+    setPage = _useState4[1];
+  var _useState5 = (0,react.useState)(0),
     _useState6 = _slicedToArray(_useState5, 2),
-    hidden = _useState6[0],
-    setHidden = _useState6[1];
-  var apiUrl = "".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice");
-  (0,react.useEffect)(() => {
-    var fetchEstimate = /*#__PURE__*/function () {
-      var _ref5 = _asyncToGenerator(function* () {
-        try {
-          var res = yield (0,apiCache/* cachedGet */.Fe)(apiUrl);
-          setInvoice(res.data.data); // Backend already sorts newest first (_id: -1)
-        } catch (error) {
-          console.error('Error fetching data:', error);
+    totalInvoices = _useState6[0],
+    setTotalInvoices = _useState6[1];
+  var _useState7 = (0,react.useState)(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    hasMore = _useState8[0],
+    setHasMore = _useState8[1];
+  var _useState9 = (0,react.useState)(true),
+    _useState0 = _slicedToArray(_useState9, 2),
+    loadingInitial = _useState0[0],
+    setLoadingInitial = _useState0[1];
+  var _useState1 = (0,react.useState)(false),
+    _useState10 = _slicedToArray(_useState1, 2),
+    loadingMore = _useState10[0],
+    setLoadingMore = _useState10[1];
+  var _useState11 = (0,react.useState)([]),
+    _useState12 = _slicedToArray(_useState11, 2),
+    hidden = _useState12[0],
+    setHidden = _useState12[1];
+  var _useState13 = (0,react.useState)(1),
+    _useState14 = _slicedToArray(_useState13, 2),
+    show = _useState14[0],
+    setShow = _useState14[1];
+
+  // Server-side debounced search state
+  var _useState15 = (0,react.useState)(''),
+    _useState16 = _slicedToArray(_useState15, 2),
+    search = _useState16[0],
+    setSearch = _useState16[1];
+  var _useState17 = (0,react.useState)(''),
+    _useState18 = _slicedToArray(_useState17, 2),
+    debouncedSearch = _useState18[0],
+    setDebouncedSearch = _useState18[1];
+  var _useState19 = (0,react.useState)([]),
+    _useState20 = _slicedToArray(_useState19, 2),
+    searchResults = _useState20[0],
+    setSearchResults = _useState20[1];
+  var _useState21 = (0,react.useState)(1),
+    _useState22 = _slicedToArray(_useState21, 2),
+    searchPage = _useState22[0],
+    setSearchPage = _useState22[1];
+  var _useState23 = (0,react.useState)(0),
+    _useState24 = _slicedToArray(_useState23, 2),
+    searchTotal = _useState24[0],
+    setSearchTotal = _useState24[1];
+  var _useState25 = (0,react.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    searchHasMore = _useState26[0],
+    setSearchHasMore = _useState26[1];
+  var _useState27 = (0,react.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    searchLoading = _useState28[0],
+    setSearchLoading = _useState28[1];
+  var searchTimerRef = (0,react.useRef)(null);
+  var fetchInvoicePage = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    var targetPage = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 1;
+    var append = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    try {
+      var _res$data, _res$data2, _res$data3;
+      if (append) setLoadingMore(true);else setLoadingInitial(true);
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information"), {
+        params: {
+          page: targetPage,
+          limit: PAGE_SIZE,
+          sidebar: 'true'
         }
       });
-      return function fetchEstimate() {
-        return _ref5.apply(this, arguments);
-      };
-    }();
-    fetchEstimate();
-  }, []);
+      var rows = Array.isArray((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.itemI) ? res.data.itemI : [];
+      var total = Number((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.totalItem) || rows.length;
+      var totalPages = Number((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.totalPages) || 1;
+      setInvoices(prev => append ? mergeUniqueById(prev, rows) : rows);
+      setPage(targetPage);
+      setTotalInvoices(total);
+      setHasMore(targetPage < totalPages);
+    } catch (error) {
+      console.error('Error fetching invoice sidebar:', error);
+    } finally {
+      setLoadingInitial(false);
+      setLoadingMore(false);
+    }
+  }), []);
   (0,react.useEffect)(() => {
-    var fetchData = /*#__PURE__*/function () {
+    fetchInvoicePage(1, false);
+  }, [fetchInvoicePage]);
+  (0,react.useEffect)(() => {
+    var fetchHidden = /*#__PURE__*/function () {
       var _ref6 = _asyncToGenerator(function* () {
         try {
+          var _res$data4;
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/hidden"));
-          setHidden(res.data.data);
+          setHidden(((_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.data) || []);
           localStorage.removeItem('Hidden');
         } catch (error) {
-          console.error('Error fetching data:', error);
+          console.error('Error fetching hidden:', error);
         }
       });
-      return function fetchData() {
+      return function fetchHidden() {
         return _ref6.apply(this, arguments);
       };
     }();
-    fetchData();
+    fetchHidden();
   }, []);
-  var _useState7 = (0,react.useState)(1),
-    _useState8 = _slicedToArray(_useState7, 2),
-    show = _useState8[0],
-    setShow = _useState8[1];
-  var handleShow = e => {
-    setShow(e);
-  };
-  var filteredRows = invoice.filter(row => !hidden.some(row2 => row2.idRow === row._id));
-  var _useState9 = (0,react.useState)(0),
-    _useState0 = _slicedToArray(_useState9, 2),
-    value = _useState0[0],
-    setValue = _useState0[1];
-  var _useState1 = (0,react.useState)(0),
-    _useState10 = _slicedToArray(_useState1, 2),
-    value2 = _useState10[0],
-    setValue2 = _useState10[1];
+
+  // Debounce search input (300ms)
   (0,react.useEffect)(() => {
-    var selectedIndex = invoice.findIndex(row => row._id === onId);
-    if (selectedIndex !== -1) {
-      setValue(selectedIndex);
-    }
-  }, [invoice, onId]);
-  (0,react.useEffect)(() => {
-    var selectedIndex = filteredRows.findIndex(row => row._id === onId);
-    if (selectedIndex !== -1) {
-      setValue(selectedIndex);
-    }
-  }, [filteredRows, onId]);
-  var handleChange = (e, newValue) => {
-    setValue(newValue);
-  };
-  var handleChange2 = (e, newValue) => {
-    setValue2(newValue);
-  };
-  var _useState11 = (0,react.useState)(''),
-    _useState12 = _slicedToArray(_useState11, 2),
-    search = _useState12[0],
-    setSearch = _useState12[1];
-  var handleSearch = e => {
-    var value = e.target.value;
-    setSearch(value);
-  };
-  var matchInvoiceSearch = (row, query) => {
-    var _row$customerName, _row$customerName2;
-    if (!query) return true;
-    var s = query.toLowerCase().trim();
-    var invName = String(row.invoiceName || '').toLowerCase();
-    var invNum = String(row.invoiceNumber || '').toLowerCase();
-    var invSub = String(row.invoiceSubject || '').toLowerCase();
-    var invDef = String(row.invoiceDefect || '').toLowerCase();
-    var def = String(row.defect || '').toLowerCase();
-    var actTaken = String(row.actionTaken || '').toLowerCase();
-    var actTaking = String(row.actionTaking || '').toLowerCase();
-    var note = String(row.note || '').toLowerCase();
-    var noteInfo = String(row.noteInfo || '').toLowerCase();
-    var terms = String(row.terms || '').toLowerCase();
-    var custName = String(((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.companyName) || (typeof row.customerName === 'string' ? row.customerName : '')).toLowerCase();
-    var matchesItem = Array.isArray(row.items) && row.items.some(Item => {
-      var _Item$itemName, _Item$itemName2, _Item$itemDescription;
-      if (!Item) return false;
-      var itName = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName = Item.itemName) === null || _Item$itemName === void 0 ? void 0 : _Item$itemName.itemName) || ((_Item$itemName2 = Item.itemName) === null || _Item$itemName2 === void 0 ? void 0 : _Item$itemName2.itemDescription) || '';
-      var itDesc = typeof Item.itemDescription === 'string' ? Item.itemDescription : ((_Item$itemDescription = Item.itemDescription) === null || _Item$itemDescription === void 0 ? void 0 : _Item$itemDescription.itemDescription) || '';
-      return typeof itName === 'string' && itName.toLowerCase().includes(s) || typeof itDesc === 'string' && itDesc.toLowerCase().includes(s);
+    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    searchTimerRef.current = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 300);
+    return () => {
+      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
+    };
+  }, [search]);
+  var fetchSearchPage = (0,react.useCallback)(/*#__PURE__*/function () {
+    var _ref7 = _asyncToGenerator(function* (query) {
+      var targetPage = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
+      var append = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+      if (!query) {
+        setSearchResults([]);
+        setSearchTotal(0);
+        setSearchHasMore(false);
+        return;
+      }
+      try {
+        var _res$data5, _res$data6, _res$data7;
+        setSearchLoading(true);
+        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-Information"), {
+          params: {
+            page: targetPage,
+            limit: PAGE_SIZE,
+            sidebar: 'true',
+            search: query
+          }
+        });
+        var rows = Array.isArray((_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.itemI) ? res.data.itemI : [];
+        var total = Number((_res$data6 = res.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.totalItem) || rows.length;
+        var totalPages = Number((_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.totalPages) || 1;
+        setSearchResults(prev => append ? mergeUniqueById(prev, rows) : rows);
+        setSearchPage(targetPage);
+        setSearchTotal(total);
+        setSearchHasMore(targetPage < totalPages);
+      } catch (error) {
+        console.error('Error searching invoices:', error);
+      } finally {
+        setSearchLoading(false);
+      }
     });
-    return invName.includes(s) || invNum.includes(s) || invSub.includes(s) || invDef.includes(s) || def.includes(s) || actTaken.includes(s) || actTaking.includes(s) || note.includes(s) || noteInfo.includes(s) || terms.includes(s) || custName.includes(s) || matchesItem;
-  };
-  var newArray = search !== '' ? invoice.filter(row => matchInvoiceSearch(row, search)) : invoice;
-  var newArray2 = search !== '' ? filteredRows.filter(row => matchInvoiceSearch(row, search)) : filteredRows;
-  return /*#__PURE__*/react.createElement("div", null, user.data.role === 'CEO' ? /*#__PURE__*/react.createElement("div", null, show === 1 ? /*#__PURE__*/react.createElement("div", {
+    return function (_x) {
+      return _ref7.apply(this, arguments);
+    };
+  }(), []);
+  (0,react.useEffect)(() => {
+    if (show === 2 && debouncedSearch) {
+      fetchSearchPage(debouncedSearch, 1, false);
+    }
+  }, [show, debouncedSearch, fetchSearchPage]);
+  var isCeo = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.role) === 'CEO';
+  var hiddenSet = new Set(hidden.map(h => String(h.idRow)));
+  var visibleMainList = isCeo ? invoices : invoices.filter(row => !hiddenSet.has(String(row._id)));
+  var rawSearchList = debouncedSearch ? searchResults : invoices;
+  var visibleSearchList = isCeo ? rawSearchList : rawSearchList.filter(row => !hiddenSet.has(String(row._id)));
+  var activeId = String(onId || '');
+  var mainTabValue = visibleMainList.some(row => String(row._id) === activeId) ? activeId : false;
+  var searchTabValue = visibleSearchList.some(row => String(row._id) === activeId) ? activeId : false;
+  return /*#__PURE__*/react.createElement("div", null, show === 1 ? /*#__PURE__*/react.createElement("div", {
     className: "itemInfoContainer"
   }, /*#__PURE__*/react.createElement("div", {
     style: {
@@ -530,7 +614,10 @@ function InvoiceInformation(_ref3) {
     }
   }, /*#__PURE__*/react.createElement("p", {
     className: "btnCustomer1",
-    onClick: () => handleShow(2)
+    onClick: () => setShow(2),
+    style: {
+      cursor: 'pointer'
+    }
   }, "Filter"))), /*#__PURE__*/react.createElement("div", {
     style: {
       height: 'calc(100vh - 170px)',
@@ -538,9 +625,22 @@ function InvoiceInformation(_ref3) {
       overflowY: 'scroll',
       width: '100%'
     }
-  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
-    value: value,
-    onChange: handleChange,
+  }, loadingInitial ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      py: 5,
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 26
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary"
+  }, "Loading latest invoices...")) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
+    value: mainTabValue,
     orientation: "vertical",
     sx: {
       '& .MuiTabs-indicator': {
@@ -548,19 +648,47 @@ function InvoiceInformation(_ref3) {
         height: '0px'
       }
     }
-  }, invoice === null || invoice === void 0 ? void 0 : invoice.map((row, index) => /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    key: index,
-    label: row.customerName.customerName + ' | ' + row.invoiceName + ' | ' + row.invoiceSubject,
+  }, visibleMainList.map(row => /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    key: row._id,
+    value: String(row._id),
+    label: formatInvoiceTabLabel(row),
     component: react_router_dom_dist/* Link */.N_,
     to: "/InvoiceViewAdminAll/".concat(row._id),
     sx: {
+      alignItems: 'flex-start',
+      textAlign: 'left',
       '&.Mui-selected': {
         color: 'white',
         backgroundColor: '#30368a',
         borderRadius: '10px'
       }
     }
-  }))))) : '', show === 2 ? /*#__PURE__*/react.createElement("div", {
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 1.5,
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary",
+    display: "block",
+    sx: {
+      mb: 0.75
+    }
+  }, "Showing ", visibleMainList.length, " of ", totalInvoices || visibleMainList.length), hasMore && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: "outlined",
+    fullWidth: true,
+    disabled: loadingMore,
+    onClick: () => fetchInvoicePage(page + 1, true),
+    sx: {
+      textTransform: 'none',
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, loadingMore ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 16
+  }) : "Load More (".concat(PAGE_SIZE, ")")))))) : /*#__PURE__*/react.createElement("div", {
     className: "itemInfoContainer"
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
@@ -568,16 +696,17 @@ function InvoiceInformation(_ref3) {
       alignItems: 'center',
       padding: '10px'
     },
-    spacing: 3
+    spacing: 2
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 10
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    label: "search",
+    label: "Search invoices...",
     id: "search",
     value: search,
     variant: "standard",
-    onChange: handleSearch
+    onChange: e => setSearch(e.target.value),
+    fullWidth: true
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 2
@@ -585,7 +714,11 @@ function InvoiceInformation(_ref3) {
     title: "Close",
     placement: "bottom"
   }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    onClick: () => handleShow(1),
+    onClick: () => {
+      setShow(1);
+      setSearch('');
+      setDebouncedSearch('');
+    },
     style: {
       position: 'relative',
       float: 'right'
@@ -601,138 +734,61 @@ function InvoiceInformation(_ref3) {
       overflowY: 'scroll',
       width: '100%'
     }
-  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
-    value: value2,
-    onChange: handleChange2,
+  }, searchLoading && visibleSearchList.length === 0 ? /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'center',
+      py: 4
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 24
+  })) : /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
+    value: searchTabValue,
     orientation: "vertical",
     sx: {
       '& .MuiTabs-indicator': {
         backgroundColor: '#30368a'
       }
     }
-  }, newArray === null || newArray === void 0 ? void 0 : newArray.map((row, index) => /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    key: index,
-    label: row.customerName.customerName + ' | ' + row.invoiceName + ' | ' + row.invoiceSubject,
+  }, visibleSearchList.map(row => /*#__PURE__*/react.createElement(Tab/* default */.A, {
+    key: row._id,
+    value: String(row._id),
+    label: formatInvoiceTabLabel(row),
     component: react_router_dom_dist/* Link */.N_,
     to: "/InvoiceViewAdminAll/".concat(row._id),
     sx: {
+      alignItems: 'flex-start',
+      textAlign: 'left',
       '&.Mui-selected': {
         color: '#30368a'
       }
     }
-  }))))) : '') : /*#__PURE__*/react.createElement("div", null, show === 1 ? /*#__PURE__*/react.createElement("div", {
-    className: "itemInfoContainer"
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      padding: '5px',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Checkbox/* default */.A, null), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "h6"
-  }, "All Invoice")), /*#__PURE__*/react.createElement("div", {
-    style: {
-      padding: '20px'
-    }
-  }, /*#__PURE__*/react.createElement("p", {
-    className: "btnCustomer1",
-    onClick: () => handleShow(2)
-  }, "Filter"))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      height: 'calc(100vh - 170px)',
-      overflow: 'hidden',
-      overflowY: 'scroll',
-      width: '100%'
-    }
-  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
-    value: value,
-    onChange: handleChange,
-    orientation: "vertical",
+  }))), debouncedSearch && searchHasMore && /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
-      '& .MuiTabs-indicator': {
-        backgroundColor: 'white',
-        height: '0px'
-      }
+      p: 1.5,
+      textAlign: 'center'
     }
-  }, filteredRows === null || filteredRows === void 0 ? void 0 : filteredRows.map((row, index) => /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    key: index,
-    label: row.customerName.customerName + ' | ' + row.invoiceName + ' | ' + row.invoiceSubject,
-    component: react_router_dom_dist/* Link */.N_,
-    to: "/InvoiceViewAdminAll/".concat(row._id),
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary",
+    display: "block",
     sx: {
-      '&.Mui-selected': {
-        color: 'white',
-        backgroundColor: '#30368a',
-        borderRadius: '10px'
-      }
+      mb: 0.75
     }
-  }))))) : '', show === 2 ? /*#__PURE__*/react.createElement("div", {
-    className: "itemInfoContainer"
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    container: true,
-    style: {
-      alignItems: 'center',
-      padding: '10px'
-    },
-    spacing: 3
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 10
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    label: "search",
-    id: "search",
-    value: search,
-    variant: "standard",
-    onChange: handleSearch
-  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 2
-  }, /*#__PURE__*/react.createElement(ViewTooltip, {
-    title: "Close",
-    placement: "bottom"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    onClick: () => handleShow(1),
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-    style: {
+  }, "Showing ", visibleSearchList.length, " of ", searchTotal), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: "outlined",
+    fullWidth: true,
+    disabled: searchLoading,
+    onClick: () => fetchSearchPage(debouncedSearch, searchPage + 1, true),
+    sx: {
+      textTransform: 'none',
+      borderColor: '#30368a',
       color: '#30368a'
     }
-  }))))), /*#__PURE__*/react.createElement("div", {
-    style: {
-      height: 'calc(100vh - 125px)',
-      overflow: 'hidden',
-      overflowY: 'scroll',
-      width: '100%'
-    }
-  }, /*#__PURE__*/react.createElement(Tabs/* default */.A, {
-    value: value2,
-    onChange: handleChange2,
-    orientation: "vertical",
-    sx: {
-      '& .MuiTabs-indicator': {
-        backgroundColor: '#30368a'
-      }
-    }
-  }, newArray2 === null || newArray2 === void 0 ? void 0 : newArray2.map((row, index) => /*#__PURE__*/react.createElement(Tab/* default */.A, {
-    key: index,
-    label: row.customerName.customerName + ' | ' + row.invoiceName + ' | ' + row.invoiceSubject,
-    component: react_router_dom_dist/* Link */.N_,
-    to: "/InvoiceViewAdminAll/".concat(row._id),
-    sx: {
-      '&.Mui-selected': {
-        color: '#30368a'
-      }
-    }
-  }))))) : ''));
+  }, searchLoading ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 16
+  }) : "Load More (".concat(PAGE_SIZE, ")")))))));
 }
 /* harmony default export */ const InvoiceView_InvoiceInformation = (InvoiceInformation);
 // EXTERNAL MODULE: ./src/js/component/DocumentAttachmentsModal.js

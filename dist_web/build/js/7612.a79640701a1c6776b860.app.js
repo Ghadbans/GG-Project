@@ -2112,20 +2112,31 @@ function ProjectViewInformation() {
   var fetchPriorityData = /*#__PURE__*/function () {
     var _ref0 = _asyncToGenerator(function* () {
       try {
-        var _resProjects$data, _resProjectSpec$data, _resHidden$data;
+        var _resProjectSpec$data, _resProjects$data, _resHidden$data;
         setLoadingBase(true);
         var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/projects")), axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/get-projects/").concat(id)), axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/hidden"))]),
           _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 3),
           resProjects = _yield$Promise$all2[0],
           resProjectSpec = _yield$Promise$all2[1],
           resHidden = _yield$Promise$all2[2];
-        var formatDate = (((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) || []).map(p => _objectSpread(_objectSpread({}, p), {}, {
+        var pSpec = ((_resProjectSpec$data = resProjectSpec.data) === null || _resProjectSpec$data === void 0 ? void 0 : _resProjectSpec$data.data) || {};
+        setProject2(pSpec);
+        var rawList = Array.isArray((_resProjects$data = resProjects.data) === null || _resProjects$data === void 0 ? void 0 : _resProjects$data.data) ? resProjects.data.data.slice() : [];
+        // Rule 237: Always ensure the requested project `_id` from get-projects/:id is present
+        // (prevents white screen if branch filter or duplicate projectNumber omits it from /projects)
+        if (pSpec && pSpec._id && !rawList.some(p => String(p._id) === String(pSpec._id))) {
+          rawList.unshift(pSpec);
+        }
+        var formatDate = rawList.map(p => _objectSpread(_objectSpread({}, p), {}, {
           id: p._id,
           visitField: dayjs__WEBPACK_IMPORTED_MODULE_43___default()(p.visitDate).format('DD/MM/YYYY'),
           startField: dayjs__WEBPACK_IMPORTED_MODULE_43___default()(p.startDate).format('DD/MM/YYYY')
-        }));
-        setProject(formatDate.reverse());
-        var pSpec = ((_resProjectSpec$data = resProjectSpec.data) === null || _resProjectSpec$data === void 0 ? void 0 : _resProjectSpec$data.data) || {};
+        })).sort((a, b) => {
+          var numDiff = (Number(b === null || b === void 0 ? void 0 : b.projectNumber) || 0) - (Number(a === null || a === void 0 ? void 0 : a.projectNumber) || 0);
+          if (numDiff !== 0) return numDiff;
+          return String((b === null || b === void 0 ? void 0 : b._id) || '').localeCompare(String((a === null || a === void 0 ? void 0 : a._id) || ''));
+        });
+        setProject(formatDate);
         var pNum = pSpec.projectNumber || 0;
         var pName = pSpec.projectName || '';
         var rawCust = pSpec.customerName;
@@ -2207,7 +2218,18 @@ function ProjectViewInformation() {
         var invIdsQuery = linkedInvoiceAndRefIds.length > 0 ? "&invoiceIds=".concat(encodeURIComponent(linkedInvoiceAndRefIds.join(','))) : '';
         var pNamesQuery = projectPurchaseNames.length > 0 ? "&purchaseNames=".concat(encodeURIComponent(projectPurchaseNames.join(','))) : '';
         var resInvoices = yield axios__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/invoice?summary=true").concat(pIdQuery).concat(pIdsQuery).concat(invIdsQuery).concat(pNamesQuery).concat(pNameQuery).concat(pNumQuery));
-        var relatedInvoices = ((_resInvoices$data = resInvoices.data) === null || _resInvoices$data === void 0 ? void 0 : _resInvoices$data.data) || [];
+        // Rule 237: Strict 1-to-1 project _id isolation on invoices (never mix invoices from another project sharing a duplicate projectNumber)
+        var rawInvoices = ((_resInvoices$data = resInvoices.data) === null || _resInvoices$data === void 0 ? void 0 : _resInvoices$data.data) || [];
+        var relatedInvoices = rawInvoices.filter(inv => {
+          if (!inv) return false;
+          var invProjId = String(inv.projectId || (typeof inv.projectName === 'object' && inv.projectName !== null ? inv.projectName._id : '') || (typeof inv.ReferenceName === 'object' && inv.ReferenceName !== null ? inv.ReferenceName._id : '') || '').trim();
+          if (invProjId && /^[a-f0-9]{24}$/i.test(invProjId) && safeTargetId) {
+            if (invProjId !== safeTargetId && !projectPurchaseIds.includes(invProjId) && !linkedInvoiceAndRefIds.includes(String(inv._id))) {
+              return false;
+            }
+          }
+          return true;
+        });
         var allProjectItems = relatedPurchases.flatMap(row => (row.items || []).map(Item => _objectSpread(_objectSpread({}, Item), {}, {
           totalCostOut: getRowCostOut(Item, Number(Item.itemOut) || 0, Number(Item.totalGenerale) || 0, Number(Item.itemCost) || 0)
         })));
@@ -4022,7 +4044,7 @@ function ProjectViewInformation() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement("div", null, project.filter(i => i._id === id).map(row => {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_60__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement("div", null, (project.filter(i => String(i._id) === String(id)).length > 0 ? project.filter(i => String(i._id) === String(id)) : project2 && String(project2._id) === String(id) ? [project2] : []).map(row => {
     var _row$customerName7, _row$customerName8, _Object$keys2;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement("div", {
       key: row._id

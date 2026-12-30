@@ -5809,6 +5809,44 @@ async function runTests() {
     );
   }
 
+  // Group 2ch: Rule 237 — Atomic ProjectNumber, Duplicate Repair Script, Newest-First Project Sidebar & Fast Paginated Invoice Sidebar
+  console.log('\n[Group 2ch: Rule 237 — Atomic ProjectNumber, Strict _id Lookup & Fast Sidebars]');
+  {
+    const projNumUtils237 = require('../server/utils/projectNumberUtils');
+    const projRoutes237 = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+    const invRoutes237 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const projSidebar237 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectNameInfo.js'), 'utf8');
+    const projInfo237 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+    const invSidebar237 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceInformation.js'), 'utf8');
+    const repairScriptPath237 = path.join(__dirname, '../server/scripts/fix_duplicate_project_numbers.js');
+
+    assert(
+      typeof projNumUtils237.allocateNextProjectNumber === 'function' &&
+        projRoutes237.includes('allocateNextProjectNumber') &&
+        projRoutes237.includes('DUPLICATE_PROJECT_KEY') &&
+        fs.existsSync(repairScriptPath237),
+      'Atomic projectNumber allocator, E11000 retry loop, and safe one-time duplicate repair script exist and are wired'
+    );
+
+    assert(
+      projSidebar237.includes('sortProjectsNewestFirst') &&
+        !projSidebar237.includes('.reverse()') &&
+        projSidebar237.includes('value={String(row._id)}') &&
+        projInfo237.includes('setProject2(pSpec)') &&
+        projInfo237.includes('String(i._id) === String(id)'),
+      'ProjectNameInfo & ProjectViewInformation sort newest first, match strictly by _id, and prevent duplicate/cross-branch white screens'
+    );
+
+    assert(
+      invRoutes237.includes("req.query.sidebar") &&
+        invSidebar237.includes('PAGE_SIZE = 40') &&
+        invSidebar237.includes('/invoice-Information') &&
+        invSidebar237.includes('Load More') &&
+        invSidebar237.includes('CircularProgress'),
+      'InvoiceInformation sidebar loads latest 40 invoices via lightweight /invoice-Information?sidebar=true with spinner, Load More & server-side search'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
