@@ -187,6 +187,25 @@ function Loginadmin() {
 
 		} catch (error) {
 			console.log(error)
+			// Rule 241: Redirect PENDING_VERIFICATION users straight to the #/erp OTP verification screen
+			const errCode = error?.data?.code || error?.response?.data?.code;
+			if (errCode === 'EMAIL_NOT_VERIFIED') {
+				const errPayload = error?.data || error?.response?.data || {};
+				try {
+					localStorage.setItem(
+						'gg_pending_erp_verification',
+						JSON.stringify({
+							step: 'verify_otp',
+							email: errPayload.email || '',
+							loginUsername: errPayload.loginUsername || String(employeeName || '').trim().toLowerCase(),
+							companyCode: errPayload.companyCode || '',
+							hasPassword: false,
+						})
+					);
+				} catch (_) {}
+				navigate('/erp');
+				return;
+			}
 			setIsErrorLoading(true);
 			await new Promise((resolve) => setTimeout(resolve, 500));
 			const backendMsg = error?.data?.message || error?.data?.error || error?.message || (typeof error === 'string' ? error : null);

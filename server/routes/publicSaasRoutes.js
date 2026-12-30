@@ -127,6 +127,7 @@ router.post('/saas/trial-signup', async (req, res, next) => {
       phone = '',
       country = '',
       loginUsername,
+      password = '',
       bundleId = 'full_erp',
       plannedUsers = 3,
     } = req.body || {};
@@ -140,6 +141,10 @@ router.post('/saas/trial-signup', async (req, res, next) => {
     const cleanEmail = String(email || '').trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
       return res.status(400).json({ message: 'A valid Email address is required.' });
+    }
+    const suppliedPassword = typeof password === 'string' ? password : '';
+    if (suppliedPassword && suppliedPassword.length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters long.' });
     }
 
     // Validate or auto-generate globally unique loginUsername
@@ -177,7 +182,8 @@ router.post('/saas/trial-signup', async (req, res, next) => {
     const otpPlain = String(crypto.randomInt(100000, 999999));
     const emailOtpHash = crypto.createHash('sha256').update(otpPlain).digest('hex');
     const emailOtpExpiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-    const tempPassword = generateTempPassword(10);
+    const hasCustomPassword = suppliedPassword.length >= 8;
+    const initialPasswordPlain = hasCustomPassword ? suppliedPassword : generateTempPassword(10);
 
     await Tenant.create({
       tenantId: cleanSlug,
@@ -217,7 +223,7 @@ router.post('/saas/trial-signup', async (req, res, next) => {
     await PaymentRate.create({ tenantId: cleanSlug, paymentRate: 1, branchId: 'HQ' }).catch(() => {});
     await RateReturn.create({ tenantId: cleanSlug, rateR: 1, branchId: 'HQ' }).catch(() => {});
 
-    const hashedPassword = await bcrypt.hash(tempPassword, 10);
+    const hashedPassword = await bcrypt.hash(initialPasswordPlain, 10);
     const createdUser = await User.create({
       tenantId: cleanSlug,
       employeeName: String(contactName).trim(),
@@ -228,7 +234,7 @@ router.post('/saas/trial-signup', async (req, res, next) => {
       isSuperAdmin: false,
       superAdminRole: 'none',
       emailVerified: false,
-      mustChangePassword: true,
+      mustChangePassword: !hasCustomPassword,
       branchId: 'HQ',
       branches: ['HQ'],
     });
@@ -252,11 +258,14 @@ router.post('/saas/trial-signup', async (req, res, next) => {
 
     // Dispatch Welcome + OTP Verification Email immediately
     let emailDispatch = { sent: false, skipped: true };
+    const passwordEmailNote = hasCustomPassword
+      ? '(The password you set during registration)'
+      : initialPasswordPlain;
     try {
       emailDispatch = await sendPlatformSystemEmail({
         to: cleanEmail,
         subject: `Welcome to GG ERP — Verify Your 7-Day Free Trial (${companyName})`,
-        text: `Welcome to GG ERP!\nCompany: ${companyName}\nBundle: ${bundle.name}\nLogin Username: ${finalLoginUsername}\nTemporary Password: ${tempPassword}\nVerification OTP Code: ${otpPlain} (valid 24 hours)\nPortal: https://portal.globalgate.sarl`,
+        text: `Welcome to GG ERP!\nCompany: ${companyName}\nBundle: ${bundle.name}\nLogin Username: ${finalLoginUsername}\nPassword: ${passwordEmailNote}\nVerification OTP Code: ${otpPlain} (valid 24 hours)\nPortal: https://portal.globalgate.sarl`,
         html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#0f172a;">
           <h2 style="color:#093170;">Welcome to GG ERP — 7-Day Free Trial</h2>
           <p>Hi ${String(contactName).trim()}, your <strong>${bundle.name}</strong> workspace for <strong>${String(companyName).trim()}</strong> is ready to verify!</p>
@@ -265,9 +274,9 @@ router.post('/saas/trial-signup', async (req, res, next) => {
           <table style="border-collapse:collapse;width:100%;margin:8px 0;">
             <tr><td style="padding:5px 0;color:#475569;"><strong>Portal:</strong></td><td><a href="https://portal.globalgate.sarl">https://portal.globalgate.sarl</a></td></tr>
             <tr><td style="padding:5px 0;color:#475569;"><strong>Login Username:</strong></td><td><code>${finalLoginUsername}</code></td></tr>
-            <tr><td style="padding:5px 0;color:#475569;"><strong>Temporary Password:</strong></td><td><code>${tempPassword}</code></td></tr>
+            <tr><td style="padding:5px 0;color:#475569;"><strong>Password:</strong></td><td>${hasCustomPassword ? '<em>Your chosen password</em>' : `<code>${initialPasswordPlain}</code>`}</td></tr>
           </table>
-          <p style="font-size:12px;color:#b45309;">You will be prompted to create your own permanent password upon first login.</p>
+          ${hasCustomPassword ? '' : '<p style="font-size:12px;color:#b45309;">You will be prompted to create your own permanent password upon first login.</p>'}
         </div>`,
       });
     } catch (mailErr) {

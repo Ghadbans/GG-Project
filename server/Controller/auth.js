@@ -213,10 +213,13 @@ const register = async (req, res, next) => {
         return res.status(404).json({ message: 'User not found' });
       }
 
-      // Email OTP verification gate
+      // Email OTP verification gate (Rule 241: include email/loginUsername/companyCode for direct redirect to OTP screen)
       if (user.emailVerified === false) {
         return res.status(403).json({
           code: 'EMAIL_NOT_VERIFIED',
+          email: user.employeeEmail || '',
+          loginUsername: user.loginUsername || user.employeeName || '',
+          companyCode: user.tenantId || '',
           message: 'Please verify your email address before logging in.',
         });
       }
@@ -234,7 +237,13 @@ const register = async (req, res, next) => {
       // Immediately block suspended, archived, or unverified tenants on login (unless Platform Super Admin)
       if (!user.isSuperAdmin) {
         if (tenantState.effectiveStatus === 'pending_verification') {
-          return res.status(403).json({ code: tenantState.code, message: tenantState.message });
+          return res.status(403).json({
+            code: tenantState.code,
+            email: user.employeeEmail || tenant?.contactEmail || '',
+            loginUsername: user.loginUsername || user.employeeName || '',
+            companyCode: userTenantId,
+            message: tenantState.message,
+          });
         }
         if (tenantState.effectiveStatus === 'suspended' || tenantState.effectiveStatus === 'archived') {
           return res.status(403).json({ code: tenantState.code, message: tenantState.message });

@@ -19,6 +19,8 @@ import {
   Alert,
   CircularProgress,
   Divider,
+  IconButton,
+  InputAdornment,
 } from '@mui/material';
 import LoginIcon from '@mui/icons-material/Login';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
@@ -27,8 +29,12 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { API_BASE_URL } from '../apiConfig';
 import LogoImg from '../img/Images4.png';
+
+const PENDING_VERIFICATION_STORAGE_KEY = 'gg_pending_erp_verification';
 
 const DEFAULT_BUNDLES = [
   {
@@ -80,6 +86,9 @@ export default function ErpLandingFlow() {
   const [phone, setPhone] = useState('');
   const [country, setCountry] = useState('');
   const [loginUsername, setLoginUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [usernameStatus, setUsernameStatus] = useState({ checking: false, available: null, message: '' });
   const [generatingUser, setGeneratingUser] = useState(false);
 
@@ -92,13 +101,38 @@ export default function ErpLandingFlow() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [signupResult, setSignupResult] = useState(null);
+  const [otpIdentifier, setOtpIdentifier] = useState('');
   const [otpCode, setOtpCode] = useState('');
+  const [otpNewPassword, setOtpNewPassword] = useState('');
+  const [otpConfirmPassword, setOtpConfirmPassword] = useState('');
+  const [showOtpPassword, setShowOtpPassword] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
   const [otpError, setOtpError] = useState('');
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resendingOtp, setResendingOtp] = useState(false);
   const [resendMessage, setResendMessage] = useState('');
   const [resendError, setResendError] = useState('');
+
+  // Rule 241: Auto-restore pending OTP verification step across page reloads or Loginadmin redirect
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(PENDING_VERIFICATION_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && saved.step === 'verify_otp') {
+        setSignupResult({
+          email: saved.email || '',
+          loginUsername: saved.loginUsername || '',
+          companyCode: saved.companyCode || '',
+          hasPassword: Boolean(saved.hasPassword),
+        });
+        if (saved.email) setEmail(saved.email);
+        if (saved.loginUsername) setLoginUsername(saved.loginUsername);
+        setOtpIdentifier(saved.email || saved.loginUsername || '');
+        setStep(4);
+      }
+    } catch (_) {}
+  }, []);
 
   useEffect(() => {
     axios
@@ -177,12 +211,14 @@ export default function ErpLandingFlow() {
     return { base, perUser, seats, monthlySubtotal, effectiveMonthly, annualTotal };
   }, [selectedBundle, plannedUsers, billingCycle, annualDiscountPercent]);
 
+  const passwordValid = password.length >= 8 && password === confirmPassword;
   const canProceedRegistration =
     companyName.trim().length >= 2 &&
     contactName.trim().length >= 2 &&
     email.trim().includes('@') &&
     loginUsername.trim().length >= 2 &&
-    usernameStatus.available !== false;
+    usernameStatus.available !== false &&
+    passwordValid;
 
   const handleActivateTrial = async () => {
     setSubmitting(true);
@@ -195,10 +231,25 @@ export default function ErpLandingFlow() {
         phone: phone.trim(),
         country: country.trim(),
         loginUsername: loginUsername.trim().toLowerCase(),
+        password,
         bundleId: selectedBundleId,
         plannedUsers,
       });
-      setSignupResult(res?.data || {});
+      const resultData = { ...(res?.data || {}), hasPassword: password.length >= 8 };
+      setSignupResult(resultData);
+      setOtpIdentifier(resultData.email || email.trim().toLowerCase() || resultData.loginUsername || loginUsername.trim().toLowerCase());
+      try {
+        localStorage.setItem(
+          PENDING_VERIFICATION_STORAGE_KEY,
+          JSON.stringify({
+            step: 'verify_otp',
+            email: resultData.email || email.trim().toLowerCase(),
+            loginUsername: resultData.loginUsername || loginUsername.trim().toLowerCase(),
+            companyCode: resultData.companyCode || '',
+            hasPassword: password.length >= 8,
+          })
+        );
+      } catch (_) {}
       setStep(4);
     } catch (err) {
       setSubmitError(err?.response?.data?.message || 'Unable to start trial right now. Please try again.');
@@ -210,7 +261,8 @@ export default function ErpLandingFlow() {
   // Rule 239: 60-second countdown timer for Resend Verification Code on Step 4
   useEffect(() => {
     if (step === 4) {
-      setResendCooldown(60);
+      // Only start automatic 60s cooldown right after fresh signup (if resuming manually, let them click Resend right away)
+      setResendCooldown(signupResult?.emailSent ? 60 : 0);
       setResendMessage('');
       setResendError('');
     }
@@ -224,22 +276,32 @@ export default function ErpLandingFlow() {
     return () => clearInterval(timer);
   }, [resendCooldown]);
 
+  const resolveVerificationIdentifiers = () => {
+    const rawId = String(otpIdentifier || '').trim().toLowerCase();
+    const isEmailInput = rawId.includes('@');
+    return {
+      companyCode: signupResult?.companyCode || undefined,
+      email: signupResult?.email || (isEmailInput ? rawId : email.trim().toLowerCase()) || undefined,
+      loginUsername: signupResult?.loginUsername || (!isEmailInput && rawId ? rawId : loginUsername.trim().toLowerCase()) || undefined,
+    };
+  };
+
   const handleResendOtp = async () => {
     if (resendCooldown > 0 || resendingOtp) return;
+    const ids = resolveVerificationIdentifiers();
+    if (!ids.email && !ids.loginUsername && !ids.companyCode) {
+      setResendError('Please enter your registered Email or Login Username first.');
+      return;
+    }
     setResendingOtp(true);
     setResendMessage('');
     setResendError('');
     setOtpError('');
-    const targetEmail = signupResult?.email || email.trim().toLowerCase();
     try {
-      const res = await axios.post(`${API_BASE_URL}/api/saas/resend-otp`, {
-        companyCode: signupResult?.companyCode,
-        email: targetEmail,
-        loginUsername: signupResult?.loginUsername || loginUsername.trim().toLowerCase(),
-      });
+      const res = await axios.post(`${API_BASE_URL}/api/saas/resend-otp`, ids);
       const nextCooldown = Number(res?.data?.cooldownSeconds) || 60;
       setResendCooldown(nextCooldown);
-      setResendMessage(res?.data?.message || `A new 6-digit code was sent to ${targetEmail}`);
+      setResendMessage(res?.data?.message || `A new 6-digit code was sent to ${res?.data?.email || ids.email || ids.loginUsername}`);
     } catch (err) {
       const retrySec = Number(err?.response?.data?.retryAfterSeconds);
       if (err?.response?.status === 429 && Number.isFinite(retrySec) && retrySec > 0) {
@@ -254,20 +316,53 @@ export default function ErpLandingFlow() {
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     if (!otpCode.trim()) return;
+    const ids = resolveVerificationIdentifiers();
+    if (!ids.email && !ids.loginUsername && !ids.companyCode) {
+      setOtpError('Please enter your registered Email or Login Username.');
+      return;
+    }
+    const needsPasswordOnVerify = !signupResult?.hasPassword;
+    if (needsPasswordOnVerify || otpNewPassword.length > 0) {
+      if (otpNewPassword.length < 8) {
+        setOtpError('Please set a password of at least 8 characters.');
+        return;
+      }
+      if (otpNewPassword !== otpConfirmPassword) {
+        setOtpError('Passwords do not match.');
+        return;
+      }
+    }
     setVerifyingOtp(true);
     setOtpError('');
     try {
       await axios.post(`${API_BASE_URL}/api/saas/verify-email-otp`, {
-        companyCode: signupResult?.companyCode,
-        email: signupResult?.email || email.trim().toLowerCase(),
+        ...ids,
         otp: otpCode.trim(),
+        ...(otpNewPassword.length >= 8 ? { newPassword: otpNewPassword } : {}),
       });
+      try {
+        localStorage.removeItem(PENDING_VERIFICATION_STORAGE_KEY);
+      } catch (_) {}
       setStep(5);
     } catch (err) {
       setOtpError(err?.response?.data?.message || 'Invalid or expired verification code.');
     } finally {
       setVerifyingOtp(false);
     }
+  };
+
+  const handleCancelPendingVerification = () => {
+    try {
+      localStorage.removeItem(PENDING_VERIFICATION_STORAGE_KEY);
+    } catch (_) {}
+    setSignupResult(null);
+    setOtpCode('');
+    setOtpNewPassword('');
+    setOtpConfirmPassword('');
+    setOtpError('');
+    setResendMessage('');
+    setResendError('');
+    setStep(0);
   };
 
   return (
@@ -331,7 +426,7 @@ export default function ErpLandingFlow() {
               Sales, Quotations, Dual-Currency Invoicing, Warehouse Inventory, Projects, Field Maintenance, Inspection Reports, HR &amp; Payroll — built for fast-moving teams.
             </Typography>
 
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap', mb: 4 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2, flexWrap: 'wrap', mb: 2 }}>
               <Button
                 variant="contained"
                 size="large"
@@ -349,6 +444,20 @@ export default function ErpLandingFlow() {
                 sx={{ px: 4, py: 1.4, borderColor: '#30368a', color: '#30368a', fontWeight: 800, textTransform: 'none', fontSize: '1rem', borderRadius: 2 }}
               >
                 Sign In
+              </Button>
+            </Box>
+            <Box sx={{ mb: 3 }}>
+              <Button
+                type="button"
+                variant="text"
+                size="small"
+                onClick={() => {
+                  setSignupResult({ email: '', loginUsername: '', companyCode: '', hasPassword: false });
+                  setStep(4);
+                }}
+                sx={{ textTransform: 'none', fontWeight: 700, color: '#30368a' }}
+              >
+                Already registered? Enter verification code
               </Button>
             </Box>
 
@@ -433,6 +542,41 @@ export default function ErpLandingFlow() {
                     {generatingUser ? 'Generating...' : 'Auto-Generate'}
                   </Button>
                 </Box>
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  required
+                  size="small"
+                  label="Password (min 8 characters)"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  error={password.length > 0 && password.length < 8}
+                  helperText={password.length > 0 && password.length < 8 ? 'Minimum 8 characters required.' : ''}
+                  InputProps={{
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton size="small" onClick={() => setShowPassword((p) => !p)} edge="end">
+                          {showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </Grid>
+              <Grid item xs={12} sm={6}>
+                <TextField
+                  fullWidth
+                  required
+                  size="small"
+                  label="Confirm Password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  error={confirmPassword.length > 0 && confirmPassword !== password}
+                  helperText={confirmPassword.length > 0 && confirmPassword !== password ? 'Passwords do not match.' : ''}
+                />
               </Grid>
             </Grid>
 
@@ -635,15 +779,31 @@ export default function ErpLandingFlow() {
               Verify Your Email Address
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
-              {signupResult?.message || `Enter the 6-digit verification code sent to ${email}.`}
+              {signupResult?.message ||
+                (signupResult?.email || email
+                  ? `Enter the 6-digit verification code sent to ${signupResult?.email || email}.`
+                  : 'Enter your registered Email or Login Username and the 6-digit verification code.')}
             </Typography>
-            <Paper variant="outlined" sx={{ p: 1.5, mb: 2.5, bgcolor: '#f8fafc', display: 'inline-block' }}>
-              <Typography variant="caption" color="text.secondary">
-                Your Login Username: <strong><code>{signupResult?.loginUsername || loginUsername}</code></strong>
-              </Typography>
-            </Paper>
+            {(signupResult?.loginUsername || loginUsername) && (
+              <Paper variant="outlined" sx={{ p: 1.5, mb: 2.5, bgcolor: '#f8fafc', display: 'inline-block' }}>
+                <Typography variant="caption" color="text.secondary">
+                  Your Login Username: <strong><code>{signupResult?.loginUsername || loginUsername}</code></strong>
+                </Typography>
+              </Paper>
+            )}
 
-            <Box component="form" onSubmit={handleVerifyOtp} sx={{ maxWidth: 340, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Box component="form" onSubmit={handleVerifyOtp} sx={{ maxWidth: 360, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+              {(!signupResult?.email && !signupResult?.loginUsername && !signupResult?.companyCode) && (
+                <TextField
+                  required
+                  fullWidth
+                  size="small"
+                  label="Registered Email or Login Username"
+                  placeholder="e.g. junior or name@company.com"
+                  value={otpIdentifier}
+                  onChange={(e) => setOtpIdentifier(e.target.value)}
+                />
+              )}
               <TextField
                 required
                 fullWidth
@@ -654,6 +814,41 @@ export default function ErpLandingFlow() {
                 onChange={(e) => setOtpCode(e.target.value)}
                 inputProps={{ maxLength: 8, style: { textAlign: 'center', letterSpacing: '4px', fontWeight: 800 } }}
               />
+              {!signupResult?.hasPassword && (
+                <>
+                  <TextField
+                    required
+                    fullWidth
+                    size="small"
+                    label="Set Your Password (min 8 characters)"
+                    type={showOtpPassword ? 'text' : 'password'}
+                    value={otpNewPassword}
+                    onChange={(e) => setOtpNewPassword(e.target.value)}
+                    error={otpNewPassword.length > 0 && otpNewPassword.length < 8}
+                    helperText={otpNewPassword.length > 0 && otpNewPassword.length < 8 ? 'Minimum 8 characters required.' : ''}
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton size="small" onClick={() => setShowOtpPassword((p) => !p)} edge="end">
+                            {showOtpPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }}
+                  />
+                  <TextField
+                    required
+                    fullWidth
+                    size="small"
+                    label="Confirm Password"
+                    type={showOtpPassword ? 'text' : 'password'}
+                    value={otpConfirmPassword}
+                    onChange={(e) => setOtpConfirmPassword(e.target.value)}
+                    error={otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword}
+                    helperText={otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword ? 'Passwords do not match.' : ''}
+                  />
+                </>
+              )}
               {otpError && <Alert severity="error">{otpError}</Alert>}
               <Button
                 type="submit"
@@ -680,6 +875,15 @@ export default function ErpLandingFlow() {
               </Button>
               {resendMessage && <Alert severity="success">{resendMessage}</Alert>}
               {resendError && <Alert severity="error">{resendError}</Alert>}
+              <Button
+                type="button"
+                variant="text"
+                size="small"
+                onClick={handleCancelPendingVerification}
+                sx={{ textTransform: 'none', color: '#64748b', fontSize: '0.78rem' }}
+              >
+                Back to Welcome / Start Over
+              </Button>
             </Box>
           </Paper>
         )}
@@ -692,7 +896,7 @@ export default function ErpLandingFlow() {
               Your 7-Day Free Trial is Active!
             </Typography>
             <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
-              Sign in with your Login Username <strong><code>{signupResult?.loginUsername || loginUsername}</code></strong> and the temporary password sent to <strong>{email}</strong>. You will be prompted to set your permanent password on first login.
+              Sign in with your Login Username <strong><code>{signupResult?.loginUsername || loginUsername || otpIdentifier}</code></strong> and the password you set.
             </Typography>
             <Button
               variant="contained"

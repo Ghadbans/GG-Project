@@ -1,5 +1,6 @@
 const express = require('express');
 const crypto = require('crypto');
+const bcrypt = require('bcrypt');
 const router = express.Router();
 
 const Tenant = require('../model/tenantSchema');
@@ -11,24 +12,49 @@ const { verifyStripeWebhookSignature, isStripeConfigured } = require('../service
 const { verifyFlutterwaveWebhook, isFlutterwaveConfigured } = require('../services/billing/flutterwaveService');
 const { verifyWhishWebhookSignature, isWhishConfigured } = require('../services/billing/whishPayService');
 
-// 1. Public Email OTP Verification Endpoint (pre-login activation gate)
+// 1. Public Email OTP Verification Endpoint (pre-login activation gate + optional password setup, Rule 241)
 router.post('/saas/verify-email-otp', async (req, res, next) => {
   try {
-    const { companyCode, email, otp } = req.body || {};
-    const cleanCode = normalizeTenantId(companyCode);
+    const { companyCode, email, loginUsername, otp, newPassword } = req.body || {};
+    const cleanCode = companyCode ? normalizeTenantId(companyCode) : '';
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    const cleanUsername = String(loginUsername || '').trim().toLowerCase();
     const cleanOtp = String(otp || '').trim();
-    if (!companyCode || !cleanOtp) {
-      return res.status(400).json({ message: 'Company Code and OTP code are required.' });
+
+    if ((!cleanCode && !cleanEmail && !cleanUsername) || !cleanOtp) {
+      return res.status(400).json({ message: 'Email or Login Username and 6-digit OTP code are required.' });
+    }
+    if (typeof newPassword === 'string' && newPassword.length > 0 && newPassword.length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters long.' });
     }
 
-    const tenant = await Tenant.findOne({ $or: [{ tenantId: cleanCode }, { slug: cleanCode }] });
+    let tenant = null;
+    if (cleanCode) {
+      tenant = await Tenant.findOne({ $or: [{ tenantId: cleanCode }, { slug: cleanCode }] });
+    }
+    if (!tenant && cleanUsername) {
+      const userByLogin = await User.findOne({ loginUsername: cleanUsername }).setOptions({ bypassTenant: true }).lean();
+      if (userByLogin?.tenantId) {
+        tenant = await Tenant.findOne({ tenantId: userByLogin.tenantId });
+      }
+    }
+    if (!tenant && cleanEmail) {
+      tenant = await Tenant.findOne({ contactEmail: cleanEmail, status: 'pending_verification' }).sort({ createdAt: -1 });
+      if (!tenant) {
+        const userByEmail = await User.findOne({ employeeEmail: cleanEmail }).setOptions({ bypassTenant: true }).sort({ createdAt: -1 }).lean();
+        if (userByEmail?.tenantId) {
+          tenant = await Tenant.findOne({ tenantId: userByEmail.tenantId });
+        }
+      }
+    }
+
     if (!tenant) {
       return res.status(404).json({ message: 'Workspace not found.' });
     }
     if (tenant.emailVerified) {
       return res.json({ message: 'Email already verified.', verified: true });
     }
-    if (email && tenant.contactEmail && String(email).trim().toLowerCase() !== tenant.contactEmail) {
+    if (cleanEmail && tenant.contactEmail && cleanEmail !== String(tenant.contactEmail).trim().toLowerCase()) {
       return res.status(400).json({ message: 'Email does not match workspace registration.' });
     }
     if (!tenant.emailOtpHash || !tenant.emailOtpExpiresAt || new Date() > new Date(tenant.emailOtpExpiresAt)) {
@@ -47,13 +73,24 @@ router.post('/saas/verify-email-otp', async (req, res, next) => {
       tenant.status = 'active';
     }
     await tenant.save();
+
+    const userUpdate = { emailVerified: true };
+    if (typeof newPassword === 'string' && newPassword.length >= 8) {
+      userUpdate.password = await bcrypt.hash(newPassword, 10);
+      userUpdate.mustChangePassword = false;
+    }
+
     await User.updateMany(
       { tenantId: tenant.tenantId },
-      { $set: { emailVerified: true } }
+      { $set: userUpdate }
     ).setOptions({ bypassTenant: true });
     invalidateTenantCache(tenant.tenantId);
 
-    return res.json({ verified: true, message: 'Email verified successfully. Your workspace is now active.' });
+    return res.json({
+      verified: true,
+      passwordSet: Boolean(userUpdate.password),
+      message: 'Email verified successfully. Your workspace is now active.',
+    });
   } catch (err) {
     return next(err);
   }

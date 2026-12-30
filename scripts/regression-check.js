@@ -5931,6 +5931,32 @@ async function runTests() {
     );
   }
 
+  // Group 2cl: Rule 241 — Persistent #/erp OTP Resume, Loginadmin Redirect & Workspace Password Setup
+  console.log('\n[Group 2cl: Rule 241 — Persistent OTP Resume, Loginadmin Redirect & Password Setup]');
+  {
+    const erpSrc241 = fs.readFileSync(path.join(__dirname, '../src/js/Public/ErpLandingFlow.js'), 'utf8');
+    const loginSrc241 = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const billingSrc241 = fs.readFileSync(path.join(__dirname, '../server/routes/billingWebhookRoutes.js'), 'utf8');
+    const pubSaas241 = fs.readFileSync(path.join(__dirname, '../server/routes/publicSaasRoutes.js'), 'utf8');
+
+    assert(
+      erpSrc241.includes('gg_pending_erp_verification') &&
+        erpSrc241.includes('Already registered? Enter verification code') &&
+        erpSrc241.includes('Set Your Password (min 8 characters)') &&
+        erpSrc241.includes('Password (min 8 characters)') &&
+        loginSrc241.includes("errCode === 'EMAIL_NOT_VERIFIED'") &&
+        loginSrc241.includes("navigate('/erp')"),
+      'ErpLandingFlow persists/resumes pending OTP state, supports password setup on registration & OTP activation, and Loginadmin redirects EMAIL_NOT_VERIFIED to /erp'
+    );
+
+    assert(
+      pubSaas241.includes('hasCustomPassword') &&
+        billingSrc241.includes('newPassword') &&
+        billingSrc241.includes('bcrypt.hash(newPassword, 10)'),
+      'Backend trial-signup and verify-email-otp hash and persist custom workspace passwords and resolve tenants by email/loginUsername/companyCode'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

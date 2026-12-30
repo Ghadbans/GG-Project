@@ -81,6 +81,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 76768
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7M2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2m4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3z"
+}), 'VisibilityOff');
+
+/***/ },
+
 /***/ 82997
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -1539,6 +1559,10 @@ var Divider = __webpack_require__(71543);
 var Grid = __webpack_require__(8239);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
 var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
+var InputAdornment = __webpack_require__(25239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
+var IconButton = __webpack_require__(11641);
 // EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
 var objectWithoutPropertiesLoose = __webpack_require__(98587);
 // EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/extends.js
@@ -3114,6 +3138,10 @@ var ArrowBack = __webpack_require__(92659);
 var ArrowForward = __webpack_require__(65343);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/VerifiedUser.js
 var VerifiedUser = __webpack_require__(53546);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Visibility.js
+var Visibility = __webpack_require__(5673);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/VisibilityOff.js
+var VisibilityOff = __webpack_require__(76768);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/img/Images4.png
@@ -3146,6 +3174,9 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+var PENDING_VERIFICATION_STORAGE_KEY = 'gg_pending_erp_verification';
 var DEFAULT_BUNDLES = [{
   id: 'sales_billing',
   name: 'Sales & Billing',
@@ -3216,74 +3247,123 @@ function ErpLandingFlow() {
     _useState16 = _slicedToArray(_useState15, 2),
     loginUsername = _useState16[0],
     setLoginUsername = _useState16[1];
-  var _useState17 = (0,react.useState)({
+  var _useState17 = (0,react.useState)(''),
+    _useState18 = _slicedToArray(_useState17, 2),
+    password = _useState18[0],
+    setPassword = _useState18[1];
+  var _useState19 = (0,react.useState)(''),
+    _useState20 = _slicedToArray(_useState19, 2),
+    confirmPassword = _useState20[0],
+    setConfirmPassword = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    showPassword = _useState22[0],
+    setShowPassword = _useState22[1];
+  var _useState23 = (0,react.useState)({
       checking: false,
       available: null,
       message: ''
     }),
-    _useState18 = _slicedToArray(_useState17, 2),
-    usernameStatus = _useState18[0],
-    setUsernameStatus = _useState18[1];
-  var _useState19 = (0,react.useState)(false),
-    _useState20 = _slicedToArray(_useState19, 2),
-    generatingUser = _useState20[0],
-    setGeneratingUser = _useState20[1];
+    _useState24 = _slicedToArray(_useState23, 2),
+    usernameStatus = _useState24[0],
+    setUsernameStatus = _useState24[1];
+  var _useState25 = (0,react.useState)(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    generatingUser = _useState26[0],
+    setGeneratingUser = _useState26[1];
 
   // Step 3 & 4: Bundle & Pricing Calculator
-  var _useState21 = (0,react.useState)('full_erp'),
-    _useState22 = _slicedToArray(_useState21, 2),
-    selectedBundleId = _useState22[0],
-    setSelectedBundleId = _useState22[1];
-  var _useState23 = (0,react.useState)(5),
-    _useState24 = _slicedToArray(_useState23, 2),
-    plannedUsers = _useState24[0],
-    setPlannedUsers = _useState24[1];
-  var _useState25 = (0,react.useState)('monthly'),
-    _useState26 = _slicedToArray(_useState25, 2),
-    billingCycle = _useState26[0],
-    setBillingCycle = _useState26[1];
+  var _useState27 = (0,react.useState)('full_erp'),
+    _useState28 = _slicedToArray(_useState27, 2),
+    selectedBundleId = _useState28[0],
+    setSelectedBundleId = _useState28[1];
+  var _useState29 = (0,react.useState)(5),
+    _useState30 = _slicedToArray(_useState29, 2),
+    plannedUsers = _useState30[0],
+    setPlannedUsers = _useState30[1];
+  var _useState31 = (0,react.useState)('monthly'),
+    _useState32 = _slicedToArray(_useState31, 2),
+    billingCycle = _useState32[0],
+    setBillingCycle = _useState32[1];
 
   // Submission & OTP verification state
-  var _useState27 = (0,react.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    submitting = _useState28[0],
-    setSubmitting = _useState28[1];
-  var _useState29 = (0,react.useState)(''),
-    _useState30 = _slicedToArray(_useState29, 2),
-    submitError = _useState30[0],
-    setSubmitError = _useState30[1];
-  var _useState31 = (0,react.useState)(null),
-    _useState32 = _slicedToArray(_useState31, 2),
-    signupResult = _useState32[0],
-    setSignupResult = _useState32[1];
-  var _useState33 = (0,react.useState)(''),
+  var _useState33 = (0,react.useState)(false),
     _useState34 = _slicedToArray(_useState33, 2),
-    otpCode = _useState34[0],
-    setOtpCode = _useState34[1];
-  var _useState35 = (0,react.useState)(false),
+    submitting = _useState34[0],
+    setSubmitting = _useState34[1];
+  var _useState35 = (0,react.useState)(''),
     _useState36 = _slicedToArray(_useState35, 2),
-    verifyingOtp = _useState36[0],
-    setVerifyingOtp = _useState36[1];
-  var _useState37 = (0,react.useState)(''),
+    submitError = _useState36[0],
+    setSubmitError = _useState36[1];
+  var _useState37 = (0,react.useState)(null),
     _useState38 = _slicedToArray(_useState37, 2),
-    otpError = _useState38[0],
-    setOtpError = _useState38[1];
-  var _useState39 = (0,react.useState)(0),
+    signupResult = _useState38[0],
+    setSignupResult = _useState38[1];
+  var _useState39 = (0,react.useState)(''),
     _useState40 = _slicedToArray(_useState39, 2),
-    resendCooldown = _useState40[0],
-    setResendCooldown = _useState40[1];
-  var _useState41 = (0,react.useState)(false),
+    otpIdentifier = _useState40[0],
+    setOtpIdentifier = _useState40[1];
+  var _useState41 = (0,react.useState)(''),
     _useState42 = _slicedToArray(_useState41, 2),
-    resendingOtp = _useState42[0],
-    setResendingOtp = _useState42[1];
+    otpCode = _useState42[0],
+    setOtpCode = _useState42[1];
   var _useState43 = (0,react.useState)(''),
     _useState44 = _slicedToArray(_useState43, 2),
-    resendMessage = _useState44[0],
-    setResendMessage = _useState44[1];
+    otpNewPassword = _useState44[0],
+    setOtpNewPassword = _useState44[1];
   var _useState45 = (0,react.useState)(''),
     _useState46 = _slicedToArray(_useState45, 2),
-    resendError = _useState46[0],
-    setResendError = _useState46[1];
+    otpConfirmPassword = _useState46[0],
+    setOtpConfirmPassword = _useState46[1];
+  var _useState47 = (0,react.useState)(false),
+    _useState48 = _slicedToArray(_useState47, 2),
+    showOtpPassword = _useState48[0],
+    setShowOtpPassword = _useState48[1];
+  var _useState49 = (0,react.useState)(false),
+    _useState50 = _slicedToArray(_useState49, 2),
+    verifyingOtp = _useState50[0],
+    setVerifyingOtp = _useState50[1];
+  var _useState51 = (0,react.useState)(''),
+    _useState52 = _slicedToArray(_useState51, 2),
+    otpError = _useState52[0],
+    setOtpError = _useState52[1];
+  var _useState53 = (0,react.useState)(0),
+    _useState54 = _slicedToArray(_useState53, 2),
+    resendCooldown = _useState54[0],
+    setResendCooldown = _useState54[1];
+  var _useState55 = (0,react.useState)(false),
+    _useState56 = _slicedToArray(_useState55, 2),
+    resendingOtp = _useState56[0],
+    setResendingOtp = _useState56[1];
+  var _useState57 = (0,react.useState)(''),
+    _useState58 = _slicedToArray(_useState57, 2),
+    resendMessage = _useState58[0],
+    setResendMessage = _useState58[1];
+  var _useState59 = (0,react.useState)(''),
+    _useState60 = _slicedToArray(_useState59, 2),
+    resendError = _useState60[0],
+    setResendError = _useState60[1];
+
+  // Rule 241: Auto-restore pending OTP verification step across page reloads or Loginadmin redirect
+  (0,react.useEffect)(() => {
+    try {
+      var raw = localStorage.getItem(PENDING_VERIFICATION_STORAGE_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && saved.step === 'verify_otp') {
+        setSignupResult({
+          email: saved.email || '',
+          loginUsername: saved.loginUsername || '',
+          companyCode: saved.companyCode || '',
+          hasPassword: Boolean(saved.hasPassword)
+        });
+        if (saved.email) setEmail(saved.email);
+        if (saved.loginUsername) setLoginUsername(saved.loginUsername);
+        setOtpIdentifier(saved.email || saved.loginUsername || '');
+        setStep(4);
+      }
+    } catch (_) {}
+  }, []);
   (0,react.useEffect)(() => {
     axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/pricing-config")).then(res => {
       var _res$data, _res$data2;
@@ -3380,7 +3460,8 @@ function ErpLandingFlow() {
       annualTotal
     };
   }, [selectedBundle, plannedUsers, billingCycle, annualDiscountPercent]);
-  var canProceedRegistration = companyName.trim().length >= 2 && contactName.trim().length >= 2 && email.trim().includes('@') && loginUsername.trim().length >= 2 && usernameStatus.available !== false;
+  var passwordValid = password.length >= 8 && password === confirmPassword;
+  var canProceedRegistration = companyName.trim().length >= 2 && contactName.trim().length >= 2 && email.trim().includes('@') && loginUsername.trim().length >= 2 && usernameStatus.available !== false && passwordValid;
   var handleActivateTrial = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       setSubmitting(true);
@@ -3393,10 +3474,24 @@ function ErpLandingFlow() {
           phone: phone.trim(),
           country: country.trim(),
           loginUsername: loginUsername.trim().toLowerCase(),
+          password,
           bundleId: selectedBundleId,
           plannedUsers
         });
-        setSignupResult((res === null || res === void 0 ? void 0 : res.data) || {});
+        var resultData = _objectSpread(_objectSpread({}, (res === null || res === void 0 ? void 0 : res.data) || {}), {}, {
+          hasPassword: password.length >= 8
+        });
+        setSignupResult(resultData);
+        setOtpIdentifier(resultData.email || email.trim().toLowerCase() || resultData.loginUsername || loginUsername.trim().toLowerCase());
+        try {
+          localStorage.setItem(PENDING_VERIFICATION_STORAGE_KEY, JSON.stringify({
+            step: 'verify_otp',
+            email: resultData.email || email.trim().toLowerCase(),
+            loginUsername: resultData.loginUsername || loginUsername.trim().toLowerCase(),
+            companyCode: resultData.companyCode || '',
+            hasPassword: password.length >= 8
+          }));
+        } catch (_) {}
         setStep(4);
       } catch (err) {
         var _err$response;
@@ -3413,7 +3508,8 @@ function ErpLandingFlow() {
   // Rule 239: 60-second countdown timer for Resend Verification Code on Step 4
   (0,react.useEffect)(() => {
     if (step === 4) {
-      setResendCooldown(60);
+      // Only start automatic 60s cooldown right after fresh signup (if resuming manually, let them click Resend right away)
+      setResendCooldown(signupResult !== null && signupResult !== void 0 && signupResult.emailSent ? 60 : 0);
       setResendMessage('');
       setResendError('');
     }
@@ -3425,24 +3521,33 @@ function ErpLandingFlow() {
     }, 1000);
     return () => clearInterval(timer);
   }, [resendCooldown]);
+  var resolveVerificationIdentifiers = () => {
+    var rawId = String(otpIdentifier || '').trim().toLowerCase();
+    var isEmailInput = rawId.includes('@');
+    return {
+      companyCode: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.companyCode) || undefined,
+      email: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.email) || (isEmailInput ? rawId : email.trim().toLowerCase()) || undefined,
+      loginUsername: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || (!isEmailInput && rawId ? rawId : loginUsername.trim().toLowerCase()) || undefined
+    };
+  };
   var handleResendOtp = /*#__PURE__*/function () {
     var _ref4 = _asyncToGenerator(function* () {
       if (resendCooldown > 0 || resendingOtp) return;
+      var ids = resolveVerificationIdentifiers();
+      if (!ids.email && !ids.loginUsername && !ids.companyCode) {
+        setResendError('Please enter your registered Email or Login Username first.');
+        return;
+      }
       setResendingOtp(true);
       setResendMessage('');
       setResendError('');
       setOtpError('');
-      var targetEmail = (signupResult === null || signupResult === void 0 ? void 0 : signupResult.email) || email.trim().toLowerCase();
       try {
-        var _res$data7, _res$data8;
-        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/resend-otp"), {
-          companyCode: signupResult === null || signupResult === void 0 ? void 0 : signupResult.companyCode,
-          email: targetEmail,
-          loginUsername: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername.trim().toLowerCase()
-        });
+        var _res$data7, _res$data8, _res$data9;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/resend-otp"), ids);
         var nextCooldown = Number(res === null || res === void 0 || (_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.cooldownSeconds) || 60;
         setResendCooldown(nextCooldown);
-        setResendMessage((res === null || res === void 0 || (_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || "A new 6-digit code was sent to ".concat(targetEmail));
+        setResendMessage((res === null || res === void 0 || (_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || "A new 6-digit code was sent to ".concat((res === null || res === void 0 || (_res$data9 = res.data) === null || _res$data9 === void 0 ? void 0 : _res$data9.email) || ids.email || ids.loginUsername));
       } catch (err) {
         var _err$response2, _err$response3, _err$response4;
         var retrySec = Number(err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.retryAfterSeconds);
@@ -3462,14 +3567,33 @@ function ErpLandingFlow() {
     var _ref5 = _asyncToGenerator(function* (e) {
       e.preventDefault();
       if (!otpCode.trim()) return;
+      var ids = resolveVerificationIdentifiers();
+      if (!ids.email && !ids.loginUsername && !ids.companyCode) {
+        setOtpError('Please enter your registered Email or Login Username.');
+        return;
+      }
+      var needsPasswordOnVerify = !(signupResult !== null && signupResult !== void 0 && signupResult.hasPassword);
+      if (needsPasswordOnVerify || otpNewPassword.length > 0) {
+        if (otpNewPassword.length < 8) {
+          setOtpError('Please set a password of at least 8 characters.');
+          return;
+        }
+        if (otpNewPassword !== otpConfirmPassword) {
+          setOtpError('Passwords do not match.');
+          return;
+        }
+      }
       setVerifyingOtp(true);
       setOtpError('');
       try {
-        yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/verify-email-otp"), {
-          companyCode: signupResult === null || signupResult === void 0 ? void 0 : signupResult.companyCode,
-          email: (signupResult === null || signupResult === void 0 ? void 0 : signupResult.email) || email.trim().toLowerCase(),
+        yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/verify-email-otp"), _objectSpread(_objectSpread({}, ids), {}, {
           otp: otpCode.trim()
-        });
+        }, otpNewPassword.length >= 8 ? {
+          newPassword: otpNewPassword
+        } : {}));
+        try {
+          localStorage.removeItem(PENDING_VERIFICATION_STORAGE_KEY);
+        } catch (_) {}
         setStep(5);
       } catch (err) {
         var _err$response5;
@@ -3482,6 +3606,19 @@ function ErpLandingFlow() {
       return _ref5.apply(this, arguments);
     };
   }();
+  var handleCancelPendingVerification = () => {
+    try {
+      localStorage.removeItem(PENDING_VERIFICATION_STORAGE_KEY);
+    } catch (_) {}
+    setSignupResult(null);
+    setOtpCode('');
+    setOtpNewPassword('');
+    setOtpConfirmPassword('');
+    setOtpError('');
+    setResendMessage('');
+    setResendError('');
+    setStep(0);
+  };
   return /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       minHeight: '100vh',
@@ -3612,7 +3749,7 @@ function ErpLandingFlow() {
       justifyContent: 'center',
       gap: 2,
       flexWrap: 'wrap',
-      mb: 4
+      mb: 2
     }
   }, /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
@@ -3646,7 +3783,29 @@ function ErpLandingFlow() {
       fontSize: '1rem',
       borderRadius: 2
     }
-  }, "Sign In")), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+  }, "Sign In")), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mb: 3
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
+    variant: "text",
+    size: "small",
+    onClick: () => {
+      setSignupResult({
+        email: '',
+        loginUsername: '',
+        companyCode: '',
+        hasPassword: false
+      });
+      setStep(4);
+    },
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      color: '#30368a'
+    }
+  }, "Already registered? Enter verification code")), /*#__PURE__*/react.createElement(Divider/* default */.A, {
     sx: {
       my: 3
     }
@@ -3803,7 +3962,48 @@ function ErpLandingFlow() {
       color: '#30368a',
       fontWeight: 700
     }
-  }, generatingUser ? 'Generating...' : 'Auto-Generate')))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, generatingUser ? 'Generating...' : 'Auto-Generate'))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    required: true,
+    size: "small",
+    label: "Password (min 8 characters)",
+    type: showPassword ? 'text' : 'password',
+    value: password,
+    onChange: e => setPassword(e.target.value),
+    error: password.length > 0 && password.length < 8,
+    helperText: password.length > 0 && password.length < 8 ? 'Minimum 8 characters required.' : '',
+    InputProps: {
+      endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "end"
+      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+        size: "small",
+        onClick: () => setShowPassword(p => !p),
+        edge: "end"
+      }, showPassword ? /*#__PURE__*/react.createElement(VisibilityOff/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+        fontSize: "small"
+      })))
+    }
+  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    fullWidth: true,
+    required: true,
+    size: "small",
+    label: "Confirm Password",
+    type: showPassword ? 'text' : 'password',
+    value: confirmPassword,
+    onChange: e => setConfirmPassword(e.target.value),
+    error: confirmPassword.length > 0 && confirmPassword !== password,
+    helperText: confirmPassword.length > 0 && confirmPassword !== password ? 'Passwords do not match.' : ''
+  }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -4167,7 +4367,7 @@ function ErpLandingFlow() {
     sx: {
       mb: 2.5
     }
-  }, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.message) || "Enter the 6-digit verification code sent to ".concat(email, ".")), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+  }, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.message) || (signupResult !== null && signupResult !== void 0 && signupResult.email || email ? "Enter the 6-digit verification code sent to ".concat((signupResult === null || signupResult === void 0 ? void 0 : signupResult.email) || email, ".") : 'Enter your registered Email or Login Username and the 6-digit verification code.')), ((signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername) && /*#__PURE__*/react.createElement(Paper/* default */.A, {
     variant: "outlined",
     sx: {
       p: 1.5,
@@ -4182,13 +4382,21 @@ function ErpLandingFlow() {
     component: "form",
     onSubmit: handleVerifyOtp,
     sx: {
-      maxWidth: 340,
+      maxWidth: 360,
       mx: 'auto',
       display: 'flex',
       flexDirection: 'column',
       gap: 1.5
     }
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+  }, !(signupResult !== null && signupResult !== void 0 && signupResult.email) && !(signupResult !== null && signupResult !== void 0 && signupResult.loginUsername) && !(signupResult !== null && signupResult !== void 0 && signupResult.companyCode) && /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    label: "Registered Email or Login Username",
+    placeholder: "e.g. junior or name@company.com",
+    value: otpIdentifier,
+    onChange: e => setOtpIdentifier(e.target.value)
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
     required: true,
     fullWidth: true,
     size: "small",
@@ -4204,7 +4412,40 @@ function ErpLandingFlow() {
         fontWeight: 800
       }
     }
-  }), otpError && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+  }), !(signupResult !== null && signupResult !== void 0 && signupResult.hasPassword) && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    label: "Set Your Password (min 8 characters)",
+    type: showOtpPassword ? 'text' : 'password',
+    value: otpNewPassword,
+    onChange: e => setOtpNewPassword(e.target.value),
+    error: otpNewPassword.length > 0 && otpNewPassword.length < 8,
+    helperText: otpNewPassword.length > 0 && otpNewPassword.length < 8 ? 'Minimum 8 characters required.' : '',
+    InputProps: {
+      endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "end"
+      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+        size: "small",
+        onClick: () => setShowOtpPassword(p => !p),
+        edge: "end"
+      }, showOtpPassword ? /*#__PURE__*/react.createElement(VisibilityOff/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+        fontSize: "small"
+      })))
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    label: "Confirm Password",
+    type: showOtpPassword ? 'text' : 'password',
+    value: otpConfirmPassword,
+    onChange: e => setOtpConfirmPassword(e.target.value),
+    error: otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword,
+    helperText: otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword ? 'Passwords do not match.' : ''
+  })), otpError && /*#__PURE__*/react.createElement(Alert/* default */.A, {
     severity: "error"
   }, otpError), /*#__PURE__*/react.createElement(Button/* default */.A, {
     type: "submit",
@@ -4234,7 +4475,17 @@ function ErpLandingFlow() {
     severity: "success"
   }, resendMessage), resendError && /*#__PURE__*/react.createElement(Alert/* default */.A, {
     severity: "error"
-  }, resendError))), step === 5 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
+  }, resendError), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
+    variant: "text",
+    size: "small",
+    onClick: handleCancelPendingVerification,
+    sx: {
+      textTransform: 'none',
+      color: '#64748b',
+      fontSize: '0.78rem'
+    }
+  }, "Back to Welcome / Start Over"))), step === 5 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 6,
     sx: {
       p: {
@@ -4261,7 +4512,7 @@ function ErpLandingFlow() {
     sx: {
       mb: 3
     }
-  }, "Sign in with your Login Username ", /*#__PURE__*/react.createElement("strong", null, /*#__PURE__*/react.createElement("code", null, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername)), " and the temporary password sent to ", /*#__PURE__*/react.createElement("strong", null, email), ". You will be prompted to set your permanent password on first login."), /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, "Sign in with your Login Username ", /*#__PURE__*/react.createElement("strong", null, /*#__PURE__*/react.createElement("code", null, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername || otpIdentifier)), " and the password you set."), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
     size: "large",
     startIcon: /*#__PURE__*/react.createElement(Login/* default */.A, null),
