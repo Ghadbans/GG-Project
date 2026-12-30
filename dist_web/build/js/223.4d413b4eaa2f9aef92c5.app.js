@@ -1,5 +1,26 @@
 (this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[223],{
 
+/***/ 84735
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M7.5 5.6 10 7 8.6 4.5 10 2 7.5 3.4 5 2l1.4 2.5L5 7zm12 9.8L17 14l1.4 2.5L17 19l2.5-1.4L22 19l-1.4-2.5L22 14zM22 2l-2.5 1.4L17 2l1.4 2.5L17 7l2.5-1.4L22 7l-1.4-2.5zm-7.63 5.29a.9959.9959 0 0 0-1.41 0L1.29 18.96c-.39.39-.39 1.02 0 1.41l2.34 2.34c.39.39 1.02.39 1.41 0L16.7 11.05c.39-.39.39-1.02 0-1.41zm-1.03 5.49-2.12-2.12 2.44-2.44 2.12 2.12z"
+}), 'AutoFixHigh');
+
+/***/ },
+
 /***/ 76768
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -65,6 +86,8 @@ var InputLabel = __webpack_require__(29571);
 var Select = __webpack_require__(2071);
 // EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
 var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Button/Button.js + 3 modules
+var Button = __webpack_require__(86990);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Input/Input.js
 var Input = __webpack_require__(77623);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
@@ -73,6 +96,8 @@ var InputAdornment = __webpack_require__(25239);
 var Modal = __webpack_require__(35406);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Backdrop/Backdrop.js + 1 modules
 var Backdrop = __webpack_require__(47419);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/AutoFixHigh.js
+var AutoFixHigh = __webpack_require__(84735);
 // EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
 var dist = __webpack_require__(47767);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
@@ -147,6 +172,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -333,28 +359,44 @@ function UserAccountForm() {
     setEmployeeName = _useState6[1];
   var _useState7 = (0,react.useState)(''),
     _useState8 = _slicedToArray(_useState7, 2),
-    employeeEmail = _useState8[0],
-    setEmployeeEmail = _useState8[1];
-  var _useState9 = (0,react.useState)(''),
+    loginUsername = _useState8[0],
+    setLoginUsername = _useState8[1];
+  var _useState9 = (0,react.useState)({
+      checking: false,
+      available: null,
+      message: ''
+    }),
     _useState0 = _slicedToArray(_useState9, 2),
-    password = _useState0[0],
-    setPassword = _useState0[1];
-  var _useState1 = (0,react.useState)(''),
+    usernameStatus = _useState0[0],
+    setUsernameStatus = _useState0[1];
+  var _useState1 = (0,react.useState)(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    role = _useState10[0],
-    setRole = _useState10[1];
-  var _useState11 = (0,react.useState)(false),
+    generatingUsername = _useState10[0],
+    setGeneratingUsername = _useState10[1];
+  var _useState11 = (0,react.useState)(''),
     _useState12 = _slicedToArray(_useState11, 2),
-    loading = _useState12[0],
-    setLoading = _useState12[1];
-  var _useState13 = (0,react.useState)(false),
+    employeeEmail = _useState12[0],
+    setEmployeeEmail = _useState12[1];
+  var _useState13 = (0,react.useState)(''),
     _useState14 = _slicedToArray(_useState13, 2),
-    loadingOpenModal = _useState14[0],
-    setLoadingOpenModal = _useState14[1];
-  var _useState15 = (0,react.useState)(false),
+    password = _useState14[0],
+    setPassword = _useState14[1];
+  var _useState15 = (0,react.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    ErrorOpenModal = _useState16[0],
-    setErrorOpenModal = _useState16[1];
+    role = _useState16[0],
+    setRole = _useState16[1];
+  var _useState17 = (0,react.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    loading = _useState18[0],
+    setLoading = _useState18[1];
+  var _useState19 = (0,react.useState)(false),
+    _useState20 = _slicedToArray(_useState19, 2),
+    loadingOpenModal = _useState20[0],
+    setLoadingOpenModal = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    ErrorOpenModal = _useState22[0],
+    setErrorOpenModal = _useState22[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -384,31 +426,110 @@ function UserAccountForm() {
       handleClose();
     }
   };
+
+  // Live global username availability check across ALL tenants
+  (0,react.useEffect)(() => {
+    var raw = String(loginUsername || '').trim();
+    if (!raw) {
+      setUsernameStatus({
+        checking: false,
+        available: null,
+        message: ''
+      });
+      return;
+    }
+    var cancelled = false;
+    setUsernameStatus(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      checking: true
+    }));
+    var timer = setTimeout(/*#__PURE__*/_asyncToGenerator(function* () {
+      try {
+        var res = yield axios/* default */.A.get("".concat(API_URL, "/auth/check-username"), {
+          params: {
+            username: raw
+          }
+        });
+        if (!cancelled) {
+          var _res$data2, _res$data3, _res$data4;
+          setUsernameStatus({
+            checking: false,
+            available: Boolean(res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.available),
+            message: (res === null || res === void 0 || (_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.message) || (res !== null && res !== void 0 && (_res$data4 = res.data) !== null && _res$data4 !== void 0 && _res$data4.available ? 'Available' : 'Already taken — choose another')
+          });
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setUsernameStatus({
+            checking: false,
+            available: null,
+            message: ''
+          });
+        }
+      }
+    }), 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [loginUsername]);
+  var handleAutoGenerateUsername = /*#__PURE__*/function () {
+    var _ref8 = _asyncToGenerator(function* () {
+      var targetName = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : employeeName;
+      if (!targetName || !String(targetName).trim()) {
+        react_toastify_esm/* toast */.oR.warning('Please select an Employee first.');
+        return;
+      }
+      setGeneratingUsername(true);
+      try {
+        var _res$data5;
+        var res = yield axios/* default */.A.get("".concat(API_URL, "/auth/suggest-username"), {
+          params: {
+            employeeName: targetName
+          }
+        });
+        if (res !== null && res !== void 0 && (_res$data5 = res.data) !== null && _res$data5 !== void 0 && _res$data5.suggested) {
+          setLoginUsername(res.data.suggested);
+        }
+      } catch (err) {
+        react_toastify_esm/* toast */.oR.error('Failed to auto-generate username.');
+      } finally {
+        setGeneratingUsername(false);
+      }
+    });
+    return function handleAutoGenerateUsername() {
+      return _ref8.apply(this, arguments);
+    };
+  }();
   var handleChange = newValue => {
     var selectedOptions = employee.find(option => option === newValue);
-    setEmployeeName(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName);
-    setEmployeeEmail(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeEmail);
+    var empName = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName) || '';
+    setEmployeeName(empName);
+    setEmployeeEmail((selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeEmail) || '');
+    if (empName) {
+      handleAutoGenerateUsername(empName);
+    }
   };
   var register = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(function* (employeeName, employeeEmail, password, role) {
+    var _ref9 = _asyncToGenerator(function* (employeeName, loginUsername, employeeEmail, password, role) {
       try {
         var response = yield axios/* default */.A.post("".concat(API_URL, "/auth/register"), {
           employeeName,
+          loginUsername: String(loginUsername || '').trim().toLowerCase(),
           employeeEmail,
           password,
           role
         });
         return response.data;
       } catch (error) {
-        throw error.response.data; // Throw the error response data to handle errors
+        throw error;
       }
     });
-    return function register(_x, _x2, _x3, _x4) {
-      return _ref7.apply(this, arguments);
+    return function register(_x, _x2, _x3, _x4, _x5) {
+      return _ref9.apply(this, arguments);
     };
   }();
   var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(function* () {
+    var _ref0 = _asyncToGenerator(function* () {
       var data = {
         idInfo: '',
         person: user.data.userName + ' Created User',
@@ -422,19 +543,23 @@ function UserAccountForm() {
       }
     });
     return function handleCreateNotification() {
-      return _ref8.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
-  var _useState17 = (0,react.useState)(''),
-    _useState18 = _slicedToArray(_useState17, 2),
-    saving = _useState18[0],
-    setSaving = _useState18[1];
+  var _useState23 = (0,react.useState)(''),
+    _useState24 = _slicedToArray(_useState23, 2),
+    saving = _useState24[0],
+    setSaving = _useState24[1];
   var handleRegistration = /*#__PURE__*/function () {
-    var _ref9 = _asyncToGenerator(function* (e) {
+    var _ref1 = _asyncToGenerator(function* (e) {
       e.preventDefault();
+      if (usernameStatus.available === false) {
+        react_toastify_esm/* toast */.oR.error('Login Username is already taken — choose another or click Auto-Generate.');
+        return;
+      }
       setSaving('true');
       try {
-        var result = yield register(employeeName, employeeEmail, password, role);
+        var result = yield register(employeeName, loginUsername, employeeEmail, password, role);
         if (result) {
           handleCreateNotification();
           handleOpen();
@@ -443,12 +568,12 @@ function UserAccountForm() {
         if (error) {
           var _error$response;
           setSaving('');
-          react_toastify_esm/* toast */.oR.error(((_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || "Data Failed to Saved");
+          react_toastify_esm/* toast */.oR.error((error === null || error === void 0 || (_error$response = error.response) === null || _error$response === void 0 || (_error$response = _error$response.data) === null || _error$response === void 0 ? void 0 : _error$response.message) || (error === null || error === void 0 ? void 0 : error.message) || "Data Failed to Saved");
         }
       }
     });
-    return function handleRegistration(_x5) {
-      return _ref9.apply(this, arguments);
+    return function handleRegistration(_x6) {
+      return _ref1.apply(this, arguments);
     };
   }();
   var _React$useState = react.useState(true),
@@ -570,7 +695,7 @@ function UserAccountForm() {
       key: option._id || option.employeeName
     }), (option === null || option === void 0 ? void 0 : option.employeeName) || ''),
     renderInput: params => /*#__PURE__*/react.createElement(TextField/* default */.A, _extends({}, params, {
-      label: "User Name",
+      label: "Employee",
       inputProps: _objectSpread(_objectSpread({}, params.inputProps), {}, {
         style: {
           textTransform: 'none'
@@ -608,6 +733,54 @@ function UserAccountForm() {
   }, "Admin"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: "User"
   }, "User")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.5,
+      alignItems: 'flex-start'
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    required: true,
+    fullWidth: true,
+    size: "small",
+    name: "loginUsername",
+    label: "Login Username (Globally Unique)",
+    placeholder: "e.g. boni.ilunga",
+    value: loginUsername,
+    onChange: e => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.')),
+    inputProps: {
+      style: {
+        textTransform: 'none'
+      }
+    },
+    error: usernameStatus.available === false,
+    helperText: usernameStatus.checking ? 'Checking availability across all companies...' : usernameStatus.available === true ? 'Available' : usernameStatus.available === false ? usernameStatus.message || 'Already taken — choose another' : 'Used to log in directly without a Company Code.',
+    FormHelperTextProps: {
+      sx: {
+        color: usernameStatus.available === true ? '#15803d' : usernameStatus.available === false ? '#dc2626' : '#64748b',
+        fontWeight: usernameStatus.available !== null ? 700 : 400
+      }
+    },
+    sx: {
+      backgroundColor: 'white'
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
+    variant: "outlined",
+    size: "medium",
+    startIcon: /*#__PURE__*/react.createElement(AutoFixHigh/* default */.A, null),
+    disabled: generatingUsername || !employeeName,
+    onClick: () => handleAutoGenerateUsername(employeeName),
+    sx: {
+      whiteSpace: 'nowrap',
+      minHeight: 40,
+      textTransform: 'none',
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, generatingUsername ? 'Generating...' : 'Auto-Generate'))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {

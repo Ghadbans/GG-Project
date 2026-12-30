@@ -16,6 +16,12 @@ const employeeUserSchema = new Schema(
       type: String,
       required: true,
     },
+    loginUsername: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      default: undefined,
+    },
     employeeEmail: {
       type: String,
       required: true,
@@ -48,6 +54,10 @@ const employeeUserSchema = new Schema(
       type: Boolean,
       default: true,
     },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
     password: {
       type: String,
       required: true,
@@ -71,6 +81,7 @@ const employeeUserSchema = new Schema(
 
 employeeUserSchema.index({ tenantId: 1, employeeName: 1 }, { unique: true });
 employeeUserSchema.index({ tenantId: 1, employeeEmail: 1 }, { unique: true });
+employeeUserSchema.index({ loginUsername: 1 }, { unique: true, sparse: true });
 
 // // Hash the password before saving it to the database
 // employeeUserSchema.pre('save', async function (next) {

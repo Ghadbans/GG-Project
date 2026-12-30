@@ -4,7 +4,8 @@ import SidebarDashE3 from '../../../component/SidebarDashE3'
 import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { MenuItem, Grid, IconButton, Paper, Box, TextField, FormControl, InputLabel, InputAdornment, Typography, styled, Select, FormLabel, RadioGroup, FormControlLabel, Radio, Autocomplete, OutlinedInput, Modal, Backdrop, Fade, Input, Divider } from '@mui/material'
+import { MenuItem, Grid, IconButton, Paper, Box, TextField, FormControl, InputLabel, InputAdornment, Typography, styled, Select, FormLabel, RadioGroup, FormControlLabel, Radio, Autocomplete, OutlinedInput, Modal, Backdrop, Fade, Input, Divider, Button, Chip } from '@mui/material'
+import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import { useNavigate } from 'react-router-dom';
 import Tooltip, { tooltipClasses } from '@mui/material/Tooltip';
 import MuiAppBar from '@mui/material/AppBar';
@@ -151,6 +152,9 @@ function UserAccountForm() {
     fetchE()
   }, [])
   const [employeeName, setEmployeeName] = useState('');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [usernameStatus, setUsernameStatus] = useState({ checking: false, available: null, message: '' });
+  const [generatingUsername, setGeneratingUsername] = useState(false);
   const [employeeEmail, setEmployeeEmail] = useState('');
   const [password, setPassword] = useState('');
   const [role, setRole] = useState('');
@@ -188,22 +192,78 @@ function UserAccountForm() {
     }
   }
 
+  // Live global username availability check across ALL tenants
+  useEffect(() => {
+    const raw = String(loginUsername || '').trim();
+    if (!raw) {
+      setUsernameStatus({ checking: false, available: null, message: '' });
+      return;
+    }
+    let cancelled = false;
+    setUsernameStatus((prev) => ({ ...prev, checking: true }));
+    const timer = setTimeout(async () => {
+      try {
+        const res = await axios.get(`${API_URL}/auth/check-username`, { params: { username: raw } });
+        if (!cancelled) {
+          setUsernameStatus({
+            checking: false,
+            available: Boolean(res?.data?.available),
+            message: res?.data?.message || (res?.data?.available ? 'Available' : 'Already taken — choose another'),
+          });
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setUsernameStatus({ checking: false, available: null, message: '' });
+        }
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [loginUsername]);
+
+  const handleAutoGenerateUsername = async (targetName = employeeName) => {
+    if (!targetName || !String(targetName).trim()) {
+      toast.warning('Please select an Employee first.');
+      return;
+    }
+    setGeneratingUsername(true);
+    try {
+      const res = await axios.get(`${API_URL}/auth/suggest-username`, {
+        params: { employeeName: targetName }
+      });
+      if (res?.data?.suggested) {
+        setLoginUsername(res.data.suggested);
+      }
+    } catch (err) {
+      toast.error('Failed to auto-generate username.');
+    } finally {
+      setGeneratingUsername(false);
+    }
+  };
+
   const handleChange = (newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
-    setEmployeeName(selectedOptions?.employeeName);
-    setEmployeeEmail(selectedOptions?.employeeEmail);
+    const empName = selectedOptions?.employeeName || '';
+    setEmployeeName(empName);
+    setEmployeeEmail(selectedOptions?.employeeEmail || '');
+    if (empName) {
+      handleAutoGenerateUsername(empName);
+    }
   }
-  const register = async (employeeName, employeeEmail, password, role) => {
+  const register = async (employeeName, loginUsername, employeeEmail, password, role) => {
     try {
       const response = await axios.post(`${API_URL}/auth/register`, {
         employeeName,
+        loginUsername: String(loginUsername || '').trim().toLowerCase(),
         employeeEmail,
         password,
         role
       });
       return response.data;
     } catch (error) {
-      throw error.response.data; // Throw the error response data to handle errors
+      throw error;
     }
   };
   const handleCreateNotification = async () => {
@@ -222,9 +282,13 @@ function UserAccountForm() {
   const [saving, setSaving] = useState('')
   const handleRegistration = async (e) => {
     e.preventDefault();
+    if (usernameStatus.available === false) {
+      toast.error('Login Username is already taken — choose another or click Auto-Generate.');
+      return;
+    }
     setSaving('true')
     try {
-      const result = await register(employeeName, employeeEmail, password, role);
+      const result = await register(employeeName, loginUsername, employeeEmail, password, role);
 
       if (result) {
         handleCreateNotification()
@@ -233,7 +297,7 @@ function UserAccountForm() {
     } catch (error) {
       if (error) {
         setSaving('')
-        toast.error(error.response?.data?.message || "Data Failed to Saved");
+        toast.error(error?.response?.data?.message || error?.message || "Data Failed to Saved");
       }
     }
   };
@@ -327,7 +391,7 @@ function UserAccountForm() {
                       options={employeeOptions}
                       getOptionLabel={(option) => option?.employeeName || ''}
                       renderOption={(props, option) => (<Box component="li" {...props} key={option._id || option.employeeName}>{option?.employeeName || ''}</Box>)}
-                      renderInput={(params) => <TextField {...params} label="User Name" inputProps={{ ...params.inputProps, style: { textTransform: 'none' } }} />}
+                      renderInput={(params) => <TextField {...params} label="Employee" inputProps={{ ...params.inputProps, style: { textTransform: 'none' } }} />}
                       onChange={(e, newValue) => handleChange(newValue ? newValue : '')}
                       size="small"
                       sx={{ width: '100%', backgroundColor: 'white' }}
@@ -352,6 +416,49 @@ function UserAccountForm() {
                         <MenuItem value="User">User</MenuItem>
                       </Select>
                     </FormControl>
+                  </Grid>
+                  <Grid item xs={12}>
+                    <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'flex-start' }}>
+                      <TextField
+                        required
+                        fullWidth
+                        size="small"
+                        name="loginUsername"
+                        label="Login Username (Globally Unique)"
+                        placeholder="e.g. boni.ilunga"
+                        value={loginUsername}
+                        onChange={(e) => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.'))}
+                        inputProps={{ style: { textTransform: 'none' } }}
+                        error={usernameStatus.available === false}
+                        helperText={
+                          usernameStatus.checking
+                            ? 'Checking availability across all companies...'
+                            : usernameStatus.available === true
+                              ? 'Available'
+                              : usernameStatus.available === false
+                                ? (usernameStatus.message || 'Already taken — choose another')
+                                : 'Used to log in directly without a Company Code.'
+                        }
+                        FormHelperTextProps={{
+                          sx: {
+                            color: usernameStatus.available === true ? '#15803d' : usernameStatus.available === false ? '#dc2626' : '#64748b',
+                            fontWeight: usernameStatus.available !== null ? 700 : 400
+                          }
+                        }}
+                        sx={{ backgroundColor: 'white' }}
+                      />
+                      <Button
+                        type="button"
+                        variant="outlined"
+                        size="medium"
+                        startIcon={<AutoFixHighIcon />}
+                        disabled={generatingUsername || !employeeName}
+                        onClick={() => handleAutoGenerateUsername(employeeName)}
+                        sx={{ whiteSpace: 'nowrap', minHeight: 40, textTransform: 'none', borderColor: '#30368a', color: '#30368a' }}
+                      >
+                        {generatingUsername ? 'Generating...' : 'Auto-Generate'}
+                      </Button>
+                    </Box>
                   </Grid>
                   <Grid item xs={12}>
                     <TextField

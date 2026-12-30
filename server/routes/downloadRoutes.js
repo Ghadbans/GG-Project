@@ -3,12 +3,12 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.130';
+const APP_VERSION = '3.7.131';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Release (v3.7.131 / Rule 232 — SaaS Login & Onboarding Overhaul): Added globally unique loginUsername across all tenants (auto-resolving tenantId on login with no Company Code required), live availability check + Auto-Generate in Add/Edit User Account, forced 1st-login permanent password change (mustChangePassword + Auto-Generate Temp Password on tenant onboarding), 6 collapsible sidebar-aligned Licensed Modules sections + Plan dropdown + Admin Override trial option in Super Admin, and Resend Verification Email / Mark Verified Manually / auto-unblock on manual payment.',
   'Release (v3.7.130 / Rule 231 — Tech Report Ownership Isolation, Grouped Grant Access UI & Multi-Technician Projects): Enforced per-technician isolation (with HTTP 403 cross-user guard and new viewAllTechReports Special Permission override) on Inspection Reports and Technician Daily Reports; reorganized Grant Access into 6 collapsible sidebar-aligned sections with per-section Select All toggles; added multi-technician assignment on Projects (table icon + Overview card) linked to Zayn AI (global-gate-sarl only) and Employee PLANING tab with clean DAY WORK rounding.',
-  'Polish (v3.7.129 / Rule 230): Neutral international Localization & Currency setup (removed country-specific preset buttons while preserving Global Gate SARL data), strict Zayn AI tenant lock (HTTP 403 ZAYN_PRIMARY_TENANT_ONLY for non-global-gate-sarl requests + tenant-locked Zayn reminders), and shortened clipped Maintenance sidebar label to "Parts Catalog".',
-  'Release (v3.7.128 / SaaS Phase 2A — Per-Tenant Integrations & Storage Isolation): Replaced hardcoded Marketing social/WhatsApp labels with per-tenant encrypted socialConnections (AES-256-GCM) supporting Option A (Meta OAuth) & Option B (Manual Entry + Custom SMTP), scoped WhatsApp sessions/templates/dispatch with clean wa.me/ fallback for non-default tenants, added tenant-prefixed upload paths (tenants/<tenantId>/...) wired into 30-day trial cleanup while keeping all Global Gate SARL credentials and legacy files 100% untouched.'
+  'Polish (v3.7.129 / Rule 230): Neutral international Localization & Currency setup (removed country-specific preset buttons while preserving Global Gate SARL data), strict Zayn AI tenant lock (HTTP 403 ZAYN_PRIMARY_TENANT_ONLY for non-global-gate-sarl requests + tenant-locked Zayn reminders), and shortened clipped Maintenance sidebar label to "Parts Catalog".'
 ];
 
 const DOWNLOADS_DIR = path.join(__dirname, '../public/downloads');

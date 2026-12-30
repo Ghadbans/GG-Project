@@ -11,10 +11,10 @@ import LoadingView from './component/LoadingView';
 import { jwtDecode } from 'jwt-decode';
 import { useLoginMutation } from './app/api/apiSlice';
 
-import { Modal, Box, Typography, Button, FormControl, Select, MenuItem, InputLabel } from '@mui/material';
+import { Modal, Box, Typography, Button, FormControl, Select, MenuItem, InputLabel, TextField } from '@mui/material';
 import axios from 'axios';
 import { cachedGet } from './utils/apiCache';
-import { ENDPOINT_URL } from './apiConfig';
+import { ENDPOINT_URL, API_BASE_URL } from './apiConfig';
 
 const isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || (typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent)) || (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
 
@@ -38,6 +38,11 @@ function Loginemployee() {
 	const [errorMsg, setErrorMsg] = useState(null)
 
 	const [showBranchModal, setShowBranchModal] = useState(false);
+	const [showFirstLoginPwModal, setShowFirstLoginPwModal] = useState(false);
+	const [newPermanentPassword, setNewPermanentPassword] = useState('');
+	const [confirmPermanentPassword, setConfirmPermanentPassword] = useState('');
+	const [pwChangeError, setPwChangeError] = useState('');
+	const [pwChangeSaving, setPwChangeSaving] = useState(false);
 	const [availableBranches, setAvailableBranches] = useState([{ branchId: 'HQ', branchName: 'HeadQuarters' }]);
 	const [selectedBranch, setSelectedBranch] = useState('HQ');
 	const [tempUserData, setTempUserData] = useState(null);
@@ -103,7 +108,14 @@ function Loginemployee() {
 				console.error('Error fetching branches/access', err);
 			}
 
-			setShowBranchModal(true);
+			if (userData?.mustChangePassword || user?.mustChangePassword) {
+				setNewPermanentPassword('');
+				setConfirmPermanentPassword('');
+				setPwChangeError('');
+				setShowFirstLoginPwModal(true);
+			} else {
+				setShowBranchModal(true);
+			}
 
 		} catch (err) {
 			setIsErrorLoading(true);
@@ -115,6 +127,31 @@ function Loginemployee() {
 			setIsErrorLoading(false)
 		}
 	}
+
+	const handleFirstLoginPasswordSubmit = async (e) => {
+		e.preventDefault();
+		if (newPermanentPassword.length < 6) {
+			setPwChangeError('New password must be at least 6 characters long.');
+			return;
+		}
+		if (newPermanentPassword !== confirmPermanentPassword) {
+			setPwChangeError('Passwords do not match.');
+			return;
+		}
+		setPwChangeSaving(true);
+		setPwChangeError('');
+		try {
+			await axios.post(`${API_BASE_URL}/auth/first-login-password`, {
+				newPassword: newPermanentPassword
+			});
+			setShowFirstLoginPwModal(false);
+			setShowBranchModal(true);
+		} catch (err) {
+			setPwChangeError(err?.response?.data?.message || 'Failed to update password. Please try again.');
+		} finally {
+			setPwChangeSaving(false);
+		}
+	};
 
 	const handleBranchSelectSubmit = () => {
 		if (tempUserData) {
@@ -266,6 +303,60 @@ function Loginemployee() {
 					<Box mt={3} display="flex" justifyContent="flex-end">
 						<Button variant="contained" color="primary" onClick={handleBranchSelectSubmit}>
 							Continue
+						</Button>
+					</Box>
+				</Box>
+			</Modal>
+
+			<Modal disableEnforceFocus disableRestoreFocus
+				open={showFirstLoginPwModal}
+				onClose={() => {}}
+				aria-labelledby="first-login-pw-title-emp"
+			>
+				<Box sx={{
+					position: 'absolute',
+					top: '50%',
+					left: '50%',
+					transform: 'translate(-50%, -50%)',
+					width: 420,
+					maxWidth: '92vw',
+					bgcolor: 'background.paper',
+					boxShadow: 24,
+					p: 3.5,
+					borderRadius: 2
+				}}>
+					<Typography id="first-login-pw-title-emp" variant="h6" fontWeight={700} mb={1}>
+						Create Your Permanent Password
+					</Typography>
+					<Typography variant="body2" color="text.secondary" mb={2}>
+						For your security, please replace your temporary password before entering the ERP.
+					</Typography>
+					{pwChangeError && (
+						<Typography variant="caption" color="error" sx={{ display: 'block', mb: 1.5, fontWeight: 600 }}>
+							{pwChangeError}
+						</Typography>
+					)}
+					<Box component="form" onSubmit={handleFirstLoginPasswordSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+						<TextField
+							required
+							fullWidth
+							size="small"
+							type="password"
+							label="New Password (min 6 chars)"
+							value={newPermanentPassword}
+							onChange={(e) => setNewPermanentPassword(e.target.value)}
+						/>
+						<TextField
+							required
+							fullWidth
+							size="small"
+							type="password"
+							label="Confirm New Password"
+							value={confirmPermanentPassword}
+							onChange={(e) => setConfirmPermanentPassword(e.target.value)}
+						/>
+						<Button type="submit" variant="contained" disabled={pwChangeSaving} sx={{ bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' } }}>
+							{pwChangeSaving ? 'Saving...' : 'Save Permanent Password'}
 						</Button>
 					</Box>
 				</Box>

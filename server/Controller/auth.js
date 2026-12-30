@@ -10,6 +10,12 @@ const notificationSchema = require("../model/notificationSchema");
 const { getJwtSecret, invalidateUserAuthCache, isMasterOrCEO } = require("../Middleware/auth");
 const { getTenantCached, resolveEffectiveTenantState } = require("../Middleware/tenantGuard");
 const { isActiveEmployee } = require("../utils/employeeStatusUtils");
+const { toSafeObjectId } = require("../utils/objectIdUtils");
+const {
+  normalizeLoginUsername,
+  checkLoginUsernameAvailability,
+  generateUniqueLoginUsername,
+} = require("../utils/usernameUtils");
 const {
   DEFAULT_TENANT_ID,
   normalizeTenantId,
@@ -21,7 +27,7 @@ const {
 
 // Register a new user
 const register = async (req, res, next) => {
-    const { employeeName, employeeEmail, password, role} = req.body;
+    const { employeeName, loginUsername, employeeEmail, password, role, mustChangePassword } = req.body;
     
     if (!employeeName || !password || !role) {
       return res.status(400).json({ message: 'Name, password, and role are required' });
@@ -77,6 +83,26 @@ const register = async (req, res, next) => {
     if (existingUser || existingUserEmail) {
       return res.status(400).json({ message: 'User or Email already exists' });
     }
+
+    // Rule 232: Globally unique loginUsername across ALL tenants
+    let finalLoginUsername = '';
+    if (loginUsername && String(loginUsername).trim()) {
+      const avail = await checkLoginUsernameAvailability(User, loginUsername);
+      if (!avail.available) {
+        return res.status(409).json({
+          code: 'LOGIN_USERNAME_TAKEN',
+          message: avail.message || 'Login username is already taken — choose another.',
+        });
+      }
+      finalLoginUsername = avail.normalized;
+    } else {
+      finalLoginUsername = await generateUniqueLoginUsername({
+        UserModel: User,
+        employeeName,
+        tenantId: activeTenantId,
+      });
+    }
+
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
       // Generate a fallback email if not provided to satisfy the DB schema
@@ -87,30 +113,34 @@ const register = async (req, res, next) => {
       const user = new User({
         tenantId: activeTenantId,
         employeeName,
+        loginUsername: finalLoginUsername,
         employeeEmail: userEmailToSave,
         password: hashedPassword,
         role,
+        mustChangePassword: Boolean(mustChangePassword),
         employeeRecordId: matchedEmployee ? String(matchedEmployee._id) : '',
       });
       await user.save();
-      res.json({ message: 'Registration successful' });
+      res.json({ message: 'Registration successful', loginUsername: finalLoginUsername });
     } catch (error) {
       next(error);
     }
   };
   
-  // Login with an existing user
+  // Login with an existing user (Rule 232: globally unique loginUsername or email — no Company Code required)
   const login = async (req, res, next) => {
     const { employeeName, password, companyCode } = req.body;
     try {
-      const cleanName = (employeeName || '').trim();
+      const cleanInput = (employeeName || '').trim();
+      const cleanLower = cleanInput.toLowerCase();
       const cleanCode = (companyCode || '').trim().toLowerCase();
-      if (!cleanName || !password) {
-        return res.status(400).json({ message: 'Name and password are required' });
+      if (!cleanInput || !password) {
+        return res.status(400).json({ message: 'Username and password are required' });
       }
 
-      // Resolve target tenantId: optional companyCode defaults to global-gate-sarl when blank
-      let targetTenantId = DEFAULT_TENANT_ID;
+      // Optional legacy companyCode filter (only applied if explicitly supplied)
+      let explicitTenantFilter = null;
+      let explicitTenantId = null;
       if (cleanCode) {
         const matchedTenant = await Tenant.findOne({
           $or: [{ tenantId: cleanCode }, { slug: cleanCode }],
@@ -118,24 +148,67 @@ const register = async (req, res, next) => {
         if (!matchedTenant && cleanCode !== DEFAULT_TENANT_ID) {
           return res.status(404).json({ message: 'Company code not found' });
         }
-        targetTenantId = matchedTenant ? matchedTenant.tenantId : DEFAULT_TENANT_ID;
+        explicitTenantId = matchedTenant ? matchedTenant.tenantId : DEFAULT_TENANT_ID;
+        explicitTenantFilter = buildTenantFilter(explicitTenantId);
       }
 
-      const tenantFilter = buildTenantFilter(targetTenantId);
+      let user = null;
 
-      // Finding a user in database (case-insensitive so lowercase or uppercase username matches)
-      const safePattern = cleanName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      let user = await User.findOne(
-        mergeTenantFilter({ employeeName: { $regex: new RegExp('^' + safePattern + '$', 'i') } }, tenantFilter)
-      ).setOptions({ bypassTenant: true });
+      // 1. Primary lookup: globally unique loginUsername (no Company Code needed)
+      const normLogin = normalizeLoginUsername(cleanInput);
+      if (normLogin && !cleanInput.includes('@')) {
+        const loginQuery = explicitTenantFilter
+          ? mergeTenantFilter({ loginUsername: normLogin }, explicitTenantFilter)
+          : { loginUsername: normLogin };
+        user = await User.findOne(loginQuery).setOptions({ bypassTenant: true });
+      }
 
+      // 2. Email lookup across all tenants (or scoped if companyCode provided)
+      if (!user && cleanInput.includes('@')) {
+        const emailQuery = explicitTenantFilter
+          ? mergeTenantFilter({ employeeEmail: cleanLower }, explicitTenantFilter)
+          : { employeeEmail: cleanLower };
+        const emailMatches = await User.find(emailQuery).setOptions({ bypassTenant: true }).limit(2);
+        if (emailMatches.length === 1) {
+          user = emailMatches[0];
+        } else if (emailMatches.length > 1) {
+          return res.status(409).json({
+            code: 'AMBIGUOUS_LOGIN_EMAIL',
+            message: 'Multiple accounts share this email across companies. Please sign in with your unique Login Username.',
+          });
+        }
+      }
+
+      // 3. Legacy fallback: case-insensitive employeeName (scoped to companyCode, else global-gate-sarl first, else unique global match)
       if (!user) {
-        user = await User.findOne(
-          mergeTenantFilter({ employeeName: cleanName }, tenantFilter)
-        ).setOptions({ bypassTenant: true });
+        const safePattern = cleanInput.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const nameRegex = { $regex: new RegExp('^' + safePattern + '$', 'i') };
+        if (explicitTenantFilter) {
+          user = await User.findOne(
+            mergeTenantFilter({ employeeName: nameRegex }, explicitTenantFilter)
+          ).setOptions({ bypassTenant: true });
+        } else {
+          // Check primary tenant first so existing Global Gate SARL logins never break
+          user = await User.findOne(
+            mergeTenantFilter({ employeeName: nameRegex }, buildTenantFilter(DEFAULT_TENANT_ID))
+          ).setOptions({ bypassTenant: true });
+          if (!user) {
+            const globalMatches = await User.find({ employeeName: nameRegex })
+              .setOptions({ bypassTenant: true })
+              .limit(2);
+            if (globalMatches.length === 1) {
+              user = globalMatches[0];
+            } else if (globalMatches.length > 1) {
+              return res.status(409).json({
+                code: 'AMBIGUOUS_USERNAME',
+                message: 'Multiple accounts share this display name. Please sign in with your unique Login Username.',
+              });
+            }
+          }
+        }
       }
 
-      // If no user is found with the provided employeeName, return a 404 error
+      // If no user is found with the provided identifier, return a 404 error
       if (!user) {
         return res.status(404).json({ message: 'User not found' });
       }
@@ -154,7 +227,7 @@ const register = async (req, res, next) => {
         return res.status(401).json({ message: 'Incorrect password' });
       }
 
-      const userTenantId = normalizeTenantId(user.tenantId || targetTenantId);
+      const userTenantId = normalizeTenantId(user.tenantId || explicitTenantId || DEFAULT_TENANT_ID);
       const tenant = await getTenantCached(userTenantId);
       const tenantState = resolveEffectiveTenantState(tenant, new Date());
 
@@ -172,11 +245,13 @@ const register = async (req, res, next) => {
         {
           userId: user._id,
           employeeName: user.employeeName,
+          loginUsername: user.loginUsername || '',
           role: user.role,
           tenantId: userTenantId,
           isSuperAdmin: Boolean(user.isSuperAdmin),
           superAdminRole: user.superAdminRole || (user.isSuperAdmin ? 'owner' : 'none'),
           subscriptionStatus: tenantState.effectiveStatus,
+          mustChangePassword: Boolean(user.mustChangePassword),
         },
         getJwtSecret(),
         {
@@ -217,6 +292,7 @@ const register = async (req, res, next) => {
         token,
         tenantId: userTenantId,
         subscriptionStatus: tenantState.effectiveStatus,
+        mustChangePassword: Boolean(user.mustChangePassword),
       });
     } catch (error) {
       // If an error occurs during the login process, pass the error to the error-handling middleware
@@ -302,11 +378,67 @@ const register = async (req, res, next) => {
       }
       const hashedPassword = await bcrypt.hash(String(newPassword), 10);
       targetUser.password = hashedPassword;
+      targetUser.mustChangePassword = false;
       await targetUser.save();
       invalidateUserAuthCache(targetUser._id);
       res.status(200).json({ message: 'Password Changed successfully' });
     } catch (error) {
       next(error);
+    }
+  };
+
+  // Rule 232: Live global username availability check across ALL tenants
+  const checkUsernameAvailability = async (req, res, next) => {
+    try {
+      const rawUsername = String(req.query?.username || '').trim();
+      const excludeUserId = toSafeObjectId(req.query?.excludeUserId);
+      const result = await checkLoginUsernameAvailability(User, rawUsername, excludeUserId);
+      return res.json(result);
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  // Rule 232: Auto-generate a short globally unique loginUsername for an employee
+  const suggestUsername = async (req, res, next) => {
+    try {
+      const employeeName = String(req.query?.employeeName || '').trim();
+      const excludeUserId = toSafeObjectId(req.query?.excludeUserId);
+      const activeTenantId = normalizeTenantId(req.tenantId || req.user?.tenantId || DEFAULT_TENANT_ID);
+      const suggested = await generateUniqueLoginUsername({
+        UserModel: User,
+        employeeName,
+        tenantId: activeTenantId,
+        excludeUserId,
+      });
+      return res.json({ suggested, available: true });
+    } catch (error) {
+      return next(error);
+    }
+  };
+
+  // Rule 232: Forced password change on 1st login (clears mustChangePassword)
+  const completeFirstLoginPasswordChange = async (req, res, next) => {
+    try {
+      const callerId = req.user && req.user._id;
+      if (!callerId) {
+        return res.status(401).json({ message: 'Authentication required' });
+      }
+      const { newPassword } = req.body || {};
+      if (!newPassword || String(newPassword).length < 6) {
+        return res.status(400).json({ message: 'New password must be at least 6 characters long.' });
+      }
+      const targetUser = await User.findById(callerId).setOptions({ bypassTenant: true });
+      if (!targetUser) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+      targetUser.password = await bcrypt.hash(String(newPassword), 10);
+      targetUser.mustChangePassword = false;
+      await targetUser.save();
+      invalidateUserAuthCache(targetUser._id);
+      return res.json({ success: true, message: 'Password updated successfully.' });
+    } catch (error) {
+      return next(error);
     }
   };
 
@@ -337,4 +469,13 @@ const register = async (req, res, next) => {
     }
   };
 
-  module.exports = { register, login, logout, requestPasswordReset, resetPassword };
+  module.exports = {
+    register,
+    login,
+    logout,
+    requestPasswordReset,
+    resetPassword,
+    checkUsernameAvailability,
+    suggestUsername,
+    completeFirstLoginPasswordChange
+  };

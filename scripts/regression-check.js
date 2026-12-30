@@ -5049,7 +5049,7 @@ async function runTests() {
       if (!f.endsWith('.js') || f === 'tenantSchema.js' || f === 'subscriptionPaymentSchema.js' || f === 'whatsappCloudSessionSchema.js') continue;
       const lines = fs.readFileSync(path.join(modelDir223, f), 'utf8').split(/\r?\n/);
       for (const ln of lines) {
-        if (/unique\s*:\s*true/.test(ln) && !ln.includes('tenantId')) {
+        if (/unique\s*:\s*true/.test(ln) && !ln.includes('tenantId') && !ln.includes('loginUsername')) {
           badUniqueModels.push(`${f}: ${ln.trim()}`);
         }
       }
@@ -5634,6 +5634,61 @@ async function runTests() {
         empAllSrc231.includes('Assigned Projects') &&
         empAllSrc231.includes('Number(Number(row.workD || 0).toFixed(2))'),
       'Projects support multi-technician assignment linked to Zayn Bridge (global-gate-sarl) and Employee PLANING tab with clean DAY WORK rounding'
+    );
+  }
+
+  // Group 2cc: Rule 232 — Globally Unique Login Usernames, Grouped Super Admin Modules, Email Verification Unblock & Forced 1st-Login Password
+  console.log('\n[Group 2cc: Rule 232 — Globally Unique Login Usernames, Super Admin Onboarding & Forced Password Change]');
+  {
+    const usernameUtils = require('../server/utils/usernameUtils');
+    const userSchemaSrc232 = fs.readFileSync(path.join(__dirname, '../server/model/employeeUserSchema.js'), 'utf8');
+    const authCtrlSrc232 = fs.readFileSync(path.join(__dirname, '../server/Controller/auth.js'), 'utf8');
+    const superAdminRouteSrc232 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const renewalSvcSrc232 = fs.readFileSync(path.join(__dirname, '../server/services/billing/renewalService.js'), 'utf8');
+    const tenantDialogSrc232 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/TenantFormDialog.js'), 'utf8');
+    const superAdminUiSrc232 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+    const userFormSrc232 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/UserAccountForm.js'), 'utf8');
+    const loginAdmSrc232 = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const backfillScriptExists232 = fs.existsSync(path.join(__dirname, '../scripts/backfill-login-usernames.js'));
+
+    // 1. Username normalization & temp password generator
+    const norm1 = usernameUtils.normalizeLoginUsername('  Boni Ilunga  ');
+    const tmpPw = usernameUtils.generateTempPassword(10);
+    assert(
+      norm1 === 'boni.ilunga' &&
+        usernameUtils.isValidLoginUsername('boni.ilunga') &&
+        tmpPw.length === 10 &&
+        backfillScriptExists232,
+      'usernameUtils normalizes loginUsername, generates 10-char temp passwords, and CLI backfill script exists'
+    );
+
+    // 2. Schema, Auth login/register/check/suggest/first-login-password
+    assert(
+      userSchemaSrc232.includes('loginUsername') &&
+        userSchemaSrc232.includes('mustChangePassword') &&
+        authCtrlSrc232.includes('checkUsernameAvailability') &&
+        authCtrlSrc232.includes('suggestUsername') &&
+        authCtrlSrc232.includes('completeFirstLoginPasswordChange') &&
+        userFormSrc232.includes('Auto-Generate') &&
+        loginAdmSrc232.includes('/auth/first-login-password'),
+      'Globally unique loginUsername, live availability check, Auto-Generate, and 1st-login forced password change are wired end-to-end'
+    );
+
+    // 3. Super Admin grouped modules, Plan dropdown, Admin Override trial ref, Resend Verification, Mark Verified Manually & Auto-unblock on payment
+    assert(
+      tenantDialogSrc232.includes('SALES & CLIENTS') &&
+        tenantDialogSrc232.includes('ADMIN & SETTINGS') &&
+        tenantDialogSrc232.includes('STARTER') &&
+        tenantDialogSrc232.includes('ENTERPRISE') &&
+        tenantDialogSrc232.includes('Manual Payment / Card Reference (Optional — Admin Override)') &&
+        tenantDialogSrc232.includes('Auto-Generate Temp Password') &&
+        superAdminRouteSrc232.includes('/tenants/:tenantId/resend-verification') &&
+        superAdminRouteSrc232.includes('/tenants/:tenantId/verify-manually') &&
+        superAdminRouteSrc232.includes('sendPlatformSystemEmail') &&
+        superAdminUiSrc232.includes('Resend Verification Email') &&
+        superAdminUiSrc232.includes('Mark Verified Manually') &&
+        renewalSvcSrc232.includes('emailVerified: false'),
+      'Super Admin console wires 6 grouped module sections, Plan dropdown, Admin Override trial ref, Resend/Manual Verify & payment auto-unblock'
     );
   }
 

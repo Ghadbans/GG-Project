@@ -36,6 +36,12 @@ const {
   markExpiredTrialsReadOnly,
   purgeDueUnpaidTrials,
 } = require('../services/trialCleanupService');
+const { sendPlatformSystemEmail } = require('../services/emailService');
+const {
+  normalizeLoginUsername,
+  generateUniqueLoginUsername,
+  generateTempPassword,
+} = require('../utils/usernameUtils');
 
 // Every route under /api/super-admin requires Platform Super Admin (Owner or delegated Staff)
 router.use(requireSuperAdmin);
@@ -160,21 +166,23 @@ router.post('/tenants', requireSuperAdminPermission('onboardTenants'), async (re
       return res.status(400).json({ message: 'Please provide a valid unique company code / slug.' });
     }
 
-    // Anti-spam rule: 7-day trial requires card verification token or paid trial fee
+    // Anti-spam rule: 7-day trial requires card verification token, paid trial fee, or explicit Super Admin override
     if (isTrial) {
       const validTrialProof =
-        (trialPaymentStatus === 'card_verified' && String(paymentMethodToken || '').trim().length >= 4) ||
-        trialPaymentStatus === 'fee_paid';
+        trialPaymentStatus === 'admin_override' ||
+        trialPaymentStatus === 'fee_paid' ||
+        (trialPaymentStatus === 'card_verified' && String(paymentMethodToken || '').trim().length >= 4);
       if (!validTrialProof) {
         return res.status(400).json({
           code: 'TRIAL_PAYMENT_OR_CARD_REQUIRED',
-          message: 'Open free trials are disabled. A verified card token or paid trial fee is required to start a 7-day trial.',
+          message: 'Open free trials are disabled. Provide a card/payment reference, mark fee paid, or select Admin Override.',
         });
       }
     }
 
-    if (requireEmailOtp && (!contactEmail || !String(contactEmail).includes('@'))) {
-      return res.status(400).json({ message: 'A valid contact email is required for OTP verification.' });
+    const resolvedRecipientEmail = String(adminEmail || contactEmail || '').trim().toLowerCase();
+    if (requireEmailOtp && (!resolvedRecipientEmail || !resolvedRecipientEmail.includes('@'))) {
+      return res.status(400).json({ message: 'A valid CEO Email or Contact Email is required for OTP verification.' });
     }
 
     const existing = await Tenant.findOne({ $or: [{ tenantId: cleanSlug }, { slug: cleanSlug }] }).lean();
@@ -252,43 +260,100 @@ router.post('/tenants', requireSuperAdminPermission('onboardTenants'), async (re
     await RateReturn.create({ tenantId: cleanSlug, rateR: 1, branchId: 'HQ' }).catch(() => {});
 
     let initialAdmin = null;
-    if (adminPassword && String(adminPassword).length >= 4) {
-      const hashedPassword = await bcrypt.hash(String(adminPassword), 10);
-      const createdUser = await User.create({
-        tenantId: cleanSlug,
-        employeeName: String(adminUsername || 'Admin').trim(),
-        employeeEmail: String(adminEmail || contactEmail || `admin@${cleanSlug}.local`).trim().toLowerCase(),
-        password: hashedPassword,
-        role: 'CEO',
-        isSuperAdmin: false,
-        superAdminRole: 'none',
-        emailVerified: !requireEmailOtp,
-        branchId: 'HQ',
-        branches: ['HQ'],
-      });
-      await GrantAccess.create({
-        tenantId: cleanSlug,
-        employeeName: createdUser.employeeName,
-        userID: String(createdUser._id),
-        branches: ['HQ'],
-        modules: modulesList.map((modName, idx) => ({
-          id: idx + 1,
-          moduleName: modName,
-          access: { readM: true, createM: true, viewM: true, editM: true, deleteM: true },
-        })),
-        costVisibility: true,
-        notificationVisibility: true,
-        messageVisibility: true,
-        branchId: 'HQ',
-      });
-      initialAdmin = { _id: createdUser._id, employeeName: createdUser.employeeName, employeeEmail: createdUser.employeeEmail };
+    const effectiveAdminPassword = (adminPassword && String(adminPassword).trim().length >= 4)
+      ? String(adminPassword).trim()
+      : generateTempPassword(10);
+
+    const ceoDisplayName = String(adminUsername || 'Admin').trim() || 'Admin';
+    const ceoLoginUsername = await generateUniqueLoginUsername({
+      UserModel: User,
+      employeeName: ceoDisplayName,
+      tenantId: cleanSlug,
+    });
+    const ceoEmailToSave = resolvedRecipientEmail || `admin@${cleanSlug}.local`;
+
+    const hashedPassword = await bcrypt.hash(effectiveAdminPassword, 10);
+    const createdUser = await User.create({
+      tenantId: cleanSlug,
+      employeeName: ceoDisplayName,
+      loginUsername: ceoLoginUsername,
+      employeeEmail: ceoEmailToSave,
+      password: hashedPassword,
+      role: 'CEO',
+      isSuperAdmin: false,
+      superAdminRole: 'none',
+      emailVerified: !requireEmailOtp,
+      mustChangePassword: true,
+      branchId: 'HQ',
+      branches: ['HQ'],
+    });
+    await GrantAccess.create({
+      tenantId: cleanSlug,
+      employeeName: createdUser.employeeName,
+      userID: String(createdUser._id),
+      branches: ['HQ'],
+      modules: modulesList.map((modName, idx) => ({
+        id: idx + 1,
+        moduleName: modName,
+        access: { readM: true, createM: true, viewM: true, editM: true, deleteM: true },
+      })),
+      costVisibility: true,
+      notificationVisibility: true,
+      messageVisibility: true,
+      viewAllTechReports: true,
+      branchId: 'HQ',
+    });
+    initialAdmin = {
+      _id: createdUser._id,
+      employeeName: createdUser.employeeName,
+      loginUsername: createdUser.loginUsername,
+      employeeEmail: createdUser.employeeEmail,
+      mustChangePassword: true,
+    };
+
+    // Rule 232: Immediately dispatch Welcome + OTP verification email via sendPlatformSystemEmail
+    // using CEO Email (falling back to Contact Email if CEO Email is empty).
+    let emailDispatch = { sent: false, skipped: true, to: resolvedRecipientEmail || '' };
+    if (resolvedRecipientEmail && resolvedRecipientEmail.includes('@')) {
+      const otpBlockHtml = emailOtpPlain
+        ? `<p style="margin:14px 0;"><strong>Email Verification Code (OTP):</strong></p>
+           <div style="font-size:24px;font-weight:800;letter-spacing:4px;color:#093170;padding:10px 16px;background:#eff6ff;border-radius:6px;display:inline-block;">${emailOtpPlain}</div>
+           <p style="font-size:12px;color:#64748b;">This code expires in 24 hours.</p>`
+        : '';
+      const subject = emailOtpPlain
+        ? `Welcome to GG ERP — Verify Your Account (${companyName})`
+        : `Welcome to GG ERP — Your Workspace Credentials (${companyName})`;
+      const html = `
+        <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#0f172a;">
+          <h2 style="color:#093170;">Welcome to GG ERP, ${String(companyName).trim()}!</h2>
+          <p>Your ERP workspace has been provisioned. You can sign in directly using your unique Login Username below (no Company Code required):</p>
+          <table style="border-collapse:collapse;width:100%;margin:12px 0;">
+            <tr><td style="padding:6px 0;color:#475569;"><strong>Portal URL:</strong></td><td><a href="https://portal.globalgate.sarl">https://portal.globalgate.sarl</a></td></tr>
+            <tr><td style="padding:6px 0;color:#475569;"><strong>Login Username:</strong></td><td><code>${ceoLoginUsername}</code></td></tr>
+            <tr><td style="padding:6px 0;color:#475569;"><strong>Temporary Password:</strong></td><td><code>${effectiveAdminPassword}</code></td></tr>
+          </table>
+          <p style="font-size:13px;color:#b45309;"><strong>Note:</strong> You will be asked to create your own permanent password upon your first login.</p>
+          ${otpBlockHtml}
+        </div>`;
+      const text = `Welcome to GG ERP (${companyName})!\nPortal: https://portal.globalgate.sarl\nLogin Username: ${ceoLoginUsername}\nTemporary Password: ${effectiveAdminPassword}${emailOtpPlain ? `\nVerification OTP: ${emailOtpPlain}` : ''}\nYou will be prompted to set a permanent password on your first login.`;
+      try {
+        emailDispatch = {
+          ...(await sendPlatformSystemEmail({ to: resolvedRecipientEmail, subject, text, html })),
+          to: resolvedRecipientEmail,
+        };
+      } catch (mailErr) {
+        console.warn('[SuperAdmin] Welcome/OTP email dispatch failed:', mailErr.message);
+        emailDispatch = { sent: false, error: mailErr.message, to: resolvedRecipientEmail };
+      }
     }
 
     invalidateTenantCache(cleanSlug);
     return res.status(201).json({
       data: tenant.toObject(),
       initialAdmin,
+      tempPassword: effectiveAdminPassword,
       otpIssued: Boolean(emailOtpPlain),
+      emailDispatch,
       message: `Tenant '${companyName}' provisioned successfully.`,
       status: 201,
     });
@@ -367,6 +432,88 @@ router.patch('/tenants/:tenantId/status', requireSuperAdminPermission('suspendRe
     if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
     invalidateTenantCache(tid);
     return res.json({ data: tenant.toObject(), message: `Tenant status updated to '${nextStatus}'.`, status: 200 });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 5b. Resend Verification Email (OTP) for PENDING_VERIFICATION Tenant (Rule 232)
+router.post('/tenants/:tenantId/resend-verification', requireSuperAdminPermission('onboardTenants'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const tenant = await Tenant.findOne({ tenantId: tid });
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+
+    const ceoUser = await User.findOne({ tenantId: tid, role: 'CEO' })
+      .setOptions({ bypassTenant: true })
+      .sort({ createdAt: 1 })
+      .lean();
+    const toEmail = String(ceoUser?.employeeEmail || tenant.contactEmail || '').trim().toLowerCase();
+    if (!toEmail || !toEmail.includes('@') || toEmail.endsWith('.local')) {
+      return res.status(400).json({ message: 'No valid CEO Email or Contact Email is configured for this tenant.' });
+    }
+
+    const otpPlain = String(crypto.randomInt(100000, 999999));
+    tenant.emailOtpHash = crypto.createHash('sha256').update(otpPlain).digest('hex');
+    tenant.emailOtpExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+    await tenant.save();
+
+    const html = `
+      <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;color:#0f172a;">
+        <h2 style="color:#093170;">Verify Your GG ERP Workspace — ${tenant.companyName}</h2>
+        <p>Please use the verification code below to activate your account:</p>
+        <div style="font-size:26px;font-weight:800;letter-spacing:4px;color:#093170;padding:10px 18px;background:#eff6ff;border-radius:6px;display:inline-block;margin:10px 0;">${otpPlain}</div>
+        ${ceoUser?.loginUsername ? `<p><strong>Login Username:</strong> <code>${ceoUser.loginUsername}</code></p>` : ''}
+        <p style="font-size:12px;color:#64748b;">This code expires in 24 hours.</p>
+      </div>`;
+    const text = `GG ERP Verification Code for ${tenant.companyName}: ${otpPlain} (expires in 24 hours).`;
+    const emailDispatch = await sendPlatformSystemEmail({
+      to: toEmail,
+      subject: `GG ERP Verification Code — ${tenant.companyName}`,
+      text,
+      html,
+    });
+
+    invalidateTenantCache(tid);
+    return res.json({
+      success: true,
+      to: toEmail,
+      emailDispatch,
+      message: emailDispatch?.sent
+        ? `Verification email sent to ${toEmail}.`
+        : `OTP regenerated for ${toEmail} (${emailDispatch?.reason || 'SMTP skipped'}).`,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// 5c. Mark Verified Manually (Unblock PENDING_VERIFICATION immediately) (Rule 232)
+router.post('/tenants/:tenantId/verify-manually', requireSuperAdminPermission('onboardTenants'), async (req, res, next) => {
+  try {
+    const tid = normalizeTenantId(req.params.tenantId);
+    const tenant = await Tenant.findOne({ tenantId: tid });
+    if (!tenant) return res.status(404).json({ message: 'Tenant not found.' });
+
+    tenant.emailVerified = true;
+    tenant.emailOtpHash = '';
+    tenant.emailOtpExpiresAt = null;
+    if (tenant.status === 'pending_verification') {
+      tenant.status = 'active';
+    }
+    await tenant.save();
+
+    await User.updateMany(
+      { tenantId: tid, emailVerified: false },
+      { $set: { emailVerified: true } }
+    ).setOptions({ bypassTenant: true });
+
+    invalidateTenantCache(tid);
+    return res.json({
+      success: true,
+      data: tenant.toObject(),
+      message: `${tenant.companyName} marked as verified and ACTIVE.`,
+    });
   } catch (err) {
     return next(err);
   }

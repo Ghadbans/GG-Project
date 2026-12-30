@@ -4,7 +4,8 @@ import SidebarDashE2 from '../../../component/SidebarDashE2'
 import SearchIcon from '@mui/icons-material/Search';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { Table, InputAdornment, IconButton, styled, OutlinedInput, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Modal, Box, Grid, FormControl, InputLabel, Select, MenuItem, Backdrop, Autocomplete, TextField, Input } from '@mui/material';
+import { Table, InputAdornment, IconButton, styled, OutlinedInput, TableBody, TableCell, TableHead, TableRow, Checkbox, TableContainer, Paper, Typography, Modal, Box, Grid, FormControl, InputLabel, Select, MenuItem, Backdrop, Autocomplete, TextField, Input, Button } from '@mui/material';
+import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteIcon from '@mui/icons-material/Delete';
 import axios from 'axios';
@@ -278,6 +279,9 @@ function UserAccount() {
   {/** Update Start */ }
 
   const [employeeName, setUserAccountName] = useState('');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [usernameStatus, setUsernameStatus] = useState({ checking: false, available: null, message: '' });
+  const [generatingUsername, setGeneratingUsername] = useState(false);
   const [userAccountRole, setUserAccountRole] = useState('');
   const [employeeEmail, setUserAccountMail] = useState('');
   {/** Change Password Open start */ }
@@ -310,9 +314,13 @@ function UserAccount() {
       if (updateId !== null) {
         try {
           const res = await axios.get(`${ENDPOINT_URL}/get-employeeuser/${updateId}`)
-          setUserAccountName(res.data.data.employeeName);
-          setUserAccountRole(res.data.data.role);
-          setUserAccountMail(res.data.data.employeeEmail);
+          setUserAccountName(res.data.data.employeeName || '');
+          setLoginUsername(res.data.data.loginUsername || '');
+          setUserAccountRole(res.data.data.role || '');
+          setUserAccountMail(res.data.data.employeeEmail || '');
+          setOldPassword('');
+          setNewPassword('');
+          setUsernameStatus({ checking: false, available: null, message: '' });
         } catch (error) {
           console.error('Error fetching data:', error);
         }
@@ -336,16 +344,81 @@ function UserAccount() {
   };
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  useEffect(() => {
+    if (!open1 || !updateId) return;
+    const raw = String(loginUsername || '').trim();
+    if (!raw) {
+      setUsernameStatus({ checking: false, available: null, message: '' });
+      return;
+    }
+    let cancelled = false;
+    setUsernameStatus((prev) => ({ ...prev, checking: true }));
+    const timer = setTimeout(async () => {
+      try {
+        const res = await axios.get(`${API_BASE_URL}/auth/check-username`, {
+          params: { username: raw, excludeUserId: updateId }
+        });
+        if (!cancelled) {
+          setUsernameStatus({
+            checking: false,
+            available: Boolean(res?.data?.available),
+            message: res?.data?.message || (res?.data?.available ? 'Available' : 'Already taken — choose another'),
+          });
+        }
+      } catch (_) {
+        if (!cancelled) setUsernameStatus({ checking: false, available: null, message: '' });
+      }
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [loginUsername, open1, updateId]);
+
+  const handleAutoGenerateEditUsername = async () => {
+    if (!employeeName) return;
+    setGeneratingUsername(true);
+    try {
+      const res = await axios.get(`${API_BASE_URL}/auth/suggest-username`, {
+        params: { employeeName, excludeUserId: updateId || '' }
+      });
+      if (res?.data?.suggested) setLoginUsername(res.data.suggested);
+    } catch (_) {
+      toast.error('Failed to auto-generate username.');
+    } finally {
+      setGeneratingUsername(false);
+    }
+  };
+
   const handleResetPassword = async (e) => {
     e.preventDefault();
+    if (usernameStatus.available === false) {
+      toast.error('Login Username is already taken — choose another.');
+      return;
+    }
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/passwordreset/`,
-        { targetUserId: id, employeeEmail, role: userAccountRole, employeeName, oldPassword, newPassword });
-      if (response) {
-        handleOpenLoading();
+      const updatePayload = {
+        role: userAccountRole,
+        ...(loginUsername && loginUsername.trim() ? { loginUsername: loginUsername.trim().toLowerCase() } : {}),
+      };
+      if (newPassword && newPassword.trim() !== '') {
+        if (oldPassword && oldPassword.trim() !== '') {
+          await axios.post(`${API_BASE_URL}/auth/passwordreset/`, {
+            targetUserId: updateId,
+            employeeEmail,
+            role: userAccountRole,
+            employeeName,
+            oldPassword,
+            newPassword
+          });
+        } else {
+          updatePayload.password = newPassword;
+        }
       }
+      await axios.put(`${ENDPOINT_URL}/update-employeeuser/${updateId}`, updatePayload);
+      handleOpenLoading();
     } catch (error) {
-      toast.error(error.response?.data?.message || "Invalid old password");
+      toast.error(error?.response?.data?.message || "Failed to update user account");
     }
   };
   {/** Update End */ }
@@ -354,9 +427,10 @@ function UserAccount() {
     setSideBar(!sideBar);
   };
   const columns = [
-    { field: 'employeeName', headerName: 'User Name', width: sideBar ? 320 : 450 },
-    { field: 'employeeEmail', headerName: 'Email', width: sideBar ? 320 : 450 },
-    { field: 'role', headerName: 'Role', width: 200 },
+    { field: 'employeeName', headerName: 'Employee', width: sideBar ? 240 : 320 },
+    { field: 'loginUsername', headerName: 'Login Username', width: 200, valueGetter: (params) => params.row.loginUsername || '—' },
+    { field: 'employeeEmail', headerName: 'Email', width: sideBar ? 260 : 340 },
+    { field: 'role', headerName: 'Role', width: 150 },
     {
       field: 'edit', headerName: 'Edit', width: 100, renderCell: (params) => (
         <EditTooltip title="Edit">
@@ -537,17 +611,18 @@ function UserAccount() {
             </IconButton>
           </ViewTooltip>
           <Typography id="modal-modal-title" variant="h6" component="h2">
-            Change Password
+            Edit User Account
           </Typography>
           <form onSubmit={handleResetPassword} className="no-uppercase user-account-modal">
             <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2}>
               <Grid item xs={6}>
                 <TextField
                   name='userName'
-                  label='User Name'
+                  label='Employee'
                   size="small"
+                  fullWidth
+                  disabled
                   value={employeeName}
-                  onChange={(e) => setUserAccountName(e.target.value)}
                 />
               </Grid>
               <Grid item xs={6}>
@@ -571,7 +646,47 @@ function UserAccount() {
                 </FormControl>
               </Grid>
               <Grid item xs={12}>
-                <Typography>Old Password</Typography>
+                <Box sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="Login Username"
+                    placeholder="e.g. boni.ilunga"
+                    value={loginUsername}
+                    onChange={(e) => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.'))}
+                    inputProps={{ style: { textTransform: 'none' } }}
+                    error={usernameStatus.available === false}
+                    helperText={
+                      usernameStatus.checking
+                        ? 'Checking availability...'
+                        : usernameStatus.available === true
+                          ? 'Available'
+                          : usernameStatus.available === false
+                            ? (usernameStatus.message || 'Already taken — choose another')
+                            : ''
+                    }
+                    FormHelperTextProps={{
+                      sx: {
+                        color: usernameStatus.available === true ? '#15803d' : '#dc2626',
+                        fontWeight: 700
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    size="small"
+                    startIcon={<AutoFixHighIcon />}
+                    disabled={generatingUsername}
+                    onClick={handleAutoGenerateEditUsername}
+                    sx={{ whiteSpace: 'nowrap', minHeight: 40, textTransform: 'none' }}
+                  >
+                    Auto-Generate
+                  </Button>
+                </Box>
+              </Grid>
+              <Grid item xs={12}>
+                <Typography variant="caption" color="text.secondary">Old Password (optional — leave blank to keep current password)</Typography>
               </Grid>
               <Grid item xs={12}>
                 <FormControl

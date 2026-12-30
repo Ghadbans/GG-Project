@@ -2,6 +2,7 @@ const express = require("express");
 const Route = express.Router();
 const qrcode = require("qrcode");
 const { toSafeObjectId } = require("../utils/objectIdUtils");
+const { checkLoginUsernameAvailability } = require("../utils/usernameUtils");
 const { ACTIVE_EMPLOYEE_QUERY, isActiveEmployee } = require("../utils/employeeStatusUtils");
 const { cascadeEmployeeRename } = require("../utils/employeeRenameCascade");
 const {
@@ -1004,9 +1005,20 @@ Route.route("/update-employeeuser/:id").put(requireCEOOrAdmin, async (req, res, 
       return res.status(403).json({ status: 403, message: "Forbidden: only CEO/GG can assign CEO role." });
     }
 
-    const { employeeName, employeeEmail, password, role, branchId, branches } = req.body;
+    const { employeeName, loginUsername, employeeEmail, password, role, branchId, branches } = req.body;
     const updates = {};
     if (employeeName !== undefined) updates.employeeName = employeeName;
+    if (loginUsername !== undefined && String(loginUsername).trim() !== '') {
+      const avail = await checkLoginUsernameAvailability(employeeUserSchema, loginUsername, safeId);
+      if (!avail.available) {
+        return res.status(409).json({
+          status: 409,
+          code: 'LOGIN_USERNAME_TAKEN',
+          message: avail.message || 'Login username is already taken — choose another.'
+        });
+      }
+      updates.loginUsername = avail.normalized;
+    }
     if (employeeEmail !== undefined) updates.employeeEmail = employeeEmail;
     if (role !== undefined) updates.role = role;
     if (branchId !== undefined && branchId !== 'ALL') updates.branchId = branchId;

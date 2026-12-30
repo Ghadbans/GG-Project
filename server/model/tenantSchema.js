@@ -147,7 +147,7 @@ const tenantSchema = new Schema(
     },
     trialPaymentStatus: {
       type: String,
-      enum: ['none', 'card_verified', 'fee_paid', 'converted_paid'],
+      enum: ['none', 'card_verified', 'fee_paid', 'admin_override', 'converted_paid'],
       default: 'none',
     },
     paymentMethodToken: {

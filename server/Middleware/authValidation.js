@@ -44,6 +44,7 @@ const registerSchema = Joi.object({
     'string.empty': 'Employee Name is required',
     'any.required': 'Employee Name is required'
   }),
+  loginUsername: Joi.string().trim().min(2).max(48).allow('', null).optional(),
   employeeEmail: Joi.string().email().trim().allow('', null).optional().messages({
     'string.email': 'Please provide a valid email address'
   }),
@@ -56,6 +57,7 @@ const registerSchema = Joi.object({
     'string.empty': 'Role is required',
     'any.required': 'Role is required'
   }),
+  mustChangePassword: Joi.boolean().optional(),
   branchId: Joi.string().trim().max(100).allow('', null).optional(),
   branches: Joi.array().items(Joi.string()).optional()
 });
@@ -89,10 +91,19 @@ const logoutSchema = Joi.object({
   userId: Joi.string().trim().allow('', null).optional()
 });
 
+const firstLoginPasswordSchema = Joi.object({
+  newPassword: Joi.string().min(6).max(128).required().messages({
+    'string.min': 'New password must be at least 6 characters long',
+    'string.empty': 'New password is required',
+    'any.required': 'New password is required'
+  })
+});
+
 module.exports = {
   validateLogin: validateBody(loginSchema),
   validateRegister: validateBody(registerSchema),
   validateRequestPasswordReset: validateBody(requestPasswordResetSchema),
   validateResetPassword: validateBody(resetPasswordSchema),
+  validateFirstLoginPassword: validateBody(firstLoginPasswordSchema),
   validateLogout: validateBody(logoutSchema)
 };

@@ -63,6 +63,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 58929
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h9v-2H4V8l8 5 8-5v5h2V6c0-1.1-.9-2-2-2m-8 7L4 6h16zm7 4 4 4-4 4v-3h-4v-2h4z"
+}), 'ForwardToInbox');
+
+/***/ },
+
 /***/ 98277
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -140,6 +160,66 @@ var _jsxRuntime = __webpack_require__(74848);
 var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
   d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
 }), 'Save');
+
+/***/ },
+
+/***/ 53546
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"
+}), 'VerifiedUser');
+
+/***/ },
+
+/***/ 76768
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7M2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2m4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3z"
+}), 'VisibilityOff');
+
+/***/ },
+
+/***/ 90082
+(__unused_webpack_module, exports, __webpack_require__) {
+
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2"
+}), 'VpnKey');
 
 /***/ },
 
@@ -230,20 +310,38 @@ var ArrowBack = __webpack_require__(92659);
 var AdminPanelSettings = __webpack_require__(26431);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/CleaningServices.js
 var CleaningServices = __webpack_require__(3718);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ForwardToInbox.js
+var ForwardToInbox = __webpack_require__(58929);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/VerifiedUser.js
+var VerifiedUser = __webpack_require__(53546);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
 var authSlice = __webpack_require__(32005);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
 var Divider = __webpack_require__(71543);
 // EXTERNAL MODULE: ./node_modules/@mui/material/FormControlLabel/FormControlLabel.js + 1 modules
 var FormControlLabel = __webpack_require__(68864);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Switch/Switch.js
 var Switch = __webpack_require__(72205);
-// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
-var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
+var InputAdornment = __webpack_require__(25239);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Checkbox/Checkbox.js + 4 modules
 var Checkbox = __webpack_require__(27558);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Collapse/Collapse.js + 1 modules
+var Collapse = __webpack_require__(52848);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandMore.js
+var ExpandMore = __webpack_require__(72048);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ExpandLess.js
+var ExpandLess = __webpack_require__(31656);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/VpnKey.js
+var VpnKey = __webpack_require__(90082);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Visibility.js
+var Visibility = __webpack_require__(5673);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/VisibilityOff.js
+var VisibilityOff = __webpack_require__(76768);
 ;// ./src/js/SuperAdmin/TenantFormDialog.js
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -263,6 +361,69 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
+
+
+
+var PLAN_OPTIONS = ['STARTER', 'STANDARD', 'PRO', 'ENTERPRISE', 'CUSTOM'];
+var MODULE_GROUPS = [{
+  key: 'sales',
+  title: 'SALES & CLIENTS',
+  accent: '#1d4ed8',
+  bg: '#eff6ff',
+  modules: ['Customer', 'Estimate', 'Invoice', 'Payment', 'Delivery-Note', 'Point-Of-Sell', 'Marketing']
+}, {
+  key: 'inventory',
+  title: 'INVENTORY & PRODUCTION',
+  accent: '#047857',
+  bg: '#ecfdf5',
+  modules: ['Item', 'Item-Out', 'Item-Return', 'Item-Purchase', 'Supplier', 'Block-Factory', 'Block-Mixer']
+}, {
+  key: 'operations',
+  title: 'OPERATIONS & FIELD',
+  accent: '#b45309',
+  bg: '#fffbeb',
+  modules: ['Project', 'Purchase-Order', 'Purchase', 'Maintenance', 'Maintenance-Order', 'Inspection-Report', 'Technician-Daily-Report', 'Fleet Management']
+}, {
+  key: 'finance',
+  title: 'FINANCE & ACCOUNTING',
+  accent: '#7e22ce',
+  bg: '#faf5ff',
+  modules: ['Expenses', 'Rate', 'Reports']
+}, {
+  key: 'hr',
+  title: 'HR & WORKFORCE',
+  accent: '#0f766e',
+  bg: '#f0fdfa',
+  modules: ['Employee', 'Pay-Roll']
+}, {
+  key: 'admin',
+  title: 'ADMIN & SETTINGS',
+  accent: '#30368a',
+  bg: '#eef2ff',
+  modules: ['Dashboard', 'Grant-Access', 'Backup', 'Layout-Print', 'User-Account', 'Company-Profile', 'Branch-Management']
+}];
+function normMod(name) {
+  return String(name || '').trim().toLowerCase().replace(/[\s_-]+/g, '');
+}
+function displayModLabel(mod) {
+  if (mod === 'Estimate') return 'Quotation';
+  if (mod === 'Rate') return 'Finance';
+  return mod;
+}
+function generateClientTempPassword() {
+  var length = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 10;
+  var upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var lower = 'abcdefghijkmnopqrstuvwxyz';
+  var digits = '23456789';
+  var symbols = '@#$%&*';
+  var all = upper + lower + digits + symbols;
+  var pick = str => str[Math.floor(Math.random() * str.length)];
+  var chars = [pick(upper), pick(lower), pick(digits), pick(symbols)];
+  while (chars.length < length) chars.push(pick(all));
+  return chars.sort(() => Math.random() - 0.5).join('');
+}
 function TenantFormDialog(_ref) {
   var open = _ref.open,
     _onClose = _ref.onClose,
@@ -275,19 +436,31 @@ function TenantFormDialog(_ref) {
     _useState2 = _slicedToArray(_useState, 2),
     saving = _useState2[0],
     setSaving = _useState2[1];
-  var _useState3 = (0,react.useState)({
+  var _useState3 = (0,react.useState)(true),
+    _useState4 = _slicedToArray(_useState3, 2),
+    showAdminPw = _useState4[0],
+    setShowAdminPw = _useState4[1];
+  var _useState5 = (0,react.useState)({}),
+    _useState6 = _slicedToArray(_useState5, 2),
+    collapsedGroups = _useState6[0],
+    setCollapsedGroups = _useState6[1];
+  var _useState7 = (0,react.useState)(null),
+    _useState8 = _slicedToArray(_useState7, 2),
+    provisionedCredentials = _useState8[0],
+    setProvisionedCredentials = _useState8[1];
+  var _useState9 = (0,react.useState)({
       companyName: '',
       slug: '',
       country: '',
       contactEmail: '',
       contactPhone: '',
-      planName: 'Standard',
+      planName: 'STANDARD',
       maxActiveUsers: 10,
       enabledModules: [],
       subscriptionExpiresAt: '',
       gracePeriodDays: 7,
       isTrial: false,
-      trialPaymentStatus: 'card_verified',
+      trialPaymentStatus: 'admin_override',
       paymentMethodToken: '',
       requireEmailOtp: true,
       adminUsername: 'Admin',
@@ -295,26 +468,29 @@ function TenantFormDialog(_ref) {
       adminPassword: '',
       notes: ''
     }),
-    _useState4 = _slicedToArray(_useState3, 2),
-    form = _useState4[0],
-    setForm = _useState4[1];
+    _useState0 = _slicedToArray(_useState9, 2),
+    form = _useState0[0],
+    setForm = _useState0[1];
   (0,react.useEffect)(() => {
     if (!open) return;
+    setProvisionedCredentials(null);
+    setCollapsedGroups({});
     if (tenant) {
       var _tenant$maxActiveUser, _tenant$gracePeriodDa;
+      var normalizedPlan = String(tenant.planName || 'STANDARD').trim().toUpperCase();
       setForm({
         companyName: tenant.companyName || '',
         slug: tenant.tenantId || tenant.slug || '',
         country: tenant.country || '',
         contactEmail: tenant.contactEmail || '',
         contactPhone: tenant.contactPhone || '',
-        planName: tenant.planName || 'Standard',
+        planName: PLAN_OPTIONS.includes(normalizedPlan) ? normalizedPlan : 'CUSTOM',
         maxActiveUsers: (_tenant$maxActiveUser = tenant.maxActiveUsers) !== null && _tenant$maxActiveUser !== void 0 ? _tenant$maxActiveUser : 10,
         enabledModules: Array.isArray(tenant.enabledModules) ? [...tenant.enabledModules] : [...canonicalModules],
         subscriptionExpiresAt: tenant.subscriptionExpiresAt ? String(tenant.subscriptionExpiresAt).slice(0, 10) : '',
         gracePeriodDays: (_tenant$gracePeriodDa = tenant.gracePeriodDays) !== null && _tenant$gracePeriodDa !== void 0 ? _tenant$gracePeriodDa : 7,
         isTrial: Boolean(tenant.isTrial),
-        trialPaymentStatus: tenant.trialPaymentStatus || 'none',
+        trialPaymentStatus: tenant.trialPaymentStatus || 'admin_override',
         paymentMethodToken: '',
         requireEmailOtp: false,
         adminUsername: '',
@@ -329,13 +505,13 @@ function TenantFormDialog(_ref) {
         country: '',
         contactEmail: '',
         contactPhone: '',
-        planName: 'Standard',
+        planName: 'STANDARD',
         maxActiveUsers: 10,
         enabledModules: [...canonicalModules],
         subscriptionExpiresAt: '',
         gracePeriodDays: 7,
         isTrial: false,
-        trialPaymentStatus: 'card_verified',
+        trialPaymentStatus: 'admin_override',
         paymentMethodToken: '',
         requireEmailOtp: true,
         adminUsername: 'Admin',
@@ -345,11 +521,61 @@ function TenantFormDialog(_ref) {
       });
     }
   }, [open, tenant, canonicalModules]);
+
+  // Map canonicalModules into the 6 sidebar-aligned sections (plus fallback for any unexpected module)
+  var groupedSections = (0,react.useMemo)(() => {
+    var canonByNorm = new Map();
+    canonicalModules.forEach(m => {
+      canonByNorm.set(normMod(m), m);
+    });
+    var assigned = new Set();
+    var sections = MODULE_GROUPS.map(grp => {
+      var mods = [];
+      grp.modules.forEach(m => {
+        var key = normMod(m);
+        if (canonByNorm.has(key)) {
+          var exact = canonByNorm.get(key);
+          assigned.add(exact);
+          mods.push(exact);
+        }
+      });
+      return _objectSpread(_objectSpread({}, grp), {}, {
+        mods
+      });
+    });
+    var leftovers = canonicalModules.filter(m => !assigned.has(m));
+    if (leftovers.length > 0) {
+      var adminSec = sections.find(s => s.key === 'admin');
+      if (adminSec) {
+        adminSec.mods.push(...leftovers);
+      } else {
+        sections.push({
+          key: 'other',
+          title: 'OTHER MODULES',
+          accent: '#475569',
+          bg: '#f8fafc',
+          mods: leftovers
+        });
+      }
+    }
+    return sections.filter(s => s.mods.length > 0);
+  }, [canonicalModules]);
   var toggleModule = modName => {
     setForm(prev => {
       var exists = prev.enabledModules.includes(modName);
       return _objectSpread(_objectSpread({}, prev), {}, {
         enabledModules: exists ? prev.enabledModules.filter(m => m !== modName) : [...prev.enabledModules, modName]
+      });
+    });
+  };
+  var toggleSectionAll = (sectionMods, shouldSelect) => {
+    setForm(prev => {
+      var set = new Set(prev.enabledModules);
+      sectionMods.forEach(m => {
+        if (shouldSelect) set.add(m);else set.delete(m);
+      });
+      return _objectSpread(_objectSpread({}, prev), {}, {
+        enabledModules: Array.from(set)
       });
     });
   };
@@ -369,12 +595,22 @@ function TenantFormDialog(_ref) {
         if (isEdit) {
           yield axios/* default */.A.put("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(tenant.tenantId), payload);
           react_toastify_esm/* toast */.oR.success('Tenant updated successfully.');
+          if (typeof onSaved === 'function') onSaved();
+          _onClose();
         } else {
-          yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants"), payload);
+          var _created$initialAdmin, _created$emailDispatc, _created$emailDispatc2;
+          var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants"), payload);
+          var created = (res === null || res === void 0 ? void 0 : res.data) || {};
           react_toastify_esm/* toast */.oR.success('Tenant provisioned successfully.');
+          if (typeof onSaved === 'function') onSaved();
+          setProvisionedCredentials({
+            companyName: form.companyName,
+            loginUsername: ((_created$initialAdmin = created.initialAdmin) === null || _created$initialAdmin === void 0 ? void 0 : _created$initialAdmin.loginUsername) || form.adminUsername,
+            tempPassword: created.tempPassword || form.adminPassword,
+            emailSent: Boolean((_created$emailDispatc = created.emailDispatch) === null || _created$emailDispatc === void 0 ? void 0 : _created$emailDispatc.sent),
+            emailTo: ((_created$emailDispatc2 = created.emailDispatch) === null || _created$emailDispatc2 === void 0 ? void 0 : _created$emailDispatc2.to) || form.adminEmail || form.contactEmail || ''
+          });
         }
-        if (typeof onSaved === 'function') onSaved();
-        _onClose();
       } catch (err) {
         var _err$response;
         react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to save tenant.');
@@ -399,7 +635,48 @@ function TenantFormDialog(_ref) {
       color: '#fff',
       fontWeight: 700
     }
-  }, isEdit ? "Edit Tenant \u2014 ".concat(tenant === null || tenant === void 0 ? void 0 : tenant.companyName) : 'Onboard New Client Company'), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, isEdit ? "Edit Tenant \u2014 ".concat(tenant === null || tenant === void 0 ? void 0 : tenant.companyName) : 'Onboard New Client Company'), provisionedCredentials ? /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    dividers: true
+  }, /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: "success",
+    sx: {
+      mb: 2
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, provisionedCredentials.companyName), " has been provisioned! The CEO account is flagged to create a permanent password on first login."), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 2,
+      bgcolor: '#f8fafc',
+      borderRadius: 2
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Login Username (no Company Code needed):"), " ", /*#__PURE__*/react.createElement("code", null, provisionedCredentials.loginUsername)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, "Temporary Password:"), " ", /*#__PURE__*/react.createElement("code", null, provisionedCredentials.tempPassword)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    color: "text.secondary"
+  }, provisionedCredentials.emailSent ? "Welcome & verification email sent to ".concat(provisionedCredentials.emailTo, ".") : "Email status: ".concat(provisionedCredentials.emailTo ? "SMTP not configured or skipped for ".concat(provisionedCredentials.emailTo) : 'No email address provided', ". Share these credentials securely.")))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+    sx: {
+      px: 3,
+      py: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    onClick: _onClose,
+    sx: {
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      }
+    }
+  }, "Done"))) : /*#__PURE__*/react.createElement(Box/* default */.A, {
     component: "form",
     onSubmit: handleSubmit
   }, /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
@@ -476,13 +753,17 @@ function TenantFormDialog(_ref) {
     sm: 4
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
+    select: true,
     size: "small",
     label: "Plan Name",
     value: form.planName,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       planName: e.target.value
     }))
-  })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, PLAN_OPTIONS.map(plan => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    key: plan,
+    value: plan
+  }, plan)))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 6,
     sm: 4
@@ -560,18 +841,20 @@ function TenantFormDialog(_ref) {
       trialPaymentStatus: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: "card_verified"
-  }, "Verified Card Token (Stripe SetupIntent)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "admin_override"
+  }, "Admin Override (Manual / Demo Trial)"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
     value: "fee_paid"
-  }, "Paid Trial Fee Received"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Paid Trial Fee Received"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    value: "card_verified"
+  }, "Verified Card Token (Stripe SetupIntent)"))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 6
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
-    label: "Card Token / Payment Ref",
-    placeholder: "seti_... or fee ref",
+    label: "Manual Payment / Card Reference (Optional \u2014 Admin Override)",
+    placeholder: "e.g. cash-ref, whish-ref, or seti_...",
     value: form.paymentMethodToken,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       paymentMethodToken: e.target.value
@@ -583,14 +866,14 @@ function TenantFormDialog(_ref) {
     variant: "caption",
     fontWeight: 700,
     color: "text.secondary"
-  }, "Initial Client CEO Account")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Initial Client CEO Account (Prompted to set permanent password on 1st login)")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 4
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
-    label: "CEO Username",
+    label: "CEO Display Name",
     value: form.adminUsername,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       adminUsername: e.target.value
@@ -603,6 +886,7 @@ function TenantFormDialog(_ref) {
     fullWidth: true,
     size: "small",
     label: "CEO Email",
+    placeholder: "Falls back to Contact Email",
     value: form.adminEmail,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       adminEmail: e.target.value
@@ -611,16 +895,52 @@ function TenantFormDialog(_ref) {
     item: true,
     xs: 12,
     sm: 4
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 0.75,
+      alignItems: 'flex-start'
+    }
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
-    type: "password",
+    type: showAdminPw ? 'text' : 'password',
     label: "Initial Password",
+    placeholder: "Auto-generated if blank",
     value: form.adminPassword,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       adminPassword: e.target.value
-    }))
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    })),
+    InputProps: {
+      endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "end"
+      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+        size: "small",
+        onClick: () => setShowAdminPw(v => !v)
+      }, showAdminPw ? /*#__PURE__*/react.createElement(VisibilityOff/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+        fontSize: "small"
+      })))
+    }
+  }), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
+    size: "small",
+    variant: "outlined",
+    startIcon: /*#__PURE__*/react.createElement(VpnKey/* default */.A, {
+      fontSize: "small"
+    }),
+    onClick: () => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
+      adminPassword: generateClientTempPassword(10)
+    })),
+    sx: {
+      whiteSpace: 'nowrap',
+      minHeight: 40,
+      textTransform: 'none',
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, "Auto-Generate Temp Password")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
@@ -656,28 +976,111 @@ function TenantFormDialog(_ref) {
     }))
   }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(185px, 1fr))',
-      gap: 0.25,
-      maxHeight: 190,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 1,
+      maxHeight: 280,
       overflowY: 'auto',
-      p: 1,
-      bgcolor: '#f8fafc',
-      borderRadius: 1.5,
-      border: '1px solid #e2e8f0'
+      pr: 0.5
     }
-  }, canonicalModules.map(mod => /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
-    key: mod,
-    control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+  }, groupedSections.map(sec => {
+    var selectedCount = sec.mods.filter(m => form.enabledModules.includes(m)).length;
+    var allChecked = selectedCount === sec.mods.length && sec.mods.length > 0;
+    var someChecked = selectedCount > 0 && selectedCount < sec.mods.length;
+    var isCollapsed = Boolean(collapsedGroups[sec.key]);
+    return /*#__PURE__*/react.createElement(Paper/* default */.A, {
+      key: sec.key,
+      variant: "outlined",
+      sx: {
+        borderRadius: 1.5,
+        overflow: 'hidden',
+        borderColor: '#cbd5e1'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        px: 1.5,
+        py: 0.5,
+        bgcolor: sec.bg,
+        borderLeft: "4px solid ".concat(sec.accent),
+        borderBottom: isCollapsed ? 'none' : '1px solid #e2e8f0'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      onClick: () => setCollapsedGroups(prev => _objectSpread(_objectSpread({}, prev), {}, {
+        [sec.key]: !prev[sec.key]
+      })),
+      sx: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: 0.75,
+        cursor: 'pointer',
+        userSelect: 'none'
+      }
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       size: "small",
-      checked: form.enabledModules.includes(mod),
-      onChange: () => toggleModule(mod)
-    }),
-    label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      sx: {
+        p: 0.25,
+        color: sec.accent
+      }
+    }, isCollapsed ? /*#__PURE__*/react.createElement(ExpandMore/* default */.A, {
+      fontSize: "small"
+    }) : /*#__PURE__*/react.createElement(ExpandLess/* default */.A, {
+      fontSize: "small"
+    })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
-      fontWeight: 600
-    }, mod)
-  })))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+      sx: {
+        fontWeight: 800,
+        color: sec.accent,
+        letterSpacing: '0.4px'
+      }
+    }, sec.title, " (", selectedCount, "/", sec.mods.length, ")")), /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+      sx: {
+        m: 0
+      },
+      control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+        size: "small",
+        checked: allChecked,
+        indeterminate: someChecked,
+        onChange: e => toggleSectionAll(sec.mods, e.target.checked),
+        sx: {
+          p: 0.25,
+          color: sec.accent,
+          '&.Mui-checked, &.MuiCheckbox-indeterminate': {
+            color: sec.accent
+          }
+        }
+      }),
+      label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        variant: "caption",
+        fontWeight: 700
+      }, "Select All")
+    })), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+      in: !isCollapsed,
+      timeout: "auto",
+      unmountOnExit: false
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))',
+        gap: 0.25,
+        p: 1,
+        bgcolor: '#fff'
+      }
+    }, sec.mods.map(mod => /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+      key: mod,
+      control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+        size: "small",
+        checked: form.enabledModules.includes(mod),
+        onChange: () => toggleModule(mod)
+      }),
+      label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        variant: "caption",
+        fontWeight: 600
+      }, displayModLabel(mod))
+    })))));
+  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
@@ -1248,6 +1651,8 @@ function SuperAdminConsole_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
+
+
 var STATUS_COLOR = {
   active: 'success',
   grace: 'warning',
@@ -1348,44 +1753,75 @@ function SuperAdminConsole() {
       return _ref2.apply(this, arguments);
     };
   }();
+  var handleResendVerification = /*#__PURE__*/function () {
+    var _ref3 = SuperAdminConsole_asyncToGenerator(function* (t) {
+      try {
+        var _res$data;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(t.tenantId, "/resend-verification"));
+        react_toastify_esm/* toast */.oR.success((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.message) || 'Verification email sent.');
+      } catch (err) {
+        var _err$response3;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to resend verification email.');
+      }
+    });
+    return function handleResendVerification(_x2) {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  var handleVerifyManually = /*#__PURE__*/function () {
+    var _ref4 = SuperAdminConsole_asyncToGenerator(function* (t) {
+      try {
+        var _res$data2;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(t.tenantId, "/verify-manually"));
+        react_toastify_esm/* toast */.oR.success((res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || "".concat(t.companyName, " verified and activated."));
+        loadAll();
+      } catch (err) {
+        var _err$response4;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Failed to verify tenant.');
+      }
+    });
+    return function handleVerifyManually(_x3) {
+      return _ref4.apply(this, arguments);
+    };
+  }();
   var handleDeleteTenant = t => {
     setDeleteTarget(t);
   };
   var handleConfirmDeleteTenant = /*#__PURE__*/function () {
-    var _ref3 = SuperAdminConsole_asyncToGenerator(function* () {
+    var _ref5 = SuperAdminConsole_asyncToGenerator(function* () {
       if (!deleteTarget) return;
       var t = deleteTarget;
       setDeleteTarget(null);
       try {
-        var _res$data;
+        var _res$data3;
         var res = yield axios/* default */.A.delete("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/tenants/").concat(t.tenantId));
-        react_toastify_esm/* toast */.oR.success((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.message) || 'Tenant permanently deleted.');
+        react_toastify_esm/* toast */.oR.success((res === null || res === void 0 || (_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.message) || 'Tenant permanently deleted.');
         loadAll();
       } catch (err) {
-        var _err$response3;
-        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.message) || 'Failed to delete tenant.');
+        var _err$response5;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response5 = err.response) === null || _err$response5 === void 0 || (_err$response5 = _err$response5.data) === null || _err$response5 === void 0 ? void 0 : _err$response5.message) || 'Failed to delete tenant.');
       }
     });
     return function handleConfirmDeleteTenant() {
-      return _ref3.apply(this, arguments);
+      return _ref5.apply(this, arguments);
     };
   }();
   var handleRunTrialCleanupDryRun = /*#__PURE__*/function () {
-    var _ref4 = SuperAdminConsole_asyncToGenerator(function* () {
+    var _ref6 = SuperAdminConsole_asyncToGenerator(function* () {
       try {
-        var _res$data2;
+        var _res$data4;
         var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/trial-cleanup"), {
           dryRun: true
         });
-        var count = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.eligibleCount) || 0;
+        var count = (res === null || res === void 0 || (_res$data4 = res.data) === null || _res$data4 === void 0 || (_res$data4 = _res$data4.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.eligibleCount) || 0;
         react_toastify_esm/* toast */.oR.info("Trial Cleanup Preview: ".concat(count, " expired unpaid trial tenant(s) eligible for permanent purge."));
       } catch (err) {
-        var _err$response4;
-        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Trial cleanup preview failed.');
+        var _err$response6;
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response6 = err.response) === null || _err$response6 === void 0 || (_err$response6 = _err$response6.data) === null || _err$response6 === void 0 ? void 0 : _err$response6.message) || 'Trial cleanup preview failed.');
       }
     });
     return function handleRunTrialCleanupDryRun() {
-      return _ref4.apply(this, arguments);
+      return _ref6.apply(this, arguments);
     };
   }();
   var filteredTenants = tenants.filter(t => {
@@ -1485,10 +1921,10 @@ function SuperAdminConsole() {
     color: '#dc2626'
   }, {
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref5 => {
-      var _ref6 = SuperAdminConsole_slicedToArray(_ref5, 2),
-        c = _ref6[0],
-        v = _ref6[1];
+    val: revEntries.length ? revEntries.map(_ref7 => {
+      var _ref8 = SuperAdminConsole_slicedToArray(_ref7, 2),
+        c = _ref8[0],
+        v = _ref8[1];
       return "".concat(v, " ").concat(c);
     }).join(' | ') : '$0.00',
     color: '#30368a'
@@ -1622,7 +2058,21 @@ function SuperAdminConsole() {
       }
     })), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, (_t$activeUsersCount = t.activeUsersCount) !== null && _t$activeUsersCount !== void 0 ? _t$activeUsersCount : 0, " / ", t.maxActiveUsers), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, t.subscriptionExpiresAt ? String(t.subscriptionExpiresAt).slice(0, 10) : 'Perpetual'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       align: "right"
-    }, canOnboard && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    }, canOnboard && (t.effectiveStatus === 'pending_verification' || t.status === 'pending_verification') && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      color: "info",
+      title: "Resend Verification Email",
+      onClick: () => handleResendVerification(t)
+    }, /*#__PURE__*/react.createElement(ForwardToInbox/* default */.A, {
+      fontSize: "small"
+    })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      color: "success",
+      title: "Mark Verified Manually",
+      onClick: () => handleVerifyManually(t)
+    }, /*#__PURE__*/react.createElement(VerifiedUser/* default */.A, {
+      fontSize: "small"
+    }))), canOnboard && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       size: "small",
       title: "Edit Limits & Modules",
       onClick: () => {

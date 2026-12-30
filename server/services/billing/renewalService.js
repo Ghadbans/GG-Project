@@ -1,5 +1,6 @@
 const PDFDocument = require('pdfkit');
 const Tenant = require('../../model/tenantSchema');
+const User = require('../../model/employeeUserSchema');
 const SubscriptionPayment = require('../../model/subscriptionPaymentSchema');
 const { invalidateTenantCache } = require('../../Middleware/tenantGuard');
 const { normalizeTenantId } = require('../../utils/tenantContext');
@@ -82,12 +83,19 @@ async function recordPaymentAndRenew({
   tenant.subscriptionExpiresAt = newExpiry;
   tenant.status = 'active';
   tenant.emailVerified = true;
+  tenant.emailOtpHash = '';
+  tenant.emailOtpExpiresAt = null;
   if (renewalDuration !== '7d_trial') {
     tenant.isTrial = false;
     tenant.trialPaymentStatus = 'converted_paid';
     tenant.scheduledDeleteAt = null;
   }
   await tenant.save();
+  // Rule 232: Automatically unblock any pending_verification users when a manual payment is recorded
+  await User.updateMany(
+    { tenantId: tid, emailVerified: false },
+    { $set: { emailVerified: true } }
+  ).setOptions({ bypassTenant: true }).catch(() => {});
   invalidateTenantCache(tid);
 
   return { payment: payment.toObject(), tenant: tenant.toObject() };

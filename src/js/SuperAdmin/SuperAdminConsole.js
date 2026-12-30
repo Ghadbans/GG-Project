@@ -38,6 +38,8 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import CleaningServicesIcon from '@mui/icons-material/CleaningServices';
+import ForwardToInboxIcon from '@mui/icons-material/ForwardToInbox';
+import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
 
 import { API_BASE_URL } from '../apiConfig';
 import { selectCurrentTenant } from '../features/auth/authSlice';
@@ -107,6 +109,25 @@ export default function SuperAdminConsole() {
       loadAll();
     } catch (err) {
       toast.error(err?.response?.data?.message || 'Failed to update status.');
+    }
+  };
+
+  const handleResendVerification = async (t) => {
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/tenants/${t.tenantId}/resend-verification`);
+      toast.success(res?.data?.message || 'Verification email sent.');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to resend verification email.');
+    }
+  };
+
+  const handleVerifyManually = async (t) => {
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/tenants/${t.tenantId}/verify-manually`);
+      toast.success(res?.data?.message || `${t.companyName} verified and activated.`);
+      loadAll();
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to verify tenant.');
     }
   };
 
@@ -273,6 +294,16 @@ export default function SuperAdminConsole() {
                       <TableCell>{t.activeUsersCount ?? 0} / {t.maxActiveUsers}</TableCell>
                       <TableCell>{t.subscriptionExpiresAt ? String(t.subscriptionExpiresAt).slice(0, 10) : 'Perpetual'}</TableCell>
                       <TableCell align="right">
+                        {canOnboard && (t.effectiveStatus === 'pending_verification' || t.status === 'pending_verification') && (
+                          <>
+                            <IconButton size="small" color="info" title="Resend Verification Email" onClick={() => handleResendVerification(t)}>
+                              <ForwardToInboxIcon fontSize="small" />
+                            </IconButton>
+                            <IconButton size="small" color="success" title="Mark Verified Manually" onClick={() => handleVerifyManually(t)}>
+                              <VerifiedUserIcon fontSize="small" />
+                            </IconButton>
+                          </>
+                        )}
                         {canOnboard && (
                           <IconButton size="small" title="Edit Limits & Modules" onClick={() => { setEditingTenant(t); setTenantModalOpen(true); }}>
                             <EditIcon fontSize="small" />
