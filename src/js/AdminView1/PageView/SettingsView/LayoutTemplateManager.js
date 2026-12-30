@@ -23,12 +23,11 @@ import useLayoutConfig, { DEFAULT_POS_CONFIG, mergeLayoutConfig } from '../../..
 import useCompanyProfile, { resolveRegistrationLines } from '../../../hooks/useCompanyProfile';
 import PrintBankDetails from '../../../component/PrintBankDetails';
 import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
-import defaultLogo from '../../../img/images.png';
 import PrintHeader from '../../../component/PrintHeader';
 import PrintFooter from '../../../component/PrintFooter';
 
 const ACCENT_PRESETS = [
-  { label: 'Global Gate Navy', color: '#202a5a' },
+  { label: 'Executive Navy', color: '#202a5a' },
   { label: 'Indigo Primary', color: '#30368a' },
   { label: 'Corporate Slate', color: '#1e293b' },
   { label: 'Emerald Tech', color: '#0f766e' },
@@ -259,7 +258,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
     );
   };
 
-  // Real Invoice (INV-002839) & Quotation (Q-001782) renderer
+  // Sample Invoice (INV-000001) & Quotation (Q-000001) renderer
   const renderInvoiceOrQuotation = (isQuote) => {
     const rows = isQuote
       ? [
@@ -283,17 +282,17 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
         {renderSectionDividerTitle(isQuote ? 'QUOTATION' : 'INVOICE')}
         {renderDraggableMeta(
           'Bill To',
-          isQuote ? 'HMB ALUMINIUM SARL' : 'SPARTAN QUARRIES',
-          isQuote ? 'DRC CONGO,KOLWEZI , LDK AV.' : 'SALONGO AV.,DRC CONGO KOLWEZI',
+          isQuote ? 'SAMPLE PROSPECT LTD' : 'SAMPLE CLIENT LTD',
+          isQuote ? '456 COMMERCE BLVD, SAMPLE CITY' : '123 BUSINESS AVE, SAMPLE CITY',
           isQuote
             ? [
-                ['Quotation #', 'Q-001782'],
+                ['Quotation #', 'Q-000001'],
                 ['Date', '24/12/2026'],
                 ['Subject', 'SALES ORDER'],
                 ...(showDefect ? [['Defect', 'ELECTRICAL SUPPLY']] : []),
               ]
             : [
-                ['Invoice #', 'INV-002839'],
+                ['Invoice #', 'INV-000001'],
                 ['Date', '23/12/2026'],
                 ['Due Date', '24/12/2026'],
                 ['Subject', 'AIRCON SPLIT 9BTU COOL'],
@@ -392,7 +391,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
           </tbody>
         </table>
 
-        {renderStampSignOff('Authorized Signature (Global Gate)', 'Client Stamp & Signature')}
+        {renderStampSignOff(`Authorized Signature (${branchInfo.companyName || 'Company'})`, 'Client Stamp & Signature')}
         {renderBankAndTerms()}
       </>
     );
@@ -507,7 +506,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
   const renderPosThermalReceipt = () => {
     const receiptFont = parseNum(posCfg.posFontSize, 9.5);
     const receiptMaxWidth = posCfg.paperWidth === '58mm' ? '245px' : '320px';
-    const safePosLogo = normalizeImageSrc(branchInfo.logo) || defaultLogo;
+    const safePosLogo = normalizeImageSrc(branchInfo.logo) || '';
     const posRegLines = resolveRegistrationLines(branchInfo);
 
     return (
@@ -528,10 +527,17 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
       >
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: `${receiptFont}px`, color: '#000' }}>
           <thead>
-            {posCfg.showLogo && (
+            {posCfg.showLogo && safePosLogo && (
               <tr>
                 <th colSpan={5} style={{ textAlign: 'center', paddingBottom: '4px' }}>
                   <img src={safePosLogo} alt="POS Logo" style={{ maxHeight: '34px', maxWidth: '120px', objectFit: 'contain' }} />
+                </th>
+              </tr>
+            )}
+            {posCfg.showLogo && !safePosLogo && (
+              <tr>
+                <th colSpan={5} style={{ textAlign: 'center', paddingBottom: '4px', fontSize: `${receiptFont}px`, color: '#64748b', fontStyle: 'italic' }}>
+                  [Your Company Logo]
                 </th>
               </tr>
             )}
@@ -638,7 +644,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
         return (
           <>
             {renderSectionDividerTitle('PAYMENT RECEIPT')}
-            {renderDraggableMeta('Payment From', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [
+            {renderDraggableMeta('Payment From', 'SAMPLE CLIENT LTD', '123 BUSINESS AVE, SAMPLE CITY', [
               ['PAY #', 'PAY-001245'],
               ['Date', '24/12/2026'],
               ['Mode', 'BANK TRANSFER'],
@@ -655,7 +661,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
               <tbody>
                 <tr>
                   <td style={{ ...cellStyle, textAlign: 'center' }}>1</td>
-                  <td style={cellStyle}>INV-002839</td>
+                  <td style={cellStyle}>INV-000001</td>
                   <td style={{ ...cellStyle, textAlign: 'center' }}>24/12/2026</td>
                   <td style={{ ...cellStyle, textAlign: 'right', fontWeight: 700 }}>$295.00</td>
                 </tr>
@@ -668,7 +674,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
         return (
           <>
             {renderSectionDividerTitle('ITEM PURCHASE VOUCHER')}
-            {renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [
+            {renderDraggableMeta('Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [
               ['Purchase #', 'IP-003771'],
               ['Date', '24/12/2026'],
               ...(showDefect ? [['Reason', 'Warehouse Stock']] : []),
@@ -697,14 +703,14 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
               <div><div style={{ color: '#16a34a' }}>Total Paid</div><strong style={{ color: '#16a34a' }}>$0.00</strong></div>
               <div><div style={{ color: accentColor }}>Rest Amount</div><strong style={{ color: accentColor }}>$4,750.00</strong></div>
             </div>
-            {renderStampSignOff('Prepared By (Global Gate)', 'Acknowledged / Received By (Supplier)')}
+            {renderStampSignOff(`Prepared By (${branchInfo.companyName || 'Company'})`, 'Acknowledged / Received By (Supplier)')}
           </>
         );
       case 'supplierReturn':
         return (
           <>
             {renderSectionDividerTitle('ITEM RETURN / SUPPLIER RETURN')}
-            {renderDraggableMeta('Returned To Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [
+            {renderDraggableMeta('Returned To Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [
               ['Return #', 'R-000754'],
               ['Linked IP', 'IP-003771'],
               ['Reason', 'Supplier Return'],
@@ -725,7 +731,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
                 </tr>
               </tbody>
             </table>
-            {renderStampSignOff('Storekeeper (Global Gate)', 'Supplier Representative')}
+            {renderStampSignOff(`Storekeeper (${branchInfo.companyName || 'Company'})`, 'Supplier Representative')}
           </>
         );
       case 'deliveryNote':
@@ -735,9 +741,9 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
               <span>DELIVERY NOTE / BORDEREAU DE LIVRAISON</span>
               <span>DN-000418 | 24/12/2026</span>
             </div>
-            {renderDraggableMeta('Deliver To / Client', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [
-              ...(showDefect ? [['Ref Invoice', 'INV-002839']] : []),
-              ['Driver', 'J. MUKENDI'],
+            {renderDraggableMeta('Deliver To / Client', 'SAMPLE CLIENT LTD', '123 BUSINESS AVE, SAMPLE CITY', [
+              ...(showDefect ? [['Ref Invoice', 'INV-000001']] : []),
+              ['Driver', 'SAMPLE DRIVER'],
               ['Status', 'Delivered'],
             ])}
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -832,7 +838,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
         return (
           <>
             {renderSectionDividerTitle('STATEMENT OF ACCOUNT — SUPPLIER')}
-            {renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [
+            {renderDraggableMeta('Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [
               ['Period', '01/12/2026 - 24/12/2026'],
               ['Balance Due', '$4,750.00'],
             ])}
@@ -860,7 +866,7 @@ function LiveDocumentPreview({ tabIndex, setTabIndex, localConfig, setLocalConfi
                 </tr>
               </tbody>
             </table>
-            {renderStampSignOff('Accounts Payable (Global Gate)', 'Supplier Confirmation')}
+            {renderStampSignOff(`Accounts Payable (${branchInfo.companyName || 'Company'})`, 'Supplier Confirmation')}
           </>
         );
       case 'payroll':

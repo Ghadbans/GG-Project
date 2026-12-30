@@ -82273,7 +82273,7 @@ var style = {
   pb: 3
 };
 function MessageAdminView(_ref) {
-  var _user$data3, _user$data5;
+  var _user$data3, _user$data4, _user$data5, _user$data7;
   var name = _ref.name,
     role = _ref.role;
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
@@ -82342,7 +82342,10 @@ function MessageAdminView(_ref) {
     setReplyingTo = _useState12[1];
   var inputRef = (0,react.useRef)(null);
   var fetchFailCountRef = (0,react.useRef)(0);
-  var _useState13 = (0,react.useState)(parseInt(localStorage.getItem('badgeMessage')) || 0),
+  var msgScope = "".concat((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.tenantId) || 'default', "_").concat((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.id) || localStorage.getItem('user') || 'anon');
+  var msgBadgeKey = "badgeMessage_".concat(msgScope);
+  var msgLastSeenKey = "lastSeenMessageId_".concat(msgScope);
+  var _useState13 = (0,react.useState)(parseInt(localStorage.getItem(msgBadgeKey)) || 0),
     _useState14 = _slicedToArray(_useState13, 2),
     badgeNumber = _useState14[0],
     setBadgeNumber = _useState14[1];
@@ -82354,9 +82357,10 @@ function MessageAdminView(_ref) {
     var _messageInfo$;
     setAnchorEl(event.currentTarget);
     setBadgeNumber(0);
+    localStorage.removeItem(msgBadgeKey);
     localStorage.removeItem('badgeMessage');
     if (messageInfo.length > 0 && (_messageInfo$ = messageInfo[0]) !== null && _messageInfo$ !== void 0 && _messageInfo$._id) {
-      localStorage.setItem('lastSeenMessageId', String(messageInfo[0]._id));
+      localStorage.setItem(msgLastSeenKey, String(messageInfo[0]._id));
     }
   };
   var handleClose = () => {
@@ -82367,14 +82371,18 @@ function MessageAdminView(_ref) {
   var open = Boolean(anchorEl);
   var id = open ? 'simple-popover' : undefined;
   (0,react.useEffect)(() => {
+    // Purge legacy unscoped keys so switching tenants on the same browser never leaks message badges
+    localStorage.removeItem('badgeMessage');
+    localStorage.removeItem('lastSeenMessageId');
     if (!canViewMessage) {
       setMessageInfo([]);
+      setBadgeNumber(0);
       return;
     }
     var computeUnread = list => {
-      var _user$data4;
-      var currentUser = String(name || (user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || '').trim().toLowerCase();
-      var lastSeenId = localStorage.getItem('lastSeenMessageId');
+      var _user$data6;
+      var currentUser = String(name || (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || '').trim().toLowerCase();
+      var lastSeenId = localStorage.getItem(msgLastSeenKey);
       if (lastSeenId) {
         var idx = list.findIndex(m => String(m._id) === String(lastSeenId));
         if (idx === -1) {
@@ -82408,12 +82416,12 @@ function MessageAdminView(_ref) {
             var unread = computeUnread(list);
             setBadgeNumber(unread);
             if (unread > 0) {
-              localStorage.setItem('badgeMessage', String(unread));
+              localStorage.setItem(msgBadgeKey, String(unread));
             } else {
-              localStorage.removeItem('badgeMessage');
+              localStorage.removeItem(msgBadgeKey);
             }
           } else if ((_list$ = list[0]) !== null && _list$ !== void 0 && _list$._id) {
-            localStorage.setItem('lastSeenMessageId', String(list[0]._id));
+            localStorage.setItem(msgLastSeenKey, String(list[0]._id));
           }
         } catch (error) {
           fetchFailCountRef.current += 1;
@@ -82429,7 +82437,7 @@ function MessageAdminView(_ref) {
     fetchComment();
     var pollTimer = setInterval(fetchComment, 30000);
     return () => clearInterval(pollTimer);
-  }, [canViewMessage, anchorEl, name, user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName]);
+  }, [canViewMessage, anchorEl, name, user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName]);
   (0,react.useEffect)(() => {
     if (!canViewMessage) {
       setBadgeNumber(0);
@@ -82455,7 +82463,7 @@ function MessageAdminView(_ref) {
       setMessageInfo(prev => [newMessage, ...prev]);
       setBadgeNumber(prev => {
         var next = prev + 1;
-        localStorage.setItem('badgeMessage', String(next));
+        localStorage.setItem(msgBadgeKey, String(next));
         return next;
       });
       var timeLabel = newMessage.nowTime || (newMessage.createdAt ? dayjs_min_default()(newMessage.createdAt).format('h:mm:ss A') : '');
@@ -83105,7 +83113,7 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 function NotificationVIewInfo() {
-  var _user$data3;
+  var _user$data3, _user$data4, _user$data5;
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_20__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_21__/* .selectCurrentUser */ .xu);
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState2 = _slicedToArray(_useState, 2),
@@ -83162,6 +83170,9 @@ function NotificationVIewInfo() {
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     value3 = _React$useState4[0],
     setValue3 = _React$useState4[1];
+  var notifScope = "".concat((user === null || user === void 0 || (_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.tenantId) || 'default', "_").concat((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.id) || localStorage.getItem('user') || 'anon');
+  var notifArrayKey = "ArrayNotification_".concat(notifScope);
+  var notifBadgeKey = "badgeNotification_".concat(notifScope);
   var handleChange3 = (event, newValue) => {
     var changeValue = newValue;
     setValue3(changeValue);
@@ -83173,6 +83184,8 @@ function NotificationVIewInfo() {
     setAnchorEl(null);
     setNotification([]);
     setBadgeNumber(0);
+    localStorage.removeItem(notifArrayKey);
+    localStorage.removeItem(notifBadgeKey);
     localStorage.removeItem('ArrayNotification');
     localStorage.removeItem('badgeNotification');
   };
@@ -83199,13 +83212,16 @@ function NotificationVIewInfo() {
   var open = Boolean(anchorEl);
   var id = open ? 'simple-popover' : undefined;
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    // Purge legacy unscoped keys so switching tenants on the same browser never leaks notifications
+    localStorage.removeItem('ArrayNotification');
+    localStorage.removeItem('badgeNotification');
     if (!canViewNotification) {
       setNotification([]);
       setBadgeNumber(0);
       return;
     }
     var authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
-    var storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || [];
+    var storedNotification = JSON.parse(localStorage.getItem(notifArrayKey)) || [];
     setNotification(storedNotification);
     setBadgeNumber(storedNotification.length);
     if (!authToken) {
@@ -83227,8 +83243,8 @@ function NotificationVIewInfo() {
     socket.on('newNotification', newNotification => {
       setNotification(prev => {
         var related = [newNotification, ...prev];
-        localStorage.setItem('ArrayNotification', JSON.stringify(related));
-        localStorage.setItem('badgeNotification', JSON.stringify(related.length));
+        localStorage.setItem(notifArrayKey, JSON.stringify(related));
+        localStorage.setItem(notifBadgeKey, JSON.stringify(related.length));
         return related;
       });
       setNotificationAll(prev => {
@@ -93913,15 +93929,12 @@ var PrintFooter = _ref => {
 /* harmony import */ var _utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(58240);
 /* harmony import */ var _hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(86200);
 /* harmony import */ var _hooks_useLayoutConfig__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(16666);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_4__);
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 ;
-
 
 
 
@@ -93938,14 +93951,14 @@ var PrintHeader = _ref => {
   var branchInfo = (getBranchDetails ? getBranchDetails(branchId) : null) || {};
   var registrationLines = (0,_hooks_useCompanyProfile__WEBPACK_IMPORTED_MODULE_2__/* .resolveRegistrationLines */ .jz)(branchInfo);
   var safeLogo = (0,_utils_imageSrcUtils__WEBPACK_IMPORTED_MODULE_1__/* .normalizeImageSrc */ .Xv)(branchInfo.logo);
-  var logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : (_img_images_png__WEBPACK_IMPORTED_MODULE_4___default());
+  var logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : null;
   var logoWidth = cfg['--header-logo-width'] || '210px';
   var logoAlign = cfg['--header-logo-alignment'] || 'left';
   var textAlign = logoAlign === 'center' ? 'center' : cfg['--header-text-alignment'] || (logoAlign === 'right' ? 'left' : 'right');
   var accentColor = cfg['--print-accent-color'] || '#202a5a';
   var nameSize = fontSize || cfg['--header-name-font-size'] || '12px';
   var detailsSize = cfg['--header-details-font-size'] || '9.5px';
-  var logoEl = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+  var logoEl = logoSrc ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       textAlign: logoAlign === 'center' ? 'center' : undefined
     }
@@ -93960,7 +93973,7 @@ var PrintHeader = _ref => {
       float: 'none',
       display: 'inline-block'
     }
-  }));
+  })) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null);
   var addressLines = [...registrationLines, branchInfo.address, branchInfo.province, branchInfo.country].filter(v => v && String(v).trim());
   var infoEl = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("address", {
     style: {
@@ -96041,7 +96054,7 @@ function SidebarDash(_ref) {
   }, /*#__PURE__*/react.createElement(AccountBox/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "User Account"
   })), /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
-    disabled: !isGG,
+    disabled: !isCEO && !isGG,
     sx: {
       color: 'gray',
       py: 0.7
@@ -99234,7 +99247,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.limiter,.limiter *,.container-login10
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, `.nav1Item{width:100%;height:400px;padding:auto;margin:auto}.nav-menu{justify-content:center;display:flex;align-items:center;text-align:center}.nav-menu2{position:relative;left:0}.nav-menu1{padding-left:50px;display:flex;justify-content:center;gap:70px}.menu-item1{list-style-type:none;margin:24px 0;height:20%;display:block;color:#fff;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}.menu-item2{list-style-type:none;display:block;color:#000;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}.LinkName{color:#000;display:flex;text-decoration:none;align-items:center}.LinkName .active{color:#fff;background-color:#30368a}.cardNav{position:relative;border-radius:10px}.cardNav .cardNavIcon{position:absolute;top:0;left:0;width:100%;height:100%;background:#202a5a;transition:.7s;z-index:1}.cardNav .cardNavIcon span{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .cardNavIcon .cardNavIcon1{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .face{width:200px;height:100px;transition:.5s}.cardNav .face.face1{position:relative;background:#333;display:flex;justify-content:center;align-items:center;z-index:1;transform:translateY(100px)}.cardNav:hover .face.face1{background:#ff0057;transform:translateY(0px)}.cardNav .face.face1 .cardNavContent{opacity:1;transition:.5s}.cardNav:hover .face.face1 .cardNavContent{opacity:1}.cardNav .face.face1 .cardNavContent{max-width:100px}.cardNav .cardNavIcon span{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .face{width:150px;height:100px;transition:.5s}.cardNav .face.face1{position:relative;background:#333;display:flex;justify-content:center;align-items:center;z-index:1;transform:translateY(100px)}.cardNav:hover .face.face1{background:#202a5a;transform:translateY(0px)}.cardNav .face.face1 .cardNavContent{opacity:1;transition:.5s}.cardNav:hover .face.face1 .cardNavContent{opacity:1}.cardNav.face.face1 .cardNavContent span{max-width:100px}.cardNav .face.face2{position:relative;background:#fff;text-align:center;padding:20px;box-sizing:border-box;box-shadow:0 5px 10px rgba(0,0,0,.3)}.cardNav:hover .face.face2{transform:translateY(0)}.cardNav .face.face2 .cardNavContent .btnLoginAs{position:relative;margin-left:20px;margin-top:10px;font-size:2px;text-align:center;color:#fff;padding:10px;font-size:16px;background-color:#202a5a;cursor:pointer}.cardNav .face.face2 .cardNavContent .btnLoginAs:hover{background-color:#fff;color:#202a5a;border:1px solid #202a5a}@media screen and (max-width: 899px){.nav1,.nav1Item{width:100% !important;height:auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:0 !important;margin:0 auto !important}.nav-menu{width:100% !important;padding:0 !important;margin:0 0 32px 0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;list-style:none !important;text-align:center !important}.menu-item1{margin:0 !important;padding:0 !important;width:100% !important;display:flex !important;justify-content:center !important;align-items:center !important;text-align:center !important}.nav-menu1{padding:0 !important;margin:0 auto !important;display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;max-width:280px !important;box-sizing:border-box !important}.cardNav{width:100% !important;max-width:280px !important;margin:0 auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;background:#fff !important;border-radius:16px !important;box-shadow:0 8px 30px rgba(0,0,0,.25) !important;overflow:hidden !important;padding:28px 20px !important}.cardNav .face{width:100% !important;height:auto !important;transform:none !important;position:static !important;background:rgba(0,0,0,0) !important;box-shadow:none !important;padding:0 !important;margin:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important}.cardNav .face.face1{transform:none !important;background:rgba(0,0,0,0) !important;margin-bottom:20px !important;display:flex !important;justify-content:center !important;align-items:center !important}.cardNav .face.face1 .cardNavIcon{position:static !important;width:80px !important;height:80px !important;border-radius:50% !important;background:#30368a !important;display:flex !important;align-items:center !important;justify-content:center !important;box-shadow:0 4px 12px rgba(48,54,138,.3) !important}.cardNav .face.face1 .cardNavIcon span,.cardNav .face.face1 .cardNavIcon .cardNavIcon1{position:static !important;transform:none !important;font-size:46px !important;color:#fff !important;display:flex !important;align-items:center !important;justify-content:center !important}.cardNav .face.face2{transform:none !important;background:rgba(0,0,0,0) !important;box-shadow:none !important;padding:0 !important;width:100% !important}.cardNav .face.face2 .cardNavContent{width:100% !important;display:flex !important;justify-content:center !important;align-items:center !important}.cardNav .face.face2 .cardNavContent .LinkName{width:100% !important;display:flex !important;justify-content:center !important}.cardNav .face.face2 .cardNavContent .btnLoginAs{width:100% !important;max-width:240px !important;margin:0 auto !important;padding:12px 24px !important;background:#30368a !important;color:#fff !important;font-weight:700 !important;font-size:15px !important;letter-spacing:1px !important;border-radius:25px !important;border:none !important;box-shadow:0 4px 15px rgba(48,54,138,.4) !important;cursor:pointer !important;display:block !important;text-align:center !important}}input:not([type=password]):not([type=email]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([name*=password i]):not([name*=Password]):not([name*=email i]):not([name*=Email]):not([id*=password i]):not([id*=email i]):not(.no-uppercase),textarea:not(.no-uppercase),.MuiInputBase-input:not([type=password]):not([type=email]):not([type=file]):not([name*=password i]):not([name*=Password]):not([name*=email i]):not([name*=Email]):not([id*=password i]):not([id*=email i]):not(.no-uppercase){text-transform:uppercase !important}.wrap-login100 input,.login100-form input,.input100,.no-uppercase,.no-uppercase input,.no-uppercase textarea,.no-uppercase .MuiInputBase-input,.no-uppercase .MuiOutlinedInput-input,.no-uppercase .MuiInput-input,.user-account-container input,.user-account-container textarea,.user-account-container .MuiInputBase-input,.user-account-container .MuiOutlinedInput-input,.user-account-container .MuiInput-input,.user-account-modal input,.user-account-modal textarea,.user-account-modal .MuiInputBase-input,.user-account-modal .MuiOutlinedInput-input,.user-account-modal .MuiInput-input,input[type=password],input[type=email],input[name*=password i],input[name*=Password],input[name*=email i],input[name*=Email],input[id*=password i],input[id*=email i]{text-transform:none !important}table:not(.no-uppercase):not(.login100-form) td:not(.no-uppercase):not(.keep-case),table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-case),.tableInfo10 td:not(.no-uppercase):not(.keep-case),.tableInfo10 th:not(.no-uppercase):not(.keep-case),.MuiTableCell-root:not(.no-uppercase):not(.keep-case),.MuiDataGrid-cell:not(.no-uppercase):not(.keep-case),.MuiDataGrid-columnHeaderTitle:not(.no-uppercase):not(.keep-case){text-transform:uppercase !important}.nav-menu{padding:0;margin:0 auto 12px}.menu-item1{display:flex !important;align-items:center;justify-content:center}.brand-lockup{display:inline-flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;flex-wrap:nowrap}.brand-logo-link{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}.brand-logo-img{height:clamp(42px,5vw,54px);width:auto;display:block;object-fit:contain}.brand-wordmark{display:inline-flex;align-items:center;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(28px,3.8vw,46px);line-height:1;white-space:nowrap;flex-shrink:0;text-shadow:0 2px 12px rgba(0,0,0,.28)}.brand-wordmark-erp{font-weight:700;font-size:.92em;letter-spacing:.1em;color:#93c5fd;line-height:1}.nav1{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.nav1Item{width:100%;height:auto !important;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;padding:0}.brand-header-block{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 auto 28px}.brand-lockup-opt3{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:0 auto}.brand-lockup-opt3 .brand-logo-img{height:clamp(50px,6.2vw,68px);width:auto;display:block;object-fit:contain}.brand-divider{width:1.5px;height:clamp(46px,5.6vw,60px);background:linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.08) 100%);border-radius:2px;flex-shrink:0}.brand-wordmark-stack{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;line-height:.96;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.25)}.brand-wordmark-stack .brand-wordmark-gg{font-size:clamp(26px,3.2vw,34px);font-weight:800;letter-spacing:-0.02em;color:#fff}.brand-wordmark-stack .brand-wordmark-erp{font-size:clamp(22px,2.7vw,29px);font-weight:700;letter-spacing:.12em;color:#93c5fd;margin-top:2px}.brand-tagline{margin:16px auto 0;padding:0 8px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(10.5px,1.3vw,12.5px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(226,232,240,.88);text-align:center;line-height:1.5;max-width:440px}.nav-menu1{padding-left:0 !important;margin:0 auto !important;display:flex !important;justify-content:center !important;align-items:center !important;width:100%;gap:0 !important}.cardNav{margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}.cardNav .face.face2{display:flex;align-items:center;justify-content:center}.cardNav .face.face2 .cardNavContent{width:100%;display:flex;align-items:center;justify-content:center}.cardNav .face.face2 .cardNavContent .LinkName{width:100%;justify-content:center}.cardNav .face.face2 .cardNavContent .btnLoginAs{margin:0 auto !important;min-width:120px;border:none;border-radius:8px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;letter-spacing:.08em}`, ""]);
+___CSS_LOADER_EXPORT___.push([module.id, `.nav1Item{width:100%;height:400px;padding:auto;margin:auto}.nav-menu{justify-content:center;display:flex;align-items:center;text-align:center}.nav-menu2{position:relative;left:0}.nav-menu1{padding-left:50px;display:flex;justify-content:center;gap:70px}.menu-item1{list-style-type:none;margin:24px 0;height:20%;display:block;color:#fff;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}.menu-item2{list-style-type:none;display:block;color:#000;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}.LinkName{color:#000;display:flex;text-decoration:none;align-items:center}.LinkName .active{color:#fff;background-color:#30368a}.cardNav{position:relative;border-radius:10px}.cardNav .cardNavIcon{position:absolute;top:0;left:0;width:100%;height:100%;background:#202a5a;transition:.7s;z-index:1}.cardNav .cardNavIcon span{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .cardNavIcon .cardNavIcon1{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .face{width:200px;height:100px;transition:.5s}.cardNav .face.face1{position:relative;background:#333;display:flex;justify-content:center;align-items:center;z-index:1;transform:translateY(100px)}.cardNav:hover .face.face1{background:#ff0057;transform:translateY(0px)}.cardNav .face.face1 .cardNavContent{opacity:1;transition:.5s}.cardNav:hover .face.face1 .cardNavContent{opacity:1}.cardNav .face.face1 .cardNavContent{max-width:100px}.cardNav .cardNavIcon span{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-size:80px;transition:.7s;color:#fff}.cardNav .face{width:150px;height:100px;transition:.5s}.cardNav .face.face1{position:relative;background:#333;display:flex;justify-content:center;align-items:center;z-index:1;transform:translateY(100px)}.cardNav:hover .face.face1{background:#202a5a;transform:translateY(0px)}.cardNav .face.face1 .cardNavContent{opacity:1;transition:.5s}.cardNav:hover .face.face1 .cardNavContent{opacity:1}.cardNav.face.face1 .cardNavContent span{max-width:100px}.cardNav .face.face2{position:relative;background:#fff;text-align:center;padding:20px;box-sizing:border-box;box-shadow:0 5px 10px rgba(0,0,0,.3)}.cardNav:hover .face.face2{transform:translateY(0)}.cardNav .face.face2 .cardNavContent .btnLoginAs{position:relative;margin-left:20px;margin-top:10px;font-size:2px;text-align:center;color:#fff;padding:10px;font-size:16px;background-color:#202a5a;cursor:pointer}.cardNav .face.face2 .cardNavContent .btnLoginAs:hover{background-color:#fff;color:#202a5a;border:1px solid #202a5a}@media screen and (max-width: 899px){.nav1,.nav1Item{width:100% !important;height:auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;text-align:center !important;padding:0 !important;margin:0 auto !important}.nav-menu{width:100% !important;padding:0 !important;margin:0 0 32px 0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;list-style:none !important;text-align:center !important}.menu-item1{margin:0 !important;padding:0 !important;width:100% !important;display:flex !important;justify-content:center !important;align-items:center !important;text-align:center !important}.nav-menu1{padding:0 !important;margin:0 auto !important;display:flex !important;justify-content:center !important;align-items:center !important;width:100% !important;max-width:280px !important;box-sizing:border-box !important}.cardNav{width:100% !important;max-width:280px !important;margin:0 auto !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;box-sizing:border-box !important;background:#fff !important;border-radius:16px !important;box-shadow:0 8px 30px rgba(0,0,0,.25) !important;overflow:hidden !important;padding:28px 20px !important}.cardNav .face{width:100% !important;height:auto !important;transform:none !important;position:static !important;background:rgba(0,0,0,0) !important;box-shadow:none !important;padding:0 !important;margin:0 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important}.cardNav .face.face1{transform:none !important;background:rgba(0,0,0,0) !important;margin-bottom:20px !important;display:flex !important;justify-content:center !important;align-items:center !important}.cardNav .face.face1 .cardNavIcon{position:static !important;width:80px !important;height:80px !important;border-radius:50% !important;background:#30368a !important;display:flex !important;align-items:center !important;justify-content:center !important;box-shadow:0 4px 12px rgba(48,54,138,.3) !important}.cardNav .face.face1 .cardNavIcon span,.cardNav .face.face1 .cardNavIcon .cardNavIcon1{position:static !important;transform:none !important;font-size:46px !important;color:#fff !important;display:flex !important;align-items:center !important;justify-content:center !important}.cardNav .face.face2{transform:none !important;background:rgba(0,0,0,0) !important;box-shadow:none !important;padding:0 !important;width:100% !important}.cardNav .face.face2 .cardNavContent{width:100% !important;display:flex !important;justify-content:center !important;align-items:center !important}.cardNav .face.face2 .cardNavContent .LinkName{width:100% !important;display:flex !important;justify-content:center !important}.cardNav .face.face2 .cardNavContent .btnLoginAs{width:100% !important;max-width:240px !important;margin:0 auto !important;padding:12px 24px !important;background:#30368a !important;color:#fff !important;font-weight:700 !important;font-size:15px !important;letter-spacing:1px !important;border-radius:25px !important;border:none !important;box-shadow:0 4px 15px rgba(48,54,138,.4) !important;cursor:pointer !important;display:block !important;text-align:center !important}}input:not([type=password]):not([type=email]):not([type=file]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([data-password-field=true]):not([name*=password i]):not([name*=Password]):not([name*=email i]):not([name*=Email]):not([id*=password i]):not([id*=email i]):not(.no-uppercase),textarea:not(.no-uppercase),.MuiInputBase-input:not([type=password]):not([type=email]):not([type=file]):not([data-password-field=true]):not([name*=password i]):not([name*=Password]):not([name*=email i]):not([name*=Email]):not([id*=password i]):not([id*=email i]):not(.no-uppercase){text-transform:uppercase !important}.wrap-login100 input,.login100-form input,.input100,.no-uppercase,.no-uppercase input,.no-uppercase textarea,.no-uppercase .MuiInputBase-input,.no-uppercase .MuiOutlinedInput-input,.no-uppercase .MuiInput-input,.user-account-container input,.user-account-container textarea,.user-account-container .MuiInputBase-input,.user-account-container .MuiOutlinedInput-input,.user-account-container .MuiInput-input,.user-account-modal input,.user-account-modal textarea,.user-account-modal .MuiInputBase-input,.user-account-modal .MuiOutlinedInput-input,.user-account-modal .MuiInput-input,input[type=password],input[data-password-field=true],.MuiInputBase-input[type=password],.MuiInputBase-input[data-password-field=true],.MuiOutlinedInput-input[type=password],.MuiOutlinedInput-input[data-password-field=true],input[type=email],input[name*=password i],input[name*=Password],input[name*=email i],input[name*=Email],input[id*=password i],input[id*=email i]{text-transform:none !important}table:not(.no-uppercase):not(.login100-form) td:not(.no-uppercase):not(.keep-case),table:not(.no-uppercase):not(.login100-form) th:not(.no-uppercase):not(.keep-case),.tableInfo10 td:not(.no-uppercase):not(.keep-case),.tableInfo10 th:not(.no-uppercase):not(.keep-case),.MuiTableCell-root:not(.no-uppercase):not(.keep-case),.MuiDataGrid-cell:not(.no-uppercase):not(.keep-case),.MuiDataGrid-columnHeaderTitle:not(.no-uppercase):not(.keep-case){text-transform:uppercase !important}.nav-menu{padding:0;margin:0 auto 12px}.menu-item1{display:flex !important;align-items:center;justify-content:center}.brand-lockup{display:inline-flex;align-items:center;justify-content:center;gap:14px;white-space:nowrap;flex-wrap:nowrap}.brand-logo-link{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}.brand-logo-img{height:clamp(42px,5vw,54px);width:auto;display:block;object-fit:contain}.brand-wordmark{display:inline-flex;align-items:center;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(28px,3.8vw,46px);line-height:1;white-space:nowrap;flex-shrink:0;text-shadow:0 2px 12px rgba(0,0,0,.28)}.brand-wordmark-erp{font-weight:700;font-size:.92em;letter-spacing:.1em;color:#93c5fd;line-height:1}.nav1{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.nav1Item{width:100%;height:auto !important;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;padding:0}.brand-header-block{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:0 auto 28px}.brand-lockup-opt3{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin:0 auto}.brand-lockup-opt3 .brand-logo-img{height:clamp(50px,6.2vw,68px);width:auto;display:block;object-fit:contain}.brand-divider{width:1.5px;height:clamp(46px,5.6vw,60px);background:linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.08) 100%);border-radius:2px;flex-shrink:0}.brand-wordmark-stack{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;line-height:.96;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.25)}.brand-wordmark-stack .brand-wordmark-gg{font-size:clamp(26px,3.2vw,34px);font-weight:800;letter-spacing:-0.02em;color:#fff}.brand-wordmark-stack .brand-wordmark-erp{font-size:clamp(22px,2.7vw,29px);font-weight:700;letter-spacing:.12em;color:#93c5fd;margin-top:2px}.brand-tagline{margin:16px auto 0;padding:0 8px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(10.5px,1.3vw,12.5px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(226,232,240,.88);text-align:center;line-height:1.5;max-width:440px}.nav-menu1{padding-left:0 !important;margin:0 auto !important;display:flex !important;justify-content:center !important;align-items:center !important;width:100%;gap:0 !important}.cardNav{margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}.cardNav .face.face2{display:flex;align-items:center;justify-content:center}.cardNav .face.face2 .cardNavContent{width:100%;display:flex;align-items:center;justify-content:center}.cardNav .face.face2 .cardNavContent .LinkName{width:100%;justify-content:center}.cardNav .face.face2 .cardNavContent .btnLoginAs{margin:0 auto !important;min-width:120px;border:none;border-radius:8px;font-family:"Plus Jakarta Sans","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;letter-spacing:.08em}`, ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -128204,7 +128217,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.141"};
+module.exports = {"rE":"3.7.142"};
 
 /***/ }
 
@@ -128328,7 +128341,7 @@ module.exports = {"rE":"3.7.141"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"4d413b4eaa2f9aef92c5","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"c30c63c6e9cb2bce5015","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"14dde67a1f4abde4e0e7","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"103dc990add06d159187","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"5c5d155308a10e446bd0","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"773e302b22b699e5e11a","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4b661dc0394b9ed05d78","2495":"45ff81941c891dd86852","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"8a9ebff53a19edc2c50e","2687":"db06b12447bd650cfe61","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"d261f74074976f013835","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"ee121858dcb2666fa375","3808":"6fdddad51f91799b84dd","3970":"6f5ab9a4419dc3e85cd2","3976":"e85327fb81cfc7f92fc6","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"e98cac8da3eead5762aa","4444":"153632839ad96b962ad3","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"24c513660f7fb7db206f","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6216":"8cf6ed8a809dfffd8ccf","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"2954c9f021c209e979f3","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"0f42eb6e0fd9285f7113","7645":"eb8b6da16d690f2623c5","7757":"37477c3c3de6d423c1b6","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"1e14534df13ac0b8622b","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"0619d38dd77da66e5d77","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"266b2b43139834543dc6","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8970":"5a6658323cd6ea6c883a","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"5df7773860d198b10bfd","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"c30c63c6e9cb2bce5015","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"103dc990add06d159187","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"5c5d155308a10e446bd0","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4b661dc0394b9ed05d78","2495":"69cbaeb1aec40d1d8c88","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"8a9ebff53a19edc2c50e","2687":"db06b12447bd650cfe61","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"d261f74074976f013835","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"6fdddad51f91799b84dd","3970":"6f5ab9a4419dc3e85cd2","3976":"e85327fb81cfc7f92fc6","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"e98cac8da3eead5762aa","4444":"153632839ad96b962ad3","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"24c513660f7fb7db206f","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"2954c9f021c209e979f3","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"0f42eb6e0fd9285f7113","7645":"eb8b6da16d690f2623c5","7757":"37477c3c3de6d423c1b6","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"266b2b43139834543dc6","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8970":"5a6658323cd6ea6c883a","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"5df7773860d198b10bfd","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -128687,6 +128700,11 @@ function clearAuthSession() {
     SESSION_AUTH_KEYS.forEach(k => {
       var _window$sessionStorag;
       (_window$sessionStorag = window.sessionStorage) === null || _window$sessionStorag === void 0 || _window$sessionStorag.removeItem(k);
+    });
+    // Rule 243: Purge cross-tenant cached notifications & message badges on logout/switch
+    ['ArrayNotification', 'badgeNotification', 'badgeMessage', 'lastSeenMessageId'].forEach(k => {
+      var _window$localStorage;
+      (_window$localStorage = window.localStorage) === null || _window$localStorage === void 0 || _window$localStorage.removeItem(k);
     });
     if (typeof ((_window$electron3 = window.electron) === null || _window$electron3 === void 0 ? void 0 : _window$electron3.syncAuthSession) === 'function') {
       window.electron.syncAuthSession(null);
@@ -132056,6 +132074,14 @@ function Loginadmin() {
       if (isLoading) return;
       try {
         setIsLoading(true);
+        // Purge any cached data or legacy unscoped notification/message keys before signing in
+        try {
+          (0,apiCache/* clearAllCache */.pc)();
+          localStorage.removeItem('ArrayNotification');
+          localStorage.removeItem('badgeNotification');
+          localStorage.removeItem('badgeMessage');
+          localStorage.removeItem('lastSeenMessageId');
+        } catch (_) {}
         var trimmedCode = String(companyCode || '').trim();
         var userData = yield login(Loginadmin_objectSpread({
           employeeName,
@@ -132068,10 +132094,16 @@ function Loginadmin() {
         }
         yield new Promise(resolve => setTimeout(resolve, 500));
         var user = jwtDecode(userData.token);
-        setTempUserData({
+        var nextTempUserData = {
           user,
           userData
-        });
+        };
+        setTempUserData(nextTempUserData);
+        var resolvedBranches = [{
+          branchId: 'HQ',
+          branchName: 'HeadQuarters'
+        }];
+        var defaultBranchId = 'HQ';
 
         // Fetch Branches logic
         try {
@@ -132101,8 +132133,10 @@ function Loginadmin() {
             }
           }
           if (employeeName && employeeName.trim().toUpperCase() === 'GG') {
-            setAvailableBranches([...allBranches]);
-            setSelectedBranch(allBranches[0] ? allBranches[0].branchId : 'HQ');
+            resolvedBranches = [...allBranches];
+            defaultBranchId = resolvedBranches[0] ? resolvedBranches[0].branchId : 'HQ';
+            setAvailableBranches(resolvedBranches);
+            setSelectedBranch(defaultBranchId);
           } else {
             // Fetch Grant Access for this user
             var accessRes = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
@@ -132110,8 +132144,10 @@ function Loginadmin() {
             if (myAccess && myAccess.branches && myAccess.branches.length > 0) {
               var myBranches = allBranches.filter(b => myAccess.branches.includes(b.branchName) || myAccess.branches.includes(b.branchId));
               if (myBranches.length > 0) {
+                resolvedBranches = myBranches;
+                defaultBranchId = myBranches[0].branchId;
                 setAvailableBranches(myBranches);
-                setSelectedBranch(myBranches[0].branchId);
+                setSelectedBranch(defaultBranchId);
               } else {
                 localStorage.removeItem('token');
                 sessionStorage.removeItem('token');
@@ -132119,6 +132155,11 @@ function Loginadmin() {
                 setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
                 return;
               }
+            } else if (String(role || '').toUpperCase() === 'CEO') {
+              resolvedBranches = [...allBranches];
+              defaultBranchId = resolvedBranches[0] ? resolvedBranches[0].branchId : 'HQ';
+              setAvailableBranches(resolvedBranches);
+              setSelectedBranch(defaultBranchId);
             } else {
               localStorage.removeItem('token');
               setIsErrorLoading(true);
@@ -132134,6 +132175,8 @@ function Loginadmin() {
           setConfirmPermanentPassword('');
           setPwChangeError('');
           setShowFirstLoginPwModal(true);
+        } else if (resolvedBranches.length <= 1) {
+          finalizeLoginNavigation(nextTempUserData, defaultBranchId);
         } else {
           setShowBranchModal(true);
         }
@@ -132170,6 +132213,32 @@ function Loginadmin() {
       return _ref2.apply(this, arguments);
     };
   }();
+  var finalizeLoginNavigation = (payload, branchIdToUse) => {
+    if (!payload) return;
+    var user = payload.user,
+      userData = payload.userData;
+    sessionStorage.setItem('user', user.userId);
+    sessionStorage.setItem('token', userData.token);
+    if (checkUser) {
+      localStorage.setItem('UserNameInfo', employeeName || (user === null || user === void 0 ? void 0 : user.employeeName) || '');
+      if (companyCode && companyCode.trim()) {
+        localStorage.setItem('CompanyCodeInfo', companyCode.trim());
+      } else {
+        localStorage.removeItem('CompanyCodeInfo');
+      }
+    } else {
+      localStorage.removeItem('UserNameInfo');
+      localStorage.removeItem('CompanyCodeInfo');
+    }
+    localStorage.removeItem('UserPassInfo');
+    localStorage.setItem('activeSidebarMenu', '1');
+    localStorage.setItem('activeSidebarMenuE2', '1');
+    localStorage.setItem('selectedBranch', branchIdToUse || selectedBranch || 'HQ');
+    setEmployeeName('');
+    setPassword('');
+    setShowBranchModal(false);
+    navigate('/AdminHome');
+  };
   var handleFirstLoginPasswordSubmit = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -132188,7 +132257,13 @@ function Loginadmin() {
           newPassword: newPermanentPassword
         });
         setShowFirstLoginPwModal(false);
-        setShowBranchModal(true);
+        if (availableBranches.length <= 1) {
+          var _availableBranches$;
+          var singleBranchId = selectedBranch || ((_availableBranches$ = availableBranches[0]) === null || _availableBranches$ === void 0 ? void 0 : _availableBranches$.branchId) || 'HQ';
+          finalizeLoginNavigation(tempUserData, singleBranchId);
+        } else {
+          setShowBranchModal(true);
+        }
       } catch (err) {
         var _err$response;
         setPwChangeError((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to update password. Please try again.');
@@ -132201,31 +132276,7 @@ function Loginadmin() {
     };
   }();
   var handleBranchSelectSubmit = () => {
-    if (tempUserData) {
-      var user = tempUserData.user,
-        userData = tempUserData.userData;
-      sessionStorage.setItem('user', user.userId);
-      sessionStorage.setItem('token', userData.token);
-      if (checkUser) {
-        localStorage.setItem('UserNameInfo', employeeName || (user === null || user === void 0 ? void 0 : user.employeeName) || '');
-        if (companyCode && companyCode.trim()) {
-          localStorage.setItem('CompanyCodeInfo', companyCode.trim());
-        } else {
-          localStorage.removeItem('CompanyCodeInfo');
-        }
-      } else {
-        localStorage.removeItem('UserNameInfo');
-        localStorage.removeItem('CompanyCodeInfo');
-      }
-      localStorage.removeItem('UserPassInfo');
-      localStorage.setItem('activeSidebarMenu', '1');
-      localStorage.setItem('activeSidebarMenuE2', '1');
-      localStorage.setItem('selectedBranch', selectedBranch);
-      setEmployeeName('');
-      setPassword('');
-      setShowBranchModal(false);
-      navigate('/AdminHome');
-    }
+    finalizeLoginNavigation(tempUserData, selectedBranch);
   };
   var handleKeyDown = e => {
     if (e.key === 'Enter') {
@@ -132294,7 +132345,9 @@ function Loginadmin() {
     required: true,
     className: "input100 no-uppercase",
     type: showPassword ? 'text' : 'password',
+    "data-password-field": "true",
     name: "password",
+    autoComplete: "current-password",
     placeholder: "Password",
     value: password,
     onChange: handleChangePass,
@@ -132465,6 +132518,7 @@ function Loginadmin() {
     }
   }, pwChangeError), /*#__PURE__*/react.createElement(Box/* default */.A, {
     component: "form",
+    autoComplete: "off",
     onSubmit: handleFirstLoginPasswordSubmit,
     sx: {
       display: 'flex',
@@ -132476,6 +132530,13 @@ function Loginadmin() {
     fullWidth: true,
     size: "small",
     type: "password",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "New Password (min 6 chars)",
     value: newPermanentPassword,
     onChange: e => setNewPermanentPassword(e.target.value)
@@ -132484,6 +132545,13 @@ function Loginadmin() {
     fullWidth: true,
     size: "small",
     type: "password",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "Confirm New Password",
     value: confirmPermanentPassword,
     onChange: e => setConfirmPermanentPassword(e.target.value)
@@ -147939,7 +148007,7 @@ var BlockDamageView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* imp
 var BlockMixerView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2122).then(__webpack_require__.bind(__webpack_require__, 12122)));
 var BlockFactoryLayout = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 4237).then(__webpack_require__.bind(__webpack_require__, 44237)));
 var SuperAdminConsole = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2687).then(__webpack_require__.bind(__webpack_require__, 92687)));
-var ErpLandingFlow = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 6216).then(__webpack_require__.bind(__webpack_require__, 36216)));
+var ErpLandingFlow = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 108).then(__webpack_require__.bind(__webpack_require__, 80108)));
 function App_App() {
   (0,useLayoutConfig/* default */.Ay)();
   (0,react.useEffect)(() => {

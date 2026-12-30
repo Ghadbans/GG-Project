@@ -187,8 +187,10 @@ Route.route("/message", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     res.setHeader('Pragma', 'no-cache');
+    const msgFilter = req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {};
+    if (req.tenantId) msgFilter.tenantId = req.tenantId;
     await messageSchema
-      .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
+      .find(msgFilter)
       .then((result) => {
         res.json({
           data: result,
@@ -214,7 +216,9 @@ Route.route("/create-message").post(async (req, res, next) => {
     };
     const message = new messageSchema(payload);
     await message.save();
-    req.io.emit('newMessage',message);
+    if (typeof req.emitToTenant === 'function') {
+      req.emitToTenant('newMessage', message);
+    }
     res.status(201).send('Message Saved Successfully');
 } catch (error) {
     res.status(500).send('Error saving Message')
@@ -269,6 +273,7 @@ Route.route("/notification", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
     try {
       const filter = branchFilter(req);
+      if (req.tenantId) filter.tenantId = req.tenantId;
       if (req.query.idInfo) {
         filter.idInfo = req.query.idInfo;
       } else if (req.query.projectId) {

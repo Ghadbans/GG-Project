@@ -131,6 +131,10 @@ export function clearAuthSession() {
     SESSION_AUTH_KEYS.forEach((k) => {
       window.sessionStorage?.removeItem(k);
     });
+    // Rule 243: Purge cross-tenant cached notifications & message badges on logout/switch
+    ['ArrayNotification', 'badgeNotification', 'badgeMessage', 'lastSeenMessageId'].forEach((k) => {
+      window.localStorage?.removeItem(k);
+    });
     if (typeof window.electron?.syncAuthSession === 'function') {
       window.electron.syncAuthSession(null);
     }

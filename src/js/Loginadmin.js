@@ -14,7 +14,7 @@ import { selectCurrentUser, setUser } from './features/auth/authSlice';
 import { Checkbox, Modal, Box, Typography, Button, FormControl, Select, MenuItem, InputLabel, TextField } from '@mui/material';
 import Visibility from '@mui/icons-material/Visibility';
 import axios from 'axios';
-import { cachedGet } from './utils/apiCache';
+import { cachedGet, clearAllCache } from './utils/apiCache';
 import { ENDPOINT_URL, API_BASE_URL } from './apiConfig';
 
 
@@ -110,6 +110,14 @@ function Loginadmin() {
 
 		try {
 			setIsLoading(true);
+			// Purge any cached data or legacy unscoped notification/message keys before signing in
+			try {
+				clearAllCache();
+				localStorage.removeItem('ArrayNotification');
+				localStorage.removeItem('badgeNotification');
+				localStorage.removeItem('badgeMessage');
+				localStorage.removeItem('lastSeenMessageId');
+			} catch (_) {}
 			const trimmedCode = String(companyCode || '').trim();
 			const userData = await login({
 				employeeName,
@@ -121,7 +129,11 @@ function Loginadmin() {
 			}
 			await new Promise((resolve) => setTimeout(resolve, 500));
 			const user = jwtDecode(userData.token);
-			setTempUserData({ user, userData });
+			const nextTempUserData = { user, userData };
+			setTempUserData(nextTempUserData);
+
+			let resolvedBranches = [{ branchId: 'HQ', branchName: 'HeadQuarters' }];
+			let defaultBranchId = 'HQ';
 
 			// Fetch Branches logic
 			try {
@@ -146,8 +158,10 @@ function Loginadmin() {
 				}
 
 				if (employeeName && employeeName.trim().toUpperCase() === 'GG') {
-					setAvailableBranches([...allBranches]);
-					setSelectedBranch(allBranches[0] ? allBranches[0].branchId : 'HQ');
+					resolvedBranches = [...allBranches];
+					defaultBranchId = resolvedBranches[0] ? resolvedBranches[0].branchId : 'HQ';
+					setAvailableBranches(resolvedBranches);
+					setSelectedBranch(defaultBranchId);
 				} else {
 					// Fetch Grant Access for this user
 					const accessRes = await cachedGet(`${ENDPOINT_URL}/grantAccess`);
@@ -155,8 +169,10 @@ function Loginadmin() {
 					if (myAccess && myAccess.branches && myAccess.branches.length > 0) {
 						const myBranches = allBranches.filter(b => myAccess.branches.includes(b.branchName) || myAccess.branches.includes(b.branchId));
 						if (myBranches.length > 0) {
+							resolvedBranches = myBranches;
+							defaultBranchId = myBranches[0].branchId;
 							setAvailableBranches(myBranches);
-							setSelectedBranch(myBranches[0].branchId);
+							setSelectedBranch(defaultBranchId);
 						} else {
 							localStorage.removeItem('token');
 							sessionStorage.removeItem('token');
@@ -164,6 +180,11 @@ function Loginadmin() {
 							setErrorMsg('Your account has not been assigned to any branch. Please contact your administrator.');
 							return;
 						}
+					} else if (String(role || '').toUpperCase() === 'CEO') {
+						resolvedBranches = [...allBranches];
+						defaultBranchId = resolvedBranches[0] ? resolvedBranches[0].branchId : 'HQ';
+						setAvailableBranches(resolvedBranches);
+						setSelectedBranch(defaultBranchId);
 					} else {
 						localStorage.removeItem('token');
 						setIsErrorLoading(true);
@@ -181,6 +202,8 @@ function Loginadmin() {
 				setConfirmPermanentPassword('');
 				setPwChangeError('');
 				setShowFirstLoginPwModal(true);
+			} else if (resolvedBranches.length <= 1) {
+				finalizeLoginNavigation(nextTempUserData, defaultBranchId);
 			} else {
 				setShowBranchModal(true);
 			}
@@ -216,6 +239,33 @@ function Loginadmin() {
 		}
 	}
 
+	const finalizeLoginNavigation = (payload, branchIdToUse) => {
+		if (!payload) return;
+		const { user, userData } = payload;
+		sessionStorage.setItem('user', user.userId);
+		sessionStorage.setItem('token', userData.token);
+		if (checkUser) {
+			localStorage.setItem('UserNameInfo', employeeName || user?.employeeName || '');
+			if (companyCode && companyCode.trim()) {
+				localStorage.setItem('CompanyCodeInfo', companyCode.trim());
+			} else {
+				localStorage.removeItem('CompanyCodeInfo');
+			}
+		} else {
+			localStorage.removeItem('UserNameInfo');
+			localStorage.removeItem('CompanyCodeInfo');
+		}
+		localStorage.removeItem('UserPassInfo');
+		localStorage.setItem('activeSidebarMenu', '1');
+		localStorage.setItem('activeSidebarMenuE2', '1');
+		localStorage.setItem('selectedBranch', branchIdToUse || selectedBranch || 'HQ');
+
+		setEmployeeName('');
+		setPassword('');
+		setShowBranchModal(false);
+		navigate('/AdminHome');
+	};
+
 	const handleFirstLoginPasswordSubmit = async (e) => {
 		e.preventDefault();
 		if (newPermanentPassword.length < 6) {
@@ -233,7 +283,12 @@ function Loginadmin() {
 				newPassword: newPermanentPassword
 			});
 			setShowFirstLoginPwModal(false);
-			setShowBranchModal(true);
+			if (availableBranches.length <= 1) {
+				const singleBranchId = selectedBranch || availableBranches[0]?.branchId || 'HQ';
+				finalizeLoginNavigation(tempUserData, singleBranchId);
+			} else {
+				setShowBranchModal(true);
+			}
 		} catch (err) {
 			setPwChangeError(err?.response?.data?.message || 'Failed to update password. Please try again.');
 		} finally {
@@ -242,31 +297,7 @@ function Loginadmin() {
 	};
 
 	const handleBranchSelectSubmit = () => {
-		if (tempUserData) {
-			const { user, userData } = tempUserData;
-			sessionStorage.setItem('user', user.userId);
-			sessionStorage.setItem('token', userData.token);
-			if (checkUser) {
-				localStorage.setItem('UserNameInfo', employeeName || user?.employeeName || '');
-				if (companyCode && companyCode.trim()) {
-					localStorage.setItem('CompanyCodeInfo', companyCode.trim());
-				} else {
-					localStorage.removeItem('CompanyCodeInfo');
-				}
-			} else {
-				localStorage.removeItem('UserNameInfo');
-				localStorage.removeItem('CompanyCodeInfo');
-			}
-			localStorage.removeItem('UserPassInfo');
-			localStorage.setItem('activeSidebarMenu', '1');
-			localStorage.setItem('activeSidebarMenuE2', '1');
-			localStorage.setItem('selectedBranch', selectedBranch);
-			
-			setEmployeeName('');
-			setPassword('');
-			setShowBranchModal(false);
-			navigate('/AdminHome');
-		}
+		finalizeLoginNavigation(tempUserData, selectedBranch);
 	}
 
 	const handleKeyDown = (e) => {
@@ -309,7 +340,7 @@ function Loginadmin() {
 								</span>
 							</div>
 							<div className="wrap-input100">
-								<input required className="input100 no-uppercase" type={showPassword ? 'text' : 'password'} name="password" placeholder="Password" value={password} onChange={handleChangePass} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
+								<input required className="input100 no-uppercase" type={showPassword ? 'text' : 'password'} data-password-field="true" name="password" autoComplete="current-password" placeholder="Password" value={password} onChange={handleChangePass} onKeyDown={handleKeyDown} autoCapitalize="none" autoCorrect="off" spellCheck="false" style={{ textTransform: 'none' }} />
 								<span className="focus-input100"></span>
 								<span className="symbol-input100">
 									<LockIcon />
@@ -438,12 +469,14 @@ function Loginadmin() {
 							{pwChangeError}
 						</Typography>
 					)}
-					<Box component="form" onSubmit={handleFirstLoginPasswordSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+					<Box component="form" autoComplete="off" onSubmit={handleFirstLoginPasswordSubmit} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
 						<TextField
 							required
 							fullWidth
 							size="small"
 							type="password"
+							autoComplete="new-password"
+							inputProps={{ 'data-password-field': 'true', style: { textTransform: 'none' } }}
 							label="New Password (min 6 chars)"
 							value={newPermanentPassword}
 							onChange={(e) => setNewPermanentPassword(e.target.value)}
@@ -453,6 +486,8 @@ function Loginadmin() {
 							fullWidth
 							size="small"
 							type="password"
+							autoComplete="new-password"
+							inputProps={{ 'data-password-field': 'true', style: { textTransform: 'none' } }}
 							label="Confirm New Password"
 							value={confirmPermanentPassword}
 							onChange={(e) => setConfirmPermanentPassword(e.target.value)}

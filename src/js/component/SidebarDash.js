@@ -772,7 +772,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
                 </ListItemButton>
 
                 <ListItemButton
-                  disabled={!isGG}
+                  disabled={!isCEO && !isGG}
                   sx={{ color: 'gray', py: 0.7 }}
                   component={NavLink}
                   to="/RolePermission"

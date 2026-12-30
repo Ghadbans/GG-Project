@@ -1003,8 +1003,8 @@ function GrantAccessUpdateView() {
     var _ref1 = _asyncToGenerator(function* (e) {
       var _irMod$access, _irMod$access2, _irMod$access3, _irMod$access4, _irMod$access5;
       e.preventDefault();
-      if (user.data.userName !== 'GG') {
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can modify access.');
+      if (user.data.userName !== 'GG' && String(user.data.role || '').toUpperCase() !== 'CEO') {
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only Admin / CEO can modify access.');
         return;
       }
       if (!Array.isArray(branches) || branches.length === 0) {

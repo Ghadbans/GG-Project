@@ -751,8 +751,8 @@ function GrantAccessFormView() {
   var handleSubmit = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (e) {
       e.preventDefault();
-      if (user.data.userName !== 'GG') {
-        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only GG can grant access.');
+      if (user.data.userName !== 'GG' && String(user.data.role || '').toUpperCase() !== 'CEO') {
+        (0,_utils_nonBlockingDialog__WEBPACK_IMPORTED_MODULE_39__/* .notifyWarning */ .KQ)('Only Admin / CEO can grant access.');
         return;
       }
       if (!Array.isArray(branches) || branches.length === 0) {

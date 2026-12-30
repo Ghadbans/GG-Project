@@ -18,6 +18,7 @@ const {
   normalizeTenantId,
   getCurrentTenantId,
   runWithTenant,
+  emitToTenant,
 } = require('../utils/tenantContext');
 
 /**
@@ -514,7 +515,7 @@ router.post('/maintenance-update', verifyZaynSecret, async (req, res) => {
 
     const io = req.io || req.app?.get('io');
     if (io) {
-      io.emit('newNotification', notif);
+      emitToTenant(io, DEFAULT_TENANT_ID, 'newNotification', notif);
     }
 
     return res.json({

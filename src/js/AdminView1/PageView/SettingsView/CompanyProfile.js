@@ -50,7 +50,6 @@ import { cachedGet } from '../../../utils/apiCache';
 import { normalizeImageSrc, compressLogoFile } from '../../../utils/imageSrcUtils';
 import { broadcastCompanyProfileUpdated } from '../../../hooks/useCompanyProfile';
 import { handleUserLogout } from '../../../utils/authUtils';
-import defaultLogo from '../../../img/images.png';
 import SidebarDashE2 from '../../../component/SidebarDashE2';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
 import MessageAdminView from '../../MessageAdminView';
@@ -512,14 +511,23 @@ function CompanyProfile() {
                             mb: 2,
                           }}
                         >
-                          <img
-                            src={safeActiveLogo || defaultLogo}
-                            alt="Company Logo"
-                            style={{ maxWidth: '100%', maxHeight: '110px', objectFit: 'contain' }}
-                          />
+                          {safeActiveLogo ? (
+                            <img
+                              src={safeActiveLogo}
+                              alt="Company Logo"
+                              style={{ maxWidth: '100%', maxHeight: '110px', objectFit: 'contain' }}
+                            />
+                          ) : (
+                            <Box sx={{ textAlign: 'center', color: '#94a3b8' }}>
+                              <BusinessIcon sx={{ fontSize: 40, color: '#cbd5e1', mb: 0.5 }} />
+                              <Typography variant="caption" display="block" fontWeight={700} color="#64748b">
+                                Upload Your Company Logo
+                              </Typography>
+                            </Box>
+                          )}
                         </Box>
                         <Typography variant="h6" fontWeight={800} color="#0f172a" align="center">
-                          {activeProfile.companyName || 'GLOBAL GATE SARL'}
+                          {activeProfile.companyName || 'Your Company Name'}
                         </Typography>
                         <Typography variant="caption" color="text.secondary" display="block" align="center" sx={{ mt: 0.5 }}>
                           {activeProfile.province ? `${activeProfile.province}, ` : ''}{activeProfile.country || ''}
@@ -678,11 +686,20 @@ function CompanyProfile() {
                       p: 1,
                     }}
                   >
-                    <img
-                      src={normalizeImageSrc(formData.logo) || defaultLogo}
-                      alt="Logo Preview"
-                      style={{ maxWidth: '100%', maxHeight: '80px', objectFit: 'contain' }}
-                    />
+                    {normalizeImageSrc(formData.logo) ? (
+                      <img
+                        src={normalizeImageSrc(formData.logo)}
+                        alt="Logo Preview"
+                        style={{ maxWidth: '100%', maxHeight: '80px', objectFit: 'contain' }}
+                      />
+                    ) : (
+                      <Box sx={{ textAlign: 'center', color: '#94a3b8' }}>
+                        <BusinessIcon sx={{ fontSize: 30, color: '#cbd5e1' }} />
+                        <Typography variant="caption" display="block" fontWeight={600} color="#64748b" sx={{ fontSize: '0.68rem' }}>
+                          Upload Your Company Logo
+                        </Typography>
+                      </Box>
+                    )}
                   </Box>
                 </Grid>
                 <Grid item xs={12} sm={8}>

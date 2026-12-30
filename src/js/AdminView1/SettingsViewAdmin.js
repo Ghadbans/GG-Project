@@ -386,15 +386,17 @@ function SettingsViewAdmin() {
                     </Alert>
                   )}
 
-                  <Box component="form" onSubmit={handlePasswordChange} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                  <Box component="form" autoComplete="off" className="no-uppercase" onSubmit={handlePasswordChange} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                     <TextField
                       label="Current Password"
+                      name="currentPassword"
                       type={showPasswords ? 'text' : 'password'}
                       value={oldPassword}
                       onChange={(e) => setOldPassword(e.target.value)}
                       fullWidth
                       required
                       autoComplete="current-password"
+                      inputProps={{ 'data-password-field': 'true', style: { textTransform: 'none' } }}
                       InputProps={{
                         endAdornment: (
                           <InputAdornment position="end">
@@ -407,6 +409,7 @@ function SettingsViewAdmin() {
                     />
                     <TextField
                       label="New Password"
+                      name="newPassword"
                       type={showPasswords ? 'text' : 'password'}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
@@ -414,15 +417,18 @@ function SettingsViewAdmin() {
                       required
                       helperText="Minimum 6 characters"
                       autoComplete="new-password"
+                      inputProps={{ 'data-password-field': 'true', style: { textTransform: 'none' } }}
                     />
                     <TextField
                       label="Confirm New Password"
+                      name="confirmNewPassword"
                       type={showPasswords ? 'text' : 'password'}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       fullWidth
                       required
                       autoComplete="new-password"
+                      inputProps={{ 'data-password-field': 'true', style: { textTransform: 'none' } }}
                     />
                     <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}>
                       <Button

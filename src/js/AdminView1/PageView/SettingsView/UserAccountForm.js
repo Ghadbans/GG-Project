@@ -381,7 +381,7 @@ function UserAccountForm() {
           <Toolbar />
           <Container maxWidth="lg" sx={{ mt: 8 }} >
             <div>
-              <form className="no-uppercase">
+              <form className="no-uppercase" autoComplete="off">
                 <Grid container style={{ alignItems: 'center', padding: '160px' }} spacing={3} component={Paper}>
                   <Grid item xs={10}>
                     <Autocomplete
@@ -428,7 +428,8 @@ function UserAccountForm() {
                         placeholder="e.g. boni.ilunga"
                         value={loginUsername}
                         onChange={(e) => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.'))}
-                        inputProps={{ style: { textTransform: 'none' } }}
+                        autoComplete="off"
+                        inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }}
                         error={usernameStatus.available === false}
                         helperText={
                           usernameStatus.checking
@@ -467,7 +468,8 @@ function UserAccountForm() {
                       name='employeeEmail'
                       label='Email'
                       type='email'
-                      inputProps={{ style: { textTransform: 'none' } }}
+                      autoComplete='off'
+                      inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }}
                       size="small"
                       sx={{ width: '100%', backgroundColor: 'white' }}
                     />
@@ -481,9 +483,13 @@ function UserAccountForm() {
                       <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
                       <Input
                         id="outlined-adornment-password"
+                        name="newUserPassword"
                         className="no-uppercase"
+                        autoComplete="new-password"
+                        inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                         style={{ textTransform: 'none' }}
                         type={showPassword ? 'text' : 'password'}
+                        value={password}
                         endAdornment={
                           <InputAdornment position="end">
                             <IconButton

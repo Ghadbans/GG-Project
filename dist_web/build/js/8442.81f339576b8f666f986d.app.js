@@ -1578,6 +1578,7 @@ function UserAccount() {
     component: "h2"
   }, "Edit User Account"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
     onSubmit: handleResetPassword,
+    autoComplete: "off",
     className: "no-uppercase user-account-modal"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .Ay, {
     container: true,
@@ -1636,7 +1637,9 @@ function UserAccount() {
     placeholder: "e.g. boni.ilunga",
     value: loginUsername,
     onChange: e => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.')),
+    autoComplete: "off",
     inputProps: {
+      autoComplete: 'off',
       style: {
         textTransform: 'none'
       }
@@ -1678,12 +1681,22 @@ function UserAccount() {
     },
     variant: "outlined"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
-    id: "outlined-adornment-password",
+    id: "edit-user-old-password",
+    name: "editUserOldPassword",
     className: "no-uppercase",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     style: {
       textTransform: 'none'
     },
     type: showPassword ? 'text' : 'password',
+    value: oldPassword,
     endAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
       position: "end"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
@@ -1707,12 +1720,22 @@ function UserAccount() {
     },
     variant: "outlined"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
-    id: "outlined-adornment-password",
+    id: "edit-user-new-password",
+    name: "editUserNewPassword",
     className: "no-uppercase",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     style: {
       textTransform: 'none'
     },
     type: showPassword1 ? 'text' : 'password',
+    value: newPassword,
     endAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
       position: "end"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {

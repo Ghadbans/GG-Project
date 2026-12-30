@@ -147,8 +147,8 @@ exports.getAllFleets = async (req, res) => {
                                 branchId: car.branchId
                             });
                             await newNotif.save();
-                            if (req.io) {
-                                req.io.emit('newNotification', newNotif);
+                            if (typeof req.emitToTenant === 'function') {
+                                req.emitToTenant('newNotification', newNotif);
                             }
                         }
                     }

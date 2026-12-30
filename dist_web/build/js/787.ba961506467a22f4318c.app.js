@@ -682,6 +682,8 @@ function SettingsViewAdmin() {
     }
   }, pwdFeedback.message), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     component: "form",
+    autoComplete: "off",
+    className: "no-uppercase",
     onSubmit: handlePasswordChange,
     sx: {
       display: 'flex',
@@ -690,12 +692,19 @@ function SettingsViewAdmin() {
     }
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
     label: "Current Password",
+    name: "currentPassword",
     type: showPasswords ? 'text' : 'password',
     value: oldPassword,
     onChange: e => setOldPassword(e.target.value),
     fullWidth: true,
     required: true,
     autoComplete: "current-password",
+    inputProps: {
+      'data-password-field': 'true',
+      style: {
+        textTransform: 'none'
+      }
+    },
     InputProps: {
       endAdornment: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_27__/* ["default"] */ .A, {
         position: "end"
@@ -707,21 +716,35 @@ function SettingsViewAdmin() {
     }
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
     label: "New Password",
+    name: "newPassword",
     type: showPasswords ? 'text' : 'password',
     value: newPassword,
     onChange: e => setNewPassword(e.target.value),
     fullWidth: true,
     required: true,
     helperText: "Minimum 6 characters",
-    autoComplete: "new-password"
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      style: {
+        textTransform: 'none'
+      }
+    }
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
     label: "Confirm New Password",
+    name: "confirmNewPassword",
     type: showPasswords ? 'text' : 'password',
     value: confirmPassword,
     onChange: e => setConfirmPassword(e.target.value),
     fullWidth: true,
     required: true,
-    autoComplete: "new-password"
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      style: {
+        textTransform: 'none'
+      }
+    }
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     sx: {
       display: 'flex',

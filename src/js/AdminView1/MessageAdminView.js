@@ -74,8 +74,11 @@ function MessageAdminView({ name, role }) {
   const [replyingTo, setReplyingTo] = useState(null);
   const inputRef = useRef(null);
   const fetchFailCountRef = useRef(0);
+  const msgScope = `${user?.data?.tenantId || 'default'}_${user?.data?.id || localStorage.getItem('user') || 'anon'}`;
+  const msgBadgeKey = `badgeMessage_${msgScope}`;
+  const msgLastSeenKey = `lastSeenMessageId_${msgScope}`;
   const [badgeNumber, setBadgeNumber] = useState(
-    parseInt(localStorage.getItem('badgeMessage')) || 0
+    parseInt(localStorage.getItem(msgBadgeKey)) || 0
   );
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -83,9 +86,10 @@ function MessageAdminView({ name, role }) {
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
     setBadgeNumber(0);
+    localStorage.removeItem(msgBadgeKey);
     localStorage.removeItem('badgeMessage');
     if (messageInfo.length > 0 && messageInfo[0]?._id) {
-      localStorage.setItem('lastSeenMessageId', String(messageInfo[0]._id));
+      localStorage.setItem(msgLastSeenKey, String(messageInfo[0]._id));
     }
   };
 
@@ -98,13 +102,17 @@ function MessageAdminView({ name, role }) {
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
   useEffect(() => {
+    // Purge legacy unscoped keys so switching tenants on the same browser never leaks message badges
+    localStorage.removeItem('badgeMessage');
+    localStorage.removeItem('lastSeenMessageId');
     if (!canViewMessage) {
       setMessageInfo([]);
+      setBadgeNumber(0);
       return;
     }
     const computeUnread = (list) => {
       const currentUser = String(name || user?.data?.userName || '').trim().toLowerCase();
-      const lastSeenId = localStorage.getItem('lastSeenMessageId');
+      const lastSeenId = localStorage.getItem(msgLastSeenKey);
       if (lastSeenId) {
         const idx = list.findIndex((m) => String(m._id) === String(lastSeenId));
         if (idx === -1) {
@@ -134,12 +142,12 @@ function MessageAdminView({ name, role }) {
           const unread = computeUnread(list);
           setBadgeNumber(unread);
           if (unread > 0) {
-            localStorage.setItem('badgeMessage', String(unread));
+            localStorage.setItem(msgBadgeKey, String(unread));
           } else {
-            localStorage.removeItem('badgeMessage');
+            localStorage.removeItem(msgBadgeKey);
           }
         } else if (list[0]?._id) {
-          localStorage.setItem('lastSeenMessageId', String(list[0]._id));
+          localStorage.setItem(msgLastSeenKey, String(list[0]._id));
         }
       } catch (error) {
         fetchFailCountRef.current += 1;
@@ -175,7 +183,7 @@ function MessageAdminView({ name, role }) {
       setMessageInfo((prev) => [newMessage, ...prev])
       setBadgeNumber((prev) => {
         const next = prev + 1;
-        localStorage.setItem('badgeMessage', String(next));
+        localStorage.setItem(msgBadgeKey, String(next));
         return next;
       });
       const timeLabel = newMessage.nowTime || (newMessage.createdAt ? dayjs(newMessage.createdAt).format('h:mm:ss A') : '');

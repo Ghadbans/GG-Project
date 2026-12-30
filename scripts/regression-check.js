@@ -4573,15 +4573,15 @@ async function runTests() {
     );
 
     assert(
-      layoutMgr209.includes('INV-002839') &&
+      layoutMgr209.includes('INV-000001') &&
         layoutMgr209.includes('SUB TOTAL') &&
-        layoutMgr209.includes('Q-001782') &&
+        layoutMgr209.includes('Q-000001') &&
         layoutMgr209.includes('JOB CARD INFO') &&
         layoutMgr209.includes('CLIENT INFO') &&
         layoutMgr209.includes('APPLIANCE INFO') &&
         layoutMgr209.includes('DEFECT DESCRIPTION') &&
         layoutMgr209.includes('POS Receipt (Thermal)'),
-      'LayoutTemplateManager.js renders real Invoice, Quotation, Maintenance Job Card, and 12th POS Receipt (Thermal) templates'
+      'LayoutTemplateManager.js renders neutral sample Invoice, Quotation, Maintenance Job Card, and 12th POS Receipt (Thermal) templates'
     );
 
     assert(
@@ -5969,6 +5969,71 @@ async function runTests() {
         erpSrc242.includes('useState(false)') &&
         erpSrc242.includes("type={showPassword ? 'text' : 'password'}"),
       'ErpLandingFlow disables credential autofill on registration/OTP forms and sets autoComplete="new-password" on all 4 password fields'
+    );
+  }
+
+  // Group 2cn: Rule 243 — Strict Multi-Tenant Isolation, Neutral Branding, CEO Grant Access, Single-Branch Skip, Autofill & Case-Sensitive Passwords, Country/Dial-Code Signup
+  console.log('\n[Group 2cn: Rule 243 — Multi-Tenant Isolation & SaaS UX Audit Fixes]');
+  {
+    const routesSrc = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const historySrc = fs.readFileSync(path.join(__dirname, '../server/utils/historyUtils.js'), 'utf8');
+    const fleetCtrlSrc = fs.readFileSync(path.join(__dirname, '../server/Controller/fleetController.js'), 'utf8');
+    const zaynSrc = fs.readFileSync(path.join(__dirname, '../server/routes/zaynBridgeRoutes.js'), 'utf8');
+    const notifSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/NotificationVIewInfo.js'), 'utf8');
+    const msgSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/MessageAdminView.js'), 'utf8');
+    const compProfSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/CompanyProfile.js'), 'utf8');
+    const printHeaderSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/PrintHeader.js'), 'utf8');
+    const layoutMgrSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/LayoutTemplateManager.js'), 'utf8');
+    const sidebarSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
+    const gaFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessFormView.js'), 'utf8');
+    const gaUpdSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/GrantAccessUpdateView.js'), 'utf8');
+    const loginSrc = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const marketingSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js'), 'utf8');
+    const sideCssSrc = fs.readFileSync(path.join(__dirname, '../src/js/css/Side.css'), 'utf8');
+    const settingsAdminSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/SettingsViewAdmin.js'), 'utf8');
+    const erpSrc243 = fs.readFileSync(path.join(__dirname, '../src/js/Public/ErpLandingFlow.js'), 'utf8');
+
+    assert(
+      !routesSrc.includes("req.io.emit('newMessage'") &&
+        !historySrc.includes("req.io.emit('newNotification'") &&
+        !fleetCtrlSrc.includes("req.io.emit('newNotification'") &&
+        !zaynSrc.includes("io.emit('newNotification'") &&
+        notifSrc.includes('ArrayNotification_${notifScope}') &&
+        msgSrc.includes('badgeMessage_${msgScope}'),
+      'Notifications and Message Center strictly use tenant-scoped Socket.IO rooms and tenant/user-scoped localStorage keys'
+    );
+    assert(
+      !compProfSrc.includes("images.png") &&
+        compProfSrc.includes('Upload Your Company Logo') &&
+        !printHeaderSrc.includes("images.png") &&
+        !layoutMgrSrc.includes('SPARTAN QUARRIES') &&
+        !layoutMgrSrc.includes('INV-002839') &&
+        !layoutMgrSrc.includes("images.png"),
+      'CompanyProfile, PrintHeader, and LayoutTemplateManager remove Global Gate default logo and real client/invoice leaks'
+    );
+    assert(
+      sidebarSrc.includes('disabled={!isCEO && !isGG}') &&
+        gaFormSrc.includes("!== 'CEO'") &&
+        gaUpdSrc.includes("!== 'CEO'"),
+      'Tenant CEO owners have full access to Grant Access sidebar link, create form, and update view'
+    );
+    assert(
+      loginSrc.includes('resolvedBranches.length <= 1') &&
+        loginSrc.includes('finalizeLoginNavigation'),
+      'Loginadmin skips the Select Branch modal automatically when a user/tenant only has 1 branch'
+    );
+    assert(
+      marketingSrc.includes('name="metaPageAccessToken"') &&
+        marketingSrc.includes('autoComplete="new-password"') &&
+        sideCssSrc.includes('data-password-field="true"') &&
+        settingsAdminSrc.includes("'data-password-field': 'true'"),
+      'MarketingViewAdmin suppresses credential autofill and Side.css + SettingsViewAdmin keep all password fields case-sensitive'
+    );
+    assert(
+      erpSrc243.includes('COUNTRY_DIAL_CODES') &&
+        erpSrc243.includes('validatePhoneDigits') &&
+        erpSrc243.includes('label="Dial Code"'),
+      'ErpLandingFlow provides searchable Country dropdown, auto-syncing Dial Code selector, and phone digit validation'
     );
   }
 

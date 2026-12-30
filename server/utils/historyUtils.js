@@ -77,8 +77,8 @@ async function appendHistoryEntry(docOrId, req, action, details = '', options = 
       branchId: branchId === 'ALL' ? 'HQ' : String(branchId || 'HQ'),
     });
     const saved = await entry.save();
-    if (req?.io) {
-      req.io.emit('newNotification', saved);
+    if (typeof req?.emitToTenant === 'function') {
+      req.emitToTenant('newNotification', saved);
     }
     return saved;
   } catch (err) {
@@ -126,8 +126,8 @@ async function upsertOrDedupeFrontendNotification(payload, req) {
   }
   const notification = new notificationSchema(finalPayload);
   await notification.save();
-  if (req?.io) {
-    req.io.emit('newNotification', notification);
+  if (typeof req?.emitToTenant === 'function') {
+    req.emitToTenant('newNotification', notification);
   }
   return { deduped: false, notification };
 }
@@ -378,8 +378,8 @@ async function logPaymentAuditSnapshot({ action, req, before = null, after = nul
       });
       const saved = await entry.save();
       savedEntries.push(saved);
-      if (req?.io) {
-        req.io.emit('newNotification', saved);
+      if (typeof req?.emitToTenant === 'function') {
+        req.emitToTenant('newNotification', saved);
       }
     }
     return savedEntries;

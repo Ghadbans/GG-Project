@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[6216],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[108],{
 
 /***/ 65343
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -1518,7 +1518,7 @@ if (false) // removed by dead control flow
 
 /***/ },
 
-/***/ 36216
+/***/ 80108
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -1559,6 +1559,10 @@ var Divider = __webpack_require__(71543);
 var Grid = __webpack_require__(8239);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
 var TextField = __webpack_require__(844);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Autocomplete/Autocomplete.js + 1 modules
+var Autocomplete = __webpack_require__(86531);
+// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
+var MenuItem = __webpack_require__(73896);
 // EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
 var InputAdornment = __webpack_require__(25239);
 // EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
@@ -3147,7 +3151,388 @@ var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./src/js/img/Images4.png
 var Images4 = __webpack_require__(44857);
 var Images4_default = /*#__PURE__*/__webpack_require__.n(Images4);
+;// ./src/js/utils/countryDialCodes.js
+/**
+ * International Country & Dial Code directory for SaaS Workspace Registration (Rule 243).
+ */
+var COUNTRY_DIAL_CODES = [{
+  code: 'DZ',
+  name: 'Algeria',
+  dialCode: '+213'
+}, {
+  code: 'AO',
+  name: 'Angola',
+  dialCode: '+244'
+}, {
+  code: 'AR',
+  name: 'Argentina',
+  dialCode: '+54'
+}, {
+  code: 'AU',
+  name: 'Australia',
+  dialCode: '+61'
+}, {
+  code: 'AT',
+  name: 'Austria',
+  dialCode: '+43'
+}, {
+  code: 'BH',
+  name: 'Bahrain',
+  dialCode: '+973'
+}, {
+  code: 'BE',
+  name: 'Belgium',
+  dialCode: '+32'
+}, {
+  code: 'BJ',
+  name: 'Benin',
+  dialCode: '+229'
+}, {
+  code: 'BW',
+  name: 'Botswana',
+  dialCode: '+267'
+}, {
+  code: 'BR',
+  name: 'Brazil',
+  dialCode: '+55'
+}, {
+  code: 'BF',
+  name: 'Burkina Faso',
+  dialCode: '+226'
+}, {
+  code: 'BI',
+  name: 'Burundi',
+  dialCode: '+257'
+}, {
+  code: 'CM',
+  name: 'Cameroon',
+  dialCode: '+237'
+}, {
+  code: 'CA',
+  name: 'Canada',
+  dialCode: '+1'
+}, {
+  code: 'CF',
+  name: 'Central African Republic',
+  dialCode: '+236'
+}, {
+  code: 'TD',
+  name: 'Chad',
+  dialCode: '+235'
+}, {
+  code: 'CL',
+  name: 'Chile',
+  dialCode: '+56'
+}, {
+  code: 'CN',
+  name: 'China',
+  dialCode: '+86'
+}, {
+  code: 'CO',
+  name: 'Colombia',
+  dialCode: '+57'
+}, {
+  code: 'CG',
+  name: 'Congo (Brazzaville)',
+  dialCode: '+242'
+}, {
+  code: 'CD',
+  name: 'Congo (DRC)',
+  dialCode: '+243'
+}, {
+  code: 'CI',
+  name: "Cote d'Ivoire",
+  dialCode: '+225'
+}, {
+  code: 'CY',
+  name: 'Cyprus',
+  dialCode: '+357'
+}, {
+  code: 'CZ',
+  name: 'Czech Republic',
+  dialCode: '+420'
+}, {
+  code: 'DK',
+  name: 'Denmark',
+  dialCode: '+45'
+}, {
+  code: 'DJ',
+  name: 'Djibouti',
+  dialCode: '+253'
+}, {
+  code: 'EG',
+  name: 'Egypt',
+  dialCode: '+20'
+}, {
+  code: 'GQ',
+  name: 'Equatorial Guinea',
+  dialCode: '+240'
+}, {
+  code: 'ET',
+  name: 'Ethiopia',
+  dialCode: '+251'
+}, {
+  code: 'FI',
+  name: 'Finland',
+  dialCode: '+358'
+}, {
+  code: 'FR',
+  name: 'France',
+  dialCode: '+33'
+}, {
+  code: 'GA',
+  name: 'Gabon',
+  dialCode: '+241'
+}, {
+  code: 'DE',
+  name: 'Germany',
+  dialCode: '+49'
+}, {
+  code: 'GH',
+  name: 'Ghana',
+  dialCode: '+233'
+}, {
+  code: 'GR',
+  name: 'Greece',
+  dialCode: '+30'
+}, {
+  code: 'GN',
+  name: 'Guinea',
+  dialCode: '+224'
+}, {
+  code: 'HK',
+  name: 'Hong Kong',
+  dialCode: '+852'
+}, {
+  code: 'IN',
+  name: 'India',
+  dialCode: '+91'
+}, {
+  code: 'ID',
+  name: 'Indonesia',
+  dialCode: '+62'
+}, {
+  code: 'IQ',
+  name: 'Iraq',
+  dialCode: '+964'
+}, {
+  code: 'IE',
+  name: 'Ireland',
+  dialCode: '+353'
+}, {
+  code: 'IT',
+  name: 'Italy',
+  dialCode: '+39'
+}, {
+  code: 'JP',
+  name: 'Japan',
+  dialCode: '+81'
+}, {
+  code: 'JO',
+  name: 'Jordan',
+  dialCode: '+962'
+}, {
+  code: 'KE',
+  name: 'Kenya',
+  dialCode: '+254'
+}, {
+  code: 'KW',
+  name: 'Kuwait',
+  dialCode: '+965'
+}, {
+  code: 'LB',
+  name: 'Lebanon',
+  dialCode: '+961'
+}, {
+  code: 'LU',
+  name: 'Luxembourg',
+  dialCode: '+352'
+}, {
+  code: 'MG',
+  name: 'Madagascar',
+  dialCode: '+261'
+}, {
+  code: 'MW',
+  name: 'Malawi',
+  dialCode: '+265'
+}, {
+  code: 'MY',
+  name: 'Malaysia',
+  dialCode: '+60'
+}, {
+  code: 'ML',
+  name: 'Mali',
+  dialCode: '+223'
+}, {
+  code: 'MU',
+  name: 'Mauritius',
+  dialCode: '+230'
+}, {
+  code: 'MX',
+  name: 'Mexico',
+  dialCode: '+52'
+}, {
+  code: 'MA',
+  name: 'Morocco',
+  dialCode: '+212'
+}, {
+  code: 'MZ',
+  name: 'Mozambique',
+  dialCode: '+258'
+}, {
+  code: 'NA',
+  name: 'Namibia',
+  dialCode: '+264'
+}, {
+  code: 'NL',
+  name: 'Netherlands',
+  dialCode: '+31'
+}, {
+  code: 'NZ',
+  name: 'New Zealand',
+  dialCode: '+64'
+}, {
+  code: 'NE',
+  name: 'Niger',
+  dialCode: '+227'
+}, {
+  code: 'NG',
+  name: 'Nigeria',
+  dialCode: '+234'
+}, {
+  code: 'NO',
+  name: 'Norway',
+  dialCode: '+47'
+}, {
+  code: 'OM',
+  name: 'Oman',
+  dialCode: '+968'
+}, {
+  code: 'PK',
+  name: 'Pakistan',
+  dialCode: '+92'
+}, {
+  code: 'PH',
+  name: 'Philippines',
+  dialCode: '+63'
+}, {
+  code: 'PL',
+  name: 'Poland',
+  dialCode: '+48'
+}, {
+  code: 'PT',
+  name: 'Portugal',
+  dialCode: '+351'
+}, {
+  code: 'QA',
+  name: 'Qatar',
+  dialCode: '+974'
+}, {
+  code: 'RO',
+  name: 'Romania',
+  dialCode: '+40'
+}, {
+  code: 'RW',
+  name: 'Rwanda',
+  dialCode: '+250'
+}, {
+  code: 'SA',
+  name: 'Saudi Arabia',
+  dialCode: '+966'
+}, {
+  code: 'SN',
+  name: 'Senegal',
+  dialCode: '+221'
+}, {
+  code: 'SG',
+  name: 'Singapore',
+  dialCode: '+65'
+}, {
+  code: 'ZA',
+  name: 'South Africa',
+  dialCode: '+27'
+}, {
+  code: 'KR',
+  name: 'South Korea',
+  dialCode: '+82'
+}, {
+  code: 'ES',
+  name: 'Spain',
+  dialCode: '+34'
+}, {
+  code: 'SE',
+  name: 'Sweden',
+  dialCode: '+46'
+}, {
+  code: 'CH',
+  name: 'Switzerland',
+  dialCode: '+41'
+}, {
+  code: 'TZ',
+  name: 'Tanzania',
+  dialCode: '+255'
+}, {
+  code: 'TH',
+  name: 'Thailand',
+  dialCode: '+66'
+}, {
+  code: 'TG',
+  name: 'Togo',
+  dialCode: '+228'
+}, {
+  code: 'TN',
+  name: 'Tunisia',
+  dialCode: '+216'
+}, {
+  code: 'TR',
+  name: 'Turkey',
+  dialCode: '+90'
+}, {
+  code: 'UG',
+  name: 'Uganda',
+  dialCode: '+256'
+}, {
+  code: 'AE',
+  name: 'United Arab Emirates',
+  dialCode: '+971'
+}, {
+  code: 'GB',
+  name: 'United Kingdom',
+  dialCode: '+44'
+}, {
+  code: 'US',
+  name: 'United States',
+  dialCode: '+1'
+}, {
+  code: 'ZM',
+  name: 'Zambia',
+  dialCode: '+260'
+}, {
+  code: 'ZW',
+  name: 'Zimbabwe',
+  dialCode: '+263'
+}];
+var UNIQUE_DIAL_CODES = Array.from(new Map(COUNTRY_DIAL_CODES.map(c => ["".concat(c.dialCode, "|").concat(c.code), c])).values());
+function validatePhoneDigits(rawPhone) {
+  var trimmed = String(rawPhone || '').trim();
+  if (!trimmed) return {
+    valid: true,
+    error: ''
+  };
+  var digits = trimmed.replace(/\D/g, '');
+  if (digits.length < 6 || digits.length > 15) {
+    return {
+      valid: false,
+      error: 'Enter 6 to 15 digits.'
+    };
+  }
+  return {
+    valid: true,
+    error: ''
+  };
+}
 ;// ./src/js/Public/ErpLandingFlow.js
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -3162,6 +3547,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -3239,110 +3625,114 @@ function ErpLandingFlow() {
     _useState12 = _slicedToArray(_useState11, 2),
     phone = _useState12[0],
     setPhone = _useState12[1];
-  var _useState13 = (0,react.useState)(''),
+  var _useState13 = (0,react.useState)('+243'),
     _useState14 = _slicedToArray(_useState13, 2),
-    country = _useState14[0],
-    setCountry = _useState14[1];
+    dialCode = _useState14[0],
+    setDialCode = _useState14[1];
   var _useState15 = (0,react.useState)(''),
     _useState16 = _slicedToArray(_useState15, 2),
-    loginUsername = _useState16[0],
-    setLoginUsername = _useState16[1];
+    country = _useState16[0],
+    setCountry = _useState16[1];
   var _useState17 = (0,react.useState)(''),
     _useState18 = _slicedToArray(_useState17, 2),
-    password = _useState18[0],
-    setPassword = _useState18[1];
+    loginUsername = _useState18[0],
+    setLoginUsername = _useState18[1];
   var _useState19 = (0,react.useState)(''),
     _useState20 = _slicedToArray(_useState19, 2),
-    confirmPassword = _useState20[0],
-    setConfirmPassword = _useState20[1];
-  var _useState21 = (0,react.useState)(false),
+    password = _useState20[0],
+    setPassword = _useState20[1];
+  var _useState21 = (0,react.useState)(''),
     _useState22 = _slicedToArray(_useState21, 2),
-    showPassword = _useState22[0],
-    setShowPassword = _useState22[1];
-  var _useState23 = (0,react.useState)({
+    confirmPassword = _useState22[0],
+    setConfirmPassword = _useState22[1];
+  var _useState23 = (0,react.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    showPassword = _useState24[0],
+    setShowPassword = _useState24[1];
+  var _useState25 = (0,react.useState)({
       checking: false,
       available: null,
       message: ''
     }),
-    _useState24 = _slicedToArray(_useState23, 2),
-    usernameStatus = _useState24[0],
-    setUsernameStatus = _useState24[1];
-  var _useState25 = (0,react.useState)(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    generatingUser = _useState26[0],
-    setGeneratingUser = _useState26[1];
+    usernameStatus = _useState26[0],
+    setUsernameStatus = _useState26[1];
+  var _useState27 = (0,react.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    generatingUser = _useState28[0],
+    setGeneratingUser = _useState28[1];
 
   // Step 3 & 4: Bundle & Pricing Calculator
-  var _useState27 = (0,react.useState)('full_erp'),
-    _useState28 = _slicedToArray(_useState27, 2),
-    selectedBundleId = _useState28[0],
-    setSelectedBundleId = _useState28[1];
-  var _useState29 = (0,react.useState)(5),
+  var _useState29 = (0,react.useState)('full_erp'),
     _useState30 = _slicedToArray(_useState29, 2),
-    plannedUsers = _useState30[0],
-    setPlannedUsers = _useState30[1];
-  var _useState31 = (0,react.useState)('monthly'),
+    selectedBundleId = _useState30[0],
+    setSelectedBundleId = _useState30[1];
+  var _useState31 = (0,react.useState)(5),
     _useState32 = _slicedToArray(_useState31, 2),
-    billingCycle = _useState32[0],
-    setBillingCycle = _useState32[1];
+    plannedUsers = _useState32[0],
+    setPlannedUsers = _useState32[1];
+  var _useState33 = (0,react.useState)('monthly'),
+    _useState34 = _slicedToArray(_useState33, 2),
+    billingCycle = _useState34[0],
+    setBillingCycle = _useState34[1];
 
   // Submission & OTP verification state
-  var _useState33 = (0,react.useState)(false),
-    _useState34 = _slicedToArray(_useState33, 2),
-    submitting = _useState34[0],
-    setSubmitting = _useState34[1];
-  var _useState35 = (0,react.useState)(''),
+  var _useState35 = (0,react.useState)(false),
     _useState36 = _slicedToArray(_useState35, 2),
-    submitError = _useState36[0],
-    setSubmitError = _useState36[1];
-  var _useState37 = (0,react.useState)(null),
+    submitting = _useState36[0],
+    setSubmitting = _useState36[1];
+  var _useState37 = (0,react.useState)(''),
     _useState38 = _slicedToArray(_useState37, 2),
-    signupResult = _useState38[0],
-    setSignupResult = _useState38[1];
-  var _useState39 = (0,react.useState)(''),
+    submitError = _useState38[0],
+    setSubmitError = _useState38[1];
+  var _useState39 = (0,react.useState)(null),
     _useState40 = _slicedToArray(_useState39, 2),
-    otpIdentifier = _useState40[0],
-    setOtpIdentifier = _useState40[1];
+    signupResult = _useState40[0],
+    setSignupResult = _useState40[1];
   var _useState41 = (0,react.useState)(''),
     _useState42 = _slicedToArray(_useState41, 2),
-    otpCode = _useState42[0],
-    setOtpCode = _useState42[1];
+    otpIdentifier = _useState42[0],
+    setOtpIdentifier = _useState42[1];
   var _useState43 = (0,react.useState)(''),
     _useState44 = _slicedToArray(_useState43, 2),
-    otpNewPassword = _useState44[0],
-    setOtpNewPassword = _useState44[1];
+    otpCode = _useState44[0],
+    setOtpCode = _useState44[1];
   var _useState45 = (0,react.useState)(''),
     _useState46 = _slicedToArray(_useState45, 2),
-    otpConfirmPassword = _useState46[0],
-    setOtpConfirmPassword = _useState46[1];
-  var _useState47 = (0,react.useState)(false),
+    otpNewPassword = _useState46[0],
+    setOtpNewPassword = _useState46[1];
+  var _useState47 = (0,react.useState)(''),
     _useState48 = _slicedToArray(_useState47, 2),
-    showOtpPassword = _useState48[0],
-    setShowOtpPassword = _useState48[1];
+    otpConfirmPassword = _useState48[0],
+    setOtpConfirmPassword = _useState48[1];
   var _useState49 = (0,react.useState)(false),
     _useState50 = _slicedToArray(_useState49, 2),
-    verifyingOtp = _useState50[0],
-    setVerifyingOtp = _useState50[1];
-  var _useState51 = (0,react.useState)(''),
+    showOtpPassword = _useState50[0],
+    setShowOtpPassword = _useState50[1];
+  var _useState51 = (0,react.useState)(false),
     _useState52 = _slicedToArray(_useState51, 2),
-    otpError = _useState52[0],
-    setOtpError = _useState52[1];
-  var _useState53 = (0,react.useState)(0),
+    verifyingOtp = _useState52[0],
+    setVerifyingOtp = _useState52[1];
+  var _useState53 = (0,react.useState)(''),
     _useState54 = _slicedToArray(_useState53, 2),
-    resendCooldown = _useState54[0],
-    setResendCooldown = _useState54[1];
-  var _useState55 = (0,react.useState)(false),
+    otpError = _useState54[0],
+    setOtpError = _useState54[1];
+  var _useState55 = (0,react.useState)(0),
     _useState56 = _slicedToArray(_useState55, 2),
-    resendingOtp = _useState56[0],
-    setResendingOtp = _useState56[1];
-  var _useState57 = (0,react.useState)(''),
+    resendCooldown = _useState56[0],
+    setResendCooldown = _useState56[1];
+  var _useState57 = (0,react.useState)(false),
     _useState58 = _slicedToArray(_useState57, 2),
-    resendMessage = _useState58[0],
-    setResendMessage = _useState58[1];
+    resendingOtp = _useState58[0],
+    setResendingOtp = _useState58[1];
   var _useState59 = (0,react.useState)(''),
     _useState60 = _slicedToArray(_useState59, 2),
-    resendError = _useState60[0],
-    setResendError = _useState60[1];
+    resendMessage = _useState60[0],
+    setResendMessage = _useState60[1];
+  var _useState61 = (0,react.useState)(''),
+    _useState62 = _slicedToArray(_useState61, 2),
+    resendError = _useState62[0],
+    setResendError = _useState62[1];
 
   // Rule 241: Auto-restore pending OTP verification step across page reloads or Loginadmin redirect
   (0,react.useEffect)(() => {
@@ -3460,18 +3850,21 @@ function ErpLandingFlow() {
       annualTotal
     };
   }, [selectedBundle, plannedUsers, billingCycle, annualDiscountPercent]);
+  var phoneValidation = (0,react.useMemo)(() => validatePhoneDigits(phone), [phone]);
   var passwordValid = password.length >= 8 && password === confirmPassword;
-  var canProceedRegistration = companyName.trim().length >= 2 && contactName.trim().length >= 2 && email.trim().includes('@') && loginUsername.trim().length >= 2 && usernameStatus.available !== false && passwordValid;
+  var canProceedRegistration = companyName.trim().length >= 2 && contactName.trim().length >= 2 && email.trim().includes('@') && loginUsername.trim().length >= 2 && usernameStatus.available !== false && phoneValidation.valid && passwordValid;
   var handleActivateTrial = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       setSubmitting(true);
       setSubmitError('');
       try {
+        var cleanedLocalPhone = String(phone || '').trim().replace(/^0+/, '');
+        var fullPhone = cleanedLocalPhone ? "".concat(dialCode, " ").concat(cleanedLocalPhone) : '';
         var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/saas/trial-signup"), {
           companyName: companyName.trim(),
           contactName: contactName.trim(),
           email: email.trim().toLowerCase(),
-          phone: phone.trim(),
+          phone: fullPhone,
           country: country.trim(),
           loginUsername: loginUsername.trim().toLowerCase(),
           password,
@@ -3847,6 +4240,7 @@ function ErpLandingFlow() {
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     component: "form",
     autoComplete: "off",
+    className: "no-uppercase",
     onSubmit: e => {
       e.preventDefault();
       if (canProceedRegistration) setStep(2);
@@ -3900,30 +4294,77 @@ function ErpLandingFlow() {
     type: "email",
     label: "Work Email (for OTP Verification)",
     autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     value: email,
     onChange: e => setEmail(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
-    sm: 3
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
-    fullWidth: true,
+    sm: 6
+  }, /*#__PURE__*/react.createElement(Autocomplete/* default */.A, {
     size: "small",
-    label: "Phone",
-    autoComplete: "tel",
-    value: phone,
-    onChange: e => setPhone(e.target.value)
+    options: COUNTRY_DIAL_CODES,
+    getOptionLabel: opt => typeof opt === 'string' ? opt : "".concat(opt.name, " (").concat(opt.dialCode, ")"),
+    value: COUNTRY_DIAL_CODES.find(c => c.name === country) || null,
+    onChange: (_, newVal) => {
+      if (newVal) {
+        setCountry(newVal.name);
+        setDialCode(newVal.dialCode);
+      } else {
+        setCountry('');
+      }
+    },
+    isOptionEqualToValue: (opt, val) => opt.code === val.code,
+    renderInput: params => /*#__PURE__*/react.createElement(TextField/* default */.A, _extends({}, params, {
+      label: "Country",
+      placeholder: "Search country...",
+      inputProps: _objectSpread(_objectSpread({}, params.inputProps), {}, {
+        autoComplete: 'off',
+        style: {
+          textTransform: 'none'
+        }
+      })
+    }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
-    sm: 3
+    sm: 5
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    select: true,
+    fullWidth: true,
+    size: "small",
+    label: "Dial Code",
+    value: dialCode,
+    onChange: e => setDialCode(e.target.value)
+  }, COUNTRY_DIAL_CODES.map(c => /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
+    key: "".concat(c.code, "-").concat(c.dialCode),
+    value: c.dialCode
+  }, c.dialCode, " (", c.code, " - ", c.name, ")")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+    item: true,
+    xs: 12,
+    sm: 7
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
-    label: "Country",
-    autoComplete: "country-name",
-    value: country,
-    onChange: e => setCountry(e.target.value)
+    label: "Phone Number",
+    placeholder: "e.g. 999 000 111",
+    autoComplete: "tel-national",
+    value: phone,
+    onChange: e => setPhone(e.target.value.replace(/[^\d\s-]/g, '')),
+    error: !phoneValidation.valid,
+    helperText: !phoneValidation.valid ? phoneValidation.error : 'Digits only (6–15 digits)',
+    inputProps: {
+      inputMode: 'tel',
+      maxLength: 20,
+      style: {
+        textTransform: 'none'
+      }
+    }
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
@@ -3992,6 +4433,13 @@ function ErpLandingFlow() {
     onChange: e => setPassword(e.target.value),
     error: password.length > 0 && password.length < 8,
     helperText: password.length > 0 && password.length < 8 ? 'Minimum 8 characters required.' : '',
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     InputProps: {
       endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
         position: "end"
@@ -4020,7 +4468,14 @@ function ErpLandingFlow() {
     value: confirmPassword,
     onChange: e => setConfirmPassword(e.target.value),
     error: confirmPassword.length > 0 && confirmPassword !== password,
-    helperText: confirmPassword.length > 0 && confirmPassword !== password ? 'Passwords do not match.' : ''
+    helperText: confirmPassword.length > 0 && confirmPassword !== password ? 'Passwords do not match.' : '',
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    }
   }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
@@ -4400,6 +4855,7 @@ function ErpLandingFlow() {
   }, "Your Login Username: ", /*#__PURE__*/react.createElement("strong", null, /*#__PURE__*/react.createElement("code", null, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername)))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     component: "form",
     autoComplete: "off",
+    className: "no-uppercase",
     onSubmit: handleVerifyOtp,
     sx: {
       maxWidth: 360,
@@ -4446,6 +4902,13 @@ function ErpLandingFlow() {
     onChange: e => setOtpNewPassword(e.target.value),
     error: otpNewPassword.length > 0 && otpNewPassword.length < 8,
     helperText: otpNewPassword.length > 0 && otpNewPassword.length < 8 ? 'Minimum 8 characters required.' : '',
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     InputProps: {
       endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
         position: "end"
@@ -4470,7 +4933,14 @@ function ErpLandingFlow() {
     value: otpConfirmPassword,
     onChange: e => setOtpConfirmPassword(e.target.value),
     error: otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword,
-    helperText: otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword ? 'Passwords do not match.' : ''
+    helperText: otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword ? 'Passwords do not match.' : '',
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    }
   })), otpError && /*#__PURE__*/react.createElement(Alert/* default */.A, {
     severity: "error"
   }, otpError), /*#__PURE__*/react.createElement(Button/* default */.A, {

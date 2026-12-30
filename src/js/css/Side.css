@@ -313,9 +313,9 @@
 }
 
 /* Universal Capital Letters across standard business modules (Customer, Item, Maintenance, Invoice, Expenses, etc.) */
-input:not([type="password"]):not([type="email"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([name*="password" i]):not([name*="Password"]):not([name*="email" i]):not([name*="Email"]):not([id*="password" i]):not([id*="email" i]):not(.no-uppercase),
+input:not([type="password"]):not([type="email"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([data-password-field="true"]):not([name*="password" i]):not([name*="Password"]):not([name*="email" i]):not([name*="Email"]):not([id*="password" i]):not([id*="email" i]):not(.no-uppercase),
 textarea:not(.no-uppercase),
-.MuiInputBase-input:not([type="password"]):not([type="email"]):not([type="file"]):not([name*="password" i]):not([name*="Password"]):not([name*="email" i]):not([name*="Email"]):not([id*="password" i]):not([id*="email" i]):not(.no-uppercase) {
+.MuiInputBase-input:not([type="password"]):not([type="email"]):not([type="file"]):not([data-password-field="true"]):not([name*="password" i]):not([name*="Password"]):not([name*="email" i]):not([name*="Email"]):not([id*="password" i]):not([id*="email" i]):not(.no-uppercase) {
     text-transform: uppercase !important;
 }
 
@@ -340,6 +340,11 @@ textarea:not(.no-uppercase),
 .user-account-modal .MuiOutlinedInput-input,
 .user-account-modal .MuiInput-input,
 input[type="password"],
+input[data-password-field="true"],
+.MuiInputBase-input[type="password"],
+.MuiInputBase-input[data-password-field="true"],
+.MuiOutlinedInput-input[type="password"],
+.MuiOutlinedInput-input[data-password-field="true"],
 input[type="email"],
 input[name*="password" i],
 input[name*="Password"],

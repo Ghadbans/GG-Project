@@ -8160,6 +8160,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "igBusinessId",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "Instagram Business ID",
     value: manualForm.instagramUserId,
     onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
@@ -8172,6 +8180,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "igHandle",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "Instagram @username",
     placeholder: "e.g. acme.solar",
     value: manualForm.instagramUsername,
@@ -8184,7 +8200,16 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "metaPageAccessToken",
     type: "password",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "Long-Lived Page Access Token",
     placeholder: (_integrations$faceboo2 = integrations.facebook) !== null && _integrations$faceboo2 !== void 0 && _integrations$faceboo2.connected ? '•••••••• (saved securely — enter new token to replace)' : 'Paste Meta Long-Lived Page Access Token',
     value: manualForm.pageAccessToken,
@@ -8200,6 +8225,8 @@ function MarketingViewAdmin() {
   }, "WhatsApp Sender Line"), /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "waSenderPhone",
+    autoComplete: "off",
     label: "Company WhatsApp Sender Phone",
     placeholder: "e.g. +243 999 000 111",
     value: manualForm.whatsappSenderPhone,
@@ -8237,6 +8264,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpHost",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "SMTP Host",
     placeholder: "smtp.yourdomain.com",
     value: manualForm.smtpHost,
@@ -8250,6 +8285,8 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpPort",
+    autoComplete: "off",
     label: "Port",
     value: manualForm.smtpPort,
     onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
@@ -8262,6 +8299,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpUser",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "SMTP Username",
     value: manualForm.smtpUser,
     onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
@@ -8274,7 +8319,16 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpPass",
     type: "password",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "SMTP Password",
     placeholder: (_integrations$smtp = integrations.smtp) !== null && _integrations$smtp !== void 0 && _integrations$smtp.hasPassword ? '•••••••• (saved)' : 'App password',
     value: manualForm.smtpPass,
@@ -8288,6 +8342,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpFromName",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "From Name",
     value: manualForm.smtpFromName,
     onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {
@@ -8300,6 +8362,14 @@ function MarketingViewAdmin() {
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
+    name: "customSmtpFromEmail",
+    autoComplete: "off",
+    inputProps: {
+      autoComplete: 'off',
+      style: {
+        textTransform: 'none'
+      }
+    },
     label: "From Email",
     value: manualForm.smtpFromEmail,
     onChange: e => setManualForm(_objectSpread(_objectSpread({}, manualForm), {}, {

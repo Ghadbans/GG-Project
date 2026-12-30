@@ -613,7 +613,7 @@ function UserAccount() {
           <Typography id="modal-modal-title" variant="h6" component="h2">
             Edit User Account
           </Typography>
-          <form onSubmit={handleResetPassword} className="no-uppercase user-account-modal">
+          <form onSubmit={handleResetPassword} autoComplete="off" className="no-uppercase user-account-modal">
             <Grid container style={{ alignItems: 'center', padding: '15px' }} spacing={2}>
               <Grid item xs={6}>
                 <TextField
@@ -654,7 +654,8 @@ function UserAccount() {
                     placeholder="e.g. boni.ilunga"
                     value={loginUsername}
                     onChange={(e) => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.'))}
-                    inputProps={{ style: { textTransform: 'none' } }}
+                    autoComplete="off"
+                    inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }}
                     error={usernameStatus.available === false}
                     helperText={
                       usernameStatus.checking
@@ -695,10 +696,14 @@ function UserAccount() {
                   variant="outlined"
                 >
                   <Input
-                    id="outlined-adornment-password"
+                    id="edit-user-old-password"
+                    name="editUserOldPassword"
                     className="no-uppercase"
+                    autoComplete="new-password"
+                    inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                     style={{ textTransform: 'none' }}
                     type={showPassword ? 'text' : 'password'}
+                    value={oldPassword}
                     endAdornment={
                       <InputAdornment position="end">
                         <IconButton
@@ -725,10 +730,14 @@ function UserAccount() {
                   variant="outlined"
                 >
                   <Input
-                    id="outlined-adornment-password"
+                    id="edit-user-new-password"
+                    name="editUserNewPassword"
                     className="no-uppercase"
+                    autoComplete="new-password"
+                    inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                     style={{ textTransform: 'none' }}
                     type={showPassword1 ? 'text' : 'password'}
+                    value={newPassword}
                     endAdornment={
                       <InputAdornment position="end">
                         <IconButton

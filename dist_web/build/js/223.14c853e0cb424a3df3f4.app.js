@@ -671,7 +671,8 @@ function UserAccountForm() {
       mt: 8
     }
   }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("form", {
-    className: "no-uppercase"
+    className: "no-uppercase",
+    autoComplete: "off"
   }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     container: true,
     style: {
@@ -750,7 +751,9 @@ function UserAccountForm() {
     placeholder: "e.g. boni.ilunga",
     value: loginUsername,
     onChange: e => setLoginUsername(e.target.value.toLowerCase().replace(/\s+/g, '.')),
+    autoComplete: "off",
     inputProps: {
+      autoComplete: 'off',
       style: {
         textTransform: 'none'
       }
@@ -789,7 +792,9 @@ function UserAccountForm() {
     name: "employeeEmail",
     label: "Email",
     type: "email",
+    autoComplete: "off",
     inputProps: {
+      autoComplete: 'off',
       style: {
         textTransform: 'none'
       }
@@ -813,11 +818,21 @@ function UserAccountForm() {
     htmlFor: "outlined-adornment-password"
   }, "Password"), /*#__PURE__*/react.createElement(Input/* default */.A, {
     id: "outlined-adornment-password",
+    name: "newUserPassword",
     className: "no-uppercase",
+    autoComplete: "new-password",
+    inputProps: {
+      'data-password-field': 'true',
+      autoComplete: 'new-password',
+      style: {
+        textTransform: 'none'
+      }
+    },
     style: {
       textTransform: 'none'
     },
     type: showPassword ? 'text' : 'password',
+    value: password,
     endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
       position: "end"
     }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {

@@ -56,6 +56,10 @@ function NotificationVIewInfo() {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [value3, setValue3] = React.useState('1');
 
+  const notifScope = `${user?.data?.tenantId || 'default'}_${user?.data?.id || localStorage.getItem('user') || 'anon'}`;
+  const notifArrayKey = `ArrayNotification_${notifScope}`;
+  const notifBadgeKey = `badgeNotification_${notifScope}`;
+
   const handleChange3 = (event, newValue) => {
     const changeValue = newValue
     setValue3(changeValue);
@@ -67,6 +71,8 @@ function NotificationVIewInfo() {
     setAnchorEl(null);
     setNotification([]);
     setBadgeNumber(0);
+    localStorage.removeItem(notifArrayKey);
+    localStorage.removeItem(notifBadgeKey);
     localStorage.removeItem('ArrayNotification');
     localStorage.removeItem('badgeNotification');
   };
@@ -91,13 +97,16 @@ function NotificationVIewInfo() {
   const id = open ? 'simple-popover' : undefined;
 
   useEffect(() => {
+    // Purge legacy unscoped keys so switching tenants on the same browser never leaks notifications
+    localStorage.removeItem('ArrayNotification');
+    localStorage.removeItem('badgeNotification');
     if (!canViewNotification) {
       setNotification([]);
       setBadgeNumber(0);
       return;
     }
     const authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
-    const storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || []
+    const storedNotification = JSON.parse(localStorage.getItem(notifArrayKey)) || []
     setNotification(storedNotification)
     setBadgeNumber(storedNotification.length)
     if (!authToken) {
@@ -117,8 +126,8 @@ function NotificationVIewInfo() {
     socket.on('newNotification', (newNotification) => {
       setNotification(prev => {
         const related = [newNotification, ...prev]
-        localStorage.setItem('ArrayNotification', JSON.stringify(related))
-        localStorage.setItem('badgeNotification', JSON.stringify(related.length))
+        localStorage.setItem(notifArrayKey, JSON.stringify(related))
+        localStorage.setItem(notifBadgeKey, JSON.stringify(related.length))
         return related
       })
       setNotificationAll(prev => {

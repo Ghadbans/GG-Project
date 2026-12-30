@@ -314,8 +314,8 @@ function GrantAccessFormView() {
   const [saving, setSaving] = useState('')
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (user.data.userName !== 'GG') {
-      notifyWarning('Only GG can grant access.');
+    if (user.data.userName !== 'GG' && String(user.data.role || '').toUpperCase() !== 'CEO') {
+      notifyWarning('Only Admin / CEO can grant access.');
       return;
     }
     if (!Array.isArray(branches) || branches.length === 0) {

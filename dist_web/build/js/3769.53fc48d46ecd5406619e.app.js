@@ -2144,9 +2144,6 @@ var imageSrcUtils = __webpack_require__(58240);
 var useCompanyProfile = __webpack_require__(86200);
 // EXTERNAL MODULE: ./src/js/utils/authUtils.js
 var authUtils = __webpack_require__(24841);
-// EXTERNAL MODULE: ./src/js/img/images.png
-var img_images = __webpack_require__(72761);
-var images_default = /*#__PURE__*/__webpack_require__.n(img_images);
 // EXTERNAL MODULE: ./src/js/component/SidebarDashE2.js
 var SidebarDashE2 = __webpack_require__(34687);
 // EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
@@ -2206,9 +2203,8 @@ function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 
 
 
-
 var ACCENT_PRESETS = [{
-  label: 'Global Gate Navy',
+  label: 'Executive Navy',
   color: '#202a5a'
 }, {
   label: 'Indigo Primary',
@@ -2536,7 +2532,7 @@ function LiveDocumentPreview(_ref) {
     })));
   };
 
-  // Real Invoice (INV-002839) & Quotation (Q-001782) renderer
+  // Sample Invoice (INV-000001) & Quotation (Q-000001) renderer
   var renderInvoiceOrQuotation = isQuote => {
     var rows = isQuote ? [{
       num: 1,
@@ -2591,7 +2587,7 @@ function LiveDocumentPreview(_ref) {
     var tva = showTva ? Number((subTotal * 0.16).toFixed(2)) : 0;
     var grandTotal = Number((subTotal + tva).toFixed(2));
     var fmt = n => "$".concat(n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle(isQuote ? 'QUOTATION' : 'INVOICE'), renderDraggableMeta('Bill To', isQuote ? 'HMB ALUMINIUM SARL' : 'SPARTAN QUARRIES', isQuote ? 'DRC CONGO,KOLWEZI , LDK AV.' : 'SALONGO AV.,DRC CONGO KOLWEZI', isQuote ? [['Quotation #', 'Q-001782'], ['Date', '24/12/2026'], ['Subject', 'SALES ORDER'], ...(showDefect ? [['Defect', 'ELECTRICAL SUPPLY']] : [])] : [['Invoice #', 'INV-002839'], ['Date', '23/12/2026'], ['Due Date', '24/12/2026'], ['Subject', 'AIRCON SPLIT 9BTU COOL'], ...(showDefect ? [['Defect', 'AIRCON INSTALLATION']] : [])]), /*#__PURE__*/react.createElement("div", {
+    return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle(isQuote ? 'QUOTATION' : 'INVOICE'), renderDraggableMeta('Bill To', isQuote ? 'SAMPLE PROSPECT LTD' : 'SAMPLE CLIENT LTD', isQuote ? '456 COMMERCE BLVD, SAMPLE CITY' : '123 BUSINESS AVE, SAMPLE CITY', isQuote ? [['Quotation #', 'Q-000001'], ['Date', '24/12/2026'], ['Subject', 'SALES ORDER'], ...(showDefect ? [['Defect', 'ELECTRICAL SUPPLY']] : [])] : [['Invoice #', 'INV-000001'], ['Date', '23/12/2026'], ['Due Date', '24/12/2026'], ['Subject', 'AIRCON SPLIT 9BTU COOL'], ...(showDefect ? [['Defect', 'AIRCON INSTALLATION']] : [])]), /*#__PURE__*/react.createElement("div", {
       style: {
         fontWeight: 700,
         fontSize: "".concat(Math.max(globalFontSize - 2, 9), "px"),
@@ -2796,7 +2792,7 @@ function LiveDocumentPreview(_ref) {
         textAlign: 'left',
         fontSize: "".concat(Math.max(globalFontSize - 1.5, 9), "px")
       }
-    }, isQuote ? 'SEVEN THOUSAND EIGHT HUNDRED SIXTY DOLLARS' : 'TWO HUNDRED NINETY FIVE DOLLARS')))), renderStampSignOff('Authorized Signature (Global Gate)', 'Client Stamp & Signature'), renderBankAndTerms());
+    }, isQuote ? 'SEVEN THOUSAND EIGHT HUNDRED SIXTY DOLLARS' : 'TWO HUNDRED NINETY FIVE DOLLARS')))), renderStampSignOff("Authorized Signature (".concat(branchInfo.companyName || 'Company', ")"), 'Client Stamp & Signature'), renderBankAndTerms());
   };
 
   // Real Maintenance Order (M-001474) boxed Job Card renderer
@@ -2966,7 +2962,7 @@ function LiveDocumentPreview(_ref) {
   var renderPosThermalReceipt = () => {
     var receiptFont = parseNum(posCfg.posFontSize, 9.5);
     var receiptMaxWidth = posCfg.paperWidth === '58mm' ? '245px' : '320px';
-    var safePosLogo = (0,imageSrcUtils/* normalizeImageSrc */.Xv)(branchInfo.logo) || (images_default());
+    var safePosLogo = (0,imageSrcUtils/* normalizeImageSrc */.Xv)(branchInfo.logo) || '';
     var posRegLines = (0,useCompanyProfile/* resolveRegistrationLines */.jz)(branchInfo);
     return /*#__PURE__*/react.createElement(Box/* default */.A, {
       sx: {
@@ -2989,7 +2985,7 @@ function LiveDocumentPreview(_ref) {
         fontSize: "".concat(receiptFont, "px"),
         color: '#000'
       }
-    }, /*#__PURE__*/react.createElement("thead", null, posCfg.showLogo && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+    }, /*#__PURE__*/react.createElement("thead", null, posCfg.showLogo && safePosLogo && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
       colSpan: 5,
       style: {
         textAlign: 'center',
@@ -3003,7 +2999,16 @@ function LiveDocumentPreview(_ref) {
         maxWidth: '120px',
         objectFit: 'contain'
       }
-    }))), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+    }))), posCfg.showLogo && !safePosLogo && /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      colSpan: 5,
+      style: {
+        textAlign: 'center',
+        paddingBottom: '4px',
+        fontSize: "".concat(receiptFont, "px"),
+        color: '#64748b',
+        fontStyle: 'italic'
+      }
+    }, "[Your Company Logo]")), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
       colSpan: 5,
       style: {
         textAlign: 'center',
@@ -3247,7 +3252,7 @@ function LiveDocumentPreview(_ref) {
   var renderOtherModule = () => {
     switch (activeModule) {
       case 'payment':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('PAYMENT RECEIPT'), renderDraggableMeta('Payment From', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [['PAY #', 'PAY-001245'], ['Date', '24/12/2026'], ['Mode', 'BANK TRANSFER']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('PAYMENT RECEIPT'), renderDraggableMeta('Payment From', 'SAMPLE CLIENT LTD', '123 BUSINESS AVE, SAMPLE CITY', [['PAY #', 'PAY-001245'], ['Date', '24/12/2026'], ['Mode', 'BANK TRANSFER']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
@@ -3274,7 +3279,7 @@ function LiveDocumentPreview(_ref) {
           })
         }, "1"), /*#__PURE__*/react.createElement("td", {
           style: cellStyle
-        }, "INV-002839"), /*#__PURE__*/react.createElement("td", {
+        }, "INV-000001"), /*#__PURE__*/react.createElement("td", {
           style: _objectSpread(_objectSpread({}, cellStyle), {}, {
             textAlign: 'center'
           })
@@ -3285,7 +3290,7 @@ function LiveDocumentPreview(_ref) {
           })
         }, "$295.00")))), renderStampSignOff('Cashier / Accounts', 'Customer Signature'));
       case 'itemPurchase':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM PURCHASE VOUCHER'), renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Purchase #', 'IP-003771'], ['Date', '24/12/2026'], ...(showDefect ? [['Reason', 'Warehouse Stock']] : [])]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM PURCHASE VOUCHER'), renderDraggableMeta('Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [['Purchase #', 'IP-003771'], ['Date', '24/12/2026'], ...(showDefect ? [['Reason', 'Warehouse Stock']] : [])]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
@@ -3359,9 +3364,9 @@ function LiveDocumentPreview(_ref) {
           style: {
             color: accentColor
           }
-        }, "$4,750.00"))), renderStampSignOff('Prepared By (Global Gate)', 'Acknowledged / Received By (Supplier)'));
+        }, "$4,750.00"))), renderStampSignOff("Prepared By (".concat(branchInfo.companyName || 'Company', ")"), 'Acknowledged / Received By (Supplier)'));
       case 'supplierReturn':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM RETURN / SUPPLIER RETURN'), renderDraggableMeta('Returned To Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Return #', 'R-000754'], ['Linked IP', 'IP-003771'], ['Reason', 'Supplier Return']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('ITEM RETURN / SUPPLIER RETURN'), renderDraggableMeta('Returned To Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [['Return #', 'R-000754'], ['Linked IP', 'IP-003771'], ['Reason', 'Supplier Return']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
@@ -3390,7 +3395,7 @@ function LiveDocumentPreview(_ref) {
             color: '#dc2626',
             fontWeight: 700
           })
-        }, "-$1,350.00")))), renderStampSignOff('Storekeeper (Global Gate)', 'Supplier Representative'));
+        }, "-$1,350.00")))), renderStampSignOff("Storekeeper (".concat(branchInfo.companyName || 'Company', ")"), 'Supplier Representative'));
       case 'deliveryNote':
         return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
           style: {
@@ -3404,7 +3409,7 @@ function LiveDocumentPreview(_ref) {
             fontSize: "".concat(globalFontSize, "px"),
             fontWeight: 800
           }
-        }, /*#__PURE__*/react.createElement("span", null, "DELIVERY NOTE / BORDEREAU DE LIVRAISON"), /*#__PURE__*/react.createElement("span", null, "DN-000418 | 24/12/2026")), renderDraggableMeta('Deliver To / Client', 'SPARTAN QUARRIES', 'SALONGO AV.,DRC CONGO KOLWEZI', [...(showDefect ? [['Ref Invoice', 'INV-002839']] : []), ['Driver', 'J. MUKENDI'], ['Status', 'Delivered']]), /*#__PURE__*/react.createElement("table", {
+        }, /*#__PURE__*/react.createElement("span", null, "DELIVERY NOTE / BORDEREAU DE LIVRAISON"), /*#__PURE__*/react.createElement("span", null, "DN-000418 | 24/12/2026")), renderDraggableMeta('Deliver To / Client', 'SAMPLE CLIENT LTD', '123 BUSINESS AVE, SAMPLE CITY', [...(showDefect ? [['Ref Invoice', 'INV-000001']] : []), ['Driver', 'SAMPLE DRIVER'], ['Status', 'Delivered']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
@@ -3550,7 +3555,7 @@ function LiveDocumentPreview(_ref) {
           })
         }, "COMPLETED")))), renderStampSignOff('Technician Signature', 'Operations Supervisor'));
       case 'supplierStatement':
-        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('STATEMENT OF ACCOUNT — SUPPLIER'), renderDraggableMeta('Supplier', 'ELECTRICITY WORLD SARL', 'KOLWEZI, DRC', [['Period', '01/12/2026 - 24/12/2026'], ['Balance Due', '$4,750.00']]), /*#__PURE__*/react.createElement("table", {
+        return /*#__PURE__*/react.createElement(react.Fragment, null, renderSectionDividerTitle('STATEMENT OF ACCOUNT — SUPPLIER'), renderDraggableMeta('Supplier', 'SAMPLE SUPPLIER LTD', '789 INDUSTRIAL PARK, SAMPLE CITY', [['Period', '01/12/2026 - 24/12/2026'], ['Balance Due', '$4,750.00']]), /*#__PURE__*/react.createElement("table", {
           style: {
             width: '100%',
             borderCollapse: 'collapse'
@@ -3603,7 +3608,7 @@ function LiveDocumentPreview(_ref) {
             textAlign: 'right',
             fontWeight: 700
           })
-        }, "$4,750.00")))), renderStampSignOff('Accounts Payable (Global Gate)', 'Supplier Confirmation'));
+        }, "$4,750.00")))), renderStampSignOff("Accounts Payable (".concat(branchInfo.companyName || 'Company', ")"), 'Supplier Confirmation'));
       case 'payroll':
         return /*#__PURE__*/react.createElement("div", {
           style: {
@@ -4926,7 +4931,6 @@ function CompanyProfile_toPrimitive(t, r) { if ("object" != typeof t || !t) retu
 
 
 
-
 var drawerWidth = 240;
 var CompanyProfile_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, {
   shouldForwardProp: prop => prop !== 'open'
@@ -5518,20 +5522,36 @@ function CompanyProfile() {
       p: 2,
       mb: 2
     }
-  }, /*#__PURE__*/react.createElement("img", {
-    src: safeActiveLogo || (images_default()),
+  }, safeActiveLogo ? /*#__PURE__*/react.createElement("img", {
+    src: safeActiveLogo,
     alt: "Company Logo",
     style: {
       maxWidth: '100%',
       maxHeight: '110px',
       objectFit: 'contain'
     }
-  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      textAlign: 'center',
+      color: '#94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+    sx: {
+      fontSize: 40,
+      color: '#cbd5e1',
+      mb: 0.5
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    display: "block",
+    fontWeight: 700,
+    color: "#64748b"
+  }, "Upload Your Company Logo"))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "h6",
     fontWeight: 800,
     color: "#0f172a",
     align: "center"
-  }, activeProfile.companyName || 'GLOBAL GATE SARL'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, activeProfile.companyName || 'Your Company Name'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     color: "text.secondary",
     display: "block",
@@ -5786,15 +5806,33 @@ function CompanyProfile() {
       justifyContent: 'center',
       p: 1
     }
-  }, /*#__PURE__*/react.createElement("img", {
-    src: (0,imageSrcUtils/* normalizeImageSrc */.Xv)(formData.logo) || (images_default()),
+  }, (0,imageSrcUtils/* normalizeImageSrc */.Xv)(formData.logo) ? /*#__PURE__*/react.createElement("img", {
+    src: (0,imageSrcUtils/* normalizeImageSrc */.Xv)(formData.logo),
     alt: "Logo Preview",
     style: {
       maxWidth: '100%',
       maxHeight: '80px',
       objectFit: 'contain'
     }
-  }))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      textAlign: 'center',
+      color: '#94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(Business/* default */.A, {
+    sx: {
+      fontSize: 30,
+      color: '#cbd5e1'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    display: "block",
+    fontWeight: 600,
+    color: "#64748b",
+    sx: {
+      fontSize: '0.68rem'
+    }
+  }, "Upload Your Company Logo")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
     sm: 8

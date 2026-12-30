@@ -21,6 +21,8 @@ import {
   Divider,
   IconButton,
   InputAdornment,
+  Autocomplete,
+  MenuItem,
 } from '@mui/material';
 import LoginIcon from '@mui/icons-material/Login';
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch';
@@ -33,6 +35,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { API_BASE_URL } from '../apiConfig';
 import LogoImg from '../img/Images4.png';
+import { COUNTRY_DIAL_CODES, validatePhoneDigits } from '../utils/countryDialCodes';
 
 const PENDING_VERIFICATION_STORAGE_KEY = 'gg_pending_erp_verification';
 
@@ -84,6 +87,7 @@ export default function ErpLandingFlow() {
   const [contactName, setContactName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [dialCode, setDialCode] = useState('+243');
   const [country, setCountry] = useState('');
   const [loginUsername, setLoginUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -211,6 +215,7 @@ export default function ErpLandingFlow() {
     return { base, perUser, seats, monthlySubtotal, effectiveMonthly, annualTotal };
   }, [selectedBundle, plannedUsers, billingCycle, annualDiscountPercent]);
 
+  const phoneValidation = useMemo(() => validatePhoneDigits(phone), [phone]);
   const passwordValid = password.length >= 8 && password === confirmPassword;
   const canProceedRegistration =
     companyName.trim().length >= 2 &&
@@ -218,17 +223,20 @@ export default function ErpLandingFlow() {
     email.trim().includes('@') &&
     loginUsername.trim().length >= 2 &&
     usernameStatus.available !== false &&
+    phoneValidation.valid &&
     passwordValid;
 
   const handleActivateTrial = async () => {
     setSubmitting(true);
     setSubmitError('');
     try {
+      const cleanedLocalPhone = String(phone || '').trim().replace(/^0+/, '');
+      const fullPhone = cleanedLocalPhone ? `${dialCode} ${cleanedLocalPhone}` : '';
       const res = await axios.post(`${API_BASE_URL}/api/saas/trial-signup`, {
         companyName: companyName.trim(),
         contactName: contactName.trim(),
         email: email.trim().toLowerCase(),
-        phone: phone.trim(),
+        phone: fullPhone,
         country: country.trim(),
         loginUsername: loginUsername.trim().toLowerCase(),
         password,
@@ -480,7 +488,7 @@ export default function ErpLandingFlow() {
         {/* PAGE 2 — REGISTRATION */}
         {step === 1 && (
           <Paper elevation={6} sx={{ p: { xs: 3, md: 4 }, borderRadius: 3 }}>
-            <Box component="form" autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (canProceedRegistration) setStep(2); }}>
+            <Box component="form" autoComplete="off" className="no-uppercase" onSubmit={(e) => { e.preventDefault(); if (canProceedRegistration) setStep(2); }}>
             <Typography variant="h5" fontWeight={800} color="#0f172a" gutterBottom>
               Create Your GG ERP Workspace
             </Typography>
@@ -496,13 +504,62 @@ export default function ErpLandingFlow() {
                 <TextField fullWidth required size="small" label="Contact Full Name" autoComplete="name" value={contactName} onChange={(e) => setContactName(e.target.value)} />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <TextField fullWidth required size="small" type="email" label="Work Email (for OTP Verification)" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <TextField fullWidth required size="small" type="email" label="Work Email (for OTP Verification)" autoComplete="off" inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }} value={email} onChange={(e) => setEmail(e.target.value)} />
               </Grid>
-              <Grid item xs={12} sm={3}>
-                <TextField fullWidth size="small" label="Phone" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <Grid item xs={12} sm={6}>
+                <Autocomplete
+                  size="small"
+                  options={COUNTRY_DIAL_CODES}
+                  getOptionLabel={(opt) => (typeof opt === 'string' ? opt : `${opt.name} (${opt.dialCode})`)}
+                  value={COUNTRY_DIAL_CODES.find((c) => c.name === country) || null}
+                  onChange={(_, newVal) => {
+                    if (newVal) {
+                      setCountry(newVal.name);
+                      setDialCode(newVal.dialCode);
+                    } else {
+                      setCountry('');
+                    }
+                  }}
+                  isOptionEqualToValue={(opt, val) => opt.code === val.code}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Country"
+                      placeholder="Search country..."
+                      inputProps={{ ...params.inputProps, autoComplete: 'off', style: { textTransform: 'none' } }}
+                    />
+                  )}
+                />
               </Grid>
-              <Grid item xs={12} sm={3}>
-                <TextField fullWidth size="small" label="Country" autoComplete="country-name" value={country} onChange={(e) => setCountry(e.target.value)} />
+              <Grid item xs={12} sm={5}>
+                <TextField
+                  select
+                  fullWidth
+                  size="small"
+                  label="Dial Code"
+                  value={dialCode}
+                  onChange={(e) => setDialCode(e.target.value)}
+                >
+                  {COUNTRY_DIAL_CODES.map((c) => (
+                    <MenuItem key={`${c.code}-${c.dialCode}`} value={c.dialCode}>
+                      {c.dialCode} ({c.code} - {c.name})
+                    </MenuItem>
+                  ))}
+                </TextField>
+              </Grid>
+              <Grid item xs={12} sm={7}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  label="Phone Number"
+                  placeholder="e.g. 999 000 111"
+                  autoComplete="tel-national"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value.replace(/[^\d\s-]/g, ''))}
+                  error={!phoneValidation.valid}
+                  helperText={!phoneValidation.valid ? phoneValidation.error : 'Digits only (6–15 digits)'}
+                  inputProps={{ inputMode: 'tel', maxLength: 20, style: { textTransform: 'none' } }}
+                />
               </Grid>
               <Grid item xs={12}>
                 <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
@@ -559,6 +616,7 @@ export default function ErpLandingFlow() {
                   onChange={(e) => setPassword(e.target.value)}
                   error={password.length > 0 && password.length < 8}
                   helperText={password.length > 0 && password.length < 8 ? 'Minimum 8 characters required.' : ''}
+                  inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                   InputProps={{
                     endAdornment: (
                       <InputAdornment position="end">
@@ -583,6 +641,7 @@ export default function ErpLandingFlow() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   error={confirmPassword.length > 0 && confirmPassword !== password}
                   helperText={confirmPassword.length > 0 && confirmPassword !== password ? 'Passwords do not match.' : ''}
+                  inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                 />
               </Grid>
             </Grid>
@@ -800,7 +859,7 @@ export default function ErpLandingFlow() {
               </Paper>
             )}
 
-            <Box component="form" autoComplete="off" onSubmit={handleVerifyOtp} sx={{ maxWidth: 360, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Box component="form" autoComplete="off" className="no-uppercase" onSubmit={handleVerifyOtp} sx={{ maxWidth: 360, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {(!signupResult?.email && !signupResult?.loginUsername && !signupResult?.companyCode) && (
                 <TextField
                   required
@@ -838,6 +897,7 @@ export default function ErpLandingFlow() {
                     onChange={(e) => setOtpNewPassword(e.target.value)}
                     error={otpNewPassword.length > 0 && otpNewPassword.length < 8}
                     helperText={otpNewPassword.length > 0 && otpNewPassword.length < 8 ? 'Minimum 8 characters required.' : ''}
+                    inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                     InputProps={{
                       endAdornment: (
                         <InputAdornment position="end">
@@ -860,6 +920,7 @@ export default function ErpLandingFlow() {
                     onChange={(e) => setOtpConfirmPassword(e.target.value)}
                     error={otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword}
                     helperText={otpConfirmPassword.length > 0 && otpConfirmPassword !== otpNewPassword ? 'Passwords do not match.' : ''}
+                    inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                   />
                 </>
               )}

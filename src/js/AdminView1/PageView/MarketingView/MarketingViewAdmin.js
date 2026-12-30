@@ -1479,6 +1479,9 @@ function MarketingViewAdmin() {
                                 <TextField
                                   fullWidth
                                   size="small"
+                                  name="igBusinessId"
+                                  autoComplete="off"
+                                  inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }}
                                   label="Instagram Business ID"
                                   value={manualForm.instagramUserId}
                                   onChange={(e) => setManualForm({ ...manualForm, instagramUserId: e.target.value })}
@@ -1488,6 +1491,9 @@ function MarketingViewAdmin() {
                                 <TextField
                                   fullWidth
                                   size="small"
+                                  name="igHandle"
+                                  autoComplete="off"
+                                  inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }}
                                   label="Instagram @username"
                                   placeholder="e.g. acme.solar"
                                   value={manualForm.instagramUsername}
@@ -1498,7 +1504,10 @@ function MarketingViewAdmin() {
                                 <TextField
                                   fullWidth
                                   size="small"
+                                  name="metaPageAccessToken"
                                   type="password"
+                                  autoComplete="new-password"
+                                  inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }}
                                   label="Long-Lived Page Access Token"
                                   placeholder={integrations.facebook?.connected ? '•••••••• (saved securely — enter new token to replace)' : 'Paste Meta Long-Lived Page Access Token'}
                                   value={manualForm.pageAccessToken}
@@ -1514,6 +1523,8 @@ function MarketingViewAdmin() {
                             <TextField
                               fullWidth
                               size="small"
+                              name="waSenderPhone"
+                              autoComplete="off"
                               label="Company WhatsApp Sender Phone"
                               placeholder="e.g. +243 999 000 111"
                               value={manualForm.whatsappSenderPhone}
@@ -1539,22 +1550,22 @@ function MarketingViewAdmin() {
                             {manualForm.smtpEnabled && (
                               <Grid container spacing={1.5}>
                                 <Grid item xs={12} sm={8}>
-                                  <TextField fullWidth size="small" label="SMTP Host" placeholder="smtp.yourdomain.com" value={manualForm.smtpHost} onChange={(e) => setManualForm({ ...manualForm, smtpHost: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpHost" autoComplete="off" inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }} label="SMTP Host" placeholder="smtp.yourdomain.com" value={manualForm.smtpHost} onChange={(e) => setManualForm({ ...manualForm, smtpHost: e.target.value })} />
                                 </Grid>
                                 <Grid item xs={12} sm={4}>
-                                  <TextField fullWidth size="small" label="Port" value={manualForm.smtpPort} onChange={(e) => setManualForm({ ...manualForm, smtpPort: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpPort" autoComplete="off" label="Port" value={manualForm.smtpPort} onChange={(e) => setManualForm({ ...manualForm, smtpPort: e.target.value })} />
                                 </Grid>
                                 <Grid item xs={12} sm={6}>
-                                  <TextField fullWidth size="small" label="SMTP Username" value={manualForm.smtpUser} onChange={(e) => setManualForm({ ...manualForm, smtpUser: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpUser" autoComplete="off" inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }} label="SMTP Username" value={manualForm.smtpUser} onChange={(e) => setManualForm({ ...manualForm, smtpUser: e.target.value })} />
                                 </Grid>
                                 <Grid item xs={12} sm={6}>
-                                  <TextField fullWidth size="small" type="password" label="SMTP Password" placeholder={integrations.smtp?.hasPassword ? '•••••••• (saved)' : 'App password'} value={manualForm.smtpPass} onChange={(e) => setManualForm({ ...manualForm, smtpPass: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpPass" type="password" autoComplete="new-password" inputProps={{ 'data-password-field': 'true', autoComplete: 'new-password', style: { textTransform: 'none' } }} label="SMTP Password" placeholder={integrations.smtp?.hasPassword ? '•••••••• (saved)' : 'App password'} value={manualForm.smtpPass} onChange={(e) => setManualForm({ ...manualForm, smtpPass: e.target.value })} />
                                 </Grid>
                                 <Grid item xs={12} sm={6}>
-                                  <TextField fullWidth size="small" label="From Name" value={manualForm.smtpFromName} onChange={(e) => setManualForm({ ...manualForm, smtpFromName: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpFromName" autoComplete="off" inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }} label="From Name" value={manualForm.smtpFromName} onChange={(e) => setManualForm({ ...manualForm, smtpFromName: e.target.value })} />
                                 </Grid>
                                 <Grid item xs={12} sm={6}>
-                                  <TextField fullWidth size="small" label="From Email" value={manualForm.smtpFromEmail} onChange={(e) => setManualForm({ ...manualForm, smtpFromEmail: e.target.value })} />
+                                  <TextField fullWidth size="small" name="customSmtpFromEmail" autoComplete="off" inputProps={{ autoComplete: 'off', style: { textTransform: 'none' } }} label="From Email" value={manualForm.smtpFromEmail} onChange={(e) => setManualForm({ ...manualForm, smtpFromEmail: e.target.value })} />
                                 </Grid>
                               </Grid>
                             )}

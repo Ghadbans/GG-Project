@@ -2,7 +2,6 @@ import React from 'react';
 import { normalizeImageSrc } from '../utils/imageSrcUtils';
 import useCompanyProfile, { resolveRegistrationLines } from '../hooks/useCompanyProfile';
 import useLayoutConfig from '../hooks/useLayoutConfig';
-import defaultLogo from '../img/images.png';
 
 const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
   const { getBranchDetails } = useCompanyProfile();
@@ -13,7 +12,7 @@ const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
   const registrationLines = resolveRegistrationLines(branchInfo);
 
   const safeLogo = normalizeImageSrc(branchInfo.logo);
-  const logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : defaultLogo;
+  const logoSrc = safeLogo && safeLogo.length > 20 ? safeLogo : null;
 
   const logoWidth = cfg['--header-logo-width'] || '210px';
   const logoAlign = cfg['--header-logo-alignment'] || 'left';
@@ -24,7 +23,7 @@ const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
   const nameSize = fontSize || cfg['--header-name-font-size'] || '12px';
   const detailsSize = cfg['--header-details-font-size'] || '9.5px';
 
-  const logoEl = (
+  const logoEl = logoSrc ? (
     <div style={{ textAlign: logoAlign === 'center' ? 'center' : undefined }}>
       <img
         src={logoSrc}
@@ -39,6 +38,8 @@ const PrintHeader = ({ branchId, fontSize, marginTop, configOverride }) => {
         }}
       />
     </div>
+  ) : (
+    <div />
   );
 
   const addressLines = [
