@@ -73,6 +73,7 @@ function MessageAdminView({ name, role }) {
   const [updatedMessage, setUpdatedMessage] = useState('');
   const [replyingTo, setReplyingTo] = useState(null);
   const inputRef = useRef(null);
+  const fetchFailCountRef = useRef(0);
   const [badgeNumber, setBadgeNumber] = useState(
     parseInt(localStorage.getItem('badgeMessage')) || 0
   );
@@ -122,7 +123,11 @@ function MessageAdminView({ name, role }) {
 
     const fetchComment = async () => {
       try {
-        const res = await axios.get(`${ENDPOINT_URL}/message`)
+        const res = await axios.get(`${ENDPOINT_URL}/message`, {
+          params: { _t: Date.now() },
+          headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' }
+        })
+        fetchFailCountRef.current = 0;
         const list = (res.data?.data || []).slice().reverse();
         setMessageInfo(list);
         if (!anchorEl) {
@@ -137,7 +142,10 @@ function MessageAdminView({ name, role }) {
           localStorage.setItem('lastSeenMessageId', String(list[0]._id));
         }
       } catch (error) {
-        console.error('Error fetching data:', error);
+        fetchFailCountRef.current += 1;
+        if (fetchFailCountRef.current === 1) {
+          console.warn('Message polling temporary error:', error?.message || error);
+        }
       }
     }
     fetchComment();
@@ -149,8 +157,12 @@ function MessageAdminView({ name, role }) {
       setBadgeNumber(0);
       return;
     }
+    const authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
+    if (!authToken) {
+      return;
+    }
     const socket = io(`${API_BASE_URL}`, {
-      auth: { token: localStorage.getItem('token') || '' },
+      auth: { token: authToken },
       reconnection: true,
       reconnectionAttempts: 3,
       timeout: 5000,
@@ -180,7 +192,7 @@ function MessageAdminView({ name, role }) {
       socket.off('connect_error')
       socket.disconnect()
     }
-  }, [canViewMessage, badgeNumber])
+  }, [canViewMessage])
 
 
   const [openDelete, setOpen] = useState(false);

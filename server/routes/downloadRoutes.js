@@ -3,9 +3,10 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 
-const APP_VERSION = '3.7.134';
+const APP_VERSION = '3.7.135';
 const MIN_SUPPORTED_VERSION = '3.7.0';
 const RELEASE_NOTES = [
+  'Fix (v3.7.135 / Rule 236 — Message Polling ERR_TOO_MANY_REDIRECTS Cache-Bust, Electron HTTP Cache Clear & Socket.IO Session Token Fix): Added cache-busting params and no-cache headers to GET /endpoint/message polling in MessageAdminView.js (with deduplicated error logging), added Cache-Control: no-store on GET /endpoint/message in server/routes/Routes.js, cleared Electron Chromium HTTP disk cache on app ready in main.js so stale cached 301 redirects from past SSL transitions cannot trap API calls, and updated Socket.IO in MessageAdminView.js & NotificationVIewInfo.js to read sessionStorage JWT tokens (eliminating WebSocket auth failures).',
   'Fix (v3.7.134 / Rule 235 — SMTP Timeout & HTTPS API Fallback + Project Update E11000 Guard): Added strict 10s/15s timeouts, automatic port 465 SSL / port 587 STARTTLS resolution, and optional Resend/Brevo HTTPS API fallback to emailService.js with exact SMTP error code reporting in /api/super-admin/maintenance/test-email; prevented PUT /endpoint/update-projects/:id from overwriting branchId or needlessly colliding on (tenantId, branchId, projectNumber) with clean HTTP 409 conflict reporting.',
   'Release (v3.7.133 / Rule 234 — Interactive Super Admin KPIs, Payments & Revenue Ledger, SMTP Test & Public GG ERP Landing/Trial Flow): Made all /super-admin summary KPI cards interactive (filtering Client Tenants or jumping to Payments & Revenue), added PAYMENTS & REVENUE tab with Edit/Void/Delete receipts (flagging orphaned Deleted Tenant receipts & dynamically recalculating Revenue Recorded), added Platform SMTP Send Test Email diagnostics in Gateways & Maintenance, and built the public 4-step GG ERP Landing, Registration, Trial Bundle & Pricing Calculator flow at #/erp.',
   'Polish (v3.7.132 / Rule 233): Removed visible "Company Code?" link from Loginadmin & Loginemployee (keeping optional ?company= URL fallback), fixed squashed/overlapping Licensed Modules collapsible accordions in TenantFormDialog (block stacking + flexShrink: 0), and fixed Initial Password + Auto-Generate button collision on its own full-width flex row.'

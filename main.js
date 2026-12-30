@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, ipcMain, Notification, nativeImage, shell, dialog } = require('electron')
+const { app, BrowserWindow, Menu, ipcMain, Notification, nativeImage, shell, dialog, session } = require('electron')
 const path = require('path')
 const url = require('url');
 
@@ -446,7 +446,12 @@ function ensureWhatsAppDaemonRunning() {
   req.on('timeout', () => { req.destroy(); });
 }
 
-app.on('ready', () => {
+app.on('ready', async () => {
+  // Rule 236: Clear Chromium HTTP disk cache on boot (preserves cookies/localStorage/sessionStorage)
+  // so stale 301 redirects from past SSL/DNS changes can never trap API requests in ERR_TOO_MANY_REDIRECTS.
+  try {
+    await session.defaultSession.clearCache();
+  } catch (_) {}
   ensureWhatsAppDaemonRunning();
   createWindow();
 })

@@ -82341,6 +82341,7 @@ function MessageAdminView(_ref) {
     replyingTo = _useState12[0],
     setReplyingTo = _useState12[1];
   var inputRef = (0,react.useRef)(null);
+  var fetchFailCountRef = (0,react.useRef)(0);
   var _useState13 = (0,react.useState)(parseInt(localStorage.getItem('badgeMessage')) || 0),
     _useState14 = _slicedToArray(_useState13, 2),
     badgeNumber = _useState14[0],
@@ -82391,7 +82392,16 @@ function MessageAdminView(_ref) {
       var _ref3 = _asyncToGenerator(function* () {
         try {
           var _res$data2, _list$;
-          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/message"));
+          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/message"), {
+            params: {
+              _t: Date.now()
+            },
+            headers: {
+              'Cache-Control': 'no-cache',
+              Pragma: 'no-cache'
+            }
+          });
+          fetchFailCountRef.current = 0;
           var list = (((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.data) || []).slice().reverse();
           setMessageInfo(list);
           if (!anchorEl) {
@@ -82406,7 +82416,10 @@ function MessageAdminView(_ref) {
             localStorage.setItem('lastSeenMessageId', String(list[0]._id));
           }
         } catch (error) {
-          console.error('Error fetching data:', error);
+          fetchFailCountRef.current += 1;
+          if (fetchFailCountRef.current === 1) {
+            console.warn('Message polling temporary error:', (error === null || error === void 0 ? void 0 : error.message) || error);
+          }
         }
       });
       return function fetchComment() {
@@ -82422,9 +82435,13 @@ function MessageAdminView(_ref) {
       setBadgeNumber(0);
       return;
     }
+    var authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
+    if (!authToken) {
+      return;
+    }
     var socket = (0,esm.io)("".concat(apiConfig/* API_BASE_URL */.J), {
       auth: {
-        token: localStorage.getItem('token') || ''
+        token: authToken
       },
       reconnection: true,
       reconnectionAttempts: 3,
@@ -82457,7 +82474,7 @@ function MessageAdminView(_ref) {
       socket.off('connect_error');
       socket.disconnect();
     };
-  }, [canViewMessage, badgeNumber]);
+  }, [canViewMessage]);
   var _useState15 = (0,react.useState)(false),
     _useState16 = _slicedToArray(_useState15, 2),
     openDelete = _useState16[0],
@@ -83187,19 +83204,23 @@ function NotificationVIewInfo() {
       setBadgeNumber(0);
       return;
     }
+    var authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
+    var storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || [];
+    setNotification(storedNotification);
+    setBadgeNumber(storedNotification.length);
+    if (!authToken) {
+      return;
+    }
     // Limit reconnection attempts to stop 30-second "Not Found" spam on Railway
     var socket = (0,socket_io_client__WEBPACK_IMPORTED_MODULE_11__.io)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_15__/* .API_BASE_URL */ .J), {
       auth: {
-        token: localStorage.getItem('token') || ''
+        token: authToken
       },
       reconnection: true,
       reconnectionAttempts: 3,
       timeout: 5000,
       transports: ['websocket'] // Skip long-polling fallback that causes Not Found 404s
     });
-    var storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || [];
-    setNotification(storedNotification);
-    setBadgeNumber(storedNotification.length);
     socket.on('connect_error', () => {
       socket.disconnect(); // Stop retrying on connection failure
     });
@@ -128183,7 +128204,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.134"};
+module.exports = {"rE":"3.7.135"};
 
 /***/ }
 

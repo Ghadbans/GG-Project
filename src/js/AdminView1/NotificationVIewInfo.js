@@ -96,17 +96,21 @@ function NotificationVIewInfo() {
       setBadgeNumber(0);
       return;
     }
+    const authToken = sessionStorage.getItem('token') || localStorage.getItem('token') || '';
+    const storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || []
+    setNotification(storedNotification)
+    setBadgeNumber(storedNotification.length)
+    if (!authToken) {
+      return;
+    }
     // Limit reconnection attempts to stop 30-second "Not Found" spam on Railway
     const socket = io(`${API_BASE_URL}`, {
-      auth: { token: localStorage.getItem('token') || '' },
+      auth: { token: authToken },
       reconnection: true,
       reconnectionAttempts: 3,
       timeout: 5000,
       transports: ['websocket'] // Skip long-polling fallback that causes Not Found 404s
     })
-    const storedNotification = JSON.parse(localStorage.getItem('ArrayNotification')) || []
-    setNotification(storedNotification)
-    setBadgeNumber(storedNotification.length)
     socket.on('connect_error', () => {
       socket.disconnect(); // Stop retrying on connection failure
     })

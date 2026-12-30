@@ -185,6 +185,8 @@ Route.route("/CalculateTotal").post(async (req, res, next) => {
 
 Route.route("/message", cors(corsOptionsDelegate)).get(
   async (req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.setHeader('Pragma', 'no-cache');
     await messageSchema
       .find(req.query.branchId && req.query.branchId !== 'ALL' ? { branchId: req.query.branchId } : {})
       .then((result) => {

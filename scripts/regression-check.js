@@ -5785,6 +5785,30 @@ async function runTests() {
     );
   }
 
+  // Group 2cg: Rule 236 — Message Polling ERR_TOO_MANY_REDIRECTS Cache-Bust, Electron HTTP Cache Clear & Socket.IO Session Token
+  console.log('\n[Group 2cg: Rule 236 — Message Polling Cache-Bust, Electron Cache Clear & Socket.IO Token]');
+  {
+    const msgViewSrc236 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/MessageAdminView.js'), 'utf8');
+    const notifViewSrc236 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/NotificationVIewInfo.js'), 'utf8');
+    const routesSrc236 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const mainSrc236 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+
+    assert(
+      msgViewSrc236.includes('_t: Date.now()') &&
+        msgViewSrc236.includes("'Cache-Control': 'no-cache'") &&
+        msgViewSrc236.includes("sessionStorage.getItem('token')") &&
+        msgViewSrc236.includes('}, [canViewMessage])') &&
+        notifViewSrc236.includes("sessionStorage.getItem('token')"),
+      'MessageAdminView & NotificationVIewInfo cache-bust /message polling, avoid console spam, and read sessionStorage JWT for Socket.IO'
+    );
+
+    assert(
+      routesSrc236.includes("res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate')") &&
+        mainSrc236.includes('session.defaultSession.clearCache()'),
+      'GET /endpoint/message sets Cache-Control: no-store and Electron main.js clears Chromium HTTP disk cache on startup'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
