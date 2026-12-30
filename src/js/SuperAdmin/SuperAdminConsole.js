@@ -76,6 +76,8 @@ export default function SuperAdminConsole() {
   const [testEmailTo, setTestEmailTo] = useState('');
   const [sendingTestEmail, setSendingTestEmail] = useState(false);
   const [testEmailResult, setTestEmailResult] = useState(null);
+  const [dupProjectBusy, setDupProjectBusy] = useState(false);
+  const [dupProjectResult, setDupProjectResult] = useState(null);
 
   const isOwner = currentTenant?.superAdminRole === 'owner';
   const perms = currentTenant?.superAdminPermissions || {};
@@ -183,6 +185,22 @@ export default function SuperAdminConsole() {
       toast.error(msg);
     } finally {
       setSendingTestEmail(false);
+    }
+  };
+
+  const handleDuplicateProjectRepair = async (dryRun = true) => {
+    setDupProjectBusy(true);
+    setDupProjectResult(null);
+    try {
+      const res = await axios.post(`${API_BASE_URL}/api/super-admin/maintenance/fix-duplicate-project-numbers`, { dryRun });
+      setDupProjectResult({ ok: true, ...res.data });
+      toast.success(res.data?.message || (dryRun ? 'Dry-run complete.' : 'Duplicate projects re-numbered!'));
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.message || 'Duplicate project repair failed.';
+      setDupProjectResult({ ok: false, message: msg });
+      toast.error(msg);
+    } finally {
+      setDupProjectBusy(false);
     }
   };
 
@@ -442,6 +460,54 @@ export default function SuperAdminConsole() {
                 {testEmailResult && (
                   <Alert severity={testEmailResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
                     {testEmailResult.message}
+                  </Alert>
+                )}
+              </Paper>
+
+              <Paper elevation={0} sx={{ p: 2.5, borderRadius: 2.5, border: '1px solid #e2e8f0' }}>
+                <Typography variant="subtitle1" fontWeight={700} sx={{ mb: 0.75 }}>
+                  Duplicate Project Numbers Repair (Owner-Only)
+                </Typography>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                  Safely scans for duplicate project numbers (e.g., P-000166 / P-000167), preserves Completed projects, and re-numbers duplicate Pending projects to the next sequential numbers without deleting any invoices, purchases, or advances.
+                </Typography>
+                <Box sx={{ display: 'flex', gap: 1.25, flexWrap: 'wrap' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    disabled={dupProjectBusy}
+                    onClick={() => handleDuplicateProjectRepair(true)}
+                    sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#30368a', color: '#30368a' }}
+                  >
+                    {dupProjectBusy ? 'Scanning...' : 'Dry-Run Preview'}
+                  </Button>
+                  <Button
+                    variant="contained"
+                    size="small"
+                    disabled={dupProjectBusy}
+                    onClick={() => handleDuplicateProjectRepair(false)}
+                    sx={{ textTransform: 'none', fontWeight: 700, bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' } }}
+                  >
+                    {dupProjectBusy ? 'Applying...' : 'Apply Safe Re-Numbering'}
+                  </Button>
+                </Box>
+                {dupProjectResult && (
+                  <Alert severity={dupProjectResult.ok ? 'success' : 'error'} sx={{ mt: 1.5 }}>
+                    <Typography variant="body2" fontWeight={700}>{dupProjectResult.message}</Typography>
+                    {Array.isArray(dupProjectResult.actions) && dupProjectResult.actions.length > 0 && (
+                      <Box sx={{ mt: 1, fontSize: 12 }}>
+                        {dupProjectResult.actions.map((a, idx) => (
+                          <div key={idx} style={{ marginBottom: 4 }}>
+                            <strong>{a.duplicateNumber}</strong>: KEEP {a.keptProject.customer} ({a.keptProject.projectName} — {a.keptProject.status}) | RE-NUMBER {a.renumberedProject.customer} ({a.renumberedProject.projectName} — {a.renumberedProject.status}) → <strong>{a.renumberedProject.newNumber}</strong> (Purchases: {a.renumberedProject.linkedPurchasesCount}, Invoices: {a.renumberedProject.linkedInvoicesCount})
+                          </div>
+                        ))}
+                      </Box>
+                    )}
+                    {Array.isArray(dupProjectResult.countersSynced) && dupProjectResult.countersSynced.length > 0 && (
+                      <Typography variant="caption" display="block" sx={{ mt: 0.75 }}>
+                        Synced counters: {dupProjectResult.countersSynced.map((c) => `${c.counterId} = ${c.seq}`).join(', ')}
+                      </Typography>
+                    )}
                   </Alert>
                 )}
               </Paper>

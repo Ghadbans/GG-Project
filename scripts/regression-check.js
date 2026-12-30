@@ -5847,6 +5847,31 @@ async function runTests() {
     );
   }
 
+  // Group 2ci: Rule 238 — Restore Project Linked Invoices/Purchase Requests & Super Admin Duplicate Repair
+  console.log('\n[Group 2ci: Rule 238 — Project Linked Invoices, Purchase Requests Table & Super Admin Repair]');
+  {
+    const projInfo238 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+    const invRoutes238 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const saRoutes238 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const saUi238 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/SuperAdminConsole.js'), 'utf8');
+
+    assert(
+      projInfo238.includes('explicitProjId === safeTargetId') &&
+        projInfo238.includes('project-linked-purchase-requests') &&
+        projInfo238.includes('Linked Purchase Requests') &&
+        invRoutes238.includes('purTokenRe'),
+      'ProjectViewInformation restores Quotation/Purchase-linked invoices, renders Linked Purchase Requests summary table, and invoiceRoutes matches composite PUR-XXXXX references'
+    );
+
+    assert(
+      saRoutes238.includes("'/maintenance/fix-duplicate-project-numbers'") &&
+        saRoutes238.includes('requireSuperAdminOwner') &&
+        saUi238.includes('handleDuplicateProjectRepair') &&
+        saUi238.includes('Apply Safe Re-Numbering'),
+      'Owner-only Super Admin Duplicate Project Numbers Repair endpoint and UI (Dry-Run & Apply) are wired'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

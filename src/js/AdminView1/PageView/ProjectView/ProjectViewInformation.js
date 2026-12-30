@@ -253,16 +253,16 @@ function ProjectViewInformation() {
       setLoadingData(false);
 
       // Load all other data in background with resolved project values
-      fetchDetailedData(id, pNum, pName);
+      fetchDetailedData(id, pNum, pName, custStr);
     } catch (error) {
       console.error('Error fetching priority data:', error);
       setLoadingBase(false);
       setLoadingData(false);
-      fetchDetailedData(id, projectNumber, projectName);
+      fetchDetailedData(id, projectNumber, projectName, '');
     }
   };
 
-  const fetchDetailedData = async (targetId = id, targetPNum = projectNumber, targetPName = projectName) => {
+  const fetchDetailedData = async (targetId = id, targetPNum = projectNumber, targetPName = projectName, targetCustName = '') => {
     try {
       const [resAllItems] = await Promise.all([
         axios.get(`${ENDPOINT_URL}/item?summary=true`)
@@ -270,7 +270,7 @@ function ProjectViewInformation() {
       SetItems(resAllItems.data?.data || []);
 
       await Promise.all([
-        fetchInvoicesAndPurchases(targetId, targetPNum, targetPName),
+        fetchInvoicesAndPurchases(targetId, targetPNum, targetPName, targetCustName),
         fetchExpenses(targetId, targetPName),
         fetchPayments(targetId),
         fetchTimelineAndStaff(targetId),
@@ -287,7 +287,7 @@ function ProjectViewInformation() {
     return Boolean(s && s.toLowerCase() !== 'null' && s.toLowerCase() !== 'undefined');
   };
 
-  const fetchInvoicesAndPurchases = async (targetId = id, targetPNum = projectNumber, targetPName = projectName) => {
+  const fetchInvoicesAndPurchases = async (targetId = id, targetPNum = projectNumber, targetPName = projectName, targetCustName = '') => {
     try {
       const safeTargetId = isCleanId(targetId) ? String(targetId).trim() : '';
       const pIdQuery = safeTargetId ? `&projectId=${encodeURIComponent(safeTargetId)}` : '';
@@ -332,18 +332,37 @@ function ProjectViewInformation() {
       const invIdsQuery = linkedInvoiceAndRefIds.length > 0 ? `&invoiceIds=${encodeURIComponent(linkedInvoiceAndRefIds.join(','))}` : '';
       const pNamesQuery = projectPurchaseNames.length > 0 ? `&purchaseNames=${encodeURIComponent(projectPurchaseNames.join(','))}` : '';
       const resInvoices = await axios.get(`${ENDPOINT_URL}/invoice?summary=true${pIdQuery}${pIdsQuery}${invIdsQuery}${pNamesQuery}${pNameQuery}${pNumQuery}`);
-      // Rule 237: Strict 1-to-1 project _id isolation on invoices (never mix invoices from another project sharing a duplicate projectNumber)
+      // Rule 238: Strict projectId isolation WITHOUT falsely rejecting Quotation/Purchase ReferenceName._id links
       const rawInvoices = resInvoices.data?.data || [];
+      const normTargetCust = String(targetCustName || '').trim().toLowerCase();
       const relatedInvoices = rawInvoices.filter((inv) => {
         if (!inv) return false;
-        const invProjId = String(
+        const explicitProjId = String(
           inv.projectId ||
           (typeof inv.projectName === 'object' && inv.projectName !== null ? inv.projectName._id : '') ||
-          (typeof inv.ReferenceName === 'object' && inv.ReferenceName !== null ? inv.ReferenceName._id : '') ||
           ''
         ).trim();
-        if (invProjId && /^[a-f0-9]{24}$/i.test(invProjId) && safeTargetId) {
-          if (invProjId !== safeTargetId && !projectPurchaseIds.includes(invProjId) && !linkedInvoiceAndRefIds.includes(String(inv._id))) {
+        if (explicitProjId && /^[a-f0-9]{24}$/i.test(explicitProjId) && safeTargetId) {
+          return explicitProjId === safeTargetId;
+        }
+        // Linked directly via a Purchase Request belonging to this project
+        const refId1 = String(typeof inv.ReferenceName2 === 'object' && inv.ReferenceName2 !== null ? inv.ReferenceName2._id : inv.ReferenceName2 || '').trim();
+        const refId2 = String(typeof inv.ReferenceName === 'object' && inv.ReferenceName !== null ? inv.ReferenceName._id : inv.ReferenceName || '').trim();
+        if (
+          projectPurchaseIds.includes(refId1) ||
+          projectPurchaseIds.includes(refId2) ||
+          linkedInvoiceAndRefIds.includes(String(inv._id))
+        ) {
+          return true;
+        }
+        // Legacy fallback when projectId is missing: require same customer so two clients sharing a duplicate projectNumber never cross-contaminate
+        if (normTargetCust) {
+          const invCust = String(
+            typeof inv.customerName === 'string'
+              ? inv.customerName
+              : (inv.customerName?.Customer || inv.customerName?.customerName || inv.customerName?.companyName || inv.customerName?.name || '')
+          ).trim().toLowerCase();
+          if (invCust && invCust !== normTargetCust) {
             return false;
           }
         }
@@ -2056,7 +2075,7 @@ const isItemMatch = (item1, item2) => {
                           <TabPanel value="2" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
                             {loadingTab && <LinearProgress sx={{ position: 'sticky', top: 0, zIndex: 1 }} />}
                             <div>
-                              {invoice ?
+                              {invoice && invoice.length > 0 ?
                                 invoice.map((row) => (
                                   <div key={row._id} className='invoicedetails'>
 
@@ -2214,13 +2233,74 @@ const isItemMatch = (item1, item2) => {
                                       </p>
                                     </span>
                                   </div>
-                                )) : ''
+                                )) : (
+                                  <Box sx={{ p: 4, textAlign: 'center', color: '#64748b' }}>
+                                    <Typography variant="body1" fontWeight={600}>No Invoices linked to this project yet.</Typography>
+                                  </Box>
+                                )
                               }
                             </div>
                           </TabPanel>
                           <TabPanel value="3" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>
                             {loadingTab && <LinearProgress sx={{ position: 'sticky', top: 0, zIndex: 1 }} />}
                             <div >
+                              {/* Rule 238: Linked Purchase Requests Summary Table */}
+                              <Box sx={{ mb: 2, p: 2, bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 2 }} data-testid="project-linked-purchase-requests">
+                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                                  <Typography sx={{ fontWeight: 700, fontSize: '14px', color: '#202a5a', textTransform: 'uppercase' }}>
+                                    Linked Purchase Requests ({purchaseInfo.length})
+                                  </Typography>
+                                </Box>
+                                {purchaseInfo.length === 0 ? (
+                                  <Typography variant="body2" color="text.secondary">
+                                    No Purchase Requests linked to this project yet.
+                                  </Typography>
+                                ) : (
+                                  <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid #e2e8f0' }}>
+                                    <Table size="small">
+                                      <TableHead>
+                                        <TableRow sx={{ bgcolor: '#e8f7fe' }}>
+                                          <TableCell sx={{ fontWeight: 700 }}>Purchase #</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }}>Date</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }} align="right">Items</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }} align="right">Requested (Need)</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }} align="right">Total Buy</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }} align="right">Total Cost</TableCell>
+                                          <TableCell sx={{ fontWeight: 700 }} align="center">Actions</TableCell>
+                                        </TableRow>
+                                      </TableHead>
+                                      <TableBody>
+                                        {purchaseInfo.map((po) => {
+                                          const poSub = computePurchaseCardSubtotals(po);
+                                          const purCode = po.purchaseName || `PUR-${String(po.purchaseNumber || '').padStart(6, '0')}`;
+                                          return (
+                                            <TableRow key={`pr-summary-${po._id}`} hover>
+                                              <TableCell sx={{ fontWeight: 700, color: '#202a5a' }}>{purCode}</TableCell>
+                                              <TableCell>{po.purchaseDate ? dayjs(po.purchaseDate).format('DD/MM/YYYY') : '—'}</TableCell>
+                                              <TableCell>
+                                                <Chip size="small" label={po.status || 'Draft'} sx={{ fontWeight: 600, fontSize: '11px' }} />
+                                              </TableCell>
+                                              <TableCell align="right">{Array.isArray(po.items) ? po.items.length : 0}</TableCell>
+                                              <TableCell align="right" sx={{ fontWeight: 600 }}>${poSub.poTotalNeed.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</TableCell>
+                                              <TableCell align="right">${poSub.poTotalBuy.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</TableCell>
+                                              <TableCell align="right">${poSub.poTotalCostOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</TableCell>
+                                              <TableCell align="center">
+                                                <Button component={NavLink} to={`/PurchasesViewAdminAll/${po._id}`} size="small" sx={{ textTransform: 'none', fontWeight: 600, minWidth: 0, mr: 0.5 }}>
+                                                  View
+                                                </Button>
+                                                <Button component={NavLink} to={`/PurchaseFormUpdate/${po._id}`} size="small" sx={{ textTransform: 'none', color: '#475569', minWidth: 0 }}>
+                                                  Edit
+                                                </Button>
+                                              </TableCell>
+                                            </TableRow>
+                                          );
+                                        })}
+                                      </TableBody>
+                                    </Table>
+                                  </TableContainer>
+                                )}
+                              </Box>
                               {purchaseInfo?.map((row) => (
                                 <div key={row._id}>
 

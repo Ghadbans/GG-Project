@@ -188,18 +188,33 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
               { 'ReferenceName': { $in: pNames } },
               { 'ReferenceName2': { $in: pNames } }
             );
+            // Rule 238: Also match composite ReferenceName strings like "PUR-00159, ELECTRIC ROOM CONSTRUCTION | Q-001676"
+            for (const pName of pNames) {
+              const escapedPName = String(pName || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+              if (!escapedPName) continue;
+              const purTokenRe = new RegExp(`(^|[\\s,|;:])${escapedPName}(?![0-9])`, 'i');
+              orConditions.push(
+                { 'ReferenceName': purTokenRe },
+                { 'invoicePurchase': purTokenRe }
+              );
+            }
           }
         }
+        // Rule 238: Guard legacy fallback ONLY on missing `projectId` (Ref._id may hold Quotation or Purchase _id)
         const legacyInvNoProjIdGuard = cleanProjectId
-          ? { $and: [buildMissingFieldCondition('projectId'), buildMissingFieldCondition('Ref._id')] }
+          ? buildMissingFieldCondition('projectId')
           : null;
         if (cleanProjectName) {
           const escapedName = cleanProjectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const exactNameRe = new RegExp('^' + escapedName + '$', 'i');
+          const containsNameRe = new RegExp(`(^|[\\s,|;:-])${escapedName}($|[\\s,|;:-])`, 'i');
           const nameCond = {
             $or: [
-              { 'Ref.projectName': new RegExp('^' + escapedName + '$', 'i') },
-              { 'ReferenceName': new RegExp('^' + escapedName + '$', 'i') },
-              { 'invoiceSubject': new RegExp('^' + escapedName + '$', 'i') }
+              { 'Ref.projectName': exactNameRe },
+              { 'ReferenceName': exactNameRe },
+              { 'ReferenceName': containsNameRe },
+              { 'invoiceSubject': exactNameRe },
+              { 'invoiceSubject': containsNameRe }
             ]
           };
           orConditions.push(legacyInvNoProjIdGuard ? { $and: [legacyInvNoProjIdGuard, nameCond] } : nameCond);

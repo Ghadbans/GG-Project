@@ -873,4 +873,151 @@ router.post('/maintenance/test-email', requireSuperAdminOwner, async (req, res) 
   }
 });
 
+// 14. OWNER-ONLY: Safe Duplicate Project Number Repair (Rule 238 — Dry-Run & Apply + Linked Invoice/Purchase Diagnostics)
+router.post('/maintenance/fix-duplicate-project-numbers', requireSuperAdminOwner, async (req, res) => {
+  try {
+    const dryRun = req.body?.dryRun !== false;
+    const db = mongoose.connection.db;
+    if (!db) {
+      return res.status(503).json({ success: false, message: 'Database not connected.' });
+    }
+    const projectsColl = db.collection('projects');
+    const countersColl = db.collection('counters');
+    const invoicesColl = db.collection('invoice');
+    const purchasesColl = db.collection('purchase');
+
+    const statusPriority = (status) => {
+      const s = String(status || '').trim().toLowerCase();
+      if (s === 'completed') return 1;
+      if (s === 'on-going' || s === 'ongoing') return 2;
+      if (s === 'stopped') return 3;
+      if (s === 'pending') return 4;
+      return 5;
+    };
+    const getCust = (c) => {
+      if (!c) return 'Unknown';
+      if (typeof c === 'string') return c;
+      return c.Customer || c.customerName || c.name || c.companyName || 'Unknown';
+    };
+
+    const allProjects = await projectsColl.find({}).toArray();
+    const byScope = new Map();
+    for (const doc of allProjects) {
+      const tid = String(doc.tenantId || 'global-gate-sarl').trim().toLowerCase();
+      const bid = String(doc.branchId || 'HQ').trim() || 'HQ';
+      const key = `${tid}::${bid}`;
+      if (!byScope.has(key)) byScope.set(key, []);
+      byScope.get(key).push(doc);
+    }
+
+    const actions = [];
+    const countersSynced = [];
+
+    for (const [scopeKey, docs] of byScope.entries()) {
+      const [tid, bid] = scopeKey.split('::');
+      let maxNum = docs.reduce((acc, d) => {
+        const n = Number(d.projectNumber);
+        return Number.isFinite(n) && n > acc ? n : acc;
+      }, 0);
+
+      const byNum = new Map();
+      for (const d of docs) {
+        const num = Number(d.projectNumber);
+        if (!Number.isFinite(num)) continue;
+        if (!byNum.has(num)) byNum.set(num, []);
+        byNum.get(num).push(d);
+      }
+
+      const dupEntries = [...byNum.entries()]
+        .filter(([, list]) => list.length > 1)
+        .sort((a, b) => a[0] - b[0]);
+
+      if (dupEntries.length === 0) continue;
+
+      for (const [dupNum, list] of dupEntries) {
+        const sorted = list.slice().sort((a, b) => {
+          const sp = statusPriority(a.status) - statusPriority(b.status);
+          if (sp !== 0) return sp;
+          return String(a._id).localeCompare(String(b._id));
+        });
+        const keeper = sorted[0];
+        const toRenumber = sorted.slice(1);
+
+        for (const dupDoc of toRenumber) {
+          maxNum += 1;
+          const newNum = maxNum;
+          const idStr = String(dupDoc._id);
+          const pNameEsc = String(dupDoc.projectName || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const linkedPurchasesCount = await purchasesColl.countDocuments({
+            $or: [
+              { 'projectName._id': dupDoc._id },
+              { 'projectName._id': idStr },
+              ...(pNameEsc ? [{ 'projectName.projectName': new RegExp('^' + pNameEsc + '$', 'i') }] : []),
+            ],
+          });
+          const linkedInvoicesCount = await invoicesColl.countDocuments({
+            $or: [
+              { projectId: dupDoc._id },
+              { projectId: idStr },
+              { 'Ref._id': dupDoc._id },
+              { 'Ref._id': idStr },
+              ...(pNameEsc ? [{ invoiceSubject: new RegExp(pNameEsc, 'i') }, { ReferenceName: new RegExp(pNameEsc, 'i') }] : []),
+            ],
+          });
+
+          if (!dryRun) {
+            await projectsColl.updateOne(
+              { _id: dupDoc._id },
+              { $set: { projectNumber: newNum, previousDuplicateProjectNumber: dupNum } }
+            );
+          }
+
+          actions.push({
+            tenantId: tid,
+            branchId: bid,
+            duplicateNumber: `P-${String(dupNum).padStart(6, '0')}`,
+            keptProject: {
+              _id: String(keeper._id),
+              customer: getCust(keeper.customerName),
+              projectName: keeper.projectName,
+              status: keeper.status,
+            },
+            renumberedProject: {
+              _id: idStr,
+              customer: getCust(dupDoc.customerName),
+              projectName: dupDoc.projectName,
+              status: dupDoc.status,
+              newNumber: `P-${String(newNum).padStart(6, '0')}`,
+              linkedPurchasesCount,
+              linkedInvoicesCount,
+            },
+          });
+        }
+      }
+
+      if (!dryRun) {
+        const counterId = `projectNumber:${tid}:${bid}`;
+        await countersColl.updateOne({ _id: counterId }, { $max: { seq: maxNum } }, { upsert: true });
+        countersSynced.push({ counterId, seq: maxNum });
+      }
+    }
+
+    return res.json({
+      success: true,
+      dryRun,
+      scannedProjects: allProjects.length,
+      duplicatesFound: actions.length,
+      actions,
+      countersSynced,
+      message: actions.length === 0
+        ? 'No duplicate project numbers found.'
+        : dryRun
+          ? `Dry-run found ${actions.length} duplicate project(s) ready for safe re-numbering.`
+          : `Safely re-numbered ${actions.length} duplicate project(s) and synced atomic counter(s).`,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: err.message });
+  }
+});
+
 module.exports = router;

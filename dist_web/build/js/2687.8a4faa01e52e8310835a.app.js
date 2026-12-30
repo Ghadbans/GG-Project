@@ -2220,6 +2220,11 @@ function PaymentsRevenueTab(_ref) {
   }, "Delete Permanently"))));
 }
 ;// ./src/js/SuperAdmin/SuperAdminConsole.js
+function SuperAdminConsole_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function SuperAdminConsole_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? SuperAdminConsole_ownKeys(Object(t), !0).forEach(function (r) { SuperAdminConsole_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : SuperAdminConsole_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function SuperAdminConsole_defineProperty(e, r, t) { return (r = SuperAdminConsole_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function SuperAdminConsole_toPropertyKey(t) { var i = SuperAdminConsole_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function SuperAdminConsole_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function SuperAdminConsole_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function SuperAdminConsole_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { SuperAdminConsole_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function SuperAdminConsole_slicedToArray(r, e) { return SuperAdminConsole_arrayWithHoles(r) || SuperAdminConsole_iterableToArrayLimit(r, e) || SuperAdminConsole_unsupportedIterableToArray(r, e) || SuperAdminConsole_nonIterableRest(); }
@@ -2320,6 +2325,14 @@ function SuperAdminConsole() {
     _useState26 = SuperAdminConsole_slicedToArray(_useState25, 2),
     testEmailResult = _useState26[0],
     setTestEmailResult = _useState26[1];
+  var _useState27 = (0,react.useState)(false),
+    _useState28 = SuperAdminConsole_slicedToArray(_useState27, 2),
+    dupProjectBusy = _useState28[0],
+    setDupProjectBusy = _useState28[1];
+  var _useState29 = (0,react.useState)(null),
+    _useState30 = SuperAdminConsole_slicedToArray(_useState29, 2),
+    dupProjectResult = _useState30[0],
+    setDupProjectResult = _useState30[1];
   var isOwner = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) === 'owner';
   var perms = (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminPermissions) || {};
   var canOnboard = isOwner || Boolean(perms.onboardTenants);
@@ -2475,6 +2488,36 @@ function SuperAdminConsole() {
       return _ref7.apply(this, arguments);
     };
   }();
+  var handleDuplicateProjectRepair = /*#__PURE__*/function () {
+    var _ref8 = SuperAdminConsole_asyncToGenerator(function* () {
+      var dryRun = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+      setDupProjectBusy(true);
+      setDupProjectResult(null);
+      try {
+        var _res$data6;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* API_BASE_URL */.J, "/api/super-admin/maintenance/fix-duplicate-project-numbers"), {
+          dryRun
+        });
+        setDupProjectResult(SuperAdminConsole_objectSpread({
+          ok: true
+        }, res.data));
+        react_toastify_esm/* toast */.oR.success(((_res$data6 = res.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.message) || (dryRun ? 'Dry-run complete.' : 'Duplicate projects re-numbered!'));
+      } catch (err) {
+        var _err$response8;
+        var msg = (err === null || err === void 0 || (_err$response8 = err.response) === null || _err$response8 === void 0 || (_err$response8 = _err$response8.data) === null || _err$response8 === void 0 ? void 0 : _err$response8.message) || (err === null || err === void 0 ? void 0 : err.message) || 'Duplicate project repair failed.';
+        setDupProjectResult({
+          ok: false,
+          message: msg
+        });
+        react_toastify_esm/* toast */.oR.error(msg);
+      } finally {
+        setDupProjectBusy(false);
+      }
+    });
+    return function handleDuplicateProjectRepair() {
+      return _ref8.apply(this, arguments);
+    };
+  }();
   var filteredTenants = tenants.filter(t => {
     var effStatus = String(t.effectiveStatus || t.status || '').toLowerCase();
     if (kpiFilter === 'active' && effStatus !== 'active') return false;
@@ -2588,10 +2631,10 @@ function SuperAdminConsole() {
   }, {
     key: 'revenue',
     label: 'Revenue Recorded',
-    val: revEntries.length ? revEntries.map(_ref8 => {
-      var _ref9 = SuperAdminConsole_slicedToArray(_ref8, 2),
-        c = _ref9[0],
-        v = _ref9[1];
+    val: revEntries.length ? revEntries.map(_ref9 => {
+      var _ref0 = SuperAdminConsole_slicedToArray(_ref9, 2),
+        c = _ref0[0],
+        v = _ref0[1];
       return "".concat(Number(v).toFixed(2), " ").concat(c);
     }).join(' | ') : '$0.00',
     color: '#30368a',
@@ -2890,6 +2933,79 @@ function SuperAdminConsole() {
       mt: 1.5
     }
   }, testEmailResult.message)), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    elevation: 0,
+    sx: {
+      p: 2.5,
+      borderRadius: 2.5,
+      border: '1px solid #e2e8f0'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    fontWeight: 700,
+    sx: {
+      mb: 0.75
+    }
+  }, "Duplicate Project Numbers Repair (Owner-Only)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    color: "text.secondary",
+    sx: {
+      mb: 1.5
+    }
+  }, "Safely scans for duplicate project numbers (e.g., P-000166 / P-000167), preserves Completed projects, and re-numbers duplicate Pending projects to the next sequential numbers without deleting any invoices, purchases, or advances."), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 1.25,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    disabled: dupProjectBusy,
+    onClick: () => handleDuplicateProjectRepair(true),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#30368a',
+      color: '#30368a'
+    }
+  }, dupProjectBusy ? 'Scanning...' : 'Dry-Run Preview'), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    disabled: dupProjectBusy,
+    onClick: () => handleDuplicateProjectRepair(false),
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      bgcolor: '#30368a',
+      '&:hover': {
+        bgcolor: '#202a5a'
+      }
+    }
+  }, dupProjectBusy ? 'Applying...' : 'Apply Safe Re-Numbering')), dupProjectResult && /*#__PURE__*/react.createElement(Alert/* default */.A, {
+    severity: dupProjectResult.ok ? 'success' : 'error',
+    sx: {
+      mt: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    fontWeight: 700
+  }, dupProjectResult.message), Array.isArray(dupProjectResult.actions) && dupProjectResult.actions.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mt: 1,
+      fontSize: 12
+    }
+  }, dupProjectResult.actions.map((a, idx) => /*#__PURE__*/react.createElement("div", {
+    key: idx,
+    style: {
+      marginBottom: 4
+    }
+  }, /*#__PURE__*/react.createElement("strong", null, a.duplicateNumber), ": KEEP ", a.keptProject.customer, " (", a.keptProject.projectName, " \u2014 ", a.keptProject.status, ") | RE-NUMBER ", a.renumberedProject.customer, " (", a.renumberedProject.projectName, " \u2014 ", a.renumberedProject.status, ") \u2192 ", /*#__PURE__*/react.createElement("strong", null, a.renumberedProject.newNumber), " (Purchases: ", a.renumberedProject.linkedPurchasesCount, ", Invoices: ", a.renumberedProject.linkedInvoicesCount, ")"))), Array.isArray(dupProjectResult.countersSynced) && dupProjectResult.countersSynced.length > 0 && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    display: "block",
+    sx: {
+      mt: 0.75
+    }
+  }, "Synced counters: ", dupProjectResult.countersSynced.map(c => "".concat(c.counterId, " = ").concat(c.seq)).join(', ')))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 0,
     sx: {
       p: 2.5,
