@@ -88,8 +88,7 @@ export default function AppUpdateModal() {
       setCurrentVersion(localVer);
 
       const res = await axios.get(`${API_BASE_URL}/download/version?t=${Date.now()}`, {
-        timeout: 8000,
-        headers: { 'Cache-Control': 'no-cache' }
+        timeout: 8000
       });
       const data = res.data;
       if (!data || !data.version) return;

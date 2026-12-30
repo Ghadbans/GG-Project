@@ -17,14 +17,16 @@ function escapeRegex(str) {
   return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function buildMissingFieldCondition(fieldPath) {
-  return {
-    $or: [
-      { [fieldPath]: { $exists: false } },
-      { [fieldPath]: null },
-      { [fieldPath]: '' }
-    ]
-  };
+function buildMissingFieldCondition(fieldPath, isObjectIdField = false) {
+  const clauses = [
+    { [fieldPath]: { $exists: false } },
+    { [fieldPath]: null }
+  ];
+  // Never emit `{ [fieldPath]: '' }` against a Mongoose Schema.Types.ObjectId path (causes CastError HTTP 500)
+  if (!isObjectIdField) {
+    clauses.push({ [fieldPath]: '' });
+  }
+  return { $or: clauses };
 }
 
 /**
@@ -66,8 +68,10 @@ function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumbe
   if (cleanProjectId) {
     const objectId = toSafeObjectId(cleanProjectId);
     const pIds = objectId ? [cleanProjectId, objectId] : [cleanProjectId];
+    if (objectId) {
+      orConditions.push({ 'projectId': objectId });
+    }
     orConditions.push(
-      { 'projectId': { $in: pIds } },
       { 'projectName._id': { $in: pIds } },
       { 'ReferenceName2': { $in: pIds } },
       { 'projectName': { $in: pIds } }
@@ -76,7 +80,7 @@ function buildStrictPurchaseProjectFilter({ projectId, projectName, projectNumbe
 
   // Legacy fallback: ONLY for documents with no explicit conflicting `projectId` / `projectName._id`
   const legacyNoIdGuard = cleanProjectId
-    ? { $and: [buildMissingFieldCondition('projectId'), buildMissingFieldCondition('projectName._id')] }
+    ? { $and: [buildMissingFieldCondition('projectId', true), buildMissingFieldCondition('projectName._id')] }
     : null;
 
   // Rule 240: Normalized PUR-XXXXX purchaseNumber lookup (strips leading zeros: PUR-00159 == PUR-000159)

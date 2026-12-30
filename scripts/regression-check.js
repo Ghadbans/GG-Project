@@ -5795,7 +5795,6 @@ async function runTests() {
 
     assert(
       msgViewSrc236.includes('_t: Date.now()') &&
-        msgViewSrc236.includes("'Cache-Control': 'no-cache'") &&
         msgViewSrc236.includes("sessionStorage.getItem('token')") &&
         msgViewSrc236.includes('}, [canViewMessage])') &&
         notifViewSrc236.includes("sessionStorage.getItem('token')"),
@@ -6034,6 +6033,44 @@ async function runTests() {
         erpSrc243.includes('validatePhoneDigits') &&
         erpSrc243.includes('label="Dial Code"'),
       'ErpLandingFlow provides searchable Country dropdown, auto-syncing Dial Code selector, and phone digit validation'
+    );
+  }
+
+  // Group 2co: Rule 244 — Tenant CEO Grant Access Route Guard, CORS Cache-Control Preflight & Purchase ObjectId CastError
+  console.log('\n[Group 2co: Rule 244 — Tenant CEO Grant Access, CORS Cache-Control & Purchase ObjectId Cast Guard]');
+  {
+    const permSrc244 = fs.readFileSync(path.join(__dirname, '../src/js/utils/permissionUtils.js'), 'utf8');
+    const secSrc244 = fs.readFileSync(path.join(__dirname, '../server/Middleware/security.js'), 'utf8');
+    const msgSrc244 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/MessageAdminView.js'), 'utf8');
+    const updModalSrc244 = fs.readFileSync(path.join(__dirname, '../src/js/component/AppUpdateModal.js'), 'utf8');
+    const { buildMissingFieldCondition, buildStrictPurchaseProjectFilter } = require('../server/utils/projectIsolationUtils');
+
+    assert(
+      permSrc244.includes("{ pattern: /^\\/rolepermission/i, module: 'Grant-Access', action: 'read', ceoOnly: true }") &&
+        permSrc244.includes("{ pattern: /^\\/grantaccess/i, module: 'Grant-Access', action: 'read', ceoOnly: true }") &&
+        permSrc244.includes('TENANT_OWNER_ADMIN_MODULES'),
+      'permissionUtils routes /RolePermission and /GrantAccess as ceoOnly so tenant CEOs can manage their own Grant Access'
+    );
+    assert(
+      secSrc244.includes("'Cache-Control'") &&
+        secSrc244.includes("'Pragma'") &&
+        !msgSrc244.includes("'Cache-Control'") &&
+        !updModalSrc244.includes("'Cache-Control'"),
+      'Express CORS allows Cache-Control & Pragma headers and frontend /message & /download/version avoid redundant preflight headers'
+    );
+    const missingObjId = buildMissingFieldCondition('projectId', true);
+    const missingObjIdHasEmptyStr = JSON.stringify(missingObjId).includes('""');
+    const strictPurFilter = buildStrictPurchaseProjectFilter({
+      projectId: '6a50a989869cd81fa802d12f',
+      projectName: 'ELECTRIC ROOM CONSTRUCTION',
+      projectNumber: '166'
+    });
+    const strictPurStr = JSON.stringify(strictPurFilter);
+    assert(
+      !missingObjIdHasEmptyStr &&
+        !strictPurStr.includes('{"projectId":""}') &&
+        strictPurStr.includes('6a50a989869cd81fa802d12f'),
+      'buildStrictPurchaseProjectFilter never emits { projectId: "" } against ObjectId schema paths (prevents HTTP 500 CastError)'
     );
   }
 

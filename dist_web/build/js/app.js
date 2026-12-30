@@ -82403,10 +82403,6 @@ function MessageAdminView(_ref) {
           var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/message"), {
             params: {
               _t: Date.now()
-            },
-            headers: {
-              'Cache-Control': 'no-cache',
-              Pragma: 'no-cache'
             }
           });
           fetchFailCountRef.current = 0;
@@ -98317,6 +98313,7 @@ function setActiveTenantLicense(tenant) {
 function getActiveTenantLicense() {
   return _activeTenantLicense;
 }
+var TENANT_OWNER_ADMIN_MODULES = new Set(['grant-access', 'user account', 'company profile', 'branch management']);
 
 /**
  * Checks whether a module is included in the tenant's active SaaS plan.
@@ -98325,12 +98322,13 @@ function getActiveTenantLicense() {
 function isModuleLicensed(tenant) {
   var moduleName = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
   if (!moduleName) return true;
+  var target = normalizeModuleName(moduleName).toLowerCase();
+  if (TENANT_OWNER_ADMIN_MODULES.has(target)) return true;
   var effectiveTenant = tenant || _activeTenantLicense;
   if (!effectiveTenant) return true;
   if (!Array.isArray(effectiveTenant.enabledModules) || effectiveTenant.enabledModules.length === 0) {
     return true;
   }
-  var target = normalizeModuleName(moduleName).toLowerCase();
   return effectiveTenant.enabledModules.some(m => normalizeModuleName(m).toLowerCase() === target);
 }
 
@@ -98352,7 +98350,7 @@ function isModuleLicensed(tenant) {
  * @returns {Boolean}
  */
 function canAccessModule(user) {
-  var _user$data, _user$data2, _user$data3;
+  var _user$data, _user$data2, _user$data3, _user$data4;
   var grantAccessModules = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
   var moduleName = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
   var action = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'read';
@@ -98362,6 +98360,13 @@ function canAccessModule(user) {
   var userName = user.userName || ((_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || '';
   var userTenantId = String(user.tenantId || ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.tenantId) || 'global-gate-sarl').trim().toLowerCase();
   if (isSuperAdmin || userName === 'GG' && userTenantId === 'global-gate-sarl') {
+    return true;
+  }
+
+  // Tenant CEO owners always have access to their own tenant's admin modules (Grant Access, User Account, Company Profile, Branch Management)
+  var userRole = String(user.role || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) || '').trim().toUpperCase();
+  var normalizedRequested = normalizeModuleName(moduleName).toLowerCase();
+  if (userRole === 'CEO' && TENANT_OWNER_ADMIN_MODULES.has(normalizedRequested)) {
     return true;
   }
 
@@ -98884,12 +98889,12 @@ var ROUTE_PERMISSION_MAP = [
   pattern: /^\/rolepermission/i,
   module: 'Grant-Access',
   action: 'read',
-  ggOnly: true
+  ceoOnly: true
 }, {
   pattern: /^\/grantaccess/i,
   module: 'Grant-Access',
   action: 'read',
-  ggOnly: true
+  ceoOnly: true
 }, {
   pattern: /^\/useraccount/i,
   module: 'User Account',
@@ -98948,10 +98953,10 @@ function _fetchUserGrantAccess() {
   return _fetchUserGrantAccess.apply(this, arguments);
 }
 function canAccessMarketing(user) {
-  var _user$data4;
+  var _user$data5;
   var grantAccess = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   if (!user) return false;
-  var userName = user.userName || ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.userName) || '';
+  var userName = user.userName || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.userName) || '';
   if (userName === 'GG') return true;
   if ((grantAccess === null || grantAccess === void 0 ? void 0 : grantAccess.marketing) === true) return true;
   if (Array.isArray(grantAccess === null || grantAccess === void 0 ? void 0 : grantAccess.modules)) {
@@ -98977,13 +98982,13 @@ function canAccessMarketing(user) {
  * - Any other user requires `grantAccessDoc.viewAllTechReports === true`.
  */
 function canViewAllTechReports(user) {
-  var _user$data5, _user$data6, _user$data7;
+  var _user$data6, _user$data7, _user$data8;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) return false;
-  if (Boolean(user.isSuperAdmin || ((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.isSuperAdmin))) return true;
-  var userName = String(user.userName || user.employeeName || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.userName) || '').trim();
+  if (Boolean(user.isSuperAdmin || ((_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.isSuperAdmin))) return true;
+  var userName = String(user.userName || user.employeeName || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.userName) || '').trim();
   if (userName === 'GG') return true;
-  var roleUpper = String(user.role || ((_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.role) || '').trim().toUpperCase();
+  var roleUpper = String(user.role || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.role) || '').trim().toUpperCase();
   if (roleUpper === 'ADMIN' || roleUpper === 'CEO') return true;
   if (grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.viewAllTechReports === true) {
     return true;
@@ -98991,7 +98996,7 @@ function canViewAllTechReports(user) {
   return false;
 }
 function getInspectionReportPermissions(user) {
-  var _user$data8, _user$data9;
+  var _user$data9, _user$data0;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) {
     return {
@@ -99004,7 +99009,7 @@ function getInspectionReportPermissions(user) {
     };
   }
   var canViewAll = canViewAllTechReports(user, grantAccessDoc);
-  var userName = user.userName || ((_user$data8 = user.data) === null || _user$data8 === void 0 ? void 0 : _user$data8.userName) || '';
+  var userName = user.userName || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.userName) || '';
   if (userName === 'GG') {
     return {
       canRead: true,
@@ -99029,7 +99034,7 @@ function getInspectionReportPermissions(user) {
   }
 
   // Backward-compatible fallback only when Inspection-Report module row is not saved yet
-  var roleUpper = String(user.role || ((_user$data9 = user.data) === null || _user$data9 === void 0 ? void 0 : _user$data9.role) || '').trim().toUpperCase();
+  var roleUpper = String(user.role || ((_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.role) || '').trim().toUpperCase();
   var legacyGranted = Boolean(grantAccessDoc && !Array.isArray(grantAccessDoc) && grantAccessDoc.inspectionReport === true);
   var fallbackAllow = legacyGranted || roleUpper === 'CEO' || roleUpper === 'ADMIN';
   return {
@@ -99048,7 +99053,7 @@ function getInspectionReportPermissions(user) {
  * - All other users are strictly governed by the `Technician-Daily-Report` row in Grant Access.
  */
 function getTechnicianDailyReportPermissions(user) {
-  var _user$data0;
+  var _user$data1;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) {
     return {
@@ -99061,7 +99066,7 @@ function getTechnicianDailyReportPermissions(user) {
     };
   }
   var canViewAll = canViewAllTechReports(user, grantAccessDoc);
-  var userName = user.userName || ((_user$data0 = user.data) === null || _user$data0 === void 0 ? void 0 : _user$data0.userName) || '';
+  var userName = user.userName || ((_user$data1 = user.data) === null || _user$data1 === void 0 ? void 0 : _user$data1.userName) || '';
   if (userName === 'GG') {
     return {
       canRead: true,
@@ -99100,15 +99105,15 @@ function getTechnicianDailyReportPermissions(user) {
  * - All other users require `searchByImage === true` in Grant Access.
  */
 function canUseItemImageSearch(user) {
-  var _user$data1, _user$data10;
+  var _user$data10, _user$data11;
   var grantAccessDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
   if (!user) return false;
-  var userName = user.userName || ((_user$data1 = user.data) === null || _user$data1 === void 0 ? void 0 : _user$data1.userName) || '';
+  var userName = user.userName || ((_user$data10 = user.data) === null || _user$data10 === void 0 ? void 0 : _user$data10.userName) || '';
   if (userName === 'GG') return true;
   if (grantAccessDoc && !Array.isArray(grantAccessDoc) && typeof grantAccessDoc.searchByImage === 'boolean') {
     return grantAccessDoc.searchByImage;
   }
-  var roleUpper = String(user.role || ((_user$data10 = user.data) === null || _user$data10 === void 0 ? void 0 : _user$data10.role) || '').trim().toUpperCase();
+  var roleUpper = String(user.role || ((_user$data11 = user.data) === null || _user$data11 === void 0 ? void 0 : _user$data11.role) || '').trim().toUpperCase();
   return roleUpper === 'ADMIN';
 }
 
@@ -128217,7 +128222,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.142"};
+module.exports = {"rE":"3.7.143"};
 
 /***/ }
 
@@ -146914,10 +146919,7 @@ function AppUpdateModal() {
         }
         setCurrentVersion(localVer);
         var res = yield axios/* default */.A.get("".concat(apiConfig/* API_BASE_URL */.J, "/download/version?t=").concat(Date.now()), {
-          timeout: 8000,
-          headers: {
-            'Cache-Control': 'no-cache'
-          }
+          timeout: 8000
         });
         var data = res.data;
         if (!data || !data.version) return;

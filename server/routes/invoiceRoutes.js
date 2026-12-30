@@ -154,9 +154,11 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
           orConditions.push(
             { 'ReferenceName2': { $in: pIds } },
             { 'ReferenceName': { $in: pIds } },
-            { 'Ref._id': { $in: pIds } },
-            { 'projectId': { $in: pIds } }
+            { 'Ref._id': { $in: pIds } }
           );
+          if (objectId) {
+            orConditions.push({ 'projectId': objectId });
+          }
         }
         if (cleanPurchaseIds) {
           const { allIds: allPIds } = parseSafeIdList(cleanPurchaseIds);
@@ -217,7 +219,7 @@ Route.route("/invoice", cors(corsOptionsDelegate)).get(
         }
         // Rule 238: Guard legacy fallback ONLY on missing `projectId` (Ref._id may hold Quotation or Purchase _id)
         const legacyInvNoProjIdGuard = cleanProjectId
-          ? buildMissingFieldCondition('projectId')
+          ? buildMissingFieldCondition('projectId', true)
           : null;
         if (cleanProjectName) {
           const escapedName = cleanProjectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

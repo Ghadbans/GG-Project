@@ -34,18 +34,26 @@ export function getActiveTenantLicense() {
   return _activeTenantLicense;
 }
 
+const TENANT_OWNER_ADMIN_MODULES = new Set([
+  'grant-access',
+  'user account',
+  'company profile',
+  'branch management',
+]);
+
 /**
  * Checks whether a module is included in the tenant's active SaaS plan.
  * Layered ABOVE client Grant Access so locked modules cannot be enabled by a client admin.
  */
 export function isModuleLicensed(tenant, moduleName = '') {
   if (!moduleName) return true;
+  const target = normalizeModuleName(moduleName).toLowerCase();
+  if (TENANT_OWNER_ADMIN_MODULES.has(target)) return true;
   const effectiveTenant = tenant || _activeTenantLicense;
   if (!effectiveTenant) return true;
   if (!Array.isArray(effectiveTenant.enabledModules) || effectiveTenant.enabledModules.length === 0) {
     return true;
   }
-  const target = normalizeModuleName(moduleName).toLowerCase();
   return effectiveTenant.enabledModules.some(
     (m) => normalizeModuleName(m).toLowerCase() === target
   );
@@ -75,6 +83,13 @@ export function canAccessModule(user, grantAccessModules = [], moduleName = '', 
   const userTenantId = String(user.tenantId || user.data?.tenantId || 'global-gate-sarl').trim().toLowerCase();
 
   if (isSuperAdmin || (userName === 'GG' && userTenantId === 'global-gate-sarl')) {
+    return true;
+  }
+
+  // Tenant CEO owners always have access to their own tenant's admin modules (Grant Access, User Account, Company Profile, Branch Management)
+  const userRole = String(user.role || user.data?.role || '').trim().toUpperCase();
+  const normalizedRequested = normalizeModuleName(moduleName).toLowerCase();
+  if (userRole === 'CEO' && TENANT_OWNER_ADMIN_MODULES.has(normalizedRequested)) {
     return true;
   }
 
@@ -272,8 +287,8 @@ const ROUTE_PERMISSION_MAP = [
   { pattern: /^\/techniciandailyreportview/i, module: 'Technician-Daily-Report', action: 'read' },
 
   // Settings & Access Control
-  { pattern: /^\/rolepermission/i, module: 'Grant-Access', action: 'read', ggOnly: true },
-  { pattern: /^\/grantaccess/i, module: 'Grant-Access', action: 'read', ggOnly: true },
+  { pattern: /^\/rolepermission/i, module: 'Grant-Access', action: 'read', ceoOnly: true },
+  { pattern: /^\/grantaccess/i, module: 'Grant-Access', action: 'read', ceoOnly: true },
   { pattern: /^\/useraccount/i, module: 'User Account', action: 'read', ceoOnly: true },
   { pattern: /^\/companyprofile/i, module: 'Company Profile', action: 'read', ceoOnly: true },
   { pattern: /^\/branchmanagement/i, module: 'Branch Management', action: 'read', ceoOnly: true },

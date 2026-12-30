@@ -132,8 +132,7 @@ function MessageAdminView({ name, role }) {
     const fetchComment = async () => {
       try {
         const res = await axios.get(`${ENDPOINT_URL}/message`, {
-          params: { _t: Date.now() },
-          headers: { 'Cache-Control': 'no-cache', Pragma: 'no-cache' }
+          params: { _t: Date.now() }
         })
         fetchFailCountRef.current = 0;
         const list = (res.data?.data || []).slice().reverse();
