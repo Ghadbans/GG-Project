@@ -206,18 +206,56 @@ Route.route("/get-projects/:id").get(async (req, res, next) => {
 
 Route.route("/update-projects/:id").put(async (req, res, next) => {
   const id = req.params.id;
+  if (!isValidObjectId(id)) {
+    return res.status(400).json({ message: "Invalid Project ID." });
+  }
   const updatePayload = { ...req.body };
   delete updatePayload._id;
   delete updatePayload.__v;
+  delete updatePayload.tenantId;
+  // Rule 235: Never let an Axios-injected default branchId overwrite an existing project's branchId
+  // and cause E11000 duplicate key collision on (tenantId, branchId, projectNumber).
+  delete updatePayload.branchId;
+
   if ('customerName' in updatePayload && !isValidCustomer(updatePayload.customerName)) {
     delete updatePayload.customerName;
   }
   if ('assignedTechnicians' in updatePayload) {
     updatePayload.assignedTechnicians = sanitizeAssignedTechnicians(updatePayload.assignedTechnicians);
   }
-  const { projectName, status, description } = updatePayload;
+
   try {
-    const result = await projectSchema.findByIdAndUpdate(req.params.id, {
+    const existingProj = await projectSchema.findById(id).select('projectNumber branchId').lean();
+    if (!existingProj) {
+      return res.status(404).json({ message: "Project not found." });
+    }
+
+    if ('projectNumber' in updatePayload) {
+      const incomingNum = Number(updatePayload.projectNumber);
+      if (!Number.isFinite(incomingNum) || incomingNum <= 0 || incomingNum === Number(existingProj.projectNumber)) {
+        // Unchanged or invalid number — do not needlessly mutate the unique-indexed field
+        delete updatePayload.projectNumber;
+      } else {
+        updatePayload.projectNumber = incomingNum;
+        const dupProj = await projectSchema
+          .findOne({
+            _id: { $ne: id },
+            branchId: existingProj.branchId || 'HQ',
+            projectNumber: incomingNum,
+          })
+          .select('_id projectNumber projectName')
+          .lean();
+        if (dupProj) {
+          return res.status(409).json({
+            code: 'DUPLICATE_PROJECT_NUMBER',
+            message: `Project number P-${String(incomingNum).padStart(6, '0')} is already in use in branch ${existingProj.branchId || 'HQ'}.`,
+          });
+        }
+      }
+    }
+
+    const { projectName, status, description } = updatePayload;
+    const result = await projectSchema.findByIdAndUpdate(id, {
       $set: updatePayload,
     }, { new: true });
     
@@ -239,6 +277,13 @@ Route.route("/update-projects/:id").put(async (req, res, next) => {
       msg: "Data successfully updated.",
     });
   } catch (error) {
+    if (error && error.code === 11000) {
+      const dupField = Object.keys(error.keyPattern || {}).join(', ');
+      return res.status(409).json({
+        code: 'DUPLICATE_PROJECT_KEY',
+        message: `Duplicate project value (${dupField || 'projectNumber/projectName'}). Please choose a unique value.`,
+      });
+    }
     return next(error);
   }
 });

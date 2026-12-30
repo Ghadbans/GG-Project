@@ -800,26 +800,28 @@ router.post('/maintenance/trial-cleanup', requireSuperAdminOwner, async (req, re
   }
 });
 
-// 13. OWNER-ONLY: Platform SMTP Test Email (Rule 234)
+// 13. OWNER-ONLY: Platform SMTP / Email API Test (Rule 234 + Rule 235)
 router.post('/maintenance/test-email', requireSuperAdminOwner, async (req, res) => {
   const to = String(req.body?.to || '').trim();
   if (!to || !to.includes('@')) {
     return res.status(400).json({ success: false, message: 'Please enter a valid recipient email address.' });
   }
+  const hasHttpApi = Boolean(process.env.RESEND_API_KEY || process.env.BREVO_API_KEY);
   const hasUser = Boolean(process.env.SMTP_USER || process.env.EMAIL_USER);
   const hasPass = Boolean(process.env.SMTP_PASS || process.env.EMAIL_PASS);
-  const smtpHost = process.env.SMTP_HOST || process.env.SMTP_SERVICE || 'gmail (default)';
-  const smtpFrom = process.env.SMTP_FROM || process.env.EMAIL_USER || 'no-reply@globalgate.sarl';
+  const smtpHost = (process.env.SMTP_HOST || process.env.SMTP_SERVICE || 'gmail (default)').trim();
+  const smtpPort = Number(process.env.SMTP_PORT || 587);
+  const smtpFrom = (process.env.SMTP_FROM || process.env.SMTP_USER || process.env.EMAIL_USER || 'no-reply@globalgate.sarl').trim();
 
   try {
     const result = await sendPlatformSystemEmail({
       to,
-      subject: 'GG ERP — Platform SMTP Verification Test',
-      text: `This is a test email from GG ERP Super Admin Console confirming that platform SMTP delivery is working.\nTimestamp: ${new Date().toISOString()}`,
+      subject: 'GG ERP — Platform Email Verification Test',
+      text: `This is a test email from GG ERP Super Admin Console confirming that platform email delivery is working.\nTimestamp: ${new Date().toISOString()}`,
       html: `<div style="font-family:Arial,sans-serif;max-width:520px;color:#0f172a;">
-        <h3 style="color:#093170;">GG ERP — Platform SMTP Test Successful</h3>
-        <p>Your Railway backend SMTP configuration is delivering platform welcome &amp; OTP verification emails properly.</p>
-        <p style="font-size:12px;color:#64748b;">Sent via <strong>${smtpHost}</strong> from <code>${smtpFrom}</code> at ${new Date().toISOString()}</p>
+        <h3 style="color:#093170;">GG ERP — Platform Email Test Successful</h3>
+        <p>Your Railway backend email configuration is delivering platform welcome &amp; OTP verification emails properly.</p>
+        <p style="font-size:12px;color:#64748b;">Transport: <strong>${hasHttpApi ? (process.env.RESEND_API_KEY ? 'Resend HTTPS API' : 'Brevo HTTPS API') : `${smtpHost}:${smtpPort}`}</strong> from <code>${smtpFrom}</code> at ${new Date().toISOString()}</p>
       </div>`,
     });
 
@@ -827,29 +829,46 @@ router.post('/maintenance/test-email', requireSuperAdminOwner, async (req, res) 
       return res.json({
         success: true,
         sent: true,
+        mode: result.mode,
         messageId: result.messageId || '',
-        message: `Test email delivered to ${to} (Message ID: ${result.messageId || 'OK'}).`,
+        message: `Test email delivered to ${to} via ${result.mode} (Message ID: ${result.messageId || 'OK'}).`,
       });
     }
 
     const missingVars = [];
-    if (!hasUser) missingVars.push('SMTP_USER / EMAIL_USER');
-    if (!hasPass) missingVars.push('SMTP_PASS / EMAIL_PASS');
+    if (!hasHttpApi && !hasUser) missingVars.push('SMTP_USER / EMAIL_USER');
+    if (!hasHttpApi && !hasPass) missingVars.push('SMTP_PASS / EMAIL_PASS');
     return res.status(400).json({
       success: false,
       sent: false,
       skipped: true,
       message: missingVars.length > 0
-        ? `Platform SMTP not configured — missing Railway env var(s): ${missingVars.join(', ')}.`
-        : (result?.reason || 'Platform SMTP skipped sending email.'),
+        ? `Platform email not configured — missing Railway env var(s): ${missingVars.join(', ')} (or set RESEND_API_KEY / BREVO_API_KEY).`
+        : (result?.reason || 'Platform email skipped sending.'),
     });
   } catch (err) {
-    return res.status(502).json({
+    const errCode = err?.code || err?.response?.status || '';
+    const errResponseCode = err?.responseCode || '';
+    const errCommand = err?.command || '';
+    const rawMsg = err?.response?.data?.message || err?.message || 'Unknown transport error';
+    console.error(`[SuperAdmin SMTP Test] Delivery failed (${smtpHost}:${smtpPort}) code=${errCode} responseCode=${errResponseCode} command=${errCommand}:`, rawMsg);
+
+    const isNetworkBlocked = ['ETIMEDOUT', 'ECONNECTION', 'ESOCKET', 'ECONNREFUSED', 'ENOTFOUND'].includes(String(errCode).toUpperCase())
+      || /timeout/i.test(String(rawMsg));
+    const hint = isNetworkBlocked
+      ? ' Hint: Railway may block outbound SMTP ports 465/587 on this plan. For instant HTTPS delivery, set RESEND_API_KEY or BREVO_API_KEY in Railway Variables.'
+      : '';
+
+    return res.status(500).json({
       success: false,
       sent: false,
-      error: err?.message || 'Unknown SMTP transport error',
-      code: err?.code || '',
-      message: `SMTP delivery failed (${smtpHost}): ${err?.message || 'Unknown error'}`,
+      code: errCode,
+      responseCode: errResponseCode,
+      command: errCommand,
+      host: smtpHost,
+      port: smtpPort,
+      error: rawMsg,
+      message: `Email delivery failed (${smtpHost}:${smtpPort}${errCode ? ` [${errCode}]` : ''}${errResponseCode ? ` SMTP ${errResponseCode}` : ''}): ${rawMsg}.${hint}`,
     });
   }
 });

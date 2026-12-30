@@ -5755,6 +5755,36 @@ async function runTests() {
     );
   }
 
+  // Group 2cf: Rule 235 — SMTP Timeout/STARTTLS/HTTPS Fallback & Project Update E11000 Guard
+  console.log('\n[Group 2cf: Rule 235 — SMTP Timeout/STARTTLS/HTTPS Fallback & Project Update E11000 Guard]');
+  {
+    const emailSvc235 = require('../server/services/emailService');
+    const saRouteSrc235 = fs.readFileSync(path.join(__dirname, '../server/routes/superAdminRoutes.js'), 'utf8');
+    const projRouteSrc235 = fs.readFileSync(path.join(__dirname, '../server/routes/projectRoutes.js'), 'utf8');
+
+    const opts465 = emailSvc235.resolveSmtpTransportOptions({ host: 'smtp.zoho.com', port: 465, secure: false, user: 'u', pass: 'p' });
+    const opts587 = emailSvc235.resolveSmtpTransportOptions({ host: 'smtp.zoho.com', port: 587, secure: true, user: 'u', pass: 'p' });
+    assert(
+      opts465.secure === true &&
+        opts465.connectionTimeout === 10000 &&
+        opts465.greetingTimeout === 10000 &&
+        opts465.socketTimeout === 15000 &&
+        opts587.secure === false &&
+        opts587.requireTLS === true &&
+        typeof emailSvc235.sendViaHttpEmailApi === 'function' &&
+        saRouteSrc235.includes('RESEND_API_KEY') &&
+        saRouteSrc235.includes('res.status(500).json'),
+      'emailService enforces 10s/15s SMTP timeouts, auto 465 SSL / 587 STARTTLS, optional Resend/Brevo HTTPS fallback, and clean HTTP 500 error reporting'
+    );
+
+    assert(
+      projRouteSrc235.includes('delete updatePayload.branchId;') &&
+        projRouteSrc235.includes('DUPLICATE_PROJECT_NUMBER') &&
+        projRouteSrc235.includes('error.code === 11000'),
+      'PUT /update-projects/:id strips injected branchId, skips unchanged projectNumber, and returns clean HTTP 409 on duplicate project key'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');
