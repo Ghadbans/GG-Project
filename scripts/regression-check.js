@@ -5275,9 +5275,9 @@ async function runTests() {
         idxSrc226.includes("respCode === 'SUBSCRIPTION_READ_ONLY'") &&
         idxSrc226.includes("respCode === 'TENANT_SUSPENDED'") &&
         loginAdmSrc226.includes('showCompanyCode') &&
-        loginAdmSrc226.includes('Company Code?') &&
+        loginAdmSrc226.includes("params.get('company')") &&
         loginEmpSrc226.includes('showCompanyCode'),
-      'Frontend integrates SubscriptionBanner, layered isModuleLicensed, 402/403 Axios interceptors, and optional expandable Company Code on Loginadmin & Loginemployee'
+      'Frontend integrates SubscriptionBanner, layered isModuleLicensed, 402/403 Axios interceptors, and ?company= URL fallback on Loginadmin & Loginemployee'
     );
   }
 
@@ -5681,7 +5681,7 @@ async function runTests() {
         tenantDialogSrc232.includes('STARTER') &&
         tenantDialogSrc232.includes('ENTERPRISE') &&
         tenantDialogSrc232.includes('Manual Payment / Card Reference (Optional — Admin Override)') &&
-        tenantDialogSrc232.includes('Auto-Generate Temp Password') &&
+        tenantDialogSrc232.includes('generateClientTempPassword') &&
         superAdminRouteSrc232.includes('/tenants/:tenantId/resend-verification') &&
         superAdminRouteSrc232.includes('/tenants/:tenantId/verify-manually') &&
         superAdminRouteSrc232.includes('sendPlatformSystemEmail') &&
@@ -5689,6 +5689,29 @@ async function runTests() {
         superAdminUiSrc232.includes('Mark Verified Manually') &&
         renewalSvcSrc232.includes('emailVerified: false'),
       'Super Admin console wires 6 grouped module sections, Plan dropdown, Admin Override trial ref, Resend/Manual Verify & payment auto-unblock'
+    );
+  }
+
+  // Group 2cd: Rule 233 — Clean Login Screen (No Visible Company Code Link) & TenantFormDialog Layout Polish
+  console.log('\n[Group 2cd: Rule 233 — Clean Login Screen & TenantFormDialog Accordion/Password Polish]');
+  {
+    const loginAdmSrc233 = fs.readFileSync(path.join(__dirname, '../src/js/Loginadmin.js'), 'utf8');
+    const loginEmpSrc233 = fs.readFileSync(path.join(__dirname, '../src/js/Loginemployee.js'), 'utf8');
+    const tenantDialogSrc233 = fs.readFileSync(path.join(__dirname, '../src/js/SuperAdmin/TenantFormDialog.js'), 'utf8');
+
+    assert(
+      !loginAdmSrc233.includes('Company Code?') &&
+        !loginEmpSrc233.includes('Company Code?') &&
+        loginAdmSrc233.includes("params.get('company')") &&
+        loginEmpSrc233.includes("params.get('company')"),
+      'Loginadmin & Loginemployee hide visible "Company Code?" link while preserving ?company= URL fallback'
+    );
+
+    assert(
+      tenantDialogSrc233.includes("display: 'block', maxHeight: 340, overflowY: 'auto'") &&
+        tenantDialogSrc233.includes('flexShrink: 0') &&
+        tenantDialogSrc233.includes('flex: 1, minWidth: 0'),
+      'TenantFormDialog uses non-squashing block accordion layout and full-width flex row for Initial Password + Auto-Generate'
     );
   }
 

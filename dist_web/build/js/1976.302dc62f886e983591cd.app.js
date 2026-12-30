@@ -869,7 +869,7 @@ function TenantFormDialog(_ref) {
   }, "Initial Client CEO Account (Prompted to set permanent password on 1st login)")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
-    sm: 4
+    sm: 6
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
@@ -881,7 +881,7 @@ function TenantFormDialog(_ref) {
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12,
-    sm: 4
+    sm: 6
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
@@ -893,24 +893,31 @@ function TenantFormDialog(_ref) {
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
-    xs: 12,
-    sm: 4
+    xs: 12
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
-      gap: 0.75,
-      alignItems: 'flex-start'
+      gap: 1.25,
+      alignItems: 'center',
+      flexWrap: {
+        xs: 'wrap',
+        sm: 'nowrap'
+      }
     }
   }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
     fullWidth: true,
     size: "small",
     type: showAdminPw ? 'text' : 'password',
-    label: "Initial Password",
-    placeholder: "Auto-generated if blank",
+    label: "Initial Password (Temp)",
+    placeholder: "Leave blank to auto-generate on server",
     value: form.adminPassword,
     onChange: e => setForm(p => _objectSpread(_objectSpread({}, p), {}, {
       adminPassword: e.target.value
     })),
+    sx: {
+      flex: 1,
+      minWidth: 0
+    },
     InputProps: {
       endAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
         position: "end"
@@ -934,13 +941,16 @@ function TenantFormDialog(_ref) {
       adminPassword: generateClientTempPassword(10)
     })),
     sx: {
+      flexShrink: 0,
       whiteSpace: 'nowrap',
       minHeight: 40,
+      px: 2,
       textTransform: 'none',
       borderColor: '#30368a',
-      color: '#30368a'
+      color: '#30368a',
+      fontWeight: 600
     }
-  }, "Auto-Generate Temp Password")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, "Auto-Generate")))), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
     item: true,
     xs: 12
   }, /*#__PURE__*/react.createElement(Divider/* default */.A, {
@@ -976,10 +986,8 @@ function TenantFormDialog(_ref) {
     }))
   }))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 1,
-      maxHeight: 280,
+      display: 'block',
+      maxHeight: 340,
       overflowY: 'auto',
       pr: 0.5
     }
@@ -992,6 +1000,8 @@ function TenantFormDialog(_ref) {
       key: sec.key,
       variant: "outlined",
       sx: {
+        mb: 1,
+        flexShrink: 0,
         borderRadius: 1.5,
         overflow: 'hidden',
         borderColor: '#cbd5e1'

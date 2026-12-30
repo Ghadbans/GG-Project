@@ -22,8 +22,22 @@ function Loginemployee() {
 	const [employeeName, setEmployeeName] = useState('');
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
-	const [companyCode, setCompanyCode] = useState('');
-	const [showCompanyCode, setShowCompanyCode] = useState(false);
+	const [companyCode, setCompanyCode] = useState(() => {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			return (params.get('company') || '').trim();
+		} catch (_) {
+			return '';
+		}
+	});
+	const [showCompanyCode] = useState(() => {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			return Boolean((params.get('company') || '').trim());
+		} catch (_) {
+			return false;
+		}
+	});
 	const navigate = useNavigate();
 	useEffect(() => {
 		// Rule 220: Never auto-login from stored tokens on fresh launch.
@@ -226,23 +240,6 @@ function Loginemployee() {
 									</span>
 								</div>
 							)}
-							<div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%', marginBottom: '6px' }}>
-								<button
-									type="button"
-									onClick={() => setShowCompanyCode((prev) => !prev)}
-									style={{
-										background: 'none',
-										border: 'none',
-										color: '#93c5fd',
-										fontSize: '0.76rem',
-										fontWeight: 600,
-										cursor: 'pointer',
-										padding: '2px 0',
-									}}
-								>
-									{showCompanyCode ? 'Hide Company Code' : 'Company Code?'}
-								</button>
-							</div>
 							<div className="container-login100-form-btn">
 								<button type='submit' className="login100-form-btn">LOGIN</button>
 							</div>

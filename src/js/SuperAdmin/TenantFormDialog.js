@@ -392,22 +392,23 @@ export default function TenantFormDialog({ open, onClose, tenant, canonicalModul
                       Initial Client CEO Account (Prompted to set permanent password on 1st login)
                     </Typography>
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid item xs={12} sm={6}>
                     <TextField fullWidth size="small" label="CEO Display Name" value={form.adminUsername} onChange={(e) => setForm((p) => ({ ...p, adminUsername: e.target.value }))} />
                   </Grid>
-                  <Grid item xs={12} sm={4}>
+                  <Grid item xs={12} sm={6}>
                     <TextField fullWidth size="small" label="CEO Email" placeholder="Falls back to Contact Email" value={form.adminEmail} onChange={(e) => setForm((p) => ({ ...p, adminEmail: e.target.value }))} />
                   </Grid>
-                  <Grid item xs={12} sm={4}>
-                    <Box sx={{ display: 'flex', gap: 0.75, alignItems: 'flex-start' }}>
+                  <Grid item xs={12}>
+                    <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'center', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
                       <TextField
                         fullWidth
                         size="small"
                         type={showAdminPw ? 'text' : 'password'}
-                        label="Initial Password"
-                        placeholder="Auto-generated if blank"
+                        label="Initial Password (Temp)"
+                        placeholder="Leave blank to auto-generate on server"
                         value={form.adminPassword}
                         onChange={(e) => setForm((p) => ({ ...p, adminPassword: e.target.value }))}
+                        sx={{ flex: 1, minWidth: 0 }}
                         InputProps={{
                           endAdornment: (
                             <InputAdornment position="end">
@@ -424,9 +425,9 @@ export default function TenantFormDialog({ open, onClose, tenant, canonicalModul
                         variant="outlined"
                         startIcon={<VpnKeyIcon fontSize="small" />}
                         onClick={() => setForm((p) => ({ ...p, adminPassword: generateClientTempPassword(10) }))}
-                        sx={{ whiteSpace: 'nowrap', minHeight: 40, textTransform: 'none', borderColor: '#30368a', color: '#30368a' }}
+                        sx={{ flexShrink: 0, whiteSpace: 'nowrap', minHeight: 40, px: 2, textTransform: 'none', borderColor: '#30368a', color: '#30368a', fontWeight: 600 }}
                       >
-                        Auto-Generate Temp Password
+                        Auto-Generate
                       </Button>
                     </Box>
                   </Grid>
@@ -444,14 +445,24 @@ export default function TenantFormDialog({ open, onClose, tenant, canonicalModul
                     <Chip size="small" label="Clear" onClick={() => setForm((p) => ({ ...p, enabledModules: ['Dashboard'] }))} />
                   </Box>
                 </Box>
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, maxHeight: 280, overflowY: 'auto', pr: 0.5 }}>
+                <Box sx={{ display: 'block', maxHeight: 340, overflowY: 'auto', pr: 0.5 }}>
                   {groupedSections.map((sec) => {
                     const selectedCount = sec.mods.filter((m) => form.enabledModules.includes(m)).length;
                     const allChecked = selectedCount === sec.mods.length && sec.mods.length > 0;
                     const someChecked = selectedCount > 0 && selectedCount < sec.mods.length;
                     const isCollapsed = Boolean(collapsedGroups[sec.key]);
                     return (
-                      <Paper key={sec.key} variant="outlined" sx={{ borderRadius: 1.5, overflow: 'hidden', borderColor: '#cbd5e1' }}>
+                      <Paper
+                        key={sec.key}
+                        variant="outlined"
+                        sx={{
+                          mb: 1,
+                          flexShrink: 0,
+                          borderRadius: 1.5,
+                          overflow: 'hidden',
+                          borderColor: '#cbd5e1',
+                        }}
+                      >
                         <Box
                           sx={{
                             display: 'flex',

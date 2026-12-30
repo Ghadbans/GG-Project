@@ -8304,3 +8304,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Added `POST /api/super-admin/tenants/:tenantId/resend-verification` and `POST /api/super-admin/tenants/:tenantId/verify-manually`, surfaced **`Resend Verification Email`** and **`Mark Verified Manually`** buttons on `PENDING_VERIFICATION` rows in `SuperAdminConsole.js`, and updated `renewalService.js#recordPaymentAndRenew` to automatically unblock `PENDING_VERIFICATION` tenants and users on manual payment.
 3. **Verification, Version Sync & Multi-Platform Releases (`v3.7.131`, `versionCode 30831`)**:
    - Added `[Group 2cc: Rule 232]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.131` (`versionCode 30831`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.131.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.131.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 233 (v3.7.132 - UI Polish: Hide `Company Code?` on Login & Fix `TenantFormDialog` Accordions + Password Row):
+1. **Clean Login Screen (`Loginadmin.js`, `Loginemployee.js`)**:
+   - Removed the visible `Company Code?` toggle link next to `Remember Me` since `POST /auth/login` auto-resolves `tenantId` from the globally unique `loginUsername` or email, while keeping optional `?company=` URL parameter fallback intact.
+2. **Non-Squashing `Licensed Modules (33 / 33)` Accordions (`TenantFormDialog.js`)**:
+   - Switched the 6 collapsible module section wrapper from flex-column shrinking to `display: 'block', maxHeight: 340, overflowY: 'auto'` with `mb: 1, flexShrink: 0` on every `<Paper>` card so expanded/collapsed groups stack naturally with zero vertical squashing or overlap.
+3. **Unclipped `Initial Password` + `Auto-Generate` Row (`TenantFormDialog.js`)**:
+   - Moved `Initial Password (Temp)` + compact `Auto-Generate` button onto a dedicated full-width flex row (`xs={12}`, `flex: 1, minWidth: 0` input + `flexShrink: 0, whiteSpace: 'nowrap'` button) with `CEO Display Name` and `CEO Email` cleanly side-by-side (`sm={6}` each).
+4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.132`, `versionCode 30832`)**:
+   - Added `[Group 2cd: Rule 233]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.132` (`versionCode 30832`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.132.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.132.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

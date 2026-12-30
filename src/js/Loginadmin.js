@@ -35,8 +35,22 @@ function Loginadmin() {
 	);
 	const [password, setPassword] = useState('');
 	const [showPassword, setShowPassword] = useState(false);
-	const [companyCode, setCompanyCode] = useState(() => (localStorage.getItem('Check') === 'true' ? (localStorage.getItem('CompanyCodeInfo') || '') : ''));
-	const [showCompanyCode, setShowCompanyCode] = useState(() => Boolean(localStorage.getItem('Check') === 'true' && localStorage.getItem('CompanyCodeInfo')));
+	const [companyCode, setCompanyCode] = useState(() => {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			return (params.get('company') || '').trim();
+		} catch (_) {
+			return '';
+		}
+	});
+	const [showCompanyCode] = useState(() => {
+		try {
+			const params = new URLSearchParams(window.location.search);
+			return Boolean((params.get('company') || '').trim());
+		} catch (_) {
+			return false;
+		}
+	});
 
 	const handleClickShowPassword = () => {
 		setShowPassword(!showPassword)
@@ -294,7 +308,7 @@ function Loginadmin() {
 									</span>
 								</div>
 							)}
-							<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+							<div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', width: '100%' }}>
 								<label className="login-remember-row" style={{ cursor: 'pointer', width: 'auto' }}>
 									<Checkbox
 										checked={checkUser}
@@ -308,21 +322,6 @@ function Loginadmin() {
 									/>
 									<span>Remember Me</span>
 								</label>
-								<button
-									type="button"
-									onClick={() => setShowCompanyCode((prev) => !prev)}
-									style={{
-										background: 'none',
-										border: 'none',
-										color: '#93c5fd',
-										fontSize: '0.76rem',
-										fontWeight: 600,
-										cursor: 'pointer',
-										padding: '4px 0',
-									}}
-								>
-									{showCompanyCode ? 'Hide Company Code' : 'Company Code?'}
-								</button>
 							</div>
 							<div className="container-login100-form-btn">
 								<button type='submit' className="login100-form-btn">LOGIN</button>
