@@ -5957,6 +5957,21 @@ async function runTests() {
     );
   }
 
+  // Group 2cm: Rule 242 — Prevent Browser Credential Autofill on #/erp Registration & OTP Password Fields
+  console.log('\n[Group 2cm: Rule 242 — Prevent Autofill on #/erp Registration & OTP Forms]');
+  {
+    const erpSrc242 = fs.readFileSync(path.join(__dirname, '../src/js/Public/ErpLandingFlow.js'), 'utf8');
+    const newPwMatches = (erpSrc242.match(/autoComplete="new-password"/g) || []).length;
+    assert(
+      erpSrc242.includes('component="form" autoComplete="off"') &&
+        erpSrc242.includes('name="new-workspace-login-username"') &&
+        newPwMatches >= 4 &&
+        erpSrc242.includes('useState(false)') &&
+        erpSrc242.includes("type={showPassword ? 'text' : 'password'}"),
+      'ErpLandingFlow disables credential autofill on registration/OTP forms and sets autoComplete="new-password" on all 4 password fields'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

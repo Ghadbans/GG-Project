@@ -3844,6 +3844,13 @@ function ErpLandingFlow() {
       },
       borderRadius: 3
     }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: "form",
+    autoComplete: "off",
+    onSubmit: e => {
+      e.preventDefault();
+      if (canProceedRegistration) setStep(2);
+    }
   }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "h5",
     fontWeight: 800,
@@ -3867,6 +3874,7 @@ function ErpLandingFlow() {
     required: true,
     size: "small",
     label: "Company Name",
+    autoComplete: "organization",
     value: companyName,
     onChange: e => setCompanyName(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3878,6 +3886,7 @@ function ErpLandingFlow() {
     required: true,
     size: "small",
     label: "Contact Full Name",
+    autoComplete: "name",
     value: contactName,
     onChange: e => setContactName(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3890,6 +3899,7 @@ function ErpLandingFlow() {
     size: "small",
     type: "email",
     label: "Work Email (for OTP Verification)",
+    autoComplete: "off",
     value: email,
     onChange: e => setEmail(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3900,6 +3910,7 @@ function ErpLandingFlow() {
     fullWidth: true,
     size: "small",
     label: "Phone",
+    autoComplete: "tel",
     value: phone,
     onChange: e => setPhone(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3910,6 +3921,7 @@ function ErpLandingFlow() {
     fullWidth: true,
     size: "small",
     label: "Country",
+    autoComplete: "country-name",
     value: country,
     onChange: e => setCountry(e.target.value)
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -3929,6 +3941,8 @@ function ErpLandingFlow() {
     fullWidth: true,
     required: true,
     size: "small",
+    name: "new-workspace-login-username",
+    autoComplete: "off",
     label: "Desired Login Username (Globally Unique)",
     placeholder: "e.g. alex.cedar",
     value: loginUsername,
@@ -3970,6 +3984,8 @@ function ErpLandingFlow() {
     fullWidth: true,
     required: true,
     size: "small",
+    name: "new-workspace-password",
+    autoComplete: "new-password",
     label: "Password (min 8 characters)",
     type: showPassword ? 'text' : 'password',
     value: password,
@@ -3997,6 +4013,8 @@ function ErpLandingFlow() {
     fullWidth: true,
     required: true,
     size: "small",
+    name: "new-workspace-confirm-password",
+    autoComplete: "new-password",
     label: "Confirm Password",
     type: showPassword ? 'text' : 'password',
     value: confirmPassword,
@@ -4010,13 +4028,14 @@ function ErpLandingFlow() {
       mt: 3
     }
   }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "button",
     startIcon: /*#__PURE__*/react.createElement(ArrowBack/* default */.A, null),
     onClick: () => setStep(0)
   }, "Back"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    type: "submit",
     variant: "contained",
     endIcon: /*#__PURE__*/react.createElement(ArrowForward/* default */.A, null),
     disabled: !canProceedRegistration,
-    onClick: () => setStep(2),
     sx: {
       bgcolor: '#30368a',
       '&:hover': {
@@ -4025,7 +4044,7 @@ function ErpLandingFlow() {
       textTransform: 'none',
       fontWeight: 700
     }
-  }, "Choose Trial Bundle"))), step === 2 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
+  }, "Choose Trial Bundle")))), step === 2 && /*#__PURE__*/react.createElement(Paper/* default */.A, {
     elevation: 6,
     sx: {
       p: {
@@ -4380,6 +4399,7 @@ function ErpLandingFlow() {
     color: "text.secondary"
   }, "Your Login Username: ", /*#__PURE__*/react.createElement("strong", null, /*#__PURE__*/react.createElement("code", null, (signupResult === null || signupResult === void 0 ? void 0 : signupResult.loginUsername) || loginUsername)))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     component: "form",
+    autoComplete: "off",
     onSubmit: handleVerifyOtp,
     sx: {
       maxWidth: 360,
@@ -4392,6 +4412,7 @@ function ErpLandingFlow() {
     required: true,
     fullWidth: true,
     size: "small",
+    autoComplete: "off",
     label: "Registered Email or Login Username",
     placeholder: "e.g. junior or name@company.com",
     value: otpIdentifier,
@@ -4400,6 +4421,7 @@ function ErpLandingFlow() {
     required: true,
     fullWidth: true,
     size: "small",
+    autoComplete: "one-time-code",
     label: "6-Digit Verification Code (OTP)",
     placeholder: "123456",
     value: otpCode,
@@ -4416,6 +4438,8 @@ function ErpLandingFlow() {
     required: true,
     fullWidth: true,
     size: "small",
+    name: "otp-new-password",
+    autoComplete: "new-password",
     label: "Set Your Password (min 8 characters)",
     type: showOtpPassword ? 'text' : 'password',
     value: otpNewPassword,
@@ -4439,6 +4463,8 @@ function ErpLandingFlow() {
     required: true,
     fullWidth: true,
     size: "small",
+    name: "otp-confirm-password",
+    autoComplete: "new-password",
     label: "Confirm Password",
     type: showOtpPassword ? 'text' : 'password',
     value: otpConfirmPassword,

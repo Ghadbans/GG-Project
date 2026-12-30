@@ -480,6 +480,7 @@ export default function ErpLandingFlow() {
         {/* PAGE 2 — REGISTRATION */}
         {step === 1 && (
           <Paper elevation={6} sx={{ p: { xs: 3, md: 4 }, borderRadius: 3 }}>
+            <Box component="form" autoComplete="off" onSubmit={(e) => { e.preventDefault(); if (canProceedRegistration) setStep(2); }}>
             <Typography variant="h5" fontWeight={800} color="#0f172a" gutterBottom>
               Create Your GG ERP Workspace
             </Typography>
@@ -489,19 +490,19 @@ export default function ErpLandingFlow() {
 
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6}>
-                <TextField fullWidth required size="small" label="Company Name" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
+                <TextField fullWidth required size="small" label="Company Name" autoComplete="organization" value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <TextField fullWidth required size="small" label="Contact Full Name" value={contactName} onChange={(e) => setContactName(e.target.value)} />
+                <TextField fullWidth required size="small" label="Contact Full Name" autoComplete="name" value={contactName} onChange={(e) => setContactName(e.target.value)} />
               </Grid>
               <Grid item xs={12} sm={6}>
-                <TextField fullWidth required size="small" type="email" label="Work Email (for OTP Verification)" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <TextField fullWidth required size="small" type="email" label="Work Email (for OTP Verification)" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
               </Grid>
               <Grid item xs={12} sm={3}>
-                <TextField fullWidth size="small" label="Phone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                <TextField fullWidth size="small" label="Phone" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
               </Grid>
               <Grid item xs={12} sm={3}>
-                <TextField fullWidth size="small" label="Country" value={country} onChange={(e) => setCountry(e.target.value)} />
+                <TextField fullWidth size="small" label="Country" autoComplete="country-name" value={country} onChange={(e) => setCountry(e.target.value)} />
               </Grid>
               <Grid item xs={12}>
                 <Box sx={{ display: 'flex', gap: 1.25, alignItems: 'flex-start', flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
@@ -509,6 +510,8 @@ export default function ErpLandingFlow() {
                     fullWidth
                     required
                     size="small"
+                    name="new-workspace-login-username"
+                    autoComplete="off"
                     label="Desired Login Username (Globally Unique)"
                     placeholder="e.g. alex.cedar"
                     value={loginUsername}
@@ -548,6 +551,8 @@ export default function ErpLandingFlow() {
                   fullWidth
                   required
                   size="small"
+                  name="new-workspace-password"
+                  autoComplete="new-password"
                   label="Password (min 8 characters)"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -570,6 +575,8 @@ export default function ErpLandingFlow() {
                   fullWidth
                   required
                   size="small"
+                  name="new-workspace-confirm-password"
+                  autoComplete="new-password"
                   label="Confirm Password"
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
@@ -581,16 +588,17 @@ export default function ErpLandingFlow() {
             </Grid>
 
             <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: 3 }}>
-              <Button startIcon={<ArrowBackIcon />} onClick={() => setStep(0)}>Back</Button>
+              <Button type="button" startIcon={<ArrowBackIcon />} onClick={() => setStep(0)}>Back</Button>
               <Button
+                type="submit"
                 variant="contained"
                 endIcon={<ArrowForwardIcon />}
                 disabled={!canProceedRegistration}
-                onClick={() => setStep(2)}
                 sx={{ bgcolor: '#30368a', '&:hover': { bgcolor: '#202a5a' }, textTransform: 'none', fontWeight: 700 }}
               >
                 Choose Trial Bundle
               </Button>
+            </Box>
             </Box>
           </Paper>
         )}
@@ -792,12 +800,13 @@ export default function ErpLandingFlow() {
               </Paper>
             )}
 
-            <Box component="form" onSubmit={handleVerifyOtp} sx={{ maxWidth: 360, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+            <Box component="form" autoComplete="off" onSubmit={handleVerifyOtp} sx={{ maxWidth: 360, mx: 'auto', display: 'flex', flexDirection: 'column', gap: 1.5 }}>
               {(!signupResult?.email && !signupResult?.loginUsername && !signupResult?.companyCode) && (
                 <TextField
                   required
                   fullWidth
                   size="small"
+                  autoComplete="off"
                   label="Registered Email or Login Username"
                   placeholder="e.g. junior or name@company.com"
                   value={otpIdentifier}
@@ -808,6 +817,7 @@ export default function ErpLandingFlow() {
                 required
                 fullWidth
                 size="small"
+                autoComplete="one-time-code"
                 label="6-Digit Verification Code (OTP)"
                 placeholder="123456"
                 value={otpCode}
@@ -820,6 +830,8 @@ export default function ErpLandingFlow() {
                     required
                     fullWidth
                     size="small"
+                    name="otp-new-password"
+                    autoComplete="new-password"
                     label="Set Your Password (min 8 characters)"
                     type={showOtpPassword ? 'text' : 'password'}
                     value={otpNewPassword}
@@ -840,6 +852,8 @@ export default function ErpLandingFlow() {
                     required
                     fullWidth
                     size="small"
+                    name="otp-confirm-password"
+                    autoComplete="new-password"
                     label="Confirm Password"
                     type={showOtpPassword ? 'text' : 'password'}
                     value={otpConfirmPassword}
