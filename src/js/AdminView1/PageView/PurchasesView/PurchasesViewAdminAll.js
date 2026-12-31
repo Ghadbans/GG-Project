@@ -23,6 +23,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios';
 import { cachedGet } from '../../../utils/apiCache';
+import { computeProjectLineCost } from '../../../utils/projectCostingUtils';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import Image from '../../../img/images.png'
@@ -225,25 +226,15 @@ function PurchaseItemRow({ Item, i, relatedUnit, formatDate2, itemPurchase, item
     );
   }
 
-  // Dynamic calculations for bought quantity and total cost
-  const matchedPurchases = (itemPurchase || []).flatMap(ip => 
-    (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-      qty: parseFloat(it.newItemOut || it.itemQty || 0),
-      total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
-    }))
-  );
-  const totalBoughtQty = matchedPurchases.reduce((sum, p) => sum + p.qty, 0);
-  const totalBoughtCost = matchedPurchases.reduce((sum, p) => sum + p.total, 0);
-
-  const buyQty = totalBoughtQty > 0 ? totalBoughtQty : (parseFloat(Item.itemBuy) || 0);
-  const totalBuyCost = totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(Item.totalGenerale) || (buyQty * (parseFloat(Item.itemCost) || 0)));
-
-  const matchedOutQty = (itemOut || []).flatMap(io => (io.itemsQtyArray || []).filter(it => isItemMatch(it, Item)))
-    .reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-  const matchedReturnQty = (itemReturn || []).flatMap(ir => (ir.itemsQtyArray || []).filter(it => isItemMatch(it, Item)))
-    .reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-  const hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
-  const netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : (parseFloat(Item.itemOut) || 0);
+  // Rule 254: Canonical unit cost & fallback resolution (Item Purchase billed USD -> PR UNIT PRICE -> catalog itemCostPrice)
+  const line = computeProjectLineCost(Item, {
+    itemPurchase,
+    itemOut,
+    itemReturn,
+    itemMap: relatedUnit && Item?.itemName?._id ? { [String(Item.itemName._id)]: relatedUnit } : {},
+    matcher: isItemMatch,
+  });
+  const { buyQty, totalBuy: totalBuyCost, netOutQty, unitCost, totalNeed, isEstimated, costSourceTooltip } = line;
 
   return (
     <React.Fragment>
@@ -270,8 +261,15 @@ function PurchaseItemRow({ Item, i, relatedUnit, formatDate2, itemPurchase, item
         </td>
         <td style={{ border: '1px solid #DDD' }} align="left">{relatedUnit !== undefined ? relatedUnit.itemBrand.toUpperCase() : ''}</td>
         <td style={{ border: '1px solid #DDD' }} align="left">{Item.itemQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</td>
-        <td style={{ border: '1px solid #DDD' }} align="left">{Item.itemCost}</td>
-        <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{Number((parseFloat(Item.itemQty || 0) * parseFloat(Item.itemCost || 0)) || Item.totalCost || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
+        <td style={{ border: '1px solid #DDD' }} align="left">
+          <span>{unitCost}</span>
+          {isEstimated && unitCost > 0 && (
+            <Tooltip title={costSourceTooltip || 'Fallback unit price'}>
+              <span style={{ marginLeft: '4px', padding: '1px 4px', borderRadius: '3px', backgroundColor: '#fef3c7', color: '#92400e', fontSize: '10px', fontWeight: 700, cursor: 'help' }}>Est.</span>
+            </Tooltip>
+          )}
+        </td>
+        <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{Number(totalNeed || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
         <td style={{ border: '1px solid #DDD' }} align="left">{buyQty}</td>
         <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{Number(totalBuyCost || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</span></td>
         <td style={{ border: '1px solid #DDD' }} align="left"><span>{netOutQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</span></td>

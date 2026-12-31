@@ -62,36 +62,37 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(8451);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(86701);
 /* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(46986);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(84976);
-/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(47767);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(71510);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(72761);
-/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_40__);
-/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(28597);
-/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(8659);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_43___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_43__);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(40301);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(57240);
-/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_47__);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(65821);
-/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(39781);
-/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(20889);
-/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(82299);
-/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(92659);
-/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(19873);
-/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(67415);
-/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(41845);
-/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(9483);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(95236);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_59___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_59__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_60___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_60__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(85781);
+/* harmony import */ var _utils_projectCostingUtils__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(45467);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(47767);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(71510);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(72761);
+/* harmony import */ var _img_images_png__WEBPACK_IMPORTED_MODULE_41___default = /*#__PURE__*/__webpack_require__.n(_img_images_png__WEBPACK_IMPORTED_MODULE_41__);
+/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(28597);
+/* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(8659);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_44___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_44__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(40301);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(57240);
+/* harmony import */ var react_to_print__WEBPACK_IMPORTED_MODULE_48___default = /*#__PURE__*/__webpack_require__.n(react_to_print__WEBPACK_IMPORTED_MODULE_48__);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(39781);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(20889);
+/* harmony import */ var _mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(82299);
+/* harmony import */ var _mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(92659);
+/* harmony import */ var _mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(19873);
+/* harmony import */ var _mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_55__ = __webpack_require__(67415);
+/* harmony import */ var _mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_56__ = __webpack_require__(41845);
+/* harmony import */ var _mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_57__ = __webpack_require__(9483);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_58__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__ = __webpack_require__(95236);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_60__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_60___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_60__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_61__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_61___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_61__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_62__ = __webpack_require__(85781);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -112,6 +113,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -349,7 +351,7 @@ var isItemMatch = (item1, item2) => {
   return false;
 };
 function PurchaseItemRow(_ref9) {
-  var _Item$itemName, _Item$itemName2, _Item$itemName3, _Item$itemName4;
+  var _Item$itemName, _Item$itemName2, _Item$itemName3, _Item$itemName4, _Item$itemName5;
   var Item = _ref9.Item,
     i = _ref9.i,
     relatedUnit = _ref9.relatedUnit,
@@ -383,19 +385,23 @@ function PurchaseItemRow(_ref9) {
     }, Item.newDescription));
   }
 
-  // Dynamic calculations for bought quantity and total cost
-  var matchedPurchases = (itemPurchase || []).flatMap(ip => (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
-    qty: parseFloat(it.newItemOut || it.itemQty || 0),
-    total: parseFloat(it.totalAmount || it.totalAmountUSD || parseFloat(it.newItemOut || it.itemQty || 0) * parseFloat(it.itemRate || it.cost || 0) || 0)
-  })));
-  var totalBoughtQty = matchedPurchases.reduce((sum, p) => sum + p.qty, 0);
-  var totalBoughtCost = matchedPurchases.reduce((sum, p) => sum + p.total, 0);
-  var buyQty = totalBoughtQty > 0 ? totalBoughtQty : parseFloat(Item.itemBuy) || 0;
-  var totalBuyCost = totalBoughtCost > 0 ? totalBoughtCost : parseFloat(Item.totalGenerale) || buyQty * (parseFloat(Item.itemCost) || 0);
-  var matchedOutQty = (itemOut || []).flatMap(io => (io.itemsQtyArray || []).filter(it => isItemMatch(it, Item))).reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-  var matchedReturnQty = (itemReturn || []).flatMap(ir => (ir.itemsQtyArray || []).filter(it => isItemMatch(it, Item))).reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-  var hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
-  var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : parseFloat(Item.itemOut) || 0;
+  // Rule 254: Canonical unit cost & fallback resolution (Item Purchase billed USD -> PR UNIT PRICE -> catalog itemCostPrice)
+  var line = (0,_utils_projectCostingUtils__WEBPACK_IMPORTED_MODULE_37__/* .computeProjectLineCost */ .gj)(Item, {
+    itemPurchase,
+    itemOut,
+    itemReturn,
+    itemMap: relatedUnit && Item !== null && Item !== void 0 && (_Item$itemName3 = Item.itemName) !== null && _Item$itemName3 !== void 0 && _Item$itemName3._id ? {
+      [String(Item.itemName._id)]: relatedUnit
+    } : {},
+    matcher: isItemMatch
+  });
+  var buyQty = line.buyQty,
+    totalBuyCost = line.totalBuy,
+    netOutQty = line.netOutQty,
+    unitCost = line.unitCost,
+    totalNeed = line.totalNeed,
+    isEstimated = line.isEstimated,
+    costSourceTooltip = line.costSourceTooltip;
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("tr", {
     key: Item.idRow || i
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
@@ -413,7 +419,7 @@ function PurchaseItemRow(_ref9) {
       border: '1px solid #DDD'
     },
     align: "left"
-  }, !Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName3 = Item.itemName) === null || _Item$itemName3 === void 0 ? void 0 : _Item$itemName3.itemName).trim().toLowerCase() === 'empty' ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, typeof Item.itemName === 'string' ? Item.itemName.toUpperCase() : ((_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 || (_Item$itemName4 = _Item$itemName4.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.toUpperCase()) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("br", null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Item.itemDescription ? Item.itemDescription.toUpperCase() : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+  }, !Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName4 = Item.itemName) === null || _Item$itemName4 === void 0 ? void 0 : _Item$itemName4.itemName).trim().toLowerCase() === 'empty' ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, typeof Item.itemName === 'string' ? Item.itemName.toUpperCase() : ((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 || (_Item$itemName5 = _Item$itemName5.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.toUpperCase()) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("br", null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Item.itemDescription ? Item.itemDescription.toUpperCase() : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
     style: {
       border: '1px solid #DDD'
     },
@@ -428,12 +434,25 @@ function PurchaseItemRow(_ref9) {
       border: '1px solid #DDD'
     },
     align: "left"
-  }, Item.itemCost), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, unitCost), isEstimated && unitCost > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
+    title: costSourceTooltip || 'Fallback unit price'
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", {
+    style: {
+      marginLeft: '4px',
+      padding: '1px 4px',
+      borderRadius: '3px',
+      backgroundColor: '#fef3c7',
+      color: '#92400e',
+      fontSize: '10px',
+      fontWeight: 700,
+      cursor: 'help'
+    }
+  }, "Est."))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
     style: {
       border: '1px solid #DDD'
     },
     align: "left"
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Number(parseFloat(Item.itemQty || 0) * parseFloat(Item.itemCost || 0) || Item.totalCost || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "$"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Number(totalNeed || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
     style: {
       border: '1px solid #DDD'
     },
@@ -522,7 +541,7 @@ function PurchaseItemRow(_ref9) {
       style: {
         border: '1px solid #DDD'
       }
-    }, dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row1.itemOutDate || row1.date).format('DD/MM/YYYY-HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+    }, dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row1.itemOutDate || row1.date).format('DD/MM/YYYY-HH:mm')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
       style: {
         border: '1px solid #DDD'
       }
@@ -546,21 +565,21 @@ function PurchaseItemRow(_ref9) {
 }
 function PurchasesViewAdminAll() {
   var _purchase$filter;
-  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .useParams */ .g)(),
+  var _useParams = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_39__/* .useParams */ .g)(),
     id = _useParams.id;
-  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .useNavigate */ .Zp)();
-  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_44__/* .useDispatch */ .wA)();
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_44__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .selectCurrentUser */ .xu);
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_39__/* .useNavigate */ .Zp)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_45__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_45__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_46__/* .selectCurrentUser */ .xu);
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .setUser */ .gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_46__/* .setUser */ .gV)({
               userName: Name,
               role: Role
             }));
@@ -579,7 +598,7 @@ function PurchasesViewAdminAll() {
   }, [dispatch]);
   var handleLogout = () => {
     localStorage.removeItem('user');
-    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_45__/* .logOut */ .je)());
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_46__/* .logOut */ .je)());
     navigate('/');
   };
   var _useState = (0,react__WEBPACK_IMPORTED_MODULE_3__.useState)([]),
@@ -591,7 +610,7 @@ function PurchasesViewAdminAll() {
       var _ref1 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/grantAccess"));
           (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
         } catch (error) {
           console.error('Error fetching data:', error);
@@ -620,14 +639,14 @@ function PurchasesViewAdminAll() {
     _useState0 = _slicedToArray(_useState9, 2),
     item = _useState0[0],
     SetItems = _useState0[1];
-  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/purchase");
+  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/purchase");
   (0,react__WEBPACK_IMPORTED_MODULE_3__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref10 = _asyncToGenerator(function* () {
         try {
           var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)(apiUrl);
           setPurchase(res.data.data);
-          var resItem = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/item"));
+          var resItem = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/item"));
           SetItems(resItem.data.data);
           setLoadingData(false);
         } catch (error) {
@@ -691,7 +710,7 @@ function PurchasesViewAdminAll() {
         try {
           var _refRes$data, _currentPurchase$cust, _currentPurchase$cust2, _currentPurchase$proj, _currentPurchase$proj2, _resOut$data, _resReturn$data, _resPrec$data;
           // Rule 246: Fast _id-scoped reference lookup (eliminates full-collection invoice/quotation downloads & bare-number cross-linking)
-          var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/references/purchase/").concat(id)), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/itemOut")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/itemReturn")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/itemPurchase"))]),
+          var _yield$Promise$all = yield Promise.all([axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/references/purchase/").concat(id)), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/itemOut")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/itemReturn")), (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_36__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/itemPurchase"))]),
             _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 4),
             refRes = _yield$Promise$all2[0],
             resOut = _yield$Promise$all2[1],
@@ -775,7 +794,7 @@ function PurchasesViewAdminAll() {
     setAnchorEl(null);
   };
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_3__.useRef)();
-  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_47__.useReactToPrint)({
+  var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_48__.useReactToPrint)({
     content: () => componentRef.current,
     documentTitle: 'PUR-' + String(purchaseNumber).padStart(6, '0') + ' For ' + customerName,
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
@@ -817,11 +836,11 @@ function PurchasesViewAdminAll() {
       var _ref12 = _asyncToGenerator(function* () {
         try {
           var _res$data2, _resNotification$data;
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/comment"));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/comment"));
           var resp = (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.filter(row => row.CommentInfo.idInfo === id);
           setComments(resp);
           var safeId = id && id !== 'null' && id !== 'undefined' ? id : '';
-          var resNotification = safeId ? yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
+          var resNotification = safeId ? yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/notification?idInfo=").concat(encodeURIComponent(safeId))) : {
             data: {
               data: []
             }
@@ -876,7 +895,7 @@ function PurchasesViewAdminAll() {
     setErrorOpenModal(false);
   };
   {/** Loading End */}
-  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_43___default()(Date.now());
+  var dateComment = dayjs__WEBPACK_IMPORTED_MODULE_44___default()(Date.now());
   var handleSubmitEdit = /*#__PURE__*/function () {
     var _ref13 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -885,7 +904,7 @@ function PurchasesViewAdminAll() {
         dateComment
       };
       try {
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/create-comment/"), data);
         if (res) {
           setReason("");
           handleOpen();
@@ -950,8 +969,8 @@ function PurchasesViewAdminAll() {
   var newArray = search !== '' ? purchase.filter(row => {
     var _row$customerName, _row$customerName2, _row$projectName3, _row$projectName4;
     return row.purchaseName.toLowerCase().includes(search.toLowerCase()) || row.description && row.description.toLowerCase().includes(search.toLowerCase()) || (typeof row.customerName === 'string' ? row.customerName : ((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.Customer) || ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.customerName) || '').toLowerCase().includes(search.toLowerCase()) || (typeof row.projectName === 'string' ? row.projectName : ((_row$projectName3 = row.projectName) === null || _row$projectName3 === void 0 ? void 0 : _row$projectName3.projectName) || ((_row$projectName4 = row.projectName) === null || _row$projectName4 === void 0 ? void 0 : _row$projectName4.name) || '').toLowerCase().includes(search.toLowerCase()) || row.items && row.items.some(Item => {
-      var _Item$itemName5;
-      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName5 = Item.itemName) === null || _Item$itemName5 === void 0 ? void 0 : _Item$itemName5.itemName) || '';
+      var _Item$itemName6;
+      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName) || '';
       return nameToCheck.toLowerCase().includes(search.toLowerCase());
     }) || row.items && row.items.some(Item => Item.itemDescription && Item.itemDescription.toLowerCase().includes(search.toLowerCase()));
   }) : purchase;
@@ -963,7 +982,7 @@ function PurchasesViewAdminAll() {
     var fecthItemPurchase = /*#__PURE__*/function () {
       var _ref14 = _asyncToGenerator(function* () {
         try {
-          var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_39__/* .ENDPOINT_URL */ .m, "/get-purchase/").concat(id));
+          var res = yield axios__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_40__/* .ENDPOINT_URL */ .m, "/get-purchase/").concat(id));
           setFilteredPurchase(res.data.data.items);
         } catch (error) {
           console.error('Error fetching data:', error);
@@ -976,8 +995,8 @@ function PurchasesViewAdminAll() {
     fecthItemPurchase();
   }, [id]);
   var newArray2 = search2 !== '' ? filteredPurchase.filter(Item => {
-    var _Item$itemName6;
-    var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName6 = Item.itemName) === null || _Item$itemName6 === void 0 ? void 0 : _Item$itemName6.itemName) || '';
+    var _Item$itemName7;
+    var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName7 = Item.itemName) === null || _Item$itemName7 === void 0 ? void 0 : _Item$itemName7.itemName) || '';
     return nameToCheck.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase());
   }) : filteredPurchase;
   var _React$useState5 = react__WEBPACK_IMPORTED_MODULE_3__.useState(true),
@@ -993,14 +1012,14 @@ function PurchasesViewAdminAll() {
       number: 'PUR-' + String(row.purchaseNumber).padStart(6, '0'),
       customer: typeof row.customerName === 'string' ? row.customerName : ((_row$customerName3 = row.customerName) === null || _row$customerName3 === void 0 ? void 0 : _row$customerName3.Customer) || ((_row$customerName4 = row.customerName) === null || _row$customerName4 === void 0 ? void 0 : _row$customerName4.customerName) || '',
       projectName: typeof row.projectName === 'string' ? row.projectName : ((_row$projectName5 = row.projectName) === null || _row$projectName5 === void 0 ? void 0 : _row$projectName5.projectName) || ((_row$projectName6 = row.projectName) === null || _row$projectName6 === void 0 ? void 0 : _row$projectName6.name) || '',
-      purchaseDate: dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.purchaseDate).format('DD/MM/YYYY')
+      purchaseDate: dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.purchaseDate).format('DD/MM/YYYY')
     };
   });
   var data5 = items.map((Item, i) => {
-    var _Item$itemName7;
+    var _Item$itemName8;
     return {
       no: i + 1,
-      item: (typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName7 = Item.itemName) === null || _Item$itemName7 === void 0 ? void 0 : _Item$itemName7.itemName) || Item.newDescription || '',
+      item: (typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName8 = Item.itemName) === null || _Item$itemName8 === void 0 ? void 0 : _Item$itemName8.itemName) || Item.newDescription || '',
       itemDescription: Item.itemDescription,
       itemQty: Item.itemQty,
       itemCost: '$' + Item.itemCost,
@@ -1021,7 +1040,7 @@ function PurchasesViewAdminAll() {
   }));
   var exportToExcel = /*#__PURE__*/function () {
     var _ref15 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_59___default().Workbook)();
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_60___default().Workbook)();
       var workSheet = workbook.addWorksheet('Sheet1');
       var columns1 = [{
         header: "#",
@@ -1095,7 +1114,7 @@ function PurchasesViewAdminAll() {
       var bold = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_60__.saveAs)(bold, "".concat('PUR-' + String(purchaseNumber).padStart(6, '0') + ' for ' + customerName, ".xlsx"));
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_61__.saveAs)(bold, "".concat('PUR-' + String(purchaseNumber).padStart(6, '0') + ' for ' + customerName, ".xlsx"));
     });
     return function exportToExcel() {
       return _ref15.apply(this, arguments);
@@ -1137,11 +1156,11 @@ function PurchasesViewAdminAll() {
     }
   }, "Purchase Information"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     onClick: () => navigate(-1)
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_ArrowBack__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_59__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_58__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
@@ -1152,7 +1171,7 @@ function PurchasesViewAdminAll() {
   }, user.data.userName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_47__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -1193,7 +1212,7 @@ function PurchasesViewAdminAll() {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
     container: true,
     spacing: 2
   }, show1 === 1 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
@@ -1244,7 +1263,7 @@ function PurchasesViewAdminAll() {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       key: index,
       label: (typeof row.customerName === 'string' ? row.customerName : ((_row$customerName5 = row.customerName) === null || _row$customerName5 === void 0 ? void 0 : _row$customerName5.Customer) || ((_row$customerName6 = row.customerName) === null || _row$customerName6 === void 0 ? void 0 : _row$customerName6.customerName) || '') + ' | ' + (row.purchaseName || ''),
-      component: react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .Link */ .N_,
+      component: react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .Link */ .N_,
       to: "/PurchasesViewAdminAll/".concat(row._id),
       sx: {
         '&.Mui-selected': {
@@ -1284,7 +1303,7 @@ function PurchasesViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
     style: {
       color: '#30368a'
     }
@@ -1309,7 +1328,7 @@ function PurchasesViewAdminAll() {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
       key: index,
       label: (typeof row.customerName === 'string' ? row.customerName : ((_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.Customer) || ((_row$customerName8 = row.customerName) === null || _row$customerName8 === void 0 ? void 0 : _row$customerName8.customerName) || '') + ' | ' + (row.purchaseName || ''),
-      component: react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .Link */ .N_,
+      component: react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .Link */ .N_,
       to: "/PurchasesViewAdminAll/".concat(row._id),
       sx: {
         '&.Mui-selected': {
@@ -1358,7 +1377,7 @@ function PurchasesViewAdminAll() {
       variant: "contained",
       disableElevation: true,
       onClick: handleClick,
-      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null),
+      endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_KeyboardArrowDown__WEBPACK_IMPORTED_MODULE_57__/* ["default"] */ .A, null),
       sx: {
         bgcolor: 'gray',
         '&:hover': {
@@ -1378,7 +1397,7 @@ function PurchasesViewAdminAll() {
       TransitionComponent: _mui_material__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
       disabled: row.statusInfo !== undefined && row.statusInfo === "Completed"
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .NavLink */ .k2, {
       to: "/PurchaseFormUpdate/".concat(row._id),
       className: "LinkName",
       style: {
@@ -1387,21 +1406,21 @@ function PurchasesViewAdminAll() {
         alignItems: 'center',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, null, "Edit"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
       onClick: handleOpenPrint,
       sx: {
         display: 'flex',
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Print")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Print")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
       onClick: exportToExcel,
       sx: {
         display: 'flex',
         gap: '20px',
         color: 'gray'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_61__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_62__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Export to Excel")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
       onClick: () => handleShow1(2)
     }, " ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", {
       style: {
@@ -1457,7 +1476,7 @@ function PurchasesViewAdminAll() {
           textAlign: 'left',
           border: '1px solid #DDD'
         }
-      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.estimateDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+      }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.estimateDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
         style: {
           textAlign: 'left',
           border: '1px solid #DDD'
@@ -1472,7 +1491,7 @@ function PurchasesViewAdminAll() {
           textAlign: 'center',
           border: '1px solid #DDD'
         }
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .NavLink */ .k2, {
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .NavLink */ .k2, {
         to: "/EstimateViewAdminAll/".concat(row._id),
         className: "LinkName"
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", {
@@ -1487,7 +1506,7 @@ function PurchasesViewAdminAll() {
         textAlign: 'left',
         border: '1px solid #DDD'
       }
-    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+    }, " Date ", dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.invoiceDate).format('DD/MM/YYYY')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
       style: {
         textAlign: 'left',
         border: '1px solid #DDD'
@@ -1512,7 +1531,7 @@ function PurchasesViewAdminAll() {
         textAlign: 'center',
         border: '1px solid #DDD'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_37__/* .NavLink */ .k2, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_38__/* .NavLink */ .k2, {
       to: "/InvoiceViewAdminAll/".concat(row._id),
       className: "LinkName"
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", {
@@ -1528,7 +1547,7 @@ function PurchasesViewAdminAll() {
         position: 'relative',
         float: 'right'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -1606,7 +1625,7 @@ function PurchasesViewAdminAll() {
         backgroundColor: 'white',
         border: 'none'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.purchaseDate).format('DD/MM/YYYY'))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("section", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.purchaseDate).format('DD/MM/YYYY'))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("section", {
       style: {}
     }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("table", {
       className: "secondTable",
@@ -1670,14 +1689,14 @@ function PurchasesViewAdminAll() {
       },
       align: "left"
     }, "I-Out"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("tbody", null, (_ref16 = search2 !== '' ? filteredPurchase.filter(Item => {
-      var _Item$itemName8;
-      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName8 = Item.itemName) === null || _Item$itemName8 === void 0 ? void 0 : _Item$itemName8.itemName) || '';
+      var _Item$itemName9;
+      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName9 = Item.itemName) === null || _Item$itemName9 === void 0 ? void 0 : _Item$itemName9.itemName) || '';
       return nameToCheck.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase());
     }) : filteredPurchase) === null || _ref16 === void 0 ? void 0 : _ref16.map((Item, i) => {
-      var _Item$itemName0, _Item$itemName1, _Item$itemName10, _Item$itemName11;
+      var _Item$itemName1, _Item$itemName10, _Item$itemName11, _Item$itemName12;
       var relatedUnit = item.find(Item1 => {
-        var _Item$itemName9;
-        return String(Item1._id) === String(((_Item$itemName9 = Item.itemName) === null || _Item$itemName9 === void 0 ? void 0 : _Item$itemName9._id) || Item.itemName);
+        var _Item$itemName0;
+        return String(Item1._id) === String(((_Item$itemName0 = Item.itemName) === null || _Item$itemName0 === void 0 ? void 0 : _Item$itemName0._id) || Item.itemName);
       });
       var matchedPurchases = (itemPurchase || []).flatMap(ip => (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, Item)).map(it => ({
         qty: parseFloat(it.newItemOut || it.itemQty || 0),
@@ -1693,7 +1712,7 @@ function PurchasesViewAdminAll() {
       var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : parseFloat(Item.itemOut) || 0;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("tr", {
         key: Item.idRow || i
-      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName0 = Item.itemName) !== null && _Item$itemName0 !== void 0 && _Item$itemName0._id) || ((_Item$itemName1 = Item.itemName) === null || _Item$itemName1 === void 0 ? void 0 : _Item$itemName1.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+      }, Boolean(Item.newDescription && String(Item.newDescription).trim() !== '' && (!((_Item$itemName1 = Item.itemName) !== null && _Item$itemName1 !== void 0 && _Item$itemName1._id) || ((_Item$itemName10 = Item.itemName) === null || _Item$itemName10 === void 0 ? void 0 : _Item$itemName10.itemName) === 'empty' || !Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName.itemName))) ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
         style: {
           textAlign: 'center',
           border: '1px solid #DDD'
@@ -1716,7 +1735,7 @@ function PurchasesViewAdminAll() {
           border: '1px solid #DDD'
         },
         align: "left"
-      }, !Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName10 = Item.itemName) === null || _Item$itemName10 === void 0 ? void 0 : _Item$itemName10.itemName).trim().toLowerCase() === 'empty' ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, typeof Item.itemName === 'string' ? Item.itemName.toUpperCase() : ((_Item$itemName11 = Item.itemName) === null || _Item$itemName11 === void 0 || (_Item$itemName11 = _Item$itemName11.itemName) === null || _Item$itemName11 === void 0 ? void 0 : _Item$itemName11.toUpperCase()) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("br", null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Item.itemDescription ? Item.itemDescription.toUpperCase() : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
+      }, !Item.itemName || String(typeof Item.itemName === 'string' ? Item.itemName : (_Item$itemName11 = Item.itemName) === null || _Item$itemName11 === void 0 ? void 0 : _Item$itemName11.itemName).trim().toLowerCase() === 'empty' ? null : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(react__WEBPACK_IMPORTED_MODULE_3__.Fragment, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, typeof Item.itemName === 'string' ? Item.itemName.toUpperCase() : ((_Item$itemName12 = Item.itemName) === null || _Item$itemName12 === void 0 || (_Item$itemName12 = _Item$itemName12.itemName) === null || _Item$itemName12 === void 0 ? void 0 : _Item$itemName12.toUpperCase()) || ''), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("br", null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, Item.itemDescription ? Item.itemDescription.toUpperCase() : '')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("td", {
         style: {
           border: '1px solid #DDD'
         },
@@ -1868,7 +1887,7 @@ function PurchasesViewAdminAll() {
         backgroundColor: 'white',
         border: 'none'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.purchaseDate).format('DD/MM/YYYY'))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("section", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.purchaseDate).format('DD/MM/YYYY'))))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("section", {
       style: {
         position: 'relative',
         float: 'right',
@@ -1942,13 +1961,13 @@ function PurchasesViewAdminAll() {
       },
       align: "left"
     }, "I-Out"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("tbody", null, (_ref17 = search2 !== '' ? filteredPurchase.filter(Item => {
-      var _Item$itemName12;
-      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName12 = Item.itemName) === null || _Item$itemName12 === void 0 ? void 0 : _Item$itemName12.itemName) || '';
+      var _Item$itemName13;
+      var nameToCheck = typeof Item.itemName === 'string' ? Item.itemName : ((_Item$itemName13 = Item.itemName) === null || _Item$itemName13 === void 0 ? void 0 : _Item$itemName13.itemName) || '';
       return nameToCheck.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase());
     }) : filteredPurchase) === null || _ref17 === void 0 ? void 0 : _ref17.map((Item, i) => {
       var relatedUnit = item.find(Item1 => {
-        var _Item$itemName13;
-        return String(Item1._id) === String(((_Item$itemName13 = Item.itemName) === null || _Item$itemName13 === void 0 ? void 0 : _Item$itemName13._id) || Item.itemName);
+        var _Item$itemName14;
+        return String(Item1._id) === String(((_Item$itemName14 = Item.itemName) === null || _Item$itemName14 === void 0 ? void 0 : _Item$itemName14._id) || Item.itemName);
       });
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(PurchaseItemRow, {
         key: Item.idRow || i,
@@ -1993,19 +2012,19 @@ function PurchasesViewAdminAll() {
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Email__WEBPACK_IMPORTED_MODULE_56__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "Contact@GlobalGate.Sarl")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Phone__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "+243 827 722 222")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
       style: {
         display: 'flex',
         gap: '5px',
         alignItems: 'center'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_54__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "www.GlobalGate.sarl")))))));
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Web__WEBPACK_IMPORTED_MODULE_55__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, "www.GlobalGate.sarl")))))));
   })))), show1 === 2 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
@@ -2031,7 +2050,7 @@ function PurchasesViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -2109,7 +2128,7 @@ function PurchasesViewAdminAll() {
       width: '100%',
       borderBottom: '1px solid black'
     }
-  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_43___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
+  }, Item.dateComment ? dayjs__WEBPACK_IMPORTED_MODULE_44___default()(Item.dateComment).format('DD/MM') : '', " ", Item.CommentInfo.person + ': ' + Item.CommentInfo.reason))))))))) : "", show1 === 3 ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .Ay, {
     item: true,
     xs: 3
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
@@ -2134,7 +2153,7 @@ function PurchasesViewAdminAll() {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Close__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
@@ -2153,7 +2172,7 @@ function PurchasesViewAdminAll() {
     key: row._id
   }, row.Create ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, row.Create.dateComment, " ", row.Create.person, " ", row.Create.purchaseNumber) : '')), notification.map(row => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", {
     key: row._id
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_43___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("span", null, row.person + ' on ' + dayjs__WEBPACK_IMPORTED_MODULE_44___default()(row.dateNotification).format('DD/MMMM'), ": ", row.reason))))))) : ""))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: loadingOpenModal,
@@ -2169,12 +2188,12 @@ function PurchasesViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
@@ -2206,12 +2225,12 @@ function PurchasesViewAdminAll() {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_48__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_3__.createElement(_mui_icons_material_Cancel__WEBPACK_IMPORTED_MODULE_52__/* ["default"] */ .A, {
     style: {
       color: 'red',
       height: '40px',
@@ -2279,6 +2298,312 @@ function PrintBankDetails(_ref) {
   }, hasBank && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, info.bankName && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, bankLabel, ":"), " ", info.bankName), info.entitled && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, entitledLabel, ":"), " ", info.entitled), info.bankAccount && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, accountLabel, ":"), " ", info.bankAccount), info.codeSwift && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, swiftLabel, ":"), " ", info.codeSwift)), mmList.map((mm, idx) => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     key: idx
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, mm.provider || 'Mobile Money', ":"), ' ', [mm.accountName, mm.accountNumber].filter(Boolean).join(' — '))));
+}
+
+/***/ },
+
+/***/ 45467
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   WO: () => (/* binding */ computePurchaseOrderTotals),
+/* harmony export */   gj: () => (/* binding */ computeProjectLineCost),
+/* harmony export */   nY: () => (/* binding */ computeProjectConsolidatedMaterialsCost)
+/* harmony export */ });
+/* unused harmony exports safeNum, round2, cleanItemStr, isSectionHeaderRow, isEmptyBoxItem, isProjectItemMatch, resolvePurchaseMovementLineUSD */
+/**
+ * Canonical Project Costing Engine (Rule 254 — Single Source of Truth)
+ *
+ * Used identically across:
+ *   1. ProjectViewInformation.js — PUR- table rows (Row3) & SUBTOTAL
+ *   2. ProjectViewInformation.js — PROJECT CONSOLIDATED SUMMARY (MATERIALS TOTAL-COST)
+ *   3. ProjectViewInformation.js — OVERVIEW tab (Material Expense, Total Expense, Net Profit)
+ *   4. PurchasesViewAdminAll.js  — Purchase Request detail rows & subtotals
+ *   5. ReportsViewAdmin.js & ProjectReportInfo.js — Report Center -> Project Info
+ *   6. Print / PDF / Excel exports
+ *
+ * Unit Cost resolution order (zero falsy-zero bugs, consistent FC -> USD conversion):
+ *   1. Linked Item Purchase billed rate (USD) if finite and > 0
+ *   2. Fallback to PUR- row UNIT PRICE (itemCost > 0, or implied totalCost / itemQty > 0)
+ *   3. Fallback to catalog itemCostPrice (USD) if > 0
+ *   Fallback-priced rows are tagged with `isEstimated = true` and `costSourceTooltip`.
+ */
+
+function safeNum(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  var n = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+function round2(val) {
+  return Math.round((safeNum(val) + Number.EPSILON) * 100) / 100;
+}
+function cleanItemStr(str) {
+  return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function isSectionHeaderRow(row) {
+  if (!row || typeof row !== 'object') return false;
+  return Boolean(row.newDescription && String(row.newDescription).trim() !== '' && (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName)));
+}
+function isEmptyBoxItem(row) {
+  var _row$itemName, _row$itemName2;
+  if (!row || typeof row !== 'object') return true;
+  var nameStr = typeof row.itemName === 'string' ? row.itemName : (_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName.itemName;
+  var idStr = typeof row.itemName === 'object' ? (_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id : '';
+  return !row.itemName || !idStr || String(nameStr || '').trim() === '' || String(nameStr || '').trim().toLowerCase() === 'empty';
+}
+
+/**
+ * Matches a movement line (Item Purchase / Item Out / Item Return) to a Purchase Request row.
+ */
+function isProjectItemMatch(item1, item2) {
+  var _item1$itemName, _item2$itemName, _item1$itemName2, _item2$itemName2;
+  if (!item1 || !item2) return false;
+  var rowId1 = String(item1.idRow || '').trim();
+  var rowId2 = String(item2.idRow || '').trim();
+  if (rowId1 && rowId2 && rowId1 === rowId2) {
+    return true;
+  }
+  var id1 = String(((_item1$itemName = item1.itemName) === null || _item1$itemName === void 0 ? void 0 : _item1$itemName._id) || (typeof item1.itemName === 'string' && item1.itemName !== 'empty' && item1.itemName.length === 24 ? item1.itemName : '') || '');
+  var id2 = String(((_item2$itemName = item2.itemName) === null || _item2$itemName === void 0 ? void 0 : _item2$itemName._id) || (typeof item2.itemName === 'string' && item2.itemName !== 'empty' && item2.itemName.length === 24 ? item2.itemName : '') || '');
+  if (id1 && id2 && id1 !== 'empty' && id2 !== 'empty' && id1 !== id2) {
+    return false;
+  }
+  var rawName1 = typeof item1.itemName === 'string' ? item1.itemName : ((_item1$itemName2 = item1.itemName) === null || _item1$itemName2 === void 0 ? void 0 : _item1$itemName2.itemName) || '';
+  var rawName2 = typeof item2.itemName === 'string' ? item2.itemName : ((_item2$itemName2 = item2.itemName) === null || _item2$itemName2 === void 0 ? void 0 : _item2$itemName2.itemName) || '';
+  var name1 = cleanItemStr(rawName1);
+  var name2 = cleanItemStr(rawName2);
+  if (id1 && id2 && id1 === id2) {
+    return true;
+  }
+  var desc1 = cleanItemStr(item1.itemDescription || item1.newDescription || '');
+  var desc2 = cleanItemStr(item2.itemDescription || item2.newDescription || '');
+  if (name1 && name2 && name1 !== 'empty' && name2 !== 'empty') {
+    if (name1 === name2) return true;
+  }
+  if ((!name1 || name1 === 'empty') && (!name2 || name2 === 'empty')) {
+    if (desc1 && desc2 && desc1 === desc2) return true;
+  }
+  return false;
+}
+
+/**
+ * Resolves a single Item Purchase line's USD total (supporting FC -> USD conversion without falsy-zero bugs).
+ */
+function resolvePurchaseMovementLineUSD(it) {
+  var parentDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+  var fallbackRate = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 2800;
+  if (!it || typeof it !== 'object') return {
+    qty: 0,
+    totalUSD: 0,
+    unitRateUSD: 0
+  };
+  var qty = safeNum(it.newItemOut !== undefined && it.newItemOut !== null && it.newItemOut !== '' ? it.newItemOut : it.itemQty);
+  var docRate = safeNum(it.rate || (parentDoc === null || parentDoc === void 0 ? void 0 : parentDoc.rate));
+  var effRate = docRate > 1 ? docRate : safeNum(fallbackRate) > 1 ? safeNum(fallbackRate) : 2800;
+  var explicitTotalUSD = safeNum(it.totalAmountUSD);
+  if (explicitTotalUSD > 0) {
+    return {
+      qty,
+      totalUSD: round2(explicitTotalUSD),
+      unitRateUSD: qty > 0 ? explicitTotalUSD / qty : 0
+    };
+  }
+  var explicitTotal = safeNum(it.totalAmount);
+  if (explicitTotal > 0) {
+    return {
+      qty,
+      totalUSD: round2(explicitTotal),
+      unitRateUSD: qty > 0 ? explicitTotal / qty : 0
+    };
+  }
+  var rateUSD = safeNum(it.itemRate !== undefined && it.itemRate !== null && it.itemRate !== '' ? it.itemRate : it.cost);
+  if (qty > 0 && rateUSD > 0) {
+    var computed = round2(qty * rateUSD);
+    return {
+      qty,
+      totalUSD: computed,
+      unitRateUSD: rateUSD
+    };
+  }
+  var totalFC = safeNum(it.totalAmountFC || it.totalFC || it.amountFC);
+  if (totalFC > 0 && effRate > 0) {
+    var converted = round2(totalFC / effRate);
+    return {
+      qty,
+      totalUSD: converted,
+      unitRateUSD: qty > 0 ? converted / qty : 0
+    };
+  }
+  return {
+    qty,
+    totalUSD: 0,
+    unitRateUSD: 0
+  };
+}
+
+/**
+ * Canonical single-line costing for a Purchase Request row.
+ * Returns:
+ *   - unitCost: resolved unit cost in USD
+ *   - costSource: 'billed' | 'pr_unit_price' | 'pr_need_fallback' | 'catalog_fallback' | 'none'
+ *   - isEstimated: true when a $0.00 Item Purchase or missing PR unit cost forced a fallback
+ *   - costSourceTooltip: human-readable explanation for UI tooltip
+ *   - totalNeed, buyQty, totalBuy, netOutQty, totalCostOut
+ */
+function computeProjectLineCost(row) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+    _ref$itemPurchase = _ref.itemPurchase,
+    itemPurchase = _ref$itemPurchase === void 0 ? [] : _ref$itemPurchase,
+    _ref$itemOut = _ref.itemOut,
+    itemOut = _ref$itemOut === void 0 ? [] : _ref$itemOut,
+    _ref$itemReturn = _ref.itemReturn,
+    itemReturn = _ref$itemReturn === void 0 ? [] : _ref$itemReturn,
+    _ref$itemMap = _ref.itemMap,
+    itemMap = _ref$itemMap === void 0 ? {} : _ref$itemMap,
+    _ref$fallbackRate = _ref.fallbackRate,
+    fallbackRate = _ref$fallbackRate === void 0 ? 2800 : _ref$fallbackRate,
+    _ref$matcher = _ref.matcher,
+    matcher = _ref$matcher === void 0 ? isProjectItemMatch : _ref$matcher;
+  if (!row || isSectionHeaderRow(row)) {
+    return {
+      isHeader: true,
+      unitCost: 0,
+      costSource: 'none',
+      isEstimated: false,
+      costSourceTooltip: '',
+      totalNeed: 0,
+      buyQty: 0,
+      totalBuy: 0,
+      netOutQty: 0,
+      totalCostOut: 0
+    };
+  }
+  var catId = row !== null && row !== void 0 && row.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+  var catalogItem = catId && itemMap && itemMap[catId] ? itemMap[catId] : null;
+
+  // 1. Gather linked Item Purchase lines
+  var matchedPurchases = (Array.isArray(itemPurchase) ? itemPurchase : []).flatMap(ip => ((ip === null || ip === void 0 ? void 0 : ip.itemsQtyArray) || (ip === null || ip === void 0 ? void 0 : ip.items) || []).filter(it => matcher(it, row)).map(it => resolvePurchaseMovementLineUSD(it, ip, fallbackRate)));
+  var totalBoughtQty = matchedPurchases.reduce((s, p) => s + p.qty, 0);
+  var totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.totalUSD, 0);
+  var hasZeroBilledPurchase = matchedPurchases.length > 0 && totalBoughtQty > 0 && totalBoughtCost <= 0;
+
+  // 2. Gather Item Out - Item Return net used quantity
+  var hasOutMovements = Array.isArray(itemOut) && itemOut.length > 0 || Array.isArray(itemReturn) && itemReturn.length > 0;
+  var matchedOutQty = (Array.isArray(itemOut) ? itemOut : []).flatMap(io => ((io === null || io === void 0 ? void 0 : io.itemsQtyArray) || []).filter(it => matcher(it, row))).reduce((s, it) => s + safeNum(it.newItemOut), 0);
+  var matchedReturnQty = (Array.isArray(itemReturn) ? itemReturn : []).flatMap(ir => ((ir === null || ir === void 0 ? void 0 : ir.itemsQtyArray) || []).filter(it => matcher(it, row))).reduce((s, it) => s + safeNum(it.newItemOut), 0);
+  var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : safeNum(row.itemOut);
+
+  // 3. Canonical Unit Cost Resolution Order:
+  //    (1) Linked Item Purchase billed rate (USD) if finite and > 0
+  //    (2) PUR- row UNIT PRICE (itemCost > 0, or implied totalCost / itemQty > 0)
+  //    (3) Catalog itemCostPrice (USD) if > 0
+  var prItemCost = safeNum(row.itemCost);
+  var prQty = safeNum(row.itemQty);
+  var prTotalNeedStored = safeNum(row.totalCost);
+  var impliedNeedUnitPrice = prQty > 0 && prTotalNeedStored > 0 ? prTotalNeedStored / prQty : 0;
+  var catalogCostUSD = safeNum(catalogItem === null || catalogItem === void 0 ? void 0 : catalogItem.itemCostPrice);
+  var unitCost = 0;
+  var costSource = 'none';
+  var isEstimated = false;
+  var costSourceTooltip = '';
+  if (totalBoughtQty > 0 && totalBoughtCost > 0) {
+    unitCost = totalBoughtCost / totalBoughtQty;
+    costSource = 'billed';
+    isEstimated = false;
+    costSourceTooltip = "Billed Item Purchase rate ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (prItemCost > 0) {
+    unitCost = prItemCost;
+    costSource = 'pr_unit_price';
+    isEstimated = hasZeroBilledPurchase;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback Purchase Request unit price ($".concat(round2(unitCost).toFixed(2), ")") : "Purchase Request unit price ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (impliedNeedUnitPrice > 0) {
+    unitCost = impliedNeedUnitPrice;
+    costSource = 'pr_need_fallback';
+    isEstimated = true;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback Purchase Request need price ($".concat(round2(unitCost).toFixed(2), ")") : "Estimated from Purchase Request Total-Need ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (catalogCostUSD > 0) {
+    unitCost = catalogCostUSD;
+    costSource = 'catalog_fallback';
+    isEstimated = true;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback catalog cost ($".concat(round2(unitCost).toFixed(2), ")") : "Estimated from catalog cost price ($".concat(round2(unitCost).toFixed(2), ")");
+  }
+
+  // 4. Total Need & Total Buy
+  var rawNeedFromQty = prQty > 0 && prItemCost > 0 ? round2(prQty * prItemCost) : 0;
+  var totalNeed = rawNeedFromQty > 0 ? rawNeedFromQty : prTotalNeedStored > 0 ? round2(prTotalNeedStored) : round2(prQty * unitCost);
+  var buyQty = totalBoughtQty > 0 ? totalBoughtQty : safeNum(row.itemBuy);
+  var totalBuy = totalBoughtCost > 0 ? round2(totalBoughtCost) : safeNum(row.totalGenerale) > 0 ? round2(row.totalGenerale) : hasZeroBilledPurchase ? 0 : round2(buyQty * prItemCost);
+
+  // 5. Canonical Line Total Cost (I-OUT / actual used qty for catalog items; qty/need cost for empty-box items)
+  var totalCostOut = 0;
+  if (isEmptyBoxItem(row)) {
+    var qtyCost = round2(prQty * unitCost);
+    if (qtyCost > 0) {
+      totalCostOut = qtyCost;
+    } else if (prTotalNeedStored > 0) {
+      totalCostOut = round2(prTotalNeedStored);
+    } else if (totalBuy > 0) {
+      totalCostOut = round2(totalBuy);
+    } else if (netOutQty > 0 && unitCost > 0) {
+      totalCostOut = round2(netOutQty * unitCost);
+    }
+  } else {
+    totalCostOut = round2(netOutQty * unitCost);
+  }
+  return {
+    isHeader: false,
+    unitCost: round2(unitCost),
+    rawUnitCost: unitCost,
+    costSource,
+    isEstimated,
+    costSourceTooltip,
+    totalNeed,
+    buyQty,
+    totalBuy,
+    netOutQty,
+    totalCostOut
+  };
+}
+
+/**
+ * Canonical Purchase Order subtotal calculator (strictly sums computeProjectLineCost over visible items).
+ */
+function computePurchaseOrderTotals(poRow) {
+  var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var visibleItems = ((poRow === null || poRow === void 0 ? void 0 : poRow.items) || []).filter(Item => safeNum(Item.itemQty) >= 0 || safeNum(Item.itemBuy) > 0 || safeNum(Item.itemOut) > 0 || Boolean(Item.newDescription && String(Item.newDescription).trim() !== ''));
+  var poTotalNeed = 0;
+  var poTotalBuy = 0;
+  var poTotalCostOut = 0;
+  var estimatedRowCount = 0;
+  visibleItems.forEach(Item => {
+    var line = computeProjectLineCost(Item, context);
+    if (line.isHeader) return;
+    poTotalNeed += line.totalNeed;
+    poTotalBuy += line.totalBuy;
+    poTotalCostOut += line.totalCostOut;
+    if (line.isEstimated && line.totalCostOut > 0) estimatedRowCount += 1;
+  });
+  return {
+    poTotalNeed: round2(poTotalNeed > 0 ? poTotalNeed : safeNum(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount1)),
+    poTotalBuy: round2(poTotalBuy > 0 ? poTotalBuy : safeNum(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount2)),
+    poTotalCostOut: round2(poTotalCostOut),
+    estimatedRowCount
+  };
+}
+
+/**
+ * Canonical Project Consolidated Materials Total-Cost.
+ * Guaranteed 1-to-1 parity ($0.00 variance) with the sum of all linked PUR- table subtotals.
+ */
+function computeProjectConsolidatedMaterialsCost() {
+  var purchaseList = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  if (!Array.isArray(purchaseList) || purchaseList.length === 0) return 0;
+  var total = purchaseList.reduce((sum, po) => {
+    var poSub = computePurchaseOrderTotals(po, context);
+    return sum + poSub.poTotalCostOut;
+  }, 0);
+  return round2(total);
 }
 
 /***/ },

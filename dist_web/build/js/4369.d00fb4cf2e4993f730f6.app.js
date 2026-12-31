@@ -228,6 +228,8 @@ var es = __webpack_require__(13561);
 var axios = __webpack_require__(86701);
 // EXTERNAL MODULE: ./src/js/utils/apiCache.js
 var apiCache = __webpack_require__(46986);
+// EXTERNAL MODULE: ./src/js/utils/projectCostingUtils.js
+var projectCostingUtils = __webpack_require__(45467);
 // EXTERNAL MODULE: ./src/js/apiConfig.js
 var apiConfig = __webpack_require__(71510);
 // EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
@@ -3374,6 +3376,7 @@ function ReportsViewAdmin_toPrimitive(t, r) { if ("object" != typeof t || !t) re
 
 
 
+
 dayjs_min_default().extend((customParseFormat_default()));
 
 
@@ -3750,7 +3753,7 @@ function ReportsViewAdmin() {
     var fetchAllData = /*#__PURE__*/function () {
       var _ref7 = ReportsViewAdmin_asyncToGenerator(function* () {
         try {
-          var _resInvoices$data, _resExpenses$data, _resPurchases$data, _resProjects$data, _resMaintenance$data, _resItems$data, _resPayroll$data, _resPayments$data, _resItemPurchases$dat, _resPos$data, _resItemOut$data, _resItemReturn$data, _resSuppliers$data, _resCustomers$data;
+          var _resInvoices$data, _resExpenses$data, _resItems$data, _resPurchases$data, _resProjects$data, _resMaintenance$data, _resItems$data2, _resPayroll$data, _resPayments$data, _resItemPurchases$dat, _resPos$data, _resItemOut$data, _resItemReturn$data, _resSuppliers$data, _resCustomers$data;
           setLoadingData(true);
           var _yield$Promise$all = yield Promise.all([(0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/item")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/expense?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payRoll")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/payment")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemPurchase?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/maintenance?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/projects")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/pos?summary=true")), (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/itemOut")).catch(() => ({
               data: {
@@ -3808,8 +3811,16 @@ function ReportsViewAdmin() {
             if (!expensesByProjectId.has(pid)) expensesByProjectId.set(pid, []);
             expensesByProjectId.get(pid).push(e);
           }
+          var rawItemsList = ((_resItems$data = resItems.data) === null || _resItems$data === void 0 ? void 0 : _resItems$data.data) || [];
+          var catalogItemMap = {};
+          rawItemsList.forEach(it => {
+            if (it && it._id) catalogItemMap[String(it._id)] = it;
+          });
           var rawPurchases = (((_resPurchases$data = resPurchases.data) === null || _resPurchases$data === void 0 ? void 0 : _resPurchases$data.data) || []).map(row => ReportsViewAdmin_objectSpread(ReportsViewAdmin_objectSpread({}, row), {}, {
-            infoCost: (row.items || []).reduce((sum, it) => sum + (parseFloat(it === null || it === void 0 ? void 0 : it.itemOut) || 0) * (parseFloat(it === null || it === void 0 ? void 0 : it.itemCost) || 0), 0),
+            // Rule 254: Canonical project costing (billed IP USD -> PR UNIT PRICE -> catalog itemCostPrice)
+            infoCost: (0,projectCostingUtils/* computePurchaseOrderTotals */.WO)(row, {
+              itemMap: catalogItemMap
+            }).poTotalCostOut,
             RelatedInvoice: invoiceByRef2.get(String(row._id))
           }));
           var purchasesByProjectId = new Map();
@@ -3857,7 +3868,7 @@ function ReportsViewAdmin() {
             infoCost: (row.items || []).reduce((sum, it) => sum + (parseFloat(it.itemOut !== undefined ? it.itemOut : it.itemQty || 0) * parseFloat(it.itemCost !== undefined ? it.itemCost : it.costPrice || it.itemCostPrice || 0) || 0), 0)
           }));
           var fetchedData = {
-            items: ((_resItems$data = resItems.data) === null || _resItems$data === void 0 ? void 0 : _resItems$data.data) || [],
+            items: ((_resItems$data2 = resItems.data) === null || _resItems$data2 === void 0 ? void 0 : _resItems$data2.data) || [],
             invoices: rawInvoices,
             expenses: rawExpenses,
             payroll: ((_resPayroll$data = resPayroll.data) === null || _resPayroll$data === void 0 ? void 0 : _resPayroll$data.data) || [],
@@ -4357,6 +4368,312 @@ function ReportsViewAdmin() {
   }))))))))))));
 }
 /* harmony default export */ const AdminView1_ReportsViewAdmin = (ReportsViewAdmin);
+
+/***/ },
+
+/***/ 45467
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   WO: () => (/* binding */ computePurchaseOrderTotals),
+/* harmony export */   gj: () => (/* binding */ computeProjectLineCost),
+/* harmony export */   nY: () => (/* binding */ computeProjectConsolidatedMaterialsCost)
+/* harmony export */ });
+/* unused harmony exports safeNum, round2, cleanItemStr, isSectionHeaderRow, isEmptyBoxItem, isProjectItemMatch, resolvePurchaseMovementLineUSD */
+/**
+ * Canonical Project Costing Engine (Rule 254 — Single Source of Truth)
+ *
+ * Used identically across:
+ *   1. ProjectViewInformation.js — PUR- table rows (Row3) & SUBTOTAL
+ *   2. ProjectViewInformation.js — PROJECT CONSOLIDATED SUMMARY (MATERIALS TOTAL-COST)
+ *   3. ProjectViewInformation.js — OVERVIEW tab (Material Expense, Total Expense, Net Profit)
+ *   4. PurchasesViewAdminAll.js  — Purchase Request detail rows & subtotals
+ *   5. ReportsViewAdmin.js & ProjectReportInfo.js — Report Center -> Project Info
+ *   6. Print / PDF / Excel exports
+ *
+ * Unit Cost resolution order (zero falsy-zero bugs, consistent FC -> USD conversion):
+ *   1. Linked Item Purchase billed rate (USD) if finite and > 0
+ *   2. Fallback to PUR- row UNIT PRICE (itemCost > 0, or implied totalCost / itemQty > 0)
+ *   3. Fallback to catalog itemCostPrice (USD) if > 0
+ *   Fallback-priced rows are tagged with `isEstimated = true` and `costSourceTooltip`.
+ */
+
+function safeNum(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  var n = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+function round2(val) {
+  return Math.round((safeNum(val) + Number.EPSILON) * 100) / 100;
+}
+function cleanItemStr(str) {
+  return String(str || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function isSectionHeaderRow(row) {
+  if (!row || typeof row !== 'object') return false;
+  return Boolean(row.newDescription && String(row.newDescription).trim() !== '' && (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName)));
+}
+function isEmptyBoxItem(row) {
+  var _row$itemName, _row$itemName2;
+  if (!row || typeof row !== 'object') return true;
+  var nameStr = typeof row.itemName === 'string' ? row.itemName : (_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName.itemName;
+  var idStr = typeof row.itemName === 'object' ? (_row$itemName2 = row.itemName) === null || _row$itemName2 === void 0 ? void 0 : _row$itemName2._id : '';
+  return !row.itemName || !idStr || String(nameStr || '').trim() === '' || String(nameStr || '').trim().toLowerCase() === 'empty';
+}
+
+/**
+ * Matches a movement line (Item Purchase / Item Out / Item Return) to a Purchase Request row.
+ */
+function isProjectItemMatch(item1, item2) {
+  var _item1$itemName, _item2$itemName, _item1$itemName2, _item2$itemName2;
+  if (!item1 || !item2) return false;
+  var rowId1 = String(item1.idRow || '').trim();
+  var rowId2 = String(item2.idRow || '').trim();
+  if (rowId1 && rowId2 && rowId1 === rowId2) {
+    return true;
+  }
+  var id1 = String(((_item1$itemName = item1.itemName) === null || _item1$itemName === void 0 ? void 0 : _item1$itemName._id) || (typeof item1.itemName === 'string' && item1.itemName !== 'empty' && item1.itemName.length === 24 ? item1.itemName : '') || '');
+  var id2 = String(((_item2$itemName = item2.itemName) === null || _item2$itemName === void 0 ? void 0 : _item2$itemName._id) || (typeof item2.itemName === 'string' && item2.itemName !== 'empty' && item2.itemName.length === 24 ? item2.itemName : '') || '');
+  if (id1 && id2 && id1 !== 'empty' && id2 !== 'empty' && id1 !== id2) {
+    return false;
+  }
+  var rawName1 = typeof item1.itemName === 'string' ? item1.itemName : ((_item1$itemName2 = item1.itemName) === null || _item1$itemName2 === void 0 ? void 0 : _item1$itemName2.itemName) || '';
+  var rawName2 = typeof item2.itemName === 'string' ? item2.itemName : ((_item2$itemName2 = item2.itemName) === null || _item2$itemName2 === void 0 ? void 0 : _item2$itemName2.itemName) || '';
+  var name1 = cleanItemStr(rawName1);
+  var name2 = cleanItemStr(rawName2);
+  if (id1 && id2 && id1 === id2) {
+    return true;
+  }
+  var desc1 = cleanItemStr(item1.itemDescription || item1.newDescription || '');
+  var desc2 = cleanItemStr(item2.itemDescription || item2.newDescription || '');
+  if (name1 && name2 && name1 !== 'empty' && name2 !== 'empty') {
+    if (name1 === name2) return true;
+  }
+  if ((!name1 || name1 === 'empty') && (!name2 || name2 === 'empty')) {
+    if (desc1 && desc2 && desc1 === desc2) return true;
+  }
+  return false;
+}
+
+/**
+ * Resolves a single Item Purchase line's USD total (supporting FC -> USD conversion without falsy-zero bugs).
+ */
+function resolvePurchaseMovementLineUSD(it) {
+  var parentDoc = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+  var fallbackRate = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 2800;
+  if (!it || typeof it !== 'object') return {
+    qty: 0,
+    totalUSD: 0,
+    unitRateUSD: 0
+  };
+  var qty = safeNum(it.newItemOut !== undefined && it.newItemOut !== null && it.newItemOut !== '' ? it.newItemOut : it.itemQty);
+  var docRate = safeNum(it.rate || (parentDoc === null || parentDoc === void 0 ? void 0 : parentDoc.rate));
+  var effRate = docRate > 1 ? docRate : safeNum(fallbackRate) > 1 ? safeNum(fallbackRate) : 2800;
+  var explicitTotalUSD = safeNum(it.totalAmountUSD);
+  if (explicitTotalUSD > 0) {
+    return {
+      qty,
+      totalUSD: round2(explicitTotalUSD),
+      unitRateUSD: qty > 0 ? explicitTotalUSD / qty : 0
+    };
+  }
+  var explicitTotal = safeNum(it.totalAmount);
+  if (explicitTotal > 0) {
+    return {
+      qty,
+      totalUSD: round2(explicitTotal),
+      unitRateUSD: qty > 0 ? explicitTotal / qty : 0
+    };
+  }
+  var rateUSD = safeNum(it.itemRate !== undefined && it.itemRate !== null && it.itemRate !== '' ? it.itemRate : it.cost);
+  if (qty > 0 && rateUSD > 0) {
+    var computed = round2(qty * rateUSD);
+    return {
+      qty,
+      totalUSD: computed,
+      unitRateUSD: rateUSD
+    };
+  }
+  var totalFC = safeNum(it.totalAmountFC || it.totalFC || it.amountFC);
+  if (totalFC > 0 && effRate > 0) {
+    var converted = round2(totalFC / effRate);
+    return {
+      qty,
+      totalUSD: converted,
+      unitRateUSD: qty > 0 ? converted / qty : 0
+    };
+  }
+  return {
+    qty,
+    totalUSD: 0,
+    unitRateUSD: 0
+  };
+}
+
+/**
+ * Canonical single-line costing for a Purchase Request row.
+ * Returns:
+ *   - unitCost: resolved unit cost in USD
+ *   - costSource: 'billed' | 'pr_unit_price' | 'pr_need_fallback' | 'catalog_fallback' | 'none'
+ *   - isEstimated: true when a $0.00 Item Purchase or missing PR unit cost forced a fallback
+ *   - costSourceTooltip: human-readable explanation for UI tooltip
+ *   - totalNeed, buyQty, totalBuy, netOutQty, totalCostOut
+ */
+function computeProjectLineCost(row) {
+  var _ref = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {},
+    _ref$itemPurchase = _ref.itemPurchase,
+    itemPurchase = _ref$itemPurchase === void 0 ? [] : _ref$itemPurchase,
+    _ref$itemOut = _ref.itemOut,
+    itemOut = _ref$itemOut === void 0 ? [] : _ref$itemOut,
+    _ref$itemReturn = _ref.itemReturn,
+    itemReturn = _ref$itemReturn === void 0 ? [] : _ref$itemReturn,
+    _ref$itemMap = _ref.itemMap,
+    itemMap = _ref$itemMap === void 0 ? {} : _ref$itemMap,
+    _ref$fallbackRate = _ref.fallbackRate,
+    fallbackRate = _ref$fallbackRate === void 0 ? 2800 : _ref$fallbackRate,
+    _ref$matcher = _ref.matcher,
+    matcher = _ref$matcher === void 0 ? isProjectItemMatch : _ref$matcher;
+  if (!row || isSectionHeaderRow(row)) {
+    return {
+      isHeader: true,
+      unitCost: 0,
+      costSource: 'none',
+      isEstimated: false,
+      costSourceTooltip: '',
+      totalNeed: 0,
+      buyQty: 0,
+      totalBuy: 0,
+      netOutQty: 0,
+      totalCostOut: 0
+    };
+  }
+  var catId = row !== null && row !== void 0 && row.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
+  var catalogItem = catId && itemMap && itemMap[catId] ? itemMap[catId] : null;
+
+  // 1. Gather linked Item Purchase lines
+  var matchedPurchases = (Array.isArray(itemPurchase) ? itemPurchase : []).flatMap(ip => ((ip === null || ip === void 0 ? void 0 : ip.itemsQtyArray) || (ip === null || ip === void 0 ? void 0 : ip.items) || []).filter(it => matcher(it, row)).map(it => resolvePurchaseMovementLineUSD(it, ip, fallbackRate)));
+  var totalBoughtQty = matchedPurchases.reduce((s, p) => s + p.qty, 0);
+  var totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.totalUSD, 0);
+  var hasZeroBilledPurchase = matchedPurchases.length > 0 && totalBoughtQty > 0 && totalBoughtCost <= 0;
+
+  // 2. Gather Item Out - Item Return net used quantity
+  var hasOutMovements = Array.isArray(itemOut) && itemOut.length > 0 || Array.isArray(itemReturn) && itemReturn.length > 0;
+  var matchedOutQty = (Array.isArray(itemOut) ? itemOut : []).flatMap(io => ((io === null || io === void 0 ? void 0 : io.itemsQtyArray) || []).filter(it => matcher(it, row))).reduce((s, it) => s + safeNum(it.newItemOut), 0);
+  var matchedReturnQty = (Array.isArray(itemReturn) ? itemReturn : []).flatMap(ir => ((ir === null || ir === void 0 ? void 0 : ir.itemsQtyArray) || []).filter(it => matcher(it, row))).reduce((s, it) => s + safeNum(it.newItemOut), 0);
+  var netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : safeNum(row.itemOut);
+
+  // 3. Canonical Unit Cost Resolution Order:
+  //    (1) Linked Item Purchase billed rate (USD) if finite and > 0
+  //    (2) PUR- row UNIT PRICE (itemCost > 0, or implied totalCost / itemQty > 0)
+  //    (3) Catalog itemCostPrice (USD) if > 0
+  var prItemCost = safeNum(row.itemCost);
+  var prQty = safeNum(row.itemQty);
+  var prTotalNeedStored = safeNum(row.totalCost);
+  var impliedNeedUnitPrice = prQty > 0 && prTotalNeedStored > 0 ? prTotalNeedStored / prQty : 0;
+  var catalogCostUSD = safeNum(catalogItem === null || catalogItem === void 0 ? void 0 : catalogItem.itemCostPrice);
+  var unitCost = 0;
+  var costSource = 'none';
+  var isEstimated = false;
+  var costSourceTooltip = '';
+  if (totalBoughtQty > 0 && totalBoughtCost > 0) {
+    unitCost = totalBoughtCost / totalBoughtQty;
+    costSource = 'billed';
+    isEstimated = false;
+    costSourceTooltip = "Billed Item Purchase rate ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (prItemCost > 0) {
+    unitCost = prItemCost;
+    costSource = 'pr_unit_price';
+    isEstimated = hasZeroBilledPurchase;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback Purchase Request unit price ($".concat(round2(unitCost).toFixed(2), ")") : "Purchase Request unit price ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (impliedNeedUnitPrice > 0) {
+    unitCost = impliedNeedUnitPrice;
+    costSource = 'pr_need_fallback';
+    isEstimated = true;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback Purchase Request need price ($".concat(round2(unitCost).toFixed(2), ")") : "Estimated from Purchase Request Total-Need ($".concat(round2(unitCost).toFixed(2), ")");
+  } else if (catalogCostUSD > 0) {
+    unitCost = catalogCostUSD;
+    costSource = 'catalog_fallback';
+    isEstimated = true;
+    costSourceTooltip = hasZeroBilledPurchase ? "Item Purchase billed at $0.00 \u2014 using fallback catalog cost ($".concat(round2(unitCost).toFixed(2), ")") : "Estimated from catalog cost price ($".concat(round2(unitCost).toFixed(2), ")");
+  }
+
+  // 4. Total Need & Total Buy
+  var rawNeedFromQty = prQty > 0 && prItemCost > 0 ? round2(prQty * prItemCost) : 0;
+  var totalNeed = rawNeedFromQty > 0 ? rawNeedFromQty : prTotalNeedStored > 0 ? round2(prTotalNeedStored) : round2(prQty * unitCost);
+  var buyQty = totalBoughtQty > 0 ? totalBoughtQty : safeNum(row.itemBuy);
+  var totalBuy = totalBoughtCost > 0 ? round2(totalBoughtCost) : safeNum(row.totalGenerale) > 0 ? round2(row.totalGenerale) : hasZeroBilledPurchase ? 0 : round2(buyQty * prItemCost);
+
+  // 5. Canonical Line Total Cost (I-OUT / actual used qty for catalog items; qty/need cost for empty-box items)
+  var totalCostOut = 0;
+  if (isEmptyBoxItem(row)) {
+    var qtyCost = round2(prQty * unitCost);
+    if (qtyCost > 0) {
+      totalCostOut = qtyCost;
+    } else if (prTotalNeedStored > 0) {
+      totalCostOut = round2(prTotalNeedStored);
+    } else if (totalBuy > 0) {
+      totalCostOut = round2(totalBuy);
+    } else if (netOutQty > 0 && unitCost > 0) {
+      totalCostOut = round2(netOutQty * unitCost);
+    }
+  } else {
+    totalCostOut = round2(netOutQty * unitCost);
+  }
+  return {
+    isHeader: false,
+    unitCost: round2(unitCost),
+    rawUnitCost: unitCost,
+    costSource,
+    isEstimated,
+    costSourceTooltip,
+    totalNeed,
+    buyQty,
+    totalBuy,
+    netOutQty,
+    totalCostOut
+  };
+}
+
+/**
+ * Canonical Purchase Order subtotal calculator (strictly sums computeProjectLineCost over visible items).
+ */
+function computePurchaseOrderTotals(poRow) {
+  var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var visibleItems = ((poRow === null || poRow === void 0 ? void 0 : poRow.items) || []).filter(Item => safeNum(Item.itemQty) >= 0 || safeNum(Item.itemBuy) > 0 || safeNum(Item.itemOut) > 0 || Boolean(Item.newDescription && String(Item.newDescription).trim() !== ''));
+  var poTotalNeed = 0;
+  var poTotalBuy = 0;
+  var poTotalCostOut = 0;
+  var estimatedRowCount = 0;
+  visibleItems.forEach(Item => {
+    var line = computeProjectLineCost(Item, context);
+    if (line.isHeader) return;
+    poTotalNeed += line.totalNeed;
+    poTotalBuy += line.totalBuy;
+    poTotalCostOut += line.totalCostOut;
+    if (line.isEstimated && line.totalCostOut > 0) estimatedRowCount += 1;
+  });
+  return {
+    poTotalNeed: round2(poTotalNeed > 0 ? poTotalNeed : safeNum(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount1)),
+    poTotalBuy: round2(poTotalBuy > 0 ? poTotalBuy : safeNum(poRow === null || poRow === void 0 ? void 0 : poRow.purchaseAmount2)),
+    poTotalCostOut: round2(poTotalCostOut),
+    estimatedRowCount
+  };
+}
+
+/**
+ * Canonical Project Consolidated Materials Total-Cost.
+ * Guaranteed 1-to-1 parity ($0.00 variance) with the sum of all linked PUR- table subtotals.
+ */
+function computeProjectConsolidatedMaterialsCost() {
+  var purchaseList = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+  var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  if (!Array.isArray(purchaseList) || purchaseList.length === 0) return 0;
+  var total = purchaseList.reduce((sum, po) => {
+    var poSub = computePurchaseOrderTotals(po, context);
+    return sum + poSub.poTotalCostOut;
+  }, 0);
+  return round2(total);
+}
 
 /***/ }
 

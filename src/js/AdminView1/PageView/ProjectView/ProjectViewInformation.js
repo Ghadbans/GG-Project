@@ -14,6 +14,11 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { Collapse, MenuItem, Grid, IconButton, Table, TableBody, TableCell, TableRow, TableHead, Paper, TableContainer, TextField, FormControl, InputLabel, Select, Typography, Autocomplete, styled, Modal, Backdrop, Fade, Box, OutlinedInput, InputAdornment, Checkbox, FormControlLabel, LinearProgress, Stepper, Step, StepLabel, Button, Accordion, AccordionSummary, AccordionDetails, Card, CardContent, Tabs, Tab, Menu, Divider, Chip } from '@mui/material'
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import AssignProjectTechniciansDialog from './AssignProjectTechniciansDialog';
+import {
+  computeProjectLineCost,
+  computePurchaseOrderTotals,
+  computeProjectConsolidatedMaterialsCost,
+} from '../../../utils/projectCostingUtils';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { useNavigate, NavLink, useParams, Link, useOutletContext } from 'react-router-dom';
@@ -660,189 +665,22 @@ const isItemMatch = (item1, item2) => {
   const [notification, setNotification] = useState([]);
   const [advances, setAdvances] = useState([]);
 
-  // Rule 162 & Rule 190: Project-level canonical material cost rollup directly from (Item Out - Item Return)
-  // per catalog item + direct non-stock/service Item Purchase lines (eliminates multi-PR double-counting,
-  // includes ad-hoc outs, and isolates multi-variant / Services rows sharing one catalog _id by idRow/description).
-  const totalGeneralOutCost = useMemo(() => {
-    const costByKey = new Map();
-    const round2 = (v) => Math.round(((Number(v) || 0) + Number.EPSILON) * 100) / 100;
+  // Rule 254: Canonical Project Costing Engine — Single Source of Truth across PUR- rows,
+  // PROJECT CONSOLIDATED SUMMARY, OVERVIEW tab, Print, and Excel (guarantees $0.00 variance).
+  const costingContext = useMemo(() => ({
+    itemPurchase,
+    itemOut,
+    itemReturn,
+    itemMap,
+    matcher: isItemMatch,
+  }), [itemPurchase, itemOut, itemReturn, itemMap]);
 
-    // Identify catalog _ids that appear across multiple distinct PR rows (different cost/description)
-    // or belong to Services so each subcontracted/custom line keeps its own unit cost & quantity bucket.
-    const prRowsByCatalogId = new Map();
-    (items || []).forEach((row) => {
-      const id = row?.itemName && typeof row.itemName === 'object' ? String(row.itemName._id || '').trim() : '';
-      if (!id || id.length !== 24) return;
-      if (!prRowsByCatalogId.has(id)) prRowsByCatalogId.set(id, []);
-      prRowsByCatalogId.get(id).push(row);
-    });
+  const computePurchaseCardSubtotals = (poRow) => computePurchaseOrderTotals(poRow, costingContext);
 
-    const multiVariantIds = new Set();
-    prRowsByCatalogId.forEach((rows, id) => {
-      const catItem = itemMap[id];
-      const isService = String(catItem?.typeItem || '').trim().toLowerCase() === 'services';
-      if (isService) {
-        multiVariantIds.add(id);
-        return;
-      }
-      if (rows.length > 1) {
-        const distinctCosts = new Set(rows.map((r) => round2(parseFloat(r?.itemCost) || 0)));
-        const distinctDescs = new Set(rows.map((r) => cleanStr(r?.itemDescription || r?.newDescription || '')).filter(Boolean));
-        if (distinctCosts.size > 1 || distinctDescs.size > 1) {
-          multiVariantIds.add(id);
-        }
-      }
-    });
-
-    const getKey = (entry) => {
-      const id = entry?.itemName && typeof entry.itemName === 'object' ? String(entry.itemName._id || '').trim() : '';
-      if (id && id.length === 24) {
-        if (multiVariantIds.has(id)) {
-          const candidatePrRows = prRowsByCatalogId.get(id) || [];
-          const matchedPr = candidatePrRows.find((prRow) => isItemMatch(entry, prRow));
-          if (matchedPr) {
-            const prRowKey = String(matchedPr.idRow || '').trim() || cleanStr(matchedPr.itemDescription || matchedPr.newDescription || '');
-            if (prRowKey) return `id:${id}|row:${prRowKey}`;
-          }
-          const entryRowKey = String(entry?.idRow || '').trim();
-          const entryDescKey = cleanStr(entry?.itemDescription || entry?.newDescription || '');
-          if (entryDescKey) return `id:${id}|ds:${entryDescKey}`;
-          if (entryRowKey) return `id:${id}|row:${entryRowKey}`;
-        }
-        return `id:${id}`;
-      }
-      const nm = cleanStr(typeof entry?.itemName === 'string' ? entry.itemName : (entry?.itemName?.itemName || ''));
-      if (nm && nm !== 'empty') return `nm:${nm}`;
-      const ds = cleanStr(entry?.itemDescription || entry?.newDescription || '');
-      return ds ? `ds:${ds}` : '';
-    };
-
-    // Index unit cost from PR items and Item catalog
-    const unitCostByKey = new Map();
-    (items || []).forEach((row) => {
-      const k = getKey(row);
-      const c = parseFloat(row?.itemCost) || 0;
-      if (k && c > 0 && !unitCostByKey.has(k)) unitCostByKey.set(k, c);
-    });
-
-    const hasProjectOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
-    if (hasProjectOutMovements) {
-      const netQtyByKey = new Map();
-      (itemOut || []).forEach((io) => {
-        (io.itemsQtyArray || []).forEach((it) => {
-          const k = getKey(it);
-          const q = parseFloat(it?.newItemOut || 0);
-          if (!k || !(q > 0)) return;
-          netQtyByKey.set(k, (netQtyByKey.get(k) || 0) + q);
-          const c = parseFloat(it?.itemCost || 0);
-          if (c > 0 && !unitCostByKey.has(k)) unitCostByKey.set(k, c);
-        });
-      });
-      (itemReturn || []).forEach((ir) => {
-        (ir.itemsQtyArray || []).forEach((it) => {
-          const k = getKey(it);
-          const q = parseFloat(it?.newItemOut || 0);
-          if (!k || !(q > 0)) return;
-          netQtyByKey.set(k, (netQtyByKey.get(k) || 0) - q);
-        });
-      });
-      // Add direct Item Purchase unit costs as fallback and count service/ad-hoc purchases not in Item Out
-      const purchaseTotalByKey = new Map();
-      const purchaseQtyByKey = new Map();
-      (itemPurchase || []).forEach((ip) => {
-        (ip.itemsQtyArray || ip.items || []).forEach((it) => {
-          const k = getKey(it);
-          const q = parseFloat(it?.newItemOut || it?.itemQty || 0);
-          const tot = parseFloat(it?.totalAmount || it?.totalAmountUSD || (q * (parseFloat(it?.itemRate || it?.cost || 0))) || 0);
-          if (!k) return;
-          purchaseTotalByKey.set(k, (purchaseTotalByKey.get(k) || 0) + tot);
-          purchaseQtyByKey.set(k, (purchaseQtyByKey.get(k) || 0) + q);
-          if (q > 0 && tot > 0 && !unitCostByKey.has(k)) {
-            unitCostByKey.set(k, tot / q);
-          }
-        });
-      });
-
-      let total = 0;
-      netQtyByKey.forEach((rawQty, k) => {
-        const netQ = Math.max(0, rawQty);
-        if (netQ > 0) {
-          const uCost = unitCostByKey.get(k) || 0;
-          total += round2(netQ * uCost);
-          costByKey.set(k, true);
-        }
-      });
-      // Include direct service / non-stock Item Purchases that never go through Item Out
-      purchaseTotalByKey.forEach((tot, k) => {
-        if (!costByKey.has(k) && tot > 0 && !k.startsWith('id:')) {
-          total += round2(tot);
-        }
-      });
-      return round2(total);
-    }
-
-    // Legacy fallback when project has no Item Out/Return docs yet
-    return round2((items || []).reduce((sum, row) => {
-      const legacyOut = parseFloat(row?.itemOut) || 0;
-      const uCost = parseFloat(row?.itemCost) || 0;
-      const tBuy = parseFloat(row?.totalGenerale) || 0;
-      return sum + round2(getRowCostOut(row, legacyOut, tBuy, uCost) || 0);
-    }, 0));
-  }, [items, itemOut, itemReturn, itemPurchase, itemMap]);
-
-  // Rule 179: Per-Purchase-Order subtotal helper (strictly that PO's own items: Total-Need, Total-Buy, Total-Cost)
-  const computePurchaseCardSubtotals = (poRow) => {
-    const visibleItems = (poRow?.items || []).filter(
-      (Item) =>
-        parseFloat(Item.itemQty) >= 0 ||
-        parseFloat(Item.itemBuy) > 0 ||
-        parseFloat(Item.itemOut) > 0 ||
-        Boolean(Item.newDescription && String(Item.newDescription).trim() !== '')
-    );
-    const hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
-    let poTotalNeed = 0;
-    let poTotalBuy = 0;
-    let poTotalCostOut = 0;
-
-    visibleItems.forEach((Item) => {
-      const isSectionHeader = Boolean(
-        Item.newDescription &&
-        String(Item.newDescription).trim() !== '' &&
-        (!Item.itemName || (typeof Item.itemName === 'string' ? Item.itemName.trim() === '' : !Item.itemName._id && !Item.itemName.itemName))
-      );
-      if (isSectionHeader) return;
-
-      poTotalNeed += Number((parseFloat(Item.itemQty || 0) * parseFloat(Item.itemCost || 0)) || Item.totalCost || 0);
-
-      const matchedPurchases = (itemPurchase || []).flatMap((ip) =>
-        (ip.itemsQtyArray || ip.items || [])
-          .filter((it) => isItemMatch(it, Item))
-          .map((it) => ({
-            qty: parseFloat(it.newItemOut || it.itemQty || 0),
-            total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
-          }))
-      );
-      const totalBoughtQty = matchedPurchases.reduce((s, p) => s + p.qty, 0);
-      const totalBoughtCost = matchedPurchases.reduce((s, p) => s + p.total, 0);
-      const buyQty = totalBoughtQty > 0 ? totalBoughtQty : (parseFloat(Item.itemBuy) || 0);
-      const totalBuy = totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(Item.totalGenerale) || (buyQty * (parseFloat(Item.itemCost) || 0)));
-      poTotalBuy += totalBuy;
-
-      const matchedOutQty = (itemOut || []).flatMap((io) => (io.itemsQtyArray || []).filter((it) => isItemMatch(it, Item)))
-        .reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
-      const matchedReturnQty = (itemReturn || []).flatMap((ir) => (ir.itemsQtyArray || []).filter((it) => isItemMatch(it, Item)))
-        .reduce((s, it) => s + parseFloat(it.newItemOut || 0), 0);
-      const netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : (parseFloat(Item.itemOut) || 0);
-      const unitCost = parseFloat(Item.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
-      poTotalCostOut += Math.round((((getRowCostOut(Item, netOutQty, totalBuy, unitCost) || 0) + Number.EPSILON)) * 100) / 100;
-    });
-
-    return {
-      poTotalNeed: poTotalNeed > 0 ? poTotalNeed : (parseFloat(poRow?.purchaseAmount1) || 0),
-      poTotalBuy: poTotalBuy > 0 ? poTotalBuy : (parseFloat(poRow?.purchaseAmount2) || 0),
-      poTotalCostOut: Math.round((poTotalCostOut + Number.EPSILON) * 100) / 100
-    };
-  };
+  const totalGeneralOutCost = useMemo(
+    () => computeProjectConsolidatedMaterialsCost(purchaseInfo, costingContext),
+    [purchaseInfo, costingContext]
+  );
 
   const newOutR = [...itemPurchase, ...itemOut, ...itemReturn];
 
@@ -930,13 +768,18 @@ const isItemMatch = (item1, item2) => {
       )
       if (existingItem > -1) {
         updatedPurchase.items[existingItem].itemBuy = row2.total
-        // Update costs and rates for manual items if available from actual purchases
+        // Rule 254: Only overwrite itemCost/itemRate when actual purchase cost > 0 (never wipe existing unit price with $0.00 legacy bills)
         if (!row2.Id) {
-          updatedPurchase.items[existingItem].itemCost = row2.cost;
-          updatedPurchase.items[existingItem].itemRate = row2.rate;
-          updatedPurchase.items[existingItem].totalAmount = Math.round((row2.rate * updatedPurchase.items[existingItem].itemQty) * 100) / 100;
-          updatedPurchase.items[existingItem].itemAmount = updatedPurchase.items[existingItem].totalAmount; // Simplified, assuming no discount change
-          updatedPurchase.items[existingItem].totalGenerale = Math.round((row2.cost * row2.total) * 100) / 100;
+          if (Number(row2.cost) > 0) {
+            updatedPurchase.items[existingItem].itemCost = row2.cost;
+          }
+          if (Number(row2.rate) > 0) {
+            updatedPurchase.items[existingItem].itemRate = row2.rate;
+            updatedPurchase.items[existingItem].totalAmount = Math.round((row2.rate * updatedPurchase.items[existingItem].itemQty) * 100) / 100;
+            updatedPurchase.items[existingItem].itemAmount = updatedPurchase.items[existingItem].totalAmount;
+          }
+          const effectiveCost = Number(row2.cost) > 0 ? Number(row2.cost) : (parseFloat(updatedPurchase.items[existingItem].itemCost) || 0);
+          updatedPurchase.items[existingItem].totalGenerale = Math.round((effectiveCost * row2.total) * 100) / 100;
         }
       } else {
         const itemDetails = itemMap[row2.Id]
@@ -1290,29 +1133,33 @@ const isItemMatch = (item1, item2) => {
     purchaseDate: dayjs(row.purchaseDate).format('DD/MM/YYYY'),
   }))
   const data5 = items.map((Item, i) => {
+    const line = computeProjectLineCost(Item, costingContext);
     return ({
       no: i + 1,
       item: Item.itemName?.itemName || (typeof Item.itemName === 'string' ? Item.itemName : ''),
       itemDescription: Item.itemDescription,
       itemQty: Item.itemQty,
-      itemCost: '$' + Item.itemCost,
-      totalCost: '$' + Item.totalCost,
-      itemBuy: Item.itemBuy,
-      totalGenerale: '$' + Item.totalGenerale,
-      itemOut: Item.itemOut,
-      totalCost1: '$' + parseFloat(Item.itemOut * Item.itemCost).toFixed(2),
+      itemCost: '$' + line.unitCost.toFixed(2) + (line.isEstimated && line.unitCost > 0 ? ' (Est.)' : ''),
+      totalCost: '$' + line.totalNeed.toFixed(2),
+      itemBuy: line.buyQty,
+      totalGenerale: '$' + line.totalBuy.toFixed(2),
+      itemOut: line.netOutQty,
+      totalCost1: '$' + line.totalCostOut.toFixed(2),
     })
   })
-  const data7 = purchase.map((row) => ({
-    no: '',
-    no1: 'SubTotal',
-    description: '',
-    laborQty: '',
-    adjustmentNumber: '',
-    purchaseAmount1: '$' + row.purchaseAmount1,
-    purchaseAmount2: '$' + row.purchaseAmount2,
-    purchaseAmount3: '$' + totalGeneralOutCost,
-  }))
+  const data7 = purchase.map((row) => {
+    const poSub = computePurchaseCardSubtotals(row);
+    return ({
+      no: '',
+      no1: 'SubTotal',
+      description: '',
+      laborQty: '',
+      adjustmentNumber: '',
+      purchaseAmount1: '$' + poSub.poTotalNeed.toFixed(2),
+      purchaseAmount2: '$' + poSub.poTotalBuy.toFixed(2),
+      purchaseAmount3: '$' + totalGeneralOutCost.toFixed(2),
+    });
+  })
 
   const data8 = expensesInfo.map((Item, i) => {
     return ({
@@ -1523,27 +1370,8 @@ const isItemMatch = (item1, item2) => {
       );
     }
 
-    const matchedPurchases = (itemPurchase || []).flatMap(ip => 
-      (ip.itemsQtyArray || ip.items || []).filter(it => isItemMatch(it, row)).map(it => ({
-        qty: parseFloat(it.newItemOut || it.itemQty || 0),
-        total: parseFloat(it.totalAmount || it.totalAmountUSD || (parseFloat(it.newItemOut || it.itemQty || 0) * (parseFloat(it.itemRate || it.cost || 0))) || 0)
-      }))
-    );
-    const totalBoughtQty = matchedPurchases.reduce((sum, p) => sum + p.qty, 0);
-    const totalBoughtCost = matchedPurchases.reduce((sum, p) => sum + p.total, 0);
-
-    const buyQty = totalBoughtQty > 0 ? totalBoughtQty : (parseFloat(row.itemBuy) || 0);
-    const totalBuy = totalBoughtCost > 0 ? totalBoughtCost : (parseFloat(row.totalGenerale) || (buyQty * (parseFloat(row.itemCost) || 0)));
-
-    const matchedOutQty = (itemOut || []).flatMap(io => (io.itemsQtyArray || []).filter(it => isItemMatch(it, row)))
-      .reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-    const matchedReturnQty = (itemReturn || []).flatMap(ir => (ir.itemsQtyArray || []).filter(it => isItemMatch(it, row)))
-      .reduce((sum, it) => sum + parseFloat(it.newItemOut || 0), 0);
-    const hasOutMovements = (itemOut || []).length > 0 || (itemReturn || []).length > 0;
-    const netOutQty = hasOutMovements ? Math.max(0, matchedOutQty - matchedReturnQty) : (parseFloat(row.itemOut) || 0);
-
-    const unitCost = parseFloat(row.itemCost) || (buyQty > 0 ? totalBuy / buyQty : 0);
-    const totalCostOut = getRowCostOut(row, netOutQty, totalBuy, unitCost);
+    const line = computeProjectLineCost(row, costingContext);
+    const { buyQty, totalBuy, netOutQty, unitCost, totalNeed, totalCostOut, isEstimated, costSourceTooltip } = line;
 
     return (
       <React.Fragment>
@@ -1557,12 +1385,26 @@ const isItemMatch = (item1, item2) => {
             <span>{row.itemDescription} {relatedUnit?.itemBrand ? `( ${String(relatedUnit.itemBrand).toUpperCase()} )` : ''} </span>
           </td>
           <td style={{ border: '1px solid #DDD' }} align="left">{row.itemQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</td>
-          <td style={{ border: '1px solid #DDD' }} align="left">{row.itemCost}</td>
-          <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{ Number((parseFloat(row.itemQty || 0) * parseFloat(row.itemCost || 0)) || row.totalCost || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }</span></td>
+          <td style={{ border: '1px solid #DDD' }} align="left">
+            <span>{unitCost}</span>
+            {isEstimated && unitCost > 0 && (
+              <Tooltip title={costSourceTooltip || 'Fallback unit price'}>
+                <span style={{ marginLeft: '4px', padding: '1px 4px', borderRadius: '3px', backgroundColor: '#fef3c7', color: '#92400e', fontSize: '10px', fontWeight: 700, cursor: 'help' }}>Est.</span>
+              </Tooltip>
+            )}
+          </td>
+          <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{ Number(totalNeed || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }</span></td>
           <td style={{ border: '1px solid #DDD' }} align="left">{buyQty}</td>
           <td style={{ border: '1px solid #DDD' }} align="left"><span>$</span><span>{ Number(totalBuy || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }</span></td>
           <td style={{ border: '1px solid #DDD' }} align="left"><span>{netOutQty} {relatedUnit?.unit ? String(relatedUnit.unit).toUpperCase() : ''}</span></td>
-          <td style={{ border: '1px solid #DDD' }} align="left"><span>{ Number(totalCostOut || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }</span></td>
+          <td style={{ border: '1px solid #DDD' }} align="left">
+            <span>{ Number(totalCostOut || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') }</span>
+            {isEstimated && totalCostOut > 0 && (
+              <Tooltip title={costSourceTooltip || 'Fallback unit price'}>
+                <span style={{ marginLeft: '4px', padding: '1px 4px', borderRadius: '3px', backgroundColor: '#fef3c7', color: '#92400e', fontSize: '10px', fontWeight: 700, cursor: 'help' }}>Est.</span>
+              </Tooltip>
+            )}
+          </td>
         </tr>
         {matchingMovements.length > 0 && (
           <tr>

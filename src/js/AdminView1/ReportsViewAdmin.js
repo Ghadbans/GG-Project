@@ -17,6 +17,7 @@ import MuiDrawer from '@mui/material/Drawer';
 import { useDispatch, useSelector } from "react-redux";
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
+import { computePurchaseOrderTotals } from '../utils/projectCostingUtils';
 import { ENDPOINT_URL } from '../apiConfig';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
@@ -349,9 +350,15 @@ function ReportsViewAdmin() {
           if (!expensesByProjectId.has(pid)) expensesByProjectId.set(pid, []);
           expensesByProjectId.get(pid).push(e);
         }
+        const rawItemsList = resItems.data?.data || [];
+        const catalogItemMap = {};
+        rawItemsList.forEach(it => {
+          if (it && it._id) catalogItemMap[String(it._id)] = it;
+        });
         const rawPurchases = (resPurchases.data?.data || []).map(row => ({
           ...row,
-          infoCost: (row.items || []).reduce((sum, it) => sum + ((parseFloat(it?.itemOut) || 0) * (parseFloat(it?.itemCost) || 0)), 0),
+          // Rule 254: Canonical project costing (billed IP USD -> PR UNIT PRICE -> catalog itemCostPrice)
+          infoCost: computePurchaseOrderTotals(row, { itemMap: catalogItemMap }).poTotalCostOut,
           RelatedInvoice: invoiceByRef2.get(String(row._id))
         }));
         const purchasesByProjectId = new Map();

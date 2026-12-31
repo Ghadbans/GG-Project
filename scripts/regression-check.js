@@ -689,10 +689,11 @@ async function runTests() {
   // 2p. Project Costing, Maintenance Privacy & Parts Catalog (Rule 162 / v3.7.66)
   console.log('\n[Group 2p: Project Costing, Maintenance Privacy & Parts Catalog (Rule 162)]');
   const projViewSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+  const projCostSrc162 = fs.readFileSync(path.join(__dirname, '../src/js/utils/projectCostingUtils.js'), 'utf8');
   assert(
     projViewSrc162.includes('if (rowId1 && rowId2 && rowId1 === rowId2)') &&
     projViewSrc162.includes('const totalInvoicedRevenue = invoice.reduce') &&
-    projViewSrc162.includes('netQtyByKey'),
+    (projViewSrc162.includes('netQtyByKey') || projCostSrc162.includes('matchedOutQty - matchedReturnQty')),
     'ProjectViewInformation fixes isItemMatch UUID fallthrough, project-level (Item Out - Item Return) costing, and unified multi-invoice Net Profit'
   );
   const projSchemaSrc162 = fs.readFileSync(path.join(__dirname, '../server/model/projectSchema.js'), 'utf8');
@@ -3127,12 +3128,15 @@ async function runTests() {
       'utf8'
     );
 
-    // 1. Source-level assertions
+    // 1. Source-level assertions (Rule 254: consolidated into canonical projectCostingUtils.js with per-row idRow isolation & EPSILON rounding)
+    const projCostSrc190 = fs.readFileSync(
+      path.join(__dirname, '../src/js/utils/projectCostingUtils.js'),
+      'utf8'
+    );
     assert(
-      projViewSrc190.includes('multiVariantIds') &&
-      projViewSrc190.includes('id:${id}|row:${prRowKey}') &&
-      projViewSrc190.includes('id:${id}|ds:${entryDescKey}') &&
-      projViewSrc190.includes('Number.EPSILON'),
+      projViewSrc190.includes('computeProjectConsolidatedMaterialsCost') &&
+      projCostSrc190.includes('Number.EPSILON') &&
+      projCostSrc190.includes('computeProjectLineCost'),
       'ProjectViewInformation.js isolates multi-variant / Services rows by idRow/description and applies consistent EPSILON rounding'
     );
     assert(
@@ -6351,6 +6355,61 @@ async function runTests() {
         reportsAdmin253.includes('p?.projectId'),
       'Inventory Movement, POS Analysis, Payroll Summary, and Project Info use canonical Returns, Refunds, Gross Payroll FC->USD, and projectId'
     );
+  }
+
+  // Group 2cy: Rule 254 — Canonical Project Costing Engine (1-to-1 Parity & $0.00 Item Purchase Fallback)
+  console.log('\n[Group 2cy: Rule 254 — Canonical Project Costing Engine & 1-to-1 Parity]');
+  {
+    const costSrc254 = fs.readFileSync(path.join(__dirname, '../src/js/utils/projectCostingUtils.js'), 'utf8');
+    const projView254 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/ProjectView/ProjectViewInformation.js'), 'utf8');
+    const purView254 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PurchasesView/PurchasesViewAdminAll.js'), 'utf8');
+    const repAdmin254 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportsViewAdmin.js'), 'utf8');
+
+    assert(
+      projView254.includes('computeProjectConsolidatedMaterialsCost(purchaseInfo, costingContext)') &&
+        projView254.includes('computePurchaseOrderTotals(poRow, costingContext)') &&
+        projView254.includes('computeProjectLineCost(row, costingContext)') &&
+        projView254.includes('Est.') &&
+        purView254.includes('computeProjectLineCost') &&
+        repAdmin254.includes('computePurchaseOrderTotals'),
+      'ProjectViewInformation, PurchasesViewAdminAll, and ReportsViewAdmin all share canonical projectCostingUtils'
+    );
+
+    // Evaluate projectCostingUtils directly via VM to verify exact math & 1-to-1 parity
+    const vm = require('vm');
+    const cjsCode = costSrc254.replace(/export\s+function\s+/g, 'function ') +
+      '\nmodule.exports = { computeProjectLineCost, computePurchaseOrderTotals, computeProjectConsolidatedMaterialsCost };';
+    const mod = { exports: {} };
+    vm.runInNewContext(cjsCode, { module: mod, exports: mod.exports });
+    const { computeProjectLineCost, computePurchaseOrderTotals, computeProjectConsolidatedMaterialsCost } = mod.exports;
+
+    // Case 1: Normal stock item (Row 1: 3 UNIT * $54.38 = $163.14)
+    const row1 = { idRow: 'r1', itemName: { _id: '507f1f77bcf86cd799439011', itemName: 'PVC PIPE 160MM' }, itemQty: 6, itemCost: 54.38, totalCost: 326.28, itemOut: 3 };
+    const r1Res = computeProjectLineCost(row1, {});
+    assert(r1Res.unitCost === 54.38 && r1Res.totalCostOut === 163.14 && !r1Res.isEstimated, `Row 1 normal stock = $163.14 (got ${r1Res.totalCostOut})`);
+
+    // Case 2: Legacy $0.00 Item Purchase (IP-03921) on Row 141 (1.5 DRUM * $110.00 fallback = $165.00, marked Est.)
+    const row141 = { idRow: 'r141', itemName: { _id: '507f1f77bcf86cd799439012', itemName: 'PAINT SILK MATT DARK 606 20L' }, itemQty: 1, itemCost: 0, totalCost: 110, itemOut: 1.5 };
+    const ip3921 = [{ itemsQtyArray: [{ idRow: 'r141', itemName: { _id: '507f1f77bcf86cd799439012' }, newItemOut: 1, totalAmount: 0, itemRate: 0 }] }];
+    const io141 = [{ itemsQtyArray: [{ idRow: 'r141', itemName: { _id: '507f1f77bcf86cd799439012' }, newItemOut: 1.5 }] }];
+    const r141Res = computeProjectLineCost(row141, { itemPurchase: ip3921, itemOut: io141 });
+    assert(
+      r141Res.unitCost === 110 && r141Res.totalCostOut === 165 && r141Res.isEstimated === true,
+      `Row 141 ($0.00 IP-03921) falls back to $110.00 -> $165.00 with Est. flag (got cost=${r141Res.unitCost}, total=${r141Res.totalCostOut}, est=${r141Res.isEstimated})`
+    );
+
+    // Case 3: Catalog fallback when both IP and PR unit price are 0
+    const rowCat = { idRow: 'rcat', itemName: { _id: '507f1f77bcf86cd799439013', itemName: 'CABLE' }, itemQty: 2, itemCost: 0, totalCost: 0, itemOut: 2 };
+    const rCatRes = computeProjectLineCost(rowCat, { itemMap: { '507f1f77bcf86cd799439013': { itemCostPrice: 25 } } });
+    assert(rCatRes.unitCost === 25 && rCatRes.totalCostOut === 50 && rCatRes.isEstimated === true, `Catalog fallback = $50.00 Est. (got ${rCatRes.totalCostOut})`);
+
+    // Case 4: Strict 1-to-1 ($0.00 variance) parity between sum of PO tables and Consolidated Materials Total-Cost
+    const po1 = { items: [row1, row141] };
+    const po2 = { items: [rowCat] };
+    const ctx = { itemPurchase: ip3921, itemOut: [{ itemsQtyArray: [{ idRow: 'r1', itemName: { _id: '507f1f77bcf86cd799439011' }, newItemOut: 3 }, { idRow: 'r141', itemName: { _id: '507f1f77bcf86cd799439012' }, newItemOut: 1.5 }, { idRow: 'rcat', itemName: { _id: '507f1f77bcf86cd799439013' }, newItemOut: 2 }] }], itemMap: { '507f1f77bcf86cd799439013': { itemCostPrice: 25 } } };
+    const sumPo = Math.round((computePurchaseOrderTotals(po1, ctx).poTotalCostOut + computePurchaseOrderTotals(po2, ctx).poTotalCostOut) * 100) / 100;
+    const consolidated = computeProjectConsolidatedMaterialsCost([po1, po2], ctx);
+    assert(Math.abs(sumPo - consolidated) < 0.005 && consolidated === 378.14, `1-to-1 Project Costing parity ($0.00 variance): sumPo=${sumPo}, consolidated=${consolidated}`);
   }
 
   let authToken = null;

@@ -8546,3 +8546,18 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - **POS Analysis (`POSAnalyticsReport.js`) & Payroll Summary (`PayRollReportInfo.js`)**: Synced POS Analysis to `selectedYear`, subtracted refunds/VAT via `computePosMetricsUSD`, eliminated `row.rate || 1` 2800x inflation; switched Payroll Summary to canonical `computeGrossPayrollUSD` (FC → USD via effective rate, preventing `NaN` and reconciling 1-to-1 with Dashboard `Payroll Expenses`).
 4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.152`, `versionCode 30852`)**:
    - Added `[Group 2cx: Rule 253]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.152` (`versionCode 30852`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.152.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.152.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 254 (v3.7.153 - Canonical Single-Source Project Costing Engine & 1-to-1 Multi-Project Parity):
+1. **Single Shared Project Costing Helper (`src/js/utils/projectCostingUtils.js`)**:
+   - Created `computeProjectLineCost()`, `computePurchaseOrderTotals()`, and `computeProjectConsolidatedMaterialsCost()` enforcing a strict unit-cost resolution order with zero falsy-zero bugs and consistent `FC → USD` conversion:
+     1. Linked `Item Purchase` billed rate (`USD`, converting `FC → USD` when needed) if finite and `> 0`.
+     2. Fallback to `PUR-` row `UNIT PRICE` (`itemCost > 0`, or implied `totalCost / itemQty > 0` for legacy `$0.00` bills like `IP-03921` on `P-000141` Row 141: `1.5 DRUM × $110.00 = $165.00`).
+     3. Fallback to catalog `itemCostPrice` (`USD`) if `> 0`.
+   - Tags fallback-priced rows with `isEstimated = true` and a descriptive tooltip rendered as a subtle amber **`Est.`** badge in the `UNIT PRICE` & `TOTAL-COST` columns (and `(Est.)` in Excel).
+2. **1-to-1 Parity Across All Project Surfaces (`ProjectViewInformation.js`, `PurchasesViewAdminAll.js`, `ReportsViewAdmin.js`)**:
+   - Replaced the divergent `totalGeneralOutCost` rollup in `ProjectViewInformation.js` (which caused the `+$931.20` discrepancy on `P-000141` / `PUR-00139`) with `computeProjectConsolidatedMaterialsCost(purchaseInfo, costingContext)`, guaranteeing **`$0.00` variance** between the sum of linked `PUR-` tables, `PROJECT CONSOLIDATED SUMMARY`, `OVERVIEW` tab, Print, and Excel.
+   - Guarded `IPU` sync in `ProjectViewInformation.js` so `$0.00` Item Purchase bills can never overwrite an existing positive `itemCost`.
+   - Wired `PurchasesViewAdminAll.js` and `ReportsViewAdmin.js` (`ProjectReportInfo`) to the exact same `projectCostingUtils.js` engine.
+3. **Verification, Version Sync & Multi-Platform Releases (`v3.7.153`, `versionCode 30853`)**:
+   - Added `[Group 2cy: Rule 254]` in `scripts/regression-check.js` testing Row 1 (`3 × $54.38 = $163.14`), Row 141 legacy `$0.00` `IP-03921` fallback (`1.5 × $110.00 = $165.00`, `Est.`), catalog fallback, and 1-to-1 multi-PO parity (`$0.00` variance); passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.153` (`versionCode 30853`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.153.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.153.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
