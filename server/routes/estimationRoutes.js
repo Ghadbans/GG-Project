@@ -49,6 +49,7 @@ let departmentSchema = require("../model/departmentSchema");
 let SupplierSchema = require("../model/suppliersSchema");
 let RateReturnSchema = require("../model/rateReturnSchema");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 
 const { object } = require("joi");
 const { default: mongoose } = require("mongoose");
@@ -456,6 +457,9 @@ Route.route("/estimation-Information").get(async (req, res) => {
 
 
 
+      const dateSearchConds = buildSearchDateConditions(['estimateDate', 'estimateExpDate'], trimmedSearch);
+      if (dateSearchConds.length > 0) orConditions.push(...dateSearchConds);
+
       if (query.$or) {
         query.$and = [{ $or: query.$or }, { $or: orConditions }];
         delete query.$or;
@@ -463,8 +467,29 @@ Route.route("/estimation-Information").get(async (req, res) => {
         query.$or = orConditions;
       }
     }
-    if (filterField && filterValue) {
-      query[filterField] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          estimateNumber: 'estimateNumber',
+          estimateName: 'estimateName',
+          customer: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          customerName: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          status: 'status',
+          estimateSubject: 'estimateSubject',
+          subject: 'estimateSubject',
+          dateField: 'estimateDate',
+          estimateDate: 'estimateDate',
+          date: 'estimateDate',
+          totalInvoice: 'totalInvoice',
+          subTotal: 'subTotal'
+        },
+        dateFields: ['dateField', 'estimateDate', 'date'],
+        numericFields: ['estimateNumber', 'totalInvoice', 'subTotal']
+      });
+      mergeQueryCondition(query, colCond);
     }
 
     const [itemI, totalItem, statusAggregation] = await Promise.all([

@@ -28,6 +28,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, LocalPrintshop, MailOutline, Print } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -209,6 +210,8 @@ function PurchaseOrderViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -255,7 +258,7 @@ function PurchaseOrderViewAdmin() {
   useEffect(() => {
     fetchItems(page, searchTerm, filterField, filterValue);
     fetchAndSaveData();
-  }, [page, searchTerm, filterField, filterValue]);
+  }, [page, searchTerm, filterField, filterValue, filterOperator]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage); // Update page state (convert to 0-based index)
@@ -272,11 +275,13 @@ function PurchaseOrderViewAdmin() {
     localStorage.setItem('HiddenColumnsPurchaseOrder', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
-    setFilterModel(newModel)
-
-
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
+    setFilterModel(newModel);
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterPurchaseOrderTst'));

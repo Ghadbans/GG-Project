@@ -637,6 +637,8 @@ Route.route("/payRoll-Information").get(async (req, res) => {
         if (regex.test(String(d.employeeDepartment || ''))) return true;
         if (regex.test(String(d.status || ''))) return true;
         if (regex.test(String(d.words || ''))) return true;
+        if (d.payDate && regex.test(new Date(d.payDate).toISOString().slice(0, 10))) return true;
+        if (d.month && regex.test(String(d.month))) return true;
         if (parsedPayNum !== null && !isNaN(parsedPayNum) && Number(d.payNumber) === parsedPayNum) return true;
         if (isNum) {
           const n = Number(trimmedSearch);
@@ -646,12 +648,17 @@ Route.route("/payRoll-Information").get(async (req, res) => {
       });
     }
 
-    // Apply column filter
+    // Apply column filter (supports date/month/text/numeric & operators)
     const fField = String(filterField || '').trim();
+    const fOp = String(req.query.filterOperator || 'contains').trim().toLowerCase();
     const fValue = String(filterValue || '').trim();
-    if (fField && fValue) {
+    if (fField && (fValue || fOp === 'isempty' || fOp === 'isnotempty')) {
       const escaped = fValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const fRegex = new RegExp(escaped, 'i');
+      const pat = fOp === 'equals' || fOp === '=' || fOp === 'is' ? `^${escaped}$`
+        : fOp === 'startswith' ? `^${escaped}`
+        : fOp === 'endswith' ? `${escaped}$`
+        : escaped;
+      const fRegex = new RegExp(pat, 'i');
       filtered = filtered.filter((d) => {
         if (fField === 'customer' || fField === 'employeeName') {
           const empStr = typeof d.employeeName === 'string'
@@ -661,6 +668,15 @@ Route.route("/payRoll-Information").get(async (req, res) => {
         }
         if (fField === 'status') return fRegex.test(String(d.status || ''));
         if (fField === 'employeeDepartment') return fRegex.test(String(d.employeeDepartment || ''));
+        if (fField === 'payDate' || fField === 'date' || fField === 'dataField' || fField === 'month') {
+          const dt = d.payDate ? new Date(d.payDate) : null;
+          const dmy = dt && !isNaN(dt.getTime())
+            ? `${String(dt.getUTCDate()).padStart(2, '0')}/${String(dt.getUTCMonth() + 1).padStart(2, '0')}/${dt.getUTCFullYear()}`
+            : '';
+          const ymd = dt && !isNaN(dt.getTime()) ? dt.toISOString().slice(0, 10) : '';
+          const monthStr = String(d.month || '');
+          return fRegex.test(dmy) || fRegex.test(ymd) || fRegex.test(monthStr);
+        }
         if (fField === 'payNumber') {
           const pm = fValue.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
           const num = pm ? Number(pm[1]) : Number(fValue);

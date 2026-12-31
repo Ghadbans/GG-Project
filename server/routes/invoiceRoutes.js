@@ -5,6 +5,7 @@ const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth"
 const { extractCustomerId, recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
 const { buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
 const { unlockQuotationIfOrphaned, unlockPurchaseIfOrphaned } = require("../utils/conversionUnlockUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -450,6 +451,9 @@ Route.route("/invoice-Information").get(async (req, res) => {
 
 
 
+      const dateSearchConds = buildSearchDateConditions(['invoiceDate', 'invoiceDueDate'], search);
+      if (dateSearchConds.length > 0) searchOr.push(...dateSearchConds);
+
       if (branchCondition) {
         query.$and = [branchCondition, { $or: searchOr }];
       } else {
@@ -458,8 +462,32 @@ Route.route("/invoice-Information").get(async (req, res) => {
     } else if (branchCondition) {
       query.$or = branchCondition.$or;
     }
-    if (filterField && filterValue) {
-      query[`items.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          invoiceNumber: 'invoiceNumber',
+          invoiceName: 'invoiceName',
+          customer: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          customerName: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          status: 'status',
+          invoiceSubject: 'invoiceSubject',
+          subject: 'invoiceSubject',
+          dateField: 'invoiceDate',
+          invoiceDate: 'invoiceDate',
+          date: 'invoiceDate',
+          invoiceDueDate: 'invoiceDueDate',
+          totalInvoice: 'totalInvoice',
+          total: 'total',
+          balanceDue: 'balanceDue',
+          subTotal: 'subTotal'
+        },
+        dateFields: ['dateField', 'invoiceDate', 'date', 'invoiceDueDate'],
+        numericFields: ['invoiceNumber', 'totalInvoice', 'total', 'balanceDue', 'subTotal']
+      });
+      mergeQueryCondition(query, colCond);
     }
 
     // Rule 237: Lightweight sidebar projection mode for fast All Invoice sidebar loading

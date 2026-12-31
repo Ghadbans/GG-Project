@@ -7,6 +7,7 @@ function branchFilter(req) {
   return branchId && branchId !== 'ALL' ? { branchId } : {};
 }
 const { authenticate } = require("../Middleware/auth");
+const { buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -304,12 +305,20 @@ Route.route("/Supplier-Information").get(async (req, res) => {
           : new RegExp(tokens[0] || '', 'i');
         query.$or = [{ supplierName: regex }, { storeName: regex }, { supplierCompany: regex }, { supplierEmail: regex }, { supplierPhone: regex }];
       }
-      if (filterField && filterValue) {
-        const allowedFields = new Set(['supplierName', 'storeName', 'supplierCompany', 'supplierEmail', 'supplierPhone']);
-        if (allowedFields.has(filterField)) {
-          const safeFilterVal = String(filterValue).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          query[filterField] = new RegExp(safeFilterVal, 'i');
-        }
+      if (filterField) {
+        const colCond = buildColumnFilterCondition({
+          filterField,
+          filterOperator: req.query.filterOperator,
+          filterValue,
+          fieldMap: {
+            supplierName: 'supplierName',
+            storeName: 'storeName',
+            supplierCompany: 'supplierCompany',
+            supplierEmail: 'supplierEmail',
+            supplierPhone: 'supplierPhone'
+          }
+        });
+        mergeQueryCondition(query, colCond);
       }
       const itemI = await SupplierSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
       const totalItem = await SupplierSchema.countDocuments(query);

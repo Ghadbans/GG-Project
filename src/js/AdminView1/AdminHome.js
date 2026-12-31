@@ -877,7 +877,7 @@ function AdminHome() {
   const vatCollectedPos = (posInvoice || []).reduce((sum, p) => {
     const posTax = Number(p.tax || 0);
     if (posTax <= 0) return sum;
-    const posRate = Number(p.rate || 1) || 1;
+    const posRate = Number(p.rate) > 10 ? Number(p.rate) : (Number(financialSummary?.exchangeRate) > 10 ? Number(financialSummary.exchangeRate) : 2800);
     return sum + (posTax / posRate);
   }, 0);
   const vatCollected = vatCollectedPayments + vatCollectedInvoices + vatCollectedPos;

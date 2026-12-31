@@ -164,10 +164,10 @@ function MobileDashboardContent() {
         const parsed = JSON.parse(local);
         const selectedBranch = localStorage.getItem('selectedBranch') || 'HQ';
         const branchRate = parsed.find(r => r.branchId === selectedBranch) || parsed.find(r => r.branchId === 'HQ') || parsed[0];
-        return branchRate?.rate || 1;
+        return Number(branchRate?.rate) > 10 ? Number(branchRate.rate) : 2800;
       }
     } catch (e) {}
-    return 1;
+    return 2800;
   });
 
   const [maintenanceStats, setMaintenanceStats] = useState({ open: 0, pending: 0, converted: 0 });

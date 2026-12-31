@@ -97187,6 +97187,7 @@ var moduleSearchStore = {
   moduleKey: null,
   searchTerm: '',
   filterField: '',
+  filterOperator: 'contains',
   filterValue: '',
   statusFilter: 'ALL',
   page: 0
@@ -97197,6 +97198,7 @@ function syncModuleRoute(pathname) {
     moduleSearchStore.moduleKey = nextModule;
     moduleSearchStore.searchTerm = '';
     moduleSearchStore.filterField = '';
+    moduleSearchStore.filterOperator = 'contains';
     moduleSearchStore.filterValue = '';
     moduleSearchStore.statusFilter = 'ALL';
     moduleSearchStore.page = 0;
@@ -97207,20 +97209,22 @@ function syncModuleRoute(pathname) {
 function clearModuleSearchStore() {
   moduleSearchStore.searchTerm = '';
   moduleSearchStore.filterField = '';
+  moduleSearchStore.filterOperator = 'contains';
   moduleSearchStore.filterValue = '';
   moduleSearchStore.statusFilter = 'ALL';
   moduleSearchStore.page = 0;
 }
 
 /**
- * Persists searchTerm, filterField, filterValue, statusFilter, and page while
+ * Persists searchTerm, filterField, filterOperator, filterValue, statusFilter, and page while
  * navigating within the same module, and automatically resets when switching modules.
  */
 function useModuleSearchState(moduleKey) {
-  var _defaults$searchTerm, _defaults$filterField, _defaults$filterValue, _defaults$statusFilte, _defaults$page;
+  var _defaults$searchTerm, _defaults$filterField, _defaults$filterOpera, _defaults$filterValue, _defaults$statusFilte, _defaults$page;
   var defaults = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   var defaultSearch = (_defaults$searchTerm = defaults.searchTerm) !== null && _defaults$searchTerm !== void 0 ? _defaults$searchTerm : '';
   var defaultFilterField = (_defaults$filterField = defaults.filterField) !== null && _defaults$filterField !== void 0 ? _defaults$filterField : '';
+  var defaultFilterOperator = (_defaults$filterOpera = defaults.filterOperator) !== null && _defaults$filterOpera !== void 0 ? _defaults$filterOpera : 'contains';
   var defaultFilterValue = (_defaults$filterValue = defaults.filterValue) !== null && _defaults$filterValue !== void 0 ? _defaults$filterValue : '';
   var defaultStatus = (_defaults$statusFilte = defaults.statusFilter) !== null && _defaults$statusFilte !== void 0 ? _defaults$statusFilte : 'ALL';
   var defaultPage = (_defaults$page = defaults.page) !== null && _defaults$page !== void 0 ? _defaults$page : 0;
@@ -97229,6 +97233,7 @@ function useModuleSearchState(moduleKey) {
     moduleSearchStore.moduleKey = moduleKey;
     moduleSearchStore.searchTerm = defaultSearch;
     moduleSearchStore.filterField = defaultFilterField;
+    moduleSearchStore.filterOperator = defaultFilterOperator;
     moduleSearchStore.filterValue = defaultFilterValue;
     moduleSearchStore.statusFilter = defaultStatus;
     moduleSearchStore.page = defaultPage;
@@ -97241,18 +97246,22 @@ function useModuleSearchState(moduleKey) {
     _useState4 = _slicedToArray(_useState3, 2),
     filterField = _useState4[0],
     _setFilterField = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.filterValue : defaultFilterValue),
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.filterOperator : defaultFilterOperator),
     _useState6 = _slicedToArray(_useState5, 2),
-    filterValue = _useState6[0],
-    _setFilterValue = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.statusFilter : defaultStatus),
+    filterOperator = _useState6[0],
+    _setFilterOperator = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.filterValue : defaultFilterValue),
     _useState8 = _slicedToArray(_useState7, 2),
-    statusFilter = _useState8[0],
-    _setStatusFilter = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.page : defaultPage),
+    filterValue = _useState8[0],
+    _setFilterValue = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.statusFilter : defaultStatus),
     _useState0 = _slicedToArray(_useState9, 2),
-    page = _useState0[0],
-    _setPage = _useState0[1];
+    statusFilter = _useState0[0],
+    _setStatusFilter = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isSameModule ? moduleSearchStore.page : defaultPage),
+    _useState10 = _slicedToArray(_useState1, 2),
+    page = _useState10[0],
+    _setPage = _useState10[1];
   var setSearchTerm = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(val => {
     _setSearchTerm(prev => {
       var next = typeof val === 'function' ? val(prev) : val;
@@ -97266,6 +97275,14 @@ function useModuleSearchState(moduleKey) {
       var next = typeof val === 'function' ? val(prev) : val;
       moduleSearchStore.moduleKey = moduleKey;
       moduleSearchStore.filterField = next;
+      return next;
+    });
+  }, [moduleKey]);
+  var setFilterOperator = (0,react__WEBPACK_IMPORTED_MODULE_0__.useCallback)(val => {
+    _setFilterOperator(prev => {
+      var next = typeof val === 'function' ? val(prev) : val;
+      moduleSearchStore.moduleKey = moduleKey;
+      moduleSearchStore.filterOperator = next;
       return next;
     });
   }, [moduleKey]);
@@ -97297,20 +97314,24 @@ function useModuleSearchState(moduleKey) {
     moduleSearchStore.moduleKey = moduleKey;
     moduleSearchStore.searchTerm = defaultSearch;
     moduleSearchStore.filterField = defaultFilterField;
+    moduleSearchStore.filterOperator = defaultFilterOperator;
     moduleSearchStore.filterValue = defaultFilterValue;
     moduleSearchStore.statusFilter = defaultStatus;
     moduleSearchStore.page = defaultPage;
     _setSearchTerm(defaultSearch);
     _setFilterField(defaultFilterField);
+    _setFilterOperator(defaultFilterOperator);
     _setFilterValue(defaultFilterValue);
     _setStatusFilter(defaultStatus);
     _setPage(defaultPage);
-  }, [moduleKey, defaultSearch, defaultFilterField, defaultFilterValue, defaultStatus, defaultPage]);
+  }, [moduleKey, defaultSearch, defaultFilterField, defaultFilterOperator, defaultFilterValue, defaultStatus, defaultPage]);
   return {
     searchTerm,
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     statusFilter,
@@ -128571,7 +128592,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.154"};
+module.exports = {"rE":"3.7.155"};
 
 /***/ }
 
@@ -128695,7 +128716,7 @@ module.exports = {"rE":"3.7.154"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"6802a3a122b417899937","327":"64da888bd34471a9dd39","441":"60121bf1fe67e21cd54a","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"54d83eee7cad0bf9d1ba","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4b661dc0394b9ed05d78","2495":"69cbaeb1aec40d1d8c88","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"708e1266ece91e6eadd1","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"c64c1473451f6fa223cd","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"c07d8118deb3e42aadaf","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"6fdddad51f91799b84dd","3818":"7b29f7366f55bf433505","3970":"371a94f3bdcb9b0c1c24","3976":"58fdeb0cf85d4ed43359","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"d00fb4cf2e4993f730f6","4444":"153632839ad96b962ad3","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5357":"a3576eaba99e4f404e2f","5391":"c9b869348f6d30b75ddf","5394":"97cb8138ed6881e3a25c","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"2954c9f021c209e979f3","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"345c9b4f964720682059","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7922":"bd06766805902b1453ff","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"5c8eb19005a3e512b9b5","327":"64da888bd34471a9dd39","441":"60121bf1fe67e21cd54a","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"ef8fdccdcd15601ad1e5","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1624":"196500e8119beb5f9dde","1645":"9060b728ae9bde2022e8","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"4bb8bbca77632a327ba0","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"fe8d194bb45a1f844cbe","2495":"69cbaeb1aec40d1d8c88","2529":"1b036ddd69d371ad20d2","2533":"4d00f900931f36f48df2","2572":"f17d1bb09e5fa4f6255e","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"708e1266ece91e6eadd1","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"c64c1473451f6fa223cd","2992":"71403ec3e72c30980908","3009":"a02df6a6cfb8c9658b34","3058":"e42812aff5a4dc40251a","3094":"3f85689d3e9ed69e3e33","3229":"4fb51fa3d4b972ba355b","3426":"c07d8118deb3e42aadaf","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"3a8a7345d55e817ef552","3818":"2e4d20936fee8912ccce","3970":"371a94f3bdcb9b0c1c24","3976":"58fdeb0cf85d4ed43359","4001":"cef2bc2934939b737045","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"a100bdb9bb2608a5ca32","4369":"d00fb4cf2e4993f730f6","4444":"9562fb03d1246c96d545","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"6be4e55ed8c4af7a4ea8","4841":"9c9dd25afd6fff17ab09","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5357":"a3576eaba99e4f404e2f","5391":"2a30e0dced749d15501f","5394":"c50da6c7a0029654a661","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"fafff8280986bcc15b5c","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"a40eca534bbaac48076a","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"5d1568675585c41401fa","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"fa92e9dda6ee4eb57fea","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"10380a3cfde9b865214f","7922":"bd06766805902b1453ff","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"432282105dc15457dd51","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"9457f8ef478af0e1f8d5","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"3f5dd4197bf59b0ea06e","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"4056db32094891581ae1"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -133756,10 +133777,10 @@ function MobileDashboardContent() {
           var parsed = JSON.parse(local);
           var selectedBranch = localStorage.getItem('selectedBranch') || 'HQ';
           var branchRate = parsed.find(r => r.branchId === selectedBranch) || parsed.find(r => r.branchId === 'HQ') || parsed[0];
-          return (branchRate === null || branchRate === void 0 ? void 0 : branchRate.rate) || 1;
+          return Number(branchRate === null || branchRate === void 0 ? void 0 : branchRate.rate) > 10 ? Number(branchRate.rate) : 2800;
         }
       } catch (e) {}
-      return 1;
+      return 2800;
     }),
     _useState10 = MobileDashboard_slicedToArray(_useState1, 2),
     systemRate = _useState10[0],
@@ -141229,7 +141250,7 @@ function AdminHome() {
   var vatCollectedPos = (posInvoice || []).reduce((sum, p) => {
     var posTax = Number(p.tax || 0);
     if (posTax <= 0) return sum;
-    var posRate = Number(p.rate || 1) || 1;
+    var posRate = Number(p.rate) > 10 ? Number(p.rate) : Number(financialSummary === null || financialSummary === void 0 ? void 0 : financialSummary.exchangeRate) > 10 ? Number(financialSummary.exchangeRate) : 2800;
     return sum + posTax / posRate;
   }, 0);
   var vatCollected = vatCollectedPayments + vatCollectedInvoices + vatCollectedPos;

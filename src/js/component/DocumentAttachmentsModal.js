@@ -31,6 +31,7 @@ import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../features/auth/authSlice';
 import { ENDPOINT_URL } from '../apiConfig';
 import AttachmentPreviewDialog from './AttachmentPreviewDialog';
+import { printAttachmentViaIframe } from '../utils/dataGridFilterUtils';
 
 export default function DocumentAttachmentsModal({
   open,
@@ -158,35 +159,21 @@ export default function DocumentAttachmentsModal({
     return URL.createObjectURL(res.data);
   };
 
-  // Direct print handler for item
+  // Direct print handler for item (Rule 256: null-safe hidden iframe for Electron & Web)
   const handleDirectPrint = async (att) => {
     try {
       const fileUrl = await fetchAttachmentBlobUrl(att._id, false);
       const contentType = (att.contentType || '').toLowerCase();
       const isPdf = contentType.includes('pdf') || (att.fileName || '').toLowerCase().endsWith('.pdf');
-
-      if (isPdf) {
-        const printWindow = window.open(fileUrl, '_blank');
-        if (printWindow) {
-          printWindow.addEventListener('load', () => {
-            printWindow.focus();
-            printWindow.print();
-          });
-        }
-      } else {
-        const printWindow = window.open('', '_blank');
-        if (printWindow) {
-          const doc = printWindow.document;
-          doc.title = att.fileName || 'Attachment';
-          const style = doc.createElement('style');
-          style.textContent = '@page { size: auto; margin: 10mm; } body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; } img { max-width: 100%; max-height: 100vh; object-fit: contain; }';
-          doc.head.appendChild(style);
-          const img = doc.createElement('img');
-          img.src = fileUrl;
-          img.onload = () => { printWindow.print(); printWindow.close(); URL.revokeObjectURL(fileUrl); };
-          doc.body.appendChild(img);
-        }
-      }
+      const isImage = !isPdf;
+      printAttachmentViaIframe({
+        fileUrl,
+        fileName: att.fileName || 'Attachment',
+        isPdf,
+        isImage,
+        onError: () => toast.error('Failed to print attachment'),
+        onCleanup: () => { try { URL.revokeObjectURL(fileUrl); } catch (_) {} }
+      });
     } catch (e) {
       toast.error('Failed to print attachment');
     }

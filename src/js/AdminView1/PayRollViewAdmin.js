@@ -29,6 +29,7 @@ import axios from 'axios';
 import { cachedGet, invalidateCache } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -198,6 +199,8 @@ function PayRollViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -287,6 +290,7 @@ function PayRollViewAdmin() {
         limit: String(limit),
         search: String(searchArg || '').trim(),
         filterField: String(fieldArg || '').trim(),
+        filterOperator: String(filterOperator || 'contains').trim(),
         filterValue: String(valueArg || '').trim(),
         periodMode: String(modeArg || 'all'),
         year: String(yearArg || ''),
@@ -313,7 +317,7 @@ function PayRollViewAdmin() {
 
   useEffect(() => {
     fetchItems(page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter);
-  }, [page, debouncedSearchTerm, filterField, filterValue, periodMode, selectedYear, selectedMonth, statusFilter]);
+  }, [page, debouncedSearchTerm, filterField, filterValue, filterOperator, periodMode, selectedYear, selectedMonth, statusFilter]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -531,20 +535,13 @@ function PayRollViewAdmin() {
     localStorage.setItem('HiddenColumnsPayRoll', JSON.stringify(newHidden))
   }
     const handleFilter = (newModel) => {
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
     setFilterModel(newModel);
-
-    if (newModel.quickFilterValues && newModel.quickFilterValues.length > 0) {
-      setSearchTerm(newModel.quickFilterValues.join(' '));
-    } else {
-      setSearchTerm('');
-    }
-    if (newModel.items && newModel.items.length > 0) {
-      setFilterField(newModel.items[0].field);
-      setFilterValue(newModel.items[0].value || '');
-    } else {
-      setFilterField('');
-      setFilterValue('');
-    }
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterPayRollTst'));

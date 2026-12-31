@@ -39,6 +39,7 @@ import MessageAdminView from './MessageAdminView';
 import NotificationVIewInfo from './NotificationVIewInfo';
 import { isNativeMobile, useIsMobile } from '../utils/isMobile';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import MobileCardList from '../component/MobileCardList';
 import { renderStatusBadge } from '../utils/formatUtils';
 
@@ -198,6 +199,8 @@ function InvoiceViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     statusFilter,
@@ -231,10 +234,10 @@ function InvoiceViewAdmin() {
     };
   }, [searchTerm]);
 
-  const fetchItems = async (page, searchTerm, filterField, filterValue, statusFilter) => {
+  const fetchItems = async (page, searchTerm, filterField, filterValue, statusFilter, filterOp = filterOperator) => {
     try {
       const statusParam = statusFilter && statusFilter !== 'ALL' ? `&status=${encodeURIComponent(statusFilter)}` : '';
-      const res = await axios.get(`${ENDPOINT_URL}/invoice-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent((searchTerm || '').trim())}&filterField=${encodeURIComponent((filterField || '').trim())}&filterValue=${encodeURIComponent((filterValue || '').trim())}${statusParam}`);
+      const res = await axios.get(`${ENDPOINT_URL}/invoice-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent((searchTerm || '').trim())}&filterField=${encodeURIComponent((filterField || '').trim())}&filterOperator=${encodeURIComponent((filterOp || 'contains').trim())}&filterValue=${encodeURIComponent((filterValue || '').trim())}${statusParam}`);
       const formatDate = res.data.itemI.map((row) => ({
         ...row,
         id: row._id,
@@ -285,7 +288,7 @@ function InvoiceViewAdmin() {
 
   useEffect(() => {
     fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
-  }, [page, debouncedSearchTerm, filterField, filterValue, statusFilter]);
+  }, [page, debouncedSearchTerm, filterField, filterValue, filterOperator, statusFilter]);
 
   const handleStatusClick = (statusKey) => {
     if (statusFilter.toLowerCase() === statusKey.toLowerCase() && statusKey !== 'ALL') {
@@ -1092,8 +1095,11 @@ function InvoiceViewAdmin() {
     localStorage.setItem('HiddenColumnsInvoice', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
     setFilterModel(newModel);
     setPage(0);
   }

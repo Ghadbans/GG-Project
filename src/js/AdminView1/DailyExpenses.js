@@ -27,6 +27,7 @@ import axios from 'axios';
 import { cachedGet, invalidateCache } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, DragIndicatorRounded, MailOutline } from '@mui/icons-material';
 import { useDispatch, useSelector } from "react-redux"
 import { logOut, selectCurrentUser, setUser } from '../features/auth/authSlice';
@@ -240,6 +241,8 @@ function DailyExpenses() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -248,9 +251,9 @@ function DailyExpenses() {
   const limit = 100;
   const [totalPage, SetTotalPage] = useState(0);
   const [totalItemCount, setTotalItemCount] = useState(0);
-  const fetchItems = async (page, searchTerm, filterField, filterValue) => {
+  const fetchItems = async (page, searchTerm, filterField, filterValue, filterOp = filterOperator) => {
     try {
-      const res = await axios.get(`${ENDPOINT_URL}/expense-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent(searchTerm.trim())}&filterField=${encodeURIComponent(filterField.trim())}&filterValue=${encodeURIComponent(filterValue.trim())}`);
+      const res = await axios.get(`${ENDPOINT_URL}/expense-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent(searchTerm.trim())}&filterField=${encodeURIComponent(filterField.trim())}&filterOperator=${encodeURIComponent((filterOp || 'contains').trim())}&filterValue=${encodeURIComponent(filterValue.trim())}`);
       const formatDate = res.data.itemI.map((item) => ({
         ...item,
         id: item._id,
@@ -288,7 +291,7 @@ function DailyExpenses() {
   useEffect(() => {
     fetchItems(page, searchTerm, filterField, filterValue);
     fetchAndSaveData();
-  }, [page, searchTerm, filterField, filterValue]);
+  }, [page, searchTerm, filterField, filterValue, filterOperator]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage); // Update page state (convert to 0-based index)
@@ -571,11 +574,13 @@ function DailyExpenses() {
     localStorage.setItem('HiddenColumnsDailyExpenses', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
     setPage(0);
-    setFilterModel(newModel)
-
+    setFilterModel(newModel);
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterDailyExpensesTst'));

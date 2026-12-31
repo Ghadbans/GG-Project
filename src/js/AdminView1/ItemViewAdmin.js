@@ -19,6 +19,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { normalizeImageDataUrl } from '../utils/formatUtils';
 import { Add } from '@mui/icons-material';
 import Logout from '../component/NetworkLogoutIcon';
@@ -206,6 +207,8 @@ function ItemViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -250,7 +253,7 @@ function ItemViewAdmin() {
 
   useEffect(() => {
     fetchItems(page, debouncedSearchTerm, filterField, filterValue);
-  }, [page, debouncedSearchTerm, filterField, filterValue]);
+  }, [page, debouncedSearchTerm, filterField, filterValue, filterOperator]);
   //console.log(item)
   const handlePageChange = (newPage) => {
     setPage(newPage); // Update page state (convert to 0-based index)

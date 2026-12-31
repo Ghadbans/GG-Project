@@ -337,6 +337,7 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     cogs: [],
     servicesAndCustom: [],
     dailyExpenses: [],
+    dailyExpensesCash: [],
     payrollAccrual: [],
     cashIn: [],
     creditApplied: [],
@@ -718,6 +719,23 @@ async function computeFinancialModel(year, rawBranchId, overrideBranchFilter = n
     const isEmpPayrollAdvance = isPayrollAdvanceOrDeductionExpense(exp);
 
     mDailyExpensesGross[mIdx] += grossUSD;
+    // Rule 256: Track ALL gross cash outflows (including Employee Salary Advances / Deductions)
+    // in `records.dailyExpensesCash` so Cash Out & Net Cash Flow drill-down ledgers match the chart 1-to-1.
+    if (grossUSD > 0.005) {
+      records.dailyExpensesCash.push({
+        _id: String(exp._id),
+        date: exp.expenseDate,
+        monthIndex: mIdx,
+        reference: expNum,
+        party: acct,
+        category: isEmpPayrollAdvance ? `${cat} (Payroll Advance)` : cat,
+        status: exp.description || acct,
+        amount: round2(grossUSD),
+        subAmount: round2(netUSD),
+        vat: round2(vatUSD),
+        detailRoute: `/DailyExpenseView/${exp._id}`
+      });
+    }
     if (!isEmpPayrollAdvance) {
       mDailyExpensesNet[mIdx] += netUSD;
       expenseByAccount[acct] = (expenseByAccount[acct] || 0) + netUSD;
@@ -1299,7 +1317,7 @@ router.get('/dashboard/audit-drilldown', async (req, res, next) => {
       case 'cashOut':
         title = 'True Cash Out (Daily Expenses + Payroll + Supplier Payments)';
         rows = [
-          ...records.dailyExpenses.map(r => ({ ...r, amount: r.subAmount })), // gross cash out
+          ...records.dailyExpensesCash,
           ...records.payrollCash,
           ...records.supplierPayments
         ];
@@ -1308,7 +1326,7 @@ router.get('/dashboard/audit-drilldown', async (req, res, next) => {
         title = 'Cash Flow Statement Ledger (Cash In & Cash Out)';
         rows = [
           ...records.cashIn,
-          ...records.dailyExpenses.map(r => ({ ...r, amount: round2(-r.subAmount) })),
+          ...records.dailyExpensesCash.map(r => ({ ...r, amount: round2(-r.amount) })),
           ...records.payrollCash.map(r => ({ ...r, amount: round2(-r.amount) })),
           ...records.supplierPayments.map(r => ({ ...r, amount: round2(-r.amount) }))
         ];

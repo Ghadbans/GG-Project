@@ -3,6 +3,7 @@ const Route = express.Router();
 
 const { authenticate, getAuthorizedBranchFilter } = require("../Middleware/auth");
 const { recalculateAndSyncCustomerCredit } = require("../utils/customerCreditUtils");
+const { buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 
 function branchFilter(req) {
   return getAuthorizedBranchFilter(req, req.query?.branchId);
@@ -319,12 +320,24 @@ Route.route("/customer-Information").get(async (req, res) => {
         { billingCity: regex }
       ];
     }
-    if (filterField && filterValue) {
-      const allowedFields = new Set(['Customer', 'customerFullName', 'customerEmail', 'customerPhone', 'customerCompanyPhone', 'billingAddress', 'billingCity', 'credit']);
-      if (allowedFields.has(filterField)) {
-        const safeFilterVal = String(filterValue).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        query[filterField] = new RegExp(safeFilterVal, 'i');
-      }
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          Customer: 'Customer',
+          customerFullName: 'customerFullName',
+          customerEmail: 'customerEmail',
+          customerPhone: ['customerPhone', 'customerCompanyPhone'],
+          customerCompanyPhone: 'customerCompanyPhone',
+          billingAddress: 'billingAddress',
+          billingCity: 'billingCity',
+          credit: 'credit'
+        },
+        numericFields: ['credit']
+      });
+      mergeQueryCondition(query, colCond);
     }
 
     const itemI = await customerSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();

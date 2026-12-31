@@ -27,6 +27,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, MailOutline, Assignment as AssignmentIcon, Build as BuildIcon, HourglassEmpty as HourglassEmptyIcon, EventRepeat as EventRepeatIcon, Cancel as CancelIcon, ReceiptLong as ReceiptIcon } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -186,6 +187,8 @@ function MaintenanceViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     statusFilter,
@@ -206,10 +209,10 @@ function MaintenanceViewAdmin() {
   const [totalPage, SetTotalPage] = useState(0);
   const [totalItemCount, setTotalItemCount] = useState(0);
 
-  const fetchItems = async (page, searchTerm, filterField, filterValue, statusFilter) => {
+  const fetchItems = async (page, searchTerm, filterField, filterValue, statusFilter, filterOp = filterOperator) => {
     try {
       const statusParam = statusFilter && statusFilter !== 'ALL' ? `&status=${encodeURIComponent(statusFilter)}` : '';
-      const res = await axios.get(`${ENDPOINT_URL}/maintenance-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent((searchTerm || '').trim())}&filterField=${encodeURIComponent((filterField || '').trim())}&filterValue=${encodeURIComponent((filterValue || '').trim())}${statusParam}`);
+      const res = await axios.get(`${ENDPOINT_URL}/maintenance-Information?page=${page + 1}&limit=${limit}&search=${encodeURIComponent((searchTerm || '').trim())}&filterField=${encodeURIComponent((filterField || '').trim())}&filterOperator=${encodeURIComponent((filterOp || 'contains').trim())}&filterValue=${encodeURIComponent((filterValue || '').trim())}${statusParam}`);
       const formatDate = (res.data.itemI || []).map((item) => {
         const isConverted = (item.status === 'Close' && (item.Converted === true || item.Converted === 'true')) || item.status === 'Converted' || (item.Converted === true || item.Converted === 'true');
         const rawNum = String(item.serviceNumber || '').replace(/^M-0*/i, '');
@@ -239,8 +242,8 @@ function MaintenanceViewAdmin() {
   };
 
   useEffect(() => {
-    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
-  }, [page, searchTerm, filterField, filterValue, statusFilter]);
+    fetchItems(page, searchTerm, filterField, filterValue, statusFilter, filterOperator);
+  }, [page, searchTerm, filterField, filterValue, statusFilter, filterOperator]);
 
   const handleStatusClick = (statusKey) => {
     if (statusFilter.toLowerCase() === statusKey.toLowerCase() && statusKey !== 'ALL') {
@@ -508,11 +511,13 @@ function MaintenanceViewAdmin() {
     localStorage.setItem('HiddenColumnsMaintenance', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
-    setFilterModel(newModel)
-
-
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
+    setFilterModel(newModel);
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterMaintenanceTst'));

@@ -26,6 +26,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, MailOutline } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -195,6 +196,8 @@ function ItemReturnAdminView() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -231,7 +234,7 @@ function ItemReturnAdminView() {
 
   useEffect(() => {
     fetchItems(page, searchTerm, filterField, filterValue);
-  }, [page, searchTerm, filterField, filterValue]);
+  }, [page, searchTerm, filterField, filterValue, filterOperator]);
 
   useEffect(() => {
     const fetchCatalog = async () => {
@@ -262,11 +265,13 @@ function ItemReturnAdminView() {
     localStorage.setItem('HiddenColumnsItemReturn', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
-    setFilterModel(newModel)
-
-
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
+    setFilterModel(newModel);
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterItemReturnTst'));

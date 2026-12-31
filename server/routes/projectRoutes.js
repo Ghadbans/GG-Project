@@ -10,6 +10,7 @@ const { isValidObjectId, toSafeObjectId, cleanParamString } = require("../utils/
 const { allocateNextProjectNumber } = require("../utils/projectNumberUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -443,6 +444,8 @@ Route.route("/project-Information").get(async (req, res) => {
         if (numClean && !isNaN(Number(numClean))) {
           orConditions.push({ projectNumber: Number(numClean) });
         }
+        const dateSearchConds = buildSearchDateConditions(['startDate', 'visitDate'], search);
+        if (dateSearchConds.length > 0) orConditions.push(...dateSearchConds);
 
         if (branchCondition) {
           query.$and = [branchCondition, { $or: orConditions }];
@@ -456,8 +459,27 @@ Route.route("/project-Information").get(async (req, res) => {
         query.$or = branchCondition.$or;
       }
 
-      if (filterField && filterValue) {
-        query[filterField] = new RegExp(filterValue, 'i');
+      if (filterField) {
+        const colCond = buildColumnFilterCondition({
+          filterField,
+          filterOperator: req.query.filterOperator,
+          filterValue,
+          fieldMap: {
+            projectNumber: 'projectNumber',
+            projectName: 'projectName',
+            customer: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+            customerName: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+            description: ['description', 'projectDescription'],
+            status: 'status',
+            startDate: 'startDate',
+            visitDate: 'visitDate',
+            date: ['startDate', 'visitDate'],
+            budget: 'budget'
+          },
+          dateFields: ['startDate', 'visitDate', 'date'],
+          numericFields: ['projectNumber', 'budget']
+        });
+        mergeQueryCondition(query, colCond);
       }
 
       // Live status summary counts for branch

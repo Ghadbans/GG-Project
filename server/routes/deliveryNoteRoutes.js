@@ -3,6 +3,7 @@ const Route = express.Router();
 const deliveryNoteSchema = require("../model/deliveryNoteSchema");
 const { isValidObjectId, toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { unlockDeliveryNoteSourceIfOrphaned } = require("../utils/conversionUnlockUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition } = require("../utils/queryFilterUtils");
 
 function branchFilter(req) {
   const { branchId } = req.query;
@@ -99,9 +100,34 @@ Route.route("/deliveryNote-Information").get(async (req, res, next) => {
         { description: rgx },
         { status: rgx },
         { "itemsQtyArray.itemName.itemName": rgx },
-        { "itemsQtyArray.itemDescription": rgx }
+        { "itemsQtyArray.itemDescription": rgx },
+        ...buildSearchDateConditions(["deliveryDate", "createdAt"], trimmed)
       ];
       andConditions.push({ $or: searchOr });
+    }
+
+    if (req.query.filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField: req.query.filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue: req.query.filterValue,
+        fieldMap: {
+          deliveryName: "deliveryName",
+          deliveryNumber: "deliveryNumber",
+          deliveryDate: "deliveryDate",
+          date: "deliveryDate",
+          customer: "customerName.customerName",
+          customerName: "customerName.customerName",
+          driverName: "driverName",
+          vehicleNumber: "vehicleNumber",
+          status: "status",
+          reason: "reason",
+          description: "description"
+        },
+        dateFields: ["deliveryDate", "date"],
+        numericFields: ["deliveryNumber"]
+      });
+      if (colCond) andConditions.push(colCond);
     }
 
     const finalQuery =

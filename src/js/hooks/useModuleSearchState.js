@@ -63,6 +63,7 @@ const moduleSearchStore = {
   moduleKey: null,
   searchTerm: '',
   filterField: '',
+  filterOperator: 'contains',
   filterValue: '',
   statusFilter: 'ALL',
   page: 0
@@ -74,6 +75,7 @@ export function syncModuleRoute(pathname) {
     moduleSearchStore.moduleKey = nextModule;
     moduleSearchStore.searchTerm = '';
     moduleSearchStore.filterField = '';
+    moduleSearchStore.filterOperator = 'contains';
     moduleSearchStore.filterValue = '';
     moduleSearchStore.statusFilter = 'ALL';
     moduleSearchStore.page = 0;
@@ -85,18 +87,20 @@ export function syncModuleRoute(pathname) {
 export function clearModuleSearchStore() {
   moduleSearchStore.searchTerm = '';
   moduleSearchStore.filterField = '';
+  moduleSearchStore.filterOperator = 'contains';
   moduleSearchStore.filterValue = '';
   moduleSearchStore.statusFilter = 'ALL';
   moduleSearchStore.page = 0;
 }
 
 /**
- * Persists searchTerm, filterField, filterValue, statusFilter, and page while
+ * Persists searchTerm, filterField, filterOperator, filterValue, statusFilter, and page while
  * navigating within the same module, and automatically resets when switching modules.
  */
 export function useModuleSearchState(moduleKey, defaults = {}) {
   const defaultSearch = defaults.searchTerm ?? '';
   const defaultFilterField = defaults.filterField ?? '';
+  const defaultFilterOperator = defaults.filterOperator ?? 'contains';
   const defaultFilterValue = defaults.filterValue ?? '';
   const defaultStatus = defaults.statusFilter ?? 'ALL';
   const defaultPage = defaults.page ?? 0;
@@ -106,6 +110,7 @@ export function useModuleSearchState(moduleKey, defaults = {}) {
     moduleSearchStore.moduleKey = moduleKey;
     moduleSearchStore.searchTerm = defaultSearch;
     moduleSearchStore.filterField = defaultFilterField;
+    moduleSearchStore.filterOperator = defaultFilterOperator;
     moduleSearchStore.filterValue = defaultFilterValue;
     moduleSearchStore.statusFilter = defaultStatus;
     moduleSearchStore.page = defaultPage;
@@ -116,6 +121,9 @@ export function useModuleSearchState(moduleKey, defaults = {}) {
   );
   const [filterField, _setFilterField] = useState(
     isSameModule ? moduleSearchStore.filterField : defaultFilterField
+  );
+  const [filterOperator, _setFilterOperator] = useState(
+    isSameModule ? moduleSearchStore.filterOperator : defaultFilterOperator
   );
   const [filterValue, _setFilterValue] = useState(
     isSameModule ? moduleSearchStore.filterValue : defaultFilterValue
@@ -141,6 +149,15 @@ export function useModuleSearchState(moduleKey, defaults = {}) {
       const next = typeof val === 'function' ? val(prev) : val;
       moduleSearchStore.moduleKey = moduleKey;
       moduleSearchStore.filterField = next;
+      return next;
+    });
+  }, [moduleKey]);
+
+  const setFilterOperator = useCallback((val) => {
+    _setFilterOperator((prev) => {
+      const next = typeof val === 'function' ? val(prev) : val;
+      moduleSearchStore.moduleKey = moduleKey;
+      moduleSearchStore.filterOperator = next;
       return next;
     });
   }, [moduleKey]);
@@ -176,21 +193,25 @@ export function useModuleSearchState(moduleKey, defaults = {}) {
     moduleSearchStore.moduleKey = moduleKey;
     moduleSearchStore.searchTerm = defaultSearch;
     moduleSearchStore.filterField = defaultFilterField;
+    moduleSearchStore.filterOperator = defaultFilterOperator;
     moduleSearchStore.filterValue = defaultFilterValue;
     moduleSearchStore.statusFilter = defaultStatus;
     moduleSearchStore.page = defaultPage;
     _setSearchTerm(defaultSearch);
     _setFilterField(defaultFilterField);
+    _setFilterOperator(defaultFilterOperator);
     _setFilterValue(defaultFilterValue);
     _setStatusFilter(defaultStatus);
     _setPage(defaultPage);
-  }, [moduleKey, defaultSearch, defaultFilterField, defaultFilterValue, defaultStatus, defaultPage]);
+  }, [moduleKey, defaultSearch, defaultFilterField, defaultFilterOperator, defaultFilterValue, defaultStatus, defaultPage]);
 
   return {
     searchTerm,
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     statusFilter,

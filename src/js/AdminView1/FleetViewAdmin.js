@@ -17,6 +17,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import axios from 'axios';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams, buildFilterQueryString } from '../utils/dataGridFilterUtils';
 import { renderStatusBadge } from '../utils/formatUtils';
 import { Add, Delete, Edit, Visibility, DirectionsCar as DirectionsCarIcon, Sync as SyncIcon } from '@mui/icons-material';
 import { toast } from 'react-toastify';
@@ -111,6 +112,12 @@ export default function FleetViewAdmin() {
   const {
     searchTerm,
     setSearchTerm,
+    filterField,
+    setFilterField,
+    filterOperator,
+    setFilterOperator,
+    filterValue,
+    setFilterValue,
     page,
     setPage,
   } = useModuleSearchState('fleet');
@@ -137,7 +144,8 @@ export default function FleetViewAdmin() {
   const fetchData = async () => {
     setLoadingData(true);
     try {
-      const res = await axios.get(`${ENDPOINT_URL}/fleet?page=${page + 1}&limit=${limit}&search=${encodeURIComponent(debouncedSearchTerm)}`);
+      const filterQs = buildFilterQueryString({ filterField, filterOperator, filterValue });
+      const res = await axios.get(`${ENDPOINT_URL}/fleet?page=${page + 1}&limit=${limit}&search=${encodeURIComponent(debouncedSearchTerm)}${filterQs}`);
       setFleets(res.data.itemI);
       setTotalItemCount(res.data.totalItems);
       setTotalPage(res.data.totalPages);
@@ -149,7 +157,7 @@ export default function FleetViewAdmin() {
 
   useEffect(() => {
     fetchData();
-  }, [page, debouncedSearchTerm]);
+  }, [page, debouncedSearchTerm, filterField, filterOperator, filterValue]);
 
   const handlePageChange = (newPage) => {
     setPage(newPage);
@@ -436,6 +444,7 @@ export default function FleetViewAdmin() {
                         return '';
                       }}
                       paginationMode="server"
+                      filterMode="server"
                       rowCount={totalItemCount}
                       paginationModel={{ page: page, pageSize: limit }}
                       onPaginationModelChange={(newModel) => handlePageChange(newModel.page)}
@@ -452,11 +461,12 @@ export default function FleetViewAdmin() {
                         },
                       }}
                       onFilterModelChange={(newModel) => {
-                        if (newModel.quickFilterValues && newModel.quickFilterValues.length > 0) {
-                          setSearchTerm(newModel.quickFilterValues.join(' '));
-                        } else {
-                          setSearchTerm('');
-                        }
+                        const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+                        setSearchTerm(nextSearch);
+                        setFilterField(nextField);
+                        setFilterOperator(nextOp);
+                        setFilterValue(nextVal);
+                        setPage(0);
                       }}
                       // removed duplicate getRowClassName
                       sx={{ width: '100%', backgroundColor: 'white', padding: '10px' }}

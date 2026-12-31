@@ -15,6 +15,7 @@ const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { buildStrictExpenseProjectFilter } = require("../utils/projectIsolationUtils");
 const { syncLinkedBankFeeExpense, deleteLinkedBankFeeExpense } = require("../utils/bankFeeUtils");
 const { getUtcDayRange } = require("../utils/cashUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -752,7 +753,7 @@ Route.route("/dailyExpense-Information").get(async (req, res) => {
 
 Route.route("/expense-Information").get(async (req, res) => {
   try {
-    const { page = 1, limit = 100, search = '', filterField, filterValue } = req.query;
+    const { page = 1, limit = 100, search = '', filterField, filterOperator, filterValue } = req.query;
     const skip = (Number(page) - 1) * Number(limit);
 
     // Build the query object dynamically based on the filters
@@ -766,7 +767,7 @@ Route.route("/expense-Information").get(async (req, res) => {
       const voucherMatch = trimmed.match(/^d-?0*(\d+)$/i);
       const parsedVoucherNum = voucherMatch ? Number(voucherMatch[1]) : null;
 
-      query.$or = [
+      const orConditions = [
         { description: regex },
         { accountName: regex },
         { paidFromAccountName: regex },
@@ -776,30 +777,44 @@ Route.route("/expense-Information").get(async (req, res) => {
         { 'expenseCategory.expensesCategory': regex },
         { accountNameInfo: regex },
         { 'accountNameInfo.name': regex },
+        ...buildSearchDateConditions(['expenseDate'], trimmed)
       ];
       if (parsedVoucherNum !== null && !isNaN(parsedVoucherNum)) {
-        query.$or.push({ expenseNumber: parsedVoucherNum });
+        orConditions.push({ expenseNumber: parsedVoucherNum });
       }
       if (isNum) {
         const nVal = Number(trimmed);
-        query.$or.push({ expenseNumber: nVal });
-        query.$or.push({ amount: nVal });
-        query.$or.push({ total: nVal });
+        orConditions.push({ expenseNumber: nVal });
+        orConditions.push({ amount: nVal });
+        orConditions.push({ total: nVal });
       }
+      mergeQueryCondition(query, { $or: orConditions });
     }
-    if (filterField && filterValue) {
-      const escapedVal = String(filterValue).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const fRegex = new RegExp(escapedVal, 'i');
-      const fieldMap = {
-        category: 'expenseCategory.expensesCategory',
-        name: 'accountNameInfo.name',
-        employee: 'employeeName.employee',
-        description: 'description',
-        accountName: 'accountName',
-        paidFromAccountName: 'paidFromAccountName',
-      };
-      const targetKey = fieldMap[filterField] || filterField;
-      query[targetKey] = fRegex;
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator,
+        filterValue,
+        fieldMap: {
+          date: 'expenseDate',
+          data: 'expenseDate',
+          dataField: 'expenseDate',
+          expenseDate: 'expenseDate',
+          number: 'expenseNumber',
+          expenseNumber: 'expenseNumber',
+          category: ['expenseCategory.expensesCategory', 'expenseCategory'],
+          name: ['accountNameInfo.name', 'accountName'],
+          accountName: 'accountName',
+          employee: ['employeeName.employee', 'employeeName'],
+          description: 'description',
+          paidFromAccountName: 'paidFromAccountName',
+          total: 'total',
+          amount: 'amount'
+        },
+        dateFields: ['date', 'data', 'expenseDate'],
+        numericFields: ['number', 'expenseNumber', 'total', 'amount']
+      });
+      mergeQueryCondition(query, colCond);
     }
     const itemI = await expenseSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await expenseSchema.countDocuments(query);

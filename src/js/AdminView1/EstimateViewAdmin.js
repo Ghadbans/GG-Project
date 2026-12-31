@@ -27,6 +27,7 @@ import { cachedGet } from '../utils/apiCache';
 import { renderStatusBadge } from '../utils/formatUtils';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close, MailOutline, Person2Outlined, PersonOffRounded, Assignment as AssignmentIcon, EditNote as EditNoteIcon, Send as SendIcon, Cancel as CancelIcon, SwapHoriz as SwapHorizIcon } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -194,6 +195,8 @@ function EstimateViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     statusFilter,
@@ -242,7 +245,7 @@ function EstimateViewAdmin() {
 
   useEffect(() => {
     fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
-  }, [page, debouncedSearchTerm, filterField, filterValue, statusFilter]);
+  }, [page, debouncedSearchTerm, filterField, filterValue, filterOperator, statusFilter]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -575,20 +578,13 @@ function EstimateViewAdmin() {
     localStorage.setItem('HiddenColumnsEstimate', JSON.stringify(newHidden))
   }
     const handleFilter = (newModel) => {
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
     setFilterModel(newModel);
-
-    if (newModel.quickFilterValues && newModel.quickFilterValues.length > 0) {
-      setSearchTerm(newModel.quickFilterValues.join(' '));
-    } else {
-      setSearchTerm('');
-    }
-    if (newModel.items && newModel.items.length > 0) {
-      setFilterField(newModel.items[0].field);
-      setFilterValue(newModel.items[0].value || '');
-    } else {
-      setFilterField('');
-      setFilterValue('');
-    }
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterEstimateTst'));

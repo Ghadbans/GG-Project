@@ -6501,6 +6501,83 @@ async function runTests() {
     );
   }
 
+  // Group 2da: Rule 256 — Dashboard Cash Out Drill-Down Parity, Unified Server DataGrid FILTERS & Date SEARCH, Preventive Sweep
+  console.log('\n[Group 2da: Rule 256 — Dashboard Drill-Down Parity, Unified DataGrid Filters & Preventive Sweep]');
+  {
+    // 1. Dashboard Cash Out & Net Cash Flow drill-down uses dailyExpensesCash (includes Employee Payroll Advances)
+    const dashSrc = fs.readFileSync(path.join(__dirname, '../server/routes/dashboardRoutes.js'), 'utf8');
+    assert(
+      dashSrc.includes('dailyExpensesCash: []') &&
+        dashSrc.includes('records.dailyExpensesCash.push(') &&
+        dashSrc.includes('...records.dailyExpensesCash,') &&
+        dashSrc.includes('...records.dailyExpensesCash.map('),
+      'dashboardRoutes.js tracks ALL gross cash outflows (including Employee Payroll Advances) in dailyExpensesCash for 1-to-1 Cash Out & Net Cash Flow drill-down parity'
+    );
+
+    // 2. queryFilterUtils date parsing & column filter operators
+    const qf = require('../server/utils/queryFilterUtils');
+    const yr2027 = qf.parseDateRangeToken('2027');
+    const mo2027 = qf.parseDateRangeToken('01/2027');
+    const day2027 = qf.parseDateRangeToken('15/01/2027');
+    const iso2027 = qf.parseDateRangeToken('2027-02');
+    assert(
+      yr2027 && yr2027.start.toISOString() === '2027-01-01T00:00:00.000Z' && yr2027.end.toISOString() === '2028-01-01T00:00:00.000Z' &&
+        mo2027 && mo2027.start.toISOString() === '2027-01-01T00:00:00.000Z' && mo2027.end.toISOString() === '2027-02-01T00:00:00.000Z' &&
+        day2027 && day2027.start.toISOString() === '2027-01-15T00:00:00.000Z' && day2027.end.toISOString() === '2027-01-16T00:00:00.000Z' &&
+        iso2027 && iso2027.start.toISOString() === '2027-02-01T00:00:00.000Z' && iso2027.end.toISOString() === '2027-03-01T00:00:00.000Z',
+      'queryFilterUtils.parseDateRangeToken parses YYYY, MM/YYYY, YYYY-MM, and DD/MM/YYYY into exact UTC ranges'
+    );
+
+    const dateColCond = qf.buildColumnFilterCondition({
+      filterField: 'dataField',
+      filterOperator: 'contains',
+      filterValue: '2027',
+      fieldMap: { dataField: 'expenseDate' },
+      dateFields: ['dataField', 'expenseDate']
+    });
+    const search2027 = qf.buildSearchDateConditions(['expenseDate'], '2027');
+    const searchText = qf.buildSearchDateConditions(['expenseDate'], 'CFAO');
+    assert(
+      dateColCond && Array.isArray(dateColCond.$or) && dateColCond.$or[0]?.expenseDate?.$gte instanceof Date &&
+        search2027.length === 1 && searchText.length === 0,
+      'queryFilterUtils builds BSON Date $gte/$lt queries for DATE CONTAINS 2027 and SEARCH 2027 (and skips non-date text)'
+    );
+
+    // 3. All 15 server-paginated DataGrid modules wire extractDataGridFilterParams
+    const dgModules = [
+      'DailyExpenses.js', 'InvoiceViewAdmin.js', 'EstimateViewAdmin.js', 'MaintenanceViewAdmin.js',
+      'ProjectViewAdmin.js', 'PurchasesViewAdmin.js', 'PurchaseOrderViewAdmin.js', 'ItemViewAdmin.js',
+      'ItemOutViewAdmin.js', 'ItemReturnAdminView.js', 'ItemPurchaseViewAdmin.js', 'PayRollViewAdmin.js',
+      'CustomerViewAdmin.js', 'SupplierAdminView.js', 'FleetViewAdmin.js'
+    ];
+    const missingDg = dgModules.filter((f) => !fs.readFileSync(path.join(__dirname, '../src/js/AdminView1', f), 'utf8').includes('extractDataGridFilterParams'));
+    assert(
+      missingDg.length === 0,
+      `All 15 server-paginated DataGrid modules wire extractDataGridFilterParams (missing: ${missingDg.join(', ') || 'none'})`
+    );
+
+    // 4. Preventive Sweep: zero window.open() print calls & zero rate || 1 bugs in swept files
+    const attPrevSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/AttachmentPreviewDialog.js'), 'utf8');
+    const docAttSrc = fs.readFileSync(path.join(__dirname, '../src/js/component/DocumentAttachmentsModal.js'), 'utf8');
+    assert(
+      !attPrevSrc.includes('window.open(') && attPrevSrc.includes('printAttachmentViaIframe') &&
+        !docAttSrc.includes('window.open(') && docAttSrc.includes('printAttachmentViaIframe'),
+      'Preventive Sweep: AttachmentPreviewDialog & DocumentAttachmentsModal use null-safe printAttachmentViaIframe (0 window.open print crashes)'
+    );
+
+    const rateSweptFiles = [
+      'src/js/AdminView1/AdminHome.js',
+      'src/js/AdminView1/ItemPurchaseViewAdmin.js',
+      'src/js/AdminView1/SellShopInvoiceView.js',
+      'src/js/component/MobileDashboard.js'
+    ];
+    const remainingRate1 = rateSweptFiles.filter((rel) => /\brate\s*\|\|\s*1\b/.test(fs.readFileSync(path.join(__dirname, '..', rel), 'utf8')));
+    assert(
+      remainingRate1.length === 0,
+      `Preventive Sweep: zero rate || 1 fallbacks remain in Dashboard, ItemPurchase, POS, and MobileDashboard (found: ${remainingRate1.join(', ') || 'none'})`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

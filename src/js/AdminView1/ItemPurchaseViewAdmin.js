@@ -28,6 +28,7 @@ import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
+import { extractDataGridFilterParams } from '../utils/dataGridFilterUtils';
 import { Add, Close } from '@mui/icons-material';
 import dayjs from 'dayjs';
 import Loader from '../component/Loader';
@@ -224,6 +225,8 @@ function ItemPurchaseViewAdmin() {
     setSearchTerm,
     filterField,
     setFilterField,
+    filterOperator,
+    setFilterOperator,
     filterValue,
     setFilterValue,
     page,
@@ -266,7 +269,7 @@ function ItemPurchaseViewAdmin() {
 
   useEffect(() => {
     fetchItems(page, searchTerm, filterField, filterValue);
-  }, [page, searchTerm, filterField, filterValue]);
+  }, [page, searchTerm, filterField, filterValue, filterOperator]);
 
   // Fetch expense categories and last expense number for integration
   useEffect(() => {
@@ -305,10 +308,13 @@ function ItemPurchaseViewAdmin() {
     localStorage.setItem('HiddenColumnsItemPurchase', JSON.stringify(newHidden))
   }
   const handleFilter = (newModel) => {
-    const searchTerm = newModel.quickFilterValues?.join(' ') || '';
-    setSearchTerm(searchTerm);
-    setFilterModel(newModel)
-
+    const { searchTerm: nextSearch, filterField: nextField, filterOperator: nextOp, filterValue: nextVal } = extractDataGridFilterParams(newModel);
+    setSearchTerm(nextSearch);
+    setFilterField(nextField);
+    setFilterOperator(nextOp);
+    setFilterValue(nextVal);
+    setPage(0);
+    setFilterModel(newModel);
   }
   useEffect(() => {
     const storedQuick = JSON.parse(localStorage.getItem('QuickFilterItemPurchaseTst'));
@@ -579,7 +585,7 @@ function ItemPurchaseViewAdmin() {
     const currentPaidUSD = (purchase.payments || []).reduce((sum, p) => {
       const pUSD = parseFloat(p.amount || 0);
       const pFC = parseFloat(p.amountFC || 0);
-      const pRate = parseFloat(p.rate || systemRate || 1);
+      const pRate = parseFloat(p.rate || systemRate || 2800);
       return sum + pUSD + (pFC / pRate);
     }, 0);
 
@@ -617,7 +623,7 @@ function ItemPurchaseViewAdmin() {
 
     const amountUSD = parseFloat(paymentForm.amount || 0);
     const amountFC = parseFloat(paymentForm.amountFC || 0);
-    const rate = parseFloat(paymentForm.rate || systemRate || 1);
+    const rate = parseFloat(paymentForm.rate || systemRate || 2800);
     
     // Total value of THIS payment in USD
     const thisPaymentTotalUSD = amountUSD + (amountFC / rate);
@@ -645,7 +651,7 @@ function ItemPurchaseViewAdmin() {
       // Calculate current total paid BEFORE this new payment
       const currentPaidUSD = (latestIPData.payments || []).reduce((sum, p) => {
         if (p.totalUSD !== undefined) return sum + p.totalUSD;
-        return sum + (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)));
+        return sum + (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)));
       }, 0);
 
       // VALIDATION: Prevent payment from exceeding remaining balance after supplier returns (allow $0.05 float tolerance)
@@ -658,7 +664,7 @@ function ItemPurchaseViewAdmin() {
       // Recalculate total paid across ALL payments using latest data
       const totalPaidUSD = updatedPayments.reduce((sum, p) => {
         if (p.totalUSD !== undefined) return sum + p.totalUSD;
-        return sum + (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)));
+        return sum + (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)));
       }, 0);
       
       let newStatus = 'UnPaid';
@@ -706,7 +712,7 @@ function ItemPurchaseViewAdmin() {
       const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
       
       const totalPaidUSD = updatedPayments.reduce((sum, p) => {
-        return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1))));
+        return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800))));
       }, 0);
 
       let newStatus = 'UnPaid';
@@ -748,7 +754,7 @@ function ItemPurchaseViewAdmin() {
         const netTotalWithTax = Math.max(0, totalWithTax - returnedUSD);
         // Robust calculation of total paid in USD equivalent
         const totalPaid = (params.row.payments || []).reduce((sum, p) => {
-          return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1))));
+          return sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800))));
         }, 0);
         const isFullyPaid = netTotalWithTax <= 0.01 || totalPaid >= netTotalWithTax - 0.01;
         // Also treat status='Paid' as fully paid — covers case where payments[] is stale or missing
@@ -827,7 +833,7 @@ function ItemPurchaseViewAdmin() {
         const total = parseFloat(params.row.totalUSD || params.row.total || 0);
         const returnedUSD = parseFloat(params.row.returnedAmountUSD || 0);
         const netTotal = Math.max(0, total - returnedUSD);
-        const totalPaid = (params.row.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0);
+        const totalPaid = (params.row.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)))), 0);
         const rest = Math.max(0, netTotal - totalPaid);
         return (
           <div style={{ lineHeight: 1.25 }}>
@@ -1190,7 +1196,7 @@ function ItemPurchaseViewAdmin() {
                             const grossUSD = parseFloat(itemPurchaseView.totalUSD || itemPurchaseView.total || 0);
                             const returnedUSD = parseFloat(itemPurchaseView.returnedAmountUSD || 0) ||
                               (viewSupplierReturns || []).reduce((sum, r) => sum + (parseFloat(r.returnTotalUSD) || 0), 0);
-                            const paidUSD = (itemPurchaseView.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0);
+                            const paidUSD = (itemPurchaseView.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)))), 0);
                             const restUSD = Math.max(0, grossUSD - returnedUSD - paidUSD);
                             const fmt = (n) => Number(n || 0).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
                             return (
@@ -1333,7 +1339,7 @@ function ItemPurchaseViewAdmin() {
               <Grid item xs={12}>
                 <Box sx={{ p: 1, backgroundColor: '#f0f4ff', borderRadius: '4px', border: '1px dashed #30368a', textAlign: 'center' }}>
                   <Typography variant="body2" sx={{ fontWeight: 'bold', color: '#30368a' }}>
-                    Total This Payment: ${(parseFloat(paymentForm.amount || 0) + (parseFloat(paymentForm.amountFC || 0) / parseFloat(paymentForm.rate || 1))).toFixed(2)} USD
+                    Total This Payment: ${(parseFloat(paymentForm.amount || 0) + (parseFloat(paymentForm.amountFC || 0) / parseFloat(paymentForm.rate || systemRate || 2800))).toFixed(2)} USD
                   </Typography>
                 </Box>
               </Grid>
@@ -1418,11 +1424,11 @@ function ItemPurchaseViewAdmin() {
             </Table>
           </TableContainer>
           <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, fontWeight: 'normal', backgroundColor: '#f0f4ff', p: 1.5, borderRadius: 1 }}>
-            <Typography sx={{ fontWeight: 'normal' }}>Total Paid: ${(selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0).toFixed(2)}</Typography>
+            <Typography sx={{ fontWeight: 'normal' }}>Total Paid: ${(selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)))), 0).toFixed(2)}</Typography>
             {parseFloat(selectedPurchase?.returnedAmountUSD || 0) > 0 && (
               <Typography sx={{ fontWeight: 'bold', color: '#b91c1c' }}>Returned: -${parseFloat(selectedPurchase.returnedAmountUSD).toFixed(2)}</Typography>
             )}
-            <Typography sx={{ fontWeight: 'bold' }}>Rest: ${Math.max(0, parseFloat(selectedPurchase?.totalUSD || selectedPurchase?.total || 0) - parseFloat(selectedPurchase?.returnedAmountUSD || 0) - (selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 1)))), 0)).toFixed(2)}</Typography>
+            <Typography sx={{ fontWeight: 'bold' }}>Rest: ${Math.max(0, parseFloat(selectedPurchase?.totalUSD || selectedPurchase?.total || 0) - parseFloat(selectedPurchase?.returnedAmountUSD || 0) - (selectedPurchase?.payments || []).reduce((sum, p) => sum + (p.totalUSD || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / parseFloat(p.rate || systemRate || 2800)))), 0)).toFixed(2)}</Typography>
           </Box>
           <button onClick={() => setOpenPaymentHistory(false)} className="btnCustomer" style={{ width: '100%', marginTop: '16px' }}>Close</button>
         </Box>

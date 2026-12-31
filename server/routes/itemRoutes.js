@@ -4,6 +4,7 @@ const Route = express.Router();
 const { authenticate, getAuthorizedBranchFilter, isMasterOrCEO } = require("../Middleware/auth");
 const { resolveNormalizedUnitCostUSD, evaluatePurchaseLinePriceGuard } = require("../utils/purchasePriceGuard");
 const { buildExactProjectCodeRegex, buildMissingFieldCondition } = require("../utils/projectIsolationUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const {
   isSupplierReturn,
   validateSupplierReturnQuantitiesPure,
@@ -278,8 +279,28 @@ Route.route("/item-Information").get(async (req, res) => {
         };
       });
     }
-    if (filterField && filterValue) {
-      query[filterField] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          itemNumber: 'itemUpc.itemNumber',
+          itemName: 'itemName',
+          itemCategory: 'itemCategory',
+          itemBrand: 'itemBrand',
+          itemDescription: 'itemDescription',
+          itemManufacturer: 'itemManufacturer',
+          itemStore: 'itemStore',
+          itemQuantity: 'itemQuantity',
+          itemCostPrice: 'itemCostPrice',
+          itemSellingPrice: 'itemSellingPrice',
+          unit: 'unit',
+          typeItem: 'typeItem'
+        },
+        numericFields: ['itemNumber', 'itemQuantity', 'itemCostPrice', 'itemSellingPrice']
+      });
+      mergeQueryCondition(query, colCond);
     }
 
     const isSummary = req.query.summary === 'true';
@@ -1166,10 +1187,27 @@ Route.route("/itemReturn-Information").get(async (req, res) => {
         { 'itemsQtyArray.itemBrand': regex },
         { 'itemsQtyArray.itemDescription': regex },
         { 'reference.referenceName': regex },
+        ...buildSearchDateConditions(['itemOutDate'], search)
       ].filter(condition => condition !== null);
     }
-    if (filterField && filterValue) {
-      query[`itemsQtyArray.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          outNumber: 'outNumber',
+          dataField: 'itemOutDate',
+          itemOutDate: 'itemOutDate',
+          date: 'itemOutDate',
+          reason: 'reason',
+          description: 'description',
+          reference: 'reference.referenceName'
+        },
+        dateFields: ['dataField', 'itemOutDate', 'date'],
+        numericFields: ['outNumber']
+      });
+      mergeQueryCondition(query, colCond);
     }
     const itemI = await itemReturnSchema.find(query).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)).lean();
     const totalItem = await itemReturnSchema.countDocuments(query);
@@ -1496,15 +1534,36 @@ Route.route("/itemPurchase-Information").get(async (req, res) => {
         { 'items.itemName': regex },
         { 'items.itemDescription': regex },
         { 'projectName.name': regex },
-        { reason: regex }
+        { reason: regex },
+        ...buildSearchDateConditions(['itemPurchaseDate'], search)
       ];
       if (!isNaN(Number(search))) {
         orConditions.push({ itemPurchaseNumber: Number(search) });
       }
       query.$or = orConditions;
     }
-    if (filterField && filterValue) {
-      query[`items.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          itemPurchaseNumber: 'itemPurchaseNumber',
+          dataField: 'itemPurchaseDate',
+          itemPurchaseDate: 'itemPurchaseDate',
+          date: 'itemPurchaseDate',
+          manufacturer: 'manufacturer',
+          manufacturerNumber: 'manufacturerNumber',
+          description: 'description',
+          reason: 'reason',
+          status: 'status',
+          totalUSD: 'totalUSD',
+          total: 'total'
+        },
+        dateFields: ['dataField', 'itemPurchaseDate', 'date'],
+        numericFields: ['itemPurchaseNumber', 'totalUSD', 'total']
+      });
+      mergeQueryCondition(query, colCond);
     }
     const itemI = await itemPurchaseSchema.find(query).sort({ _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)).lean();
     const totalItem = await itemPurchaseSchema.countDocuments(query);
@@ -2089,10 +2148,27 @@ Route.route("/itemOut-Information").get(async (req, res) => {
         { 'itemsQtyArray.itemBrand': regex },
         { 'itemsQtyArray.itemDescription': regex },
         { 'reference.referenceName': regex },
+        ...buildSearchDateConditions(['itemOutDate'], search)
       ].filter(condition => condition !== null);
     }
-    if (filterField && filterValue) {
-      query[`itemsQtyArray.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          outNumber: 'outNumber',
+          dataField: 'itemOutDate',
+          itemOutDate: 'itemOutDate',
+          date: 'itemOutDate',
+          reason: 'reason',
+          description: 'description',
+          reference: 'reference.referenceName'
+        },
+        dateFields: ['dataField', 'itemOutDate', 'date'],
+        numericFields: ['outNumber']
+      });
+      mergeQueryCondition(query, colCond);
     }
     const itemI = await itemOutSchema.find(query).sort({ _id: -1 }).skip(skip).limit(Number(limit)).lean();
     const totalItem = await itemOutSchema.countDocuments(query);

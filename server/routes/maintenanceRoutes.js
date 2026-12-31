@@ -26,6 +26,7 @@ let notificationSchema = require("../model/notificationSchema");
 let expenseSchema = require("../model/ExpenseSchema");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const Fleet = require("../model/fleetSchema");
 const {
   findMatchingFleetForMaintenance,
@@ -289,7 +290,8 @@ Route.route("/maintenance-Information").get(async (req, res) => {
             { 'items.itemName': regex },
             { 'items.itemBrand': regex },
             { 'items.itemDescription': regex },
-            ...customerSearchConditions
+            ...customerSearchConditions,
+            ...buildSearchDateConditions(['serviceDate', 'visitDate'], search)
           ];
 
       if (query.$or) {
@@ -303,8 +305,35 @@ Route.route("/maintenance-Information").get(async (req, res) => {
       }
     }
 
-    if (filterField && filterValue) {
-      query[`items.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          serviceNumber: 'serviceNumber',
+          serviceName: 'serviceName',
+          customer: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          customerName: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+          brand: 'brand',
+          model: 'model',
+          serialNo: 'serialNo',
+          status: 'status',
+          defectDescription: 'defectDescription',
+          itemDescriptionInfo: 'itemDescriptionInfo',
+          technicianAssign: 'technicianAssign',
+          dateField: 'serviceDate',
+          serviceDate: 'serviceDate',
+          visitDate: 'visitDate',
+          date: 'serviceDate',
+          action: 'action',
+          totalInvoice: 'totalInvoice',
+          subTotal: 'subTotal'
+        },
+        dateFields: ['dateField', 'serviceDate', 'visitDate', 'date'],
+        numericFields: ['serviceNumber', 'totalInvoice', 'subTotal']
+      });
+      mergeQueryCondition(query, colCond);
     }
 
     const [itemI, totalItem, statusAggregation] = await Promise.all([

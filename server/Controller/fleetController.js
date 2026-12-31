@@ -6,6 +6,7 @@ const {
     buildVehicleAutoLinkMatchQuery,
     normalizeIdentifier
 } = require('../utils/fleetAutoLinkUtils');
+const { buildColumnFilterCondition, mergeQueryCondition } = require('../utils/queryFilterUtils');
 
 function buildAuthorizedFleetBranchFilter(req, rawBranchId) {
     const authFilter = getAuthorizedBranchFilter(req, rawBranchId);
@@ -105,6 +106,23 @@ exports.getAllFleets = async (req, res) => {
         }
 
         const query = mergeWithBranchFilter(searchFilter, branchFilter);
+        if (req.query.filterField) {
+            const colCond = buildColumnFilterCondition({
+                filterField: req.query.filterField,
+                filterOperator: req.query.filterOperator,
+                filterValue: req.query.filterValue,
+                fieldMap: {
+                    carMake: 'carMake',
+                    carModel: 'carModel',
+                    plateNumber: 'plateNumber',
+                    vehicleColor: ['vehicleColor', 'chassisNumber'],
+                    chassisNumber: 'chassisNumber',
+                    branchId: 'branchId',
+                    status: 'status'
+                }
+            });
+            mergeQueryCondition(query, colCond);
+        }
 
         const fleets = await Fleet.find(query)
             .skip((page - 1) * limit)

@@ -10,6 +10,7 @@ const { toSafeObjectId, cleanParamString } = require("../utils/objectIdUtils");
 const { buildStrictPurchaseProjectFilter } = require("../utils/projectIsolationUtils");
 const { allocateNextPurchaseNumber } = require("../utils/purchaseNumberUtils");
 const { unlockQuotationIfOrphaned, unlockInvoiceIfOrphaned } = require("../utils/conversionUnlockUtils");
+const { buildSearchDateConditions, buildColumnFilterCondition, mergeQueryCondition } = require("../utils/queryFilterUtils");
 const cors = require("cors");
 const multer = require("multer");
 let customerSchema = require("../model/Model");
@@ -525,10 +526,30 @@ Route.route("/purchaseOrder-Information").get(async (req, res) => {
         { 'itemsQtyArray.itemBrand': regex },
         { 'itemsQtyArray.itemDescription': regex },
         { 'itemsQtyArray.newDescription': regex },
+        ...buildSearchDateConditions(['itemOutDate'], trimmedSearch)
       ].filter(condition => condition !== null);
     }
-    if (filterField && filterValue) {
-      query[`itemsQtyArray.${filterField}`] = new RegExp(filterValue, 'i');
+    if (filterField) {
+      const colCond = buildColumnFilterCondition({
+        filterField,
+        filterOperator: req.query.filterOperator,
+        filterValue,
+        fieldMap: {
+          dataField: 'itemOutDate',
+          itemOutDate: 'itemOutDate',
+          date: 'itemOutDate',
+          outNumber: 'outNumber',
+          manufacturer: 'manufacturer',
+          manufacturerNumber: 'manufacturerNumber',
+          description: 'description',
+          reason: 'reason',
+          status: 'status',
+          reference: ['reference.referenceName', 'reference.projectName', 'reference.serviceName']
+        },
+        dateFields: ['dataField', 'itemOutDate', 'date'],
+        numericFields: ['outNumber']
+      });
+      mergeQueryCondition(query, colCond);
     }
     const itemI = await purchaseOrderSchema.find(query).sort({ outNumber: -1, _id: -1 }).allowDiskUse(true).skip(skip).limit(Number(limit)).lean();
     const totalItem = await purchaseOrderSchema.countDocuments(query);
@@ -684,11 +705,32 @@ Route.route("/purchase-Information").get(async (req, res) => {
           { Customer: regex },
           { description: regex },
           { status: regex },
-          { statusInfo: regex }
+          { statusInfo: regex },
+          ...buildSearchDateConditions(['purchaseDate'], search)
         ];
       }
-      if (filterField && filterValue) {
-        query[filterField] = new RegExp(filterValue, 'i');
+      if (filterField) {
+        const colCond = buildColumnFilterCondition({
+          filterField,
+          filterOperator: req.query.filterOperator,
+          filterValue,
+          fieldMap: {
+            purchaseNumber: 'purchaseNumber',
+            dataField: 'purchaseDate',
+            purchaseDate: 'purchaseDate',
+            date: 'purchaseDate',
+            customer: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+            customerName: ['customerName.customerName', 'customerName.Customer', 'customerName'],
+            projectName: ['projectName.projectName', 'projectName.name'],
+            description: 'description',
+            status: ['statusInfo', 'status'],
+            statusInfo: ['statusInfo', 'status'],
+            purchaseAmount1: 'purchaseAmount1'
+          },
+          dateFields: ['dataField', 'purchaseDate', 'date'],
+          numericFields: ['purchaseNumber', 'purchaseAmount1']
+        });
+        mergeQueryCondition(query, colCond);
       }
       if (status && status !== 'ALL') {
         const escapedStatus = status.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

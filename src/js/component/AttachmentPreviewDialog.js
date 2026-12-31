@@ -23,6 +23,7 @@ import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import ImageIcon from '@mui/icons-material/Image';
 import { ENDPOINT_URL } from '../apiConfig';
+import { printAttachmentViaIframe } from '../utils/dataGridFilterUtils';
 
 export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
   const [zoom, setZoom] = useState(1);
@@ -69,38 +70,17 @@ export default function AttachmentPreviewDialog({ open, onClose, attachment }) {
   const handleResetZoom = () => setZoom(1);
 
   const handlePrint = () => {
-    if (isPdf) {
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-        try {
-          iframeRef.current.contentWindow.focus();
-          iframeRef.current.contentWindow.print();
-          return;
-        } catch (e) {
-          console.warn('Iframe print blocked, falling back to print window:', e);
-        }
+    if (isPdf && iframeRef.current && iframeRef.current.contentWindow) {
+      try {
+        iframeRef.current.contentWindow.focus();
+        iframeRef.current.contentWindow.print();
+        return;
+      } catch (e) {
+        console.warn('Preview iframe print blocked, using hidden print iframe:', e);
       }
-      const printWindow = window.open(fileUrl, '_blank');
-      if (printWindow) {
-        printWindow.addEventListener('load', () => {
-          printWindow.focus();
-          printWindow.print();
-        });
-      }
-    } else if (isImage && fileUrl) {
-      const printWindow = window.open('', '_blank');
-      if (printWindow) {
-        const doc = printWindow.document;
-        doc.title = fileName;
-        const style = doc.createElement('style');
-        style.textContent = '@page { size: auto; margin: 10mm; } body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #fff; } img { max-width: 100%; max-height: 100vh; object-fit: contain; }';
-        doc.head.appendChild(style);
-        const img = doc.createElement('img');
-        img.src = fileUrl;
-        img.onload = () => { printWindow.print(); printWindow.close(); };
-        doc.body.appendChild(img);
-      }
-    } else if (fileUrl) {
-      window.open(fileUrl, '_blank');
+    }
+    if (fileUrl) {
+      printAttachmentViaIframe({ fileUrl, fileName, isPdf, isImage });
     }
   };
 
