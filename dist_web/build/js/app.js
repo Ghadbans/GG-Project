@@ -83520,6 +83520,7 @@ function NotificationVIewInfo() {
 /* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(4213);
 /* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_34__);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(85781);
+/* harmony import */ var _utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(51783);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -83538,6 +83539,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -83725,13 +83727,28 @@ function DailyExpensesReportInfo(_ref3) {
     _useState14 = _slicedToArray(_useState13, 2),
     TotalDExpenses = _useState14[0],
     setTotalDExpenses = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(0),
+    _useState16 = _slicedToArray(_useState15, 2),
+    TotalGrossCashOut = _useState16[0],
+    setTotalGrossCashOut = _useState16[1];
   var handleChangeSelected = e => {
     setSelectOptions(e.target.value);
     setMonth('');
   };
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    var TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + Number(row.total || 0), 0) : 0;
-    setTotalDExpenses(TPayExpenses);
+    // Rule 253: Match Dashboard Daily Expenses (OpEx) — exclude Employee Payroll Advances (Rule 174) and Input VAT
+    var opexSum = 0;
+    var grossSum = 0;
+    (filterMonthExpenses || []).forEach(row => {
+      var grossUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .safeNum */ .Iz)(row.total);
+      grossSum += grossUSD;
+      if (!(0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .isPayrollAdvanceOrDeductionExpense */ .iE)(row)) {
+        var vatUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .resolveVatInclusive */ .Wu)(row, grossUSD);
+        opexSum += Math.max(0, grossUSD - vatUSD);
+      }
+    });
+    setTotalDExpenses(opexSum);
+    setTotalGrossCashOut(grossSum);
   }, [filterMonthExpenses]);
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_17__.useReactToPrint)({
@@ -85820,7 +85837,7 @@ function ItemReportInfo(_ref3) {
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     if (onMonth) {
       setInfoOptions(onMonth);
-      setItem(onItem.filter(row => row.typeItem === 'Goods').map(row => {
+      setItem((onItem || []).filter(row => String(row.typeItem || '').trim().toLowerCase() === 'goods').map(row => {
         var relatedInvoice = notification.find(item => item.idInfo === row._id);
         return _objectSpread(_objectSpread({}, row), {}, {
           CreatedDate: row.Creates !== undefined ? row.Creates.dateComment : dayjs__WEBPACK_IMPORTED_MODULE_26___default()(relatedInvoice === null || relatedInvoice === void 0 ? void 0 : relatedInvoice.dateNotification).format('DD/MM/YYYY'),
@@ -85835,7 +85852,7 @@ function ItemReportInfo(_ref3) {
     setFilterItem = _useState18[1];
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
     if (infoOptions === 'Category') {
-      setFilterItem(itemCategory !== "" ? item.filter(row => row.itemCategory.toLowerCase().includes(itemCategory.toLowerCase())) : item);
+      setFilterItem(itemCategory !== "" ? item.filter(row => String(row.itemCategory || '').toLowerCase().includes(itemCategory.toLowerCase())) : item);
     } else if (infoOptions === 'Out of Stock') {
       setFilterItem(item === null || item === void 0 ? void 0 : item.filter(row => row.itemQuantity <= 0));
     } else if (infoOptions === 'Added Today') {
@@ -87712,6 +87729,7 @@ function MaintenanceReportInfo(_ref3) {
 /* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(4213);
 /* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_34__);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(85781);
+/* harmony import */ var _utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(51783);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -87730,6 +87748,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -87939,13 +87958,17 @@ function PayRollReportInfo(_ref3) {
     });
   });
   filterMonthPayRoll.forEach(row => {
+    var _row$employeeName, _row$employeeName2;
+    var empName = typeof row.employeeName === 'string' ? row.employeeName : ((_row$employeeName = row.employeeName) === null || _row$employeeName === void 0 ? void 0 : _row$employeeName.name) || ((_row$employeeName2 = row.employeeName) === null || _row$employeeName2 === void 0 ? void 0 : _row$employeeName2.employeeName) || 'Employee';
+    var grossUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .computeGrossPayrollUSD */ .zP)(row, 2800);
     monthArray.push({
       type: 'Pay Slip',
       month: row.month,
-      date: row.payDate,
+      date: row.payDate || row.month,
       number: row.payNumber,
-      description: 'Net Payable For ' + row.employeeName.name,
-      amount: row.totalPaidDollars
+      description: 'Gross Earned Payroll For ' + empName,
+      amount: grossUSD,
+      cashOut: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .computePayrollCashOutUSD */ .ms)(row, 2800)
     });
   });
   filterMonthItemPurchase.forEach(row => {
@@ -87998,10 +88021,11 @@ function PayRollReportInfo(_ref3) {
     setMonth('');
   };
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    var TPayment = filterMonthPayment.length > 0 ? filterMonthPayment.reduce((sum, row) => sum + row.amount, 0) : 0;
-    var TPayRoll = filterMonthPayRoll.length > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + row.totalPaidDollars, 0) : 0;
-    var TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + row.total, 0) : 0;
-    var TPayItemPurchase = filterMonthItemPurchase.length > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + row.amount, 0) : 0;
+    var TPayment = filterMonthPayment.length > 0 ? filterMonthPayment.reduce((sum, row) => sum + (Number(row.amount) || 0), 0) : 0;
+    // Rule 253: Match Dashboard Payroll Expenses (OpEx) using canonical computeGrossPayrollUSD (FC -> USD via effRate, never NaN)
+    var TPayRoll = filterMonthPayRoll.length > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_36__/* .computeGrossPayrollUSD */ .zP)(row, 2800), 0) : 0;
+    var TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + (Number(row.total) || 0), 0) : 0;
+    var TPayItemPurchase = filterMonthItemPurchase.length > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + (Number(row.amount) || 0), 0) : 0;
     var Gain = TPayment - (Number(TPayRoll) + Number(TPayExpenses) + Number(TPayItemPurchase));
     setTotalPayment(TPayment);
     setTotalDExpenses(TPayExpenses);
@@ -90201,7 +90225,7 @@ function ProjectReportInfo(_ref3) {
     _useState2 = _slicedToArray(_useState, 2),
     infoOptions = _useState2[0],
     setInfoOptions = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)(''),
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_2__.useState)('All'),
     _useState4 = _slicedToArray(_useState3, 2),
     selectOptions = _useState4[0],
     setSelectOptions = _useState4[1];
@@ -90290,6 +90314,9 @@ function ProjectReportInfo(_ref3) {
       return acc + relatedExpenses;
     }, 0) : 0;
     var projectSellInfo = FilterProject.length > 0 ? FilterProject.reduce((acc, row) => {
+      if (row.totalSell !== undefined && !isNaN(Number(row.totalSell))) {
+        return acc + Number(row.totalSell);
+      }
       var relatedSell = (row.relatedPurchase || []).filter(item => item.RelatedInvoice !== undefined).reduce((sum, item) => sum + Number(item.RelatedInvoice.totalInvoice || 0), 0);
       return acc + relatedSell;
     }, 0) : 0;
@@ -91398,11 +91425,12 @@ function ProjectReportInfo(_ref3) {
 /* harmony import */ var _mui_x_date_pickers_internals_demo__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(61087);
 /* harmony import */ var _mui_icons_material_LocalPrintshop__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(8659);
 /* harmony import */ var _mui_x_charts__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(17925);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(24974);
-/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_33___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_33__);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(4213);
-/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_34__);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(85781);
+/* harmony import */ var _utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(51783);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(24974);
+/* harmony import */ var exceljs__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(exceljs__WEBPACK_IMPORTED_MODULE_34__);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(4213);
+/* harmony import */ var file_saver__WEBPACK_IMPORTED_MODULE_35___default = /*#__PURE__*/__webpack_require__.n(file_saver__WEBPACK_IMPORTED_MODULE_35__);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(85781);
 var _excluded = ["className"];
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -91421,6 +91449,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -91759,26 +91788,29 @@ function RevenueExpensesAll(_ref3) {
   {/** Month Filter End */}
   var monthArray = [];
   if (type === 'Revenue' || type === 'Net Income' || type === 'All' || !type) {
-    filterMonthAllInvoices === null || filterMonthAllInvoices === void 0 || filterMonthAllInvoices.filter(r => r.status && !['draft', 'decline', 'void', 'voided', 'free of charge'].includes(String(r.status).trim().toLowerCase())).forEach(row => {
+    filterMonthAllInvoices === null || filterMonthAllInvoices === void 0 || filterMonthAllInvoices.filter(r => r.status && !_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .EXCLUDED_INVOICE_STATUSES */ .Od.has(String(r.status).trim().toLowerCase())).forEach(row => {
       var _row$customerName, _row$customerName2;
+      var grossUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.totalInvoice);
+      var vatUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveVatInclusive */ .Wu)(row, grossUSD);
+      var netUSD = Math.max(0, grossUSD - vatUSD);
       monthArray.push({
         type: 'Direct Invoice',
         date: row.invoiceDate,
         number: row.invoiceNumber,
         description: "Invoice for ".concat(((_row$customerName = row.customerName) === null || _row$customerName === void 0 ? void 0 : _row$customerName.customerName) || ((_row$customerName2 = row.customerName) === null || _row$customerName2 === void 0 ? void 0 : _row$customerName2.Customer) || 'Customer'),
-        amount: parseFloat(row.totalInvoice || 0),
-        payment: parseFloat(row.total || 0)
+        amount: netUSD,
+        payment: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.total)
       });
     });
-    filterMonthPOS === null || filterMonthPOS === void 0 || filterMonthPOS.forEach(row => {
-      var safePosRate = parseFloat(row.rate) > 0 ? parseFloat(row.rate) : systemRate > 1 ? systemRate : 2800;
+    filterMonthPOS === null || filterMonthPOS === void 0 || filterMonthPOS.filter(r => _utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .ACTIVE_POS_STATUSES */ .HL.has(String(r.status || '').trim().toLowerCase())).forEach(row => {
+      var posM = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .computePosMetricsUSD */ .Ho)(row, systemRate > 1 ? systemRate : 2800);
       monthArray.push({
         type: 'POS Invoice',
         date: row.invoiceDate,
         number: row.factureNumber,
         description: 'POS Sale',
-        amount: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / safePosRate,
-        payment: parseFloat(row.TotalAmountPaid || row.totalInvoice || 0) / safePosRate
+        amount: posM.netRevenueUSD,
+        payment: posM.netCashUSD
       });
     });
   }
@@ -91962,44 +91994,58 @@ function RevenueExpensesAll(_ref3) {
     setMonth('');
   };
   (0,react__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
-    // 1. Direct Invoice Collections vs POS Cash Collections
+    var effRate = systemRate > 1 ? systemRate : 2800;
+
+    // 1. Canonical True Cash In (Direct Cash/Bank/Advance Deposits excluding Credit-Account offsets + Net POS Cash)
     var dirColl = 0;
-    var posColl = 0;
     filterMonthPayment === null || filterMonthPayment === void 0 || filterMonthPayment.forEach(row => {
-      var _row$TotalAmount3, _row$TotalAmount4;
-      if (row.status === 'Voided') return;
-      var isAdvancedPayment = row.transactionType !== 'POS' && (((_row$TotalAmount3 = row.TotalAmount) === null || _row$TotalAmount3 === void 0 ? void 0 : _row$TotalAmount3.length) === 0 || !row.TotalAmount) && parseFloat(row.remaining || row.credit || 0) > 0;
-      if (isAdvancedPayment) return;
-      var appliedTotal = ((_row$TotalAmount4 = row.TotalAmount) === null || _row$TotalAmount4 === void 0 ? void 0 : _row$TotalAmount4.length) > 0 ? row.TotalAmount.reduce((s, it) => s + parseFloat(it.total || it.amount || 0), 0) : parseFloat(row.amount || 0);
-      var val = isFinite(appliedTotal) ? row.transactionType === 'Refund' ? -appliedTotal : appliedTotal : 0;
-      if (row.transactionType === 'POS') {
-        posColl += val;
-      } else {
-        dirColl += val;
+      var statusLower = String(row.status || '').trim().toLowerCase();
+      if (statusLower === 'voided' || statusLower === 'void') return;
+      var txTypeLower = String(row.transactionType || '').trim().toLowerCase();
+      if (txTypeLower === 'pos') return; // POS cash is computed canonically from filterMonthPOS
+      var modeLower = String(row.modes || '').trim().toLowerCase();
+      if (modeLower === 'credit-account') return; // Non-cash credit offset (Rule 151)
+
+      if (txTypeLower === 'refund') {
+        dirColl -= (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.amount);
+        return;
+      }
+      var cashAmount = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.amount);
+      if (String(row.excessAction || '').trim().toLowerCase() === 'return' && (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.returnUSD) > 0) {
+        cashAmount = Math.max(0, cashAmount - (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.returnUSD));
+      }
+      if (cashAmount > 0.005) {
+        dirColl += cashAmount;
       }
     });
+    var activePosRows = (filterMonthPOS || []).filter(r => _utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .ACTIVE_POS_STATUSES */ .HL.has(String(r.status || '').trim().toLowerCase()));
+    var posColl = activePosRows.reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .computePosMetricsUSD */ .Ho)(row, effRate).netCashUSD, 0);
     var totCashIn = dirColl + posColl;
 
-    // 2. Accrual Revenue
-    var TInvoice = (filterMonthAllInvoices === null || filterMonthAllInvoices === void 0 ? void 0 : filterMonthAllInvoices.length) > 0 ? filterMonthAllInvoices.filter(r => r.status && !['Draft', 'Decline', 'Void', 'Free of Charge'].includes(r.status)).reduce((sum, row) => sum + (parseFloat(row.totalInvoice || 0) || 0), 0) : 0;
-    var TPOS = (filterMonthPOS === null || filterMonthPOS === void 0 ? void 0 : filterMonthPOS.length) > 0 ? filterMonthPOS.reduce((sum, row) => sum + (parseFloat(row.totalInvoice || 0) || 0) / (parseFloat(row.rate) || 1), 0) : 0;
+    // 2. Canonical Accrual Net Revenue (Excl. VAT)
+    var TInvoice = (filterMonthAllInvoices || []).filter(r => r.status && !_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .EXCLUDED_INVOICE_STATUSES */ .Od.has(String(r.status).trim().toLowerCase())).reduce((sum, row) => {
+      var grossUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.totalInvoice);
+      return sum + Math.max(0, grossUSD - (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveVatInclusive */ .Wu)(row, grossUSD));
+    }, 0);
+    var TPOS = activePosRows.reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .computePosMetricsUSD */ .Ho)(row, effRate).netRevenueUSD, 0);
     var grossAccrualRevenue = TInvoice + TPOS;
 
-    // 3. Accrual Expenses
-    var TPayRoll = (filterMonthPayRoll === null || filterMonthPayRoll === void 0 ? void 0 : filterMonthPayRoll.length) > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + (parseFloat(row.totalPaidDollars || row.total || 0) || 0), 0) : 0;
-    var TPayExpenses = (filterMonthExpenses === null || filterMonthExpenses === void 0 ? void 0 : filterMonthExpenses.length) > 0 ? filterMonthExpenses.reduce((sum, row) => sum + (parseFloat(row.total || 0) || 0), 0) : 0;
-    var TPayItemPurchaseAccrual = (filterMonthItemPurchase === null || filterMonthItemPurchase === void 0 ? void 0 : filterMonthItemPurchase.length) > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + (parseFloat(row.totalUSD || row.total || row.amount || 0) || 0), 0) : 0;
+    // 3. Canonical OpEx (Gross Earned Payroll + Daily Expenses excl. Payroll Advances & Input VAT) & Cash Out
+    var TPayRoll = (filterMonthPayRoll || []).reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .computeGrossPayrollUSD */ .zP)(row, effRate), 0);
+    var TPayRollCash = (filterMonthPayRoll || []).reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .computePayrollCashOutUSD */ .ms)(row, effRate), 0);
+    var TPayExpenses = (filterMonthExpenses || []).filter(row => !(0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .isPayrollAdvanceOrDeductionExpense */ .iE)(row)).reduce((sum, row) => {
+      var grossUSD = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.total);
+      return sum + Math.max(0, grossUSD - (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveVatInclusive */ .Wu)(row, grossUSD));
+    }, 0);
+    var TPayExpensesGross = (filterMonthExpenses || []).reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(row.total), 0);
+    var TPayItemPurchaseAccrual = (filterMonthItemPurchase || []).filter(row => !_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .EXCLUDED_PURCHASE_STATUSES */ .KL.has(String(row.status || '').trim().toLowerCase())).reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveItemPurchaseTotalUSD */ .nX)(row, effRate), 0);
     var totAccrualExpenses = TPayRoll + TPayExpenses + TPayItemPurchaseAccrual;
 
     // 4. Cash Out (Disbursements)
-    var TPayItemPurchaseCash = (filterMonthItemPayments === null || filterMonthItemPayments === void 0 ? void 0 : filterMonthItemPayments.length) > 0 ? filterMonthItemPayments.reduce((sum, row) => {
-      var rateToUse = parseFloat(row.rate || systemRate || 1);
-      return sum + (parseFloat(row.totalUSD || parseFloat(row.amount || 0) + parseFloat(row.amountFC || 0) / rateToUse || 0) || 0);
-    }, 0) : 0;
-    var totCashOut = TPayRoll + TPayExpenses + TPayItemPurchaseCash;
+    var TPayItemPurchaseCash = (filterMonthItemPayments || []).reduce((sum, row) => sum + (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveItemPurchasePaymentUSD */ .$R)(row, effRate), 0);
+    var totCashOut = TPayRollCash + TPayExpensesGross + TPayItemPurchaseCash;
 
     // 5. Net Income & Gross Cash Flow
-    var netAccrualIncome = grossAccrualRevenue - totAccrualExpenses;
     var netGrossCashFlow = totCashIn - totCashOut;
 
     // 6. Monthly Credit Activity
@@ -92029,31 +92075,102 @@ function RevenueExpensesAll(_ref3) {
     setTotalCreditSettled(settledCredit);
     setNetCreditActivity(newCredit - settledCredit);
   }, [filterMonthPayment, filterMonthPayRoll, filterMonthExpenses, filterMonthItemPurchase, filterMonthItemPayments, filterMonthAllInvoices, filterMonthPOS, type, systemRate]);
+
+  // Rule 253: Canonical Dashboard summary alignment for Year & Month views (guarantees $0.00 variance vs Top 4 Cards & Dashboard)
+  var canonicalPeriodSummary = react__WEBPACK_IMPORTED_MODULE_2__.useMemo(() => {
+    if (!(financialSummary !== null && financialSummary !== void 0 && financialSummary.pnl) || !(financialSummary !== null && financialSummary !== void 0 && financialSummary.cashFlow)) return null;
+    var summaryYear = String(financialSummary.year || '');
+    var activeYear = dayjs__WEBPACK_IMPORTED_MODULE_18___default()(startDate).format('YYYY');
+    var yearMatches = summaryYear === 'ALL' ? selectOptions === 'All' : summaryYear === activeYear;
+    if (!yearMatches) return null;
+    if (selectOptions === 'Year' || selectOptions === 'All') {
+      var _financialSummary$bre, _financialSummary$bre2;
+      var pnl = financialSummary.pnl;
+      var cf = financialSummary.cashFlow;
+      var netRev = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(pnl.netRevenue);
+      var cogs = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(pnl.cogs);
+      var opex = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(pnl.opex);
+      var totalCosts = cogs + opex;
+      var netProfit = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(pnl.netProfit);
+      var cashIn = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(cf.cashIn);
+      var cashOut = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(cf.cashOut);
+      var netCashFlow = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(cf.netCashFlow);
+      return {
+        netRevenue: netRev,
+        grossRevenue: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)(pnl.grossRevenue),
+        cogs,
+        opex,
+        totalCosts,
+        netProfit,
+        cashIn,
+        cashOut,
+        netCashFlow,
+        dailyExpenses: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_financialSummary$bre = financialSummary.breakdown) === null || _financialSummary$bre === void 0 ? void 0 : _financialSummary$bre.dailyExpenses),
+        payroll: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_financialSummary$bre2 = financialSummary.breakdown) === null || _financialSummary$bre2 === void 0 ? void 0 : _financialSummary$bre2.payroll)
+      };
+    }
+    if (selectOptions === 'Month' && month) {
+      var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var mIdx = monthNames.findIndex(m => m.toLowerCase() === String(month).trim().toLowerCase());
+      if (mIdx >= 0) {
+        var _mp$netRevenue, _mp$cogs, _mp$opex, _mc$cashIn, _mc$cashOut, _mp$grossRevenue, _mp$dailyExpenses, _mp$payroll;
+        var mp = financialSummary.pnl.monthly || {};
+        var mc = financialSummary.cashFlow.monthly || {};
+        var _netRev = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$netRevenue = mp.netRevenue) === null || _mp$netRevenue === void 0 || (_mp$netRevenue = _mp$netRevenue[mIdx]) === null || _mp$netRevenue === void 0 ? void 0 : _mp$netRevenue.total);
+        var _cogs = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$cogs = mp.cogs) === null || _mp$cogs === void 0 || (_mp$cogs = _mp$cogs[mIdx]) === null || _mp$cogs === void 0 ? void 0 : _mp$cogs.total);
+        var _opex = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$opex = mp.opex) === null || _mp$opex === void 0 || (_mp$opex = _mp$opex[mIdx]) === null || _mp$opex === void 0 ? void 0 : _mp$opex.total);
+        var _totalCosts = _cogs + _opex;
+        var _netProfit = _netRev - _totalCosts;
+        var _cashIn = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mc$cashIn = mc.cashIn) === null || _mc$cashIn === void 0 || (_mc$cashIn = _mc$cashIn[mIdx]) === null || _mc$cashIn === void 0 ? void 0 : _mc$cashIn.total);
+        var _cashOut = (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mc$cashOut = mc.cashOut) === null || _mc$cashOut === void 0 || (_mc$cashOut = _mc$cashOut[mIdx]) === null || _mc$cashOut === void 0 ? void 0 : _mc$cashOut.total);
+        var _netCashFlow = _cashIn - _cashOut;
+        return {
+          netRevenue: _netRev,
+          grossRevenue: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$grossRevenue = mp.grossRevenue) === null || _mp$grossRevenue === void 0 || (_mp$grossRevenue = _mp$grossRevenue[mIdx]) === null || _mp$grossRevenue === void 0 ? void 0 : _mp$grossRevenue.total) || _netRev,
+          cogs: _cogs,
+          opex: _opex,
+          totalCosts: _totalCosts,
+          netProfit: _netProfit,
+          cashIn: _cashIn,
+          cashOut: _cashOut,
+          netCashFlow: _netCashFlow,
+          dailyExpenses: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$dailyExpenses = mp.dailyExpenses) === null || _mp$dailyExpenses === void 0 || (_mp$dailyExpenses = _mp$dailyExpenses[mIdx]) === null || _mp$dailyExpenses === void 0 ? void 0 : _mp$dailyExpenses.total),
+          payroll: (0,_utils_canonicalFinanceUtils__WEBPACK_IMPORTED_MODULE_33__/* .safeNum */ .Iz)((_mp$payroll = mp.payroll) === null || _mp$payroll === void 0 || (_mp$payroll = _mp$payroll[mIdx]) === null || _mp$payroll === void 0 ? void 0 : _mp$payroll.total)
+        };
+      }
+    }
+    return null;
+  }, [financialSummary, selectOptions, startDate, month]);
+  var dispNetRevenue = canonicalPeriodSummary ? canonicalPeriodSummary.netRevenue : TotalInvoices + TotalPOS;
+  var dispCogs = canonicalPeriodSummary ? canonicalPeriodSummary.cogs : TotalItemPurchase;
+  var dispOpex = canonicalPeriodSummary ? canonicalPeriodSummary.opex : TotalDExpenses + TotalPayRoll;
+  var dispTotalCosts = canonicalPeriodSummary ? canonicalPeriodSummary.totalCosts : TotalExpenses;
+  var dispNetProfit = canonicalPeriodSummary ? canonicalPeriodSummary.netProfit : dispNetRevenue - dispTotalCosts;
+  var dispCashIn = canonicalPeriodSummary ? canonicalPeriodSummary.cashIn : totalCashIn;
+  var dispCashOut = canonicalPeriodSummary ? canonicalPeriodSummary.cashOut : totalCashOut;
+  var dispNetCashFlow = canonicalPeriodSummary ? canonicalPeriodSummary.netCashFlow : grossCashFlow;
   var componentRef = (0,react__WEBPACK_IMPORTED_MODULE_2__.useRef)();
   var handlePrint = (0,react_to_print__WEBPACK_IMPORTED_MODULE_19__.useReactToPrint)({
     content: () => componentRef.current,
     pageStyle: "@page { size: A4 portrait; margin: 8mm 10mm 10mm 10mm; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }"
   });
   var data = [{
-    label: 'Total DailyExpenses',
-    value: TotalDExpenses
+    label: 'Net Revenue',
+    value: Math.max(0, dispNetRevenue)
   }, {
-    label: 'Total ItemPurchase',
-    value: TotalItemPurchase
+    label: 'Direct Costs (COGS)',
+    value: Math.max(0, dispCogs)
   }, {
-    label: 'Total PayRol',
-    value: TotalPayRoll
+    label: 'Operating Exp. (OpEx)',
+    value: Math.max(0, dispOpex)
   }, {
-    label: 'Total Payment',
-    value: totalCashIn
+    label: 'True Cash In',
+    value: Math.max(0, dispCashIn)
   }, {
-    label: 'Total Expenses',
-    value: TotalExpenses
-  }, {
-    label: 'Revenue',
-    value: TotalRevenue
+    label: 'True Cash Out',
+    value: Math.max(0, dispCashOut)
   }];
-  var palette = ['#eab308', '#643047', '#f97316', '#2563eb', '#ef4444', '#16a34a'];
+  var palette = ['#16a34a', '#eab308', '#ef4444', '#2563eb', '#643047'];
   var getTransactionDetail = row => {
     try {
       if (row.type === 'Item Purchase' || row.type === 'Item Purchase Payment') {
@@ -92128,8 +92245,46 @@ function RevenueExpensesAll(_ref3) {
   });
   var exportToExcel = /*#__PURE__*/function () {
     var _ref5 = _asyncToGenerator(function* () {
-      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_33___default().Workbook)();
-      var workSheet = workbook.addWorksheet('Sheet1');
+      var workbook = new (exceljs__WEBPACK_IMPORTED_MODULE_34___default().Workbook)();
+      var summarySheet = workbook.addWorksheet('Statement Summary');
+      summarySheet.columns = [{
+        header: 'Metric',
+        key: 'metric',
+        width: 42
+      }, {
+        header: 'Amount (USD)',
+        key: 'amount',
+        width: 22
+      }];
+      summarySheet.getRow(1).font = {
+        bold: true
+      };
+      [{
+        metric: 'Net Revenue (Accrual, Excl. VAT)',
+        amount: Number(dispNetRevenue.toFixed(2))
+      }, {
+        metric: 'Direct Costs / COGS',
+        amount: Number(dispCogs.toFixed(2))
+      }, {
+        metric: 'Operating Expenses (OpEx: Daily + Payroll)',
+        amount: Number(dispOpex.toFixed(2))
+      }, {
+        metric: 'Total Costs (COGS + OpEx)',
+        amount: Number(dispTotalCosts.toFixed(2))
+      }, {
+        metric: 'Net Profit (Accrual)',
+        amount: Number(dispNetProfit.toFixed(2))
+      }, {
+        metric: 'True Cash In (Collections)',
+        amount: Number(dispCashIn.toFixed(2))
+      }, {
+        metric: 'True Cash Out (Disbursements)',
+        amount: Number(dispCashOut.toFixed(2))
+      }, {
+        metric: 'Net Cash Flow',
+        amount: Number(dispNetCashFlow.toFixed(2))
+      }].forEach(r => summarySheet.addRow(r));
+      var workSheet = workbook.addWorksheet('Transactions');
       workSheet.columns = [{
         header: "Date",
         key: 'date',
@@ -92162,7 +92317,7 @@ function RevenueExpensesAll(_ref3) {
       var bold = new Blob([buffer], {
         type: 'application/octet-stream'
       });
-      (0,file_saver__WEBPACK_IMPORTED_MODULE_34__.saveAs)(bold, 'Statement_of_Accounts.xlsx');
+      (0,file_saver__WEBPACK_IMPORTED_MODULE_35__.saveAs)(bold, 'Statement_of_Accounts.xlsx');
     });
     return function exportToExcel() {
       return _ref5.apply(this, arguments);
@@ -92616,39 +92771,68 @@ function RevenueExpensesAll(_ref3) {
         padding: '8px 16px',
         color: '#334155'
       }
-    }, "Gross Revenue (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "Net Revenue (Accrual, Excl. VAT)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         textAlign: 'right',
         fontWeight: '500',
         color: '#15803d'
       }
-    }, "$", (TotalInvoices + TotalPOS).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "$", dispNetRevenue.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         color: '#334155'
       }
-    }, "Total Expenses (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "Direct Costs / COGS"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '8px 16px',
+        textAlign: 'right',
+        fontWeight: '500',
+        color: '#d97706'
+      }
+    }, "$", dispCogs.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '8px 16px',
+        color: '#334155'
+      }
+    }, "Operating Expenses (OpEx: Daily + Payroll)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         textAlign: 'right',
         fontWeight: '500',
         color: '#b91c1c'
       }
-    }, "$", TotalExpenses.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "$", dispOpex.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '8px 16px',
+        color: '#334155',
+        fontWeight: '600'
+      }
+    }, "Total Costs (COGS + OpEx)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+      style: {
+        padding: '8px 16px',
+        textAlign: 'right',
+        fontWeight: '600',
+        color: '#b91c1c'
+      }
+    }, "$", dispTotalCosts.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+      style: {
+        backgroundColor: '#f8fafc'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         fontWeight: 'bold',
-        color: TotalInvoices + TotalPOS - TotalExpenses >= 0 ? '#15803d' : '#b91c1c'
+        color: dispNetProfit >= 0 ? '#15803d' : '#b91c1c'
       }
-    }, "Net Income (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "Net Profit (Accrual)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         textAlign: 'right',
         fontWeight: 'bold',
-        color: TotalInvoices + TotalPOS - TotalExpenses >= 0 ? '#15803d' : '#b91c1c'
+        color: dispNetProfit >= 0 ? '#15803d' : '#b91c1c'
       }
-    }, "$", (TotalInvoices + TotalPOS - TotalExpenses).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+    }, dispNetProfit < 0 ? '-' : '', "$", Math.abs(dispNetProfit).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
       style: {
         borderTop: '1px dashed #cbd5e1'
       }
@@ -92657,26 +92841,26 @@ function RevenueExpensesAll(_ref3) {
         padding: '8px 16px',
         color: '#334155'
       }
-    }, "Total Cash In (Collections)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "True Cash In (Collections)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         textAlign: 'right',
         fontWeight: '500',
         color: '#15803d'
       }
-    }, "$", totalCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "$", dispCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         color: '#334155'
       }
-    }, "Total Cash Out (Disbursements)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "True Cash Out (Disbursements)"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '8px 16px',
         textAlign: 'right',
         fontWeight: '500',
         color: '#b91c1c'
       }
-    }, "$", totalCashOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
+    }, "$", dispCashOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("tr", {
       style: {
         backgroundColor: '#f8fafc',
         borderTop: '1px solid #e2e8f0'
@@ -92685,16 +92869,16 @@ function RevenueExpensesAll(_ref3) {
       style: {
         padding: '10px 16px',
         fontWeight: 'bold',
-        color: grossCashFlow >= 0 ? '#15803d' : '#b91c1c'
+        color: dispNetCashFlow >= 0 ? '#15803d' : '#b91c1c'
       }
-    }, "Gross Cash Flow"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
+    }, "Net Cash Flow"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("td", {
       style: {
         padding: '10px 16px',
         textAlign: 'right',
         fontWeight: 'bold',
-        color: grossCashFlow >= 0 ? '#15803d' : '#b91c1c'
+        color: dispNetCashFlow >= 0 ? '#15803d' : '#b91c1c'
       }
-    }, "$", grossCashFlow.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))))));
+    }, dispNetCashFlow < 0 ? '-' : '', "$", Math.abs(dispNetCashFlow).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))))));
   };
   return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
     style: {
@@ -92819,7 +93003,7 @@ function RevenueExpensesAll(_ref3) {
         backgroundColor: '#e2e8f0'
       }
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
     sx: {
       color: '#15803d'
     }
@@ -97431,6 +97615,171 @@ var handleUserLogout = /*#__PURE__*/function () {
     return _ref.apply(this, arguments);
   };
 }();
+
+/***/ },
+
+/***/ 51783
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   $R: () => (/* binding */ resolveItemPurchasePaymentUSD),
+/* harmony export */   HL: () => (/* binding */ ACTIVE_POS_STATUSES),
+/* harmony export */   Ho: () => (/* binding */ computePosMetricsUSD),
+/* harmony export */   Iz: () => (/* binding */ safeNum),
+/* harmony export */   KL: () => (/* binding */ EXCLUDED_PURCHASE_STATUSES),
+/* harmony export */   Od: () => (/* binding */ EXCLUDED_INVOICE_STATUSES),
+/* harmony export */   Wu: () => (/* binding */ resolveVatInclusive),
+/* harmony export */   iE: () => (/* binding */ isPayrollAdvanceOrDeductionExpense),
+/* harmony export */   ms: () => (/* binding */ computePayrollCashOutUSD),
+/* harmony export */   nX: () => (/* binding */ resolveItemPurchaseTotalUSD),
+/* harmony export */   zP: () => (/* binding */ computeGrossPayrollUSD)
+/* harmony export */ });
+/* unused harmony exports round2, resolveRate, hasTvaFlag, resolveExplicitTax, resolveCategoryName */
+/**
+ * Canonical financial calculation helpers mirrored 1-to-1 from server/routes/dashboardRoutes.js
+ * so every report in Professional Report Center reconciles with the main Dashboard ($0.00 variance).
+ */
+
+var EXCLUDED_INVOICE_STATUSES = new Set(['draft', 'decline', 'declined', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
+var ACTIVE_POS_STATUSES = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
+var EXCLUDED_PURCHASE_STATUSES = new Set(['void', 'voided', 'cancelled', 'canceled', 'draft']);
+function safeNum(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  var n = typeof val === 'number' ? val : parseFloat(String(val).replace(/,/g, ''));
+  return Number.isFinite(n) ? n : 0;
+}
+function round2(val) {
+  return Math.round(safeNum(val) * 100) / 100;
+}
+function resolveRate(docRate) {
+  var fallbackRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  var r = safeNum(docRate);
+  if (r > 0) return r;
+  var fb = safeNum(fallbackRate);
+  if (fb > 0) return fb;
+  return 2800;
+}
+function hasTvaFlag(item) {
+  return Boolean(item && (item.CheckTvA || item.checkTvA || item.CheckTva || item.hasTVA || item.tva || item.TVA));
+}
+function resolveExplicitTax(item) {
+  if (!item) return 0;
+  return safeNum(item.tax || item.taxUSD || item.taxUSd || item.taxAmount || item.vatAmount || item.TvaAmount || 0);
+}
+function resolveVatInclusive(item, grossUSD) {
+  var explicit = resolveExplicitTax(item);
+  if (explicit > 0) return explicit;
+  if (hasTvaFlag(item) && grossUSD > 0) {
+    return grossUSD * (16 / 116);
+  }
+  return 0;
+}
+function resolveCategoryName(cat) {
+  if (!cat) return 'General';
+  if (typeof cat === 'string') return cat.trim() || 'General';
+  return String(cat.expensesCategory || cat.name || 'General').trim();
+}
+
+/**
+ * Rule 174: Employee salary advances/deductions settled via payroll stay in Cash Out
+ * on the date cash leaves the box, but are excluded from Daily Expenses OpEx because
+ * full gross earned payroll is recognized under Payroll Expenses (prevents double-counting).
+ */
+function isPayrollAdvanceOrDeductionExpense(exp) {
+  if (!exp) return false;
+  var acct = String(exp.accountName || '').trim().toUpperCase();
+  if (acct !== 'EMPLOYEE') return false;
+  var cat = resolveCategoryName(exp.expenseCategory).toUpperCase();
+  if (!cat) return false;
+  return cat.includes('ADVANCED') || cat.includes('ACCOMPTE') || cat.includes('AVANCE') || cat.includes('DEDUCTION') || cat.includes('LOAN') || cat.includes('PRET') || cat.includes('ITEM LOST') || cat.includes('LOST') || cat.includes('PERDU') || cat.includes('FOOD') || cat.includes('NOURRITURE') || cat.includes('TRANSPORT') || cat.includes('BONUS') || cat.includes('PRIME') || cat.includes('RECOMPENSE');
+}
+function computeGrossPayrollUSD(pr) {
+  var branchRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  var effRate = resolveRate(pr === null || pr === void 0 ? void 0 : pr.rate, branchRate);
+  var totalPaidFC = safeNum(pr === null || pr === void 0 ? void 0 : pr.totalPaid);
+  var grossEarnedFC = totalPaidFC > 0 ? totalPaidFC : Math.max(0, safeNum(pr === null || pr === void 0 ? void 0 : pr.totalActualEarning) + safeNum(pr === null || pr === void 0 ? void 0 : pr.bonus));
+  if (grossEarnedFC > 0 && effRate > 0) {
+    return round2(grossEarnedFC / effRate);
+  }
+  var netUSD = safeNum(pr === null || pr === void 0 ? void 0 : pr.totalPaidDollars);
+  if (netUSD > 0) return round2(netUSD);
+  var netFC = safeNum(pr === null || pr === void 0 ? void 0 : pr.totalNet);
+  return netFC > 0 && effRate > 0 ? round2(netFC / effRate) : 0;
+}
+function computePayrollCashOutUSD(pr) {
+  var branchRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  var statusStr = String((pr === null || pr === void 0 ? void 0 : pr.status) || '').trim();
+  if (statusStr === 'UnPaid') return 0;
+  var effRate = resolveRate(pr === null || pr === void 0 ? void 0 : pr.rate, branchRate);
+  var rawPayUSD = safeNum(pr === null || pr === void 0 ? void 0 : pr.amountPayUSD);
+  var rawPayFC = safeNum(pr === null || pr === void 0 ? void 0 : pr.amountPayFC);
+  if (rawPayUSD > 0 || rawPayFC > 0) {
+    return round2(rawPayUSD + rawPayFC / effRate);
+  }
+  if (statusStr === 'Paid') {
+    var netUSD = safeNum(pr === null || pr === void 0 ? void 0 : pr.totalPaidDollars);
+    if (netUSD > 0) return round2(netUSD);
+    var netFC = safeNum(pr === null || pr === void 0 ? void 0 : pr.totalNet);
+    return netFC > 0 && effRate > 0 ? round2(netFC / effRate) : 0;
+  }
+  return 0;
+}
+function computePosMetricsUSD(pos) {
+  var branchRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  var rate = resolveRate(pos === null || pos === void 0 ? void 0 : pos.rate, branchRate);
+  var rawGrossUSD = safeNum((pos === null || pos === void 0 ? void 0 : pos.totalInvoice) || (pos === null || pos === void 0 ? void 0 : pos.TotalAmountPaid)) / rate;
+  var refundedUSD = safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedAmountUSD) > 0 ? safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedAmountUSD) : safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedAmountFC) / rate;
+  var grossUSD = Math.max(0, rawGrossUSD - refundedUSD);
+  var rawTaxUSD = safeNum(pos === null || pos === void 0 ? void 0 : pos.tax) > 0 ? safeNum(pos === null || pos === void 0 ? void 0 : pos.tax) / rate : 0;
+  var scaledTaxUSD = rawTaxUSD > 0 && rawGrossUSD > 0 && refundedUSD > 0 ? rawTaxUSD * (grossUSD / rawGrossUSD) : rawTaxUSD;
+  var vatUSD = scaledTaxUSD > 0 ? Math.min(scaledTaxUSD, grossUSD) : hasTvaFlag(pos) && grossUSD > 0 ? grossUSD * (16 / 116) : 0;
+  var netRevenueUSD = Math.max(0, grossUSD - vatUSD);
+  var rawCashPaidUSD = safeNum(pos === null || pos === void 0 ? void 0 : pos.TotalAmountPaid) > 0 ? Math.min(safeNum(pos === null || pos === void 0 ? void 0 : pos.TotalAmountPaid), safeNum(pos === null || pos === void 0 ? void 0 : pos.totalInvoice) || safeNum(pos === null || pos === void 0 ? void 0 : pos.TotalAmountPaid)) / rate : rawGrossUSD;
+  var refundedCashUSD = safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedCashUSD) > 0 ? safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedCashUSD) : safeNum(pos === null || pos === void 0 ? void 0 : pos.refundedCashFC) / rate;
+  var netCashUSD = Math.max(0, rawCashPaidUSD - refundedCashUSD);
+  var items = Array.isArray(pos === null || pos === void 0 ? void 0 : pos.items) ? pos.items : [];
+  var totalCostFC = items.reduce((sum, it) => {
+    var netQty = Math.max(0, safeNum(it === null || it === void 0 ? void 0 : it.itemQty) - safeNum(it === null || it === void 0 ? void 0 : it.refundedQty));
+    return sum + netQty * Math.max(0, safeNum(it === null || it === void 0 ? void 0 : it.itemCost));
+  }, 0);
+  var cogsUSD = totalCostFC / rate;
+  return {
+    rate,
+    rawGrossUSD: round2(rawGrossUSD),
+    refundedUSD: round2(refundedUSD),
+    grossUSD: round2(grossUSD),
+    vatUSD: round2(vatUSD),
+    netRevenueUSD: round2(netRevenueUSD),
+    netCashUSD: round2(netCashUSD),
+    cogsUSD: round2(cogsUSD)
+  };
+}
+function resolveItemPurchaseTotalUSD(ip) {
+  var branchRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  if (!ip) return 0;
+  if (ip.totalUSD !== undefined && ip.totalUSD !== null && ip.totalUSD !== '') {
+    var usd = safeNum(ip.totalUSD);
+    if (usd > 0) return usd;
+  }
+  var total = safeNum(ip.total);
+  if (total > 0) return total;
+  var fc = safeNum(ip.totalFC);
+  if (fc > 0) return fc / resolveRate(ip.rate, branchRate);
+  return 0;
+}
+function resolveItemPurchasePaymentUSD(p) {
+  var branchRate = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2800;
+  if (!p) return 0;
+  var explicitUSD = safeNum(p.totalUSD);
+  if (explicitUSD > 0) return explicitUSD;
+  var usdPart = safeNum(p.amount);
+  var fcPart = safeNum(p.amountFC);
+  if (fcPart > 0) {
+    return usdPart + fcPart / resolveRate(p.rate, branchRate);
+  }
+  return usdPart;
+}
 
 /***/ },
 
@@ -128222,7 +128571,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.151"};
+module.exports = {"rE":"3.7.152"};
 
 /***/ }
 
@@ -128346,7 +128695,7 @@ module.exports = {"rE":"3.7.151"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"31889a9b32d9db7fca89","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"54d83eee7cad0bf9d1ba","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4b661dc0394b9ed05d78","2495":"69cbaeb1aec40d1d8c88","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"36bfd62a05b77def25c1","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"6fdddad51f91799b84dd","3818":"7b29f7366f55bf433505","3970":"6f5ab9a4419dc3e85cd2","3976":"58fdeb0cf85d4ed43359","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"e98cac8da3eead5762aa","4444":"153632839ad96b962ad3","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"97cb8138ed6881e3a25c","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"2954c9f021c209e979f3","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"0f42eb6e0fd9285f7113","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7922":"bd06766805902b1453ff","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"266b2b43139834543dc6","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"b6828a9e5bc0781dade3","327":"64da888bd34471a9dd39","441":"31889a9b32d9db7fca89","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"54d83eee7cad0bf9d1ba","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1624":"196500e8119beb5f9dde","1645":"1900603b74b29f390650","1679":"0f06f13db9ae86045378","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"6cb1cf7d168ccb78871b","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"4b661dc0394b9ed05d78","2495":"69cbaeb1aec40d1d8c88","2529":"7881301209ac0ec9587c","2533":"4d00f900931f36f48df2","2572":"988bdb0639146635ded3","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"335343beca72d0c74f8e","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"a562c859672c2e93886d","2992":"71403ec3e72c30980908","3009":"5af2479b25249744e5d4","3058":"5bdae51707616ed91791","3094":"d08e6007cdc6c56c70f3","3229":"4fb51fa3d4b972ba355b","3426":"36bfd62a05b77def25c1","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"6fdddad51f91799b84dd","3818":"7b29f7366f55bf433505","3970":"6f5ab9a4419dc3e85cd2","3976":"58fdeb0cf85d4ed43359","4001":"9d48bcc7a294dfbe77c8","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"ec3126645d6128145ed5","4369":"fc1ea9142c24618b8f65","4444":"153632839ad96b962ad3","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"3bae98b04705fb3a06df","4841":"1175c84631cdf88b52f2","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"c9b869348f6d30b75ddf","5394":"97cb8138ed6881e3a25c","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"2a8652eca081b925d669","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"644bcc9456f521c6c439","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"2954c9f021c209e979f3","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"0f42eb6e0fd9285f7113","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"05149bdaf18695341e47","7922":"bd06766805902b1453ff","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"21917aac45b931774c1b","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8791":"266b2b43139834543dc6","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"861e5d115d3ef42082d3","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"a309cf9b32a955bc9e49","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ea26c9ed3a00bc9ed01c"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	

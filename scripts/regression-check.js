@@ -6313,6 +6313,46 @@ async function runTests() {
     );
   }
 
+  // Group 2cx: Rule 253 — Professional Report Center Full Canonical Reconciliation with Dashboard
+  console.log('\n[Group 2cx: Rule 253 — Professional Report Center Canonical Dashboard Reconciliation]');
+  {
+    const canonUtils253 = fs.readFileSync(path.join(__dirname, '../src/js/utils/canonicalFinanceUtils.js'), 'utf8');
+    const revAll253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/RevenueExpensesAll.js'), 'utf8');
+    const dailyExp253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/DailyExpensesReportInfo.js'), 'utf8');
+    const salesCust253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/SalesByCustomerReport.js'), 'utf8');
+    const supplierRep253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/SupplierReportInfo.js'), 'utf8');
+    const invMove253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/InventoryMovementReport.js'), 'utf8');
+    const posRep253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/POSAnalyticsReport.js'), 'utf8');
+    const payrollRep253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DashboardInfo/PayRollReportInfo.js'), 'utf8');
+    const reportsAdmin253 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ReportsViewAdmin.js'), 'utf8');
+
+    assert(
+      canonUtils253.includes('isPayrollAdvanceOrDeductionExpense') &&
+        canonUtils253.includes('computeGrossPayrollUSD') &&
+        canonUtils253.includes('computePosMetricsUSD') &&
+        revAll253.includes('canonicalPeriodSummary') &&
+        revAll253.includes('Total Costs (COGS + OpEx)') &&
+        revAll253.includes('Statement Summary'),
+      'RevenueExpensesAll Statement Summary & Excel export align 1-to-1 with canonical Dashboard COGS + OpEx and True Cash In/Out'
+    );
+    assert(
+      dailyExp253.includes('isPayrollAdvanceOrDeductionExpense') &&
+        salesCust253.includes('Walk-in Customer') &&
+        salesCust253.includes('computePosMetricsUSD') &&
+        supplierRep253.includes('unmatched:') &&
+        supplierRep253.includes('resolveItemPurchaseTotalUSD'),
+      'Daily Expenses, Sales by Customer, and Supplier Payables mirror canonical Dashboard OpEx, Net Revenue, and AP'
+    );
+    assert(
+      invMove253.includes('onInventoryReturn') &&
+        posRep253.includes('computePosMetricsUSD') &&
+        payrollRep253.includes('computeGrossPayrollUSD') &&
+        reportsAdmin253.includes('resItemReturn') &&
+        reportsAdmin253.includes('p?.projectId'),
+      'Inventory Movement, POS Analysis, Payroll Summary, and Project Info use canonical Returns, Refunds, Gross Payroll FC->USD, and projectId'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

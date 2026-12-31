@@ -305,7 +305,7 @@ function ReportsViewAdmin() {
         const [
           resItems, resInvoices, resExpenses, resPayroll,
           resPayments, resItemPurchases, resMaintenance, resProjects,
-          resPos, resItemOut, resSuppliers, resCustomers, resPurchases
+          resPos, resItemOut, resItemReturn, resSuppliers, resCustomers, resPurchases
         ] = await Promise.all([
           cachedGet(`${ENDPOINT_URL}/item`),
           cachedGet(`${ENDPOINT_URL}/invoice?summary=true`),
@@ -317,6 +317,7 @@ function ReportsViewAdmin() {
           cachedGet(`${ENDPOINT_URL}/projects`),
           cachedGet(`${ENDPOINT_URL}/pos?summary=true`),
           cachedGet(`${ENDPOINT_URL}/itemOut`).catch(() => ({ data: { data: [] } })),
+          cachedGet(`${ENDPOINT_URL}/itemReturn`).catch(() => ({ data: { data: [] } })),
           cachedGet(`${ENDPOINT_URL}/Supplier`),
           cachedGet(`${ENDPOINT_URL}/customer`),
           cachedGet(`${ENDPOINT_URL}/purchase?summary=true`).catch(() => ({ data: { data: [] } }))
@@ -327,9 +328,18 @@ function ReportsViewAdmin() {
 
         // Pre-index maps for O(N) enrichment instead of O(P * E) / O(PU * I) nested scans
         const invoiceByRef2 = new Map();
+        const invoicesByProjectId = new Map();
         for (const inv of rawInvoices) {
-          if (inv && inv.ReferenceName2 && !invoiceByRef2.has(String(inv.ReferenceName2))) {
+          if (!inv) continue;
+          const invSt = String(inv.status || '').trim().toLowerCase();
+          if (['draft', 'decline', 'declined', 'void', 'voided', 'free of charge', 'cancelled', 'canceled'].includes(invSt)) continue;
+          if (inv.ReferenceName2 && !invoiceByRef2.has(String(inv.ReferenceName2))) {
             invoiceByRef2.set(String(inv.ReferenceName2), inv);
+          }
+          const directProjId = inv.projectId ? String(inv.projectId) : (inv.Ref?._id ? String(inv.Ref._id) : '');
+          if (directProjId) {
+            if (!invoicesByProjectId.has(directProjId)) invoicesByProjectId.set(directProjId, []);
+            invoicesByProjectId.get(directProjId).push(inv);
           }
         }
         const expensesByProjectId = new Map();
@@ -346,7 +356,10 @@ function ReportsViewAdmin() {
         }));
         const purchasesByProjectId = new Map();
         for (const p of rawPurchases) {
-          const pid = p?.projectName?._id ? String(p.projectName._id) : (typeof p?.projectName === 'string' ? p.projectName : '');
+          // Rule 253: Prefer canonical projectId before legacy projectName._id
+          const pid = p?.projectId
+            ? String(p.projectId)
+            : (p?.projectName?._id ? String(p.projectName._id) : (typeof p?.projectName === 'string' ? p.projectName : ''));
           if (!pid) continue;
           if (!purchasesByProjectId.has(pid)) purchasesByProjectId.set(pid, []);
           purchasesByProjectId.get(pid).push(p);
@@ -355,12 +368,28 @@ function ReportsViewAdmin() {
           const pid = String(row._id);
           const relatedExpenses = expensesByProjectId.get(pid) || [];
           const relatedPurchase = purchasesByProjectId.get(pid) || [];
+          // Deduplicate invoices linked via purchase.RelatedInvoice OR direct inv.projectId
+          const seenInvIds = new Set();
+          const projectInvoices = [];
+          relatedPurchase.forEach(p => {
+            if (p.RelatedInvoice && !seenInvIds.has(String(p.RelatedInvoice._id))) {
+              seenInvIds.add(String(p.RelatedInvoice._id));
+              projectInvoices.push(p.RelatedInvoice);
+            }
+          });
+          (invoicesByProjectId.get(pid) || []).forEach(inv => {
+            if (!seenInvIds.has(String(inv._id))) {
+              seenInvIds.add(String(inv._id));
+              projectInvoices.push(inv);
+            }
+          });
           return {
             ...row,
             id: row._id,
             expenses: relatedExpenses,
             relatedPurchase,
-            totalSell: relatedPurchase.filter(i => i.RelatedInvoice).reduce((s, i) => s + (parseFloat(i.RelatedInvoice?.totalInvoice) || 0), 0),
+            relatedInvoices: projectInvoices,
+            totalSell: projectInvoices.reduce((s, inv) => s + (parseFloat(inv?.totalInvoice) || 0), 0),
             totalExpenses: relatedExpenses.reduce((s, i) => s + (parseFloat(i.total) || 0), 0),
             totalItemCost: relatedPurchase.reduce((s, i) => s + (parseFloat(i.infoCost) || 0), 0)
           };
@@ -368,6 +397,9 @@ function ReportsViewAdmin() {
         const enrichedMaintenance = (resMaintenance.data?.data || []).map(row => ({
           ...row,
           id: row._id,
+          technicianAssign: typeof row.technicianAssign === 'object' && row.technicianAssign !== null
+            ? (row.technicianAssign.employeeName || row.technicianAssign.name || '')
+            : String(row.technicianAssign || '').trim(),
           infoSell: (parseFloat(row.subTotal) || 0) || (row.items || []).reduce((sum, it) => sum + (parseFloat(it.itemAmount) || (parseFloat(it.itemQty || 0) * parseFloat(it.itemRate || 0)) || 0), 0),
           infoCost: (row.items || []).reduce((sum, it) => sum + ((parseFloat(it.itemOut !== undefined ? it.itemOut : (it.itemQty || 0)) * parseFloat(it.itemCost !== undefined ? it.itemCost : (it.costPrice || it.itemCostPrice || 0))) || 0), 0)
         }));
@@ -383,6 +415,7 @@ function ReportsViewAdmin() {
           projects: enrichedProjects,
           pos: resPos.data?.data || [],
           itemOut: Array.isArray(resItemOut.data?.data) ? resItemOut.data.data : (Array.isArray(resItemOut.data) ? resItemOut.data : []),
+          itemReturn: Array.isArray(resItemReturn.data?.data) ? resItemReturn.data.data : (Array.isArray(resItemReturn.data) ? resItemReturn.data : []),
           suppliers: resSuppliers.data?.data || [],
           customers: resCustomers.data?.data || []
         };
@@ -725,6 +758,8 @@ function ReportsViewAdmin() {
                                   selectedYear={selectedYear}
                                   onInventoryIn={data.itemPurchases}
                                   onInventoryOut={data.itemOut}
+                                  onInventoryReturn={data.itemReturn}
+                                  onPos={data.pos}
                                   onPeriodModeChange={setSubReportPeriodMode}
                                 />
                               )}

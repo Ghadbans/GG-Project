@@ -11,6 +11,11 @@ import isBetween from 'dayjs/plugin/isBetween';
 import ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import {
+    EXCLUDED_PURCHASE_STATUSES,
+    resolveItemPurchaseTotalUSD,
+    resolveItemPurchasePaymentUSD,
+} from '../../../utils/canonicalFinanceUtils';
 
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
@@ -45,22 +50,44 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
             };
         });
 
-        // Map purchases to suppliers and calculate
+        // Map purchases to suppliers and calculate (Rule 253: never drop bills with missing/unmatched manufacturerID; match Dashboard AP 1-to-1)
         purchasesList.forEach(purchase => {
             const stLower = String(purchase.status || 'Unpaid').trim().toLowerCase();
-            if (['void', 'voided', 'cancelled', 'canceled', 'draft'].includes(stLower)) return;
-            // Find supplier match (either by ID or storeName/manufacturer string match)
+            if (EXCLUDED_PURCHASE_STATUSES.has(stLower)) return;
+
             let matchedSupplierId = purchase.manufacturerID;
-            
-            // Fallback if ID is missing but we have name match
-            if (!matchedSupplierId) {
-                const found = suppliersList.find(s => s.storeName === purchase.manufacturer || s.supplierName === purchase.manufacturer);
-                if (found) matchedSupplierId = found._id;
+            const rawMfg = String(purchase.manufacturer || '').trim();
+            const rawMfgLower = rawMfg.toLowerCase();
+
+            if (!matchedSupplierId || !supplierMap[matchedSupplierId]) {
+                const found = suppliersList.find(s =>
+                    (s.storeName && String(s.storeName).trim().toLowerCase() === rawMfgLower) ||
+                    (s.supplierName && String(s.supplierName).trim().toLowerCase() === rawMfgLower)
+                );
+                if (found) {
+                    matchedSupplierId = found._id;
+                } else {
+                    const fallbackKey = `unmatched:${rawMfgLower || 'unknown'}`;
+                    if (!supplierMap[fallbackKey]) {
+                        supplierMap[fallbackKey] = {
+                            id: fallbackKey,
+                            name: rawMfg || 'Unknown Supplier',
+                            storeName: rawMfg || '-',
+                            totalBilled: 0,
+                            totalPaid: 0,
+                            balance: 0,
+                            unpaidCount: 0,
+                            status: 'Paid',
+                            purchases: []
+                        };
+                    }
+                    matchedSupplierId = fallbackKey;
+                }
             }
 
             if (matchedSupplierId && supplierMap[matchedSupplierId]) {
-                const totalVal = (purchase.totalUSD !== undefined && Number(purchase.totalUSD) > 0) ? Number(purchase.totalUSD) : Number(purchase.total || 0);
-                
+                const totalVal = resolveItemPurchaseTotalUSD(purchase, 2800);
+
                 let purchaseStatus = purchase.status || 'Unpaid';
                 if (stLower === 'partially-paid' || stLower === 'partially_paid') {
                     purchaseStatus = 'Partially-Paid';
@@ -68,37 +95,40 @@ function SupplierReportInfo({ onSuppliers, onItemPurchase }) {
 
                 let paidVal = 0;
                 if (Array.isArray(purchase.payments) && purchase.payments.length > 0) {
-                    paidVal = purchase.payments.reduce((sum, p) => {
-                        const safeRate = parseFloat(p.rate) > 0 ? parseFloat(p.rate) : 2800;
-                        return sum + (parseFloat(p.totalUSD) || (parseFloat(p.amount || 0) + (parseFloat(p.amountFC || 0) / safeRate)));
-                    }, 0);
+                    paidVal = purchase.payments.reduce((sum, p) => sum + resolveItemPurchasePaymentUSD(p, 2800), 0);
                 } else if (stLower === 'paid') {
                     paidVal = totalVal;
                 }
-                
-                const unpaidVal = Math.max(0, totalVal - paidVal);
+
+                // Exact mirror of dashboardRoutes.js: Paid bills have $0 AP; only unpaid/partial bills > $0.005 count in AP
+                const rawUnpaid = Math.max(0, totalVal - paidVal);
+                const unpaidVal = (stLower !== 'paid' && rawUnpaid > 0.005) ? rawUnpaid : 0;
 
                 supplierMap[matchedSupplierId].purchases.push({
                     ...purchase,
                     calculatedTotal: totalVal,
-                    calculatedPaid: paidVal,
+                    calculatedPaid: stLower === 'paid' ? totalVal : paidVal,
                     calculatedBalance: unpaidVal,
                     displayStatus: purchaseStatus
                 });
 
                 supplierMap[matchedSupplierId].totalBilled += totalVal;
-                supplierMap[matchedSupplierId].totalPaid += paidVal;
+                supplierMap[matchedSupplierId].totalPaid += (stLower === 'paid' ? totalVal : Math.min(totalVal, paidVal));
+                supplierMap[matchedSupplierId].balance += unpaidVal;
+                if (unpaidVal > 0.005) {
+                    supplierMap[matchedSupplierId].unpaidCount = (supplierMap[matchedSupplierId].unpaidCount || 0) + 1;
+                }
             }
         });
 
-        // Finalize balance and overall status
+        // Finalize overall status
         Object.values(supplierMap).forEach(s => {
-            s.balance = s.totalBilled - s.totalPaid;
             if (s.totalBilled === 0) {
                 s.status = '-';
-            } else if (s.balance <= 0) {
+            } else if (s.balance <= 0.005) {
+                s.balance = 0;
                 s.status = 'Paid';
-            } else if (s.totalPaid > 0 && s.balance > 0) {
+            } else if (s.totalPaid > 0 && s.balance > 0.005) {
                 s.status = 'Partially-Paid';
             } else {
                 s.status = 'Unpaid';

@@ -13,14 +13,23 @@ import { FileDownload, TrendingUp, Receipt, PointOfSale } from '@mui/icons-mater
 import Button from '@mui/material/Button';
 
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import { ACTIVE_POS_STATUSES, computePosMetricsUSD } from '../../../utils/canonicalFinanceUtils';
 
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
 
 function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
-    const [dateRange, setDateRange] = useState('All');
+    const [dateRange, setDateRange] = useState(() => (selectedYear && selectedYear !== 'All' ? 'Year' : 'All'));
     const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
     const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
+
+    useEffect(() => {
+        if (selectedYear && selectedYear !== 'All') {
+            setDateRange('Year');
+        } else if (selectedYear === 'All') {
+            setDateRange('All');
+        }
+    }, [selectedYear]);
 
     useEffect(() => {
         if (typeof onPeriodModeChange === 'function') {
@@ -29,7 +38,7 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
     }, [dateRange, onPeriodModeChange]);
 
     const processedData = useMemo(() => {
-        if (!onPos || !Array.isArray(onPos)) return { items: [], chartData: [], stats: { revenue: 0, count: 0, profit: 0 } };
+        if (!onPos || !Array.isArray(onPos)) return { items: [], chartData: [], stats: { revenue: 0, cashIn: 0, refunds: 0, count: 0, profit: 0 } };
 
         const now = dayjs();
         let start, end;
@@ -48,9 +57,8 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
             end = dayjs(customEnd).endOf('day');
         }
 
-        const activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
         const filtered = onPos.filter(inv => {
-            if (!activePos.has(String(inv.status || '').trim().toLowerCase())) return false;
+            if (!ACTIVE_POS_STATUSES.has(String(inv.status || '').trim().toLowerCase())) return false;
             if (dateRange === 'All') return true;
             let d = dayjs(inv.invoiceDate, ['YYYY-MM-DD', 'DD/MM/YYYY', 'MM/DD/YYYY', 'YYYY/MM/DD'], true);
             if (!d.isValid()) d = dayjs(inv.invoiceDate);
@@ -58,16 +66,15 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
         });
 
         const stats = filtered.reduce((acc, curr) => {
-            const safeRate = Number(curr.rate) > 0 ? Number(curr.rate) : 2800;
-            const sell = (Number(curr.TotalAmountPaid || 0)) / safeRate;
-            const cost = (curr.items || []).reduce((sum, it) => sum + (Math.max(0, (Number(it.itemQty) || 0) - (Number(it.refundedQty) || 0)) * (Number(it.itemCost) || 0)), 0) / safeRate;
-
+            const m = computePosMetricsUSD(curr, 2800);
             return {
-                revenue: acc.revenue + sell,
+                revenue: acc.revenue + m.netRevenueUSD,
+                cashIn: acc.cashIn + m.netCashUSD,
+                refunds: acc.refunds + m.refundedUSD,
                 count: acc.count + 1,
-                profit: acc.profit + (sell - cost)
+                profit: acc.profit + (m.netRevenueUSD - m.cogsUSD)
             };
-        }, { revenue: 0, count: 0, profit: 0 });
+        }, { revenue: 0, cashIn: 0, refunds: 0, count: 0, profit: 0 });
 
         // Chart Data (Last 12 months)
         const months = [];
@@ -77,11 +84,8 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
             const endM = m.endOf('month');
             const monthLabel = m.format('MMM');
             const monthSales = onPos
-                .filter(inv => activePos.has(String(inv.status || '').trim().toLowerCase()) && dayjs(inv.invoiceDate).isBetween(startM, endM, 'day', '[]'))
-                .reduce((sum, inv) => {
-                    const safeRate = Number(inv.rate) > 0 ? Number(inv.rate) : 2800;
-                    return sum + (Number(inv.TotalAmountPaid || 0) / safeRate);
-                }, 0);
+                .filter(inv => ACTIVE_POS_STATUSES.has(String(inv.status || '').trim().toLowerCase()) && dayjs(inv.invoiceDate).isBetween(startM, endM, 'day', '[]'))
+                .reduce((sum, inv) => sum + computePosMetricsUSD(inv, 2800).netRevenueUSD, 0);
             months.push({ label: monthLabel, value: Math.round(monthSales * 100) / 100 });
         }
 
@@ -95,14 +99,19 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
             { header: 'Invoice #', key: 'facture', width: 15 },
             { header: 'Date', key: 'date', width: 15 },
             { header: 'Customer', key: 'customer', width: 25 },
-            { header: 'Total Paid (USD)', key: 'amount', width: 15 },
+            { header: 'Net Revenue (USD)', key: 'netRevenue', width: 18 },
+            { header: 'Net Cash Collected (USD)', key: 'netCash', width: 20 },
+            { header: 'Refunded (USD)', key: 'refunded', width: 15 },
         ];
         processedData.items.forEach(row => {
+            const m = computePosMetricsUSD(row, 2800);
             worksheet.addRow({
                 facture: `S-${String(row.factureNumber).padStart(5, '0')}`,
                 date: dayjs(row.invoiceDate).format('YYYY-MM-DD'),
                 customer: row.customerName?.customerName || 'Walk-in',
-                amount: (row.TotalAmountPaid || 0) / (Number(row.rate) > 0 ? Number(row.rate) : 2800)
+                netRevenue: m.netRevenueUSD,
+                netCash: m.netCashUSD,
+                refunded: m.refundedUSD
             });
         });
         const buffer = await workbook.xlsx.writeBuffer();
@@ -209,7 +218,7 @@ function POSAnalyticsReport({ onPos, selectedYear, onPeriodModeChange }) {
                                 <TableCell>S-{String(row.factureNumber).padStart(5, '0')}</TableCell>
                                 <TableCell>{dayjs(row.invoiceDate).format('DD MMM YYYY')}</TableCell>
                                 <TableCell>{row.customerName?.customerName || 'Walk-in'}</TableCell>
-                                <TableCell align="right">${((row.TotalAmountPaid || 0) / (row.rate || 1)).toLocaleString()}</TableCell>
+                                <TableCell align="right">${computePosMetricsUSD(row, 2800).netCashUSD.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
                             </TableRow>
                         ))}
                         {processedData.items.length > 10 && (

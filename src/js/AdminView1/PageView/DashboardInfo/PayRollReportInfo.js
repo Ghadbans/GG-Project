@@ -58,6 +58,7 @@ import { PieChart } from '@mui/x-charts';
 import ExcelJS from 'exceljs'
 import { saveAs } from 'file-saver';
 import { Explicit } from '@mui/icons-material';
+import { computeGrossPayrollUSD, computePayrollCashOutUSD } from '../../../utils/canonicalFinanceUtils';
 
 const PrintTooltip = styled(({ className, ...props }) => (
   <Tooltip {...props} classes={{ popper: className }} />
@@ -176,13 +177,18 @@ function PayRollReportInfo({ onMonth, onPayRoll, selectedYear, onPeriodModeChang
     })
   })
   filterMonthPayRoll.forEach(row => {
+    const empName = typeof row.employeeName === 'string'
+      ? row.employeeName
+      : (row.employeeName?.name || row.employeeName?.employeeName || 'Employee');
+    const grossUSD = computeGrossPayrollUSD(row, 2800);
     monthArray.push({
       type: 'Pay Slip',
       month: row.month,
-      date: row.payDate,
+      date: row.payDate || row.month,
       number: row.payNumber,
-      description: 'Net Payable For ' + row.employeeName.name,
-      amount: row.totalPaidDollars,
+      description: 'Gross Earned Payroll For ' + empName,
+      amount: grossUSD,
+      cashOut: computePayrollCashOutUSD(row, 2800),
     })
   })
   filterMonthItemPurchase.forEach(row => {
@@ -218,10 +224,11 @@ function PayRollReportInfo({ onMonth, onPayRoll, selectedYear, onPeriodModeChang
   }
 
   useEffect(() => {
-    const TPayment = filterMonthPayment.length > 0 ? filterMonthPayment.reduce((sum, row) => sum + row.amount, 0) : 0
-    const TPayRoll = filterMonthPayRoll.length > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + row.totalPaidDollars, 0) : 0
-    const TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + row.total, 0) : 0
-    const TPayItemPurchase = filterMonthItemPurchase.length > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + row.amount, 0) : 0
+    const TPayment = filterMonthPayment.length > 0 ? filterMonthPayment.reduce((sum, row) => sum + (Number(row.amount) || 0), 0) : 0
+    // Rule 253: Match Dashboard Payroll Expenses (OpEx) using canonical computeGrossPayrollUSD (FC -> USD via effRate, never NaN)
+    const TPayRoll = filterMonthPayRoll.length > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + computeGrossPayrollUSD(row, 2800), 0) : 0
+    const TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + (Number(row.total) || 0), 0) : 0
+    const TPayItemPurchase = filterMonthItemPurchase.length > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + (Number(row.amount) || 0), 0) : 0
     const Gain = TPayment - (Number(TPayRoll) + Number(TPayExpenses) + Number(TPayItemPurchase))
     setTotalPayment(TPayment);
     setTotalDExpenses(TPayExpenses);

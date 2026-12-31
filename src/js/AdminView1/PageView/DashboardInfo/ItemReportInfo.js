@@ -109,7 +109,7 @@ function ItemReportInfo({ onMonth, onItem }) {
   useEffect(() => {
     if (onMonth) {
       setInfoOptions(onMonth);
-      setItem(onItem.filter(row => row.typeItem === 'Goods').map((row) => {
+      setItem((onItem || []).filter(row => String(row.typeItem || '').trim().toLowerCase() === 'goods').map((row) => {
         const relatedInvoice = notification.find((item) => item.idInfo === row._id)
         return ({
           ...row,
@@ -125,7 +125,7 @@ function ItemReportInfo({ onMonth, onItem }) {
   const [FilterItem, setFilterItem] = useState([])
   useEffect(() => {
     if (infoOptions === 'Category') {
-      setFilterItem(itemCategory !== "" ? item.filter((row) => row.itemCategory.toLowerCase().includes(itemCategory.toLowerCase())) : item);
+      setFilterItem(itemCategory !== "" ? item.filter((row) => String(row.itemCategory || '').toLowerCase().includes(itemCategory.toLowerCase())) : item);
     } else if (infoOptions === 'Out of Stock') {
       setFilterItem(item?.filter((row) => row.itemQuantity <= 0));
     } else if (infoOptions === 'Added Today') {

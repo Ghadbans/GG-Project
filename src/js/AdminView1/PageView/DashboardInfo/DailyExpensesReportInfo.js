@@ -59,6 +59,11 @@ import { PieChart } from '@mui/x-charts';
 import ExcelJS from 'exceljs'
 import { saveAs } from 'file-saver';
 import { Explicit } from '@mui/icons-material';
+import {
+  safeNum,
+  resolveVatInclusive,
+  isPayrollAdvanceOrDeductionExpense,
+} from '../../../utils/canonicalFinanceUtils';
 
 
 const PrintTooltip = styled(({ className, ...props }) => (
@@ -160,6 +165,7 @@ function DailyExpensesReportInfo({ onMonth, onExpenses, selectedYear, onPeriodMo
     })
   })
   const [TotalDExpenses, setTotalDExpenses] = useState(0);
+  const [TotalGrossCashOut, setTotalGrossCashOut] = useState(0);
 
   const handleChangeSelected = (e) => {
     setSelectOptions(e.target.value)
@@ -167,8 +173,19 @@ function DailyExpensesReportInfo({ onMonth, onExpenses, selectedYear, onPeriodMo
   }
 
   useEffect(() => {
-    const TPayExpenses = filterMonthExpenses.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + Number(row.total || 0), 0) : 0;
-    setTotalDExpenses(TPayExpenses);
+    // Rule 253: Match Dashboard Daily Expenses (OpEx) — exclude Employee Payroll Advances (Rule 174) and Input VAT
+    let opexSum = 0;
+    let grossSum = 0;
+    (filterMonthExpenses || []).forEach((row) => {
+      const grossUSD = safeNum(row.total);
+      grossSum += grossUSD;
+      if (!isPayrollAdvanceOrDeductionExpense(row)) {
+        const vatUSD = resolveVatInclusive(row, grossUSD);
+        opexSum += Math.max(0, grossUSD - vatUSD);
+      }
+    });
+    setTotalDExpenses(opexSum);
+    setTotalGrossCashOut(grossSum);
   }, [filterMonthExpenses]);
 
   const componentRef = useRef();

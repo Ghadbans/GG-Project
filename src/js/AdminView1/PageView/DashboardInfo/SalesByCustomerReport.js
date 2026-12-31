@@ -14,6 +14,13 @@ import { LocalPrintshop, FileDownload } from '@mui/icons-material';
 import Button from '@mui/material/Button';
 
 import customParseFormat from 'dayjs/plugin/customParseFormat';
+import {
+    EXCLUDED_INVOICE_STATUSES,
+    ACTIVE_POS_STATUSES,
+    safeNum,
+    resolveVatInclusive,
+    computePosMetricsUSD,
+} from '../../../utils/canonicalFinanceUtils';
 
 dayjs.extend(isBetween);
 dayjs.extend(customParseFormat);
@@ -93,11 +100,19 @@ function getCustomerIdentity(record, customersList = []) {
 
 function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [], selectedYear, onPeriodModeChange }) {
     const [searchTerm, setSearchTerm] = useState('');
-    const [dateRange, setDateRange] = useState('All');
+    const [dateRange, setDateRange] = useState(() => (selectedYear && selectedYear !== 'All' ? 'Year' : 'All'));
     const [customStart, setCustomStart] = useState(dayjs().startOf('month').format('YYYY-MM-DD'));
     const [customEnd, setCustomEnd] = useState(dayjs().endOf('month').format('YYYY-MM-DD'));
     const [selectedCustomer, setSelectedCustomer] = useState(null);
     const [openDetails, setOpenDetails] = useState(false);
+
+    useEffect(() => {
+        if (selectedYear && selectedYear !== 'All') {
+            setDateRange('Year');
+        } else if (selectedYear === 'All') {
+            setDateRange('All');
+        }
+    }, [selectedYear]);
 
     useEffect(() => {
         if (typeof onPeriodModeChange === 'function') {
@@ -108,36 +123,37 @@ function SalesByCustomerReport({ onInvoice, onPos, onPayment, customers = [], se
     const processedData = useMemo(() => {
         let allTransactions = [];
 
-        // 1. Process Invoices
+        // 1. Process Invoices (Rule 253: Net Revenue Excl. VAT matching Dashboard)
         if (onInvoice && Array.isArray(onInvoice)) {
-            const excluded = new Set(['draft', 'decline', 'void', 'voided', 'free of charge', 'cancelled', 'canceled']);
-            allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !excluded.has(String(inv.status).trim().toLowerCase())).map(inv => ({
-                ...inv,
-                type: 'Invoice',
-                date: inv.invoiceDate,
-                amount: Number(inv.totalInvoice || inv.total || 0),
-                paid: 0, // Invoices create receivable debits; payments credit them
-                due: Number(inv.balanceDue || 0)
-            }))];
+            allTransactions = [...allTransactions, ...onInvoice.filter(inv => inv.status && !EXCLUDED_INVOICE_STATUSES.has(String(inv.status).trim().toLowerCase())).map(inv => {
+                const grossUSD = safeNum(inv.totalInvoice || inv.total);
+                const vatUSD = resolveVatInclusive(inv, grossUSD);
+                const netUSD = Math.max(0, grossUSD - vatUSD);
+                return {
+                    ...inv,
+                    type: 'Invoice',
+                    date: inv.invoiceDate,
+                    amount: netUSD,
+                    paid: 0, // Invoices create receivable debits; payments credit them
+                    due: safeNum(inv.balanceDue)
+                };
+            })];
         }
 
-        // 2. Process POS Sales (if customer is attached)
+        // 2. Process ALL Active POS Sales (including Walk-in customers, subtracting refunds & VAT to match Dashboard Net Revenue)
         if (onPos && Array.isArray(onPos)) {
-            const activePos = new Set(['paid', 'partially-paid', 'partially_paid', 'partially-refunded', 'partially_refunded']);
             allTransactions = [...allTransactions, ...onPos
-                .filter(p => activePos.has(String(p.status || '').trim().toLowerCase()) && p.customerName && (p.customerName.Customer || p.customerName.customerName || typeof p.customerName === 'string'))
+                .filter(p => ACTIVE_POS_STATUSES.has(String(p.status || '').trim().toLowerCase()))
                 .map(pos => {
-                    const posSt = String(pos.status || '').trim().toLowerCase();
-                    const safeRate = Number(pos.rate) > 0 ? Number(pos.rate) : 2800;
-                    const posTotal = Number(pos.totalInvoice || pos.TotalAmountPaid || 0) / safeRate;
-                    const posPaid = posSt === 'paid' ? posTotal : (Number(pos.TotalAmountPaid || 0) / safeRate);
+                    const posM = computePosMetricsUSD(pos, 2800);
                     return {
                         ...pos,
+                        customerName: pos.customerName || { Customer: 'Walk-in Customer' },
                         type: 'POS',
                         date: pos.invoiceDate || pos.paymentDate,
-                        amount: posTotal,
-                        paid: posPaid,
-                        due: Math.max(0, posTotal - posPaid)
+                        amount: posM.netRevenueUSD,
+                        paid: posM.netCashUSD,
+                        due: Math.max(0, posM.netRevenueUSD - posM.netCashUSD)
                     };
                 })
             ];

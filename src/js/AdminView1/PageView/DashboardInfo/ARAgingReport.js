@@ -9,6 +9,7 @@ import dayjs from 'dayjs';
 import ExcelJS from 'exceljs';
 import { saveAs } from 'file-saver';
 import { useReactToPrint } from 'react-to-print';
+import { EXCLUDED_INVOICE_STATUSES, safeNum } from '../../../utils/canonicalFinanceUtils';
 
 const fmtUsd = (val) => {
     const n = Number(val);
@@ -81,9 +82,11 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
         if (!selectedCustomer || !onInvoice || !Array.isArray(onInvoice)) return [];
         return onInvoice.filter(inv => {
             const st = String(inv.status || '').trim().toLowerCase();
-            if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return false;
-            const balance = Number(inv.balanceDue || 0);
-            if (balance <= 0) return false;
+            if (!st || st === 'paid' || EXCLUDED_INVOICE_STATUSES.has(st)) return false;
+            const balance = inv.balanceDue !== undefined && inv.balanceDue !== null
+                ? safeNum(inv.balanceDue)
+                : Math.max(0, safeNum(inv.totalInvoice) - safeNum(inv.total));
+            if (balance <= 0.005) return false;
             const custInfo = getCustomerIdentity(inv, customers);
             return custInfo.key === selectedCustomer.key || custInfo.id === selectedCustomer.id;
         }).sort((a, b) => new Date(a.invoiceDate) - new Date(b.invoiceDate));
@@ -95,12 +98,14 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
         const customerMap = {};
 
         onInvoice.forEach(inv => {
-            // Only consider active unpaid/partially-paid invoices with a balance due
+            // Rule 253: Exact mirror of dashboardRoutes.js balanceSheet.accountsReceivable (> 0.005, excluding paid/void/draft/decline/free)
             const st = String(inv.status || '').trim().toLowerCase();
-            if (!st || ['draft', 'voided', 'void', 'decline', 'free of charge', 'paid', 'cancelled', 'canceled'].includes(st)) return;
-            
-            const balance = Number(inv.balanceDue || 0);
-            if (balance <= 0) return;
+            if (!st || st === 'paid' || EXCLUDED_INVOICE_STATUSES.has(st)) return;
+
+            const balance = inv.balanceDue !== undefined && inv.balanceDue !== null
+                ? safeNum(inv.balanceDue)
+                : Math.max(0, safeNum(inv.totalInvoice) - safeNum(inv.total));
+            if (balance <= 0.005) return;
 
             const custInfo = getCustomerIdentity(inv, customers);
             const custId = custInfo.key;
@@ -111,6 +116,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
                     id: custInfo.id,
                     key: custId,
                     name: custName,
+                    invoiceCount: 0,
                     '0-30': 0,
                     '31-60': 0,
                     '61-90': 0,
@@ -132,6 +138,7 @@ function ARAgingReport({ onInvoice, onPayment, customers = [] }) {
             } else {
                 customerMap[custId]['90+'] += balance;
             }
+            customerMap[custId].invoiceCount += 1;
             customerMap[custId].total += balance;
         });
 

@@ -72,7 +72,7 @@ const PrintTooltip = styled(({ className, ...props }) => (
 
 function ProjectReportInfo({ onMonth, onProjectName, onPayment }) {
   const [infoOptions, setInfoOptions] = useState('');
-  const [selectOptions, setSelectOptions] = useState('');
+  const [selectOptions, setSelectOptions] = useState('All');
   const [fromDate, setFromDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [month, setMonth] = useState('');
@@ -127,6 +127,9 @@ function ProjectReportInfo({ onMonth, onProjectName, onPayment }) {
       return acc + relatedExpenses;
     }, 0) : 0
     const projectSellInfo = FilterProject.length > 0 ? FilterProject.reduce((acc, row) => {
+      if (row.totalSell !== undefined && !isNaN(Number(row.totalSell))) {
+        return acc + Number(row.totalSell);
+      }
       const relatedSell = (row.relatedPurchase || [])
         .filter((item) => item.RelatedInvoice !== undefined)
         .reduce((sum, item) => sum + Number(item.RelatedInvoice.totalInvoice || 0), 0);

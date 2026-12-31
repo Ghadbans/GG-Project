@@ -57,6 +57,20 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import LocalPrintshop from '@mui/icons-material/LocalPrintshop';
 import { PieChart } from '@mui/x-charts';
+import {
+  EXCLUDED_INVOICE_STATUSES,
+  ACTIVE_POS_STATUSES,
+  EXCLUDED_PURCHASE_STATUSES,
+  safeNum,
+  resolveRate,
+  resolveVatInclusive,
+  isPayrollAdvanceOrDeductionExpense,
+  computeGrossPayrollUSD,
+  computePayrollCashOutUSD,
+  computePosMetricsUSD,
+  resolveItemPurchaseTotalUSD,
+  resolveItemPurchasePaymentUSD,
+} from '../../../utils/canonicalFinanceUtils';
 import ExcelJS from 'exceljs'
 import { saveAs } from 'file-saver';
 import { Explicit } from '@mui/icons-material';
@@ -281,25 +295,28 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
   const monthArray = []
 
   if (type === 'Revenue' || type === 'Net Income' || type === 'All' || !type) {
-    filterMonthAllInvoices?.filter(r => r.status && !['draft', 'decline', 'void', 'voided', 'free of charge'].includes(String(r.status).trim().toLowerCase())).forEach(row => {
+    filterMonthAllInvoices?.filter(r => r.status && !EXCLUDED_INVOICE_STATUSES.has(String(r.status).trim().toLowerCase())).forEach(row => {
+      const grossUSD = safeNum(row.totalInvoice);
+      const vatUSD = resolveVatInclusive(row, grossUSD);
+      const netUSD = Math.max(0, grossUSD - vatUSD);
       monthArray.push({
         type: 'Direct Invoice',
         date: row.invoiceDate,
         number: row.invoiceNumber,
         description: `Invoice for ${row.customerName?.customerName || row.customerName?.Customer || 'Customer'}`,
-        amount: parseFloat(row.totalInvoice || 0),
-        payment: parseFloat(row.total || 0)
+        amount: netUSD,
+        payment: safeNum(row.total)
       })
     })
-    filterMonthPOS?.forEach(row => {
-      const safePosRate = (parseFloat(row.rate) > 0) ? parseFloat(row.rate) : (systemRate > 1 ? systemRate : 2800);
+    filterMonthPOS?.filter(r => ACTIVE_POS_STATUSES.has(String(r.status || '').trim().toLowerCase())).forEach(row => {
+      const posM = computePosMetricsUSD(row, systemRate > 1 ? systemRate : 2800);
       monthArray.push({
         type: 'POS Invoice',
         date: row.invoiceDate,
         number: row.factureNumber,
         description: 'POS Sale',
-        amount: parseFloat(row.totalInvoice || row.TotalAmountPaid || 0) / safePosRate,
-        payment: parseFloat(row.TotalAmountPaid || row.totalInvoice || 0) / safePosRate
+        amount: posM.netRevenueUSD,
+        payment: posM.netCashUSD
       })
     })
   }
@@ -445,46 +462,65 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
   }
 
   useEffect(() => {
-    // 1. Direct Invoice Collections vs POS Cash Collections
+    const effRate = systemRate > 1 ? systemRate : 2800;
+
+    // 1. Canonical True Cash In (Direct Cash/Bank/Advance Deposits excluding Credit-Account offsets + Net POS Cash)
     let dirColl = 0;
-    let posColl = 0;
     filterMonthPayment?.forEach(row => {
-      if (row.status === 'Voided') return;
-      const isAdvancedPayment = (row.transactionType !== 'POS') && (row.TotalAmount?.length === 0 || !row.TotalAmount) && (parseFloat(row.remaining || row.credit || 0) > 0);
-      if (isAdvancedPayment) return;
-      const appliedTotal = (row.TotalAmount?.length > 0)
-        ? row.TotalAmount.reduce((s, it) => s + parseFloat(it.total || it.amount || 0), 0)
-        : parseFloat(row.amount || 0);
-      const val = isFinite(appliedTotal) ? (row.transactionType === 'Refund' ? -appliedTotal : appliedTotal) : 0;
-      if (row.transactionType === 'POS') {
-        posColl += val;
-      } else {
-        dirColl += val;
+      const statusLower = String(row.status || '').trim().toLowerCase();
+      if (statusLower === 'voided' || statusLower === 'void') return;
+      const txTypeLower = String(row.transactionType || '').trim().toLowerCase();
+      if (txTypeLower === 'pos') return; // POS cash is computed canonically from filterMonthPOS
+      const modeLower = String(row.modes || '').trim().toLowerCase();
+      if (modeLower === 'credit-account') return; // Non-cash credit offset (Rule 151)
+
+      if (txTypeLower === 'refund') {
+        dirColl -= safeNum(row.amount);
+        return;
+      }
+      let cashAmount = safeNum(row.amount);
+      if (String(row.excessAction || '').trim().toLowerCase() === 'return' && safeNum(row.returnUSD) > 0) {
+        cashAmount = Math.max(0, cashAmount - safeNum(row.returnUSD));
+      }
+      if (cashAmount > 0.005) {
+        dirColl += cashAmount;
       }
     });
 
+    const activePosRows = (filterMonthPOS || []).filter(r => ACTIVE_POS_STATUSES.has(String(r.status || '').trim().toLowerCase()));
+    const posColl = activePosRows.reduce((sum, row) => sum + computePosMetricsUSD(row, effRate).netCashUSD, 0);
     const totCashIn = dirColl + posColl;
 
-    // 2. Accrual Revenue
-    const TInvoice = filterMonthAllInvoices?.length > 0 ? filterMonthAllInvoices.filter(r => r.status && !['Draft', 'Decline', 'Void', 'Free of Charge'].includes(r.status)).reduce((sum, row) => sum + (parseFloat(row.totalInvoice || 0) || 0), 0) : 0;
-    const TPOS = filterMonthPOS?.length > 0 ? filterMonthPOS.reduce((sum, row) => sum + ((parseFloat(row.totalInvoice || 0) || 0) / (parseFloat(row.rate) || 1)), 0) : 0;
+    // 2. Canonical Accrual Net Revenue (Excl. VAT)
+    const TInvoice = (filterMonthAllInvoices || [])
+      .filter(r => r.status && !EXCLUDED_INVOICE_STATUSES.has(String(r.status).trim().toLowerCase()))
+      .reduce((sum, row) => {
+        const grossUSD = safeNum(row.totalInvoice);
+        return sum + Math.max(0, grossUSD - resolveVatInclusive(row, grossUSD));
+      }, 0);
+    const TPOS = activePosRows.reduce((sum, row) => sum + computePosMetricsUSD(row, effRate).netRevenueUSD, 0);
     const grossAccrualRevenue = TInvoice + TPOS;
 
-    // 3. Accrual Expenses
-    const TPayRoll = filterMonthPayRoll?.length > 0 ? filterMonthPayRoll.reduce((sum, row) => sum + (parseFloat(row.totalPaidDollars || row.total || 0) || 0), 0) : 0;
-    const TPayExpenses = filterMonthExpenses?.length > 0 ? filterMonthExpenses.reduce((sum, row) => sum + (parseFloat(row.total || 0) || 0), 0) : 0;
-    const TPayItemPurchaseAccrual = filterMonthItemPurchase?.length > 0 ? filterMonthItemPurchase.reduce((sum, row) => sum + (parseFloat(row.totalUSD || row.total || row.amount || 0) || 0), 0) : 0;
+    // 3. Canonical OpEx (Gross Earned Payroll + Daily Expenses excl. Payroll Advances & Input VAT) & Cash Out
+    const TPayRoll = (filterMonthPayRoll || []).reduce((sum, row) => sum + computeGrossPayrollUSD(row, effRate), 0);
+    const TPayRollCash = (filterMonthPayRoll || []).reduce((sum, row) => sum + computePayrollCashOutUSD(row, effRate), 0);
+    const TPayExpenses = (filterMonthExpenses || [])
+      .filter(row => !isPayrollAdvanceOrDeductionExpense(row))
+      .reduce((sum, row) => {
+        const grossUSD = safeNum(row.total);
+        return sum + Math.max(0, grossUSD - resolveVatInclusive(row, grossUSD));
+      }, 0);
+    const TPayExpensesGross = (filterMonthExpenses || []).reduce((sum, row) => sum + safeNum(row.total), 0);
+    const TPayItemPurchaseAccrual = (filterMonthItemPurchase || [])
+      .filter(row => !EXCLUDED_PURCHASE_STATUSES.has(String(row.status || '').trim().toLowerCase()))
+      .reduce((sum, row) => sum + resolveItemPurchaseTotalUSD(row, effRate), 0);
     const totAccrualExpenses = TPayRoll + TPayExpenses + TPayItemPurchaseAccrual;
 
     // 4. Cash Out (Disbursements)
-    const TPayItemPurchaseCash = filterMonthItemPayments?.length > 0 ? filterMonthItemPayments.reduce((sum, row) => {
-      const rateToUse = parseFloat(row.rate || systemRate || 1);
-      return sum + (parseFloat(row.totalUSD || (parseFloat(row.amount || 0) + (parseFloat(row.amountFC || 0) / rateToUse)) || 0) || 0);
-    }, 0) : 0;
-    const totCashOut = TPayRoll + TPayExpenses + TPayItemPurchaseCash;
+    const TPayItemPurchaseCash = (filterMonthItemPayments || []).reduce((sum, row) => sum + resolveItemPurchasePaymentUSD(row, effRate), 0);
+    const totCashOut = TPayRollCash + TPayExpensesGross + TPayItemPurchaseCash;
 
     // 5. Net Income & Gross Cash Flow
-    const netAccrualIncome = grossAccrualRevenue - totAccrualExpenses;
     const netGrossCashFlow = totCashIn - totCashOut;
 
     // 6. Monthly Credit Activity
@@ -516,6 +552,81 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
     setNetCreditActivity(newCredit - settledCredit);
   }, [filterMonthPayment, filterMonthPayRoll, filterMonthExpenses, filterMonthItemPurchase, filterMonthItemPayments, filterMonthAllInvoices, filterMonthPOS, type, systemRate]);
 
+  // Rule 253: Canonical Dashboard summary alignment for Year & Month views (guarantees $0.00 variance vs Top 4 Cards & Dashboard)
+  const canonicalPeriodSummary = React.useMemo(() => {
+    if (!financialSummary?.pnl || !financialSummary?.cashFlow) return null;
+    const summaryYear = String(financialSummary.year || '');
+    const activeYear = dayjs(startDate).format('YYYY');
+    const yearMatches = summaryYear === 'ALL' ? selectOptions === 'All' : summaryYear === activeYear;
+    if (!yearMatches) return null;
+
+    if (selectOptions === 'Year' || selectOptions === 'All') {
+      const pnl = financialSummary.pnl;
+      const cf = financialSummary.cashFlow;
+      const netRev = safeNum(pnl.netRevenue);
+      const cogs = safeNum(pnl.cogs);
+      const opex = safeNum(pnl.opex);
+      const totalCosts = cogs + opex;
+      const netProfit = safeNum(pnl.netProfit);
+      const cashIn = safeNum(cf.cashIn);
+      const cashOut = safeNum(cf.cashOut);
+      const netCashFlow = safeNum(cf.netCashFlow);
+      return {
+        netRevenue: netRev,
+        grossRevenue: safeNum(pnl.grossRevenue),
+        cogs,
+        opex,
+        totalCosts,
+        netProfit,
+        cashIn,
+        cashOut,
+        netCashFlow,
+        dailyExpenses: safeNum(financialSummary.breakdown?.dailyExpenses),
+        payroll: safeNum(financialSummary.breakdown?.payroll),
+      };
+    }
+
+    if (selectOptions === 'Month' && month) {
+      const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const mIdx = monthNames.findIndex(m => m.toLowerCase() === String(month).trim().toLowerCase());
+      if (mIdx >= 0) {
+        const mp = financialSummary.pnl.monthly || {};
+        const mc = financialSummary.cashFlow.monthly || {};
+        const netRev = safeNum(mp.netRevenue?.[mIdx]?.total);
+        const cogs = safeNum(mp.cogs?.[mIdx]?.total);
+        const opex = safeNum(mp.opex?.[mIdx]?.total);
+        const totalCosts = cogs + opex;
+        const netProfit = netRev - totalCosts;
+        const cashIn = safeNum(mc.cashIn?.[mIdx]?.total);
+        const cashOut = safeNum(mc.cashOut?.[mIdx]?.total);
+        const netCashFlow = cashIn - cashOut;
+        return {
+          netRevenue: netRev,
+          grossRevenue: safeNum(mp.grossRevenue?.[mIdx]?.total) || netRev,
+          cogs,
+          opex,
+          totalCosts,
+          netProfit,
+          cashIn,
+          cashOut,
+          netCashFlow,
+          dailyExpenses: safeNum(mp.dailyExpenses?.[mIdx]?.total),
+          payroll: safeNum(mp.payroll?.[mIdx]?.total),
+        };
+      }
+    }
+    return null;
+  }, [financialSummary, selectOptions, startDate, month]);
+
+  const dispNetRevenue = canonicalPeriodSummary ? canonicalPeriodSummary.netRevenue : (TotalInvoices + TotalPOS);
+  const dispCogs = canonicalPeriodSummary ? canonicalPeriodSummary.cogs : TotalItemPurchase;
+  const dispOpex = canonicalPeriodSummary ? canonicalPeriodSummary.opex : (TotalDExpenses + TotalPayRoll);
+  const dispTotalCosts = canonicalPeriodSummary ? canonicalPeriodSummary.totalCosts : TotalExpenses;
+  const dispNetProfit = canonicalPeriodSummary ? canonicalPeriodSummary.netProfit : (dispNetRevenue - dispTotalCosts);
+  const dispCashIn = canonicalPeriodSummary ? canonicalPeriodSummary.cashIn : totalCashIn;
+  const dispCashOut = canonicalPeriodSummary ? canonicalPeriodSummary.cashOut : totalCashOut;
+  const dispNetCashFlow = canonicalPeriodSummary ? canonicalPeriodSummary.netCashFlow : grossCashFlow;
+
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
@@ -523,14 +634,13 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
   });
 
   const data = [
-    { label: 'Total DailyExpenses', value: TotalDExpenses },
-    { label: 'Total ItemPurchase', value: TotalItemPurchase },
-    { label: 'Total PayRol', value: TotalPayRoll },
-    { label: 'Total Payment', value: totalCashIn },
-    { label: 'Total Expenses', value: TotalExpenses },
-    { label: 'Revenue', value: TotalRevenue },
+    { label: 'Net Revenue', value: Math.max(0, dispNetRevenue) },
+    { label: 'Direct Costs (COGS)', value: Math.max(0, dispCogs) },
+    { label: 'Operating Exp. (OpEx)', value: Math.max(0, dispOpex) },
+    { label: 'True Cash In', value: Math.max(0, dispCashIn) },
+    { label: 'True Cash Out', value: Math.max(0, dispCashOut) },
   ];
-  const palette = ['#eab308', '#643047', '#f97316', '#2563eb', '#ef4444', '#16a34a'];
+  const palette = ['#16a34a', '#eab308', '#ef4444', '#2563eb', '#643047'];
   const getTransactionDetail = (row) => {
     try {
       if (row.type === 'Item Purchase' || row.type === 'Item Purchase Payment') {
@@ -606,7 +716,24 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
 
   const exportToExcel = async () => {
     const workbook = new ExcelJS.Workbook();
-    const workSheet = workbook.addWorksheet('Sheet1');
+    const summarySheet = workbook.addWorksheet('Statement Summary');
+    summarySheet.columns = [
+      { header: 'Metric', key: 'metric', width: 42 },
+      { header: 'Amount (USD)', key: 'amount', width: 22 },
+    ];
+    summarySheet.getRow(1).font = { bold: true };
+    [
+      { metric: 'Net Revenue (Accrual, Excl. VAT)', amount: Number(dispNetRevenue.toFixed(2)) },
+      { metric: 'Direct Costs / COGS', amount: Number(dispCogs.toFixed(2)) },
+      { metric: 'Operating Expenses (OpEx: Daily + Payroll)', amount: Number(dispOpex.toFixed(2)) },
+      { metric: 'Total Costs (COGS + OpEx)', amount: Number(dispTotalCosts.toFixed(2)) },
+      { metric: 'Net Profit (Accrual)', amount: Number(dispNetProfit.toFixed(2)) },
+      { metric: 'True Cash In (Collections)', amount: Number(dispCashIn.toFixed(2)) },
+      { metric: 'True Cash Out (Disbursements)', amount: Number(dispCashOut.toFixed(2)) },
+      { metric: 'Net Cash Flow', amount: Number(dispNetCashFlow.toFixed(2)) },
+    ].forEach((r) => summarySheet.addRow(r));
+
+    const workSheet = workbook.addWorksheet('Transactions');
     workSheet.columns = [
       { header: "Date", key: 'date', width: 20 },
       { header: "Type", key: 'type', width: 20 },
@@ -843,28 +970,36 @@ function RevenueExpensesAll({ onMonth, onPayment, onPayRoll, onItemPurChase, onE
           {(!type || type === 'All') && (
             <>
               <tr>
-                <td style={{ padding: '8px 16px', color: '#334155' }}>Gross Revenue (Accrual)</td>
-                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#15803d' }}>${(TotalInvoices + TotalPOS).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '8px 16px', color: '#334155' }}>Net Revenue (Accrual, Excl. VAT)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#15803d' }}>${dispNetRevenue.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
               <tr>
-                <td style={{ padding: '8px 16px', color: '#334155' }}>Total Expenses (Accrual)</td>
-                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#b91c1c' }}>${TotalExpenses.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '8px 16px', color: '#334155' }}>Direct Costs / COGS</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#d97706' }}>${dispCogs.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
               <tr>
-                <td style={{ padding: '8px 16px', fontWeight: 'bold', color: ((TotalInvoices + TotalPOS) - TotalExpenses) >= 0 ? '#15803d' : '#b91c1c' }}>Net Income (Accrual)</td>
-                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: 'bold', color: ((TotalInvoices + TotalPOS) - TotalExpenses) >= 0 ? '#15803d' : '#b91c1c' }}>${((TotalInvoices + TotalPOS) - TotalExpenses).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '8px 16px', color: '#334155' }}>Operating Expenses (OpEx: Daily + Payroll)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#b91c1c' }}>${dispOpex.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+              </tr>
+              <tr>
+                <td style={{ padding: '8px 16px', color: '#334155', fontWeight: '600' }}>Total Costs (COGS + OpEx)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '600', color: '#b91c1c' }}>${dispTotalCosts.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+              </tr>
+              <tr style={{ backgroundColor: '#f8fafc' }}>
+                <td style={{ padding: '8px 16px', fontWeight: 'bold', color: dispNetProfit >= 0 ? '#15803d' : '#b91c1c' }}>Net Profit (Accrual)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: 'bold', color: dispNetProfit >= 0 ? '#15803d' : '#b91c1c' }}>{dispNetProfit < 0 ? '-' : ''}${Math.abs(dispNetProfit).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
               <tr style={{ borderTop: '1px dashed #cbd5e1' }}>
-                <td style={{ padding: '8px 16px', color: '#334155' }}>Total Cash In (Collections)</td>
-                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#15803d' }}>${totalCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '8px 16px', color: '#334155' }}>True Cash In (Collections)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#15803d' }}>${dispCashIn.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
               <tr>
-                <td style={{ padding: '8px 16px', color: '#334155' }}>Total Cash Out (Disbursements)</td>
-                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#b91c1c' }}>${totalCashOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '8px 16px', color: '#334155' }}>True Cash Out (Disbursements)</td>
+                <td style={{ padding: '8px 16px', textAlign: 'right', fontWeight: '500', color: '#b91c1c' }}>${dispCashOut.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
               <tr style={{ backgroundColor: '#f8fafc', borderTop: '1px solid #e2e8f0' }}>
-                <td style={{ padding: '10px 16px', fontWeight: 'bold', color: grossCashFlow >= 0 ? '#15803d' : '#b91c1c' }}>Gross Cash Flow</td>
-                <td style={{ padding: '10px 16px', textAlign: 'right', fontWeight: 'bold', color: grossCashFlow >= 0 ? '#15803d' : '#b91c1c' }}>${grossCashFlow.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
+                <td style={{ padding: '10px 16px', fontWeight: 'bold', color: dispNetCashFlow >= 0 ? '#15803d' : '#b91c1c' }}>Net Cash Flow</td>
+                <td style={{ padding: '10px 16px', textAlign: 'right', fontWeight: 'bold', color: dispNetCashFlow >= 0 ? '#15803d' : '#b91c1c' }}>{dispNetCashFlow < 0 ? '-' : ''}${Math.abs(dispNetCashFlow).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</td>
               </tr>
             </>
           )}
