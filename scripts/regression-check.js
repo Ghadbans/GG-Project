@@ -6578,6 +6578,48 @@ async function runTests() {
     );
   }
 
+  // Group 2db: Rule 257 — Mongoose Date Cast Safety, Safe $dateToString Guards & isAnyOf Operator
+  console.log('\n[Group 2db: Rule 257 — Mongoose Date Cast Safety & isAnyOf Support]');
+  {
+    const Expense = require('../server/model/ExpenseSchema');
+    const Invoice = require('../server/model/invoiceSchema');
+    const Maintenance = require('../server/model/maintenanceSchema');
+    const qf = require('../server/utils/queryFilterUtils');
+
+    const castCases = [
+      ['Expense SEARCH 2027', Expense, { $or: qf.buildSearchDateConditions(['expenseDate'], '2027') }],
+      ['Expense CONTAINS 2027', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'contains', filterValue: '2027', fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Expense EQUALS 2027', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'equals', filterValue: '2027', fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Expense ISANYOF 2027 (comma str)', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'isAnyOf', filterValue: '2027,2026', fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Expense ISANYOF 2027 (array)', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'isAnyOf', filterValue: ['2027'], fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Expense PARTIAL 15/01', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'contains', filterValue: '15/01', fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Expense ISEMPTY date', Expense, qf.buildColumnFilterCondition({ filterField: 'dataField', filterOperator: 'isEmpty', filterValue: '', fieldMap: { dataField: 'expenseDate' }, dateFields: ['dataField', 'expenseDate'] })],
+      ['Invoice SEARCH 2027', Invoice, { $or: qf.buildSearchDateConditions(['invoiceDate', 'invoiceDueDate'], '2027') }],
+      ['Maintenance CONTAINS 01/2027', Maintenance, qf.buildColumnFilterCondition({ filterField: 'dateField', filterOperator: 'contains', filterValue: '01/2027', fieldMap: { dateField: 'serviceDate' }, dateFields: ['dateField', 'serviceDate'] })]
+    ];
+
+    let castErrors = [];
+    for (const [label, Model, cond] of castCases) {
+      try {
+        Model.find(cond).cast(Model);
+      } catch (err) {
+        castErrors.push(`${label}: ${err.message}`);
+      }
+    }
+    assert(
+      castErrors.length === 0,
+      `Mongoose Query.cast() passes with 0 errors across all Date & isAnyOf cases (errors: ${castErrors.join('; ') || 'none'})`
+    );
+
+    // Verify partial date $dateToString is strictly guarded by $type === 'date' + onNull: ''
+    const partialCond = qf.buildSingleDateCondition('expenseDate', '15/01', 'contains');
+    const partialJson = JSON.stringify(partialCond);
+    assert(
+      partialJson.includes('"$type":"$expenseDate"') && partialJson.includes('"date"') && partialJson.includes('"onNull":""'),
+      'Partial date $dateToString is strictly type-guarded for non-Date/legacy/empty/null documents'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

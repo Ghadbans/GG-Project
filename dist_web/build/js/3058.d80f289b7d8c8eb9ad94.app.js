@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9998],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[3058],{
 
 /***/ 40530
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -262,27 +262,6 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 98984
-(__unused_webpack_module, exports, __webpack_require__) {
-
-"use strict";
-var __webpack_unused_export__;
-
-"use client";
-
-var _interopRequireDefault = __webpack_require__(24994);
-__webpack_unused_export__ = ({
-  value: true
-});
-exports.A = void 0;
-var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
-var _jsxRuntime = __webpack_require__(74848);
-var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
-  d: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3m3-10H5V5h10z"
-}), 'Save');
-
-/***/ },
-
 /***/ 27305
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -412,7 +391,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 8047
+/***/ 41737
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -423,8 +402,8 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2m5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12z"
-}), 'Cancel'));
+  d: "M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6m6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26"
+}), 'Autorenew'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -432,7 +411,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 81757
+/***/ 53540
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -443,8 +422,8 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M3 10h11v2H3zm0-2h11V6H3zm0 8h7v-2H3zm15.01-3.13.71-.71c.39-.39 1.02-.39 1.41 0l.71.71c.39.39.39 1.02 0 1.41l-.71.71zm-.71.71-5.3 5.3V21h2.12l5.3-5.3z"
-}), 'EditNote'));
+  d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12m8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8"
+}), 'Block'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -452,7 +431,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 7078
+/***/ 62430
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -463,48 +442,8 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M18.39 14.56C16.71 13.7 14.53 13 12 13s-4.71.7-6.39 1.56C4.61 15.07 4 16.1 4 17.22V20h16v-2.78c0-1.12-.61-2.15-1.61-2.66M18 18H6v-.78c0-.38.2-.72.52-.88C7.71 15.73 9.63 15 12 15c2.37 0 4.29.73 5.48 1.34.32.16.52.5.52.88zm-8.22-6h4.44c1.21 0 2.14-1.06 1.98-2.26l-.32-2.45C15.57 5.39 13.92 4 12 4S8.43 5.39 8.12 7.29L7.8 9.74c-.16 1.2.77 2.26 1.98 2.26m.32-4.41C10.26 6.67 11.06 6 12 6s1.74.67 1.9 1.59l.32 2.41H9.78z"
-}), 'Person2Outlined'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 79030
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M8.65 5.82C9.36 4.72 10.6 4 12 4c2.21 0 4 1.79 4 4 0 1.4-.72 2.64-1.82 3.35zM20 17.17c-.02-1.1-.63-2.11-1.61-2.62-.54-.28-1.13-.54-1.77-.76zm.49 3.32L3.51 3.51a.9959.9959 0 0 0-1.41 0c-.39.39-.39 1.02 0 1.41l8.18 8.18c-1.82.23-3.41.8-4.7 1.46C4.6 15.08 4 16.11 4 17.22V20h13.17l1.9 1.9c.39.39 1.02.39 1.41 0 .4-.39.4-1.02.01-1.41"
-}), 'PersonOffRounded'));
-/* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
-/* harmony export */ ]);
-
-
-/***/ },
-
-/***/ 52751
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
-"use client";
-
-
-
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
-  d: "M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"
-}), 'Send'));
+  d: "M6 2v6h.01L6 8.01 10 12l-4 4 .01.01H6V22h12v-5.99h-.01L18 16l-4-4 4-3.99-.01-.01H18V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"
+}), 'HourglassEmpty'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -1111,156 +1050,68 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 29998
+/***/ 73058
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
-// ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  "default": () => (/* binding */ AdminView1_EstimateViewAdmin)
-});
-
-// EXTERNAL MODULE: ./node_modules/react/index.js
-var react = __webpack_require__(96540);
-// EXTERNAL MODULE: ./src/js/AdminView1/view.css
-var view = __webpack_require__(68525);
-// EXTERNAL MODULE: ./src/js/component/SidebarDash.js + 1 modules
-var SidebarDash = __webpack_require__(13045);
-// EXTERNAL MODULE: ./src/js/AdminView1/PageView/Chartview.css
-var Chartview = __webpack_require__(55746);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Visibility.js
-var Visibility = __webpack_require__(5673);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Edit.js
-var Edit = __webpack_require__(28597);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Delete.js
-var Delete = __webpack_require__(67034);
-// EXTERNAL MODULE: ./node_modules/react-router/dist/index.js
-var dist = __webpack_require__(47767);
-// EXTERNAL MODULE: ./node_modules/react-router-dom/dist/index.js
-var react_router_dom_dist = __webpack_require__(84976);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
-var Tooltip = __webpack_require__(56655);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/tooltipClasses.js
-var tooltipClasses = __webpack_require__(58331);
-// EXTERNAL MODULE: ./node_modules/@mui/material/AppBar/AppBar.js + 1 modules
-var AppBar = __webpack_require__(89828);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Toolbar/Toolbar.js + 1 modules
-var Toolbar = __webpack_require__(8532);
-// EXTERNAL MODULE: ./node_modules/@mui/material/CssBaseline/CssBaseline.js
-var CssBaseline = __webpack_require__(14519);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Drawer/Drawer.js + 1 modules
-var Drawer = __webpack_require__(88248);
-// EXTERNAL MODULE: ./node_modules/@mui/material/List/List.js + 1 modules
-var List = __webpack_require__(49799);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Divider/Divider.js
-var Divider = __webpack_require__(71543);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Container/Container.js + 1 modules
-var Container = __webpack_require__(97834);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/Menu.js
-var Menu = __webpack_require__(62274);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
-var ChevronLeft = __webpack_require__(8451);
-// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
-var styled = __webpack_require__(11848);
-// EXTERNAL MODULE: ./node_modules/@mui/material/IconButton/IconButton.js + 1 modules
-var IconButton = __webpack_require__(11641);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Box/Box.js + 2 modules
-var Box = __webpack_require__(69067);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Typography/Typography.js + 1 modules
-var Typography = __webpack_require__(14073);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
-var Modal = __webpack_require__(35406);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Grid/Grid.js + 2 modules
-var Grid = __webpack_require__(8239);
-// EXTERNAL MODULE: ./node_modules/@mui/material/FormControl/FormControl.js + 1 modules
-var FormControl = __webpack_require__(50779);
-// EXTERNAL MODULE: ./node_modules/@mui/material/InputLabel/InputLabel.js + 1 modules
-var InputLabel = __webpack_require__(29571);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Select/Select.js + 4 modules
-var Select = __webpack_require__(2071);
-// EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
-var MenuItem = __webpack_require__(73896);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Backdrop/Backdrop.js + 1 modules
-var Backdrop = __webpack_require__(47419);
-// EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
-var TextField = __webpack_require__(844);
-// EXTERNAL MODULE: ./node_modules/axios/lib/axios.js + 54 modules
-var axios = __webpack_require__(86701);
-// EXTERNAL MODULE: ./src/js/utils/apiCache.js
-var apiCache = __webpack_require__(46986);
-// EXTERNAL MODULE: ./src/js/utils/formatUtils.js
-var formatUtils = __webpack_require__(37402);
-// EXTERNAL MODULE: ./src/js/apiConfig.js
-var apiConfig = __webpack_require__(71510);
-// EXTERNAL MODULE: ./src/js/hooks/useModuleSearchState.js
-var useModuleSearchState = __webpack_require__(80099);
-// EXTERNAL MODULE: ./src/js/utils/dataGridFilterUtils.js
-var dataGridFilterUtils = __webpack_require__(11005);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PersonOffRounded.js
-var PersonOffRounded = __webpack_require__(79030);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Person2Outlined.js
-var Person2Outlined = __webpack_require__(7078);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Assignment.js
-var Assignment = __webpack_require__(17332);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/EditNote.js
-var EditNote = __webpack_require__(81757);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Send.js
-var Send = __webpack_require__(52751);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Cancel.js
-var Cancel = __webpack_require__(8047);
-// EXTERNAL MODULE: ./node_modules/@mui/material/utils/createSvgIcon.js
-var createSvgIcon = __webpack_require__(20561);
-// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
-var jsx_runtime = __webpack_require__(74848);
-;// ./node_modules/@mui/icons-material/esm/SwapHoriz.js
-"use client";
-
-
-
-/* harmony default export */ const SwapHoriz = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M6.99 11 3 15l3.99 4v-3H14v-2H6.99zM21 9l-3.99-4v3H10v2h7.01v3z"
-}), 'SwapHoriz'));
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Add.js
-var Add = __webpack_require__(99682);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Close.js
-var Close = __webpack_require__(17809);
-// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
-var dayjs_min = __webpack_require__(74353);
-var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
-// EXTERNAL MODULE: ./src/js/component/Loader.js + 1 modules
-var Loader = __webpack_require__(65821);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/CheckCircle.js
-var CheckCircle = __webpack_require__(20889);
-// EXTERNAL MODULE: ./node_modules/react-redux/es/index.js + 14 modules
-var es = __webpack_require__(13561);
-// EXTERNAL MODULE: ./src/js/features/auth/authSlice.js
-var authSlice = __webpack_require__(32005);
-// EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
-var NetworkLogoutIcon = __webpack_require__(40301);
-// EXTERNAL MODULE: ./src/js/img/no-data.png
-var no_data = __webpack_require__(20453);
-// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/DataGrid/DataGrid.js + 183 modules
-var DataGrid = __webpack_require__(45663);
-// EXTERNAL MODULE: ./node_modules/@mui/x-data-grid/components/toolbar/GridToolbar.js + 5 modules
-var GridToolbar = __webpack_require__(53071);
-// EXTERNAL MODULE: ./src/js/AdminView1/MessageAdminView.js + 2 modules
-var MessageAdminView = __webpack_require__(83818);
-// EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
-var NotificationVIewInfo = __webpack_require__(95236);
-// EXTERNAL MODULE: ./src/js/utils/isMobile.js
-var utils_isMobile = __webpack_require__(2650);
-// EXTERNAL MODULE: ./src/js/component/MobileCardList.js + 2 modules
-var MobileCardList = __webpack_require__(353);
-// EXTERNAL MODULE: ./node_modules/@mui/icons-material/WhatsApp.js
-var WhatsApp = __webpack_require__(61451);
-// EXTERNAL MODULE: ./src/js/component/DocumentWhatsAppModal.js
-var DocumentWhatsAppModal = __webpack_require__(46344);
-// EXTERNAL MODULE: ./src/js/utils/nonBlockingDialog.js
-var nonBlockingDialog = __webpack_require__(46542);
-;// ./src/js/AdminView1/EstimateViewAdmin.js
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(99571);
+/* harmony import */ var _view_css__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(68525);
+/* harmony import */ var _PageView_Chartview_css__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(55746);
+/* harmony import */ var _component_SidebarDash__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(13045);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(11641);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(69067);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(14073);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(47419);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(8239);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(844);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(35406);
+/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(11848);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(56655);
+/* harmony import */ var _mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(58331);
+/* harmony import */ var _mui_material_AppBar__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(89828);
+/* harmony import */ var _mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(8532);
+/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(14519);
+/* harmony import */ var _mui_material_Drawer__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(88248);
+/* harmony import */ var _mui_material_List__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(49799);
+/* harmony import */ var _mui_material_Divider__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(71543);
+/* harmony import */ var _mui_material_Container__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(97834);
+/* harmony import */ var _mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(62274);
+/* harmony import */ var _mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(8451);
+/* harmony import */ var _mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(5673);
+/* harmony import */ var _mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(28597);
+/* harmony import */ var _mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(67034);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(84976);
+/* harmony import */ var react_router_dom__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(47767);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(86701);
+/* harmony import */ var _utils_apiCache__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(46986);
+/* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(37402);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(99682);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(17332);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(41737);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(53540);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(17809);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(62430);
+/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(71510);
+/* harmony import */ var _hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(80099);
+/* harmony import */ var _utils_dataGridFilterUtils__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(11005);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_41___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_41__);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(32005);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(65821);
+/* harmony import */ var _mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(20889);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_47___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_47__);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(45663);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(53071);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_51__ = __webpack_require__(95236);
+/* harmony import */ var _utils_isMobile__WEBPACK_IMPORTED_MODULE_52__ = __webpack_require__(2650);
+/* harmony import */ var _component_MobileCardList__WEBPACK_IMPORTED_MODULE_53__ = __webpack_require__(353);
+/* harmony import */ var socket_io_client__WEBPACK_IMPORTED_MODULE_54__ = __webpack_require__(23508);
 var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"];
@@ -1325,11 +1176,10 @@ function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t =
 
 
 
-
-var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
+var DeleteTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay)(_ref => {
   var className = _ref.className,
     props = _objectWithoutProperties(_ref, _excluded);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -1337,7 +1187,7 @@ var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
 })(_ref2 => {
   var theme = _ref2.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'red',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -1345,10 +1195,10 @@ var DeleteTooltip = (0,styled/* default */.Ay)(_ref => {
     }
   };
 });
-var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
+var EditTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay)(_ref3 => {
   var className = _ref3.className,
     props = _objectWithoutProperties(_ref3, _excluded2);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -1356,7 +1206,7 @@ var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
 })(_ref4 => {
   var theme = _ref4.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: 'gray',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -1364,10 +1214,10 @@ var EditTooltip = (0,styled/* default */.Ay)(_ref3 => {
     }
   };
 });
-var ViewTooltip = (0,styled/* default */.Ay)(_ref5 => {
+var ViewTooltip = (0,_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay)(_ref5 => {
   var className = _ref5.className,
     props = _objectWithoutProperties(_ref5, _excluded3);
-  return /*#__PURE__*/react.createElement(Tooltip/* default */.A, _extends({}, props, {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, _extends({}, props, {
     classes: {
       popper: className
     }
@@ -1375,7 +1225,7 @@ var ViewTooltip = (0,styled/* default */.Ay)(_ref5 => {
 })(_ref6 => {
   var theme = _ref6.theme;
   return {
-    ["& .".concat(tooltipClasses/* default */.A.tooltip)]: {
+    ["& .".concat(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A.tooltip)]: {
       backgroundColor: '#202a5a',
       color: 'white',
       boxShadow: theme.shadows[1],
@@ -1396,7 +1246,7 @@ var style = {
   pb: 3
 };
 var drawerWidth = 240;
-var EstimateViewAdmin_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A, {
+var AppBar = (0,_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay)(_mui_material_AppBar__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref7 => {
   var theme = _ref7.theme,
@@ -1416,7 +1266,7 @@ var EstimateViewAdmin_AppBar = (0,styled/* default */.Ay)(AppBar/* default */.A,
     })
   });
 });
-var EstimateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay, {
+var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .Ay)(_mui_material_Drawer__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .Ay, {
   shouldForwardProp: prop => prop !== 'open'
 })(_ref8 => {
   var theme = _ref8.theme,
@@ -1444,28 +1294,28 @@ var EstimateViewAdmin_Drawer = (0,styled/* default */.Ay)(Drawer/* default */.Ay
     })
   };
 });
-function EstimateViewAdmin() {
-  var _user$data, _user$data2;
-  var navigate = (0,dist/* useNavigate */.Zp)();
-  var isMobile = (0,utils_isMobile/* useIsMobile */.al)();
-  var dispatch = (0,es/* useDispatch */.wA)();
-  var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
-  (0,react.useEffect)(() => {
+function PurchasesViewAdmin() {
+  var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_28__/* .useNavigate */ .Zp)();
+  var isMobile = (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_52__/* .useIsMobile */ .al)();
+  var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_42__/* .useDispatch */ .wA)();
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_42__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .selectCurrentUser */ .xu);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUser = /*#__PURE__*/function () {
       var _ref9 = _asyncToGenerator(function* () {
         if (storesUserId) {
           try {
-            var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-employeeuser/").concat(storesUserId));
+            var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/get-employeeuser/").concat(storesUserId));
             var Name = res.data.data.employeeName;
             var Role = res.data.data.role;
-            dispatch((0,authSlice/* setUser */.gV)({
+            dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .setUser */ .gV)({
               userName: Name,
               role: Role,
               id: res.data.data._id
             }));
           } catch (error) {
             console.error('Error fetching data:', error);
+            react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Failed to fetch user data.');
           }
         } else {
           navigate('/');
@@ -1477,32 +1327,20 @@ function EstimateViewAdmin() {
     }();
     fetchUser();
   }, [dispatch]);
-  var handleLogout = () => {
-    localStorage.removeItem('user');
-    dispatch((0,authSlice/* logOut */.je)());
-    navigate('/');
-  };
-  var _useState = (0,react.useState)([]),
+  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState2 = _slicedToArray(_useState, 2),
     grantAccess = _useState2[0],
     setGrantAccess = _useState2[1];
-  var _useState3 = (0,react.useState)(null),
-    _useState4 = _slicedToArray(_useState3, 2),
-    grantAccessRecord = _useState4[0],
-    setGrantAccessRecord = _useState4[1];
-  (0,react.useEffect)(() => {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchNumber = /*#__PURE__*/function () {
       var _ref0 = _asyncToGenerator(function* () {
         try {
           var _res$data;
-          var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
-          var userAccess = (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 ? void 0 : _res$data.find(row => row.userID === user.data.id);
-          if (userAccess) {
-            setGrantAccess(userAccess.modules || []);
-            setGrantAccessRecord(userAccess);
-          }
+          var res = yield (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_30__/* .cachedGet */ .Fe)("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/grantAccess"));
+          (_res$data = res.data) === null || _res$data === void 0 || (_res$data = _res$data.data) === null || _res$data === void 0 || _res$data.filter(row => row.userID === user.data.id).map(row => setGrantAccess(row.modules));
         } catch (error) {
           console.error('Error fetching data:', error);
+          react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Failed to fetch permissions.');
         }
       });
       return function fetchNumber() {
@@ -1511,32 +1349,33 @@ function EstimateViewAdmin() {
     }();
     fetchNumber();
   }, [user]);
-  var estimationInfoC = grantAccess.filter(row => row.moduleName === "Estimate" && row.access.createM === true);
-  var estimationInfoV = grantAccess.filter(row => row.moduleName === "Estimate" && row.access.viewM === true);
-  var estimationInfoU = grantAccess.filter(row => row.moduleName === "Estimate" && row.access.editM === true);
-  var estimationInfoD = grantAccess.filter(row => row.moduleName === "Estimate" && row.access.deleteM === true);
-  var canSendWhatsApp = (user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName) === 'GG' || (grantAccessRecord === null || grantAccessRecord === void 0 ? void 0 : grantAccessRecord.whatsappInvoice) === true;
-  var _useState5 = (0,react.useState)([]),
+  var PurchaseInfoC = grantAccess.filter(row => row.moduleName === "Purchase" && row.access.createM === true);
+  var PurchaseInfoV = grantAccess.filter(row => row.moduleName === "Purchase" && row.access.viewM === true);
+  var PurchaseInfoU = grantAccess.filter(row => row.moduleName === "Purchase" && row.access.editM === true);
+  var PurchaseInfoD = grantAccess.filter(row => row.moduleName === "Purchase" && row.access.deleteM === true);
+  var handleLogout = () => {
+    localStorage.removeItem('user');
+    dispatch((0,_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_43__/* .logOut */ .je)());
+    navigate('/');
+  };
+  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState4 = _slicedToArray(_useState3, 2),
+    purchase = _useState4[0],
+    setPurchase = _useState4[1];
+  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
     _useState6 = _slicedToArray(_useState5, 2),
-    estimate = _useState6[0],
-    setEstimate = _useState6[1];
-  var _useState7 = (0,react.useState)(null),
+    newPurchase = _useState6[0],
+    setNewPurchase = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(true),
     _useState8 = _slicedToArray(_useState7, 2),
-    whatsAppDoc = _useState8[0],
-    setWhatsAppDoc = _useState8[1];
-  var _useState9 = (0,react.useState)(true),
+    loadingData = _useState8[0],
+    setLoadingData = _useState8[1];
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
     _useState0 = _slicedToArray(_useState9, 2),
-    loadingData = _useState0[0],
-    setLoadingData = _useState0[1];
-  var _useState1 = (0,react.useState)([]),
-    _useState10 = _slicedToArray(_useState1, 2),
-    hiddenRow = _useState10[0],
-    setHiddenRow = _useState10[1];
-  var _useState11 = (0,react.useState)([]),
-    _useState12 = _slicedToArray(_useState11, 2),
-    hidden = _useState12[0],
-    setHidden = _useState12[1];
-  var _useModuleSearchState = (0,useModuleSearchState/* useModuleSearchState */.pi)('estimate'),
+    reason = _useState0[0],
+    setReason = _useState0[1];
+  var apiUrl = "".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/purchase");
+  var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_39__/* .useModuleSearchState */ .pi)('purchase'),
     searchTerm = _useModuleSearchState.searchTerm,
     setSearchTerm = _useModuleSearchState.setSearchTerm,
     filterField = _useModuleSearchState.filterField,
@@ -1549,49 +1388,47 @@ function EstimateViewAdmin() {
     setStatusFilter = _useModuleSearchState.setStatusFilter,
     page = _useModuleSearchState.page,
     setPage = _useModuleSearchState.setPage;
-  var _useState13 = (0,react.useState)({
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
       all: 0,
-      draft: 0,
-      sent: 0,
-      decline: 0,
-      approved: 0,
-      converted: 0
+      pending: 0,
+      ongoing: 0,
+      stopped: 0,
+      completed: 0
     }),
+    _useState10 = _slicedToArray(_useState1, 2),
+    statusCounts = _useState10[0],
+    setStatusCounts = _useState10[1];
+  var limit = 100;
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(searchTerm),
+    _useState12 = _slicedToArray(_useState11, 2),
+    debouncedSearchTerm = _useState12[0],
+    setDebouncedSearchTerm = _useState12[1];
+  var _useState13 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState14 = _slicedToArray(_useState13, 2),
-    statusCounts = _useState14[0],
-    setStatusCounts = _useState14[1];
-  var limit = isMobile ? 30 : 100;
-  var _useState15 = (0,react.useState)(searchTerm),
+    totalPage = _useState14[0],
+    SetTotalPage = _useState14[1];
+  var _useState15 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
     _useState16 = _slicedToArray(_useState15, 2),
-    debouncedSearchTerm = _useState16[0],
-    setDebouncedSearchTerm = _useState16[1];
-  var _useState17 = (0,react.useState)(0),
-    _useState18 = _slicedToArray(_useState17, 2),
-    totalPage = _useState18[0],
-    SetTotalPage = _useState18[1];
-  var _useState19 = (0,react.useState)(0),
-    _useState20 = _slicedToArray(_useState19, 2),
-    totalItemCount = _useState20[0],
-    setTotalItemCount = _useState20[1];
-  var _useState21 = (0,react.useState)([]),
-    _useState22 = _slicedToArray(_useState21, 2),
-    selectedRows = _useState22[0],
-    setSelectedRows = _useState22[1];
-  var _useState23 = (0,react.useState)(""),
-    _useState24 = _slicedToArray(_useState23, 2),
-    reason = _useState24[0],
-    setReason = _useState24[1];
+    totalItemCount = _useState16[0],
+    setTotalItemCount = _useState16[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (debouncedSearchTerm === searchTerm) return;
+    var timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+      setPage(0); // Reset page on new search
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
   var fetchItems = /*#__PURE__*/function () {
     var _ref1 = _asyncToGenerator(function* (page, searchTerm, filterField, filterValue, statusFilter) {
       try {
         var statusParam = statusFilter && statusFilter !== 'ALL' ? "&status=".concat(encodeURIComponent(statusFilter)) : '';
-        var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/estimation-Information?page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent((searchTerm || '').trim()), "&filterField=").concat(encodeURIComponent((filterField || '').trim()), "&filterValue=").concat(encodeURIComponent((filterValue || '').trim())).concat(statusParam));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/purchase-Information?page=").concat(page + 1, "&limit=").concat(limit, "&search=").concat(encodeURIComponent((searchTerm || '').trim()), "&filterField=").concat(encodeURIComponent((filterField || '').trim()), "&filterValue=").concat(encodeURIComponent((filterValue || '').trim())).concat(statusParam));
         var formatDate = res.data.itemI.map(item => _objectSpread(_objectSpread({}, item), {}, {
           id: item._id,
-          dateField: item.estimateDate !== null ? dayjs_min_default()(item.estimateDate).format('DD/MM/YYYY') : '',
-          dueDateField: dayjs_min_default()(item.estimateDueDate).format('DD/MM/YYYY')
+          Date: new Date(item.createdAt).toLocaleDateString()
         }));
-        setEstimate(formatDate);
+        setPurchase(formatDate);
         SetTotalPage(res.data.totalPages);
         setTotalItemCount(res.data.totalItem || 0);
         if (res.data.statusCounts) {
@@ -1607,16 +1444,9 @@ function EstimateViewAdmin() {
       return _ref1.apply(this, arguments);
     };
   }();
-  (0,react.useEffect)(() => {
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
   }, [page, debouncedSearchTerm, filterField, filterValue, filterOperator, statusFilter]);
-  (0,react.useEffect)(() => {
-    var timer = setTimeout(() => {
-      setDebouncedSearchTerm(searchTerm);
-      setPage(0);
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
   var handleStatusClick = statusKey => {
     if (statusFilter.toLowerCase() === statusKey.toLowerCase() && statusKey !== 'ALL') {
       setStatusFilter('ALL');
@@ -1631,51 +1461,18 @@ function EstimateViewAdmin() {
   var handlePageChange = newPage => {
     setPage(newPage);
   };
-  var _useState25 = (0,react.useState)(false),
-    _useState26 = _slicedToArray(_useState25, 2),
-    loading = _useState26[0],
-    setLoading = _useState26[1];
-  var _useState27 = (0,react.useState)(false),
-    _useState28 = _slicedToArray(_useState27, 2),
-    ErrorOpenModal = _useState28[0],
-    setErrorOpenModal = _useState28[1];
-  var _useState29 = (0,react.useState)(false),
-    _useState30 = _slicedToArray(_useState29, 2),
-    loadingOpenModal = _useState30[0],
-    setLoadingOpenModal = _useState30[1];
-  var _useState31 = (0,react.useState)(false),
-    _useState32 = _slicedToArray(_useState31, 2),
-    modalDeleteOpenLoading = _useState32[0],
-    setModalDeleteOpenLoading = _useState32[1];
-  {/** Loading Update View Start */}
-  var handleOpenLoading = () => {
-    setLoadingOpenModal(true);
-    setLoading(true);
-    handleCloseUpdate();
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleCloseLoading = () => {
-    setLoadingOpenModal(false);
-    setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
-  };
-  {/** Loading Update View End */}
-  {/** Loading Delete View Start */}
-  var handleDeleteOpenLoading = () => {
-    setModalDeleteOpenLoading(true);
-    setLoading(true);
-    handleClose();
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  };
-  var handleDeleteCloseLoading = () => {
-    setModalDeleteOpenLoading(false);
-    setLoading(false);
-    fetchItems(page, searchTerm, filterField, filterValue, statusFilter);
-  };
+  var _useState17 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState18 = _slicedToArray(_useState17, 2),
+    loading = _useState18[0],
+    setLoading = _useState18[1];
+  var _useState19 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState20 = _slicedToArray(_useState19, 2),
+    loadingOpenModal = _useState20[0],
+    setLoadingOpenModal = _useState20[1];
+  var _useState21 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState22 = _slicedToArray(_useState21, 2),
+    ErrorOpenModal = _useState22[0],
+    setErrorOpenModal = _useState22[1];
   var handleOpenOffline = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -1691,17 +1488,17 @@ function EstimateViewAdmin() {
     }, 500);
   };
   var handleCreateNotificationOffline = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber, ReferenceInfoCustomer) {
+    var _ref10 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber, ReferenceInfoName) {
       var data = {
         idInfo: ReferenceInfo,
         person: user.data.userName + ' Created ',
-        reason: 'Q-' + String(ReferenceInfoNumber).padStart(6, '0') + ' For ' + ReferenceInfoCustomer,
+        reason: 'PUR-' + ReferenceInfoNumber + ' For ' + ReferenceInfoName,
         dateNotification: new Date()
       };
       try {
-        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification"), data);
+        yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
       } catch (error) {
-        console.log(error);
+        console.error('Notification error:', error);
       }
     });
     return function handleCreateNotificationOffline(_x6, _x7, _x8) {
@@ -1710,30 +1507,36 @@ function EstimateViewAdmin() {
   }();
   var syncOff = /*#__PURE__*/function () {
     var _ref11 = _asyncToGenerator(function* () {
-      fetchItems(page, debouncedSearchTerm, filterField, filterValue, statusFilter);
+      fetchItems(page, searchTerm, filterField, filterValue);
     });
     return function syncOff() {
       return _ref11.apply(this, arguments);
     };
   }();
-  (0,react.useEffect)(() => {
-    var fetchDataHidden = /*#__PURE__*/function () {
-      var _ref12 = _asyncToGenerator(function* () {
-        try {
-          var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/hidden"));
-          setHiddenRow(res.data.data.map(row => row.idRow));
-          setHidden(res.data.data);
-        } catch (error) {
-          console.error('Error fetching data:', error);
-        }
-      });
-      return function fetchDataHidden() {
-        return _ref12.apply(this, arguments);
-      };
-    }();
-    fetchDataHidden();
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    fetchItems(page, searchTerm, filterField, filterValue);
   }, []);
-  var _useState33 = (0,react.useState)(false),
+  var _useState23 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState24 = _slicedToArray(_useState23, 2),
+    open = _useState24[0],
+    setOpen = _useState24[1];
+  var _useState25 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState26 = _slicedToArray(_useState25, 2),
+    DeleteId = _useState26[0],
+    setDeleteId = _useState26[1];
+  var _useState27 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState28 = _slicedToArray(_useState27, 2),
+    modalOpenLoading = _useState28[0],
+    setModalOpenLoading = _useState28[1];
+  var _useState29 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState30 = _slicedToArray(_useState29, 2),
+    selectedRows = _useState30[0],
+    setSelectedRows = _useState30[1];
+  var _useState31 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState32 = _slicedToArray(_useState31, 2),
+    openDeleteMultiple = _useState32[0],
+    setOpenDeleteMultiple = _useState32[1];
+  var _useState33 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState34 = _slicedToArray(_useState33, 2),
     openReasonDelete = _useState34[0],
     setOpenReasonDelete = _useState34[1];
@@ -1744,57 +1547,16 @@ function EstimateViewAdmin() {
   var handleCloseReasonDelete = () => {
     setOpenReasonDelete(false);
   };
-  var _useState35 = (0,react.useState)(false),
-    _useState36 = _slicedToArray(_useState35, 2),
-    open = _useState36[0],
-    setOpen = _useState36[1];
-  var _useState37 = (0,react.useState)(null),
-    _useState38 = _slicedToArray(_useState37, 2),
-    DeleteId = _useState38[0],
-    setDeleteId = _useState38[1];
-  var handleOpen = id => {
-    setOpen(true);
-    setDeleteId(id);
-  };
-  var handleClose = () => {
-    setLoadingOpenModal(false);
-    setOpen(false);
-  };
-  var _useState39 = (0,react.useState)(false),
-    _useState40 = _slicedToArray(_useState39, 2),
-    open1 = _useState40[0],
-    setOpen1 = _useState40[1];
-  var _useState41 = (0,react.useState)(null),
-    _useState42 = _slicedToArray(_useState41, 2),
-    updateId = _useState42[0],
-    setUpdateId = _useState42[1];
-  var _useState43 = (0,react.useState)(""),
-    _useState44 = _slicedToArray(_useState43, 2),
-    status = _useState44[0],
-    setStatus = _useState44[1];
-  var handleOpenUpdate = id => {
-    setOpen1(true);
-    setUpdateId(id);
-  };
-  var handleCloseUpdate = () => {
-    setOpen1(false);
-    setUpdateId(null);
-  };
-  {/** delete multiple && all modal start */}
-  var _useState45 = (0,react.useState)(false),
-    _useState46 = _slicedToArray(_useState45, 2),
-    openDeleteMultiple = _useState46[0],
-    setOpenDeleteMultiple = _useState46[1];
   var handleOpenMultiple = () => {
     setOpenDeleteMultiple(true);
   };
   var handleCloseMultiple = () => {
     setOpenDeleteMultiple(false);
   };
-  var _useState47 = (0,react.useState)(false),
-    _useState48 = _slicedToArray(_useState47, 2),
-    openDeleteAll = _useState48[0],
-    setOpenDeleteAll = _useState48[1];
+  var _useState35 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState36 = _slicedToArray(_useState35, 2),
+    openDeleteAll = _useState36[0],
+    setOpenDeleteAll = _useState36[1];
   var handleOpenAll = () => {
     setOpenDeleteAll(true);
   };
@@ -1802,225 +1564,122 @@ function EstimateViewAdmin() {
     setOpenDeleteAll(false);
     setSelectedRows([]);
   };
-  {/** delete multiple && all modal end */}
-  {/** Loading Delete View End */}
+  var handleOpen = id => {
+    setOpen(true);
+    setDeleteId(id);
+  };
+  var handleOpenModal = () => {
+    setModalOpenLoading(true);
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  };
+  var handleClose = () => {
+    setLoadingOpenModal(false);
+    setOpen(false);
+  };
+  var handleCloseModal = () => {
+    setModalOpenLoading(false);
+    setLoading(false);
+    fetchItems(page, searchTerm, filterField, filterValue);
+  };
   var handleDelete = /*#__PURE__*/function () {
-    var _ref13 = _asyncToGenerator(function* () {
+    var _ref12 = _asyncToGenerator(function* () {
+      setLoading(true);
+      setModalOpenLoading(true);
+      handleClose();
       try {
-        var res = yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-estimation/").concat(DeleteId));
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/delete-purchase/").concat(DeleteId));
         if (res) {
-          setEstimate(prevEstimate => prevEstimate.filter(item => item._id !== DeleteId));
-          handleDeleteOpenLoading();
+          handleOpenModal();
         }
       } catch (error) {
-        if (error.response && error.response.data && error.response.data.error) {
-          (0,nonBlockingDialog/* notifyError */.UG)(error.response.data.error);
-        } else {
-          (0,nonBlockingDialog/* notifyError */.UG)('An error as Occur');
-        }
+        console.error('Delete error:', error);
+        setLoading(false);
+        setModalOpenLoading(false);
+        react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Failed to delete purchase request.');
+        handleError();
       }
     });
     return function handleDelete() {
-      return _ref13.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
-  var _useState49 = (0,react.useState)([]),
-    _useState50 = _slicedToArray(_useState49, 2),
-    EstimateDeleted = _useState50[0],
-    setEstimateDeleted = _useState50[1];
-  (0,react.useEffect)(() => {
-    var fetchFunction = /*#__PURE__*/function () {
-      var _ref14 = _asyncToGenerator(function* () {
-        var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-          var _ref15 = _asyncToGenerator(function* (idToDelete) {
-            return axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-estimation/").concat(idToDelete));
-          });
-          return function (_x9) {
-            return _ref15.apply(this, arguments);
-          };
-        }());
-        try {
-          var res = yield Promise.all(deletePromises);
-          setEstimateDeleted(res.map(row => 'Q-' + row.data.data.estimateNumber));
-        } catch (error) {
-          console.log(error);
-        }
-      });
-      return function fetchFunction() {
-        return _ref14.apply(this, arguments);
-      };
-    }();
-    if (selectedRows && selectedRows.length > 0) {
-      fetchFunction();
-    } else {
-      setEstimateDeleted([]);
-    }
-  }, [selectedRows]);
-  var infoFromState = (selectedRows || []).map(id => {
-    var found = (estimate || []).find(e => e._id === id || e.id === id);
-    return found !== null && found !== void 0 && found.estimateNumber ? "Q-".concat(found.estimateNumber) : '';
-  }).filter(Boolean);
-  var info = infoFromState.length > 0 ? infoFromState.join(', ') : EstimateDeleted.length > 0 ? EstimateDeleted.join(', ') : selectedRows.length > 0 ? "".concat(selectedRows.length, " quotation(s)") : '';
+  var _useState37 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]),
+    _useState38 = _slicedToArray(_useState37, 2),
+    PurchaseDeleted = _useState38[0],
+    setPurchaseDeleted = _useState38[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var selectedData = purchase.filter(row => selectedRows.includes(row.id));
+    setPurchaseDeleted(selectedData.map(row => 'PUR-' + row.purchaseNumber));
+  }, [selectedRows, purchase]);
+  var related = PurchaseDeleted.map(row => row);
+  var info = related.toString();
   var handleCreateNotification = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(function* () {
+    var _ref13 = _asyncToGenerator(function* () {
       var data = {
         idInfo: '',
-        person: user.data.userName + ' Deleted ' + (info || 'Quotation(s)'),
+        person: user.data.userName + ' Deleted ' + info,
         reason,
         dateNotification: new Date()
       };
       try {
-        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification"), data);
+        yield axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/create-notification"), data);
       } catch (error) {
-        console.log(error);
+        console.error('Notification error:', error);
       }
     });
     return function handleCreateNotification() {
-      return _ref16.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   var handleDeleteMany = /*#__PURE__*/function () {
-    var _ref17 = _asyncToGenerator(function* (e) {
-      if (e && e.preventDefault) e.preventDefault();
+    var _ref14 = _asyncToGenerator(function* (e) {
+      e.preventDefault();
+      setLoading(true);
+      setModalOpenLoading(true);
+      handleCloseMultiple();
+      handleCloseAll();
+      handleCloseReasonDelete();
       var deletePromises = selectedRows.map(/*#__PURE__*/function () {
-        var _ref18 = _asyncToGenerator(function* (idToDelete) {
-          return axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-estimation/").concat(idToDelete));
+        var _ref15 = _asyncToGenerator(function* (idToDelete) {
+          return axios__WEBPACK_IMPORTED_MODULE_29__/* ["default"] */ .A.delete("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_38__/* .ENDPOINT_URL */ .m, "/delete-purchase/").concat(idToDelete));
         });
-        return function (_x1) {
-          return _ref18.apply(this, arguments);
+        return function (_x0) {
+          return _ref15.apply(this, arguments);
         };
       }());
       try {
         var res = yield Promise.all(deletePromises);
         if (res) {
-          setEstimate(prevEstimate => prevEstimate.filter(item => !selectedRows.includes(item._id)));
           handleCreateNotification();
-          setOpenReasonDelete(false);
-          setOpenDeleteAll(false);
-          setOpenDeleteMultiple(false);
+          handleOpenModal();
           setSelectedRows([]);
-          setReason('');
-          handleDeleteOpenLoading();
         }
       } catch (error) {
-        console.error('Error deleting items:', error);
-        (0,nonBlockingDialog/* notifyWarning */.KQ)("Error deleting quotations. Please try again.");
+        console.error('Delete multiple error:', error);
+        setLoading(false);
+        react_toastify__WEBPACK_IMPORTED_MODULE_1__/* .toast */ .oR.error('Failed to delete multiple purchases.');
+        handleError();
       }
     });
-    return function handleDeleteMany(_x0) {
-      return _ref17.apply(this, arguments);
+    return function handleDeleteMany(_x9) {
+      return _ref14.apply(this, arguments);
     };
   }();
-  {/** DElete End */}
-  var _useState51 = (0,react.useState)(0),
-    _useState52 = _slicedToArray(_useState51, 2),
-    estimateN = _useState52[0],
-    setEstimateN = _useState52[1];
-  (0,react.useEffect)(() => {
-    if (updateId !== null) {
-      axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/get-estimation/").concat(updateId)).then(res => {
-        // get the response data here
-        setStatus(res.data.data.status);
-        setEstimateN(res.data.data.estimateNumber);
-      }).catch(error => {
-        // Handle errors
-        console.error('Error fetching data:', error);
-      });
-    }
-  }, [updateId]);
-  var handleCreateComment = /*#__PURE__*/function () {
-    var _ref19 = _asyncToGenerator(function* () {
-      var data = {
-        idInfo: updateId,
-        person: user.data.userName,
-        reason: status + ' Q-' + estimateN,
-        dateNotification: new Date()
-      };
-      try {
-        yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-notification/"), data);
-      } catch (error) {
-        console.log(error);
-      }
-    });
-    return function handleCreateComment() {
-      return _ref19.apply(this, arguments);
-    };
-  }();
-  var handleSubmitUpdateStatus = /*#__PURE__*/function () {
-    var _ref20 = _asyncToGenerator(function* (e) {
-      e.preventDefault();
-      var data = {
-        status
-      };
-      try {
-        var res = yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/update-estimation/").concat(updateId), data);
-        if (res) {
-          setEstimate(prevEstimate => prevEstimate.map(item => item._id === updateId ? _objectSpread(_objectSpread({}, item), {}, {
-            status: status
-          }) : item));
-          handleCreateComment();
-          handleOpenLoading();
-        }
-      } catch (error) {
-        console.error('Error making POST request:', error);
-      }
-    });
-    return function handleSubmitUpdateStatus(_x10) {
-      return _ref20.apply(this, arguments);
-    };
-  }();
-  {/** hide Start */}
-  var handleHideRow = /*#__PURE__*/function () {
-    var _ref21 = _asyncToGenerator(function* (id) {
-      if (user.data.role === 'CEO') {
-        try {
-          if (hiddenRow.includes(id)) {
-            setHiddenRow(hiddenRow.filter(row => row !== id));
-            var result = hidden.filter(row => row.idRow === id).map(row => row._id);
-            var hiddenId = result.toString();
-            yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/delete-hidden/").concat(hiddenId));
-          } else {
-            setHiddenRow([...hiddenRow, id]);
-            yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/create-hidden"), {
-              idRow: id,
-              hiddenByCEO: true
-            });
-          }
-        } catch (error) {
-          console.log(error);
-        }
-      }
-    });
-    return function handleHideRow(_x11) {
-      return _ref21.apply(this, arguments);
-    };
-  }();
-  var rowRenderer = params => {
-    if (hiddenRow.includes(params.row._id && !user.data.role === 'CEO')) {
-      return null;
-    }
-    return /*#__PURE__*/react.createElement("div", null, params.row[params.field]);
-  };
-  var _useState53 = (0,react.useState)([]),
-    _useState54 = _slicedToArray(_useState53, 2),
-    filteredRows = _useState54[0],
-    setFilteredRows = _useState54[1];
-  (0,react.useEffect)(() => {
-    var Est = estimate.filter(row => !hiddenRow.includes(row._id));
-    setFilteredRows(Est);
-  }, [estimate]);
-  {/** hide End */}
-  var _useState55 = (0,react.useState)(""),
-    _useState56 = _slicedToArray(_useState55, 2),
-    searchEstimate = _useState56[0],
-    setSearchEstimate = _useState56[1];
-  (0,react.useState)(() => {
-    var storedValue = localStorage.getItem('QuickFilterEstimate');
+  {/** search start */}
+  var _useState39 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(""),
+    _useState40 = _slicedToArray(_useState39, 2),
+    searchPurchase = _useState40[0],
+    setSearchPurchase = _useState40[1];
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(() => {
+    var storedValue = localStorage.getItem('QuickFilterPurchase');
     if (storedValue) {
-      setSearchEstimate(storedValue);
+      setSearchPurchase(storedValue);
     }
   });
-  var _React$useState = react.useState({
+  var _React$useState = react__WEBPACK_IMPORTED_MODULE_0__.useState({
       items: [],
       quickFilterExcludeHiddenColumns: true,
       quickFilterValues: searchTerm ? searchTerm.split(/\s+/).filter(Boolean) : []
@@ -2028,16 +1687,16 @@ function EstimateViewAdmin() {
     _React$useState2 = _slicedToArray(_React$useState, 2),
     filterModel = _React$useState2[0],
     setFilterModel = _React$useState2[1];
-  var _useState57 = (0,react.useState)({}),
-    _useState58 = _slicedToArray(_useState57, 2),
-    columnVisibilityModel = _useState58[0],
-    setColumnVisibilityModel = _useState58[1];
+  var _useState41 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({}),
+    _useState42 = _slicedToArray(_useState41, 2),
+    columnVisibilityModel = _useState42[0],
+    setColumnVisibilityModel = _useState42[1];
   var handelHiddenColumn = newHidden => {
     setColumnVisibilityModel(newHidden);
-    localStorage.setItem('HiddenColumnsEstimate', JSON.stringify(newHidden));
+    localStorage.setItem('HiddenColumnsPurchase', JSON.stringify(newHidden));
   };
   var handleFilter = newModel => {
-    var _extractDataGridFilte = (0,dataGridFilterUtils/* extractDataGridFilterParams */.CP)(newModel),
+    var _extractDataGridFilte = (0,_utils_dataGridFilterUtils__WEBPACK_IMPORTED_MODULE_40__/* .extractDataGridFilterParams */ .CP)(newModel),
       nextSearch = _extractDataGridFilte.searchTerm,
       nextField = _extractDataGridFilte.filterField,
       nextOp = _extractDataGridFilte.filterOperator,
@@ -2049,17 +1708,18 @@ function EstimateViewAdmin() {
     setPage(0);
     setFilterModel(newModel);
   };
-  (0,react.useEffect)(() => {
-    var storedQuick = JSON.parse(localStorage.getItem('QuickFilterEstimateTst'));
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    var storedQuick = JSON.parse(localStorage.getItem('QuickFilterPurchaseTst'));
     if (storedQuick) {
       setFilterModel(storedQuick);
     }
-    var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsEstimate'));
+    var storedColumns = JSON.parse(localStorage.getItem('HiddenColumnsPurchase'));
     if (storedColumns) {
       setColumnVisibilityModel(storedColumns);
     }
-  }, [searchEstimate]);
-  var _React$useState3 = react.useState(true),
+  }, [searchPurchase]);
+  {/** search end */}
+  var _React$useState3 = react__WEBPACK_IMPORTED_MODULE_0__.useState(true),
     _React$useState4 = _slicedToArray(_React$useState3, 2),
     sideBar = _React$useState4[0],
     setSideBar = _React$useState4[1];
@@ -2067,61 +1727,60 @@ function EstimateViewAdmin() {
     setSideBar(!sideBar);
   };
   var columns = [{
-    field: 'estimateDate',
-    headerName: 'Date',
+    field: 'purchaseNumber',
+    headerName: 'P-Number',
     minWidth: 100,
     flex: 1,
-    type: 'date',
-    valueGetter: params => new Date(params.row.estimateDate),
-    renderCell: params => dayjs_min_default()(params.row.estimateDate).format('DD/MM/YYYY')
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "PUR-00", params.row.purchaseNumber), " ")
   }, {
-    field: 'customer',
-    headerName: 'Customer Name',
+    field: 'projectName',
+    headerName: 'Project Name',
     minWidth: 200,
     flex: 2,
     valueGetter: params => {
       var _params$row, _params$row2, _params$row3;
-      return (((_params$row = params.row) === null || _params$row === void 0 || (_params$row = _params$row.customerName) === null || _params$row === void 0 ? void 0 : _params$row.Customer) || ((_params$row2 = params.row) === null || _params$row2 === void 0 || (_params$row2 = _params$row2.customerName) === null || _params$row2 === void 0 ? void 0 : _params$row2.customerName) || (typeof ((_params$row3 = params.row) === null || _params$row3 === void 0 ? void 0 : _params$row3.customerName) === 'string' ? params.row.customerName : '') || '').toUpperCase();
+      return ((_params$row = params.row) === null || _params$row === void 0 || (_params$row = _params$row.projectName) === null || _params$row === void 0 ? void 0 : _params$row.projectName) || ((_params$row2 = params.row) === null || _params$row2 === void 0 || (_params$row2 = _params$row2.projectName) === null || _params$row2 === void 0 ? void 0 : _params$row2.name) || (typeof ((_params$row3 = params.row) === null || _params$row3 === void 0 ? void 0 : _params$row3.projectName) === 'string' ? params.row.projectName : '') || '';
     }
   }, {
-    field: 'estimateNumber',
-    headerName: 'Quotation#',
+    field: 'customerName',
+    headerName: 'Customer Name',
+    minWidth: 150,
+    flex: 1.5,
+    valueGetter: params => {
+      var _params$row4, _params$row5, _params$row6;
+      return ((_params$row4 = params.row) === null || _params$row4 === void 0 || (_params$row4 = _params$row4.customerName) === null || _params$row4 === void 0 ? void 0 : _params$row4.Customer) || ((_params$row5 = params.row) === null || _params$row5 === void 0 || (_params$row5 = _params$row5.customerName) === null || _params$row5 === void 0 ? void 0 : _params$row5.customerName) || (typeof ((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.customerName) === 'string' ? params.row.customerName : '') || '';
+    }
+  }, {
+    field: 'description',
+    headerName: 'Description',
+    minWidth: 150,
+    flex: 1.5,
+    valueGetter: params => params.row.description !== undefined ? params.row.description : ''
+  }, {
+    field: 'statusInfo',
+    headerName: 'Status',
     minWidth: 100,
     flex: 1,
-    valueFormatter: params => 'Q-' + String((params === null || params === void 0 ? void 0 : params.value) || '').padStart(6, '0')
+    renderCell: params => (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_31__/* .renderStatusBadge */ .UM)(params.row.statusInfo)
   }, {
-    field: 'estimateSubject',
-    headerName: 'Subject',
-    minWidth: 150,
-    flex: 1.5
-  }, {
-    field: 'status',
-    headerName: 'Status',
-    minWidth: 110,
+    field: 'purchaseAmount1',
+    headerName: 'Amount 1',
+    minWidth: 100,
     flex: 1,
-    renderCell: params => (0,formatUtils/* renderStatusBadge */.UM)(params.row.status)
-  }, {
-    field: 'subTotal',
-    headerName: 'Amount',
-    minWidth: 90,
-    flex: 1,
-    renderCell: params => {
-      var _params$row$totalInvo;
-      return "$".concat((_params$row$totalInvo = params.row.totalInvoice) === null || _params$row$totalInvo === void 0 ? void 0 : _params$row$totalInvo.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','));
-    }
+    renderCell: params => "$ ".concat(parseFloat(params.row.purchaseAmount1).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','))
   }, {
     field: 'view',
     headerName: 'View',
     width: 60,
     minWidth: 60,
-    renderCell: params => /*#__PURE__*/react.createElement(ViewTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
       title: "View"
-    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      disabled: estimationInfoV.length === 0
-    }, /*#__PURE__*/react.createElement(react_router_dom_dist/* NavLink */.k2, {
-      to: "/EstimateViewAdminAll/".concat(params.row._id),
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+      disabled: PurchaseInfoV.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_27__/* .NavLink */ .k2, {
+      to: "/PurchasesViewAdminAll/".concat(params.row._id),
       className: "LinkName"
-    }, /*#__PURE__*/react.createElement(Visibility/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Visibility__WEBPACK_IMPORTED_MODULE_24__/* ["default"] */ .A, {
       style: {
         color: '#202a5a'
       }
@@ -2131,120 +1790,75 @@ function EstimateViewAdmin() {
     headerName: 'Edit',
     width: 60,
     minWidth: 60,
-    renderCell: params => /*#__PURE__*/react.createElement(EditTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(EditTooltip, {
       title: "Edit"
-    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      onClick: () => handleOpenUpdate(params.row._id),
-      disabled: params.row.status !== 'Draft' && estimationInfoU.length === 0
-    }, /*#__PURE__*/react.createElement(Edit/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+      disabled: PurchaseInfoU.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_27__/* .NavLink */ .k2, {
+      to: "/PurchaseFormUpdate/".concat(params.row._id),
+      className: "LinkName"
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Edit__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A, {
       style: {
         color: 'gray'
       }
-    }))))
-  }, {
-    field: 'whatsapp',
-    headerName: 'WhatsApp',
-    width: 70,
-    minWidth: 70,
-    renderCell: params => /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
-      title: canSendWhatsApp ? 'Send Quotation by WhatsApp' : 'Restricted in Grant Access'
-    }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-      disabled: !canSendWhatsApp,
-      onClick: () => setWhatsAppDoc(params.row),
-      size: "small"
-    }, /*#__PURE__*/react.createElement(WhatsApp/* default */.A, {
-      style: {
-        color: canSendWhatsApp ? '#25D366' : '#cbd5e1'
-      }
-    }))))
+    })))))
   }, {
     field: 'Delete',
     headerName: 'Delete',
     width: 60,
     minWidth: 60,
-    renderCell: params => /*#__PURE__*/react.createElement(DeleteTooltip, {
+    renderCell: params => /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(DeleteTooltip, {
       title: "Delete"
-    }, /*#__PURE__*/react.createElement("span", null, "                                ", /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, "                                ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
       onClick: () => handleOpen(params.row._id),
-      disabled: estimationInfoD.length === 0
-    }, /*#__PURE__*/react.createElement(Delete/* default */.A, {
+      disabled: PurchaseInfoD.length === 0
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Delete__WEBPACK_IMPORTED_MODULE_26__/* ["default"] */ .A, {
       style: {
         cursor: 'pointer',
         color: 'red'
       }
     }))))
-  }, {
-    field: 'hide',
-    headerName: 'Action',
-    sortable: false,
-    width: 60,
-    minWidth: 60,
-    renderCell: params => {
-      if (user.data.role === 'CEO') {
-        return /*#__PURE__*/react.createElement("div", null, hiddenRow.includes(params.row._id) ? /*#__PURE__*/react.createElement(ViewTooltip, {
-          title: "UnHide"
-        }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-          onClick: () => handleHideRow(params.row._id)
-        }, /*#__PURE__*/react.createElement(PersonOffRounded/* default */.A, {
-          style: {
-            color: '#202a5a'
-          }
-        })))) : /*#__PURE__*/react.createElement(ViewTooltip, {
-          title: "Hide"
-        }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-          onClick: () => handleHideRow(params.row._id)
-        }, /*#__PURE__*/react.createElement(Person2Outlined/* default */.A, {
-          style: {
-            color: '#202a5a'
-          }
-        })))));
-      }
-    }
   }];
   if (isMobile) {
-    return loadingData ? /*#__PURE__*/react.createElement("div", {
+    return loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
       style: {
         position: 'relative',
         top: '120px',
         textAlign: 'center'
       }
-    }, /*#__PURE__*/react.createElement(Loader/* default */.A, null)) : /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null)) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       sx: {
         width: '100%',
         py: 1
       }
-    }, /*#__PURE__*/react.createElement(MobileCardList/* default */.A, {
-      type: "quotations",
-      data: estimate,
-      searchPlaceholder: "Search quotations, clients, items, amounts...",
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_MobileCardList__WEBPACK_IMPORTED_MODULE_53__/* ["default"] */ .A, {
+      type: "purchases",
+      data: purchase,
+      searchPlaceholder: "Search purchase requests, project, customer...",
       searchValue: searchTerm,
       onSearchChange: setSearchTerm,
       page: page,
       totalCount: totalItemCount,
-      onPageChange: setPage,
-      loading: loadingData,
-      statusFilter: statusFilter,
-      onStatusFilterChange: handleStatusClick,
-      statusCounts: statusCounts
+      onPageChange: setPage
     }));
   }
-  return /*#__PURE__*/react.createElement("div", {
+  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     className: "Homeemployee"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       display: 'flex'
     }
-  }, /*#__PURE__*/react.createElement(CssBaseline/* default */.Ay, null), /*#__PURE__*/react.createElement(EstimateViewAdmin_AppBar, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
     position: "absolute",
     open: sideBar,
     sx: {
       backgroundColor: '#30368a'
     }
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
     sx: {
       pr: '24px' // keep right padding when drawer closed
     }
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     edge: "start",
     color: "inherit",
     "aria-label": "open drawer",
@@ -2254,7 +1868,7 @@ function EstimateViewAdmin() {
     }, sideBar && {
       display: 'none'
     })
-  }, /*#__PURE__*/react.createElement(Menu/* default */.A, null)), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Menu__WEBPACK_IMPORTED_MODULE_22__/* ["default"] */ .A, null)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     component: "h1",
     variant: "h6",
     color: "inherit",
@@ -2262,35 +1876,35 @@ function EstimateViewAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "Quotation"), /*#__PURE__*/react.createElement(NotificationVIewInfo/* default */.A, null), /*#__PURE__*/react.createElement(MessageAdminView/* default */.A, {
+  }, "Purchase Request"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_51__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_50__/* ["default"] */ .A, {
     name: user.data.userName,
     role: user.data.role
-  }), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react.createElement(NetworkLogoutIcon/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_46__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
-  })))), /*#__PURE__*/react.createElement(EstimateViewAdmin_Drawer, {
+  })))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(Drawer, {
     variant: "permanent",
     open: sideBar,
     onMouseEnter: () => setSideBar(true),
     onMouseLeave: () => setSideBar(false)
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'flex-end',
       px: [1]
     }
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     onClick: toggleDrawer
-  }, /*#__PURE__*/react.createElement(ChevronLeft/* default */.A, null))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(List/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_ChevronLeft__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Divider__WEBPACK_IMPORTED_MODULE_20__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_List__WEBPACK_IMPORTED_MODULE_19__/* ["default"] */ .A, {
     sx: {
       height: '700px'
     }
-  }, /*#__PURE__*/react.createElement(SidebarDash/* default */.A, null))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_SidebarDash__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     component: "main",
     sx: {
       backgroundColor: theme => theme.palette.mode === 'light' ? theme.palette.grey[100] : theme.palette.grey[900],
@@ -2299,7 +1913,7 @@ function EstimateViewAdmin() {
       height: '100vh',
       overflow: 'auto'
     }
-  }, /*#__PURE__*/react.createElement(Toolbar/* default */.A, null), /*#__PURE__*/react.createElement(Container/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Toolbar__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Container__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
     maxWidth: "none",
     sx: {
       mt: 0.5,
@@ -2308,13 +1922,13 @@ function EstimateViewAdmin() {
         sm: 2
       }
     }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       display: 'grid',
       gridTemplateColumns: {
         xs: 'repeat(2, 1fr)',
         sm: 'repeat(3, 1fr)',
-        md: 'repeat(6, 1fr)'
+        md: 'repeat(5, 1fr)'
       },
       gap: 1,
       mb: 0.75,
@@ -2322,83 +1936,70 @@ function EstimateViewAdmin() {
     }
   }, [{
     key: 'ALL',
-    label: 'ALL QUOTATIONS',
+    label: 'ALL REQUESTS',
     count: statusCounts.all,
     color: '#30368a',
     bgLight: '#eef2ff',
-    icon: /*#__PURE__*/react.createElement(Assignment/* default */.A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_33__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#30368a'
       }
     })
   }, {
-    key: 'Draft',
-    label: 'DRAFT',
-    count: statusCounts.draft,
-    color: '#78909c',
-    bgLight: '#eceff1',
-    icon: /*#__PURE__*/react.createElement(EditNote/* default */.A, {
+    key: 'Pending',
+    label: 'PENDING',
+    count: statusCounts.pending,
+    color: '#ed6c02',
+    bgLight: '#fff3e0',
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
-        color: '#78909c'
+        color: '#ed6c02'
       }
     })
   }, {
-    key: 'Sent',
-    label: 'SENT',
-    count: statusCounts.sent,
+    key: 'On-Going',
+    label: 'ON-GOING',
+    count: statusCounts.ongoing,
     color: '#1976d2',
     bgLight: '#e3f2fd',
-    icon: /*#__PURE__*/react.createElement(Send/* default */.A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#1976d2'
       }
     })
   }, {
-    key: 'Decline',
-    label: 'DECLINE',
-    count: statusCounts.decline,
+    key: 'Stopped',
+    label: 'STOPPED',
+    count: statusCounts.stopped,
     color: '#d32f2f',
     bgLight: '#ffebee',
-    icon: /*#__PURE__*/react.createElement(Cancel/* default */.A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_35__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#d32f2f'
       }
     })
   }, {
-    key: 'Approved',
-    label: 'APPROVED',
-    count: statusCounts.approved,
+    key: 'Completed',
+    label: 'COMPLETED',
+    count: statusCounts.completed,
     color: '#2e7d32',
     bgLight: '#e8f5e9',
-    icon: /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
       sx: {
         fontSize: 15,
         color: '#2e7d32'
       }
     })
-  }, {
-    key: 'Converted',
-    label: 'CONVERTED',
-    count: statusCounts.converted,
-    color: '#7C3AED',
-    bgLight: '#f3e8ff',
-    icon: /*#__PURE__*/react.createElement(SwapHoriz, {
-      sx: {
-        fontSize: 15,
-        color: '#7C3AED'
-      }
-    })
   }].map(card => {
     var isSelected = statusFilter.toLowerCase() === card.key.toLowerCase();
-    return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       key: card.key,
       onClick: () => handleStatusClick(card.key),
       sx: {
-        minWidth: 0,
         backgroundColor: '#ffffff',
         borderRadius: '8px',
         p: '6px 10px',
@@ -2418,7 +2019,7 @@ function EstimateViewAdmin() {
           borderColor: card.color
         }
       }
-    }, isSelected && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, isSelected && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       sx: {
         position: 'absolute',
         top: 0,
@@ -2427,42 +2028,38 @@ function EstimateViewAdmin() {
         height: '3px',
         backgroundColor: card.color
       }
-    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       sx: {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: 0.5,
         mb: 0.25
       }
-    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-      noWrap: true,
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       sx: {
         fontSize: '9.5px',
         fontWeight: 700,
         letterSpacing: '0.4px',
         color: isSelected ? card.color : '#64748b',
-        textTransform: 'uppercase',
-        minWidth: 0
+        textTransform: 'uppercase'
       }
-    }, card.label), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, card.label), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       sx: {
         width: 22,
         height: 22,
-        flexShrink: 0,
         borderRadius: '50%',
         backgroundColor: card.bgLight,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center'
       }
-    }, card.icon)), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    }, card.icon)), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
       sx: {
         display: 'flex',
         alignItems: 'baseline',
         gap: 1
       }
-    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
       sx: {
         fontSize: '16px',
         fontWeight: 800,
@@ -2470,12 +2067,12 @@ function EstimateViewAdmin() {
         lineHeight: 1.1
       }
     }, (card.count || 0).toLocaleString())));
-  })), loadingData ? /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
+  })), loadingData ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       position: 'relative',
       top: '120px'
     }
-  }, /*#__PURE__*/react.createElement(Loader/* default */.A, null))) : /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null))) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       justifyContent: 'space-between',
@@ -2483,33 +2080,33 @@ function EstimateViewAdmin() {
       mb: 0.5,
       mt: 0.25
     }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, null, estimate.length > 0 && selectedRows.length > 1 && selectedRows.length < estimate.length && /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, null, purchase.length > 0 && selectedRows.length > 1 && selectedRows.length < purchase.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     disabled: user.data.role !== 'CEO',
     onClick: handleOpenAll,
     className: "btnCustomer2"
-  }, "Delete multiple"), estimate.length > 0 && selectedRows.length === estimate.length && /*#__PURE__*/react.createElement("button", {
+  }, "Delete multiple"), purchase.length > 0 && selectedRows.length === purchase.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     onClick: handleOpenAll,
     disabled: user.data.role !== 'CEO',
     className: "btnCustomer2"
-  }, "Delete all")), !(0,utils_isMobile/* isNativeMobile */.g1)() && /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Delete all")), !(0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_52__/* .isNativeMobile */ .g1)() && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
       gap: 1
     }
-  }, /*#__PURE__*/react.createElement(ViewTooltip, null, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    disabled: estimationInfoC.length === 0,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    disabled: PurchaseInfoC.length === 0,
     size: "small"
-  }, /*#__PURE__*/react.createElement(react_router_dom_dist/* NavLink */.k2, {
-    to: '/EstimateInvoiceForm',
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_27__/* .NavLink */ .k2, {
+    to: '/PurchasesFormView',
     className: "LinkName"
-  }, /*#__PURE__*/react.createElement("span", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "btnCustomerAdding"
-  }, /*#__PURE__*/react.createElement(Add/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, {
     sx: {
       fontSize: 18
     }
-  })))))), /*#__PURE__*/react.createElement("button", {
+  })))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     onClick: handleRefreshSearch,
     className: "btnCustomer2",
     style: {
@@ -2517,26 +2114,13 @@ function EstimateViewAdmin() {
       lineHeight: '32px',
       padding: '0 12px'
     }
-  }, "Refresh Search"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, "Refresh Search"))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: {
-      height: (0,utils_isMobile/* isNativeMobile */.g1)() ? 'auto' : 'calc(100vh - 200px)',
+      height: (0,_utils_isMobile__WEBPACK_IMPORTED_MODULE_52__/* .isNativeMobile */ .g1)() ? 'auto' : 'calc(100vh - 200px)',
       minHeight: 380,
       width: '100%'
     }
-  }, (0,utils_isMobile/* isNativeMobile */.g1)() ? /*#__PURE__*/react.createElement(MobileCardList/* default */.A, {
-    type: "quotations",
-    data: estimate,
-    searchPlaceholder: "Search quotations, clients, items, amounts...",
-    searchValue: searchTerm,
-    onSearchChange: setSearchTerm,
-    page: page,
-    totalCount: totalItemCount,
-    onPageChange: setPage,
-    loading: loadingData,
-    statusFilter: statusFilter,
-    onStatusFilterChange: handleStatusClick,
-    statusCounts: statusCounts
-  }) : /*#__PURE__*/react.createElement(react.Fragment, null, user.data.role === 'CEO' ? /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_48__/* .DataGrid */ .zh, {
     paginationMode: "server",
     filterMode: "server",
     rowCount: totalItemCount,
@@ -2545,11 +2129,12 @@ function EstimateViewAdmin() {
       pageSize: limit
     },
     onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: estimate,
+    rows: purchase,
     columns: columns,
     slots: {
-      toolbar: GridToolbar/* GridToolbar */.O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_49__/* .GridToolbar */ .O
     },
+    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
     slotProps: {
       toolbar: {
         showQuickFilter: true,
@@ -2561,56 +2146,9 @@ function EstimateViewAdmin() {
         }
       }
     },
-    rowSelectionModel: selectedRows,
-    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
-    rowRenderer: rowRenderer,
-    checkboxSelection: true,
-    disableDensitySelector: true,
-    filterModel: filterModel,
-    onFilterModelChange: newModel => handleFilter(newModel),
-    columnVisibilityModel: columnVisibilityModel,
-    onColumnVisibilityModelChange: handelHiddenColumn,
-    sx: {
-      width: '100%',
-      backgroundColor: 'white',
-      padding: '10px',
-      '& .MuiDataGrid-footerContainer': {
-        justifyContent: 'flex-start'
-      },
-      '& .MuiTablePagination-root': {
-        flex: 'none'
-      },
-      '& .MuiTablePagination-spacer': {
-        display: 'none'
-      }
-    }
-  }) : /*#__PURE__*/react.createElement(DataGrid/* DataGrid */.zh, {
-    paginationMode: "server",
-    filterMode: "server",
-    rowCount: totalItemCount,
-    paginationModel: {
-      page: page,
-      pageSize: limit
+    getRowClassName: params => {
+      return newPurchase.includes(params.row._id) ? 'new-Purchase' : '';
     },
-    onPaginationModelChange: newModel => handlePageChange(newModel.page),
-    rows: filteredRows,
-    columns: columns,
-    slots: {
-      toolbar: GridToolbar/* GridToolbar */.O
-    },
-    slotProps: {
-      toolbar: {
-        showQuickFilter: true,
-        quickFilterProps: {
-          debounceMs: 500
-        },
-        printOptions: {
-          disableToolbarButton: true
-        }
-      }
-    },
-    onRowSelectionModelChange: newSelection => setSelectedRows(newSelection),
-    rowRenderer: rowRenderer,
     checkboxSelection: true,
     rowSelectionModel: selectedRows,
     disableDensitySelector: true,
@@ -2621,323 +2159,188 @@ function EstimateViewAdmin() {
     sx: {
       width: '100%',
       backgroundColor: 'white',
-      padding: '10px',
-      '& .MuiDataGrid-footerContainer': {
-        justifyContent: 'flex-start'
-      },
-      '& .MuiTablePagination-root': {
-        flex: 'none'
-      },
-      '& .MuiTablePagination-spacer': {
-        display: 'none'
-      }
+      padding: '10px'
     }
-  }))))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  })))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: open,
     onClose: handleClose,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    container: true,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      alignItems: 'center',
-      padding: '15px'
-    },
-    spacing: 2
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12,
-    style: {
-      width: '100%',
+      justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Do you Want to delete?")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 6
-  }, /*#__PURE__*/react.createElement("button", {
-    type: "button",
-    onClick: handleClose,
-    className: "btnCustomer",
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
-      width: '100%'
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
     }
-  }, "Cancel")), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 6
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleDelete,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer2",
-    style: {
-      width: '100%'
-    }
-  }, "Delete"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: open1,
-    onClose: handleCloseUpdate,
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react.createElement(ViewTooltip, {
-    title: "Close",
-    placement: "left"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    onClick: handleCloseUpdate,
-    style: {
-      position: 'relative',
-      float: 'right'
-    }
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-    style: {
-      color: '#202a5a'
-    }
-  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    id: "modal-modal-title",
-    variant: "h6",
-    component: "h2"
-  }, "Update Quotation Status"), /*#__PURE__*/react.createElement("form", {
-    onSubmit: handleSubmitUpdateStatus
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    container: true,
-    style: {
-      alignItems: 'center',
-      padding: '15px'
-    },
-    spacing: 2
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react.createElement(FormControl/* default */.A, {
-    sx: {
-      width: '100%'
-    }
-  }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, {
-    id: "status"
-  }, "Status"), /*#__PURE__*/react.createElement(Select/* default */.A, {
-    required: true,
-    id: "status",
-    value: status,
-    onChange: e => setStatus(e.target.value),
-    name: "status",
-    label: "status",
-    defaultValue: "Draft"
-  }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: "Draft"
-  }, "Draft"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: "Sent"
-  }, "Sent"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: "Decline"
-  }, "Decline"), /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
-    value: "Approved"
-  }, "Approved")))), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
-    item: true,
-    xs: 12
-  }, /*#__PURE__*/react.createElement("button", {
+    onClick: handleDelete
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
-    style: {
-      width: '100%'
-    }
-  }, "Update")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+    onClick: handleClose
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: openDeleteMultiple,
     onClose: handleCloseMultiple,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2",
     style: {
       color: 'red'
     }
-  }, "Note:"), " All selected rows will be deleted"), /*#__PURE__*/react.createElement("div", {
+  }, "Note:"), " All selected rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       display: 'flex',
       gap: '60px',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer2",
     onClick: handleDeleteMany
-  }, "Delete"), /*#__PURE__*/react.createElement("button", {
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseMultiple
-  }, "Cancel"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: openDeleteAll,
     onClose: handleCloseAll,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement("h2", null, "Do you want to Delete ?"), selectedRows.length === 1 && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, "Do you want to Delete ?"), selectedRows.length === 1 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2",
     style: {
       color: 'red'
     }
-  }, "Note:"), " Selected rows will be deleted"), selectedRows.length > 1 && selectedRows.length < estimate.length && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+  }, "Note:"), " Selected rows will be deleted"), selectedRows.length > 1 && selectedRows.length < purchase.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2",
     style: {
       color: 'red'
     }
-  }, "Note:"), " All selected rows will be deleted"), selectedRows.length === estimate.length && /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement("span", {
+  }, "Note:"), " All selected rows will be deleted"), selectedRows.length === purchase.length && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
     className: "txt2",
     style: {
       color: 'red'
     }
-  }, "Note:"), " All rows will be deleted"), /*#__PURE__*/react.createElement("div", {
+  }, "Note:"), " All rows will be deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       display: 'flex',
       gap: '60px',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer2",
     onClick: handleOpenReasonDelete
-  }, "Delete"), /*#__PURE__*/react.createElement("button", {
+  }, "Delete"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     className: "btnCustomer",
     onClick: handleCloseAll
-  }, "Cancel"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, "Cancel"))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
-    open: loadingOpenModal,
-    onClose: handleCloseLoading,
-    closeAfterTransition: true,
-    BackdropComponent: Backdrop/* default */.A,
+    open: modalOpenLoading,
+    onClose: handleCloseModal,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A,
     BackdropProps: {
       timeout: 500
     },
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", null, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       justifyContent: 'center',
       textAlign: 'center'
     }
-  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
     style: {
       color: 'green',
       height: '40px',
       width: '40px'
     }
-  })), /*#__PURE__*/react.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react.createElement("div", {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data successfully deleted"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
     style: {
       display: 'flex',
       gap: '60px',
       justifyContent: 'center'
     }
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleCloseLoading,
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseModal,
     className: "btnCustomer"
-  }, "Close"))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: modalDeleteOpenLoading,
-    onClose: handleDeleteCloseLoading,
-    BackdropComponent: Backdrop/* default */.A,
-    BackdropProps: {
-      timeout: 500
-    },
-    "aria-labelledby": "modal-modal-title",
-    "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: _objectSpread(_objectSpread({}, style), {}, {
-      width: 500
-    })
-  }, /*#__PURE__*/react.createElement("div", null, loading ? /*#__PURE__*/react.createElement(Loader/* default */.A, null) : /*#__PURE__*/react.createElement("div", {
-    style: {
-      justifyContent: 'center',
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("p", null, /*#__PURE__*/react.createElement(CheckCircle/* default */.A, {
-    style: {
-      color: 'green',
-      height: '40px',
-      width: '40px'
-    }
-  })), /*#__PURE__*/react.createElement("h2", null, " Data successfully deleted"), /*#__PURE__*/react.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: '60px',
-      justifyContent: 'center'
-    }
-  }, /*#__PURE__*/react.createElement("button", {
-    onClick: handleDeleteCloseLoading,
-    className: "btnCustomer"
-  }, "Close")))))), /*#__PURE__*/react.createElement(Modal/* default */.A, {
+  }, "Close")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
     disableEnforceFocus: true,
     disableRestoreFocus: true,
     open: openReasonDelete,
     onClose: handleCloseReasonDelete,
     "aria-labelledby": "modal-modal-title",
     "aria-describedby": "modal-modal-description"
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
     sx: _objectSpread(_objectSpread({}, style), {}, {
       width: 500
     })
-  }, /*#__PURE__*/react.createElement(ViewTooltip, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
     title: "Close",
     placement: "left"
-  }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
     onClick: handleCloseReasonDelete,
     style: {
       position: 'relative',
       float: 'right'
     }
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_36__/* ["default"] */ .A, {
     style: {
       color: '#202a5a'
     }
-  }))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
     id: "modal-modal-title",
     variant: "h6",
     component: "h2"
-  }, "Why do you want to delete: ", info || (selectedRows.length > 1 ? "".concat(selectedRows.length, " selected quotations") : 'this quotation'), "?"), /*#__PURE__*/react.createElement("form", {
+  }, "Why do you want to delete: ", info, "?"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("form", {
     onSubmit: handleDeleteMany
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     container: true,
     style: {
       alignItems: 'center',
       padding: '15px'
     },
     spacing: 2
-  }, /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
     required: true,
     id: "reason",
     name: "reason",
@@ -2951,24 +2354,58 @@ function EstimateViewAdmin() {
       width: '100%',
       backgroundColor: 'white'
     }
-  })), /*#__PURE__*/react.createElement("br", null), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("br", null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
-  }, /*#__PURE__*/react.createElement("button", {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
     type: "submit",
     className: "btnCustomer",
     style: {
       width: '100%'
     }
-  }, "Save")))))), /*#__PURE__*/react.createElement(DocumentWhatsAppModal/* default */.A, {
-    open: Boolean(whatsAppDoc),
-    onClose: () => setWhatsAppDoc(null),
-    docType: "quotation",
-    documentRecord: whatsAppDoc,
-    sentBy: (user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.userName) || 'GG'
-  }));
+  }, "Save")))))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
+    open: loadingOpenModal,
+    onClose: handleCloseModal,
+    closeAfterTransition: true,
+    BackdropComponent: _mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A,
+    BackdropProps: {
+      timeout: 500
+    },
+    "aria-labelledby": "modal-modal-title",
+    "aria-describedby": "modal-modal-description"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
+    sx: _objectSpread(_objectSpread({}, style), {}, {
+      width: 500
+    })
+  }, loading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_Loader__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, null) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      justifyContent: 'center',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("p", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, {
+    style: {
+      color: 'green',
+      height: '40px',
+      width: '40px'
+    }
+  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("h2", null, " Data Saved successfully"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: '60px',
+      justifyContent: 'center'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {
+    onClick: handleCloseModal,
+    className: "btnCustomer"
+  }, "Close"))))));
 }
-/* harmony default export */ const AdminView1_EstimateViewAdmin = (EstimateViewAdmin);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PurchasesViewAdmin);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "default", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
 
 /***/ },
 
@@ -4209,380 +3646,6 @@ function DocumentAttachmentsModal(_ref) {
     onClose: () => setPreviewAttachment(null),
     attachment: previewAttachment
   }));
-}
-
-/***/ },
-
-/***/ 46344
-(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   A: () => (/* binding */ DocumentWhatsAppModal)
-/* harmony export */ });
-/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(86701);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(77037);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(46831);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(69067);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(14073);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(82022);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(22477);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(844);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(86990);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(68864);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(27558);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(58763);
-/* harmony import */ var _mui_material__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(73357);
-/* harmony import */ var _mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(61451);
-/* harmony import */ var _mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(10609);
-/* harmony import */ var _mui_icons_material_Save__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(98984);
-/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(99571);
-/* harmony import */ var _apiConfig__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(71510);
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
-function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
-function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-;
-
-
-
-
-
-
-
-var DEFAULT_MESSAGES = {
-  payment: 'Dear Valued Client,\nThank you for your payment! Please find attached your official Payment Receipt from Global Gate General Services SARL.\nWe truly appreciate your business and continued trust.',
-  quotation: 'Dear Valued Client,\nPlease find attached your official Quotation from Global Gate General Services SARL.\nFeel free to reply to this message if you have any questions or would like to confirm.'
-};
-function resolvePhoneFromCustomer(cust) {
-  if (!cust || typeof cust !== 'object') return '';
-  return String(cust.customerCompanyPhone || cust.customerPhone || cust.phone1 || cust.phone2 || cust.phone || cust.mobile || '').trim();
-}
-function getDocumentNumber(docType, doc) {
-  if (!doc) return '';
-  if (docType === 'payment') {
-    return typeof doc.paymentNumber === 'number' ? "PAY-".concat(String(doc.paymentNumber).padStart(6, '0')) : String(doc.paymentNumber || 'PAY-000000');
-  }
-  return typeof doc.estimateNumber === 'number' ? "Q-".concat(String(doc.estimateNumber).padStart(6, '0')) : String(doc.estimateNumber || 'Q-000000');
-}
-function getClientDisplayName(doc) {
-  var cust = doc === null || doc === void 0 ? void 0 : doc.customerName;
-  if (!cust) return 'Valued Client';
-  if (typeof cust === 'string') return cust;
-  return cust.Customer || cust.customerName || cust.customerFullName || 'Valued Client';
-}
-function DocumentWhatsAppModal(_ref) {
-  var open = _ref.open,
-    onClose = _ref.onClose,
-    _ref$docType = _ref.docType,
-    docType = _ref$docType === void 0 ? 'payment' : _ref$docType,
-    _ref$documentRecord = _ref.documentRecord,
-    documentRecord = _ref$documentRecord === void 0 ? null : _ref$documentRecord,
-    _ref$sentBy = _ref.sentBy,
-    sentBy = _ref$sentBy === void 0 ? 'GG' : _ref$sentBy;
-  var isPayment = docType === 'payment';
-  var docNum = getDocumentNumber(docType, documentRecord);
-  var clientName = getClientDisplayName(documentRecord);
-  var _useState = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState2 = _slicedToArray(_useState, 2),
-    phone = _useState2[0],
-    setPhone = _useState2[1];
-  var _useState3 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(DEFAULT_MESSAGES[docType] || DEFAULT_MESSAGES.payment),
-    _useState4 = _slicedToArray(_useState3, 2),
-    message = _useState4[0],
-    setMessage = _useState4[1];
-  var _useState5 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(isPayment),
-    _useState6 = _slicedToArray(_useState5, 2),
-    downloadPdfToo = _useState6[0],
-    setDownloadPdfToo = _useState6[1];
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)({
-      status: 'CHECKING',
-      isReady: false
-    }),
-    _useState8 = _slicedToArray(_useState7, 2),
-    cloudStatus = _useState8[0],
-    setCloudStatus = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState0 = _slicedToArray(_useState9, 2),
-    sending = _useState0[0],
-    setSending = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState10 = _slicedToArray(_useState1, 2),
-    downloading = _useState10[0],
-    setDownloading = _useState10[1];
-  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState12 = _slicedToArray(_useState11, 2),
-    savingTpl = _useState12[0],
-    setSavingTpl = _useState12[1];
-  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
-    if (!open || !documentRecord) return;
-    setDownloadPdfToo(isPayment);
-    var active = true;
-    var directPhone = resolvePhoneFromCustomer(documentRecord.customerName);
-    setPhone(directPhone);
-
-    // Fallback: look up customer phone from /endpoint/customer if missing on embedded object
-    if (!directPhone && documentRecord.customerName) {
-      var custId = typeof documentRecord.customerName === 'object' ? documentRecord.customerName._id : null;
-      if (custId) {
-        axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/get-customer/").concat(custId)).then(r => {
-          var _r$data;
-          if (!active) return;
-          var p = resolvePhoneFromCustomer(r === null || r === void 0 || (_r$data = r.data) === null || _r$data === void 0 ? void 0 : _r$data.data);
-          if (p) setPhone(p);
-        }).catch(() => {});
-      }
-    }
-    axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/cloud-status")).then(r => {
-      if (active && r !== null && r !== void 0 && r.data) setCloudStatus(r.data);
-    }).catch(() => {});
-    axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/").concat(docType, "-template")).then(r => {
-      var _r$data2;
-      if (active && r !== null && r !== void 0 && (_r$data2 = r.data) !== null && _r$data2 !== void 0 && _r$data2.templateMessage) {
-        setMessage(r.data.templateMessage);
-      }
-    }).catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, [open, documentRecord, docType, isPayment]);
-  var handleDownloadPdf = /*#__PURE__*/function () {
-    var _ref2 = _asyncToGenerator(function* () {
-      if (!documentRecord) return false;
-      setDownloading(true);
-      try {
-        var endpoint = isPayment ? 'download-payment-pdf' : 'download-quotation-pdf';
-        var body = isPayment ? {
-          payment: documentRecord
-        } : {
-          quotation: documentRecord
-        };
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/").concat(endpoint), body, {
-          responseType: 'blob'
-        });
-        var blob = new Blob([res.data], {
-          type: 'application/pdf'
-        });
-        var url = window.URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = "".concat(docNum, ".pdf");
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        window.URL.revokeObjectURL(url);
-        return true;
-      } catch (err) {
-        var _err$response;
-        react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.error) || 'Failed to generate PDF');
-        return false;
-      } finally {
-        setDownloading(false);
-      }
-    });
-    return function handleDownloadPdf() {
-      return _ref2.apply(this, arguments);
-    };
-  }();
-  var handleSaveTemplate = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(function* () {
-      if (!message.trim()) return;
-      setSavingTpl(true);
-      try {
-        yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/").concat(docType, "-template"), {
-          templateMessage: message.trim(),
-          updatedBy: sentBy
-        });
-        react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.success('Default WhatsApp message saved!');
-      } catch (err) {
-        var _err$response2;
-        react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.error((err === null || err === void 0 || (_err$response2 = err.response) === null || _err$response2 === void 0 || (_err$response2 = _err$response2.data) === null || _err$response2 === void 0 ? void 0 : _err$response2.error) || 'Could not save template');
-      } finally {
-        setSavingTpl(false);
-      }
-    });
-    return function handleSaveTemplate() {
-      return _ref3.apply(this, arguments);
-    };
-  }();
-  var handleSend = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* () {
-      if (!documentRecord) return;
-      if (!phone.trim()) {
-        react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.warn('Please enter the client WhatsApp phone number.');
-        return;
-      }
-      setSending(true);
-      try {
-        var _res$data;
-        if (downloadPdfToo) {
-          yield handleDownloadPdf();
-        }
-        var docId = documentRecord._id || documentRecord.id;
-        var endpoint = isPayment ? 'send-payment' : 'send-quotation';
-        var res = yield axios__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_18__/* .ENDPOINT_URL */ .m, "/invoice-whatsapp/").concat(endpoint), {
-          items: [documentRecord],
-          templateMessage: message.trim(),
-          phoneOverrides: {
-            [docId]: phone.trim()
-          },
-          sentBy
-        });
-        if ((res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.sent) > 0) {
-          react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.success("".concat(docNum, " PDF sent via WhatsApp to ").concat(clientName, "!"));
-          onClose();
-        } else {
-          var _res$data2, _res$data3;
-          var errDetail = (res === null || res === void 0 || (_res$data2 = res.data) === null || _res$data2 === void 0 || (_res$data2 = _res$data2.details) === null || _res$data2 === void 0 || (_res$data2 = _res$data2[0]) === null || _res$data2 === void 0 ? void 0 : _res$data2.error) || (res === null || res === void 0 || (_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.error) || 'Failed to send on WhatsApp';
-          react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.error(errDetail);
-        }
-      } catch (err) {
-        var _err$response3;
-        react_toastify__WEBPACK_IMPORTED_MODULE_17__/* .toast */ .oR.error((err === null || err === void 0 || (_err$response3 = err.response) === null || _err$response3 === void 0 || (_err$response3 = _err$response3.data) === null || _err$response3 === void 0 ? void 0 : _err$response3.error) || err.message || 'WhatsApp dispatch failed');
-      } finally {
-        setSending(false);
-      }
-    });
-    return function handleSend() {
-      return _ref4.apply(this, arguments);
-    };
-  }();
-  return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_2__/* ["default"] */ .A, {
-    disableEnforceFocus: true,
-    disableRestoreFocus: true,
-    open: open,
-    onClose: onClose,
-    maxWidth: "sm",
-    fullWidth: true
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_3__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      bgcolor: '#093170',
-      color: 'white'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 1
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, {
-    sx: {
-      color: '#25D366'
-    }
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    variant: "h6",
-    sx: {
-      fontWeight: 700,
-      fontSize: '1rem'
-    }
-  }, "Send ", isPayment ? 'Payment Receipt' : 'Quotation', " by WhatsApp (", docNum, ")")), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_6__/* ["default"] */ .A, {
-    size: "small",
-    label: cloudStatus.isReady ? 'Cloud WA Connected' : cloudStatus.status || 'Offline',
-    sx: {
-      bgcolor: cloudStatus.isReady ? '#25D366' : '#ef4444',
-      color: 'white',
-      fontWeight: 700
-    }
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
-    sx: {
-      pt: 2.5,
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 2
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    variant: "body2",
-    sx: {
-      color: '#334155',
-      mt: 1
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("strong", null, "Client:"), " ", clientName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    label: "Client WhatsApp Phone",
-    value: phone,
-    onChange: e => setPhone(e.target.value),
-    placeholder: "+243...",
-    size: "small",
-    fullWidth: true
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      mb: 0.5
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
-    variant: "caption",
-    sx: {
-      fontWeight: 700,
-      color: '#475569'
-    }
-  }, isPayment ? 'Thank-You Message' : 'Quotation Message'), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    size: "small",
-    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Save__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, null),
-    onClick: handleSaveTemplate,
-    disabled: savingTpl,
-    sx: {
-      textTransform: 'none',
-      fontSize: '0.75rem'
-    }
-  }, savingTpl ? 'Saving...' : 'Save as Default')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
-    multiline: true,
-    minRows: 4,
-    value: message,
-    onChange: e => setMessage(e.target.value),
-    fullWidth: true
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
-    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
-      checked: downloadPdfToo,
-      onChange: e => setDownloadPdfToo(e.target.checked),
-      color: "primary"
-    }),
-    label: "Also download ".concat(docNum, ".pdf to this PC when sending")
-  })), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
-    sx: {
-      px: 3,
-      pb: 2,
-      justifyContent: 'space-between'
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    variant: "outlined",
-    startIcon: downloading ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-      size: 16
-    }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_Download__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .A, null),
-    onClick: handleDownloadPdf,
-    disabled: downloading || sending
-  }, "Download PDF Only"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
-    sx: {
-      display: 'flex',
-      gap: 1
-    }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    onClick: onClose,
-    disabled: sending
-  }, "Cancel"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
-    variant: "contained",
-    startIcon: sending ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
-      size: 16,
-      color: "inherit"
-    }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_WhatsApp__WEBPACK_IMPORTED_MODULE_14__/* ["default"] */ .A, null),
-    onClick: handleSend,
-    disabled: sending,
-    sx: {
-      bgcolor: '#25D366',
-      '&:hover': {
-        bgcolor: '#1ebe5d'
-      },
-      fontWeight: 700
-    }
-  }, sending ? 'Sending...' : 'Send by WhatsApp'))));
 }
 
 /***/ },
@@ -9595,13 +8658,17 @@ function extractDataGridFilterParams(filterModel) {
     if (!it || !it.field) return false;
     var op = String(it.operator || 'contains').toLowerCase();
     if (op === 'isempty' || op === 'isnotempty') return true;
+    if (Array.isArray(it.value)) {
+      return it.value.some(v => v !== undefined && v !== null && String(v).trim() !== '');
+    }
     return it.value !== undefined && it.value !== null && String(it.value).trim() !== '';
   });
+  var normalizedVal = !activeItem ? '' : Array.isArray(activeItem.value) ? activeItem.value.map(v => String(v !== null && v !== void 0 ? v : '').trim()).filter(Boolean).join(',') : activeItem.value !== undefined && activeItem.value !== null ? String(activeItem.value).trim() : '';
   return {
     searchTerm,
     filterField: activeItem ? String(activeItem.field).trim() : '',
     filterOperator: activeItem ? String(activeItem.operator || 'contains').trim() : 'contains',
-    filterValue: activeItem && activeItem.value !== undefined && activeItem.value !== null ? String(activeItem.value).trim() : ''
+    filterValue: normalizedVal
   };
 }
 

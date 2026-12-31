@@ -1,9 +1,16 @@
 /**
- * Shared Backend DataGrid Filter & Date-Search Utility (Rule 256)
+ * Shared Backend DataGrid Filter & Date-Search Utility (Rule 256 / Rule 257)
  *
- * Unifies column FILTERS (`contains`, `equals`, `startsWith`, `endsWith`, `isEmpty`, `isNotEmpty`,
- * `>`, `>=`, `<`, `<=`, `!=`) AND SEARCH bar date matching (`2027`, `01/2027`, `2027-01`, `15/01/2027`,
- * `2027-01-15`) across all server-paginated `-Information` routes in GG ERP.
+ * Unifies column FILTERS (`contains`, `equals`, `startsWith`, `endsWith`, `isAnyOf`, `isEmpty`,
+ * `isNotEmpty`, `>`, `>=`, `<`, `<=`, `!=`) AND SEARCH bar date matching (`2027`, `01/2027`,
+ * `2027-01`, `15/01/2027`, `2027-01-15`) across all server-paginated `-Information` routes.
+ *
+ * Rule 257 Safety Guarantees:
+ * - NEVER emits `$regex` / `$options` directly on a Mongoose `Date` SchemaType path (avoids
+ *   `Error: Can't use $options with Date.` HTTP 500 during `Query.prototype.cast()`).
+ * - Always wraps `$dateToString` inside a strict `{ $eq: [{ $type: '$field' }, 'date'] }` `$cond`
+ *   guard with `onNull: ''` so legacy strings, `""`, `null`, or malformed values never throw 500.
+ * - Supports `isAnyOf` with both array and comma-separated `filterValue`.
  */
 
 function escapeRegex(str) {
@@ -86,9 +93,12 @@ function parseDateRangeToken(raw) {
 }
 
 /**
- * Builds a MongoDB condition matching a date field (BSON Date OR legacy string) against a date-like query.
- * - Uses fast index-friendly `$gte`/`$lt` range when `rawValue` is a Year, Month/Year, or Full Date.
- * - Falls back to `$expr` + `$dateToString` (`%d/%m/%Y` & `%Y-%m-%d`) for partial date substrings (e.g., `15/01`, `12/2026`).
+ * Builds a Mongoose-cast-safe MongoDB condition matching a date field (BSON Date OR legacy string)
+ * against a date-like query.
+ * - Uses fast index-friendly `$gte`/`$lt` range for BSON Dates when `rawValue` is a Year, Month/Year, or Full Date,
+ *   paired with an `$expr` string-only regex fallback (NEVER direct `$regex` on a Mongoose Date path).
+ * - Uses strictly type-guarded `$expr` + `$dateToString` (`%d/%m/%Y` & `%Y-%m-%d`) for partial date substrings,
+ *   safely handling `null`, `""`, legacy strings, and non-Date values without ever throwing HTTP 500.
  */
 function buildSingleDateCondition(dateField, rawValue, operator = 'contains') {
   const s = String(rawValue || '').trim();
@@ -113,17 +123,31 @@ function buildSingleDateCondition(dateField, rawValue, operator = 'contains') {
     if (op === '!=' || op === 'not' || op === 'doesnotcontain') {
       return { $or: [{ [dateField]: { $lt: range.start } }, { [dateField]: { $gte: range.end } }] };
     }
-    // contains / equals / is / startsWith / endsWith -> match both BSON Date range AND legacy string dates
+    // contains / equals / is / isAnyOf / startsWith / endsWith:
+    // Match BSON Date range AND legacy string-stored dates safely via $expr (avoids Mongoose "Can't use $options with Date.")
     const escaped = escapeRegex(s);
     return {
       $or: [
         { [dateField]: { $gte: range.start, $lt: range.end } },
-        { [dateField]: { $type: 'string', $regex: escaped, $options: 'i' } }
+        {
+          $expr: {
+            $and: [
+              { $eq: [{ $type: `$${dateField}` }, 'string'] },
+              {
+                $regexMatch: {
+                  input: `$${dateField}`,
+                  regex: escaped,
+                  options: 'i'
+                }
+              }
+            ]
+          }
+        }
       ]
     };
   }
 
-  // Partial date string (e.g. "31/12", "12/20", "202") — match formatted DD/MM/YYYY or YYYY-MM-DD via $expr
+  // Partial date string (e.g. "31/12", "12/20", "202") — strictly type-guarded $expr + $dateToString
   const escaped = escapeRegex(s);
   const pattern =
     op === 'startswith' ? `^${escaped}` :
@@ -136,8 +160,14 @@ function buildSingleDateCondition(dateField, rawValue, operator = 'contains') {
       input: {
         $cond: [
           { $eq: [{ $type: `$${dateField}` }, 'date'] },
-          { $dateToString: { format: fmt, date: `$${dateField}` } },
-          { $toString: { $ifNull: [`$${dateField}`, ''] } }
+          { $dateToString: { format: fmt, date: `$${dateField}`, onNull: '' } },
+          {
+            $cond: [
+              { $eq: [{ $type: `$${dateField}` }, 'string'] },
+              `$${dateField}`,
+              ''
+            ]
+          }
         ]
       },
       regex: pattern,
@@ -182,13 +212,26 @@ function buildSearchDateConditions(dateFields, rawSearch) {
 }
 
 /**
+ * Parses `isAnyOf` values from an array or comma-separated string into clean non-empty tokens.
+ */
+function parseAnyOfValues(rawVal) {
+  if (Array.isArray(rawVal)) {
+    return rawVal.map((v) => String(v ?? '').trim()).filter(Boolean);
+  }
+  return String(rawVal ?? '')
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
+/**
  * Builds a MongoDB query condition for MUI DataGrid column FILTERS
  * (`filterField`, `filterOperator`, `filterValue`).
  *
  * @param {Object} opts
  * @param {string} opts.filterField - UI column field name from MUI DataGrid
  * @param {string} [opts.filterOperator='contains'] - MUI DataGrid operator
- * @param {string} opts.filterValue - User filter value
+ * @param {string|string[]} opts.filterValue - User filter value (string or array for isAnyOf)
  * @param {Object} [opts.fieldMap={}] - Map of UI column field -> MongoDB path (string or string[])
  * @param {string[]} [opts.dateFields=[]] - UI field names OR MongoDB paths treated as dates
  * @param {string[]} [opts.numericFields=[]] - UI field names OR MongoDB paths treated as numbers
@@ -205,34 +248,60 @@ function buildColumnFilterCondition({
   if (!field) return null;
 
   const op = String(filterOperator || 'contains').trim().toLowerCase();
-  const rawVal = filterValue !== undefined && filterValue !== null ? String(filterValue).trim() : '';
-
   const mapped = fieldMap[field] || field;
   const targetPaths = Array.isArray(mapped) ? mapped : [mapped];
+
+  const dateSet = new Set(dateFields);
+  const numSet = new Set(numericFields);
+  const isDate =
+    dateSet.has(field) ||
+    targetPaths.some((p) => dateSet.has(p)) ||
+    /date/i.test(field);
+  const isNumeric = !isDate && (numSet.has(field) || targetPaths.some((p) => numSet.has(p)));
 
   if (op === 'isempty') {
     const emptyOr = [];
     for (const p of targetPaths) {
-      emptyOr.push({ [p]: null }, { [p]: '' }, { [p]: { $exists: false } });
+      emptyOr.push({ [p]: null }, { [p]: { $exists: false } });
+      if (!isDate && !isNumeric) {
+        emptyOr.push({ [p]: '' });
+      }
     }
     return { $or: emptyOr };
   }
 
   if (op === 'isnotempty') {
     return {
-      $or: targetPaths.map((p) => ({ [p]: { $exists: true, $nin: [null, ''] } }))
+      $or: targetPaths.map((p) => (
+        isDate || isNumeric
+          ? { [p]: { $exists: true, $ne: null } }
+          : { [p]: { $exists: true, $nin: [null, ''] } }
+      ))
     };
   }
 
+  // Handle `isAnyOf` (array or comma-separated list of values)
+  if (op === 'isanyof') {
+    const tokens = parseAnyOfValues(filterValue);
+    if (tokens.length === 0) return null;
+    const perTokenConds = tokens
+      .map((tok) => buildColumnFilterCondition({
+        filterField: field,
+        filterOperator: isDate ? 'contains' : 'equals',
+        filterValue: tok,
+        fieldMap,
+        dateFields,
+        numericFields
+      }))
+      .filter(Boolean);
+    if (perTokenConds.length === 0) return null;
+    return perTokenConds.length === 1 ? perTokenConds[0] : { $or: perTokenConds };
+  }
+
+  const rawVal = Array.isArray(filterValue)
+    ? filterValue.map((v) => String(v ?? '').trim()).filter(Boolean).join(',')
+    : (filterValue !== undefined && filterValue !== null ? String(filterValue).trim() : '');
   if (!rawVal) return null;
-
-  const dateSet = new Set(dateFields);
-  const numSet = new Set(numericFields);
-
-  const isDate =
-    dateSet.has(field) ||
-    targetPaths.some((p) => dateSet.has(p)) ||
-    /date/i.test(field);
 
   if (isDate) {
     const conds = targetPaths
@@ -242,7 +311,6 @@ function buildColumnFilterCondition({
     return conds.length === 1 ? conds[0] : { $or: conds };
   }
 
-  const isNumeric = numSet.has(field) || targetPaths.some((p) => numSet.has(p));
   const cleanedNumStr = rawVal.replace(/[$,\s]/g, '').replace(/^[A-Za-z]+-?0*(\d+)$/, '$1');
   const parsedNum = cleanedNumStr !== '' && !isNaN(Number(cleanedNumStr)) ? Number(cleanedNumStr) : null;
 
@@ -254,7 +322,7 @@ function buildColumnFilterCondition({
       if (op === '<=' || op === 'lessthanorequal') return { [p]: { $lte: parsedNum } };
       if (op === '!=' || op === 'not' || op === 'doesnotcontain') return { [p]: { $ne: parsedNum } };
       if (op === 'equals' || op === '=' || op === 'is') return { [p]: parsedNum };
-      // contains / startsWith / endsWith on numeric column: match exact number OR stringified regex
+      // contains / startsWith / endsWith on numeric column: match exact number OR stringified regex via $expr
       const escaped = escapeRegex(cleanedNumStr);
       const pat = op === 'startswith' ? `^${escaped}` : op === 'endswith' ? `${escaped}$` : escaped;
       return {
@@ -313,6 +381,7 @@ function mergeQueryCondition(query, condition) {
 module.exports = {
   escapeRegex,
   parseDateRangeToken,
+  parseAnyOfValues,
   buildSingleDateCondition,
   buildSearchDateConditions,
   buildColumnFilterCondition,

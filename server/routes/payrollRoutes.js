@@ -653,21 +653,27 @@ Route.route("/payRoll-Information").get(async (req, res) => {
     const fOp = String(req.query.filterOperator || 'contains').trim().toLowerCase();
     const fValue = String(filterValue || '').trim();
     if (fField && (fValue || fOp === 'isempty' || fOp === 'isnotempty')) {
-      const escaped = fValue.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const pat = fOp === 'equals' || fOp === '=' || fOp === 'is' ? `^${escaped}$`
-        : fOp === 'startswith' ? `^${escaped}`
-        : fOp === 'endswith' ? `${escaped}$`
-        : escaped;
-      const fRegex = new RegExp(pat, 'i');
+      const anyTokens = fOp === 'isanyof'
+        ? fValue.split(',').map((t) => t.trim()).filter(Boolean)
+        : [fValue];
+      const fRegexes = anyTokens.map((tok) => {
+        const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const pat = fOp === 'equals' || fOp === '=' || fOp === 'is' ? `^${escaped}$`
+          : fOp === 'startswith' ? `^${escaped}`
+          : fOp === 'endswith' ? `${escaped}$`
+          : escaped;
+        return new RegExp(pat, 'i');
+      });
+      const matchesAny = (str) => fRegexes.some((rx) => rx.test(String(str || '')));
       filtered = filtered.filter((d) => {
         if (fField === 'customer' || fField === 'employeeName') {
           const empStr = typeof d.employeeName === 'string'
             ? d.employeeName
             : (d.employeeName?.name || d.employeeName?.employeeName || '');
-          return fRegex.test(empStr);
+          return matchesAny(empStr);
         }
-        if (fField === 'status') return fRegex.test(String(d.status || ''));
-        if (fField === 'employeeDepartment') return fRegex.test(String(d.employeeDepartment || ''));
+        if (fField === 'status') return matchesAny(d.status);
+        if (fField === 'employeeDepartment') return matchesAny(d.employeeDepartment);
         if (fField === 'payDate' || fField === 'date' || fField === 'dataField' || fField === 'month') {
           const dt = d.payDate ? new Date(d.payDate) : null;
           const dmy = dt && !isNaN(dt.getTime())
@@ -675,16 +681,20 @@ Route.route("/payRoll-Information").get(async (req, res) => {
             : '';
           const ymd = dt && !isNaN(dt.getTime()) ? dt.toISOString().slice(0, 10) : '';
           const monthStr = String(d.month || '');
-          return fRegex.test(dmy) || fRegex.test(ymd) || fRegex.test(monthStr);
+          return matchesAny(dmy) || matchesAny(ymd) || matchesAny(monthStr);
         }
         if (fField === 'payNumber') {
-          const pm = fValue.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
-          const num = pm ? Number(pm[1]) : Number(fValue);
-          return !isNaN(num) && Number(d.payNumber) === num;
+          return anyTokens.some((tok) => {
+            const pm = tok.match(/^(?:PR|PAY)[-\s#]*0*(\d+)$/i);
+            const num = pm ? Number(pm[1]) : Number(tok);
+            return !isNaN(num) && Number(d.payNumber) === num;
+          });
         }
         if (fField === 'daysW') {
-          const num = Number(fValue);
-          return !isNaN(num) && Number(d.daysW) === num;
+          return anyTokens.some((tok) => {
+            const num = Number(tok);
+            return !isNaN(num) && Number(d.daysW) === num;
+          });
         }
         return true;
       });

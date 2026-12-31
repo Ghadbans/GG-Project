@@ -4233,13 +4233,17 @@ function extractDataGridFilterParams(filterModel) {
     if (!it || !it.field) return false;
     var op = String(it.operator || 'contains').toLowerCase();
     if (op === 'isempty' || op === 'isnotempty') return true;
+    if (Array.isArray(it.value)) {
+      return it.value.some(v => v !== undefined && v !== null && String(v).trim() !== '');
+    }
     return it.value !== undefined && it.value !== null && String(it.value).trim() !== '';
   });
+  var normalizedVal = !activeItem ? '' : Array.isArray(activeItem.value) ? activeItem.value.map(v => String(v !== null && v !== void 0 ? v : '').trim()).filter(Boolean).join(',') : activeItem.value !== undefined && activeItem.value !== null ? String(activeItem.value).trim() : '';
   return {
     searchTerm,
     filterField: activeItem ? String(activeItem.field).trim() : '',
     filterOperator: activeItem ? String(activeItem.operator || 'contains').trim() : 'contains',
-    filterValue: activeItem && activeItem.value !== undefined && activeItem.value !== null ? String(activeItem.value).trim() : ''
+    filterValue: normalizedVal
   };
 }
 
