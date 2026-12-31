@@ -2509,7 +2509,12 @@ function MaintenanceViewAdmin() {
   }, {
     field: 'technicianAssign',
     headerName: 'Technician',
-    width: 130
+    width: 130,
+    valueGetter: params => {
+      var _params$row4, _params$row5, _params$row6;
+      var raw = ((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.technicianAssign) || ((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.technicianName) || ((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.technician) || '';
+      return typeof raw === 'object' && raw !== null ? raw.employeeName || raw.name || '' : String(raw);
+    }
   }, {
     field: 'dateField',
     headerName: 'Service Date',

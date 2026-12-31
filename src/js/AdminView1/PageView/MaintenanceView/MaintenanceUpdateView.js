@@ -22,7 +22,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import axios from 'axios'
-import { cachedGet } from '../../../utils/apiCache';
+import { cachedGet, invalidateCache } from '../../../utils/apiCache';
 import { Add, ArrowUpwardOutlined, Check, DragIndicatorRounded, Edit, Refresh, RemoveCircleOutline } from '@mui/icons-material';
 import { ENDPOINT_URL } from '../../../apiConfig';
 import { isActiveTechnician } from '../../../utils/employeeStatusUtils';
@@ -681,7 +681,16 @@ function MaintenanceUpdateView() {
 
   const handleChangeEmployee = (newValue) => {
     const selectedOptions = employee.find((option) => option === newValue)
-    setTechnicianAssign(selectedOptions?.employeeName)
+    const nextTech = selectedOptions?.employeeName || (typeof newValue === 'string' ? newValue : '');
+    setTechnicianAssign(nextTech);
+    setAssetControlReport((prev) => {
+      if (!prev || typeof prev !== 'object') return prev;
+      const cur = String(prev.technicianName || '').trim();
+      if (!cur || cur.toLowerCase() === String(technicianAssign || '').trim().toLowerCase()) {
+        return { ...prev, technicianName: nextTech };
+      }
+      return prev;
+    });
   }
   const handleDragEnd = (result) => {
     if (!result.destination) {
@@ -934,15 +943,18 @@ function MaintenanceUpdateView() {
       const currentRes = await axios.get(`${ENDPOINT_URL}/get-maintenance/${id}`);
       const currentMaintenance = currentRes.data.data;
 
-      // Merge local changes with server state
+      // Merge local changes with server state (Rule 249: strip immutable fields and sync technicianAssign)
+      const { _id: _omitId, __v: _omitV, tenantId: _omitTenant, createdAt: _omitCreated, updatedAt: _omitUpdated, ...safeCurrent } = currentMaintenance || {};
       const updatedData = {
-        ...currentMaintenance,
+        ...safeCurrent,
         ...data,
+        technicianAssign: String(technicianAssign || '').trim(),
         updateS: false
       };
 
       const res = await axios.put(`${ENDPOINT_URL}/update-maintenance/${id}`, updatedData);
       if (res) {
+        invalidateCache('/maintenance');
         handleCreateComment();
         handleOpen();
       }

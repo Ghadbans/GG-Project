@@ -633,6 +633,13 @@ Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => 
 Route.route("/update-maintenance/:id").put(async (req, res, next) => {
   try {
     const updatePayload = { ...req.body };
+    // Rule 249: Strip immutable system fields so MongoDB $set never rejects or corrupts updates
+    delete updatePayload._id;
+    delete updatePayload.__v;
+    delete updatePayload.tenantId;
+    delete updatePayload.createdAt;
+    delete updatePayload.updatedAt;
+
     if (updatePayload.serviceDate !== undefined) {
       updatePayload.serviceDate = parseSafeDate(updatePayload.serviceDate, false);
     }
@@ -652,6 +659,43 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
     }
     if ('attachedLetter' in updatePayload) {
       updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
+    }
+
+    // Rule 249: Normalize and sync ALL technician fields (technicianAssign, technicianName, technician, assetControlReport.technicianName)
+    const hasTechField =
+      'technicianAssign' in updatePayload ||
+      'technicianName' in updatePayload ||
+      'technician' in updatePayload;
+    if (hasTechField) {
+      const existingMaint = await maintenanceSchema
+        .findById(req.params.id)
+        .select('technicianAssign assetControlReport')
+        .lean();
+      const prevTech = String(existingMaint?.technicianAssign || '').trim();
+      const rawTech =
+        updatePayload.technicianAssign !== undefined
+          ? updatePayload.technicianAssign
+          : (updatePayload.technicianName !== undefined ? updatePayload.technicianName : updatePayload.technician);
+      const resolvedTech = typeof rawTech === 'object' && rawTech !== null
+        ? String(rawTech.employeeName || rawTech.name || '').trim()
+        : String(rawTech || '').trim();
+      updatePayload.technicianAssign = resolvedTech;
+      // Keep embedded assetControlReport.technicianName in sync when it was empty or matched the previous technician
+      const incomingReport =
+        updatePayload.assetControlReport && typeof updatePayload.assetControlReport === 'object'
+          ? { ...updatePayload.assetControlReport }
+          : (existingMaint?.assetControlReport && typeof existingMaint.assetControlReport === 'object'
+              ? { ...existingMaint.assetControlReport }
+              : null);
+      if (incomingReport) {
+        const repTech = String(incomingReport.technicianName || '').trim();
+        if (!repTech || (prevTech && repTech.toLowerCase() === prevTech.toLowerCase())) {
+          incomingReport.technicianName = resolvedTech;
+          updatePayload.assetControlReport = incomingReport;
+        }
+      }
+      delete updatePayload.technician;
+      delete updatePayload.technicianName;
     }
 
     const result = await maintenanceSchema.findByIdAndUpdate(

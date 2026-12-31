@@ -1364,6 +1364,8 @@ function DailyExpenseAdminView() {
                               colSpan={7}
                               formatUSD={formatUSD}
                               formatFC={formatFC}
+                              rowFC={(parseFloat(item.amount) || 0) > 0 ? parseFloat(item.amount) : 0}
+                              rowUSD={(parseFloat(item.amount) || 0) === 0 ? (parseFloat(item.total) || 0) : 0}
                             />
                             </React.Fragment>
                           );
@@ -1435,6 +1437,8 @@ function DailyExpenseAdminView() {
                               colSpan={7}
                               formatUSD={formatUSD}
                               formatFC={formatFC}
+                              rowFC={parseFloat(item.paymentFC) || 0}
+                              rowUSD={parseFloat(item.paymentUSD) || 0}
                             />
                             </React.Fragment>
                           );
@@ -1504,6 +1508,8 @@ function DailyExpenseAdminView() {
                                   colSpan={7}
                                   formatUSD={formatUSD}
                                   formatFC={formatFC}
+                                  rowFC={parseFloat(item.amountPayFC) || 0}
+                                  rowUSD={parseFloat(item.amountPayUSD) || 0}
                                 />
                                 </React.Fragment>
                               );
@@ -1657,6 +1663,8 @@ function DailyExpenseAdminView() {
                                       colSpan={7}
                                       formatUSD={formatUSD}
                                       formatFC={formatFC}
+                                      rowFC={parseFloat(item.amountTotalFc) || 0}
+                                      rowUSD={parseFloat(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount) || 0}
                                     />
                                     </React.Fragment>
                                   );
@@ -1801,6 +1809,8 @@ function DailyExpenseAdminView() {
                                   colSpan={7}
                                   formatUSD={formatUSD}
                                   formatFC={formatFC}
+                                  rowFC={getPaymentRowValues(item).grossFC}
+                                  rowUSD={getPaymentRowValues(item).grossUSD}
                                 />
                                 </React.Fragment>
                               );

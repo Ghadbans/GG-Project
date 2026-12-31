@@ -6181,6 +6181,29 @@ async function runTests() {
     );
   }
 
+  // Group 2ct: Rule 249 — Maintenance Technician Update Sync & Accurate FC/USD Currency in DailyRowDetailPanel
+  console.log('\n[Group 2ct: Rule 249 — Maintenance Technician Sync & FC/USD Currency Display]');
+  {
+    const maintRoutes249 = fs.readFileSync(path.join(__dirname, '../server/routes/maintenanceRoutes.js'), 'utf8');
+    const maintUpdate249 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceUpdateView.js'), 'utf8');
+    const detailPanel249 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyRowDetailPanel.js'), 'utf8');
+    const dailyView249 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+
+    assert(
+      maintRoutes249.includes('delete updatePayload._id;') &&
+        maintRoutes249.includes('incomingReport.technicianName = resolvedTech') &&
+        maintUpdate249.includes("invalidateCache('/maintenance')"),
+      'PUT /update-maintenance/:id strips immutable fields, syncs technicianAssign + assetControlReport.technicianName, and invalidates maintenance cache'
+    );
+    assert(
+      detailPanel249.includes('resolveActualCurrencyLabel') &&
+        detailPanel249.includes('lineItemsAreFC') &&
+        detailPanel249.includes('isPayrollFC') &&
+        dailyView249.includes('rowFC={getPaymentRowValues(item).grossFC}'),
+      'DailyRowDetailPanel detects true FC vs USD currency across Payroll, POS, Payment Received, Expenses, and Item Purchase'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

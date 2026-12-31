@@ -5101,7 +5101,8 @@ var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
   _excluded4 = ["data", "contentType"],
-  _excluded5 = ["children"];
+  _excluded5 = ["_id", "__v", "tenantId", "createdAt", "updatedAt"],
+  _excluded6 = ["children"];
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -5969,7 +5970,18 @@ function MaintenanceUpdateView() {
   var filterEmployee = (employee || []).filter(isEmployedTechnician);
   var handleChangeEmployee = newValue => {
     var selectedOptions = employee.find(option => option === newValue);
-    setTechnicianAssign(selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName);
+    var nextTech = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName) || (typeof newValue === 'string' ? newValue : '');
+    setTechnicianAssign(nextTech);
+    setAssetControlReport(prev => {
+      if (!prev || typeof prev !== 'object') return prev;
+      var cur = String(prev.technicianName || '').trim();
+      if (!cur || cur.toLowerCase() === String(technicianAssign || '').trim().toLowerCase()) {
+        return _objectSpread(_objectSpread({}, prev), {}, {
+          technicianName: nextTech
+        });
+      }
+      return prev;
+    });
   };
   var handleDragEnd = result => {
     if (!result.destination) {
@@ -6272,12 +6284,21 @@ function MaintenanceUpdateView() {
         var currentRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(id));
         var currentMaintenance = currentRes.data.data;
 
-        // Merge local changes with server state
-        var updatedData = _objectSpread(_objectSpread(_objectSpread({}, currentMaintenance), data), {}, {
+        // Merge local changes with server state (Rule 249: strip immutable fields and sync technicianAssign)
+        var _ref16 = currentMaintenance || {},
+          _omitId = _ref16._id,
+          _omitV = _ref16.__v,
+          _omitTenant = _ref16.tenantId,
+          _omitCreated = _ref16.createdAt,
+          _omitUpdated = _ref16.updatedAt,
+          safeCurrent = _objectWithoutProperties(_ref16, _excluded5);
+        var updatedData = _objectSpread(_objectSpread(_objectSpread({}, safeCurrent), data), {}, {
+          technicianAssign: String(technicianAssign || '').trim(),
           updateS: false
         });
         var res = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(id), updatedData);
         if (res) {
+          (0,_utils_apiCache__WEBPACK_IMPORTED_MODULE_46__/* .invalidateCache */ .gm)('/maintenance');
           handleCreateComment();
           handleOpen();
         }
@@ -6314,9 +6335,9 @@ function MaintenanceUpdateView() {
     setSearch2(value);
   };
   var newArray2 = search2 !== '' ? items.filter(Item => Item.itemName && Item.itemName.itemName.toLowerCase().includes(search2.toLowerCase()) || Item.itemDescription && Item.itemDescription.toLowerCase().includes(search2.toLowerCase()) || Item.newDescription && Item.newDescription.toLowerCase().includes(search2.toLowerCase())) : items;
-  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref16 => {
-    var children = _ref16.children,
-      other = _objectWithoutProperties(_ref16, _excluded5);
+  var AutocompletePaper_1 = (0,react__WEBPACK_IMPORTED_MODULE_1__.useCallback)(_ref17 => {
+    var children = _ref17.children,
+      other = _objectWithoutProperties(_ref17, _excluded6);
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, _extends({}, other, {
       sx: {
         backgroundColor: 'white',
@@ -7615,8 +7636,8 @@ function MaintenanceUpdateView() {
     disableClearable: true,
     options: customer,
     getOptionLabel: option => (option === null || option === void 0 ? void 0 : option.Customer) || (option === null || option === void 0 ? void 0 : option.customerName) || '',
-    filterOptions: (options, _ref17) => {
-      var inputValue = _ref17.inputValue;
+    filterOptions: (options, _ref18) => {
+      var inputValue = _ref18.inputValue;
       var term = (inputValue || '').toLowerCase();
       return options.filter(opt => ((opt === null || opt === void 0 ? void 0 : opt.Customer) || (opt === null || opt === void 0 ? void 0 : opt.customerName) || '').toLowerCase().includes(term) || ((opt === null || opt === void 0 ? void 0 : opt.billingAddress) || '').toLowerCase().includes(term) || ((opt === null || opt === void 0 ? void 0 : opt.customerCompanyPhone) || '').toLowerCase().includes(term));
     },
@@ -8024,8 +8045,8 @@ function MaintenanceUpdateView() {
       onInputChange: (event, newInputValue) => {
         setInputValue(newInputValue);
       },
-      filterOptions: (options, _ref18) => {
-        var inputValue = _ref18.inputValue;
+      filterOptions: (options, _ref19) => {
+        var inputValue = _ref19.inputValue;
         var q = (inputValue || '').toLowerCase();
         return options.filter(option => (option.itemName || '').toLowerCase().includes(q) || (option.itemBrand || '').toLowerCase().includes(q) || (option.itemDescription || '').toLowerCase().includes(q)).slice(0, 100);
       },
@@ -8637,7 +8658,7 @@ function MaintenanceUpdateView() {
     container: true,
     spacing: 2
   }, shopItems.map(item => {
-    var _ref19, _item$itemSellingPric;
+    var _ref20, _item$itemSellingPric;
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_15__/* ["default"] */ .Ay, {
       item: true,
       xs: 6,
@@ -8668,7 +8689,7 @@ function MaintenanceUpdateView() {
     }, item.itemName), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
       variant: "body2",
       color: "text.secondary"
-    }, "FC ", (_ref19 = item.itemSellingPrice * rate) === null || _ref19 === void 0 ? void 0 : _ref19.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
+    }, "FC ", (_ref20 = item.itemSellingPrice * rate) === null || _ref20 === void 0 ? void 0 : _ref20.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_1__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_13__/* ["default"] */ .A, {
       variant: "body2",
       color: "primary",
       fontWeight: "bold"

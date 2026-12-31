@@ -2891,6 +2891,15 @@ var fmtDateTime = (primaryDate, fallbackDate) => {
   var parsed = dayjs_min_default()(d);
   return parsed.isValid() ? parsed.format('DD/MM/YYYY HH:mm') : String(d);
 };
+var resolveActualCurrencyLabel = function resolveActualCurrencyLabel(fcVal, usdVal) {
+  var fallbackCode = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+  var hasFC = Math.abs(Number(fcVal) || 0) > 0;
+  var hasUSD = Math.abs(Number(usdVal) || 0) > 0;
+  if (hasFC && !hasUSD) return 'FC';
+  if (hasUSD && !hasFC) return 'USD';
+  if (hasFC && hasUSD) return 'USD + FC';
+  return fallbackCode || 'USD';
+};
 var subThStyle = {
   border: '1px solid #cbd5e1',
   backgroundColor: '#e8f7fe',
@@ -2943,9 +2952,10 @@ function MetaItem(_ref) {
 }
 
 /**
- * Smooth slide-down detail panel for Expenses Daily Information -> VIEW PER DAY (Rule 248).
- * Reuses already-loaded row data first and lazy-fetches full line-item details by `_id`
- * only when expanded. Always hidden during printing via `.no-print`.
+ * Smooth slide-down detail panel for Expenses Daily Information -> VIEW PER DAY (Rule 248 + Rule 249).
+ * Reuses already-loaded row data first, lazy-fetches full line-item details by `_id`
+ * only when expanded, and detects each record's true currency (FC vs USD) across all 5 tables.
+ * Always hidden during printing via `.no-print`.
  */
 function DailyRowDetailPanel(_ref2) {
   var type = _ref2.type,
@@ -2954,7 +2964,9 @@ function DailyRowDetailPanel(_ref2) {
     _ref2$colSpan = _ref2.colSpan,
     colSpan = _ref2$colSpan === void 0 ? 7 : _ref2$colSpan,
     formatUSD = _ref2.formatUSD,
-    formatFC = _ref2.formatFC;
+    formatFC = _ref2.formatFC,
+    rowFC = _ref2.rowFC,
+    rowUSD = _ref2.rowUSD;
   var recordId = String((item === null || item === void 0 ? void 0 : item._id) || (item === null || item === void 0 ? void 0 : item.paymentId) || '').trim();
   var cacheKey = "".concat(type, ":").concat(recordId);
   var _useState = (0,react.useState)(() => detailCache.get(cacheKey) || item || {}),
@@ -2972,8 +2984,6 @@ function DailyRowDetailPanel(_ref2) {
       setDetail(DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, item), cached));
       return;
     }
-
-    // Decide whether we already have all needed fields on the row or need a lazy fetch by _id
     var needsLazyFetch = type === 'itemPurchase' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.items) || item.items.length === 0) || type === 'pos' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.items) || item.items.length === 0) || type === 'expense' && !(item !== null && item !== void 0 && item.Create) && !(item !== null && item !== void 0 && item.createdAt) || type === 'payroll' && (item === null || item === void 0 ? void 0 : item.basicSalary) === undefined && (item === null || item === void 0 ? void 0 : item.totalPaid) === undefined && !(item !== null && item !== void 0 && item.Create) || type === 'payment' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.TotalAmount) || !(item !== null && item !== void 0 && item.Create));
     if (!needsLazyFetch) {
       setDetail(item || {});
@@ -3008,6 +3018,10 @@ function DailyRowDetailPanel(_ref2) {
     var _doc$expenseCategory, _doc$expenseCategory2, _doc$accountNameInfo, _doc$Create;
     var category = typeof doc.expenseCategory === 'object' ? ((_doc$expenseCategory = doc.expenseCategory) === null || _doc$expenseCategory === void 0 ? void 0 : _doc$expenseCategory.expensesCategory) || ((_doc$expenseCategory2 = doc.expenseCategory) === null || _doc$expenseCategory2 === void 0 ? void 0 : _doc$expenseCategory2.name) || '' : doc.expenseCategory || '';
     var accountTarget = ((_doc$accountNameInfo = doc.accountNameInfo) === null || _doc$accountNameInfo === void 0 ? void 0 : _doc$accountNameInfo.name) || (Array.isArray(doc.employee) ? doc.employee.join(', ') : doc.employee) || '';
+    var expFC = rowFC !== undefined ? Number(rowFC) || 0 : (Number(doc.amount) || 0) > 0 ? Number(doc.amount) : 0;
+    var expUSD = rowUSD !== undefined ? Number(rowUSD) || 0 : (Number(doc.amount) || 0) === 0 ? Number(doc.total) || 0 : 0;
+    var currLabel = resolveActualCurrencyLabel(expFC, expUSD);
+    var isExpFC = currLabel === 'FC';
     var paymentMethod = doc.paymentMethod || doc.modes || doc.accountName || 'Cash';
     var recordedBy = ((_doc$Create = doc.Create) === null || _doc$Create === void 0 ? void 0 : _doc$Create.person) || doc.createdBy || doc.userName || '—';
     var refLabel = doc.reference || doc.receiptNumber || doc.ReferenceName || "D-".concat(String(doc.expenseNumber || '').padStart(6, '0'));
@@ -3019,7 +3033,7 @@ function DailyRowDetailPanel(_ref2) {
       value: category
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Account / Payment Method",
-      value: "".concat(doc.accountName || '—', " (").concat(paymentMethod, ")")
+      value: "".concat(doc.accountName || '—', " (").concat(paymentMethod, " \u2022 ").concat(currLabel, ")")
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Linked Account / Project",
       value: accountTarget
@@ -3064,25 +3078,32 @@ function DailyRowDetailPanel(_ref2) {
       style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
         textAlign: 'right'
       })
-    }, "Amount / Advance"))), /*#__PURE__*/react.createElement("tbody", null, empRows.map((emp, idx) => /*#__PURE__*/react.createElement("tr", {
-      key: emp.idRow || emp.idInfo || idx
-    }, /*#__PURE__*/react.createElement("td", {
-      style: subTdStyle
-    }, idx + 1), /*#__PURE__*/react.createElement("td", {
-      style: subTdStyle
-    }, emp.employee || emp.name || '—'), /*#__PURE__*/react.createElement("td", {
-      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
-        textAlign: 'right',
-        fontWeight: 600
-      })
-    }, usd(emp.total || 0)))))));
+    }, "Amount / Advance"))), /*#__PURE__*/react.createElement("tbody", null, empRows.map((emp, idx) => {
+      var _emp$amountFC;
+      return /*#__PURE__*/react.createElement("tr", {
+        key: emp.idRow || emp.idInfo || idx
+      }, /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, idx + 1), /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, emp.employee || emp.name || '—'), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right',
+          fontWeight: 600
+        })
+      }, isExpFC && Number((_emp$amountFC = emp.amountFC) !== null && _emp$amountFC !== void 0 ? _emp$amountFC : 0) > 0 ? fc(emp.amountFC) : isExpFC && Number(emp.total || 0) >= 1000 ? fc(emp.total) : usd(emp.total || 0)));
+    }))));
   };
   var renderItemPurchaseBody = () => {
-    var _doc$projectName, _doc$projectName2, _doc$Create2;
+    var _doc$projectName, _doc$projectName2, _ref3, _doc$paymentFC, _ref4, _doc$paymentUSD, _doc$Create2;
     var supplierRef = [doc.manufacturer, doc.manufacturerNumber].filter(Boolean).join(' / ') || doc.supplierName || '—';
     var linkedProj = ((_doc$projectName = doc.projectName) === null || _doc$projectName === void 0 ? void 0 : _doc$projectName.name) || ((_doc$projectName2 = doc.projectName) === null || _doc$projectName2 === void 0 ? void 0 : _doc$projectName2.projectName) || doc.reason || '—';
     var linkedPO = doc.POID || doc.ReferenceName || '—';
     var items = Array.isArray(doc.items) ? doc.items : [];
+    var ipFC = rowFC !== undefined ? Number(rowFC) || 0 : Number((_ref3 = (_doc$paymentFC = doc.paymentFC) !== null && _doc$paymentFC !== void 0 ? _doc$paymentFC : doc.totalFC) !== null && _ref3 !== void 0 ? _ref3 : 0) || 0;
+    var ipUSD = rowUSD !== undefined ? Number(rowUSD) || 0 : Number((_ref4 = (_doc$paymentUSD = doc.paymentUSD) !== null && _doc$paymentUSD !== void 0 ? _doc$paymentUSD : doc.totalUSD) !== null && _ref4 !== void 0 ? _ref4 : 0) || 0;
+    var currLabel = resolveActualCurrencyLabel(ipFC, ipUSD);
+    var isIpFC = currLabel === 'FC';
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
       style: metaGridStyle
     }, /*#__PURE__*/react.createElement(MetaItem, {
@@ -3095,8 +3116,8 @@ function DailyRowDetailPanel(_ref2) {
       label: "Purchase Request / Ref",
       value: linkedPO
     }), /*#__PURE__*/react.createElement(MetaItem, {
-      label: "Payment Mode",
-      value: doc.paymentModes || doc.mode || 'Cash'
+      label: "Payment Mode / Currency",
+      value: "".concat(doc.paymentModes || doc.mode || 'Cash', " \u2022 ").concat(currLabel)
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Recorded By",
       value: ((_doc$Create2 = doc.Create) === null || _doc$Create2 === void 0 ? void 0 : _doc$Create2.person) || '—'
@@ -3131,11 +3152,16 @@ function DailyRowDetailPanel(_ref2) {
         width: '120px'
       })
     }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, items.map((it, idx) => {
-      var _it$itemName, _ref3, _ref4, _it$itemQty, _ref5, _ref6, _it$itemRate, _ref7, _it$totalAmountUSD;
+      var _it$itemName, _ref5, _ref6, _it$itemQty, _ref7, _it$itemPriceFC, _it$totalAmountFC, _ref8, _ref9, _it$itemRate, _ref0, _it$totalAmountUSD;
       var name = (typeof it.itemName === 'object' ? (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName : it.itemName) || it.itemDescription || it.newDescription || '—';
-      var qty = Number((_ref3 = (_ref4 = (_it$itemQty = it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it.qty) !== null && _ref4 !== void 0 ? _ref4 : it.itemBuy) !== null && _ref3 !== void 0 ? _ref3 : 0) || 0;
-      var price = Number((_ref5 = (_ref6 = (_it$itemRate = it.itemRate) !== null && _it$itemRate !== void 0 ? _it$itemRate : it.itemCost) !== null && _ref6 !== void 0 ? _ref6 : it.cost) !== null && _ref5 !== void 0 ? _ref5 : 0) || 0;
-      var lineTotal = Number((_ref7 = (_it$totalAmountUSD = it.totalAmountUSD) !== null && _it$totalAmountUSD !== void 0 ? _it$totalAmountUSD : it.itemAmount) !== null && _ref7 !== void 0 ? _ref7 : qty * price) || 0;
+      var qty = Number((_ref5 = (_ref6 = (_it$itemQty = it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it.qty) !== null && _ref6 !== void 0 ? _ref6 : it.itemBuy) !== null && _ref5 !== void 0 ? _ref5 : 0) || 0;
+      var priceFC = Number((_ref7 = (_it$itemPriceFC = it.itemPriceFC) !== null && _it$itemPriceFC !== void 0 ? _it$itemPriceFC : it.itemCostFC) !== null && _ref7 !== void 0 ? _ref7 : 0) || 0;
+      var totalFC = Number((_it$totalAmountFC = it.totalAmountFC) !== null && _it$totalAmountFC !== void 0 ? _it$totalAmountFC : 0) || 0;
+      var priceUSD = Number((_ref8 = (_ref9 = (_it$itemRate = it.itemRate) !== null && _it$itemRate !== void 0 ? _it$itemRate : it.itemCost) !== null && _ref9 !== void 0 ? _ref9 : it.cost) !== null && _ref8 !== void 0 ? _ref8 : 0) || 0;
+      var totalUSD = Number((_ref0 = (_it$totalAmountUSD = it.totalAmountUSD) !== null && _it$totalAmountUSD !== void 0 ? _it$totalAmountUSD : it.itemAmount) !== null && _ref0 !== void 0 ? _ref0 : qty * priceUSD) || 0;
+      var useFC = isIpFC && totalUSD === 0 || priceFC > 0 && priceUSD === 0 || isIpFC && priceUSD >= 1000;
+      var displayPrice = useFC ? fc(priceFC > 0 ? priceFC : priceUSD) : usd(priceUSD);
+      var displayTotal = useFC ? fc(totalFC > 0 ? totalFC : totalUSD) : usd(totalUSD);
       return /*#__PURE__*/react.createElement("tr", {
         key: it.idRow || it._id || idx
       }, /*#__PURE__*/react.createElement("td", {
@@ -3155,28 +3181,34 @@ function DailyRowDetailPanel(_ref2) {
         style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
           textAlign: 'right'
         })
-      }, usd(price)), /*#__PURE__*/react.createElement("td", {
+      }, displayPrice), /*#__PURE__*/react.createElement("td", {
         style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
           textAlign: 'right',
           fontWeight: 600
         })
-      }, usd(lineTotal)));
+      }, displayTotal));
     }))) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       color: "text.secondary"
     }, doc.description || 'No line items recorded on this item purchase.'));
   };
   var renderPayrollBody = () => {
-    var _doc$employeeName, _ref8, _ref9, _doc$basicSalary, _ref0, _doc$bonus, _doc$transport, _doc$food, _doc$allowance, _ref1, _ref10, _doc$credit, _ref11, _ref12, _doc$deduction, _ref13, _doc$amountPayUSD, _doc$amountPayFC;
+    var _doc$employeeName, _ref1, _ref10, _doc$basicSalary, _ref11, _doc$bonus, _ref12, _ref13, _doc$transportEarning, _ref14, _ref15, _doc$foodEarning, _ref16, _ref17, _doc$bounceAllowances, _ref18, _doc$otherEarning, _ref19, _ref20, _ref21, _doc$advancedSalary, _ref22, _ref23, _doc$totalActualDeduc, _ref24, _doc$itemLost, _doc$amountPayUSD, _doc$amountPayFC;
     var empName = typeof doc.employeeName === 'object' ? (_doc$employeeName = doc.employeeName) === null || _doc$employeeName === void 0 ? void 0 : _doc$employeeName.name : doc.employeeName || '—';
     var monthStr = doc.month ? dayjs_min_default()(doc.month).format('MMMM YYYY') : '—';
-    var basicSalary = Number((_ref8 = (_ref9 = (_doc$basicSalary = doc.basicSalary) !== null && _doc$basicSalary !== void 0 ? _doc$basicSalary : doc.salary) !== null && _ref9 !== void 0 ? _ref9 : doc.earningSalary) !== null && _ref8 !== void 0 ? _ref8 : 0) || 0;
-    var bonus = Number((_ref0 = (_doc$bonus = doc.bonus) !== null && _doc$bonus !== void 0 ? _doc$bonus : doc.bouns) !== null && _ref0 !== void 0 ? _ref0 : 0) || 0;
-    var allowances = (Number((_doc$transport = doc.transport) !== null && _doc$transport !== void 0 ? _doc$transport : 0) || 0) + (Number((_doc$food = doc.food) !== null && _doc$food !== void 0 ? _doc$food : 0) || 0) + (Number((_doc$allowance = doc.allowance) !== null && _doc$allowance !== void 0 ? _doc$allowance : 0) || 0);
-    var advances = Number((_ref1 = (_ref10 = (_doc$credit = doc.credit) !== null && _doc$credit !== void 0 ? _doc$credit : doc.advance) !== null && _ref10 !== void 0 ? _ref10 : doc.loan) !== null && _ref1 !== void 0 ? _ref1 : 0) || 0;
-    var deductions = Number((_ref11 = (_ref12 = (_doc$deduction = doc.deduction) !== null && _doc$deduction !== void 0 ? _doc$deduction : doc.deductions) !== null && _ref12 !== void 0 ? _ref12 : doc.lost) !== null && _ref11 !== void 0 ? _ref11 : 0) || 0;
-    var netUSD = Number((_ref13 = (_doc$amountPayUSD = doc.amountPayUSD) !== null && _doc$amountPayUSD !== void 0 ? _doc$amountPayUSD : doc.totalPaid) !== null && _ref13 !== void 0 ? _ref13 : 0) || 0;
-    var netFC = Number((_doc$amountPayFC = doc.amountPayFC) !== null && _doc$amountPayFC !== void 0 ? _doc$amountPayFC : 0) || 0;
+    var basicSalary = Number((_ref1 = (_ref10 = (_doc$basicSalary = doc.basicSalary) !== null && _doc$basicSalary !== void 0 ? _doc$basicSalary : doc.salary) !== null && _ref10 !== void 0 ? _ref10 : doc.earningSalary) !== null && _ref1 !== void 0 ? _ref1 : 0) || 0;
+    var bonus = Number((_ref11 = (_doc$bonus = doc.bonus) !== null && _doc$bonus !== void 0 ? _doc$bonus : doc.bouns) !== null && _ref11 !== void 0 ? _ref11 : 0) || 0;
+    var allowances = (Number((_ref12 = (_ref13 = (_doc$transportEarning = doc.transportEarning) !== null && _doc$transportEarning !== void 0 ? _doc$transportEarning : doc.basicTransport) !== null && _ref13 !== void 0 ? _ref13 : doc.transport) !== null && _ref12 !== void 0 ? _ref12 : 0) || 0) + (Number((_ref14 = (_ref15 = (_doc$foodEarning = doc.foodEarning) !== null && _doc$foodEarning !== void 0 ? _doc$foodEarning : doc.foodBasic) !== null && _ref15 !== void 0 ? _ref15 : doc.food) !== null && _ref14 !== void 0 ? _ref14 : 0) || 0) + (Number((_ref16 = (_ref17 = (_doc$bounceAllowances = doc.bounceAllowancesEarning) !== null && _doc$bounceAllowances !== void 0 ? _doc$bounceAllowances : doc.bounceAllowances) !== null && _ref17 !== void 0 ? _ref17 : doc.allowance) !== null && _ref16 !== void 0 ? _ref16 : 0) || 0) + (Number((_ref18 = (_doc$otherEarning = doc.otherEarning) !== null && _doc$otherEarning !== void 0 ? _doc$otherEarning : doc.other) !== null && _ref18 !== void 0 ? _ref18 : 0) || 0);
+    var advances = Number((_ref19 = (_ref20 = (_ref21 = (_doc$advancedSalary = doc.advancedSalary) !== null && _doc$advancedSalary !== void 0 ? _doc$advancedSalary : doc.credit) !== null && _ref21 !== void 0 ? _ref21 : doc.advance) !== null && _ref20 !== void 0 ? _ref20 : doc.loan) !== null && _ref19 !== void 0 ? _ref19 : 0) || 0;
+    var deductions = (Number((_ref22 = (_ref23 = (_doc$totalActualDeduc = doc.totalActualDeduction) !== null && _doc$totalActualDeduc !== void 0 ? _doc$totalActualDeduc : doc.deduction) !== null && _ref23 !== void 0 ? _ref23 : doc.deductions) !== null && _ref22 !== void 0 ? _ref22 : 0) || 0) + (Number((_ref24 = (_doc$itemLost = doc.itemLost) !== null && _doc$itemLost !== void 0 ? _doc$itemLost : doc.lost) !== null && _ref24 !== void 0 ? _ref24 : 0) || 0);
+    var netUSD = rowUSD !== undefined ? Number(rowUSD) || 0 : Number((_doc$amountPayUSD = doc.amountPayUSD) !== null && _doc$amountPayUSD !== void 0 ? _doc$amountPayUSD : 0) || 0;
+    var netFC = rowFC !== undefined ? Number(rowFC) || 0 : Number((_doc$amountPayFC = doc.amountPayFC) !== null && _doc$amountPayFC !== void 0 ? _doc$amountPayFC : 0) || 0;
+
+    // Rule 249: Payroll salary/earning/deduction base fields are stored in FC when paid in FC (or basicSalary >= 5000)
+    var payCurrency = resolveActualCurrencyLabel(netFC, netUSD, basicSalary >= 5000 ? 'FC' : 'USD');
+    var isPayrollFC = payCurrency === 'FC' || basicSalary >= 5000 || Number(doc.rate || 0) > 1;
+    var fmtPay = v => isPayrollFC ? fc(v) : usd(v);
+    var netPaidDisplay = netFC > 0 && netUSD === 0 ? fc(netFC) : netUSD > 0 && netFC === 0 ? usd(netUSD) : "".concat(usd(netUSD), " | ").concat(fc(netFC));
     return /*#__PURE__*/react.createElement("div", {
       style: metaGridStyle
     }, /*#__PURE__*/react.createElement(MetaItem, {
@@ -3187,33 +3219,44 @@ function DailyRowDetailPanel(_ref2) {
       value: monthStr
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Basic Salary / Days",
-      value: "".concat(usd(basicSalary)).concat(doc.daysOpen ? " (".concat(doc.daysOpen, " days)") : '')
+      value: "".concat(fmtPay(basicSalary)).concat(doc.daysOpen ? " (".concat(doc.daysOpen, " days)") : '')
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Bonus & Allowances",
-      value: usd(bonus + allowances)
+      value: fmtPay(bonus + allowances)
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Advances / Deductions",
-      value: usd(advances + deductions)
+      value: fmtPay(advances + deductions)
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Net Paid",
-      value: "".concat(usd(netUSD), " | ").concat(fc(netFC))
+      value: netPaidDisplay
     }), /*#__PURE__*/react.createElement(MetaItem, {
-      label: "Payment Method",
-      value: doc.paymentMethod || doc.mode || 'Cash'
+      label: "Payment Method / Currency",
+      value: "".concat(doc.paymentMethod || doc.mode || 'Cash', " \u2022 ").concat(payCurrency)
     }), /*#__PURE__*/react.createElement(MetaItem, {
       label: "Date / Time",
       value: fmtDateTime(doc.createdAt || doc.payDate, doc.payDate)
     }));
   };
   var renderPosBody = () => {
-    var _doc$customerName, _doc$customerName2, _doc$Create3;
+    var _doc$customerName, _doc$customerName2, _doc$Create3, _ref25, _doc$amountTotalFc, _ref26, _doc$amountTotalUsd;
     var customer = ((_doc$customerName = doc.customerName) === null || _doc$customerName === void 0 ? void 0 : _doc$customerName.Customer) || ((_doc$customerName2 = doc.customerName) === null || _doc$customerName2 === void 0 ? void 0 : _doc$customerName2.customerName) || (typeof doc.customerName === 'string' ? doc.customerName : 'Walk-In Customer');
     var terminal = doc.posTerminalName || 'POS ONE';
-    var cashier = doc.cashierName || ((_doc$Create3 = doc.Create) === null || _doc$Create3 === void 0 ? void 0 : _doc$Create3.person) || '—';
-    var currencyInfo = [doc.paymentMethod || doc.modes || 'Cash', doc.currencyCode || '', doc.exchangeRateUsed ? "@ ".concat(doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
+    var cashier = doc.cashierName || ((_doc$Create3 = doc.Create) === null || _doc$Create3 === void 0 ? void 0 : _doc$Create3.person) || (typeof doc.Create === 'string' ? doc.Create : '—');
+    var posFC = rowFC !== undefined ? Number(rowFC) || 0 : Number((_ref25 = (_doc$amountTotalFc = doc.amountTotalFc) !== null && _doc$amountTotalFc !== void 0 ? _doc$amountTotalFc : doc.totalFC) !== null && _ref25 !== void 0 ? _ref25 : 0) || 0;
+    var posUSD = rowUSD !== undefined ? Number(rowUSD) || 0 : Number((_ref26 = (_doc$amountTotalUsd = doc.amountTotalUsd) !== null && _doc$amountTotalUsd !== void 0 ? _doc$amountTotalUsd : doc.amount) !== null && _ref26 !== void 0 ? _ref26 : 0) || 0;
+    var actualCurr = resolveActualCurrencyLabel(posFC, posUSD, 'FC');
+    var currencyInfo = [doc.paymentMethod || doc.modes || 'Cash', actualCurr, doc.rate || doc.exchangeRateUsed ? "@ ".concat(doc.rate || doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
     var items = Array.isArray(doc.items) ? doc.items : [];
     var refunds = Array.isArray(doc.refunds) ? doc.refunds : [];
     var hasRefund = doc.status === 'Refunded' || (Number(doc.refundUSD) || 0) > 0 || (Number(doc.refundFC) || 0) > 0 || refunds.length > 0;
+
+    // Rule 249: Shop POS catalog line prices (`itemRate`, `itemAmount`) are stored in FC (secondary currency)
+    // whenever `totalFC` > 0, `rate` > 1, or line rate/subTotal is in FC scale
+    var lineItemsAreFC = (Number(doc.totalFC) || 0) > 0 || Math.abs(posFC) > 0 || (Number(doc.rate) || 0) > 1 || items.some(it => {
+      var _ref27, _it$itemRate2;
+      return Number((_ref27 = (_it$itemRate2 = it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it.price) !== null && _ref27 !== void 0 ? _ref27 : 0) >= 500;
+    });
+    var fmtPosLine = v => lineItemsAreFC ? fc(v) : usd(v);
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
       style: metaGridStyle
     }, /*#__PURE__*/react.createElement(MetaItem, {
@@ -3254,18 +3297,18 @@ function DailyRowDetailPanel(_ref2) {
     }, "Qty"), /*#__PURE__*/react.createElement("th", {
       style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
         textAlign: 'right',
-        width: '110px'
+        width: '120px'
       })
     }, "Price"), /*#__PURE__*/react.createElement("th", {
       style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
         textAlign: 'right',
-        width: '120px'
+        width: '130px'
       })
     }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, items.map((it, idx) => {
-      var _it$itemName2, _ref14, _it$itemQty2, _ref15, _it$itemRate2, _it$itemAmount;
+      var _it$itemName2, _ref28, _it$itemQty2, _ref29, _it$itemRate3, _it$itemAmount;
       var name = (typeof it.itemName === 'object' ? (_it$itemName2 = it.itemName) === null || _it$itemName2 === void 0 ? void 0 : _it$itemName2.itemName : it.itemName) || it.itemDescription || '—';
-      var qty = Number((_ref14 = (_it$itemQty2 = it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it.qty) !== null && _ref14 !== void 0 ? _ref14 : 0) || 0;
-      var rate = Number((_ref15 = (_it$itemRate2 = it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it.price) !== null && _ref15 !== void 0 ? _ref15 : 0) || 0;
+      var qty = Number((_ref28 = (_it$itemQty2 = it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it.qty) !== null && _ref28 !== void 0 ? _ref28 : 0) || 0;
+      var rate = Number((_ref29 = (_it$itemRate3 = it.itemRate) !== null && _it$itemRate3 !== void 0 ? _it$itemRate3 : it.price) !== null && _ref29 !== void 0 ? _ref29 : 0) || 0;
       var total = Number((_it$itemAmount = it.itemAmount) !== null && _it$itemAmount !== void 0 ? _it$itemAmount : qty * rate) || 0;
       return /*#__PURE__*/react.createElement("tr", {
         key: it.idRow || it._id || idx
@@ -3281,23 +3324,27 @@ function DailyRowDetailPanel(_ref2) {
         style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
           textAlign: 'right'
         })
-      }, usd(rate)), /*#__PURE__*/react.createElement("td", {
+      }, fmtPosLine(rate)), /*#__PURE__*/react.createElement("td", {
         style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
           textAlign: 'right',
           fontWeight: 600
         })
-      }, usd(total)));
+      }, fmtPosLine(total)));
     }))) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
       variant: "caption",
       color: "text.secondary"
     }, "No line items found on this POS receipt."));
   };
   var renderPaymentBody = () => {
-    var _doc$customerName3, _doc$customerName4, _ref16, _doc$remaining, _doc$Create4;
+    var _doc$customerName3, _doc$customerName4, _ref30, _doc$amountTotalFc2, _ref31, _doc$amountTotalUsd2, _ref32, _doc$remaining, _doc$Create4;
     var customer = ((_doc$customerName3 = doc.customerName) === null || _doc$customerName3 === void 0 ? void 0 : _doc$customerName3.Customer) || ((_doc$customerName4 = doc.customerName) === null || _doc$customerName4 === void 0 ? void 0 : _doc$customerName4.customerName) || (typeof doc.customerName === 'string' ? doc.customerName : '—');
-    var methodInfo = [doc.modes ? String(doc.modes).toUpperCase() : 'CASH', doc.currencyCode || '', doc.exchangeRateUsed ? "@ ".concat(doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
+    var pmtFC = rowFC !== undefined ? Number(rowFC) || 0 : Number((_ref30 = (_doc$amountTotalFc2 = doc.amountTotalFc) !== null && _doc$amountTotalFc2 !== void 0 ? _doc$amountTotalFc2 : doc.amountFC) !== null && _ref30 !== void 0 ? _ref30 : 0) || 0;
+    var pmtUSD = rowUSD !== undefined ? Number(rowUSD) || 0 : Number((_ref31 = (_doc$amountTotalUsd2 = doc.amountTotalUsd) !== null && _doc$amountTotalUsd2 !== void 0 ? _doc$amountTotalUsd2 : doc.amountUSD) !== null && _ref31 !== void 0 ? _ref31 : 0) || 0;
+    // Rule 249: Derive currency label from actual collected FC vs USD amounts (never hardcode USD for FC payments)
+    var actualCurr = resolveActualCurrencyLabel(pmtFC, pmtUSD, doc.currencyCode || 'USD');
+    var methodInfo = [doc.modes ? String(doc.modes).toUpperCase() : 'CASH', actualCurr, doc.exchangeRateUsed && actualCurr !== 'USD' ? "@ ".concat(doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
     var linkedInvoices = Array.isArray(doc.TotalAmount) ? doc.TotalAmount : [];
-    var creditVal = Number((_ref16 = (_doc$remaining = doc.remaining) !== null && _doc$remaining !== void 0 ? _doc$remaining : doc.credit) !== null && _ref16 !== void 0 ? _ref16 : 0) || 0;
+    var creditVal = Number((_ref32 = (_doc$remaining = doc.remaining) !== null && _doc$remaining !== void 0 ? _doc$remaining : doc.credit) !== null && _ref32 !== void 0 ? _ref32 : 0) || 0;
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
       style: metaGridStyle
     }, /*#__PURE__*/react.createElement(MetaItem, {
@@ -5202,7 +5249,9 @@ function DailyExpenseAdminView() {
         open: isExpanded,
         colSpan: 7,
         formatUSD: DailyCashModal/* formatUSD */.az,
-        formatFC: DailyCashModal/* formatFC */.xy
+        formatFC: DailyCashModal/* formatFC */.xy,
+        rowFC: (parseFloat(item.amount) || 0) > 0 ? parseFloat(item.amount) : 0,
+        rowUSD: (parseFloat(item.amount) || 0) === 0 ? parseFloat(item.total) || 0 : 0
       }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
@@ -5318,7 +5367,9 @@ function DailyExpenseAdminView() {
         open: isExpanded,
         colSpan: 7,
         formatUSD: DailyCashModal/* formatUSD */.az,
-        formatFC: DailyCashModal/* formatFC */.xy
+        formatFC: DailyCashModal/* formatFC */.xy,
+        rowFC: parseFloat(item.paymentFC) || 0,
+        rowUSD: parseFloat(item.paymentUSD) || 0
       }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
@@ -5424,7 +5475,9 @@ function DailyExpenseAdminView() {
         open: isExpanded,
         colSpan: 7,
         formatUSD: DailyCashModal/* formatUSD */.az,
-        formatFC: DailyCashModal/* formatFC */.xy
+        formatFC: DailyCashModal/* formatFC */.xy,
+        rowFC: parseFloat(item.amountPayFC) || 0,
+        rowUSD: parseFloat(item.amountPayUSD) || 0
       }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
@@ -5603,7 +5656,9 @@ function DailyExpenseAdminView() {
             open: isExpanded,
             colSpan: 7,
             formatUSD: DailyCashModal/* formatUSD */.az,
-            formatFC: DailyCashModal/* formatFC */.xy
+            formatFC: DailyCashModal/* formatFC */.xy,
+            rowFC: parseFloat(item.amountTotalFc) || 0,
+            rowUSD: parseFloat(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount) || 0
           }));
         }), /*#__PURE__*/react.createElement("tr", {
           style: {
@@ -5868,7 +5923,9 @@ function DailyExpenseAdminView() {
         open: isExpanded,
         colSpan: 7,
         formatUSD: DailyCashModal/* formatUSD */.az,
-        formatFC: DailyCashModal/* formatFC */.xy
+        formatFC: DailyCashModal/* formatFC */.xy,
+        rowFC: getPaymentRowValues(item).grossFC,
+        rowUSD: getPaymentRowValues(item).grossUSD
       }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
