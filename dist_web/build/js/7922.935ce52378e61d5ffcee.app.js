@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[8970],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[7922],{
 
 /***/ 9483
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -2221,7 +2221,7 @@ function DailyCashModal(_ref) {
 
 /***/ },
 
-/***/ 8970
+/***/ 25541
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -2849,6 +2849,560 @@ var TabPanel = __webpack_require__(38354);
 var MessageAdminView = __webpack_require__(83818);
 // EXTERNAL MODULE: ./src/js/AdminView1/NotificationVIewInfo.js
 var NotificationVIewInfo = __webpack_require__(95236);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
+;// ./src/js/AdminView1/PageView/DailyExpenses/DailyRowDetailPanel.js
+function DailyRowDetailPanel_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function DailyRowDetailPanel_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? DailyRowDetailPanel_ownKeys(Object(t), !0).forEach(function (r) { DailyRowDetailPanel_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : DailyRowDetailPanel_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function DailyRowDetailPanel_defineProperty(e, r, t) { return (r = DailyRowDetailPanel_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function DailyRowDetailPanel_toPropertyKey(t) { var i = DailyRowDetailPanel_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function DailyRowDetailPanel_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function DailyRowDetailPanel_slicedToArray(r, e) { return DailyRowDetailPanel_arrayWithHoles(r) || DailyRowDetailPanel_iterableToArrayLimit(r, e) || DailyRowDetailPanel_unsupportedIterableToArray(r, e) || DailyRowDetailPanel_nonIterableRest(); }
+function DailyRowDetailPanel_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function DailyRowDetailPanel_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return DailyRowDetailPanel_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? DailyRowDetailPanel_arrayLikeToArray(r, a) : void 0; } }
+function DailyRowDetailPanel_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function DailyRowDetailPanel_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function DailyRowDetailPanel_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+// In-memory cache per `${type}:${id}` so collapsing & re-expanding a row is instant without refetching
+var detailCache = new Map();
+var ENDPOINT_MAP = {
+  expense: id => "".concat(apiConfig/* ENDPOINT_URL */.m, "/get-expense/").concat(id),
+  itemPurchase: id => "".concat(apiConfig/* ENDPOINT_URL */.m, "/get-itemPurchase/").concat(id),
+  payroll: id => "".concat(apiConfig/* ENDPOINT_URL */.m, "/get-payRoll/").concat(id),
+  pos: id => "".concat(apiConfig/* ENDPOINT_URL */.m, "/get-pos/").concat(id),
+  payment: id => "".concat(apiConfig/* ENDPOINT_URL */.m, "/get-payment/").concat(id)
+};
+var isCleanMongoId = v => /^[a-f0-9]{24}$/i.test(String(v || '').trim());
+var fmtNum = function fmtNum(val) {
+  var decimals = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 2;
+  var n = Number(val);
+  if (!Number.isFinite(n)) return 0 .toFixed(decimals);
+  return n.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+};
+var fmtDateTime = (primaryDate, fallbackDate) => {
+  var d = primaryDate || fallbackDate;
+  if (!d) return '—';
+  var parsed = dayjs_min_default()(d);
+  return parsed.isValid() ? parsed.format('DD/MM/YYYY HH:mm') : String(d);
+};
+var subThStyle = {
+  border: '1px solid #cbd5e1',
+  backgroundColor: '#e8f7fe',
+  color: '#1e293b',
+  padding: '4px 8px',
+  fontSize: '11px',
+  fontWeight: 700,
+  textAlign: 'left'
+};
+var subTdStyle = {
+  border: '1px solid #e2e8f0',
+  padding: '4px 8px',
+  fontSize: '11.5px',
+  color: '#334155'
+};
+var metaGridStyle = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+  gap: '8px',
+  marginBottom: '8px'
+};
+var metaCardStyle = {
+  backgroundColor: '#ffffff',
+  border: '1px solid #e2e8f0',
+  borderRadius: '6px',
+  padding: '6px 10px'
+};
+function MetaItem(_ref) {
+  var label = _ref.label,
+    value = _ref.value;
+  return /*#__PURE__*/react.createElement("div", {
+    style: metaCardStyle
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '10px',
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      letterSpacing: '0.3px'
+    }
+  }, label), /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '12px',
+      fontWeight: 600,
+      color: '#0f172a',
+      marginTop: '2px',
+      wordBreak: 'break-word'
+    }
+  }, value !== undefined && value !== null && String(value).trim() !== '' ? value : '—'));
+}
+
+/**
+ * Smooth slide-down detail panel for Expenses Daily Information -> VIEW PER DAY (Rule 248).
+ * Reuses already-loaded row data first and lazy-fetches full line-item details by `_id`
+ * only when expanded. Always hidden during printing via `.no-print`.
+ */
+function DailyRowDetailPanel(_ref2) {
+  var type = _ref2.type,
+    item = _ref2.item,
+    open = _ref2.open,
+    _ref2$colSpan = _ref2.colSpan,
+    colSpan = _ref2$colSpan === void 0 ? 7 : _ref2$colSpan,
+    formatUSD = _ref2.formatUSD,
+    formatFC = _ref2.formatFC;
+  var recordId = String((item === null || item === void 0 ? void 0 : item._id) || (item === null || item === void 0 ? void 0 : item.paymentId) || '').trim();
+  var cacheKey = "".concat(type, ":").concat(recordId);
+  var _useState = (0,react.useState)(() => detailCache.get(cacheKey) || item || {}),
+    _useState2 = DailyRowDetailPanel_slicedToArray(_useState, 2),
+    detail = _useState2[0],
+    setDetail = _useState2[1];
+  var _useState3 = (0,react.useState)(false),
+    _useState4 = DailyRowDetailPanel_slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  (0,react.useEffect)(() => {
+    if (!open || !recordId || !isCleanMongoId(recordId)) return;
+    var cached = detailCache.get(cacheKey);
+    if (cached) {
+      setDetail(DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, item), cached));
+      return;
+    }
+
+    // Decide whether we already have all needed fields on the row or need a lazy fetch by _id
+    var needsLazyFetch = type === 'itemPurchase' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.items) || item.items.length === 0) || type === 'pos' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.items) || item.items.length === 0) || type === 'expense' && !(item !== null && item !== void 0 && item.Create) && !(item !== null && item !== void 0 && item.createdAt) || type === 'payroll' && (item === null || item === void 0 ? void 0 : item.basicSalary) === undefined && (item === null || item === void 0 ? void 0 : item.totalPaid) === undefined && !(item !== null && item !== void 0 && item.Create) || type === 'payment' && (!Array.isArray(item === null || item === void 0 ? void 0 : item.TotalAmount) || !(item !== null && item !== void 0 && item.Create));
+    if (!needsLazyFetch) {
+      setDetail(item || {});
+      return;
+    }
+    var urlBuilder = ENDPOINT_MAP[type];
+    if (!urlBuilder) return;
+    var cancelled = false;
+    setLoading(true);
+    axios/* default */.A.get(urlBuilder(recordId)).then(res => {
+      var _res$data;
+      if (cancelled) return;
+      var fetched = (res === null || res === void 0 || (_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || (res === null || res === void 0 ? void 0 : res.data) || {};
+      if (fetched && typeof fetched === 'object') {
+        var merged = DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, item), fetched);
+        detailCache.set(cacheKey, merged);
+        setDetail(merged);
+      }
+    }).catch(() => {
+      if (!cancelled) setDetail(item || {});
+    }).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, type, recordId, cacheKey]);
+  var doc = detail || item || {};
+  var usd = v => typeof formatUSD === 'function' ? formatUSD(v) : "$ ".concat(fmtNum(v));
+  var fc = v => typeof formatFC === 'function' ? formatFC(v) : "FC ".concat(fmtNum(v));
+  var renderExpenseBody = () => {
+    var _doc$expenseCategory, _doc$expenseCategory2, _doc$accountNameInfo, _doc$Create;
+    var category = typeof doc.expenseCategory === 'object' ? ((_doc$expenseCategory = doc.expenseCategory) === null || _doc$expenseCategory === void 0 ? void 0 : _doc$expenseCategory.expensesCategory) || ((_doc$expenseCategory2 = doc.expenseCategory) === null || _doc$expenseCategory2 === void 0 ? void 0 : _doc$expenseCategory2.name) || '' : doc.expenseCategory || '';
+    var accountTarget = ((_doc$accountNameInfo = doc.accountNameInfo) === null || _doc$accountNameInfo === void 0 ? void 0 : _doc$accountNameInfo.name) || (Array.isArray(doc.employee) ? doc.employee.join(', ') : doc.employee) || '';
+    var paymentMethod = doc.paymentMethod || doc.modes || doc.accountName || 'Cash';
+    var recordedBy = ((_doc$Create = doc.Create) === null || _doc$Create === void 0 ? void 0 : _doc$Create.person) || doc.createdBy || doc.userName || '—';
+    var refLabel = doc.reference || doc.receiptNumber || doc.ReferenceName || "D-".concat(String(doc.expenseNumber || '').padStart(6, '0'));
+    var empRows = Array.isArray(doc.employeeName) ? doc.employeeName : [];
+    return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+      style: metaGridStyle
+    }, /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Category",
+      value: category
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Account / Payment Method",
+      value: "".concat(doc.accountName || '—', " (").concat(paymentMethod, ")")
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Linked Account / Project",
+      value: accountTarget
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Recorded By",
+      value: recordedBy
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Date / Time",
+      value: fmtDateTime(doc.createdAt || doc.expenseDate, doc.expenseDate)
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Receipt / Reference",
+      value: refLabel
+    })), /*#__PURE__*/react.createElement("div", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, metaCardStyle), {}, {
+        marginBottom: empRows.length > 0 ? '8px' : 0
+      })
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '10px',
+        fontWeight: 700,
+        color: '#64748b',
+        textTransform: 'uppercase'
+      }
+    }, "Full Description"), /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontSize: '12px',
+        color: '#0f172a',
+        marginTop: '2px',
+        whiteSpace: 'pre-wrap'
+      }
+    }, doc.description || '—')), empRows.length > 0 && /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        backgroundColor: '#fff'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: subThStyle
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: subThStyle
+    }, "Employee"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right'
+      })
+    }, "Amount / Advance"))), /*#__PURE__*/react.createElement("tbody", null, empRows.map((emp, idx) => /*#__PURE__*/react.createElement("tr", {
+      key: emp.idRow || emp.idInfo || idx
+    }, /*#__PURE__*/react.createElement("td", {
+      style: subTdStyle
+    }, idx + 1), /*#__PURE__*/react.createElement("td", {
+      style: subTdStyle
+    }, emp.employee || emp.name || '—'), /*#__PURE__*/react.createElement("td", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+        textAlign: 'right',
+        fontWeight: 600
+      })
+    }, usd(emp.total || 0)))))));
+  };
+  var renderItemPurchaseBody = () => {
+    var _doc$projectName, _doc$projectName2, _doc$Create2;
+    var supplierRef = [doc.manufacturer, doc.manufacturerNumber].filter(Boolean).join(' / ') || doc.supplierName || '—';
+    var linkedProj = ((_doc$projectName = doc.projectName) === null || _doc$projectName === void 0 ? void 0 : _doc$projectName.name) || ((_doc$projectName2 = doc.projectName) === null || _doc$projectName2 === void 0 ? void 0 : _doc$projectName2.projectName) || doc.reason || '—';
+    var linkedPO = doc.POID || doc.ReferenceName || '—';
+    var items = Array.isArray(doc.items) ? doc.items : [];
+    return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+      style: metaGridStyle
+    }, /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Supplier / Reference",
+      value: supplierRef
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Linked Project / Account",
+      value: linkedProj
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Purchase Request / Ref",
+      value: linkedPO
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Payment Mode",
+      value: doc.paymentModes || doc.mode || 'Cash'
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Recorded By",
+      value: ((_doc$Create2 = doc.Create) === null || _doc$Create2 === void 0 ? void 0 : _doc$Create2.person) || '—'
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Date / Time",
+      value: fmtDateTime(doc.createdAt || doc.itemPurchaseDate, doc.paymentDate)
+    })), items.length > 0 ? /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        backgroundColor: '#fff'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        width: '36px'
+      })
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: subThStyle
+    }, "Item Name / Description"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '80px'
+      })
+    }, "Qty"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '110px'
+      })
+    }, "Unit Price"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '120px'
+      })
+    }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, items.map((it, idx) => {
+      var _it$itemName, _ref3, _ref4, _it$itemQty, _ref5, _ref6, _it$itemRate, _ref7, _it$totalAmountUSD;
+      var name = (typeof it.itemName === 'object' ? (_it$itemName = it.itemName) === null || _it$itemName === void 0 ? void 0 : _it$itemName.itemName : it.itemName) || it.itemDescription || it.newDescription || '—';
+      var qty = Number((_ref3 = (_ref4 = (_it$itemQty = it.itemQty) !== null && _it$itemQty !== void 0 ? _it$itemQty : it.qty) !== null && _ref4 !== void 0 ? _ref4 : it.itemBuy) !== null && _ref3 !== void 0 ? _ref3 : 0) || 0;
+      var price = Number((_ref5 = (_ref6 = (_it$itemRate = it.itemRate) !== null && _it$itemRate !== void 0 ? _it$itemRate : it.itemCost) !== null && _ref6 !== void 0 ? _ref6 : it.cost) !== null && _ref5 !== void 0 ? _ref5 : 0) || 0;
+      var lineTotal = Number((_ref7 = (_it$totalAmountUSD = it.totalAmountUSD) !== null && _it$totalAmountUSD !== void 0 ? _it$totalAmountUSD : it.itemAmount) !== null && _ref7 !== void 0 ? _ref7 : qty * price) || 0;
+      return /*#__PURE__*/react.createElement("tr", {
+        key: it.idRow || it._id || idx
+      }, /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, idx + 1), /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, /*#__PURE__*/react.createElement("strong", null, name), it.itemDescription && it.itemDescription !== name ? /*#__PURE__*/react.createElement("div", {
+        style: {
+          fontSize: '11px',
+          color: '#64748b'
+        }
+      }, it.itemDescription) : null), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right'
+        })
+      }, qty), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right'
+        })
+      }, usd(price)), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right',
+          fontWeight: 600
+        })
+      }, usd(lineTotal)));
+    }))) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, doc.description || 'No line items recorded on this item purchase.'));
+  };
+  var renderPayrollBody = () => {
+    var _doc$employeeName, _ref8, _ref9, _doc$basicSalary, _ref0, _doc$bonus, _doc$transport, _doc$food, _doc$allowance, _ref1, _ref10, _doc$credit, _ref11, _ref12, _doc$deduction, _ref13, _doc$amountPayUSD, _doc$amountPayFC;
+    var empName = typeof doc.employeeName === 'object' ? (_doc$employeeName = doc.employeeName) === null || _doc$employeeName === void 0 ? void 0 : _doc$employeeName.name : doc.employeeName || '—';
+    var monthStr = doc.month ? dayjs_min_default()(doc.month).format('MMMM YYYY') : '—';
+    var basicSalary = Number((_ref8 = (_ref9 = (_doc$basicSalary = doc.basicSalary) !== null && _doc$basicSalary !== void 0 ? _doc$basicSalary : doc.salary) !== null && _ref9 !== void 0 ? _ref9 : doc.earningSalary) !== null && _ref8 !== void 0 ? _ref8 : 0) || 0;
+    var bonus = Number((_ref0 = (_doc$bonus = doc.bonus) !== null && _doc$bonus !== void 0 ? _doc$bonus : doc.bouns) !== null && _ref0 !== void 0 ? _ref0 : 0) || 0;
+    var allowances = (Number((_doc$transport = doc.transport) !== null && _doc$transport !== void 0 ? _doc$transport : 0) || 0) + (Number((_doc$food = doc.food) !== null && _doc$food !== void 0 ? _doc$food : 0) || 0) + (Number((_doc$allowance = doc.allowance) !== null && _doc$allowance !== void 0 ? _doc$allowance : 0) || 0);
+    var advances = Number((_ref1 = (_ref10 = (_doc$credit = doc.credit) !== null && _doc$credit !== void 0 ? _doc$credit : doc.advance) !== null && _ref10 !== void 0 ? _ref10 : doc.loan) !== null && _ref1 !== void 0 ? _ref1 : 0) || 0;
+    var deductions = Number((_ref11 = (_ref12 = (_doc$deduction = doc.deduction) !== null && _doc$deduction !== void 0 ? _doc$deduction : doc.deductions) !== null && _ref12 !== void 0 ? _ref12 : doc.lost) !== null && _ref11 !== void 0 ? _ref11 : 0) || 0;
+    var netUSD = Number((_ref13 = (_doc$amountPayUSD = doc.amountPayUSD) !== null && _doc$amountPayUSD !== void 0 ? _doc$amountPayUSD : doc.totalPaid) !== null && _ref13 !== void 0 ? _ref13 : 0) || 0;
+    var netFC = Number((_doc$amountPayFC = doc.amountPayFC) !== null && _doc$amountPayFC !== void 0 ? _doc$amountPayFC : 0) || 0;
+    return /*#__PURE__*/react.createElement("div", {
+      style: metaGridStyle
+    }, /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Employee",
+      value: empName
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Payroll Month",
+      value: monthStr
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Basic Salary / Days",
+      value: "".concat(usd(basicSalary)).concat(doc.daysOpen ? " (".concat(doc.daysOpen, " days)") : '')
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Bonus & Allowances",
+      value: usd(bonus + allowances)
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Advances / Deductions",
+      value: usd(advances + deductions)
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Net Paid",
+      value: "".concat(usd(netUSD), " | ").concat(fc(netFC))
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Payment Method",
+      value: doc.paymentMethod || doc.mode || 'Cash'
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Date / Time",
+      value: fmtDateTime(doc.createdAt || doc.payDate, doc.payDate)
+    }));
+  };
+  var renderPosBody = () => {
+    var _doc$customerName, _doc$customerName2, _doc$Create3;
+    var customer = ((_doc$customerName = doc.customerName) === null || _doc$customerName === void 0 ? void 0 : _doc$customerName.Customer) || ((_doc$customerName2 = doc.customerName) === null || _doc$customerName2 === void 0 ? void 0 : _doc$customerName2.customerName) || (typeof doc.customerName === 'string' ? doc.customerName : 'Walk-In Customer');
+    var terminal = doc.posTerminalName || 'POS ONE';
+    var cashier = doc.cashierName || ((_doc$Create3 = doc.Create) === null || _doc$Create3 === void 0 ? void 0 : _doc$Create3.person) || '—';
+    var currencyInfo = [doc.paymentMethod || doc.modes || 'Cash', doc.currencyCode || '', doc.exchangeRateUsed ? "@ ".concat(doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
+    var items = Array.isArray(doc.items) ? doc.items : [];
+    var refunds = Array.isArray(doc.refunds) ? doc.refunds : [];
+    var hasRefund = doc.status === 'Refunded' || (Number(doc.refundUSD) || 0) > 0 || (Number(doc.refundFC) || 0) > 0 || refunds.length > 0;
+    return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+      style: metaGridStyle
+    }, /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Customer",
+      value: customer
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Terminal / Cashier",
+      value: "".concat(terminal, " (").concat(cashier, ")")
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Method / Currency",
+      value: currencyInfo
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Status",
+      value: doc.status || 'Paid'
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Date / Time",
+      value: fmtDateTime(doc.createdAt || doc.invoiceDate, doc.invoiceDate)
+    }), hasRefund && /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Refund Returned",
+      value: "".concat(usd(doc.refundUSD || 0), " | ").concat(fc(doc.refundFC || 0))
+    })), items.length > 0 ? /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        backgroundColor: '#fff'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        width: '36px'
+      })
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: subThStyle
+    }, "Item"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '70px'
+      })
+    }, "Qty"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '110px'
+      })
+    }, "Price"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '120px'
+      })
+    }, "Total"))), /*#__PURE__*/react.createElement("tbody", null, items.map((it, idx) => {
+      var _it$itemName2, _ref14, _it$itemQty2, _ref15, _it$itemRate2, _it$itemAmount;
+      var name = (typeof it.itemName === 'object' ? (_it$itemName2 = it.itemName) === null || _it$itemName2 === void 0 ? void 0 : _it$itemName2.itemName : it.itemName) || it.itemDescription || '—';
+      var qty = Number((_ref14 = (_it$itemQty2 = it.itemQty) !== null && _it$itemQty2 !== void 0 ? _it$itemQty2 : it.qty) !== null && _ref14 !== void 0 ? _ref14 : 0) || 0;
+      var rate = Number((_ref15 = (_it$itemRate2 = it.itemRate) !== null && _it$itemRate2 !== void 0 ? _it$itemRate2 : it.price) !== null && _ref15 !== void 0 ? _ref15 : 0) || 0;
+      var total = Number((_it$itemAmount = it.itemAmount) !== null && _it$itemAmount !== void 0 ? _it$itemAmount : qty * rate) || 0;
+      return /*#__PURE__*/react.createElement("tr", {
+        key: it.idRow || it._id || idx
+      }, /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, idx + 1), /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, name), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right'
+        })
+      }, qty), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right'
+        })
+      }, usd(rate)), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right',
+          fontWeight: 600
+        })
+      }, usd(total)));
+    }))) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      color: "text.secondary"
+    }, "No line items found on this POS receipt."));
+  };
+  var renderPaymentBody = () => {
+    var _doc$customerName3, _doc$customerName4, _ref16, _doc$remaining, _doc$Create4;
+    var customer = ((_doc$customerName3 = doc.customerName) === null || _doc$customerName3 === void 0 ? void 0 : _doc$customerName3.Customer) || ((_doc$customerName4 = doc.customerName) === null || _doc$customerName4 === void 0 ? void 0 : _doc$customerName4.customerName) || (typeof doc.customerName === 'string' ? doc.customerName : '—');
+    var methodInfo = [doc.modes ? String(doc.modes).toUpperCase() : 'CASH', doc.currencyCode || '', doc.exchangeRateUsed ? "@ ".concat(doc.exchangeRateUsed) : ''].filter(Boolean).join(' • ');
+    var linkedInvoices = Array.isArray(doc.TotalAmount) ? doc.TotalAmount : [];
+    var creditVal = Number((_ref16 = (_doc$remaining = doc.remaining) !== null && _doc$remaining !== void 0 ? _doc$remaining : doc.credit) !== null && _ref16 !== void 0 ? _ref16 : 0) || 0;
+    return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement("div", {
+      style: metaGridStyle
+    }, /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Customer",
+      value: customer
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Payment Method / Currency",
+      value: methodInfo
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Credit / Remaining",
+      value: usd(creditVal)
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Collected By",
+      value: ((_doc$Create4 = doc.Create) === null || _doc$Create4 === void 0 ? void 0 : _doc$Create4.person) || doc.createdBy || '—'
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Date / Time",
+      value: fmtDateTime(doc.createdAt || doc.paymentDate, doc.paymentDate)
+    }), /*#__PURE__*/react.createElement(MetaItem, {
+      label: "Notes / Description",
+      value: doc.description || '—'
+    })), linkedInvoices.length > 0 && /*#__PURE__*/react.createElement("table", {
+      style: {
+        width: '100%',
+        borderCollapse: 'collapse',
+        backgroundColor: '#fff'
+      }
+    }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        width: '36px'
+      })
+    }, "#"), /*#__PURE__*/react.createElement("th", {
+      style: subThStyle
+    }, "Linked Document"), /*#__PURE__*/react.createElement("th", {
+      style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subThStyle), {}, {
+        textAlign: 'right',
+        width: '130px'
+      })
+    }, "Amount Applied"))), /*#__PURE__*/react.createElement("tbody", null, linkedInvoices.map((inv, idx) => {
+      var _inv$total;
+      return /*#__PURE__*/react.createElement("tr", {
+        key: inv.id || idx
+      }, /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, idx + 1), /*#__PURE__*/react.createElement("td", {
+        style: subTdStyle
+      }, /*#__PURE__*/react.createElement("strong", null, inv.prefix || (doc.reason === 'Project' ? 'P-' : 'INV-'), String(inv.Ref || '').padStart(6, '0'))), /*#__PURE__*/react.createElement("td", {
+        style: DailyRowDetailPanel_objectSpread(DailyRowDetailPanel_objectSpread({}, subTdStyle), {}, {
+          textAlign: 'right',
+          fontWeight: 600
+        })
+      }, doc.transactionType === 'Refund' ? '-' : '', usd((_inv$total = inv.total) !== null && _inv$total !== void 0 ? _inv$total : 0)));
+    }))));
+  };
+  var titleByType = {
+    expense: 'Expense Details',
+    itemPurchase: 'Item Purchase Details & Line Items',
+    payroll: 'Payroll Breakdown',
+    pos: 'POS Receipt Details & Line Items',
+    payment: 'Payment Received Details & Linked Invoices'
+  };
+  return /*#__PURE__*/react.createElement("tr", {
+    className: "no-print"
+  }, /*#__PURE__*/react.createElement("td", {
+    colSpan: colSpan,
+    style: {
+      padding: 0,
+      border: open ? '1px solid #cbd5e1' : 'none',
+      backgroundColor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: open,
+    timeout: "auto",
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 1.5,
+      borderLeft: '3px solid #30368a',
+      bgcolor: '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '12px',
+      color: '#202a5a',
+      textTransform: 'uppercase'
+    }
+  }, titleByType[type] || 'Details'), loading && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    icon: /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+      size: 12
+    }),
+    label: "Loading details...",
+    sx: {
+      height: 22,
+      fontSize: '11px'
+    }
+  })), type === 'expense' && renderExpenseBody(), type === 'itemPurchase' && renderItemPurchaseBody(), type === 'payroll' && renderPayrollBody(), type === 'pos' && renderPosBody(), type === 'payment' && renderPaymentBody()))));
+}
 ;// ./src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js
 var _excluded = ["className"],
   _excluded2 = ["className"],
@@ -2871,6 +3425,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -3170,27 +3725,40 @@ function DailyExpenseAdminView() {
     _useState30 = DailyExpenseAdminView_slicedToArray(_useState29, 2),
     cashScope = _useState30[0],
     setCashScope = _useState30[1];
-  var _useState31 = (0,react.useState)([]),
+  // Rule 248: Expandable slide-down detail rows across all 5 VIEW PER DAY tables (collapsed on date change & hidden in print)
+  var _useState31 = (0,react.useState)({}),
     _useState32 = DailyExpenseAdminView_slicedToArray(_useState31, 2),
-    factorySales = _useState32[0],
-    setFactorySales = _useState32[1];
+    expandedDailyRows = _useState32[0],
+    setExpandedDailyRows = _useState32[1];
+  var toggleDailyRow = rowKey => {
+    setExpandedDailyRows(prev => DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, prev), {}, {
+      [rowKey]: !prev[rowKey]
+    }));
+  };
+  (0,react.useEffect)(() => {
+    setExpandedDailyRows({});
+  }, [startDate]);
   var _useState33 = (0,react.useState)([]),
     _useState34 = DailyExpenseAdminView_slicedToArray(_useState33, 2),
-    posTerminals = _useState34[0],
-    setPosTerminals = _useState34[1];
-  var _useState35 = (0,react.useState)(null),
+    factorySales = _useState34[0],
+    setFactorySales = _useState34[1];
+  var _useState35 = (0,react.useState)([]),
     _useState36 = DailyExpenseAdminView_slicedToArray(_useState35, 2),
-    grantAccessDoc = _useState36[0],
-    setGrantAccessDoc = _useState36[1];
-  // Rule 169 / Rule 176: Auto-calculated, locked Bank & Mobile Money balances + same-day deposits/transfers
-  var _useState37 = (0,react.useState)([]),
+    posTerminals = _useState36[0],
+    setPosTerminals = _useState36[1];
+  var _useState37 = (0,react.useState)(null),
     _useState38 = DailyExpenseAdminView_slicedToArray(_useState37, 2),
-    bankBalances = _useState38[0],
-    setBankBalances = _useState38[1];
+    grantAccessDoc = _useState38[0],
+    setGrantAccessDoc = _useState38[1];
+  // Rule 169 / Rule 176: Auto-calculated, locked Bank & Mobile Money balances + same-day deposits/transfers
   var _useState39 = (0,react.useState)([]),
     _useState40 = DailyExpenseAdminView_slicedToArray(_useState39, 2),
-    bankTransfers = _useState40[0],
-    setBankTransfers = _useState40[1];
+    bankBalances = _useState40[0],
+    setBankBalances = _useState40[1];
+  var _useState41 = (0,react.useState)([]),
+    _useState42 = DailyExpenseAdminView_slicedToArray(_useState41, 2),
+    bankTransfers = _useState42[0],
+    setBankTransfers = _useState42[1];
   var fetchCashData = /*#__PURE__*/function () {
     var _ref10 = DailyExpenseAdminView_asyncToGenerator(function* () {
       try {
@@ -3421,20 +3989,20 @@ function DailyExpenseAdminView() {
     }
     setFilteredData(headers);
   }, [startDate, endDate]);
-  var _useState41 = (0,react.useState)([]),
-    _useState42 = DailyExpenseAdminView_slicedToArray(_useState41, 2),
-    expensesFiltered = _useState42[0],
-    setExpensesFiltered = _useState42[1];
-  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
-  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState43 = (0,react.useState)([]),
     _useState44 = DailyExpenseAdminView_slicedToArray(_useState43, 2),
-    payRollFiltered = _useState44[0],
-    setPayRollFiltered = _useState44[1];
+    expensesFiltered = _useState44[0],
+    setExpensesFiltered = _useState44[1];
+  // itemPurchaseFiltered computed via useMemo (synchronous) so it always
+  // reflects the current startDate + itemPurchaseInfo without async timing gaps.
   var _useState45 = (0,react.useState)([]),
     _useState46 = DailyExpenseAdminView_slicedToArray(_useState45, 2),
-    posFiltered = _useState46[0],
-    setPosFiltered = _useState46[1];
+    payRollFiltered = _useState46[0],
+    setPayRollFiltered = _useState46[1];
+  var _useState47 = (0,react.useState)([]),
+    _useState48 = DailyExpenseAdminView_slicedToArray(_useState47, 2),
+    posFiltered = _useState48[0],
+    setPosFiltered = _useState48[1];
   // Expenses Filter
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
@@ -3534,42 +4102,42 @@ function DailyExpenseAdminView() {
     });
     setPosFiltered(totalExpenses);
   }, [startDate, endDate, posInfo]);
-  var _useState47 = (0,react.useState)(false),
-    _useState48 = DailyExpenseAdminView_slicedToArray(_useState47, 2),
-    open = _useState48[0],
-    setOpen = _useState48[1];
   var _useState49 = (0,react.useState)(false),
     _useState50 = DailyExpenseAdminView_slicedToArray(_useState49, 2),
-    openStatus = _useState50[0],
-    setOpenStatus = _useState50[1];
+    open = _useState50[0],
+    setOpen = _useState50[1];
   var _useState51 = (0,react.useState)(false),
     _useState52 = DailyExpenseAdminView_slicedToArray(_useState51, 2),
-    openOption = _useState52[0],
-    setOpenOption = _useState52[1];
+    openStatus = _useState52[0],
+    setOpenStatus = _useState52[1];
   var _useState53 = (0,react.useState)(false),
     _useState54 = DailyExpenseAdminView_slicedToArray(_useState53, 2),
-    openNextDay = _useState54[0],
-    setOpenNextDay = _useState54[1];
-  var _useState55 = (0,react.useState)(null),
+    openOption = _useState54[0],
+    setOpenOption = _useState54[1];
+  var _useState55 = (0,react.useState)(false),
     _useState56 = DailyExpenseAdminView_slicedToArray(_useState55, 2),
-    viewId = _useState56[0],
-    setViewId = _useState56[1];
+    openNextDay = _useState56[0],
+    setOpenNextDay = _useState56[1];
   var _useState57 = (0,react.useState)(null),
     _useState58 = DailyExpenseAdminView_slicedToArray(_useState57, 2),
-    viewIdStatus = _useState58[0],
-    setViewIdStatus = _useState58[1];
-  var _useState59 = (0,react.useState)(false),
+    viewId = _useState58[0],
+    setViewId = _useState58[1];
+  var _useState59 = (0,react.useState)(null),
     _useState60 = DailyExpenseAdminView_slicedToArray(_useState59, 2),
-    loading = _useState60[0],
-    setLoading = _useState60[1];
+    viewIdStatus = _useState60[0],
+    setViewIdStatus = _useState60[1];
   var _useState61 = (0,react.useState)(false),
     _useState62 = DailyExpenseAdminView_slicedToArray(_useState61, 2),
-    loadingOpenModal = _useState62[0],
-    setLoadingOpenModal = _useState62[1];
+    loading = _useState62[0],
+    setLoading = _useState62[1];
   var _useState63 = (0,react.useState)(false),
     _useState64 = DailyExpenseAdminView_slicedToArray(_useState63, 2),
-    ErrorOpenModal = _useState64[0],
-    setErrorOpenModal = _useState64[1];
+    loadingOpenModal = _useState64[0],
+    setLoadingOpenModal = _useState64[1];
+  var _useState65 = (0,react.useState)(false),
+    _useState66 = DailyExpenseAdminView_slicedToArray(_useState65, 2),
+    ErrorOpenModal = _useState66[0],
+    setErrorOpenModal = _useState66[1];
   var handleOpenView = id => {
     setOpen(true);
     setViewId(id);
@@ -3618,22 +4186,22 @@ function DailyExpenseAdminView() {
     }();
     fetchId();
   }, [viewId]);
-  var _useState65 = (0,react.useState)(''),
-    _useState66 = DailyExpenseAdminView_slicedToArray(_useState65, 2),
-    statusInfo = _useState66[0],
-    setStatusInfo = _useState66[1];
-  var _useState67 = (0,react.useState)(0),
+  var _useState67 = (0,react.useState)(''),
     _useState68 = DailyExpenseAdminView_slicedToArray(_useState67, 2),
-    restInfoFC = _useState68[0],
-    setRestInfoFc = _useState68[1];
+    statusInfo = _useState68[0],
+    setStatusInfo = _useState68[1];
   var _useState69 = (0,react.useState)(0),
     _useState70 = DailyExpenseAdminView_slicedToArray(_useState69, 2),
-    restInfoUSD = _useState70[0],
-    setRestInfoUSD = _useState70[1];
+    restInfoFC = _useState70[0],
+    setRestInfoFc = _useState70[1];
   var _useState71 = (0,react.useState)(0),
     _useState72 = DailyExpenseAdminView_slicedToArray(_useState71, 2),
-    indexId = _useState72[0],
-    setIndexId = _useState72[1];
+    restInfoUSD = _useState72[0],
+    setRestInfoUSD = _useState72[1];
+  var _useState73 = (0,react.useState)(0),
+    _useState74 = DailyExpenseAdminView_slicedToArray(_useState73, 2),
+    indexId = _useState74[0],
+    setIndexId = _useState74[1];
   (0,react.useEffect)(() => {
     var fetchId = /*#__PURE__*/function () {
       var _ref17 = DailyExpenseAdminView_asyncToGenerator(function* () {
@@ -3721,10 +4289,10 @@ function DailyExpenseAdminView() {
       return _ref18.apply(this, arguments);
     };
   }();
-  var _useState73 = (0,react.useState)([]),
-    _useState74 = DailyExpenseAdminView_slicedToArray(_useState73, 2),
-    filterTotal2 = _useState74[0],
-    setFilterTotal2 = _useState74[1];
+  var _useState75 = (0,react.useState)([]),
+    _useState76 = DailyExpenseAdminView_slicedToArray(_useState75, 2),
+    filterTotal2 = _useState76[0],
+    setFilterTotal2 = _useState76[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3734,10 +4302,10 @@ function DailyExpenseAdminView() {
     });
     setFilterTotal2(totalExpenses);
   }, [startDate, endDate, cash]);
-  var _useState75 = (0,react.useState)([]),
-    _useState76 = DailyExpenseAdminView_slicedToArray(_useState75, 2),
-    filterTotalPayment = _useState76[0],
-    setFilterTotalPayment = _useState76[1];
+  var _useState77 = (0,react.useState)([]),
+    _useState78 = DailyExpenseAdminView_slicedToArray(_useState77, 2),
+    filterTotalPayment = _useState78[0],
+    setFilterTotalPayment = _useState78[1];
   (0,react.useEffect)(() => {
     var sDate = dayjs_min_default()(startDate).format('YYYY-MM-DD');
     var eDate = dayjs_min_default()(endDate).format('YYYY-MM-DD');
@@ -3967,10 +4535,10 @@ function DailyExpenseAdminView() {
   var returnAmountUSD = Number(returnUSD) + Number(restInfoUSD);
   var restFC = RemainingFC - returnAmountFC;
   var restUSD = RemainingUSD - returnAmountUSD;
-  var _useState77 = (0,react.useState)([]),
-    _useState78 = DailyExpenseAdminView_slicedToArray(_useState77, 2),
-    amount1 = _useState78[0],
-    setAmount1 = _useState78[1];
+  var _useState79 = (0,react.useState)([]),
+    _useState80 = DailyExpenseAdminView_slicedToArray(_useState79, 2),
+    amount1 = _useState80[0],
+    setAmount1 = _useState80[1];
   var addItem1 = () => {
     setAmount1([...amount1, {
       idRow: (0,v4/* default */.A)(),
@@ -4059,22 +4627,22 @@ function DailyExpenseAdminView() {
     setValue3(changeValue);
     localStorage.setItem('TabViewExpensesMonthlyInfo', changeValue);
   };
-  var _useState79 = (0,react.useState)(''),
-    _useState80 = DailyExpenseAdminView_slicedToArray(_useState79, 2),
-    search = _useState80[0],
-    setSearch = _useState80[1];
   var _useState81 = (0,react.useState)(''),
     _useState82 = DailyExpenseAdminView_slicedToArray(_useState81, 2),
-    debouncedSearch = _useState82[0],
-    setDebouncedSearch = _useState82[1];
-  var _useState83 = (0,react.useState)(""),
+    search = _useState82[0],
+    setSearch = _useState82[1];
+  var _useState83 = (0,react.useState)(''),
     _useState84 = DailyExpenseAdminView_slicedToArray(_useState83, 2),
-    search2 = _useState84[0],
-    setSearch2 = _useState84[1];
-  var _useState85 = (0,react.useState)(''),
+    debouncedSearch = _useState84[0],
+    setDebouncedSearch = _useState84[1];
+  var _useState85 = (0,react.useState)(""),
     _useState86 = DailyExpenseAdminView_slicedToArray(_useState85, 2),
-    debouncedSearch2 = _useState86[0],
-    setDebouncedSearch2 = _useState86[1];
+    search2 = _useState86[0],
+    setSearch2 = _useState86[1];
+  var _useState87 = (0,react.useState)(''),
+    _useState88 = DailyExpenseAdminView_slicedToArray(_useState87, 2),
+    debouncedSearch2 = _useState88[0],
+    setDebouncedSearch2 = _useState88[1];
   (0,react.useEffect)(() => {
     var handler = setTimeout(() => setDebouncedSearch(search), 300);
     return () => clearTimeout(handler);
@@ -4111,10 +4679,10 @@ function DailyExpenseAdminView() {
   var RowCash = props => {
     var _row$Create;
     var row = props.row;
-    var _useState87 = (0,react.useState)(false),
-      _useState88 = DailyExpenseAdminView_slicedToArray(_useState87, 2),
-      openRow = _useState88[0],
-      setOpenRow = _useState88[1];
+    var _useState89 = (0,react.useState)(false),
+      _useState90 = DailyExpenseAdminView_slicedToArray(_useState89, 2),
+      openRow = _useState90[0],
+      setOpenRow = _useState90[1];
     var dual = (0,DailyCashModal/* computeDualCashSummary */.lc)(row.amount);
     return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, {
       sx: {
@@ -4262,10 +4830,10 @@ function DailyExpenseAdminView() {
   var Row = props => {
     var _filterTotal2$, _filterTotal2$2;
     var row = props.row;
-    var _useState89 = (0,react.useState)(true),
-      _useState90 = DailyExpenseAdminView_slicedToArray(_useState89, 2),
-      open = _useState90[0],
-      setOpen = _useState90[1];
+    var _useState91 = (0,react.useState)(true),
+      _useState92 = DailyExpenseAdminView_slicedToArray(_useState91, 2),
+      open = _useState92[0],
+      setOpen = _useState92[1];
     var rowIsoDate = dayjs_min_default()(row).format('YYYY-MM-DD');
     var scopeLabel = cashScope === 'CASH' ? 'Physical Cash Only' : cashScope === 'BANK' ? 'Bank / Mobile Money Only' : 'All Liquid Funds (Physical Cash + Bank / Mobile Money)';
     var cellStyle = {
@@ -4578,11 +5146,36 @@ function DailyExpenseAdminView() {
       })
     }, "Total $"))), /*#__PURE__*/react.createElement("tbody", null, newArray.map(item => {
       var _item$expenseCategory, _item$expenseCategory2, _item$accountNameInfo, _item$accountNameInfo2;
-      return dayjs_min_default()(item.expenseDate).format('YYYY-MM-DD') === rowIsoDate ? /*#__PURE__*/react.createElement("tr", {
+      if (dayjs_min_default()(item.expenseDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+      var rowKey = "expense:".concat(item._id);
+      var isExpanded = Boolean(expandedDailyRows[rowKey]);
+      return /*#__PURE__*/react.createElement(react.Fragment, {
         key: item._id
+      }, /*#__PURE__*/react.createElement("tr", {
+        onClick: () => toggleDailyRow(rowKey),
+        style: {
+          cursor: 'pointer',
+          backgroundColor: isExpanded ? '#eef2ff' : undefined
+        }
       }, /*#__PURE__*/react.createElement("td", {
         style: cellStyle
-      }, "D-", String(item.expenseNumber).padStart(6, '0')), /*#__PURE__*/react.createElement("td", {
+      }, /*#__PURE__*/react.createElement("span", {
+        style: {
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px'
+        }
+      }, /*#__PURE__*/react.createElement("span", {
+        className: "no-print",
+        style: {
+          display: 'inline-flex',
+          color: '#30368a'
+        }
+      }, isExpanded ? /*#__PURE__*/react.createElement(KeyboardArrowUp/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(KeyboardArrowDown/* default */.A, {
+        fontSize: "small"
+      })), "D-", String(item.expenseNumber).padStart(6, '0'))), /*#__PURE__*/react.createElement("td", {
         style: cellStyle
       }, typeof item.expenseCategory === 'object' ? ((_item$expenseCategory = item.expenseCategory) === null || _item$expenseCategory === void 0 ? void 0 : _item$expenseCategory.expensesCategory) || ((_item$expenseCategory2 = item.expenseCategory) === null || _item$expenseCategory2 === void 0 ? void 0 : _item$expenseCategory2.name) || '' : item.expenseCategory || ''), /*#__PURE__*/react.createElement("td", {
         style: cellStyle
@@ -4603,7 +5196,14 @@ function DailyExpenseAdminView() {
         style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
           textAlign: 'right'
         })
-      }, (parseFloat(item.amount) || 0) === 0 ? (0,DailyCashModal/* formatUSD */.az)(item.total) : (0,DailyCashModal/* formatUSD */.az)(0))) : null;
+      }, (parseFloat(item.amount) || 0) === 0 ? (0,DailyCashModal/* formatUSD */.az)(item.total) : (0,DailyCashModal/* formatUSD */.az)(0))), /*#__PURE__*/react.createElement(DailyRowDetailPanel, {
+        type: "expense",
+        item: item,
+        open: isExpanded,
+        colSpan: 7,
+        formatUSD: DailyCashModal/* formatUSD */.az,
+        formatFC: DailyCashModal/* formatFC */.xy
+      }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
         backgroundColor: '#f8fafc',
@@ -4661,11 +5261,35 @@ function DailyExpenseAdminView() {
       })
     }, "Total $"))), /*#__PURE__*/react.createElement("tbody", null, itemPurchaseFiltered.map(item => {
       var _item$projectName;
-      return /*#__PURE__*/react.createElement("tr", {
+      var rowKey = "itemPurchase:".concat(item._id || item.paymentId);
+      var isExpanded = Boolean(expandedDailyRows[rowKey]);
+      return /*#__PURE__*/react.createElement(react.Fragment, {
         key: item.paymentId
+      }, /*#__PURE__*/react.createElement("tr", {
+        onClick: () => toggleDailyRow(rowKey),
+        style: {
+          cursor: 'pointer',
+          backgroundColor: isExpanded ? '#eef2ff' : undefined
+        }
       }, /*#__PURE__*/react.createElement("td", {
         style: cellStyle
-      }, "IP-", String(item.itemPurchaseNumber).padStart(6, '0'), item.paymentModes && item.paymentModes.toLowerCase().includes('bank') && /*#__PURE__*/react.createElement("span", {
+      }, /*#__PURE__*/react.createElement("span", {
+        style: {
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px'
+        }
+      }, /*#__PURE__*/react.createElement("span", {
+        className: "no-print",
+        style: {
+          display: 'inline-flex',
+          color: '#30368a'
+        }
+      }, isExpanded ? /*#__PURE__*/react.createElement(KeyboardArrowUp/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(KeyboardArrowDown/* default */.A, {
+        fontSize: "small"
+      })), "IP-", String(item.itemPurchaseNumber).padStart(6, '0')), item.paymentModes && item.paymentModes.toLowerCase().includes('bank') && /*#__PURE__*/react.createElement("span", {
         style: {
           backgroundColor: '#ede9fe',
           color: '#5b21b6',
@@ -4688,7 +5312,14 @@ function DailyExpenseAdminView() {
         style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
           textAlign: 'right'
         })
-      }, (0,DailyCashModal/* formatUSD */.az)(item.paymentUSD)));
+      }, (0,DailyCashModal/* formatUSD */.az)(item.paymentUSD))), /*#__PURE__*/react.createElement(DailyRowDetailPanel, {
+        type: "itemPurchase",
+        item: item,
+        open: isExpanded,
+        colSpan: 7,
+        formatUSD: DailyCashModal/* formatUSD */.az,
+        formatFC: DailyCashModal/* formatFC */.xy
+      }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
         backgroundColor: '#f8fafc',
@@ -4744,24 +5375,58 @@ function DailyExpenseAdminView() {
         width: '130px',
         textAlign: 'right'
       })
-    }, "Total $"))), user.data.role === 'CEO' && /*#__PURE__*/react.createElement("tbody", null, scopedPayRollFiltered.map(item => dayjs_min_default()(item.payDate).format('YYYY-MM-DD') === rowIsoDate ? /*#__PURE__*/react.createElement("tr", {
-      key: item._id
-    }, /*#__PURE__*/react.createElement("td", {
-      style: cellStyle
-    }, "P-", String(item.payNumber).padStart(6, '0')), /*#__PURE__*/react.createElement("td", {
-      style: cellStyle,
-      colSpan: 3
-    }, item.employeeName !== undefined ? item.employeeName.name : ''), /*#__PURE__*/react.createElement("td", {
-      style: cellStyle
-    }, dayjs_min_default()(item.month).format('MMMM/YYYY')), /*#__PURE__*/react.createElement("td", {
-      style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
-        textAlign: 'right'
-      })
-    }, (0,DailyCashModal/* formatFC */.xy)(item.amountPayFC)), /*#__PURE__*/react.createElement("td", {
-      style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
-        textAlign: 'right'
-      })
-    }, (0,DailyCashModal/* formatUSD */.az)(item.amountPayUSD))) : null), /*#__PURE__*/react.createElement("tr", {
+    }, "Total $"))), user.data.role === 'CEO' && /*#__PURE__*/react.createElement("tbody", null, scopedPayRollFiltered.map(item => {
+      if (dayjs_min_default()(item.payDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+      var rowKey = "payroll:".concat(item._id);
+      var isExpanded = Boolean(expandedDailyRows[rowKey]);
+      return /*#__PURE__*/react.createElement(react.Fragment, {
+        key: item._id
+      }, /*#__PURE__*/react.createElement("tr", {
+        onClick: () => toggleDailyRow(rowKey),
+        style: {
+          cursor: 'pointer',
+          backgroundColor: isExpanded ? '#eef2ff' : undefined
+        }
+      }, /*#__PURE__*/react.createElement("td", {
+        style: cellStyle
+      }, /*#__PURE__*/react.createElement("span", {
+        style: {
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px'
+        }
+      }, /*#__PURE__*/react.createElement("span", {
+        className: "no-print",
+        style: {
+          display: 'inline-flex',
+          color: '#30368a'
+        }
+      }, isExpanded ? /*#__PURE__*/react.createElement(KeyboardArrowUp/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(KeyboardArrowDown/* default */.A, {
+        fontSize: "small"
+      })), "P-", String(item.payNumber).padStart(6, '0'))), /*#__PURE__*/react.createElement("td", {
+        style: cellStyle,
+        colSpan: 3
+      }, item.employeeName !== undefined ? item.employeeName.name : ''), /*#__PURE__*/react.createElement("td", {
+        style: cellStyle
+      }, dayjs_min_default()(item.month).format('MMMM/YYYY')), /*#__PURE__*/react.createElement("td", {
+        style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+          textAlign: 'right'
+        })
+      }, (0,DailyCashModal/* formatFC */.xy)(item.amountPayFC)), /*#__PURE__*/react.createElement("td", {
+        style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+          textAlign: 'right'
+        })
+      }, (0,DailyCashModal/* formatUSD */.az)(item.amountPayUSD))), /*#__PURE__*/react.createElement(DailyRowDetailPanel, {
+        type: "payroll",
+        item: item,
+        open: isExpanded,
+        colSpan: 7,
+        formatUSD: DailyCashModal/* formatUSD */.az,
+        formatFC: DailyCashModal/* formatFC */.xy
+      }));
+    }), /*#__PURE__*/react.createElement("tr", {
       style: {
         backgroundColor: '#f8fafc',
         fontWeight: 'bold'
@@ -4885,29 +5550,62 @@ function DailyExpenseAdminView() {
             width: '130px',
             textAlign: 'right'
           })
-        }, "Total $"))), /*#__PURE__*/react.createElement("tbody", null, termItems.filter(it => dayjs_min_default()(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate).map(item => /*#__PURE__*/react.createElement("tr", {
-          key: item._id
-        }, /*#__PURE__*/react.createElement("td", {
-          style: cellStyle
-        }, "S-", String(item.factureNumber).padStart(6, '0')), /*#__PURE__*/react.createElement("td", {
-          style: cellStyle,
-          colSpan: 4
-        }, item.customerName ? item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '') : '', (item.status === 'Refunded' || item.refundFC > 0 || item.refundUSD > 0) && /*#__PURE__*/react.createElement("span", {
-          style: {
-            color: '#d32f2f',
-            fontSize: '11px',
-            marginLeft: '6px',
-            fontWeight: 'bold'
-          }
-        }, "(", item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded', ")")), /*#__PURE__*/react.createElement("td", {
-          style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
-            textAlign: 'right'
-          })
-        }, (0,DailyCashModal/* formatFC */.xy)(item.amountTotalFc)), /*#__PURE__*/react.createElement("td", {
-          style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
-            textAlign: 'right'
-          })
-        }, (0,DailyCashModal/* formatUSD */.az)(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)))), /*#__PURE__*/react.createElement("tr", {
+        }, "Total $"))), /*#__PURE__*/react.createElement("tbody", null, termItems.filter(it => dayjs_min_default()(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate).map(item => {
+          var rowKey = "pos:".concat(item._id);
+          var isExpanded = Boolean(expandedDailyRows[rowKey]);
+          return /*#__PURE__*/react.createElement(react.Fragment, {
+            key: item._id
+          }, /*#__PURE__*/react.createElement("tr", {
+            onClick: () => toggleDailyRow(rowKey),
+            style: {
+              cursor: 'pointer',
+              backgroundColor: isExpanded ? '#eef2ff' : undefined
+            }
+          }, /*#__PURE__*/react.createElement("td", {
+            style: cellStyle
+          }, /*#__PURE__*/react.createElement("span", {
+            style: {
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px'
+            }
+          }, /*#__PURE__*/react.createElement("span", {
+            className: "no-print",
+            style: {
+              display: 'inline-flex',
+              color: '#30368a'
+            }
+          }, isExpanded ? /*#__PURE__*/react.createElement(KeyboardArrowUp/* default */.A, {
+            fontSize: "small"
+          }) : /*#__PURE__*/react.createElement(KeyboardArrowDown/* default */.A, {
+            fontSize: "small"
+          })), "S-", String(item.factureNumber).padStart(6, '0'))), /*#__PURE__*/react.createElement("td", {
+            style: cellStyle,
+            colSpan: 4
+          }, item.customerName ? item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '') : '', (item.status === 'Refunded' || item.refundFC > 0 || item.refundUSD > 0) && /*#__PURE__*/react.createElement("span", {
+            style: {
+              color: '#d32f2f',
+              fontSize: '11px',
+              marginLeft: '6px',
+              fontWeight: 'bold'
+            }
+          }, "(", item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded', ")")), /*#__PURE__*/react.createElement("td", {
+            style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+              textAlign: 'right'
+            })
+          }, (0,DailyCashModal/* formatFC */.xy)(item.amountTotalFc)), /*#__PURE__*/react.createElement("td", {
+            style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
+              textAlign: 'right'
+            })
+          }, (0,DailyCashModal/* formatUSD */.az)(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount))), /*#__PURE__*/react.createElement(DailyRowDetailPanel, {
+            type: "pos",
+            item: item,
+            open: isExpanded,
+            colSpan: 7,
+            formatUSD: DailyCashModal/* formatUSD */.az,
+            formatFC: DailyCashModal/* formatFC */.xy
+          }));
+        }), /*#__PURE__*/react.createElement("tr", {
           style: {
             backgroundColor: '#fcfcfc',
             fontWeight: 'bold'
@@ -5034,13 +5732,38 @@ function DailyExpenseAdminView() {
       })
     }, "Credit"))), user.data.role === 'CEO' && /*#__PURE__*/react.createElement("tbody", null, scopedFilterTotalPayment.map(item => {
       var _item$TotalAmount;
-      return dayjs_min_default()(item.paymentDate).format('YYYY-MM-DD') === rowIsoDate ? /*#__PURE__*/react.createElement("tr", {
+      if (dayjs_min_default()(item.paymentDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+      var rowKey = "payment:".concat(item._id);
+      var isExpanded = Boolean(expandedDailyRows[rowKey]);
+      return /*#__PURE__*/react.createElement(react.Fragment, {
         key: item._id
+      }, /*#__PURE__*/react.createElement("tr", {
+        onClick: () => toggleDailyRow(rowKey),
+        style: {
+          cursor: 'pointer',
+          backgroundColor: isExpanded ? '#eef2ff' : undefined
+        }
       }, /*#__PURE__*/react.createElement("td", {
         style: DailyExpenseAdminView_objectSpread(DailyExpenseAdminView_objectSpread({}, cellStyle), {}, {
           opacity: item.status === 'Voided' ? 0.6 : 1
         })
-      }, "PAY-", String(item.paymentNumber).padStart(6, '0'), String(item.modes || '').toLowerCase().includes('bank') && /*#__PURE__*/react.createElement("span", {
+      }, /*#__PURE__*/react.createElement("span", {
+        style: {
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '4px'
+        }
+      }, /*#__PURE__*/react.createElement("span", {
+        className: "no-print",
+        style: {
+          display: 'inline-flex',
+          color: '#30368a'
+        }
+      }, isExpanded ? /*#__PURE__*/react.createElement(KeyboardArrowUp/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(KeyboardArrowDown/* default */.A, {
+        fontSize: "small"
+      })), "PAY-", String(item.paymentNumber).padStart(6, '0')), String(item.modes || '').toLowerCase().includes('bank') && /*#__PURE__*/react.createElement("span", {
         style: {
           backgroundColor: '#ede9fe',
           color: '#5b21b6',
@@ -5139,7 +5862,14 @@ function DailyExpenseAdminView() {
           textAlign: 'right',
           opacity: item.status === 'Voided' ? 0.6 : 1
         })
-      }, (0,DailyCashModal/* formatUSD */.az)(getPaymentRowValues(item).credit))) : null;
+      }, (0,DailyCashModal/* formatUSD */.az)(getPaymentRowValues(item).credit))), /*#__PURE__*/react.createElement(DailyRowDetailPanel, {
+        type: "payment",
+        item: item,
+        open: isExpanded,
+        colSpan: 7,
+        formatUSD: DailyCashModal/* formatUSD */.az,
+        formatFC: DailyCashModal/* formatFC */.xy
+      }));
     }), /*#__PURE__*/react.createElement("tr", {
       style: {
         backgroundColor: '#fcfcfc',

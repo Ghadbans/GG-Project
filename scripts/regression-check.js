@@ -6154,6 +6154,33 @@ async function runTests() {
     );
   }
 
+  // Group 2cs: Rule 248 — Expandable Slide-Down Accordion Rows in Daily Expenses VIEW PER DAY
+  console.log('\n[Group 2cs: Rule 248 — Expandable Slide-Down Rows in Daily Expenses VIEW PER DAY]');
+  {
+    const dailyViewSrc248 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyExpenseAdminView.js'), 'utf8');
+    const detailPanelPath248 = path.join(__dirname, '../src/js/AdminView1/PageView/DailyExpenses/DailyRowDetailPanel.js');
+    const detailPanelSrc248 = fs.existsSync(detailPanelPath248) ? fs.readFileSync(detailPanelPath248, 'utf8') : '';
+
+    assert(
+      fs.existsSync(detailPanelPath248) &&
+        dailyViewSrc248.includes('import DailyRowDetailPanel') &&
+        dailyViewSrc248.includes('type="expense"') &&
+        dailyViewSrc248.includes('type="itemPurchase"') &&
+        dailyViewSrc248.includes('type="payroll"') &&
+        dailyViewSrc248.includes('type="pos"') &&
+        dailyViewSrc248.includes('type="payment"'),
+      'DailyExpenseAdminView wires expandable slide-down DailyRowDetailPanel across all 5 VIEW PER DAY tables'
+    );
+    assert(
+      detailPanelSrc248.includes('<Collapse in={open} timeout="auto" unmountOnExit>') &&
+        detailPanelSrc248.includes('className="no-print"') &&
+        detailPanelSrc248.includes('/get-itemPurchase/') &&
+        detailPanelSrc248.includes('/get-pos/') &&
+        detailPanelSrc248.includes('detailCache'),
+      'DailyRowDetailPanel uses smooth MUI Collapse, lazy-fetches by _id with caching, and stays hidden in print view (.no-print)'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

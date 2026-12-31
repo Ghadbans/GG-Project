@@ -50,6 +50,7 @@ import Delete from '@mui/icons-material/Delete';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import MessageAdminView from '../../MessageAdminView';
 import NotificationVIewInfo from '../../NotificationVIewInfo';
+import DailyRowDetailPanel from './DailyRowDetailPanel';
 
 
 const ViewTooltip = styled(({ className, ...props }) => (
@@ -203,6 +204,14 @@ function DailyExpenseAdminView() {
   const [amount, setAmount] = useState([]);
   // Payment-method scope filter for VIEW PER DAY (default: All Liquid Funds = Cash + Bank/Mobile Money)
   const [cashScope, setCashScope] = useState('ALL');
+  // Rule 248: Expandable slide-down detail rows across all 5 VIEW PER DAY tables (collapsed on date change & hidden in print)
+  const [expandedDailyRows, setExpandedDailyRows] = useState({});
+  const toggleDailyRow = (rowKey) => {
+    setExpandedDailyRows((prev) => ({ ...prev, [rowKey]: !prev[rowKey] }));
+  };
+  useEffect(() => {
+    setExpandedDailyRows({});
+  }, [startDate]);
   const [factorySales, setFactorySales] = useState([]);
   const [posTerminals, setPosTerminals] = useState([]);
   const [grantAccessDoc, setGrantAccessDoc] = useState(null);
@@ -1290,11 +1299,23 @@ function DailyExpenseAdminView() {
                     </thead>
                     <tbody>
                       {
-                        newArray.map((item) => (
-                          dayjs(item.expenseDate).format('YYYY-MM-DD') === rowIsoDate ? (
-                            <tr key={item._id}>
+                        newArray.map((item) => {
+                          if (dayjs(item.expenseDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+                          const rowKey = `expense:${item._id}`;
+                          const isExpanded = Boolean(expandedDailyRows[rowKey]);
+                          return (
+                            <React.Fragment key={item._id}>
+                            <tr
+                              onClick={() => toggleDailyRow(rowKey)}
+                              style={{ cursor: 'pointer', backgroundColor: isExpanded ? '#eef2ff' : undefined }}
+                            >
                               <td style={cellStyle}>
-                                D-{String(item.expenseNumber).padStart(6, '0')}
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                  <span className="no-print" style={{ display: 'inline-flex', color: '#30368a' }}>
+                                    {isExpanded ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
+                                  </span>
+                                  D-{String(item.expenseNumber).padStart(6, '0')}
+                                </span>
                               </td>
                               <td style={cellStyle}>
                                 {typeof item.expenseCategory === 'object' ? (item.expenseCategory?.expensesCategory || item.expenseCategory?.name || '') : (item.expenseCategory || '')}
@@ -1336,8 +1357,17 @@ function DailyExpenseAdminView() {
                                 {(parseFloat(item.amount) || 0) === 0 ? formatUSD(item.total) : formatUSD(0)}
                               </td>
                             </tr>
-                          ) : null
-                        ))
+                            <DailyRowDetailPanel
+                              type="expense"
+                              item={item}
+                              open={isExpanded}
+                              colSpan={7}
+                              formatUSD={formatUSD}
+                              formatFC={formatFC}
+                            />
+                            </React.Fragment>
+                          );
+                        })
                       }
                       <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
                         <td style={cellStyle} colSpan={5}>Daily Expenses Total</td>
@@ -1363,30 +1393,52 @@ function DailyExpenseAdminView() {
                     </thead>
                     <tbody>
                       {
-                        itemPurchaseFiltered.map((item) => (
-                          <tr key={item.paymentId}>
-                            <td style={cellStyle}>
-                              IP-{String(item.itemPurchaseNumber).padStart(6, '0')}
-                              {item.paymentModes && item.paymentModes.toLowerCase().includes('bank') && (
-                                <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '5px' }}>
-                                  BANK
+                        itemPurchaseFiltered.map((item) => {
+                          const rowKey = `itemPurchase:${item._id || item.paymentId}`;
+                          const isExpanded = Boolean(expandedDailyRows[rowKey]);
+                          return (
+                            <React.Fragment key={item.paymentId}>
+                            <tr
+                              onClick={() => toggleDailyRow(rowKey)}
+                              style={{ cursor: 'pointer', backgroundColor: isExpanded ? '#eef2ff' : undefined }}
+                            >
+                              <td style={cellStyle}>
+                                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                  <span className="no-print" style={{ display: 'inline-flex', color: '#30368a' }}>
+                                    {isExpanded ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
+                                  </span>
+                                  IP-{String(item.itemPurchaseNumber).padStart(6, '0')}
                                 </span>
-                              )}
-                            </td>
-                            <td style={cellStyle} colSpan={3}>
-                              {item.projectName !== undefined ? item.projectName?.name : item.description}
-                            </td>
-                            <td style={cellStyle}>
-                              {(item.manufacturer || '') + ' / ' + (item.manufacturerNumber || '')}
-                            </td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>
-                              {formatFC(item.paymentFC)}
-                            </td>
-                            <td style={{ ...cellStyle, textAlign: 'right' }}>
-                              {formatUSD(item.paymentUSD)}
-                            </td>
-                          </tr>
-                        ))
+                                {item.paymentModes && item.paymentModes.toLowerCase().includes('bank') && (
+                                  <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '5px' }}>
+                                    BANK
+                                  </span>
+                                )}
+                              </td>
+                              <td style={cellStyle} colSpan={3}>
+                                {item.projectName !== undefined ? item.projectName?.name : item.description}
+                              </td>
+                              <td style={cellStyle}>
+                                {(item.manufacturer || '') + ' / ' + (item.manufacturerNumber || '')}
+                              </td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                {formatFC(item.paymentFC)}
+                              </td>
+                              <td style={{ ...cellStyle, textAlign: 'right' }}>
+                                {formatUSD(item.paymentUSD)}
+                              </td>
+                            </tr>
+                            <DailyRowDetailPanel
+                              type="itemPurchase"
+                              item={item}
+                              open={isExpanded}
+                              colSpan={7}
+                              formatUSD={formatUSD}
+                              formatFC={formatFC}
+                            />
+                            </React.Fragment>
+                          );
+                        })
                       }
                       <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
                         <td style={cellStyle} colSpan={5}>Daily Item Purchase Total</td>
@@ -1414,11 +1466,23 @@ function DailyExpenseAdminView() {
                       user.data.role === 'CEO' && (
                         <tbody>
                           {
-                            scopedPayRollFiltered.map((item) => (
-                              dayjs(item.payDate).format('YYYY-MM-DD') === rowIsoDate ? (
-                                <tr key={item._id}>
+                            scopedPayRollFiltered.map((item) => {
+                              if (dayjs(item.payDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+                              const rowKey = `payroll:${item._id}`;
+                              const isExpanded = Boolean(expandedDailyRows[rowKey]);
+                              return (
+                                <React.Fragment key={item._id}>
+                                <tr
+                                  onClick={() => toggleDailyRow(rowKey)}
+                                  style={{ cursor: 'pointer', backgroundColor: isExpanded ? '#eef2ff' : undefined }}
+                                >
                                   <td style={cellStyle}>
-                                    P-{String(item.payNumber).padStart(6, '0')}
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                      <span className="no-print" style={{ display: 'inline-flex', color: '#30368a' }}>
+                                        {isExpanded ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
+                                      </span>
+                                      P-{String(item.payNumber).padStart(6, '0')}
+                                    </span>
                                   </td>
                                   <td style={cellStyle} colSpan={3}>
                                     {item.employeeName !== undefined ? item.employeeName.name : ''}
@@ -1433,8 +1497,17 @@ function DailyExpenseAdminView() {
                                     {formatUSD(item.amountPayUSD)}
                                   </td>
                                 </tr>
-                              ) : null
-                            ))
+                                <DailyRowDetailPanel
+                                  type="payroll"
+                                  item={item}
+                                  open={isExpanded}
+                                  colSpan={7}
+                                  formatUSD={formatUSD}
+                                  formatFC={formatFC}
+                                />
+                                </React.Fragment>
+                              );
+                            })
                           }
                           <tr style={{ backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
                             <td style={cellStyle} colSpan={5}>Daily PayRoll Total</td>
@@ -1549,21 +1622,45 @@ function DailyExpenseAdminView() {
                                 </tr>
                               </thead>
                               <tbody>
-                                {termItems.filter((it) => dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate).map((item) => (
-                                  <tr key={item._id}>
-                                    <td style={cellStyle}>S-{String(item.factureNumber).padStart(6, '0')}</td>
-                                    <td style={cellStyle} colSpan={4}>
-                                      {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
-                                      {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
-                                        <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
-                                          ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
+                                {termItems.filter((it) => dayjs(it.invoiceDate).format('YYYY-MM-DD') === rowIsoDate).map((item) => {
+                                  const rowKey = `pos:${item._id}`;
+                                  const isExpanded = Boolean(expandedDailyRows[rowKey]);
+                                  return (
+                                    <React.Fragment key={item._id}>
+                                    <tr
+                                      onClick={() => toggleDailyRow(rowKey)}
+                                      style={{ cursor: 'pointer', backgroundColor: isExpanded ? '#eef2ff' : undefined }}
+                                    >
+                                      <td style={cellStyle}>
+                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                          <span className="no-print" style={{ display: 'inline-flex', color: '#30368a' }}>
+                                            {isExpanded ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
+                                          </span>
+                                          S-{String(item.factureNumber).padStart(6, '0')}
                                         </span>
-                                      )}
-                                    </td>
-                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(item.amountTotalFc)}</td>
-                                    <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)}</td>
-                                  </tr>
-                                ))}
+                                      </td>
+                                      <td style={cellStyle} colSpan={4}>
+                                        {item.customerName ? (item.customerName.Customer || item.customerName.customerName || (typeof item.customerName === 'string' ? item.customerName : '')) : ''}
+                                        {(item.status === 'Refunded' || (item.refundFC > 0 || item.refundUSD > 0)) && (
+                                          <span style={{ color: '#d32f2f', fontSize: '11px', marginLeft: '6px', fontWeight: 'bold' }}>
+                                            ({item.status === 'Refunded' ? 'Refunded' : 'Partially-Refunded'})
+                                          </span>
+                                        )}
+                                      </td>
+                                      <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(item.amountTotalFc)}</td>
+                                      <td style={{ ...cellStyle, textAlign: 'right' }}>{formatUSD(item.amountTotalUsd !== undefined ? item.amountTotalUsd : item.amount)}</td>
+                                    </tr>
+                                    <DailyRowDetailPanel
+                                      type="pos"
+                                      item={item}
+                                      open={isExpanded}
+                                      colSpan={7}
+                                      formatUSD={formatUSD}
+                                      formatFC={formatFC}
+                                    />
+                                    </React.Fragment>
+                                  );
+                                })}
                                 <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
                                   <td style={cellStyle} colSpan={5}>POS GROSS SALES TOTAL</td>
                                   <td style={{ ...cellStyle, textAlign: 'right' }}>{formatFC(termGrossFC)}</td>
@@ -1619,11 +1716,23 @@ function DailyExpenseAdminView() {
                       user.data.role === 'CEO' && (
                         <tbody>
                           {
-                            scopedFilterTotalPayment.map((item) => (
-                              dayjs(item.paymentDate).format('YYYY-MM-DD') === rowIsoDate ? (
-                                <tr key={item._id}>
+                            scopedFilterTotalPayment.map((item) => {
+                              if (dayjs(item.paymentDate).format('YYYY-MM-DD') !== rowIsoDate) return null;
+                              const rowKey = `payment:${item._id}`;
+                              const isExpanded = Boolean(expandedDailyRows[rowKey]);
+                              return (
+                                <React.Fragment key={item._id}>
+                                <tr
+                                  onClick={() => toggleDailyRow(rowKey)}
+                                  style={{ cursor: 'pointer', backgroundColor: isExpanded ? '#eef2ff' : undefined }}
+                                >
                                   <td style={{ ...cellStyle, opacity: item.status === 'Voided' ? 0.6 : 1 }}>
-                                    PAY-{String(item.paymentNumber).padStart(6, '0')}
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                      <span className="no-print" style={{ display: 'inline-flex', color: '#30368a' }}>
+                                        {isExpanded ? <KeyboardArrowUpIcon fontSize="small" /> : <KeyboardArrowDownIcon fontSize="small" />}
+                                      </span>
+                                      PAY-{String(item.paymentNumber).padStart(6, '0')}
+                                    </span>
                                     {String(item.modes || '').toLowerCase().includes('bank') && (
                                       <span style={{ backgroundColor: '#ede9fe', color: '#5b21b6', padding: '1px 5px', borderRadius: '4px', fontSize: '10px', fontWeight: 'bold', marginLeft: '5px' }}>
                                         BANK
@@ -1685,8 +1794,17 @@ function DailyExpenseAdminView() {
                                     {formatUSD(getPaymentRowValues(item).credit)}
                                   </td>
                                 </tr>
-                              ) : null
-                            ))
+                                <DailyRowDetailPanel
+                                  type="payment"
+                                  item={item}
+                                  open={isExpanded}
+                                  colSpan={7}
+                                  formatUSD={formatUSD}
+                                  formatFC={formatFC}
+                                />
+                                </React.Fragment>
+                              );
+                            })
                           }
                           <tr style={{ backgroundColor: '#fcfcfc', fontWeight: 'bold' }}>
                             <td style={cellStyle} colSpan={4}>Payment Received Gross Total</td>
